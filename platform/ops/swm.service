@@ -1,0 +1,15 @@
+[Unit]
+Description=Spanish with Mo platform
+After=network.target
+[Service]
+User=swm
+EnvironmentFile=/etc/swm/swm.env
+WorkingDirectory=/opt/swm
+ExecStart=/opt/swm/ops/run.sh /etc/swm/swm.env
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/swm
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target

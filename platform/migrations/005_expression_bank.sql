@@ -1,0 +1,3 @@
+CREATE TABLE expressions(id INTEGER PRIMARY KEY,expr_id TEXT UNIQUE NOT NULL,level TEXT NOT NULL,function TEXT NOT NULL,spanish TEXT NOT NULL,ar_meaning TEXT NOT NULL,example_es TEXT NOT NULL,example_ar TEXT NOT NULL,context TEXT NOT NULL,pronunciation TEXT NOT NULL DEFAULT '',variety_note TEXT NOT NULL DEFAULT '',status TEXT NOT NULL DEFAULT 'DRAFT' CHECK(status IN('DRAFT','INTERNAL_REVIEWED','NATIVE_REVIEWED')),source_name TEXT NOT NULL,source_sha256 TEXT NOT NULL,imported_at TEXT NOT NULL);
+CREATE UNIQUE INDEX ux_expr_spanish ON expressions(lower(spanish));
+CREATE TABLE expression_private(expr_id TEXT PRIMARY KEY REFERENCES expressions(expr_id),teacher_json TEXT NOT NULL);   -- MCQ keys, teacher practice, assessment criteria

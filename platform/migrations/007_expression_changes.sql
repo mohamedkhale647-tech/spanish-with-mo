@@ -1,0 +1,1 @@
+CREATE TABLE expression_changes(id INTEGER PRIMARY KEY,expr_id TEXT NOT NULL,field TEXT NOT NULL,old_value TEXT,new_value TEXT,source_name TEXT NOT NULL,source_sha256 TEXT NOT NULL,ts TEXT NOT NULL);   -- private: old/new may include teacher fields; no API exposes it
