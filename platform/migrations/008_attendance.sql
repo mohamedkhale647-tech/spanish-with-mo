@@ -1,0 +1,1 @@
+CREATE TABLE attendance(id INTEGER PRIMARY KEY,group_id INTEGER NOT NULL REFERENCES groups(id),student_id INTEGER NOT NULL REFERENCES users(id),session_date TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN('present','late','absent','excused')),marked_by INTEGER NOT NULL,ts TEXT NOT NULL,UNIQUE(group_id,student_id,session_date));

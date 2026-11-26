@@ -1,0 +1,133 @@
+[
+ {
+  "sid": "A1.1-S2",
+  "slug": "lesson-s2",
+  "file": "LESSON_RECORD_S2_v1.json",
+  "boards": [
+   [
+    "spelling-board.svg",
+    "Picture board for spelling and names"
+   ]
+  ]
+ },
+ {
+  "sid": "A1.1-S3",
+  "slug": "lesson-s3",
+  "file": "LESSON_RECORD_S3_v1.json",
+  "boards": [
+   [
+    "profile-board.svg",
+    "Picture board for country and language profiles"
+   ],
+   [
+    "grammar-board.svg",
+    "Picture board for the grammar meaning"
+   ]
+  ]
+ },
+ {
+  "sid": "A1.1-S4",
+  "slug": "lesson-s4",
+  "file": "LESSON_RECORD_S4_v1.json",
+  "boards": [
+   [
+    "object-board.svg",
+    "Picture board for classroom objects"
+   ],
+   [
+    "story-board.svg",
+    "Picture board for the short classroom story"
+   ]
+  ]
+ },
+ {
+  "sid": "A1.1-S5",
+  "slug": "lesson-s5",
+  "file": "LESSON_RECORD_S5_v1.json",
+  "boards": [
+   [
+    "relationship-board.svg",
+    "Picture board for close people and relationships"
+   ],
+   [
+    "grammar-board-s5.svg",
+    "Picture board for the grammar meaning"
+   ]
+  ]
+ },
+ {
+  "sid": "A1.1-S6",
+  "slug": "lesson-s6",
+  "file": "LESSON_RECORD_S6_v1.json",
+  "boards": [
+   [
+    "count-board.svg",
+    "Picture board for numbers and quantities"
+   ],
+   [
+    "grammar-board-s6.svg",
+    "Picture board for the grammar meaning"
+   ]
+  ]
+ },
+ {
+  "sid": "A1.1-S7",
+  "slug": "lesson-s7",
+  "file": "LESSON_RECORD_S7_v1.json",
+  "boards": [
+   [
+    "clock-board.svg",
+    "Picture board for the week and clock times"
+   ],
+   [
+    "grammar-board-s7.svg",
+    "Picture board for the grammar meaning"
+   ]
+  ]
+ },
+ {
+  "sid": "A1.1-S8",
+  "slug": "lesson-s8",
+  "file": "LESSON_RECORD_S8_v2.json",
+  "boards": [
+   [
+    "workstudy-board.svg",
+    "Picture board for work and study"
+   ],
+   [
+    "grammar-board-s8.svg",
+    "Picture board for the grammar meaning"
+   ]
+  ]
+ },
+ {
+  "sid": "A1.1-S08",
+  "slug": "lesson-s08",
+  "file": "LESSON_RECORD_S08_v1.json",
+  "boards": [
+   [
+    "help-board.svg",
+    "Picture board for asking for help"
+   ],
+   [
+    "grammar-board-s08.svg",
+    "Picture board for the grammar meaning"
+   ]
+  ]
+ },
+ {
+  "sid": "A1.1-S09",
+  "slug": "lesson-s09",
+  "file": "LESSON_RECORD_S09_v1.json",
+  "boards": [
+   [
+    "group-board.svg",
+    "Picture board for a new group notice"
+   ],
+   [
+    "grammar-board-s09.svg",
+    "Picture board for the grammar meaning"
+   ]
+  ]
+ }
+]

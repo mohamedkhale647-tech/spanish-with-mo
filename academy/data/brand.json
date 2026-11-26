@@ -1,0 +1,40 @@
+{
+ "identity": {
+  "name": "Spanish with Mo",
+  "descriptor": "Spanish Language & Career Readiness Academy",
+  "tagline": "Learn Spanish. Build Your Future."
+ },
+ "colors_status": "OWNER_STATED (owner WhatsApp 25 Nov 2026 11:48): approved palette",
+ "tokens": {
+  "navy": "#173B63",
+  "sky": "#55A6CF",
+  "amber": "#E8A04A",
+  "cloud": "#F5F7FA",
+  "sage": "#E7F1EC",
+  "white": "#FFFFFF"
+ },
+ "logo": {
+  "status": "UNCONFIRMED",
+  "note": "Replaceable draft built from the owner's concept (minimal globe with speech bubble, navy and orange). Final artwork not verified as available; the owner has not reviewed this draft.",
+  "file": "logo-draft.svg"
+ },
+ "promises": {
+  "status": "OWNER_STATED exact wording (owner WhatsApp 25 Nov 2026 11:48); preserved verbatim, never rewritten, shortened or merged",
+  "A": "عايز تتعلم إسباني؟ هنعلّمك من الصفر لحد الإتقان والتواصل بثقة",
+  "B": "عايز تستخدم الإسباني عشان تلاقي شغل؟ هنساعدك تبني اللغة والمهارات والاستعداد المهني خطوة بخطوة"
+ },
+ "mkt44_v2": "UNCONFIRMED, not used",
+ "derived_tints": {
+  "line": "color-mix(in srgb, navy 20%, white) used for table/card borders only",
+  "muted": "same as navy (no separate color)"
+ },
+ "prices": {
+  "status": "OWNER_STATED (owner WhatsApp 26 Nov 2026 00:02, wamid.HBgMMjAxMDkzNDg2MzkxFQIAEhggQUM5OTI5MzVFMjE5NDZFMzM1RDcyRDA2RkRENDJBMTIA)",
+  "A1": 900,
+  "A2": 1000,
+  "B1": 1200,
+  "B2": null,
+  "max_group": 6,
+  "scope_note": "coverage of each price (whole level vs one 10-session course) not stated; no discount or installment terms supplied"
+ }
+}

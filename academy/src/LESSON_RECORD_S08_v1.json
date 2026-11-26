@@ -1,0 +1,232 @@
+{
+  "lesson_id": "A11-NECESITO-AYUDA-CANDIDATE",
+  "version": "1.0",
+  "canonical_session_id_candidate": "A1.1-S08",
+  "canonical_mapping_status": "PROPOSED_UNCONFIRMED; EXISTING_OUTLINE_CONTINUED",
+  "level": "A1",
+  "sublevel": "A1.1",
+  "proposed_unit": "A1.1 / Unit 5, PROPOSED",
+  "title": "Necesito ayuda",
+  "status": "SELF-REVIEWED",
+  "workflow_statuses": {
+    "DRAFT": true,
+    "CONTENT COMPLETE": true,
+    "SELF-REVIEWED": true,
+    "ACADEMICALLY REVIEWED": false,
+    "APPROVED": false
+  },
+  "approval_status": "DRAFT_NOT_APPROVED",
+  "visibility": "STUDENT_CANDIDATE_NOT_RELEASED",
+  "source": {
+    "type": "ORIGINAL_LESSON_FROM_EXISTING_OUTLINE",
+    "baseline": "Resetv1.1 proposed A1.1-S08; no new topic allocation",
+    "rights": "Original prose, exercise design, private script and schematic illustrations. No reused external photo/video."
+  },
+  "review": {
+    "author_backward_review": "COMPLETE_WITH_RECORDED_LIMITS",
+    "exercise_key_check": "See actual private ledger",
+    "independent_academic_review": "NOT_COMPLETED",
+    "owner_approval": "NOT_GIVEN",
+    "classroom_trial": "NOT_COMPLETED",
+    "platform_test": "NOT_PERFORMED"
+  },
+  "delivery": {
+    "listening": "LIVE_TEACHER_READ_PRIVATE_SCRIPT",
+    "audio_recording": "NOT_PRODUCED",
+    "video": "NOT_PRODUCED",
+    "clip_lab": "NO_CHECKED_RESOURCE; PENDING"
+  },
+  "stages": [
+    {
+      "stage": "CONTEXT",
+      "content_markdown": "Look at the original help board: a learner hears a room/time instruction, asks for repair, and records two separate fields. The model gives room3 and09:30, not a real destination.\n\n1. Point to the room field and the time field.\n2. Can repeating sí show which room you understood?\n3. Which is safer: guess a missing number or ask for it again?\n\n## Story: ask, listen, check\nClose the story for the first teacher reading. Listen for the problem: an unclear instruction or a job question? Then read.\n\n**Julia:** La clase es en la sala tres a las nueve y media de la mañana.\n\n**Adrián:** Perdona. No entiendo. Más despacio, por favor.\n\n**Julia:** La clase es en la sala tres. A las nueve y media de la mañana.\n\n**Adrián:** ¿En la sala dos?\n\n**Julia:** No, en la sala tres.\n\n**Adrián:** Sala tres, a las nueve y media de la mañana. Gracias.\n\n**Julia:** De nada.\n\nThe first room guess is not the final answer. The speaker changes speed and separates the room from the time, not the actual instruction. Asking is useful even when you understood one field already. This is classroom practice, not an emergency response or a real instruction to go somewhere."
+    },
+    {
+      "stage": "NOTICE",
+      "content_markdown": "Read the story again.\n\n1. Underline a phrase that says understanding is missing.\n2. Find the request about speed.\n3. Find Adrián's room check and Julia's correction.\n4. Compare the room number with the clock time. Are they the same kind of information?\n5. What two fields does Adrián finally repeat?\n6. Does the text give the class end time or a building address?"
+    },
+    {
+      "stage": "UNDERSTAND",
+      "content_markdown": "## Vocabulary and examples\nThe original board illustrates the clarification sequence, not every possible meaning of a word. Use the Spanish sentence and Arabic meaning together.\n\n| Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| ayuda | مساعدة | Necesito ayuda. | أحتاج إلى مساعدة. |\n| necesito | أحتاج | Necesito un lápiz. | أحتاج إلى قلم رصاص. |\n| no entiendo | لا أفهم | No entiendo la hora. | لا أفهم الساعة المقصودة. |\n| más despacio | أبطأ / ببطء أكثر | Más despacio, por favor. | ببطء أكثر من فضلك. |\n| repetir | يعيد القول هنا | ¿Puedes repetir, por favor? | هل يمكنك الإعادة من فضلك؟ |\n| otra vez | مرة أخرى | Otra vez, por favor. | مرة أخرى من فضلك. |\n| una sala | غرفة / قاعة بحسب السياق | La clase es en la sala tres. | الحصة في القاعة رقم ثلاثة. |\n| una palabra | كلمة | No entiendo esta palabra. | لا أفهم هذه الكلمة. |\n| una instrucción | تعليمة / إرشاد | No entiendo la instrucción. | لا أفهم التعليمة. |\n| la hora | الساعة / الموعد هنا | Necesito confirmar la hora. | أحتاج إلى تأكيد الساعة. |\n| perdona | عفوًا / لو سمحت للمخاطب هنا | Perdona, no entiendo. | عفوًا، لا أفهم. |\n| gracias | شكرًا | Gracias por la ayuda. | شكرًا على المساعدة. |\n\n**Esta palabra** means this word, retrieving the demonstrative pattern. **Confirmar** means confirm, retrieved from the time lesson; **Gracias por la ayuda** is a useful whole thanks phrase, not a new preposition-paradigm test. Do not translate every word into an identical Arabic word in every setting.\n\n## A. Name a need, not a person to blame\n**Necesito ayuda** says a help need. **Necesito un lápiz** says a material need. Examples: **Necesito una hoja** (أحتاج إلى ورقة); **Necesito un cuaderno** (أحتاج إلى دفتر). Use the taught noun/article reference rather than guessing a new noun's gender. **Ayuda** in this general help request is normally used without un/una: **Necesito ayuda**. That does not mean the word can never have an article in another context.\n\nRetrieve **necesito / necesitas**: **¿Qué necesitas? Necesito ayuda.** Meaning: ماذا تحتاج؟ أحتاج إلى مساعدة. The full present necesitar reference from En clase remains support, not a new six-person test. A need is not an accusation: avoid changing No entiendo into a judgment about the other person's ability.\n\n## B. Missing understanding and missing sound\n**No entiendo** = I do not understand. The negative **no** comes before **entiendo**. The useful action label is **entender**, but the I-form is **entiendo**, not *entendo*. This verb is not the regular trabajo/trabajas pattern. Learn the core chunk first. Example: **No entiendo la instrucción** (لا أفهم التعليمة).\n\n**No entiendo la hora** identifies the uncertain field; **No entiendo esta palabra** identifies the word. You can ask even if you understand the rest. **No entiendo** does not mean you are refusing, disagreeing, cannot learn, or do not hear any sound. If the audio itself is missing, tell the teacher in an accessible way and request another presentation; do not invent answers to hide the problem.\n\nSmall recognition reference, not an expanded grammar test:\n\n| Person | Form in context | Arabic meaning |\n|---|---|---|\n| yo | No entiendo. | أنا لا أفهم. |\n| tú | ¿Entiendes? | هل تفهم؟ |\n| usted | ¿Entiende? | هل تفهم؟ بصيغة مخاطبة رسمية |\n\nThe first two forms contain **ie**; this does not make every e in every verb change to ie. Usted has a different address role even though its verb ending resembles él/ella. We do not test a full entender paradigm here.\n\n## C. Repeat, slow down, or check one field\n**¿Puedes repetir, por favor?** requests repetition. Treat **puedes repetir** as a useful request frame: finite puedes + unchanged action label repetir. Do not say *puedes repites*. Example: **No entiendo. ¿Puedes repetir, por favor?** (لا أفهم. هل يمكنك الإعادة من فضلك؟). You do not need a full poder/repetir conjugation test to use the request.\n\n**Otra vez, por favor** is a shorter repeat request. **Más despacio, por favor** asks for a slower delivery. These requests are related, not identical. A repeat at the same speed may not solve a speed problem. Example: **La hora, más despacio, por favor** (الساعة، ببطء أكثر من فضلك). **Más** has a written accent in this use; **despacio** is one word.\n\nUse a focused check when only a field is missing:\n- **¿Qué sala?** = أي قاعة؟\n- **¿En la sala tres?** = في القاعة رقم ثلاثة؟\n- **¿A las nueve o a las nueve y media?** = الساعة التاسعة أم التاسعة والنصف؟\n\nA repeated number in a question is a guess to verify, not an established fact. Wait for the actual reply. If it is corrected, change the record. Example: **¿Sala dos? No, sala tres.** Meaning: القاعة رقم اثنين؟ لا، القاعة رقم ثلاثة.\n\n## D. Two fields and a real repair sequence\nFor a class place, **en la sala tres** means in room3. The room number is a label, not a quantity of three rooms. Example: **La clase es en la sala cuatro** (الحصة في القاعة رقم أربعة). **Sala** is feminine: **la sala**. We use sala to avoid introducing aula's special article pattern as a hidden target.\n\nFor the event time, retrieve **a las nueve y media** and **a la una**, not a room phrase. Example: **La clase es en la sala cuatro a la una** (الحصة في القاعة رقم أربعة الساعة الواحدة). One number after sala and one after a la/a las do different jobs.\n\nSequence: indicate the problem → ask for relevant repair → listen to the new turn → check the specific field → record and confirm both fields. More words are not always better: **¿Qué sala?** can be more precise than a long memorized request when the time was clear. Do not keep asking a ritual question while ignoring the answer.\n\nIf the source truly does not supply a field, leave it not stated and ask. A blank is not zero; zero can be an actual label/quantity, not a universal missing-data symbol. No address, time period, class ending or reason should be invented.\n\n## E. Politeness and confirmation\n**Perdona** is a familiar singular attention/apology chunk in the model. **Por favor** makes the request polite, but tone and timing matter too. **Gracias** and **De nada** close the help exchange. You can request clarification without claiming you made a mistake.\n\n**Sí, sala tres** confirms a clear field. If a question has two alternatives, **sí** alone is unclear. Compare **¿Sala dos o sala tres? Sí** with **Sala tres**. Example of a complete record: **Sala tres. A las nueve y media de la mañana.** Meaning: القاعة رقم ثلاثة. الساعة التاسعة والنصف صباحًا. It is a model, not the later private-task answer.\n\n## Arabic-Spanish bridge\n**Necesito ayuda** = أحتاج إلى مساعدة. نستعمل هنا **ayuda** من دون أداة نكرة، لكن مع الشيء المعدود نقول مثلًا **Necesito un lápiz** = أحتاج إلى قلم رصاص. لا نستنتج من ذلك قاعدة لكل استعمال لكلمة ayuda.\n\n**No entiendo** = لا أفهم. الفعل **entiendo** صيغة المتكلم من **entender**، فلا نبنيها بقياس مباشر على trabajo. النفي **no** قبل الفعل: **No entiendo la instrucción** = لا أفهم التعليمة. عدم الفهم ليس اتهامًا للمخاطب أو رفضًا للكلام.\n\n**¿Puedes repetir, por favor?** = هل يمكنك الإعادة من فضلك؟ احفظ **puedes + repetir** كوحدة مفيدة؛ يبقى الفعل الثاني في المصدر. **Otra vez, por favor** = مرة أخرى من فضلك. أما **Más despacio, por favor** = ببطء أكثر من فضلك، فهي طلب لتغيير السرعة، لا مجرد طلب تكرار مطابق.\n\n**En la sala tres** = في القاعة رقم ثلاثة؛ الرقم اسم للقاعة وليس عدد القاعات. **A las nueve y media** = الساعة التاسعة والنصف كموعد. سجّل الحقلين منفصلين. إذا قلت **¿Sala dos?** ثم جاء الرد **No, sala tres** فالمعلومة المؤكدة هي ثلاثة، لا التخمين الأول. لا تملأ معلومة ناقصة بتخمين من الدرس السابق.\n\n## Pronunciation and regional recognition\nModel **en-TIEN-do**, **des-PA-cio**, **re-pe-TIR**, **a-YU-da**. Uppercase syllables here show stress for practice, not normal spelling. Preserve the written accent in **más**. Ask the teacher for a clear natural model; slower speech should not erase word boundaries or become spelling every letter.\n\nPeninsular reference may distinguish /s/ and /θ/ in **despacio**; legitimate Latin American seseo is not an error. No single accent represents every region. **¿Puedes repetir?** is the taught tú form. Recognize **¿Puede repetir, por favor?** with usted and **¿Podés repetir, por favor?** in voseo communities, without requiring three production paradigms. **Perdone** may accompany usted instead of familiar perdona. Relationship/context matters; do not mark a valid polite regional form wrong. Core no entiendo/otra vez/más despacio are useful across regions."
+    },
+    {
+      "stage": "CONNECT",
+      "content_markdown": "Use only the story's room/time for this supported rehearsal. A gives the instruction. B identifies either room or time as unclear and asks a focused question or slower repeat. A repeats the same facts clearly, separating the fields. B records and checks both. Change roles and use one new teacher-supplied room/time from the taught number reference. Do not call it a new unseen assessment if everyone has just read the full model.\n\n| Need | Support |\n|---|---|\n| General help | Necesito ayuda. |\n| Missing understanding | No entiendo. |\n| Repeat | ¿Puedes repetir, por favor? / Otra vez, por favor. |\n| Slower | Más despacio, por favor. |\n| Room check | ¿Qué sala? / ¿En la sala ___? |\n| Time check | ¿A qué hora? / ¿A las ___? |\n| Confirm | Sala ___. A las ___. Gracias. |"
+    },
+    {
+      "stage": "PRACTICE",
+      "content_markdown": "## A. True or false?\nWrite T or F. Correct the wrong part of a false statement.\n\nA1. No entiendo can identify a need for clarification.\n\nA2. Más despacio and otra vez must always request exactly the same change.\n\nA3. In the story, sala dos is the final confirmed room.\n\nA4. The number after sala labels the room in this task.\n\nA5. A polite repeat request authorizes inventing an unheard answer.\n\nA6. Necesito ayuda and Necesito un lápiz describe different kinds of need.\n\n## B. Choose, match and repair\nB1. Complete: No ___. (entiendo / entender) Say I do not understand.\n\nB2. Complete the taught request: ¿Puedes ___, por favor? (repetir / repites)\n\nB3. Complete: ___ despacio, por favor. (Más / Mas)\n\nB4. Correct the neutral negative position: Entiendo no.\n\nB5. Choose for general help: Necesito ayuda / Necesito una lápiz.\n\nB6. Match: a ¿Qué sala?; b ¿A qué hora? Options:1 event time;2 room label.\n\nB7. You understood the room but not the time. Write a short focused question.\n\nB8. Your partner repeats at the same speed, still too fast. Write a useful polite request about speed.\n\nB9. Your partner asks Sala dos o sala cuatro? Choose the clearer reply: Sí / Sala cuatro.\n\nB10. A source gives sala cinco but no ending time. Choose: record 5 and ask about the end / invent an end from another lesson.\n\nB11. Correct only the second verb: ¿Puedes repites, por favor?\n\nB12. Write a complete check for room 6 and time 08:30, morning. Use the number reference and two fields.\n\n## C. Reading: a help exchange in a message\nChoose the gist: clarifying class information or asking about work? Then read.\n\n**Celia:** Necesito ayuda. ¿Qué sala? ¿A qué hora es la clase?\n\n**Hugo:** En la sala cinco, a las diez de la mañana.\n\n**Celia:** ¿En la sala seis?\n\n**Hugo:** No. Sala cinco. A las diez de la mañana.\n\n**Celia:** Sala cinco, a las diez. Gracias.\n\nC1. What help does Celia request? Record the two types of information.\n\nC2. Which room is finally confirmed?\n\nC3. What starting time and period are supplied? Record two fields.\n\nC4. Which room is rejected in the correction?\n\nC5. Write T, F or NS (not stated). a Hugo changes the final room to six. b Celia asks for help. c A building address is given. d An ending time is given.\n\nC6. Write a different polite room or time check for the exchange. Unscored transfer, not one exact answer.\n\n## D. Listening: hear the clarification\nHide reading C and the story. The teacher reads a new private exchange. Keep a blank room/time record and reference if needed, but not the private script. First listen for the gist: a room/time clarification or a work profile? Then listen for details. All supplied times are in the morning.\n\nD1. Which room does the instruction give?\n\nD2. What time is supplied? Include whole or half hour.\n\nD3. Does the listener ask for slower speech?\n\nD4. Which room number does the listener check incorrectly?\n\nD5. Which room is finally confirmed?\n\nD6. Does the final confirmation keep the original time?\n\nAsk for another reading if needed. A rejected guess is not the final room. Do not fill from the visible story or reading because the numbers look familiar."
+    },
+    {
+      "stage": "COMMUNICATE",
+      "content_markdown": "Receive only Role A or Role B. Keep your card hidden. Each has one fictional instruction to give and a different instruction to obtain. Neither may show the written instruction as a shortcut. This is not a real building direction or booking.\n\nAsk for the missing room and time. Your partner gives their own card's facts. If either field is unclear, request a relevant repetition, slower delivery or focused check. Record the reply and read both fields back. The partner confirms or corrects actual facts. Then switch giver/receiver so both ask and answer. Do not add a false room merely to force a correction; an accurate focused check is enough. The outcome is an accurate two-field record after a real clarification opportunity, not a memorized performance of no entiendo.\n\n## Writing: a checked instruction note\nWrite two or three short lines for the fictional instruction you obtained. Identify the room and time with the morning period. Add a polite check or thanks. Compare with your partner's actual instruction, then revise a real mismatch or unclear phrase. If accurate, make the two fields clearer without inventing an end, address, price or recurring schedule. Do not copy the opening story."
+    },
+    {
+      "stage": "REVIEW",
+      "content_markdown": "Close the bank briefly. Retrieve one general help phrase, one repeat request and one speed request. Reopen and check. Ask a focused question for a room or time and give an accurate short confirmation. Can you tell an initial guess from a corrected fact? Which help made the instruction clearer?\n\nNext class, try one new fictional instruction and compare independent versus supported performance. A repeat request is not automatic failure. A correct guess without listening is not evidence of understanding. No automatic CEFR level, real schedule or emergency competence is claimed. Separate homework is included; no learner answer key or recording is required."
+    }
+  ],
+  "elements": [
+    {
+      "number": 1,
+      "name": "title",
+      "stage": "CONTEXT",
+      "content_markdown": "Necesito ayuda",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 2,
+      "name": "cefr_level",
+      "stage": "CONTEXT",
+      "content_markdown": "A1/A1.1 provisional task placement; supported clarification of fictional room/time instruction, not a CEFR award.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 3,
+      "name": "learning_objectives",
+      "stage": "CONTEXT",
+      "content_markdown": "# Necesito ayuda\nSpanish with Mo | A1/A1.1 | existing candidate A1.1-S08 | v1.0\nCONTENT COMPLETE · SELF-REVIEWED · DRAFT_NOT_APPROVED\nExisting allocation PROPOSED. S08 is distinct from S8. All class instructions and rooms are fictional practice, not a real building or schedule.\n\n## What you will do\nSay what you need when a classroom instruction is unclear. Ask for repetition or slower speech, check a specific room or time, and record the information actually supplied. Reuse **necesito**, taught classroom objects, numbers and whole/half hours. New core chunks: **No entiendo**, **Más despacio, por favor**, **¿Puedes repetir, por favor?**, **¿Qué sala?**. The goal is a successful clarification, not pretending to understand or memorizing a long verb list.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 4,
+      "name": "context_and_introduction",
+      "stage": "CONTEXT",
+      "content_markdown": "Look at the original help board: a learner hears a room/time instruction, asks for repair, and records two separate fields. The model gives room3 and09:30, not a real destination.\n\n1. Point to the room field and the time field.\n2. Can repeating sí show which room you understood?\n3. Which is safer: guess a missing number or ask for it again?\n\n## Story: ask, listen, check\nClose the story for the first teacher reading. Listen for the problem: an unclear instruction or a job question? Then read.\n\n**Julia:** La clase es en la sala tres a las nueve y media de la mañana.\n\n**Adrián:** Perdona. No entiendo. Más despacio, por favor.\n\n**Julia:** La clase es en la sala tres. A las nueve y media de la mañana.\n\n**Adrián:** ¿En la sala dos?\n\n**Julia:** No, en la sala tres.\n\n**Adrián:** Sala tres, a las nueve y media de la mañana. Gracias.\n\n**Julia:** De nada.\n\nThe first room guess is not the final answer. The speaker changes speed and separates the room from the time, not the actual instruction. Asking is useful even when you understood one field already. This is classroom practice, not an emergency response or a real instruction to go somewhere.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 5,
+      "name": "vocabulary",
+      "stage": "UNDERSTAND",
+      "content_markdown": "## Vocabulary and examples\nThe original board illustrates the clarification sequence, not every possible meaning of a word. Use the Spanish sentence and Arabic meaning together.\n\n| Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| ayuda | مساعدة | Necesito ayuda. | أحتاج إلى مساعدة. |\n| necesito | أحتاج | Necesito un lápiz. | أحتاج إلى قلم رصاص. |\n| no entiendo | لا أفهم | No entiendo la hora. | لا أفهم الساعة المقصودة. |\n| más despacio | أبطأ / ببطء أكثر | Más despacio, por favor. | ببطء أكثر من فضلك. |\n| repetir | يعيد القول هنا | ¿Puedes repetir, por favor? | هل يمكنك الإعادة من فضلك؟ |\n| otra vez | مرة أخرى | Otra vez, por favor. | مرة أخرى من فضلك. |\n| una sala | غرفة / قاعة بحسب السياق | La clase es en la sala tres. | الحصة في القاعة رقم ثلاثة. |\n| una palabra | كلمة | No entiendo esta palabra. | لا أفهم هذه الكلمة. |\n| una instrucción | تعليمة / إرشاد | No entiendo la instrucción. | لا أفهم التعليمة. |\n| la hora | الساعة / الموعد هنا | Necesito confirmar la hora. | أحتاج إلى تأكيد الساعة. |\n| perdona | عفوًا / لو سمحت للمخاطب هنا | Perdona, no entiendo. | عفوًا، لا أفهم. |\n| gracias | شكرًا | Gracias por la ayuda. | شكرًا على المساعدة. |\n\n**Esta palabra** means this word, retrieving the demonstrative pattern. **Confirmar** means confirm, retrieved from the time lesson; **Gracias por la ayuda** is a useful whole thanks phrase, not a new preposition-paradigm test. Do not translate every word into an identical Arabic word in every setting.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 6,
+      "name": "grammar_in_context",
+      "stage": "UNDERSTAND",
+      "content_markdown": "## Vocabulary and examples\nThe original board illustrates the clarification sequence, not every possible meaning of a word. Use the Spanish sentence and Arabic meaning together.\n\n| Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| ayuda | مساعدة | Necesito ayuda. | أحتاج إلى مساعدة. |\n| necesito | أحتاج | Necesito un lápiz. | أحتاج إلى قلم رصاص. |\n| no entiendo | لا أفهم | No entiendo la hora. | لا أفهم الساعة المقصودة. |\n| más despacio | أبطأ / ببطء أكثر | Más despacio, por favor. | ببطء أكثر من فضلك. |\n| repetir | يعيد القول هنا | ¿Puedes repetir, por favor? | هل يمكنك الإعادة من فضلك؟ |\n| otra vez | مرة أخرى | Otra vez, por favor. | مرة أخرى من فضلك. |\n| una sala | غرفة / قاعة بحسب السياق | La clase es en la sala tres. | الحصة في القاعة رقم ثلاثة. |\n| una palabra | كلمة | No entiendo esta palabra. | لا أفهم هذه الكلمة. |\n| una instrucción | تعليمة / إرشاد | No entiendo la instrucción. | لا أفهم التعليمة. |\n| la hora | الساعة / الموعد هنا | Necesito confirmar la hora. | أحتاج إلى تأكيد الساعة. |\n| perdona | عفوًا / لو سمحت للمخاطب هنا | Perdona, no entiendo. | عفوًا، لا أفهم. |\n| gracias | شكرًا | Gracias por la ayuda. | شكرًا على المساعدة. |\n\n**Esta palabra** means this word, retrieving the demonstrative pattern. **Confirmar** means confirm, retrieved from the time lesson; **Gracias por la ayuda** is a useful whole thanks phrase, not a new preposition-paradigm test. Do not translate every word into an identical Arabic word in every setting.\n\n## A. Name a need, not a person to blame\n**Necesito ayuda** says a help need. **Necesito un lápiz** says a material need. Examples: **Necesito una hoja** (أحتاج إلى ورقة); **Necesito un cuaderno** (أحتاج إلى دفتر). Use the taught noun/article reference rather than guessing a new noun's gender. **Ayuda** in this general help request is normally used without un/una: **Necesito ayuda**. That does not mean the word can never have an article in another context.\n\nRetrieve **necesito / necesitas**: **¿Qué necesitas? Necesito ayuda.** Meaning: ماذا تحتاج؟ أحتاج إلى مساعدة. The full present necesitar reference from En clase remains support, not a new six-person test. A need is not an accusation: avoid changing No entiendo into a judgment about the other person's ability.\n\n## B. Missing understanding and missing sound\n**No entiendo** = I do not understand. The negative **no** comes before **entiendo**. The useful action label is **entender**, but the I-form is **entiendo**, not *entendo*. This verb is not the regular trabajo/trabajas pattern. Learn the core chunk first. Example: **No entiendo la instrucción** (لا أفهم التعليمة).\n\n**No entiendo la hora** identifies the uncertain field; **No entiendo esta palabra** identifies the word. You can ask even if you understand the rest. **No entiendo** does not mean you are refusing, disagreeing, cannot learn, or do not hear any sound. If the audio itself is missing, tell the teacher in an accessible way and request another presentation; do not invent answers to hide the problem.\n\nSmall recognition reference, not an expanded grammar test:\n\n| Person | Form in context | Arabic meaning |\n|---|---|---|\n| yo | No entiendo. | أنا لا أفهم. |\n| tú | ¿Entiendes? | هل تفهم؟ |\n| usted | ¿Entiende? | هل تفهم؟ بصيغة مخاطبة رسمية |\n\nThe first two forms contain **ie**; this does not make every e in every verb change to ie. Usted has a different address role even though its verb ending resembles él/ella. We do not test a full entender paradigm here.\n\n## C. Repeat, slow down, or check one field\n**¿Puedes repetir, por favor?** requests repetition. Treat **puedes repetir** as a useful request frame: finite puedes + unchanged action label repetir. Do not say *puedes repites*. Example: **No entiendo. ¿Puedes repetir, por favor?** (لا أفهم. هل يمكنك الإعادة من فضلك؟). You do not need a full poder/repetir conjugation test to use the request.\n\n**Otra vez, por favor** is a shorter repeat request. **Más despacio, por favor** asks for a slower delivery. These requests are related, not identical. A repeat at the same speed may not solve a speed problem. Example: **La hora, más despacio, por favor** (الساعة، ببطء أكثر من فضلك). **Más** has a written accent in this use; **despacio** is one word.\n\nUse a focused check when only a field is missing:\n- **¿Qué sala?** = أي قاعة؟\n- **¿En la sala tres?** = في القاعة رقم ثلاثة؟\n- **¿A las nueve o a las nueve y media?** = الساعة التاسعة أم التاسعة والنصف؟\n\nA repeated number in a question is a guess to verify, not an established fact. Wait for the actual reply. If it is corrected, change the record. Example: **¿Sala dos? No, sala tres.** Meaning: القاعة رقم اثنين؟ لا، القاعة رقم ثلاثة.\n\n## D. Two fields and a real repair sequence\nFor a class place, **en la sala tres** means in room3. The room number is a label, not a quantity of three rooms. Example: **La clase es en la sala cuatro** (الحصة في القاعة رقم أربعة). **Sala** is feminine: **la sala**. We use sala to avoid introducing aula's special article pattern as a hidden target.\n\nFor the event time, retrieve **a las nueve y media** and **a la una**, not a room phrase. Example: **La clase es en la sala cuatro a la una** (الحصة في القاعة رقم أربعة الساعة الواحدة). One number after sala and one after a la/a las do different jobs.\n\nSequence: indicate the problem → ask for relevant repair → listen to the new turn → check the specific field → record and confirm both fields. More words are not always better: **¿Qué sala?** can be more precise than a long memorized request when the time was clear. Do not keep asking a ritual question while ignoring the answer.\n\nIf the source truly does not supply a field, leave it not stated and ask. A blank is not zero; zero can be an actual label/quantity, not a universal missing-data symbol. No address, time period, class ending or reason should be invented.\n\n## E. Politeness and confirmation\n**Perdona** is a familiar singular attention/apology chunk in the model. **Por favor** makes the request polite, but tone and timing matter too. **Gracias** and **De nada** close the help exchange. You can request clarification without claiming you made a mistake.\n\n**Sí, sala tres** confirms a clear field. If a question has two alternatives, **sí** alone is unclear. Compare **¿Sala dos o sala tres? Sí** with **Sala tres**. Example of a complete record: **Sala tres. A las nueve y media de la mañana.** Meaning: القاعة رقم ثلاثة. الساعة التاسعة والنصف صباحًا. It is a model, not the later private-task answer.\n\n## Arabic-Spanish bridge\n**Necesito ayuda** = أحتاج إلى مساعدة. نستعمل هنا **ayuda** من دون أداة نكرة، لكن مع الشيء المعدود نقول مثلًا **Necesito un lápiz** = أحتاج إلى قلم رصاص. لا نستنتج من ذلك قاعدة لكل استعمال لكلمة ayuda.\n\n**No entiendo** = لا أفهم. الفعل **entiendo** صيغة المتكلم من **entender**، فلا نبنيها بقياس مباشر على trabajo. النفي **no** قبل الفعل: **No entiendo la instrucción** = لا أفهم التعليمة. عدم الفهم ليس اتهامًا للمخاطب أو رفضًا للكلام.\n\n**¿Puedes repetir, por favor?** = هل يمكنك الإعادة من فضلك؟ احفظ **puedes + repetir** كوحدة مفيدة؛ يبقى الفعل الثاني في المصدر. **Otra vez, por favor** = مرة أخرى من فضلك. أما **Más despacio, por favor** = ببطء أكثر من فضلك، فهي طلب لتغيير السرعة، لا مجرد طلب تكرار مطابق.\n\n**En la sala tres** = في القاعة رقم ثلاثة؛ الرقم اسم للقاعة وليس عدد القاعات. **A las nueve y media** = الساعة التاسعة والنصف كموعد. سجّل الحقلين منفصلين. إذا قلت **¿Sala dos?** ثم جاء الرد **No, sala tres** فالمعلومة المؤكدة هي ثلاثة، لا التخمين الأول. لا تملأ معلومة ناقصة بتخمين من الدرس السابق.\n\n## Pronunciation and regional recognition\nModel **en-TIEN-do**, **des-PA-cio**, **re-pe-TIR**, **a-YU-da**. Uppercase syllables here show stress for practice, not normal spelling. Preserve the written accent in **más**. Ask the teacher for a clear natural model; slower speech should not erase word boundaries or become spelling every letter.\n\nPeninsular reference may distinguish /s/ and /θ/ in **despacio**; legitimate Latin American seseo is not an error. No single accent represents every region. **¿Puedes repetir?** is the taught tú form. Recognize **¿Puede repetir, por favor?** with usted and **¿Podés repetir, por favor?** in voseo communities, without requiring three production paradigms. **Perdone** may accompany usted instead of familiar perdona. Relationship/context matters; do not mark a valid polite regional form wrong. Core no entiendo/otra vez/más despacio are useful across regions.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 7,
+      "name": "spanish_examples",
+      "stage": "CONTEXT",
+      "content_markdown": "Look at the original help board: a learner hears a room/time instruction, asks for repair, and records two separate fields. The model gives room3 and09:30, not a real destination.\n\n1. Point to the room field and the time field.\n2. Can repeating sí show which room you understood?\n3. Which is safer: guess a missing number or ask for it again?\n\n## Story: ask, listen, check\nClose the story for the first teacher reading. Listen for the problem: an unclear instruction or a job question? Then read.\n\n**Julia:** La clase es en la sala tres a las nueve y media de la mañana.\n\n**Adrián:** Perdona. No entiendo. Más despacio, por favor.\n\n**Julia:** La clase es en la sala tres. A las nueve y media de la mañana.\n\n**Adrián:** ¿En la sala dos?\n\n**Julia:** No, en la sala tres.\n\n**Adrián:** Sala tres, a las nueve y media de la mañana. Gracias.\n\n**Julia:** De nada.\n\nThe first room guess is not the final answer. The speaker changes speed and separates the room from the time, not the actual instruction. Asking is useful even when you understood one field already. This is classroom practice, not an emergency response or a real instruction to go somewhere.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 8,
+      "name": "regional_usage",
+      "stage": "UNDERSTAND",
+      "content_markdown": "Model **en-TIEN-do**, **des-PA-cio**, **re-pe-TIR**, **a-YU-da**. Uppercase syllables here show stress for practice, not normal spelling. Preserve the written accent in **más**. Ask the teacher for a clear natural model; slower speech should not erase word boundaries or become spelling every letter.\n\nPeninsular reference may distinguish /s/ and /θ/ in **despacio**; legitimate Latin American seseo is not an error. No single accent represents every region. **¿Puedes repetir?** is the taught tú form. Recognize **¿Puede repetir, por favor?** with usted and **¿Podés repetir, por favor?** in voseo communities, without requiring three production paradigms. **Perdone** may accompany usted instead of familiar perdona. Relationship/context matters; do not mark a valid polite regional form wrong. Core no entiendo/otra vez/más despacio are useful across regions.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 9,
+      "name": "listening",
+      "stage": "PRACTICE",
+      "content_markdown": "Listening: hear the clarification\nHide reading C and the story. The teacher reads a new private exchange. Keep a blank room/time record and reference if needed, but not the private script. First listen for the gist: a room/time clarification or a work profile? Then listen for details. All supplied times are in the morning.\n\nD1. Which room does the instruction give?\n\nD2. What time is supplied? Include whole or half hour.\n\nD3. Does the listener ask for slower speech?\n\nD4. Which room number does the listener check incorrectly?\n\nD5. Which room is finally confirmed?\n\nD6. Does the final confirmation keep the original time?\n\nAsk for another reading if needed. A rejected guess is not the final room. Do not fill from the visible story or reading because the numbers look familiar.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 10,
+      "name": "reading",
+      "stage": "PRACTICE",
+      "content_markdown": "Reading: a help exchange in a message\nChoose the gist: clarifying class information or asking about work? Then read.\n\n**Celia:** Necesito ayuda. ¿Qué sala? ¿A qué hora es la clase?\n\n**Hugo:** En la sala cinco, a las diez de la mañana.\n\n**Celia:** ¿En la sala seis?\n\n**Hugo:** No. Sala cinco. A las diez de la mañana.\n\n**Celia:** Sala cinco, a las diez. Gracias.\n\nC1. What help does Celia request? Record the two types of information.\n\nC2. Which room is finally confirmed?\n\nC3. What starting time and period are supplied? Record two fields.\n\nC4. Which room is rejected in the correction?\n\nC5. Write T, F or NS (not stated). a Hugo changes the final room to six. b Celia asks for help. c A building address is given. d An ending time is given.\n\nC6. Write a different polite room or time check for the exchange. Unscored transfer, not one exact answer.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 11,
+      "name": "speaking",
+      "stage": "CONNECT",
+      "content_markdown": "Use only the story's room/time for this supported rehearsal. A gives the instruction. B identifies either room or time as unclear and asks a focused question or slower repeat. A repeats the same facts clearly, separating the fields. B records and checks both. Change roles and use one new teacher-supplied room/time from the taught number reference. Do not call it a new unseen assessment if everyone has just read the full model.\n\n| Need | Support |\n|---|---|\n| General help | Necesito ayuda. |\n| Missing understanding | No entiendo. |\n| Repeat | ¿Puedes repetir, por favor? / Otra vez, por favor. |\n| Slower | Más despacio, por favor. |\n| Room check | ¿Qué sala? / ¿En la sala ___? |\n| Time check | ¿A qué hora? / ¿A las ___? |\n| Confirm | Sala ___. A las ___. Gracias. |",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 12,
+      "name": "writing",
+      "stage": "COMMUNICATE",
+      "content_markdown": "a checked instruction note\nWrite two or three short lines for the fictional instruction you obtained. Identify the room and time with the morning period. Add a polite check or thanks. Compare with your partner's actual instruction, then revise a real mismatch or unclear phrase. If accurate, make the two fields clearer without inventing an end, address, price or recurring schedule. Do not copy the opening story.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 13,
+      "name": "interactive_exercises",
+      "stage": "PRACTICE",
+      "content_markdown": "## A. True or false?\nWrite T or F. Correct the wrong part of a false statement.\n\nA1. No entiendo can identify a need for clarification.\n\nA2. Más despacio and otra vez must always request exactly the same change.\n\nA3. In the story, sala dos is the final confirmed room.\n\nA4. The number after sala labels the room in this task.\n\nA5. A polite repeat request authorizes inventing an unheard answer.\n\nA6. Necesito ayuda and Necesito un lápiz describe different kinds of need.\n\n## B. Choose, match and repair\nB1. Complete: No ___. (entiendo / entender) Say I do not understand.\n\nB2. Complete the taught request: ¿Puedes ___, por favor? (repetir / repites)\n\nB3. Complete: ___ despacio, por favor. (Más / Mas)\n\nB4. Correct the neutral negative position: Entiendo no.\n\nB5. Choose for general help: Necesito ayuda / Necesito una lápiz.\n\nB6. Match: a ¿Qué sala?; b ¿A qué hora? Options:1 event time;2 room label.\n\nB7. You understood the room but not the time. Write a short focused question.\n\nB8. Your partner repeats at the same speed, still too fast. Write a useful polite request about speed.\n\nB9. Your partner asks Sala dos o sala cuatro? Choose the clearer reply: Sí / Sala cuatro.\n\nB10. A source gives sala cinco but no ending time. Choose: record 5 and ask about the end / invent an end from another lesson.\n\nB11. Correct only the second verb: ¿Puedes repites, por favor?\n\nB12. Write a complete check for room 6 and time 08:30, morning. Use the number reference and two fields.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 14,
+      "name": "communicative_task",
+      "stage": "COMMUNICATE",
+      "content_markdown": "Receive only Role A or Role B. Keep your card hidden. Each has one fictional instruction to give and a different instruction to obtain. Neither may show the written instruction as a shortcut. This is not a real building direction or booking.\n\nAsk for the missing room and time. Your partner gives their own card's facts. If either field is unclear, request a relevant repetition, slower delivery or focused check. Record the reply and read both fields back. The partner confirms or corrects actual facts. Then switch giver/receiver so both ask and answer. Do not add a false room merely to force a correction; an accurate focused check is enough. The outcome is an accurate two-field record after a real clarification opportunity, not a memorized performance of no entiendo.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 15,
+      "name": "review_retrieval",
+      "stage": "REVIEW",
+      "content_markdown": "Close the bank briefly. Retrieve one general help phrase, one repeat request and one speed request. Reopen and check. Ask a focused question for a room or time and give an accurate short confirmation. Can you tell an initial guess from a corrected fact? Which help made the instruction clearer?\n\nNext class, try one new fictional instruction and compare independent versus supported performance. A repeat request is not automatic failure. A correct guess without listening is not evidence of understanding. No automatic CEFR level, real schedule or emergency competence is claimed. Separate homework is included; no learner answer key or recording is required.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 16,
+      "name": "homework",
+      "stage": "REVIEW",
+      "content_markdown": "# Homework · Necesito ayuda\nA1.1-S08candidate | v1.0 | DRAFT_NOT_APPROVED\nUse fictional classroom instructions, not real private schedules.\n\n1. Close the lesson and retrieve one help, one repeat and one speed request. Reopen after attempting; mark a correction or confirm accuracy.\n2. Make a two-field room/time note using a new number and a whole or half hour from the reference. State morning. Write a focused room question and a focused time question for the note.\n3. Write a four-turn fictional help exchange: instruction, relevant clarification request, unchanged clearer instruction, complete check. Do not make a polite request change the actual facts.\n4. Compare No entiendo and Más despacio, por favor. Briefly explain in English or Spanish which describes a problem and which asks for a speed change. Use Arabic privately if helpful.\n5. Check the note against the fictional source. Revise one real content/clarity issue; do not invent an ending, address or fee. If already correct, improve the two-field layout.\n6. Bring one question and ask for help when needed. No recording, account or real location is required.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original v1.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    }
+  ],
+  "teacher_guidance_status": "Separate authorized teacher material, not included."
+}
