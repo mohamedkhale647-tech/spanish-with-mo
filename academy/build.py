@@ -91,6 +91,7 @@ table{border-collapse:collapse;width:100%;background:var(--white)}th,td{border:1
 .lesson img.pic{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--white)}ul.l{padding-inline-start:22px}footer.site{background:var(--navy);color:var(--white);padding:18px 0;margin-top:30px;font-size:14px}footer a{color:var(--white)}
 select{font:inherit;padding:6px 10px;border-radius:8px;border:2px solid var(--navy);background:var(--white);color:var(--navy)}
 article.lesson,.stage,.pending,.card{overflow-wrap:anywhere;min-width:0}.stage p,.stage li,.stage h3,.stage h4{overflow-wrap:anywhere}article.lesson{max-width:100%}@media(max-width:640px){body{font-size:16px}.hero h1{font-size:1.7rem}nav.main{margin-inline-start:0;width:100%}.bar{gap:8px}.langs{margin-inline-start:auto}th,td{padding:6px}}
+.hero2{background:var(--white);border-bottom:1px solid var(--line);padding:56px 0 40px;text-align:center}.hero2 .pill{display:inline-block;background:var(--sage);border:1px solid var(--sky);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;letter-spacing:.04em}.hero2 h1{font-size:3rem;line-height:1.15;margin:16px 0 8px}.hero2 h1 em{font-style:normal;color:var(--amber)}.hero2 .sub{max-width:640px;margin:0 auto 18px;font-size:1.1rem}.hero2 .btn{margin:6px 6px 0}.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;margin:32px 0 0;padding:0;list-style:none}.facts li{min-width:120px}.facts b{display:block;font-size:1.6rem}.facts span{font-size:13px;text-transform:uppercase;letter-spacing:.05em}@media(max-width:640px){.hero2{padding:36px 0 28px}.hero2 h1{font-size:2rem}.facts{gap:14px 24px}}
 """
         for k,v in T.items():c=c.replace('@%s@'%k,v)
         return c
@@ -116,7 +117,11 @@ article.lesson,.stage,.pending,.card{overflow-wrap:anywhere;min-width:0}.stage p
 <section class="blk" id="features"><h2>%s</h2><ul class="l">%s</ul><p class="pending">%s</p></section>
 <section class="blk" id="faq"><h2>%s</h2>%s</section>
 <section class="blk" id="cta"><h2>%s</h2><p>%s</p><a class="btn" href="course-a11.html">%s</a> <a class="btn alt" href="lesson.html">%s</a></section>"""%(T("founder_title"),T("founder_text"),T("founder_pending"),T("pathways_title"),T("pathways_sub"),T("nav_courses"),T("pricing_title"),T("pricing_sub"),T("price_label"),cells,T("price_rules"),T("pf_title"),pf,T("pf_not"),T("faq_title"),faq,T("cta_title"),T("cta_note"),T("a11_title"),T("see_sample"))
-        return s.index_core(L)+ex
+        return s.hero2(L)+s.index_core(L).split("</section>",1)[1]+ex
+    def hero2(s,L):
+        T=lambda k:esc(s.t(k,L));n=s.brand["identity"]["name"].rsplit(" ",1)
+        facts="".join("<li><b>%s</b><span>%s</span></li>"%(v,T(k)) for v,k in (("Zoom","fact1_l"),("6","fact2_l"),("A1 - B2","fact3_l")))
+        return '<section class="hero2"><div class="wrap"><span class="pill">%s</span><h1>%s <em>%s</em></h1><p class="sub">%s</p><a class="btn alt" href="courses.html">%s</a><a class="btn" href="lesson.html">%s</a><ul class="facts">%s</ul></div></section>'%(T("hero_pill"),esc(n[0]),esc(n[1]),T("hero_sub"),T("nav_courses"),T("see_sample"),facts)
     def index_core(s,L):
         T=lambda k:esc(s.t(k,L));P=s.brand["promises"];I=s.brand["identity"]
         st="".join("<li>%s</li>"%T("stage_"+x) for x in STAGES)
