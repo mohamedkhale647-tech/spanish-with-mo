@@ -187,11 +187,10 @@ article.lesson,.stage,.pending,.card{overflow-wrap:anywhere;min-width:0}.stage p
             os.makedirs(out+"/"+L)
             pages={"index":("Home",s.index),"learn":("Learn Spanish",s.learn),"career":("Build Your Career",s.career),"courses":("Courses",s.courses),"course-a11":("A1.1",s.course_a11),"lesson":(s.lesson["title"],s.lesson),"library":("Library",s.library),"videos":("Video",s.videos)}
             for e in s.extra:pages[e["slug"]]=(e["rec"]["title"],None)
-            ab=s.ab_recs()
-            if ab:
-                open("%s/%s/lessons.html"%(out,L),"w",encoding="utf-8").write(s.page(L,"lessons",s.t("lab_title",L),s.ab_index(L),"lessons"))
-                for i,r in enumerate(ab):
-                    open("%s/%s/l-%s.html"%(out,L,r["session_id"]),"w",encoding="utf-8").write(s.page(L,"l-"+r["session_id"],r["title"],s.ab_lesson(L,r,ab[i-1]["session_id"] if i else None,ab[i+1]["session_id"] if i+1<len(ab) else None),"lessons"))
+            import pilot
+            pr=json.load(open(os.path.join(s.src,"pilot","A2.2-S1.json"),encoding="utf-8"))
+            if L=="es":open("%s/es/lessons.html"%out,"w",encoding="utf-8").write(s.page(L,"lessons","Lección piloto "+pr["session_id"],pilot.render(pr),"lessons"))
+            else:open("%s/%s/lessons.html"%(out,L),"w",encoding="utf-8").write(s.page(L,"lessons",s.t("nav_lessons",L),'<section class="blk"><h1>%s</h1><p><a class="btn" href="../es/lessons.html">%s</a></p></section>'%(esc(s.t("nav_lessons",L)),esc(s.t("pilot_link",L))),"lessons"))
             for k,(ti,fn) in pages.items():
                 ex={e["slug"]:e for e in s.extra}.get(k);body=s.lesson_body(L) if k=="lesson" else (Site.lesson(s,L,ex["rec"],[tuple(x) for x in ex["boards"]],"lesson_s2_note") if ex else fn(L))
                 cur=({"course-a11":"courses","lesson":"courses"}.get(k) or ("courses" if k.startswith("lesson-s") else k))

@@ -1,14 +1,14 @@
 # AGENT DRAFT. Local preview + screenshots. Synthetic DB in /tmp, never the real DB. No real data.
 import os,sys,json,time,subprocess,tempfile,urllib.request,http.cookiejar
 from playwright.sync_api import sync_playwright
-H="/downloads/site/platform";OUT="/downloads/proof/preview";tmp=tempfile.mkdtemp()
+H=os.path.join(os.path.dirname(os.path.abspath(__file__)),"platform");OUT=os.path.join(tempfile.gettempdir(),"swm-preview-shots");os.makedirs(OUT,exist_ok=True);tmp=tempfile.mkdtemp()
 PORT=8831;WPORT=8832
 env=dict(os.environ,SWM_DB=tmp+"/p.db",SWM_STORE=tmp+"/store",SWM_PORT=str(PORT))
 PW={"owner":"Own3r-demo-pass-1","teach1":"Teach1-demo-pass-1","stud1":"Stud1-demo-pass-1"}
 for u,r in (("owner","owner"),("teach1","teacher"),("stud1","student")):
     assert subprocess.run([sys.executable,H+"/swm_platform.py","create-user",u,"Demo "+u,r],env=dict(env,SWM_NEW_PASSWORD=PW[u]),capture_output=True).returncode==0
 srv=subprocess.Popen([sys.executable,H+"/swm_platform.py"],env=env)
-web=subprocess.Popen([sys.executable,"-m","http.server",str(WPORT),"--bind","127.0.0.1","--directory","/downloads/site/academy/dist"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+web=subprocess.Popen([sys.executable,"-m","http.server",str(WPORT),"--bind","127.0.0.1","--directory",os.path.join(os.path.dirname(os.path.abspath(__file__)),"academy","dist")],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 time.sleep(1.5)
 def cl(u):
     j=http.cookiejar.CookieJar();o=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(j))

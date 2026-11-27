@@ -35,9 +35,9 @@
   "es": "Idioma"
  },
  "banner": {
-  "ar": "نسخة تجريبية محلية: مسودة، غير منشورة، لا بيانات حقيقية.",
-  "en": "Local draft preview: not published, no real data.",
-  "es": "Vista previa local: borrador, no publicada, sin datos reales."
+  "ar": "نسخة معاينة تجريبية: مسودة غير نهائية، غير مفهرسة، لا بيانات حقيقية.",
+  "en": "Staging preview: draft, not final, hidden from search engines, no real data.",
+  "es": "Vista previa de prueba: borrador no final, oculta a buscadores, sin datos reales."
  },
  "brand_pending": {
   "ar": "الشعار مسودة غير مؤكدة. الألوان والعبارتان معتمدتان من المالك. المحتوى مسودة ولم تتم مراجعته أكاديميًا.",
@@ -575,9 +575,9 @@
   "es": "La inscripción real se hace dentro de la plataforma cuando el propietario abre tu cuenta."
  },
  "nav_lessons": {
-  "ar": "دروس A2 وB1",
-  "en": "A2 and B1 lessons",
-  "es": "Lecciones A2 y B1"
+  "ar": "درس تجريبي (إسبانية)",
+  "en": "Pilot lesson (Spanish)",
+  "es": "Lección piloto"
  },
  "lab_title": {
   "ar": "دروس A2 وB1 (مسودات)",
@@ -693,5 +693,10 @@
   "ar": "الواجب",
   "en": "Homework",
   "es": "Tarea"
+ },
+ "pilot_link": {
+  "ar": "افتح الدرس التجريبي A2.2-S1 (واجهة بالإسبانية فقط، مسودة)",
+  "en": "Open pilot lesson A2.2-S1 (Spanish-only interface, draft)",
+  "es": "Abrir la lección piloto"
  }
 }
