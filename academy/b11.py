@@ -14,7 +14,9 @@ def inp(i,kind,**k):
     if kind=="text":return '<div class="task" data-id="%s"><p class="tq"><span class="tid">%s</span> %s</p><textarea rows="%d" name="%s" aria-label="Tu respuesta" spellcheck="false"></textarea></div>'%(i,i,esc(k["q"]),k.get("r",3),i)
 def sec(n,title,mins,body):return '<section class="step" id="s%s"><h2>%s. %s</h2><p class="sup">Tiempo aproximado: %s</p>%s</section>'%(n,n,esc(title),mins,body)
 def vcard(v,pre,gist,det,mine,speak,transfer):
-    return '<div class="story vc" id="%s"><h3>%s</h3><p><strong>Canal:</strong> %s · <strong>Tipo:</strong> %s · <strong>Duración:</strong> %s</p><p><a class="btn" href="%s" target="_blank" rel="noopener">Abrir en YouTube</a> <span class="sup">(enlace original; no hay reproductor incrustado)</span></p><p class="pending">Subtítulos: sin verificar. Variedad de español: sin verificar. El contenido del vídeo lo revisa el profesor en clase.</p>%s</div>'%(v["id"],esc(v["t"]),v["ch"],v["ty"],v["mins"],v["u"],"".join(inp(v["id"]+x,"text",q=q,r=2) for x,q in [("a",pre),("b",gist),("c",det),("d",mine),("e",speak),("f",transfer)]))
+    vid=v["u"].split("=")[1]
+    body="".join(inp(v["id"]+x,"text",q=q,r=2) for x,q in [("a",pre),("b",gist),("c",det),("d",mine),("e",speak),("f",transfer)])
+    return ('<div class="story vc" id="%s"><a href="%s" target="_blank" rel="noopener"><img class="th" loading="lazy" width="320" height="180" src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="Miniatura del vídeo: %s"></a><h3>%s</h3><p><strong>Canal:</strong> %s · <strong>Tipo:</strong> %s · <strong>Duración:</strong> %s</p><p><a class="btn" href="%s" target="_blank" rel="noopener">Abrir en YouTube</a> <span class="sup">(enlace original; no hay reproductor incrustado)</span></p><p class="pending">Subtítulos: sin verificar. Variedad de español: sin verificar. El contenido del vídeo lo revisa el profesor en clase.</p>%s</div>'%(v["id"],v["u"],vid,esc(v["t"]),esc(v["t"]),v["ch"],v["ty"],v["mins"],v["u"],body))
 def learner(cfg):
     b=""
     b+=sec("A","Resumen de la sesión","2 min","<p><strong>Decisiones, oportunidades y arrepentimientos: ¿Qué harías? ¿Qué habría pasado?</strong></p><p>Hoy vas a: hablar de situaciones hipotéticas, decir qué harías, dar consejos, hablar de una oportunidad perdida y tomar una decisión en grupo.</p>")
@@ -38,10 +40,14 @@ def learner(cfg):
     z=cfg.get("zoom_url","").strip();d=(cfg.get("session_date","")+" "+cfg.get("session_time","")).strip()
     zb='<a class="btn" href="%s" target="_blank" rel="noopener">Entrar a Zoom</a>'%esc(z) if z.startswith("https://") else '<span class="pending">El enlace de Zoom estará disponible próximamente.</span>'
     top='<section class="blk pil lesson" id="b11"><h1>B1.1 · Sesión 1</h1><p><span class="badge">B1.1</span> <span class="badge s">Borrador: sin revisión académica</span></p><p>Fecha y hora: %s</p><p>%s</p><p class="pending">Tus respuestas se guardan solo en este dispositivo. No hay corrección automática: tu profesor las revisa. No escribas datos privados.</p><div class="sticky"><div class="bar"><i></i></div><p>Respondidas: <strong id="pn"></strong> · <span id="sv" aria-live="polite"></span></p></div>'%(esc(d) if d else "Por confirmar",zb)
-    end='<p><button type="button" id="dl">Descargar mis respuestas (.txt)</button><button type="button" id="clr">Borrar mis respuestas</button></p></section>'
+    end='<p><button type="button" id="dl">Descargar mis respuestas (.txt)</button><button type="button" id="clr">Borrar mis respuestas</button></p>'
     names=re.findall(r'<section class="step" id="s(\w)"><h2>\d?\.?\s*([^<]*)</h2>',b)
     nav='<nav class="sb" aria-label="Secciones"><p class="sbt">B1.1 · Sesión 1</p>'+"".join('<a href="#s%s">%s</a>'%(k,esc(re.sub(r"^\w\.\s*","",t))) for k,t in names)+'</nav>'
-    return PCSS+top+'<div class="lay">'+nav+'<div class="main">'+b+end+'</div></div>'+PJS
+    hero='<div class="hb"><p class="chip">B1.1 · Sesión 1</p><h1>Decisiones, oportunidades y arrepentimientos</h1><p class="sub">¿Qué harías? ¿Qué habría pasado?</p><p class="chips"><span>120 min</span><span>4 vídeos</span><span>Conversación</span><span>Actividades</span></p></div>'
+    tabs='<div class="tabs" role="navigation" aria-label="Partes de la sesión"><a href="#sA">Aprende</a><a href="#sF">Practica</a><a href="#sG">Habla</a><a href="#sK">Tarea final</a><a href="#sL">Evalúa</a></div>'
+    zc='<a class="btn" href="%s" target="_blank" rel="noopener">Unirse a la clase</a>'%esc(z) if z.startswith("https://") else '<span class="sup">El enlace de Zoom estará disponible próximamente.</span>'
+    aside='<aside class="rp"><div class="pc"><p class="pt">Tu progreso</p><div class="ring" id="ring"><span id="rg">0%</span></div><ul class="ck"><li id="k1">La situación</li><li id="k2">Vídeos</li><li id="k3">Práctica</li><li id="k4">Evaluación</li></ul></div><div class="pc"><p class="pt">Guía del profesor</p><p class="sup">Es un archivo privado del profesor. No está publicado en esta página.</p></div><div class="pc"><p class="pt">Zoom de la clase</p>'+zc+'</div></aside>'
+    return PCSS+top.replace('<h1>B1.1 · Sesión 1</h1>',hero+tabs,1)+'<div class="lay">'+nav+'<div class="main">'+b+end+'</div>'+aside+'</div></section>'+PJS
 PCSS="""<style>
 .pil .step,.pil .story{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
 .pil .task{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
@@ -60,6 +66,16 @@ PCSS="""<style>
 .pil .step>h2{border-inline-start:6px solid #e8702a;padding-inline-start:10px;color:#14284b}
 .pil .btn{background:#e8702a;color:#fff;border-color:#e8702a}.pil .bar i{background:#e8702a}
 @media(max-width:800px){.pil .lay{grid-template-columns:1fr}.pil .sb{position:static;display:flex;gap:6px;overflow-x:auto;max-height:none}.pil .sb a{white-space:nowrap}.pil .sbt{display:none}}
+
+.pil .hb{background:linear-gradient(120deg,#0b2447,#13376b);color:#fff;border-radius:14px;padding:22px 24px;margin:6px 0 10px}.pil .hb h1{color:#fff;margin:6px 0;font-size:clamp(1.5rem,3.4vw,2.3rem)}.pil .hb .sub{color:#f6a56b;margin:0 0 10px;font-weight:700}
+.pil .chip{display:inline-block;background:#fff;color:#14284b;border-radius:8px;padding:2px 10px;font-weight:700;margin:0}.pil .chips span{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;margin:0 8px 6px 0;font-size:.9rem}
+.pil .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pil .tabs a{padding:10px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:#14284b;font-weight:700;background:#fff;min-height:44px}.pil .tabs a:hover{border-color:#e8702a}
+.pil .th{width:100%;max-width:320px;height:auto;border-radius:10px;display:block;margin-bottom:8px;background:#14284b}
+.pil .rp{position:sticky;top:8px}.pil .pc{background:#fff4ec;border:1px solid #f3c9a8;border-radius:12px;padding:14px;margin-bottom:12px}.pil .pt{font-weight:800;color:#14284b;margin:0 0 8px}
+.pil .ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(#e8702a 0%,#e5e9f2 0);display:grid;place-items:center;margin:4px auto 10px}.pil .ring span{background:#fff4ec;border-radius:50%;width:70px;height:70px;display:grid;place-items:center;font-weight:800;color:#14284b}
+.pil .ck{list-style:none;margin:0;padding:0}.pil .ck li::before{content:"○ ";color:#9aa6bf}.pil .ck li.ok::before{content:"● ";color:#e8702a}
+@media(min-width:1180px){.pil .lay{grid-template-columns:220px 1fr 250px}}
+@media(max-width:1179px){.pil .rp{position:static;order:-1}}
 </style>"""
 PJS="""<script>(function(){var K="swm_b11_S1_v1",D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 var root=document.querySelector("#b11"),ts=[].slice.call(root.querySelectorAll(".task")),msg=root.querySelector("#sv");
@@ -70,7 +86,10 @@ ts.forEach(function(t){var v=D[t.dataset.id];if(v!=null){var a=t.querySelector("
  t.addEventListener("input",h);t.addEventListener("change",h)});
 root.querySelector("#clr").addEventListener("click",function(){if(confirm("¿Borrar todas tus respuestas de este dispositivo?")){try{localStorage.removeItem(K)}catch(e){}location.reload()}});
 root.querySelector("#dl").addEventListener("click",function(){var s="Mis respuestas: B1.1 Sesión 1 (borrador)\\n\\n";ts.forEach(function(t){var v=D[t.dataset.id];if(v!=null)s+=t.dataset.id+": "+v+"\\n\\n"});var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/plain;charset=utf-8"}));a.download="mis-respuestas-B1.1-S1.txt";document.body.appendChild(a);a.click();a.remove()});
-bar()})()</script>"""
+function grp(){var G={k1:["C","B"],k2:["v1","v2","v3","v4"],k3:["F","J"],k4:["L"]},tot=0,n=0;ts.forEach(function(t){tot++;if(D[t.dataset.id]!=null)n++});
+ var p=Math.round(100*n/tot);root.querySelector("#rg").textContent=p+"%";root.querySelector("#ring").style.background="conic-gradient(#e8702a "+p+"%,#e5e9f2 0)";
+ for(var k in G){var a=0,b=0;ts.forEach(function(t){var id=t.dataset.id;if(G[k].some(function(x){return id.indexOf(x)==0})){b++;if(D[id]!=null)a++}});var li=root.querySelector("#"+k);li.className=(b&&a==b)?"ok":""}}
+var _b=bar;bar=function(){_b();grp()};bar()})()</script>"""
 TIMELINE=[("00:00","00:10","Recuperación y activación"),("00:10","00:22","Contexto e historia"),("00:22","00:35","Observación y descubrimiento guiado"),("00:35","00:45","Práctica controlada"),("00:45","01:00","Vídeo Easy Spanish (lotería)"),("01:00","01:05","Minería de expresiones"),("01:05","01:10","Descanso"),("01:10","01:22","Contexto del arrepentimiento"),("01:22","01:34","Vídeo de arrepentimientos"),("01:34","01:45","Apoyo gramatical y práctica guiada"),("01:45","01:56","Tarea comunicativa principal"),("01:56","02:00","Ticket de salida y evaluación")]
 GUIDE={
 "00:00":("Reactivar conocimientos previos sin explicar gramática.","Mostrar tres imágenes: decisión, oferta de trabajo, viaje (el profesor las prepara).","Bienvenidos. ¿Has tenido que tomar una decisión importante? ¿Alguna vez has rechazado una oportunidad? ¿Qué pasó?","Respuestas cortas: «Sí, cambié de trabajo». Aceptar frases cortas.","Si nadie responde: repetir más simple, dar dos opciones («¿trabajo o estudios?»), dar el inicio «Una vez yo...», dar un modelo y pedir que lo personalicen.","Evidencia: cada alumno dice al menos una frase en pasado."),

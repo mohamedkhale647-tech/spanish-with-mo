@@ -40,6 +40,7 @@ def verify(out,data=H+"/data",src=H+"/src"):
             if v not in ("900","1000","1200"):E.append("price unapproved "+v+" in "+p)
         if re.search(r"\d+\s*%\s*(off|discount|خصم|descuento)",t,re.I):E.append("discount claim invented in "+p)
         for h in re.findall(r'(?:href|src)="([^"#]+)"',t):
+            if p.endswith("b11-s1.html") and re.fullmatch(r"https://i\.ytimg\.com/vi/(4nvLqyTiJjA|ZDEwvFUuugM|slO3tu5TftY|LILw0QKfe98)/hqdefault\.jpg",h):continue
             if p.endswith("b11-s1.html") and h in ("https://www.youtube.com/watch?v=%s"%x for x in ("4nvLqyTiJjA","ZDEwvFUuugM","slO3tu5TftY","LILw0QKfe98")):continue
             if h.startswith(("http","mailto")):E.append("external link %s in %s"%(h,p));continue
             if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(p),h))):E.append("broken link %s in %s"%(h,p))
