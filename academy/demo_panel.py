@@ -36,7 +36,7 @@ a{color:#b5470b;font-weight:700}
 <div class="demo">DEMO · datos sintéticos · sin inicio de sesión · no hay alumnos reales</div>
 <header class="hd"><h1>Hola, Alumna de ejemplo</h1><p>Grupo: B1.1 Demo · Profesor: Mo (ejemplo)</p></header>
 <div class="g"><div class="k"><small>Progreso del programa B1.1</small><span class="n">1 de 4 sesiones</span><div class="bar"><i></i></div><small>Ejemplo ilustrativo</small></div>
-<div class="k"><small>Próxima clase en directo</small><span class="n">Jue 10 dic · 19:00</span><small>Fecha de ejemplo. El enlace de Zoom se publicará aquí cuando exista.</small></div>
+<div class="k"><small>Próxima clase en directo</small><span class="n">Jue 10 dic · 19:00</span><small>Fecha de ejemplo. El profesor da el enlace de Zoom. No hay enlace público.</small></div>
 <div class="k"><small>Asistencia (ejemplo)</small><span class="n">4 de 5</span><div class="at"><span>S1</span><span>S2</span><span class="x">S3</span><span>S4</span><span>S5</span></div></div></div>
 <section class="p"><h2>Tu ruta</h2><ul class="s">"""+prog+"""</ul></section>
 <section class="p"><h2>Calendario del grupo · diciembre 2026 (ejemplo)</h2><div class="cal">"""+days+cells+"""</div><p class="nt">Las fechas son de demostración. La versión real mostrará las clases que publique el profesor.</p></section>
