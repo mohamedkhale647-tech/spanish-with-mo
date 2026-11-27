@@ -213,6 +213,7 @@ article.lesson,.stage,.pending,.card{overflow-wrap:anywhere;min-width:0}.stage p
                 elif r["visibility"]=="STUDENT_VISIBLE" and r["page"] and r["page"].startswith("asset:"):
                     open("%s/%s/res-%s.html"%(out,L,r["id"]),"w",encoding="utf-8").write(s.page(L,"res-"+r["id"],r["title"],"<section class=\"blk\"><h1>%s</h1><img class=\"pic\" style=\"max-width:100%%\" src=\"../assets/%s\" alt=\"%s\"></section>"%(esc(r["title"]),esc(r["page"][6:]),esc(r["title"])),"library"))
         import home
+        open("%s/en/b1.html"%out,"w",encoding="utf-8").write(home.b1_page())
         open("%s/en/index.html"%out,"w",encoding="utf-8").write(home.page())
         json.dump(s.lesson,open(os.path.join(s.data,"lesson-A11-SAMPLE-01.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=1)
         for e in s.extra:json.dump(e["rec"],open(os.path.join(s.data,"lesson-A11-S%s.json"%e["sid"].split("-S")[1]),"w",encoding="utf-8"),ensure_ascii=False,indent=1)

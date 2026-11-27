@@ -41,13 +41,20 @@ def learner(cfg):
     zb='<a class="btn" href="%s" target="_blank" rel="noopener">Entrar a Zoom</a>'%esc(z) if z.startswith("https://") else '<span class="pending">El enlace de Zoom estará disponible próximamente.</span>'
     top='<section class="blk pil lesson" id="b11"><h1>B1.1 · Sesión 1</h1><p><span class="badge">B1.1</span> <span class="badge s">Borrador: sin revisión académica</span></p><p>Fecha y hora: %s</p><p>%s</p><p class="pending">Tus respuestas se guardan solo en este dispositivo. No hay corrección automática: tu profesor las revisa. No escribas datos privados.</p><div class="sticky"><div class="bar"><i></i></div><p>Respondidas: <strong id="pn"></strong> · <span id="sv" aria-live="polite"></span></p></div>'%(esc(d) if d else "Por confirmar",zb)
     end='<p><button type="button" id="dl">Descargar mis respuestas (.txt)</button><button type="button" id="clr">Borrar mis respuestas</button></p>'
-    names=re.findall(r'<section class="step" id="s(\w)"><h2>\d?\.?\s*([^<]*)</h2>',b)
-    nav='<nav class="sb" aria-label="Secciones"><p class="sbt"><span class="lg">●</span> Spanish with <span style="color:#e8702a">Mo</span></p><a href="../en/index.html">← Inicio del sitio</a>'+"".join('<a href="#s%s">%s</a>'%(k,esc(re.sub(r"^\w\.\s*","",t))) for k,t in names)+'</nav>'
+    secs=dict(re.findall(r'<section class="step" id="s(\w)">(.*?)</section>',b,re.S))
+    TILES=[("01","Empieza aquí","Calentamiento, contexto y objetivos","ABC"),("02","Descubre el lenguaje","Observa el condicional en contexto","D"),("03","Taller de gramática","Condicional simple","E"),("04","Mira y escucha","Vídeos con español auténtico","GH"),("05","Práctica guiada","Ejercicios con apoyo","F"),("06","Posibilidades pasadas","Condicional compuesto","IJ"),("07","Comunica","Tarea de decisión en grupo","K"),("08","Ticket de salida","Comprueba lo que ya puedes hacer","L")]
+    tiles=""
+    for k,(n,t,sub,ls) in enumerate(TILES):
+        inner="".join('<div class="sec" id="s%s">%s</div>'%(l,secs[l]) for l in ls)
+        tiles+='<details class="tile" id="t%s"%s><summary><span class="n">%s</span><span class="tt"><strong>%s</strong><small>%s</small></span></summary>%s</details>'%(n,' open' if k==0 else '',n,esc(t),esc(sub),inner)
+    tiles+='<div class="tile off"><div class="sumoff"><span class="n">09</span><span class="tt"><strong>Después de la sesión</strong><small>Deberes y repaso: próximamente</small></span></div></div>'
+    b=tiles
+    nav='<nav class="sb" aria-label="Sesión"><p class="sbt"><span class="lg">●</span> Spanish with <span style="color:#e8702a">Mo</span></p><a href="../en/b1.html">← Programa B1</a><a href="../en/index.html">← Inicio del sitio</a>'+"".join('<a href="#t%s" data-t="t%s">%s · %s</a>'%(n,n,n,esc(t)) for n,t,sub,ls in TILES)+'</nav>'
     hero='<div class="hb"><p class="chip">B1.1 · Sesión 1</p><h1>Decisiones, oportunidades y arrepentimientos</h1><p class="sub">¿Qué harías? ¿Qué habría pasado?</p><p class="chips"><span>120 min</span><span>4 vídeos</span><span>Conversación</span><span>Actividades</span></p></div>'
     tabs='<div class="tabs" role="navigation" aria-label="Partes de la sesión"><a href="#sA">Aprende</a><a href="#sF">Practica</a><a href="#sG">Habla</a><a href="#sK">Tarea final</a><a href="#sL">Evalúa</a></div>'
     zc='<a class="btn" href="%s" target="_blank" rel="noopener">Unirse a la clase</a>'%esc(z) if z.startswith("https://") else '<span class="sup">El enlace de Zoom estará disponible próximamente.</span>'
     aside='<aside class="rp"><div class="pc"><p class="pt">Tu progreso</p><div class="ring" id="ring"><span id="rg">0%</span></div><ul class="ck"><li id="k1">La situación</li><li id="k2">Vídeos</li><li id="k3">Práctica</li><li id="k4">Evaluación</li></ul></div><div class="pc"><p class="pt">Guía del profesor</p><p class="sup">Es un archivo privado del profesor. No está publicado en esta página.</p></div><div class="pc"><p class="pt">Zoom de la clase</p>'+zc+'</div></aside>'
-    return PCSS+top.replace('<h1>B1.1 · Sesión 1</h1>',hero+tabs,1)+'<div class="lay">'+nav+'<div class="main">'+b+end+'</div>'+aside+'</div></section>'+PJS
+    return PCSS+top.replace('<h1>B1.1 · Sesión 1</h1>',hero+'',1)+'<div class="lay">'+nav+'<div class="main">'+b+end+'</div>'+aside+'</div></section>'+PJS
 PCSS="""<style>
 :root{--line:#d9dfeb;--sage:#e5ecf6;--bg:#f4f6fb}body{margin:0;background:var(--bg);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#16213a}.pil{max-width:1320px;margin:auto;padding:14px}.pending{background:#eef3fb;border:1px solid #cfd9ec;border-radius:10px;padding:10px 12px}.pil h1,.pil h2,.pil h3{line-height:1.2}.badge{display:inline-block;border:1px solid #14284b;border-radius:8px;padding:2px 10px;font-size:.85rem}.badge.s{background:#fde5d3;border-color:#e8702a}
 .pil .step,.pil .story{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
@@ -72,6 +79,10 @@ PCSS="""<style>
 .pil .chip{display:inline-block;background:#fff;color:#14284b;border-radius:8px;padding:2px 10px;font-weight:700;margin:0}.pil .chips span{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;margin:0 8px 6px 0;font-size:.9rem}
 .pil .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pil .tabs a{display:inline-flex;align-items:center;padding:6px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:#14284b;font-weight:700;background:#fff;min-height:44px}.pil .tabs a:hover{border-color:#e8702a}
 .pil .th{width:100%;max-width:320px;height:auto;border-radius:10px;display:block;margin-bottom:8px;background:#14284b}
+.pil .tile{background:#fff;border:1px solid var(--line);border-radius:12px;margin:12px 0}.pil .tile>summary{display:flex;align-items:center;gap:14px;padding:14px;cursor:pointer;list-style:none;min-height:56px}.pil .tile>summary::-webkit-details-marker{display:none}
+.pil .tile .n{background:#14284b;color:#fff;border-radius:10px;min-width:48px;height:48px;display:grid;place-items:center;font-weight:800}.pil .tile .tt strong{display:block;color:#14284b;font-size:1.1rem}.pil .tile .tt small{color:#55627f}
+.pil .tile[open]>summary{border-bottom:1px solid var(--line)}.pil .tile[open] .n{background:#e8702a}.pil .tile>.sec{padding:0 14px 6px}.pil .tile .step{border:0;padding:6px 0;margin:8px 0;background:none}
+.pil .tile.off{opacity:.6}.pil .sumoff{display:flex;align-items:center;gap:14px;padding:14px}.pil .tile.off .n{background:#9aa6bf}
 .pil .rp{position:sticky;top:8px}.pil .pc{background:#fff4ec;border:1px solid #f3c9a8;border-radius:12px;padding:14px;margin-bottom:12px}.pil .pt{font-weight:800;color:#14284b;margin:0 0 8px}
 .pil .ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(#e8702a 0%,#e5e9f2 0);display:grid;place-items:center;margin:4px auto 10px}.pil .ring span{background:#fff4ec;border-radius:50%;width:70px;height:70px;display:grid;place-items:center;font-weight:800;color:#14284b}
 .pil .ck{list-style:none;margin:0;padding:0}.pil .ck li::before{content:"○ ";color:#9aa6bf}.pil .ck li.ok::before{content:"● ";color:#e8702a}
@@ -90,6 +101,8 @@ root.querySelector("#dl").addEventListener("click",function(){var s="Mis respues
 function grp(){var G={k1:["C","B"],k2:["v1","v2","v3","v4"],k3:["F","J"],k4:["L"]},tot=0,n=0;ts.forEach(function(t){tot++;if(D[t.dataset.id]!=null)n++});
  var p=Math.round(100*n/tot);root.querySelector("#rg").textContent=p+"%";root.querySelector("#ring").style.background="conic-gradient(#e8702a "+p+"%,#e5e9f2 0)";
  for(var k in G){var a=0,b=0;ts.forEach(function(t){var id=t.dataset.id;if(G[k].some(function(x){return id.indexOf(x)==0})){b++;if(D[id]!=null)a++}});var li=root.querySelector("#"+k);li.className=(b&&a==b)?"ok":""}}
+function opent(h){var e=h&&document.querySelector(h);if(!e)return;var d=e.closest?e.closest("details.tile"):null;if(d)d.open=true}
+[].forEach.call(root.querySelectorAll(".sb a[data-t]"),function(a){a.addEventListener("click",function(){opent(a.getAttribute("href"))})});if(location.hash)opent(location.hash);
 var _b=bar;bar=function(){_b();grp()};bar()})()</script>"""
 TIMELINE=[("00:00","00:10","Recuperación y activación"),("00:10","00:22","Contexto e historia"),("00:22","00:35","Observación y descubrimiento guiado"),("00:35","00:45","Práctica controlada"),("00:45","01:00","Vídeo Easy Spanish (lotería)"),("01:00","01:05","Minería de expresiones"),("01:05","01:10","Descanso"),("01:10","01:22","Contexto del arrepentimiento"),("01:22","01:34","Vídeo de arrepentimientos"),("01:34","01:45","Apoyo gramatical y práctica guiada"),("01:45","01:56","Tarea comunicativa principal"),("01:56","02:00","Ticket de salida y evaluación")]
 GUIDE={
