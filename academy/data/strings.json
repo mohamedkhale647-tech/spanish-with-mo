@@ -703,20 +703,5 @@
   "ar": "أكاديمية إسبانية مباشرة على Zoom",
   "en": "Live Spanish academy on Zoom",
   "es": "Academia de español en directo"
- },
- "fact1_l": {
-  "ar": "حصص مباشرة",
-  "en": "Live classes",
-  "es": "Clases en directo"
- },
- "fact2_l": {
-  "ar": "طلاب كحد أقصى في المجموعة",
-  "en": "Students max per group",
-  "es": "Estudiantes por grupo, máximo"
- },
- "fact3_l": {
-  "ar": "المستويات",
-  "en": "Levels",
-  "es": "Niveles"
  }
 }
