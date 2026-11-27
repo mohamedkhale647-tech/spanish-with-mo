@@ -199,7 +199,7 @@ article.lesson,.stage,.pending,.card{overflow-wrap:anywhere;min-width:0}.stage p
             if L=="es":
                 import b11
                 cfg=json.load(open(os.path.join(s.src,"b11","config.json"),encoding="utf-8"))
-                open("%s/es/b11-s1.html"%out,"w",encoding="utf-8").write(s.page(L,"b11-s1","B1.1 Sesión 1",b11.learner(cfg),"lessons"))
+                open("%s/es/b11-s1.html"%out,"w",encoding="utf-8").write(b11.shell(b11.learner(cfg)))
                 os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)),"teacher-private"),exist_ok=True)
                 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"teacher-private","B11-S1-TEACHER-GUIDE.html"),"w",encoding="utf-8").write(b11.guide(cfg))
             for k,(ti,fn) in pages.items():

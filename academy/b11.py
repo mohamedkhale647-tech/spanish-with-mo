@@ -42,13 +42,14 @@ def learner(cfg):
     top='<section class="blk pil lesson" id="b11"><h1>B1.1 · Sesión 1</h1><p><span class="badge">B1.1</span> <span class="badge s">Borrador: sin revisión académica</span></p><p>Fecha y hora: %s</p><p>%s</p><p class="pending">Tus respuestas se guardan solo en este dispositivo. No hay corrección automática: tu profesor las revisa. No escribas datos privados.</p><div class="sticky"><div class="bar"><i></i></div><p>Respondidas: <strong id="pn"></strong> · <span id="sv" aria-live="polite"></span></p></div>'%(esc(d) if d else "Por confirmar",zb)
     end='<p><button type="button" id="dl">Descargar mis respuestas (.txt)</button><button type="button" id="clr">Borrar mis respuestas</button></p>'
     names=re.findall(r'<section class="step" id="s(\w)"><h2>\d?\.?\s*([^<]*)</h2>',b)
-    nav='<nav class="sb" aria-label="Secciones"><p class="sbt">B1.1 · Sesión 1</p>'+"".join('<a href="#s%s">%s</a>'%(k,esc(re.sub(r"^\w\.\s*","",t))) for k,t in names)+'</nav>'
+    nav='<nav class="sb" aria-label="Secciones"><p class="sbt"><span class="lg">●</span> Spanish with <span style="color:#e8702a">Mo</span></p><a href="../en/index.html">← Inicio del sitio</a>'+"".join('<a href="#s%s">%s</a>'%(k,esc(re.sub(r"^\w\.\s*","",t))) for k,t in names)+'</nav>'
     hero='<div class="hb"><p class="chip">B1.1 · Sesión 1</p><h1>Decisiones, oportunidades y arrepentimientos</h1><p class="sub">¿Qué harías? ¿Qué habría pasado?</p><p class="chips"><span>120 min</span><span>4 vídeos</span><span>Conversación</span><span>Actividades</span></p></div>'
     tabs='<div class="tabs" role="navigation" aria-label="Partes de la sesión"><a href="#sA">Aprende</a><a href="#sF">Practica</a><a href="#sG">Habla</a><a href="#sK">Tarea final</a><a href="#sL">Evalúa</a></div>'
     zc='<a class="btn" href="%s" target="_blank" rel="noopener">Unirse a la clase</a>'%esc(z) if z.startswith("https://") else '<span class="sup">El enlace de Zoom estará disponible próximamente.</span>'
     aside='<aside class="rp"><div class="pc"><p class="pt">Tu progreso</p><div class="ring" id="ring"><span id="rg">0%</span></div><ul class="ck"><li id="k1">La situación</li><li id="k2">Vídeos</li><li id="k3">Práctica</li><li id="k4">Evaluación</li></ul></div><div class="pc"><p class="pt">Guía del profesor</p><p class="sup">Es un archivo privado del profesor. No está publicado en esta página.</p></div><div class="pc"><p class="pt">Zoom de la clase</p>'+zc+'</div></aside>'
     return PCSS+top.replace('<h1>B1.1 · Sesión 1</h1>',hero+tabs,1)+'<div class="lay">'+nav+'<div class="main">'+b+end+'</div>'+aside+'</div></section>'+PJS
 PCSS="""<style>
+:root{--line:#d9dfeb;--sage:#e5ecf6;--bg:#f4f6fb}body{margin:0;background:var(--bg);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;color:#16213a}.pil{max-width:1320px;margin:auto;padding:14px}.pending{background:#eef3fb;border:1px solid #cfd9ec;border-radius:10px;padding:10px 12px}.pil h1,.pil h2,.pil h3{line-height:1.2}.badge{display:inline-block;border:1px solid #14284b;border-radius:8px;padding:2px 10px;font-size:.85rem}.badge.s{background:#fde5d3;border-color:#e8702a}
 .pil .step,.pil .story{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
 .pil .task{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
 .pil .tid{display:inline-block;background:var(--sage);border-radius:6px;padding:0 6px;font-size:.8em;margin-inline-end:6px}
@@ -69,7 +70,7 @@ PCSS="""<style>
 
 .pil .hb{background:linear-gradient(120deg,#0b2447,#13376b);color:#fff;border-radius:14px;padding:22px 24px;margin:6px 0 10px}.pil .hb h1{color:#fff;margin:6px 0;font-size:clamp(1.5rem,3.4vw,2.3rem)}.pil .hb .sub{color:#f6a56b;margin:0 0 10px;font-weight:700}
 .pil .chip{display:inline-block;background:#fff;color:#14284b;border-radius:8px;padding:2px 10px;font-weight:700;margin:0}.pil .chips span{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;margin:0 8px 6px 0;font-size:.9rem}
-.pil .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pil .tabs a{padding:10px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:#14284b;font-weight:700;background:#fff;min-height:44px}.pil .tabs a:hover{border-color:#e8702a}
+.pil .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pil .tabs a{display:inline-flex;align-items:center;padding:6px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:#14284b;font-weight:700;background:#fff;min-height:44px}.pil .tabs a:hover{border-color:#e8702a}
 .pil .th{width:100%;max-width:320px;height:auto;border-radius:10px;display:block;margin-bottom:8px;background:#14284b}
 .pil .rp{position:sticky;top:8px}.pil .pc{background:#fff4ec;border:1px solid #f3c9a8;border-radius:12px;padding:14px;margin-bottom:12px}.pil .pt{font-weight:800;color:#14284b;margin:0 0 8px}
 .pil .ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(#e8702a 0%,#e5e9f2 0);display:grid;place-items:center;margin:4px auto 10px}.pil .ring span{background:#fff4ec;border-radius:50%;width:70px;height:70px;display:grid;place-items:center;font-weight:800;color:#14284b}
@@ -148,3 +149,6 @@ E("dn").onclick=function(){D.done[D.cur]=1;if(D.cur<S.length-1)D.cur++;sv();show
 var t0=0,iv=null,el=D.el||0;function draw(){var m=Math.floor(el/60),s=el%60;E("clk").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s}
 E("st").onclick=function(){if(iv){clearInterval(iv);iv=null;E("st").textContent="Continuar"}else{iv=setInterval(function(){el++;D.el=el;if(el%10==0)sv();draw()},1000);E("st").textContent="Pausa"}};
 E("rs").onclick=function(){el=0;D.el=0;sv();draw()};draw();show();</script></html>"""
+
+def shell(body):
+    return '<!doctype html><html lang="es" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>B1.1 Sesión 1 | Spanish with Mo</title></head><body>'+body+'</body></html>'
