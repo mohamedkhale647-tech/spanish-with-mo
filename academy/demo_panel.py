@@ -16,7 +16,7 @@ def page():
         cells+="<div class='%s'><b>%d</b>%s</div>"%(cls,d,ev)
     prog=""
     for n,t,h,s in SES:
-        st={"Completada":"ok","En curso":"now","Próxima":"nx","Bloqueada":"lk"}[s]
+        st={"Completada":"ok","En curso":"now","Próxima":"nx"}.get(s,"lk")
         a="<a href='%s'>Abrir sesión</a>"%h if h else ""
         prog+="<li class='%s'><b>%s</b><span><strong>%s</strong><small>%s</small></span>%s</li>"%(st,n,E(t),s,a)
     return """<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Panel del alumno (DEMO) | Spanish with Mo</title>
