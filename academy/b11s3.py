@@ -4,8 +4,13 @@ E=lambda s:html.escape(s,quote=True)
 VID=[("4nvLqyTiJjA","What Would You Do If You Won the Lottery? | Easy Spanish 293","Easy Spanish","Vídeo principal · español auténtico"),
  ("slO3tu5TftY","Condicional SIMPLE y COMPUESTO en español | Cuándo usar cada uno + ejemplos","Linguatua","Explicación extra"),
  ("LILw0QKfe98","Condicional Simple y Compuesto (o Perfecto) en español: ¿Cómo se forma?","Burbuja del Español","Explicación extra · repaso o deberes")]
-def ta(i,q,r=2):return '<div class="task" data-id="%s"><p class="tq"><span class="tid">%s</span> %s</p><textarea rows="%d" aria-label="Tu respuesta" spellcheck="false"></textarea></div>'%(i,i,E(q),r)
-def mc(i,q,o):return '<div class="task" data-id="%s"><p class="tq"><span class="tid">%s</span> %s</p>%s</div>'%(i,i,E(q),"".join('<label class="opt"><input type="radio" name="%s" value="%d"> %s</label>'%(i,j,E(x)) for j,x in enumerate(o)))
+from b11s3_hints import H
+def hp(i):
+    h=H.get(i)
+    if not h:return ''
+    return '<div class="hp"><button type="button" class="hb" aria-expanded="false">Necesito ayuda</button><ol class="hl" hidden>'+''.join('<li hidden>%s</li>'%E(x) for x in h)+'</ol></div>'
+def ta(i,q,r=2):return '<div class="task" data-id="%s"><p class="tq"><span class="tid">%s</span> %s</p><textarea rows="%d" aria-label="Tu respuesta" spellcheck="false"></textarea>'%(i,i,E(q),r)+hp(i)+'</div>'
+def mc(i,q,o):return '<div class="task" data-id="%s"><p class="tq"><span class="tid">%s</span> %s</p>%s%s</div>'%(i,i,E(q),"".join('<label class="opt"><input type="radio" name="%s" value="%d"> %s</label>'%(i,j,E(x)) for j,x in enumerate(o)),hp(i))
 def ul(l):return "<ul>"+"".join("<li>%s</li>"%E(x) for x in l)+"</ul>"
 def tbl(h,rows,cl=""):return '<div class="tw"><table class="%s"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'%(cl,"".join("<th>%s</th>"%E(x) for x in h),"".join("<tr>%s</tr>"%"".join("<td>%s</td>"%E(c) for c in r) for r in rows))
 def vid(k,main):
@@ -62,7 +67,7 @@ def learner():
     SUBS=["Objetivos y activación","Reading & comprehension","Condicional simple","Authentic Spanish video","Exercises & feedback","Condicional compuesto","Conversation challenge","Comprueba tu aprendizaje","Homework & review"]
     nav='<nav class="sb" aria-label="Secciones de la sesión"><p class="sbt">Spanish with <span>Mo</span></p><a class="out" href="../en/b1.html">← Programa B1</a>'+"".join('<a href="#s%02d" data-n="%02d"><b>%02d</b> %s</a>'%(i+1,i+1,i+1,E(t)) for i,t in enumerate(TITLES))+'</nav>'
     road="".join('<li><a href="#s%02d"><b>%02d</b><span><strong>%s</strong><small>%s</small></span></a></li>'%(i+1,i+1,E(t),E(SUBS[i])) for i,t in enumerate(TITLES))
-    hero='<header class="hero"><p class="pub">PUBLIC SESSION</p><p class="chip">B1.1 / SESSION 03</p><h1>Decisiones, oportunidades y arrepentimientos</h1><p class="subt">¿Qué harías? ¿Qué habrías hecho?</p><p class="chips"><span>120 minutos</span><span>B1.1</span><span>9 learning stages</span><span>Clase en directo con el profesor</span></p><p><a class="btn" href="#s01">Empezar la sesión</a></p></header><section class="road"><h2>Tu sesión paso a paso</h2><ol>'+road+'</ol></section>'
+    hero='<header class="hero"><p class="pub">SESIÓN PÚBLICA</p><p class="chip">B1.1 / SESSION 03</p><h1>Decisiones, oportunidades y arrepentimientos</h1><p class="subt">¿Qué harías? ¿Qué habrías hecho?</p><p class="chips"><span>120 minutos</span><span>B1.1</span><span>9 etapas</span><span>Clase en directo con el profesor</span></p><p><a class="btn" href="#s01">Empezar la sesión</a></p></header><section class="road"><h2>Tu sesión paso a paso</h2><ol>'+road+'</ol></section>'
     end='<p class="pending">Tus respuestas se guardan solo en este dispositivo. No hay corrección automática: tu profesor las revisa en clase. No escribas datos privados.</p><p><button type="button" id="dl">Descargar mis respuestas (.txt)</button><button type="button" id="clr">Borrar mis respuestas</button> <span id="sv" class="sup" aria-live="polite"></span></p>'
     return CSS+'<div class="pg" id="b11s3">'+hero+'<div class="lay">'+nav+'<main>'+"".join(S)+end+'</main></div></div>'+JS
 CSS="""<style>
@@ -82,10 +87,11 @@ textarea{width:100%;font:inherit;padding:10px;border:1px solid #d9dfeb;border-ra
 .vf{position:relative;padding-top:56.25%;margin:8px 0;border-radius:12px;overflow:hidden;background:#14284b}.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.chip2{display:inline-block;background:#fff4ec;border:1px solid #f3c9a8;border-radius:999px;padding:0 10px;font-size:.85rem;margin:0}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}.role{border:2px solid #14284b;border-radius:14px;padding:12px 14px;background:#fff}.role .rt{margin:0;font-weight:800;color:#14284b;font-size:1.1rem}.role .rs{margin:0 0 6px;color:#e8702a;font-weight:700}
 .pending{background:#eef3fb;border:1px solid #cfd9ec;border-radius:10px;padding:10px 12px}
+.hp{margin:8px 0 2px}.hb{background:#fff4ec;border:1px solid #f3c9a8;color:#14284b;border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer;min-height:36px}.hl{margin:8px 0 0;padding-left:22px;background:#f4f7fc;border-left:4px solid #e8702a;border-radius:8px;padding:8px 10px 8px 30px}.hl li{margin:4px 0}
 @media(max-width:800px){.lay{grid-template-columns:minmax(0,1fr)}.lay>*{min-width:0}.sb{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;max-height:none;padding:8px}.sb a{white-space:nowrap}.sb a:not(.on) {}.sbt,.sb a.out{display:none}.hero{padding:18px}.step{padding:14px}.pg{padding:8px}}
 </style>"""
 JS="""<script>(function(){var K="swm_b11_S3_v1",D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
-var root=document.getElementById("b11s3"),ts=[].slice.call(root.querySelectorAll(".task")),msg=root.querySelector("#sv");
+var root=document.getElementById("b11s3"),ts=[].slice.call(root.querySelectorAll(".task")),msg=root.querySelector("#sv");[].slice.call(root.querySelectorAll(".hp")).forEach(function(p){var b=p.querySelector(".hb"),l=p.querySelector(".hl"),it=[].slice.call(l.children),n=0;b.addEventListener("click",function(){if(n<it.length){l.hidden=false;it[n].hidden=false;n++;b.setAttribute("aria-expanded","true");b.textContent=n<it.length?"Otra pista ("+n+"/"+it.length+")":"No hay más pistas (3/3)"}else{b.disabled=true}})});
 function val(t){var r=t.querySelector("input:checked");if(r)return r.value;var a=t.querySelector("textarea");return a&&a.value.trim()?a.value:null}
 ts.forEach(function(t){var v=D[t.dataset.id];if(v!=null){var a=t.querySelector("textarea");if(a)a.value=v;else{var r=t.querySelector("input[value='"+v+"']");if(r)r.checked=true}}
 function h(){var x=val(t);if(x==null)delete D[t.dataset.id];else D[t.dataset.id]=x;try{localStorage.setItem(K,JSON.stringify(D));msg.textContent="Guardado en este dispositivo."}catch(e){msg.textContent="No se pudo guardar."}}
