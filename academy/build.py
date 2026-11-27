@@ -193,8 +193,15 @@ article.lesson,.stage,.pending,.card{overflow-wrap:anywhere;min-width:0}.stage p
             for e in s.extra:pages[e["slug"]]=(e["rec"]["title"],None)
             import pilot
             pr=json.load(open(os.path.join(s.src,"pilot","A2.2-S1.json"),encoding="utf-8"))
-            if L=="es":open("%s/es/lessons.html"%out,"w",encoding="utf-8").write(s.page(L,"lessons","Lección piloto "+pr["session_id"],pilot.render(pr),"lessons"))
+            if L=="es":open("%s/es/lessons.html"%out,"w",encoding="utf-8").write(s.page(L,"lessons","Lección piloto "+pr["session_id"],'<section class="blk"><p><a class="btn" href="b11-s1.html">B1.1 · Sesión 1: ¿Qué harías? ¿Qué habría pasado?</a></p></section>'+pilot.render(pr),"lessons"))
             else:open("%s/%s/lessons.html"%(out,L),"w",encoding="utf-8").write(s.page(L,"lessons",s.t("nav_lessons",L),'<section class="blk"><h1>%s</h1><p><a class="btn" href="../es/lessons.html">%s</a></p></section>'%(esc(s.t("nav_lessons",L)),esc(s.t("pilot_link",L))),"lessons"))
+            if L!="es":open("%s/%s/b11-s1.html"%(out,L),"w",encoding="utf-8").write(s.page(L,"b11-s1","B1.1 S1",'<section class="blk"><p><a class="btn" href="../es/b11-s1.html">B1.1 · Sesión 1 (español)</a></p></section>',"lessons"))
+            if L=="es":
+                import b11
+                cfg=json.load(open(os.path.join(s.src,"b11","config.json"),encoding="utf-8"))
+                open("%s/es/b11-s1.html"%out,"w",encoding="utf-8").write(s.page(L,"b11-s1","B1.1 Sesión 1",b11.learner(cfg),"lessons"))
+                os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)),"teacher-private"),exist_ok=True)
+                open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"teacher-private","B11-S1-TEACHER-GUIDE.html"),"w",encoding="utf-8").write(b11.guide())
             for k,(ti,fn) in pages.items():
                 ex={e["slug"]:e for e in s.extra}.get(k);body=s.lesson_body(L) if k=="lesson" else (Site.lesson(s,L,ex["rec"],[tuple(x) for x in ex["boards"]],"lesson_s2_note") if ex else fn(L))
                 cur=({"course-a11":"courses","lesson":"courses"}.get(k) or ("courses" if k.startswith("lesson-s") else k))
