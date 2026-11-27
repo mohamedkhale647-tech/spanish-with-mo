@@ -39,7 +39,9 @@ def learner(cfg):
     zb='<a class="btn" href="%s" target="_blank" rel="noopener">Entrar a Zoom</a>'%esc(z) if z.startswith("https://") else '<span class="pending">El enlace de Zoom estará disponible próximamente.</span>'
     top='<section class="blk pil lesson" id="b11"><h1>B1.1 · Sesión 1</h1><p><span class="badge">B1.1</span> <span class="badge s">Borrador: sin revisión académica</span></p><p>Fecha y hora: %s</p><p>%s</p><p class="pending">Tus respuestas se guardan solo en este dispositivo. No hay corrección automática: tu profesor las revisa. No escribas datos privados.</p><div class="sticky"><div class="bar"><i></i></div><p>Respondidas: <strong id="pn"></strong> · <span id="sv" aria-live="polite"></span></p></div>'%(esc(d) if d else "Por confirmar",zb)
     end='<p><button type="button" id="dl">Descargar mis respuestas (.txt)</button><button type="button" id="clr">Borrar mis respuestas</button></p></section>'
-    return PCSS+top+b+end+PJS
+    names=re.findall(r'<section class="step" id="s(\w)"><h2>\d?\.?\s*([^<]*)</h2>',b)
+    nav='<nav class="sb" aria-label="Secciones"><p class="sbt">B1.1 · Sesión 1</p>'+"".join('<a href="#s%s">%s</a>'%(k,esc(re.sub(r"^\w\.\s*","",t))) for k,t in names)+'</nav>'
+    return PCSS+top+'<div class="lay">'+nav+'<div class="main">'+b+end+'</div></div>'+PJS
 PCSS="""<style>
 .pil .step,.pil .story{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
 .pil .task{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
@@ -50,6 +52,14 @@ PCSS="""<style>
 .pil .sup{color:#555;font-size:.92em}.pil .ar{direction:rtl;text-align:right}
 .pil button,.pil .btn{min-height:44px;padding:8px 14px;font:inherit;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;margin:4px 6px 4px 0;display:inline-block}
 .pil .sticky{position:sticky;top:0;background:var(--bg,#fff);padding:8px 0;z-index:2}
+
+.pil .lay{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.pil .sb{position:sticky;top:8px;background:#14284b;border-radius:12px;padding:14px;max-height:92vh;overflow:auto}
+.pil .sb a{display:block;color:#fff;text-decoration:none;padding:9px 8px;border-radius:8px;min-height:24px}
+.pil .sb a:hover,.pil .sb a:focus{background:#e8702a}.pil .sbt{color:#f6a56b;font-weight:700;margin:0 0 8px}
+.pil .step>h2{border-inline-start:6px solid #e8702a;padding-inline-start:10px;color:#14284b}
+.pil .btn{background:#e8702a;color:#fff;border-color:#e8702a}.pil .bar i{background:#e8702a}
+@media(max-width:800px){.pil .lay{grid-template-columns:1fr}.pil .sb{position:static;display:flex;gap:6px;overflow-x:auto;max-height:none}.pil .sb a{white-space:nowrap}.pil .sbt{display:none}}
 </style>"""
 PJS="""<script>(function(){var K="swm_b11_S1_v1",D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 var root=document.querySelector("#b11"),ts=[].slice.call(root.querySelectorAll(".task")),msg=root.querySelector("#sv");
@@ -76,11 +86,46 @@ GUIDE={
 "01:45":("Tarea comunicativa: aconsejar a un amigo.","Sección K con cuatro papeles. Observar primero; no interrumpir cada error.","Me gustaría..., Yo que tú..., Deberías..., Podrías..., Si tuviera..., Habría..., Me habría gustado...","Cada alumno habla; el grupo acuerda una recomendación.","Si alguien se bloquea: dar un inicio y pedir que lo personalice.","Evidencia: cada alumno habla y hace una pregunta. Repetir la tarea con lenguaje mejorado si hay tiempo."),
 "01:56":("Evaluar y registrar necesidades.","Sección L.","Escribid: 1 frase hipotética, 1 frase con condicional compuesto, 1 respuesta personal.","Evaluar significado, forma y éxito comunicativo, no solo la gramática.","—","Registrar las próximas necesidades de aprendizaje."),
 }
-def guide():
-    rows="".join("<tr><td>%s–%s</td><td>%s</td></tr>"%(a,b,esc(c)) for a,b,c in TIMELINE)
-    det=""
+def guide(cfg=None):
+    cfg=cfg or {}
+    z=(cfg.get("zoom_url") or "").strip()
+    data=[]
+    vmap={"00:45":VIDEOS[0],"01:22":VIDEOS[1]}
     for a,b,c in TIMELINE:
-        g=GUIDE[a];lab=["Objetivo","Preparación y pantalla","Lenguaje y preguntas del profesor","Respuestas esperadas y notas","Si nadie responde / errores","Evidencia"]
-        det+="<details><summary>%s–%s %s</summary>%s</details>"%(a,b,esc(c),"".join("<p><strong>%s:</strong> %s</p>"%(l,esc(x)) for l,x in zip(lab,g)))
-    keys="<h2>Claves</h2><p>Los ejercicios de la página del alumno son abiertos: este borrador no incluye claves fijas. Modelos: «Yo que tú, aceptaría la oferta.» «Si tuviera más tiempo, estudiaría más.» «Nosotros haríamos / tendríamos.» «Yo habría aceptado la oferta.»</p>"
-    return '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Guía del profesor B1.1 S1</title><style>body{font:16px system-ui;max-width:900px;margin:auto;padding:12px}td{border:1px solid #ccc;padding:6px}summary{font-weight:600;padding:8px 0}</style><h1>Guía del profesor · B1.1 Sesión 1 (privada, borrador sin revisión académica)</h1><p>Archivo local: no está publicado en el sitio.</p><h2>Cronograma (120 min)</h2><table>%s</table><h2>Instrucciones</h2>%s%s</html>'%(rows,det,keys)
+        g=GUIDE[a];v=vmap.get(a)
+        data.append(dict(a=a,b=b,t=c,obj=g[0],prep=g[1],say=g[2],exp=g[3],err=g[4],ev=g[5],vu=v["u"] if v else "",vt=v["t"] if v else ""))
+    J=json.dumps(data,ensure_ascii=False).replace("</","<\\/")
+    zh='<a class="b" href="%s" target="_blank" rel="noopener">Abrir Zoom</a>'%esc(z) if z.startswith("https://") else '<span class="w">Zoom: el propietario aún no ha puesto el enlace.</span>'
+    return """<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Espacio del profesor · B1.1 S1</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;color:#1b2540;display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav{background:#14284b;color:#fff;padding:12px;position:sticky;top:0;height:100vh;overflow:auto}nav h1{font-size:1rem;color:#f6a56b;margin:0 0 8px}
+nav button{display:block;width:100%;text-align:start;background:none;border:0;color:#fff;padding:9px 8px;border-radius:8px;font:inherit;cursor:pointer;min-height:40px}
+nav button.on{background:#e8702a}nav button.done{opacity:.6;text-decoration:line-through}
+main{padding:16px;max-width:900px}.top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:#fff4ec;border:1px solid #e8702a;border-radius:12px;padding:12px}
+.clock{font-size:2rem;font-weight:700;color:#14284b}.b{display:inline-block;background:#e8702a;color:#fff;border:0;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer;text-decoration:none;min-height:44px}
+.w{color:#7a4a00}.card{border:1px solid #d5dbe8;border-radius:12px;padding:14px;margin:12px 0}.card h3{margin:0 0 6px;color:#14284b}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #c5cde0;border-radius:8px}summary{font-weight:600;padding:8px 0;cursor:pointer}
+@media(max-width:800px){body{grid-template-columns:1fr}nav{position:static;height:auto;display:flex;overflow-x:auto}nav h1{display:none}nav button{white-space:nowrap;width:auto}}
+</style><nav id="nav"><h1>Profesor · B1.1 S1</h1></nav><main>
+<p><strong>Espacio privado del profesor (borrador sin revisión académica).</strong> Archivo local: no está publicado. Sin claves de respuesta fijas: los ejercicios son abiertos.</p>
+<div class="top"><span class="clock" id="clk">00:00</span><button class="b" id="st">Iniciar</button><button class="b" id="rs">Reiniciar</button><span id="plan"></span>"""+zh+"""</div>
+<div class="card"><h3 id="ct"></h3><p id="cr"></p>
+<p><strong>Lo que ven los alumnos:</strong> <span id="cp"></span></p><p><strong>Qué decir:</strong> <span id="cs"></span></p><p><strong>Respuestas esperadas:</strong> <span id="ce"></span></p><p><strong>Errores y si nadie responde:</strong> <span id="cx"></span></p><p><strong>Evidencia:</strong> <span id="cv"></span></p><p id="cl"></p>
+<button class="b" id="dn">Marcar completada y siguiente</button></div>
+<div class="card"><h3>Notas (se guardan solo en este navegador)</h3><textarea id="nt" rows="4"></textarea></div>
+<div class="card"><h3>Ayuda en árabe (solo mediación de significado)</h3><p dir="rtl" lang="ar">لو معايا فلوس، هسافر. · لو كان معايا فلوس وقتها، كنت سافرت.</p><p>No es una equivalencia gramatical exacta. Después volver al español.</p></div>
+<div class="card"><h3>Frases de clase</h3><p>Vamos a leer la situación. Primero, quiero que entendáis el problema. No hace falta responder con frases largas todavía. Elegid la opción que os parezca más adecuada. ¿Por qué has elegido esa opción? ¿Alguien piensa de otra manera? Escuchad otra vez y prestad atención a esta expresión. ¿Cómo lo dirías en tu propia situación? Muy bien. Vamos a mejorar un pequeño detalle. Inténtalo otra vez usando esta estructura.</p><p>Si no pueden: 1 repetir más simple, 2 dar dos opciones, 3 resaltar una palabra clave, 4 dar un inicio de frase, 5 dar un modelo, 6 pedir que lo personalicen.</p></div>
+<h2>Todas las etapas</h2><div id="all"></div></main><script>
+var S="""+J+""",K="swm_b11_teacher_v1",D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}D.done=D.done||{};D.cur=D.cur||0;D.notes=D.notes||{};
+function sv(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
+function E(i){return document.getElementById(i)}function T(x){var d=document.createElement("div");d.textContent=x;return d.innerHTML}
+function mm(a){var p=a.split(":");return +p[0]*60+ +p[1]}
+function nav(){var n=E("nav");n.querySelectorAll("button").forEach(function(b){b.remove()});S.forEach(function(s,i){var b=document.createElement("button");b.textContent=s.a+" "+s.t;if(i==D.cur)b.className="on";else if(D.done[i])b.className="done";b.onclick=function(){D.cur=i;sv();show()};n.appendChild(b)})}
+function show(){var s=S[D.cur];E("ct").textContent=s.a+" a "+s.b+" · "+s.t;E("cr").textContent="Objetivo: "+s.obj;E("cp").textContent=s.prep;E("cs").textContent=s.say;E("ce").textContent=s.exp;E("cx").textContent=s.err;E("cv").textContent=s.ev;
+E("cl").innerHTML=s.vu?'<a class="b" href="'+s.vu+'" target="_blank" rel="noopener">Abrir vídeo en YouTube</a> <span>'+T(s.vt)+' (subtítulos y duración sin verificar)</span>':"";
+var nx=S[D.cur+1];E("plan").textContent=" Siguiente: "+(nx?nx.a+" "+nx.t:"fin")+" · "+(mm(s.b)-mm(s.a))+" min previstos";E("nt").value=D.notes[D.cur]||"";nav();
+E("all").innerHTML=S.map(function(s){return "<details><summary>"+T(s.a+"–"+s.b+" "+s.t)+"</summary><p><b>Objetivo:</b> "+T(s.obj)+"</p><p><b>Prep:</b> "+T(s.prep)+"</p><p><b>Decir:</b> "+T(s.say)+"</p><p><b>Esperado:</b> "+T(s.exp)+"</p><p><b>Errores / si nadie responde:</b> "+T(s.err)+"</p><p><b>Evidencia:</b> "+T(s.ev)+"</p></details>"}).join("")}
+E("dn").onclick=function(){D.done[D.cur]=1;if(D.cur<S.length-1)D.cur++;sv();show()};E("nt").oninput=function(){D.notes[D.cur]=E("nt").value;sv()};
+var t0=0,iv=null,el=D.el||0;function draw(){var m=Math.floor(el/60),s=el%60;E("clk").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+E("st").onclick=function(){if(iv){clearInterval(iv);iv=null;E("st").textContent="Continuar"}else{iv=setInterval(function(){el++;D.el=el;if(el%10==0)sv();draw()},1000);E("st").textContent="Pausa"}};
+E("rs").onclick=function(){el=0;D.el=0;sv();draw()};draw();show();</script></html>"""
