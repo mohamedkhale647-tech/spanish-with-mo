@@ -1,6 +1,26 @@
-# Spanish with Mo (DRAFT, private)
-- platform/: Python 3 standard library + SQLite backend and plain JS UI (roles: student, teacher, admin, owner). Run: see platform/README-PLATFORM.md and platform/DEPLOY.md.
-- academy/: static builder for the public/student site in Arabic, English and Spanish. `python3 academy/build.py` writes academy/dist/ (not committed).
-- preview_run.py: local preview and screenshots using a throwaway synthetic database.
-- Tests: `python3 platform/tests/test_platform.py`, `python3 platform/tests/test_attendance.py`, `python3 -m unittest discover academy/tests` (from academy/).
-Status: all lesson content is DRAFT_NOT_APPROVED. No real student data, no answer keys, no credentials in this repo. Placement is frozen; assessment is score-only.
+# Spanish with Mo (مسودة، مستودع خاص)
+
+الكود الفعلي لموقع Spanish with Mo: موقع الطلاب الثابت (HTML) + منصة خلفية تجريبية. كل المحتوى التعليمي مسودة (DRAFT_NOT_APPROVED) ولم يُراجَع أكاديميًا. لا توجد كلمات مرور أو مفاتيح أو بيانات طلاب حقيقية في هذا المستودع.
+
+## التشغيل على جهازك (تحتاج Python 3.10+ فقط، بدون تثبيت أي مكتبة)
+```
+git clone <رابط مستودعك الخاص> spanish-with-mo
+cd spanish-with-mo/academy
+python3 build.py                 # يبني الموقع داخل academy/dist
+python3 -m http.server 8000 --directory dist
+```
+افتح في المتصفح: http://localhost:8000/es/lessons.html (الدرس التجريبي) و http://localhost:8000/ar/index.html (الرئيسية).
+
+## الاختبارات
+```
+cd academy && python3 -m unittest discover -s tests -p "test_*.py"
+python3 platform/tests/test_platform.py
+python3 platform/tests/test_attendance.py
+```
+(اختبار المتصفح داخل test_pilot يحتاج مكتبة playwright وChrome؛ لو غير موجودين سيفشل هذا الاختبار فقط.)
+
+## المنصة الخلفية (تجريبية، غير منشورة)
+اقرأ platform/README-PLATFORM.md و platform/DEPLOY.md. تعمل محليًا بقاعدة SQLite مؤقتة. لا تضع بيانات طلاب حقيقية فيها الآن.
+
+## ملفات تانية
+PROJECT_STATUS.md: ما يعمل وما هو تجريبي. STRUCTURE.md: شرح المجلدات.
