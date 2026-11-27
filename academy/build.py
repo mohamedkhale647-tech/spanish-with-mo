@@ -203,6 +203,8 @@ article.lesson,.stage,.pending,.card{overflow-wrap:anywhere;min-width:0}.stage p
                 os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)),"teacher-private"),exist_ok=True)
                 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"teacher-private","B11-S1-TEACHER-GUIDE.html"),"w",encoding="utf-8").write(b11.guide(cfg))
                 import b11s3
+                import demo_panel
+                open("%s/es/panel-demo.html"%out,"w",encoding="utf-8").write(demo_panel.page())
                 open("%s/es/b11-s3.html"%out,"w",encoding="utf-8").write(b11s3.shell(b11s3.learner()))
                 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"teacher-private","B11-S3-TEACHER-GUIDE-AR.html"),"w",encoding="utf-8").write(b11s3.guide())
             for k,(ti,fn) in pages.items():
