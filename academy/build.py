@@ -208,6 +208,8 @@ article.lesson,.stage,.pending,.card{overflow-wrap:anywhere;min-width:0}.stage p
                 open("%s/en/home-v2.html"%out,"w",encoding="utf-8").write(v2pages.home())
                 open("%s/es/panel-v2.html"%out,"w",encoding="utf-8").write(v2pages.panel())
                 open("%s/es/b11-s4.html"%out,"w",encoding="utf-8").write(v2pages.s4())
+                open("%s/es/b11-s1-zoom.html"%out,"w",encoding="utf-8").write(v2pages.s1())
+                open("%s/es/docente-s1.html"%out,"w",encoding="utf-8").write(v2pages.teacher_s1())
                 open("%s/es/docente-demo.html"%out,"w",encoding="utf-8").write(v2pages.teacher())
                 open("%s/es/panel-demo.html"%out,"w",encoding="utf-8").write(demo_panel.page())
                 open("%s/es/b11-s3.html"%out,"w",encoding="utf-8").write(b11s3.shell(b11s3.learner()))
