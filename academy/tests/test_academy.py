@@ -43,6 +43,7 @@ def verify(out,data=H+"/data",src=H+"/src"):
             if p.endswith("b11-s1.html") and re.fullmatch(r"https://i\.ytimg\.com/vi/(4nvLqyTiJjA|ZDEwvFUuugM|slO3tu5TftY|LILw0QKfe98)/hqdefault\.jpg",h):continue
             if p.endswith(("b11-s1.html","b11-s3.html","b11-s4.html")) and h in ("https://www.youtube.com/watch?v=%s"%x for x in ("4nvLqyTiJjA","ZDEwvFUuugM","slO3tu5TftY","LILw0QKfe98","9GLutD_T_eM","GBRB4IeUCPw")):continue
             if p.endswith(("b11-s4.html","b11-s1-zoom.html")) and h in ("https://www.dailymotion.com/video/xa2jbwo","https://www.rtve.es/play/videos/y-si-si/consejo-sabios-sketch-si-si-pedro-sanchez-fernando-simon/6054842/","https://cortosdemetraje.com/cortometrajes/somos-amigos/"):continue
+            if re.fullmatch(r"https://us05web\.zoom\.us/j/(86912833622|81051688497)\?pwd=[A-Za-z0-9.]+",h):continue  # owner-supplied Zoom links
             if h.startswith(("http","mailto")):E.append("external link %s in %s"%(h,p));continue
             if not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(p),h))):E.append("broken link %s in %s"%(h,p))
     flat=re.sub(r"\s+"," ",allc)
