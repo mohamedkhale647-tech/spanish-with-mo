@@ -118,7 +118,7 @@ function PagedOpen({ b, v, setV }) {
   if (n === 1) return <label className="block"><span className="text-[16px] font-medium" style={{ color: C.text }}>{b.prompts[0]}</span><textarea rows={3} value={v[0] || ""} onChange={(e) => setV({ ...v, 0: e.target.value })} className="mt-1 w-full rounded-xl border bg-white p-3 text-[16px]" style={{ borderColor: "#D9D4C8" }} /></label>;
   return (<div data-testid="paged-q" className="rounded-2xl border bg-white p-4" style={{ borderColor: "#E3DED2" }}>
     <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: C.blue }}>{i + 1} de {n}</p>
-    <label className="mt-2 block"><span className="text-[17px] font-medium leading-snug" style={{ color: C.text }}>{b.prompts[i]}</span><textarea rows={4} value={v[i] || ""} onChange={(e) => setV({ ...v, [i]: e.target.value })} className="mt-2 w-full rounded-xl border bg-white p-3 text-[16px]" style={{ borderColor: "#D9D4C8" }} /></label>
+    <label className="mt-2 block"><span className="text-[17px] font-medium leading-relaxed whitespace-pre-line" style={{ color: C.text }}>{b.prompts[i]}</span><textarea rows={4} value={v[i] || ""} onChange={(e) => setV({ ...v, [i]: e.target.value })} className="mt-2 w-full rounded-xl border bg-white p-3 text-[16px]" style={{ borderColor: "#D9D4C8" }} /></label>
     <div className="mt-3 flex items-center justify-between gap-3">
       <button type="button" aria-label="Pregunta anterior" data-testid="q-prev" disabled={i === 0} onClick={() => setI(i - 1)} className="min-h-11 flex-1 rounded-xl border-2 px-3 text-base font-bold disabled:opacity-30" style={{ borderColor: C.navy, color: C.navy }}>←</button>
       <span className="flex gap-1" aria-hidden="true">{b.prompts.map((_, k) => <span key={k} className="h-2 w-2 rounded-full" style={{ background: k === i ? C.navy : "#D9D4C8" }} />)}</span>
@@ -133,7 +133,7 @@ function OralRecorder({ sec }) {
 function NewBlock({ b }) {
   const { user } = useAuth();
   const draftKey = "swm_s04_answer_" + (user?.id || "anon") + "_" + (b.id || (b.prompts || []).join("|"));
-  const [v, setValue] = useState(() => { try { return JSON.parse(localStorage.getItem(draftKey)) || {}; } catch { return {}; } });
+  const [v, setValue] = useState(() => { try { const saved = JSON.parse(localStorage.getItem(draftKey)); if (saved) return saved; const migrated = {}; (b.legacyIds || []).forEach((id, i) => { const old = JSON.parse(localStorage.getItem("swm_s04_answer_" + (user?.id || "anon") + "_" + id)); if (old?.[0]) migrated[i] = old[0]; }); return migrated; } catch { return {}; } });
   const setV = (next) => { setValue(next); try { localStorage.setItem(draftKey, JSON.stringify(next)); } catch { /* Keep the editable draft in memory if browser storage is unavailable. */ } };
   if (b.type === "p") return <p className="text-[17px] leading-[1.75]" style={{ color: C.text }}>{b.text}</p>;
   if (b.type === "note") return <p className="rounded-xl border-l-4 p-3 text-[15px] font-semibold" style={{ background: "#FFF4E0", borderColor: C.amber, color: C.text }}>{b.text}</p>;
@@ -144,9 +144,27 @@ function NewBlock({ b }) {
   if (b.type === "link") return <a href={b.url} target="_blank" rel="noreferrer" className="block rounded-2xl border bg-white p-4" style={{ borderColor: "#E3DED2" }} data-testid="video-card"><b style={{ color: C.navy }}>{b.title}</b><br /><span className="text-sm" style={{ color: C.muted }}>{b.source} · {b.text}</span><br /><span className="text-sm font-semibold" style={{ color: C.navy }}>Ver →</span></a>;
   return null;
 }
+function questionBlocks(sc) {
+  const blocks = sc.blocks;
+  if (/Actividad 1\. Elige/.test(sc.title)) {
+    const prompts = []; let current = [];
+    blocks.forEach(b => { if (/^Situación [A-Z]:/.test(b.text || "") && current.length) { prompts.push(current.join("\n")); current = []; } current.push(b.text); });
+    if (current.length) prompts.push(current.join("\n"));
+    return [{ type: "open", id: "s04_situaciones", prompts }];
+  }
+  if (/Completa el diálogo/.test(sc.title)) {
+    const prompts = []; let context = []; blocks.forEach(b => { context.push(b.text); if (/_{3}/.test(b.text || "")) { prompts.push(context.join("\n")); context = []; } }); if (context.length && prompts.length) prompts[prompts.length - 1] += "\n" + context.join("\n"); return [{ type: "open", id: "s04_dialogo", prompts }];
+  }
+  if (blocks.filter(b => b.type === "open").length > 1) {
+    const start = blocks.findIndex(b => b.type === "open"); const out = blocks.slice(0, start); const prompts = []; const legacyIds = [];
+    for (let i = start; i < blocks.length; i++) { const b = blocks[i]; if (b.type === "open") { legacyIds.push(b.id); let text = b.prompts.join("\n"); if (blocks[i + 1]?.type === "p" && /^A\./.test(blocks[i + 1].text)) text += "\n" + blocks[++i].text; prompts.push(text); } else out.push(b); }
+    out.push({ type: "open", id: "s04_" + sc.title, prompts, legacyIds }); return out;
+  }
+  return blocks;
+}
 function NewSection({ k }) {
   const sec = S04_SECTIONS[k - 1];
-  return <>{sec.screens.map((sc, i) => <div key={i} className={panel}><p className={lbl + " !mt-0"} style={{ color: C.blue }}>{sc.title}</p><div className="mt-2 space-y-3">{sc.blocks.map((b, j) => <div key={j}><NewBlock b={b} />{b.type === "p" && /^Graba un audio/i.test(b.text) && <div className="mt-3" data-testid="oral-recorder"><OralRecorder sec={sec.key} /></div>}</div>)}</div></div>)}</>;
+  return <>{sec.screens.map((sc, i) => <div key={i} className={panel}><p className={lbl + " !mt-0"} style={{ color: C.blue }}>{sc.title}</p><div className="mt-2 space-y-3">{questionBlocks(sc).map((b, j) => <div key={j}><NewBlock b={b} />{b.type === "p" && /^Graba un audio/i.test(b.text) && <div className="mt-3" data-testid="oral-recorder"><OralRecorder sec={sec.key} /></div>}</div>)}</div></div>)}</>;
 }
 export default function S04Book({ S }) {
   const { user } = useAuth();

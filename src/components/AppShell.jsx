@@ -10,7 +10,7 @@ import { ZOOM_A } from "@/lib/zoom";
 import NotificationsPanel from "@/components/NotificationsPanel";
 import GlobalSearch from "@/components/GlobalSearch";
 import useDismiss from "@/hooks/useDismiss";
-import OwnerVideoBox from "@/components/OwnerVideoBox";
+import ZoomPopupBar from "@/components/ZoomPopupBar";
 import { OWNER_PHOTO, TYPED_GROUPS_COUNT } from "@/lib/contact";
 
 
@@ -155,7 +155,7 @@ export default function AppShell() {
           ))}
         </div>
       </nav>
-      {isAdmin && !pathname.startsWith("/live") && <OwnerVideoBox zoomUrl={ZOOM_A} />}
+      <ZoomPopupBar />
     </div>
   );
 }
