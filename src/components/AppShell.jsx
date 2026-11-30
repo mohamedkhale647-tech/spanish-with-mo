@@ -11,6 +11,7 @@ import NotificationsPanel from "@/components/NotificationsPanel";
 import GlobalSearch from "@/components/GlobalSearch";
 import useDismiss from "@/hooks/useDismiss";
 import CompactHeader from "@/components/CompactHeader";
+import Community from "@/components/Community";
 import ZoomPopupBar from "@/components/ZoomPopupBar";
 import { OWNER_PHOTO, TYPED_GROUPS_COUNT } from "@/lib/contact";
 
@@ -40,6 +41,7 @@ export default function AppShell() {
   useDismiss(langOpen, () => setLangOpen(false), "[data-popup=lang]");
   useDismiss(bellOpen, () => setBellOpen(false), "[data-popup=bell]");
   useEffect(() => { setLangOpen(false); setBellOpen(false); }, [pathname]);
+  const [communityOpen,setCommunityOpen]=useState(false);
   const [q, setQ] = useState("");
   const [people, setPeople] = useState(null);
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
@@ -81,7 +83,7 @@ export default function AppShell() {
 
   return (
     <div className="min-h-screen bg-brand-ink pb-20 lg:pb-0">
-      <CompactHeader links={links} isAdmin={isAdmin} profile={profile} logout={logout} notifications={data.notifications} onChanged={data.reload} search={<GlobalSearch isAdmin={isAdmin} notices={data.notifications || []} />} />
+      <CompactHeader links={links} isAdmin={isAdmin} profile={profile} logout={logout} notifications={data.notifications} onChanged={data.reload} onCommunity={()=>setCommunityOpen(true)} search={<GlobalSearch isAdmin={isAdmin} notices={data.notifications || []} />} />
 
       <div className="flex w-full gap-0">
         <aside data-testid="left-sidebar" className="sticky top-[67px] hidden h-[calc(100dvh-67px)] w-[220px] shrink-0 flex-col overflow-y-auto bg-[#0F2A44] p-3 text-white lg:flex">
@@ -100,13 +102,13 @@ export default function AppShell() {
                 {badge ? <span className={badgeTone === "live" ? "text-[10px] font-semibold tracking-wider text-[#FFB4A8]" : "flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C9A227] px-1.5 text-[11px] font-semibold text-[#0F2A44]"}>{badge}</span> : null}
               </Link>
             ))}
+            <button type="button" data-testid="community-open" onClick={()=>setCommunityOpen(true)} className="flex min-h-11 items-center gap-2.5 px-2.5 text-sm text-white"><BookOpen className="h-4 w-4"/>Comunidad</button>
           </nav>
           <p className="mt-auto px-2 text-[10px] leading-relaxed text-white/45">Learn Spanish. Build Your Future.</p>
         </aside>
         <main className={`min-w-0 flex-1 px-4 py-5 ${isAdmin && !pathname.startsWith("/live") ? "pb-[100px]" : "pb-6"}`}>{isAdmin && syncOn && <p className="no-print mb-3 rounded-xl bg-[#E7F1EC] px-4 py-2 text-xs font-medium text-[#1F6B5E]">SYNC ON · Los estudiantes ven lo mismo que tú (se actualiza cada ~5 s)</p>}{!isAdmin && follow && <p className="no-print mb-3 rounded-xl bg-[#E7F1EC] px-4 py-2 text-xs font-medium text-[#1F6B5E]">SYNC ON · Ves lo mismo que Mo</p>}{isAdmin && <TeacherTabs pathname={pathname} extra={<button type="button" onClick={toggleSync} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${syncOn ? "bg-[#0E3A6E] text-white" : "border border-[#0E3A6E] text-[#0E3A6E]"}`} title={"Nivel " + syncLevel} data-testid="sync-toggle">{syncOn ? "SYNC ON · " + syncLevel : "SYNC OFF"}</button>} />}<Outlet /></main>
       </div>
-
-
+      {communityOpen&&<Community onClose={()=>setCommunityOpen(false)}/>}
     </div>
   );
 }

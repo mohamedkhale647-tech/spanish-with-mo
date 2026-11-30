@@ -1,3 +1,4 @@
+import { Users, Activity, MessageSquare, CalendarCheck, Award, BarChart3, Send, TrendingUp, LogIn } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { collection, onSnapshot, query, orderBy, limit } from "firebase/firestore";
@@ -46,7 +47,7 @@ function LoginLog() {
   const fmt = (r) => { try { const d = r.at?.toDate ? r.at.toDate() : new Date(r.at); return d.toLocaleString("es-ES", { timeZone: "Africa/Cairo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   return (
     <section className="rounded-3xl border border-brand-line bg-white p-5" data-testid="login-log">
-      <h2 className="font-display text-xl text-[#0E3A6E]">Últimos inicios de sesión</h2>
+      <h2 className="flex items-center gap-2 text-lg font-semibold text-[#0E3A6E]"><LogIn className="h-5 w-5"/>Últimos inicios de sesión</h2>
       {!s.ready ? <p className="mt-3 text-sm text-brand-muted">…</p> : s.denied ? <p className="mt-3 text-sm text-brand-muted" data-testid="login-log-denied">No hay datos todavía (el registro de accesos necesita las reglas nuevas).</p> : s.rows.length === 0 ? <p className="mt-3 text-sm text-brand-muted" data-testid="login-log-empty">No hay datos todavía</p> : (
         <ul className="mt-3 divide-y divide-brand-line">{s.rows.map((r) => <li key={r.id} className="py-2 text-sm"><div className="flex items-center justify-between gap-2"><span className="font-semibold" style={{ color: r.ok ? "#0E3A6E" : "#C0392B" }}>{r.ok ? "Entró" : "Falló"}</span><span className="text-xs text-brand-muted">{fmt(r)}</span></div><div className="break-all text-[#111111]">{r.email}</div><div className="text-xs text-brand-muted">{r.device}</div></li>)}</ul>
       )}
@@ -54,23 +55,13 @@ function LoginLog() {
   );
 }
 
+const chartIcons = { "Estudiantes por nivel": Users, "Asistencia, últimos 7 días": CalendarCheck, "Envíos por día, últimos 14 días": Send };
 function Bars({ title, data, empty = "No hay datos todavía", color = "#0E3A6E", fmt = (v) => String(v) }) {
-  const max = Math.max(0, ...data.map((d) => d.v));
-  const W = 320, H = 130, bw = data.length ? Math.min(34, (W - 10) / data.length - 6) : 0;
-  return (
-    <section className="rounded-3xl border border-brand-line bg-white p-5" data-testid={"chart-" + title}>
-      <h2 className="font-display text-lg text-brand-cream">{title}</h2>
-      {!data.length || max === 0 ? <p className="mt-6 text-sm text-brand-muted" data-testid="chart-empty">{empty}</p> : (
-        <svg viewBox={`0 0 ${W} ${H + 36}`} className="mt-3 w-full" role="img" aria-label={title}>
-          {data.map((d, i) => { const h = Math.round((d.v / max) * H), x = 8 + i * ((W - 10) / data.length) + 3; return (
-            <g key={d.k + i}><rect x={x} y={H - h + 14} width={bw} height={h} rx="4" fill={color} /><text x={x + bw / 2} y={H + 10} textAnchor="middle" fontSize="10" fill="#111">{fmt(d.v)}</text><text x={x + bw / 2} y={H + 26} textAnchor="middle" fontSize="9" fill="#6B6B60">{String(d.k).slice(-5)}</text></g>); })}
-        </svg>)}
-    </section>
-  );
+  const max = Math.max(0, ...data.map(d => d.v)); const Icon = chartIcons[title] || TrendingUp;
+  return <section className="rounded-3xl border border-brand-line bg-white p-5" data-testid={"chart-"+title}><h2 className="flex items-center gap-2 text-base font-semibold text-[#173B63]"><Icon className="h-5 w-5 shrink-0"/>{title}</h2>{!data.length||max===0?<div className="mt-5 flex items-center gap-3 rounded-xl bg-slate-50 p-4 text-sm text-slate-500"><Icon className="h-8 w-8 shrink-0 text-slate-300"/>{empty}</div>:<ul className="mt-4 max-h-64 space-y-3 overflow-auto">{data.map((d,i)=><li key={d.k+i}><div className="mb-1 flex justify-between gap-3 text-xs text-slate-600"><span>{d.k}</span><b className="text-[#173B63]">{fmt(d.v)}</b></div><div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full" style={{width:(d.v/max*100)+"%",background:color}}/></div></li>)}</ul>}</section>;
 }
-const Kpi = ({ label, value, note }) => (
-  <div className="rounded-3xl border border-brand-line bg-white p-5" data-testid={"kpi-" + label}><p className="text-xs text-brand-muted">{label}</p><p className="mt-2 font-display text-3xl text-brand-cream">{value}</p>{note && <p className="mt-1 text-[11px] text-brand-muted">{note}</p>}</div>
-);
+const kpiIcons = { "Estudiantes": Users, "Activos ahora": Activity, "Interacciones hoy": MessageSquare, "Asistencia hoy": CalendarCheck, "Nota media": Award };
+const Kpi = ({ label, value, note }) => { const Icon=kpiIcons[label]||BarChart3; return <div className="flex items-center gap-4 rounded-3xl border border-brand-line bg-white p-5" data-testid={"kpi-"+label}><div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#E7F1EC] text-[#173B63]"><Icon className="h-7 w-7"/></div><div><p className="text-sm text-slate-500">{label}</p><p className="mt-1 text-2xl font-semibold text-[#173B63]">{value}</p>{note&&<p className="mt-1 text-[11px] text-slate-500">{note}</p>}</div></div>; };
 
 function Dash() {
   const { user, isLoadingAuth } = useAuth();
@@ -104,7 +95,7 @@ function Dash() {
     <div className="space-y-5" data-testid="teacher-dashboard">
       <div className="flex items-center justify-between gap-3"><h1 className="font-display text-3xl text-brand-cream">Dashboard</h1><p className="text-xs text-brand-muted" data-testid="dash-live"><span className="me-1 inline-block h-2 w-2 rounded-full bg-[#1A5FA0]" />En vivo · {now.toLocaleTimeString("es", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", second: "2-digit" })}</p></div>
       {denied > 0 && <p className="rounded-2xl border border-brand-line bg-white p-3 text-sm text-brand-muted" data-testid="dash-denied">{denied} de 5 fuentes no se pudieron leer (permisos). Esos datos aparecen como "No hay datos todavía".</p>}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi label="Estudiantes" value={none(String(st.rows.length))} />
         <Kpi label="Activos ahora" value={none(String(m.active))} note="Actividad en los últimos 15 min" />
         <Kpi label="Interacciones hoy" value={none(String(m.inter))} note="Envíos, progreso y señales" />
