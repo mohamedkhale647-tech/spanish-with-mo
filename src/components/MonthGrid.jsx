@@ -25,7 +25,7 @@ export default function MonthGrid({ user, slots, reload, zoom }) {
   const add = async () => {
     setMsg("");
     if (f.zoom_url && !/^https:\/\//i.test(f.zoom_url)) { setMsg("El enlace debe empezar con https://"); return; }
-    try { await base44.entities.ClassSlot.create({ date: iso(ym.y, ym.m, day), time: f.time, group: f.group, level: f.level, zoom_url: groupZoom(f.group) }); await reload(); setMsg("Clase añadida."); } catch { setMsg("No se pudo guardar (reglas o conexión)."); }
+    try { await base44.entities.ClassSlot.create({ date: iso(ym.y, ym.m, day), time: f.time, group: f.group, level: f.level, zoom_url: f.zoom_url.trim() }); await reload(); setMsg("Clase añadida."); } catch { setMsg("No se pudo guardar (reglas o conexión)."); }
   };
   const seed = async () => {
     setMsg("");
@@ -35,8 +35,8 @@ export default function MonthGrid({ user, slots, reload, zoom }) {
   const start = async (sl) => {
     setMsg("");
     try {
-      const link = groupZoom(sl.group);
-      const r = await notifyStudents({ data: { level: sl.level, group: sl.group, title: "La clase empezó: entra a Zoom ahora", body: link ? "Enlace: " + link : "Mo todavía no puso el enlace de Zoom.", kind: "session" } });
+      const link = /^https:\/\//i.test(sl.zoom_url || "") ? sl.zoom_url : "";
+      const r = await notifyStudents({ data: { level: sl.level, group: sl.group, title: "La clase empezó: entra a Zoom ahora", body: link ? "Toca para entrar a Zoom" : "Mo todavía no puso el enlace de Zoom.", kind: "session" } });
       setMsg(`Aviso enviado a ${r.sent} estudiante(s) del Grupo ${sl.group} (${sl.level}).`);
     } catch { setMsg("No se pudo enviar (reglas o conexión)."); }
   };
@@ -69,7 +69,7 @@ export default function MonthGrid({ user, slots, reload, zoom }) {
           {slot && (
             <div className="mt-3 rounded-xl bg-white p-3 text-sm">
               <p className="font-medium text-brand-cream">Grupo {slot.group} · {slot.level} · {slot.time}</p>
-              {true ? <a href={groupZoom(slot.group)} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-[#0F2A44] underline">Zoom <ExternalLink className="h-3.5 w-3.5" /></a> : <p className="mt-2 text-xs text-brand-muted">Todavía no hay enlace de Zoom.</p>}
+              {/^https:\/\//i.test(slot.zoom_url || "") ? <a href={slot.zoom_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-[#0F2A44] underline">Zoom <ExternalLink className="h-3.5 w-3.5" /></a> : <p className="mt-2 text-xs text-brand-muted">Todavía no hay enlace de Zoom.</p>}
               {isAdmin && <div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={() => start(slot)} className="inline-flex items-center gap-1.5 rounded-full bg-[#0F2A44] px-4 py-2 text-xs font-medium text-white"><Play className="h-3.5 w-3.5" /> Iniciar clase</button><button type="button" onClick={() => del(slot.id)} className="rounded-full border border-brand-line px-4 py-2 text-xs">Borrar</button></div>}
             </div>
           )}

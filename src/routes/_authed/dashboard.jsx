@@ -48,7 +48,7 @@ function Dashboard() {
           <h1 className="mt-2 flex items-center gap-2 font-display text-3xl text-brand-cream sm:text-4xl">¡{greeting()}, {first}! <Sparkles className="h-6 w-6 text-[#8A6D12]" /></h1>
         </div>
         {isAdmin ? (
-          <a href={groupZoom(profile?.group)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0F2A44] px-5 py-2.5 text-sm font-medium text-white">Entrar a Zoom <ExternalLink className="h-4 w-4" /></a>
+          <span className="inline-flex items-center gap-2 rounded-full bg-gray-300 px-5 py-2.5 text-sm font-medium text-[#0F2A44]">Link pendiente</span>
         ) : null}
       </div>
 

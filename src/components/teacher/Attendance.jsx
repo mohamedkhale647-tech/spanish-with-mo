@@ -33,7 +33,7 @@ export default function Attendance({ level }) {
     } catch { setErr("No se pudo cargar la lista."); }
   };
   useEffect(() => { load(); const t = setInterval(load, 8000); return () => clearInterval(t); }, [level, grp]);
-  const waText = () => `Entra ahora - Clase ${level} Grupo ${grp} empezó. Zoom: ${groupZoom(grp)} · Sitio: ${SITE_URL}/app/`;
+  const waText = () => `Entra ahora - Clase ${level} Grupo ${grp} empezó.  Sitio: ${SITE_URL}/app/`;
   const waOne = (phone) => { const d = String(phone || "").replace(/\D/g, ""); return d ? `https://wa.me/${d}?text=${encodeURIComponent(waText())}` : ""; };
   const waGroup = () => `https://wa.me/?text=${encodeURIComponent(waText())}`;
   const startClass = async () => { setErr(""); try { const r = await notifyStudents({ data: { level, group: grp, title: `Entra ahora - Clase ${level} empezó`, body: "", byGroup: true, kind: "session" } }); setStarted(`Aviso en el sitio enviado a ${r.sent} estudiante(s) del Grupo ${grp}.`); } catch { setErr("No se pudo enviar el aviso."); } };

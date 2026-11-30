@@ -82,7 +82,7 @@ export default function LiveRoom() {
           <button type="button" onClick={() => setBig((v) => !v)} className="min-h-8 rounded-full border border-white/40 px-3">{big ? "Reducir" : "Agrandar"}</button>
           <button type="button" onClick={() => setWbOpen(true)} className="min-h-8 rounded-full bg-white px-3 font-semibold text-[#0F2A44]" data-testid="pizarra-btn">Pizarra</button>
           {!isT && <button type="button" onClick={() => setHand(room, me.uid, me.name, !myHand?.up).catch(onErr)} className="min-h-8 rounded-full bg-[#C9A227] px-3 font-semibold text-[#0F2A44]" data-testid="hand-btn">{myHand?.up ? "Bajar la mano" : "Quiero participar"}</button>}
-          <a href={groupZoom(isT ? grp : profile?.group)} target="_blank" rel="noreferrer" className="min-h-8 rounded-full bg-[#2D8CFF] px-3 py-1.5 font-semibold">Abrir Zoom</a>
+          <span className="min-h-8 rounded-full bg-white/20 px-3 py-1.5 font-semibold text-white/80">Zoom: usa el botón de la clase</span>
           <span className="text-white/60">Presencia y mano levantada. El video está en Zoom.</span>
         </div>
       </div>
