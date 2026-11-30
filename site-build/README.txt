@@ -1,1 +1,0 @@
-Static deploy-tree record of live pl92 (public pages, css, fonts, images, assets/expresiones.json with 266 items, daily-panel.js). Left out on purpose: the compiled app bundle (app/assets/*.js) and the .surge manifest. App source is in src/ (pl88). Replaces the pl91 record (kept in git history). Zoom pwd values are redacted.

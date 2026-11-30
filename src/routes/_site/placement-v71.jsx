@@ -145,16 +145,16 @@ function Page() {
     </div>);
 
   return (
-    <div className={box} data-testid="report">
+    <div className={box} data-testid="report"><div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"><b>Datos limitados · بيانات محدودة</b><p className="mt-2">Solo se han usado {rep.n} preguntas de las 40 previstas. El banco actual es preliminar; esta cifra no permite una medición completa de tu nivel.</p><p className="mt-2" dir="rtl">النتيجة استرشادية جدًا لأن عدد الأسئلة المتاحة قليل. مفيش بيانات في مهارة لا يعني إن مستواك فيها صفر.</p></div>
       <p className="text-sm uppercase tracking-widest text-brand-muted">Diagnóstico</p>
-      {rep.score.max === 0 || rep.score.score === 0 ? <div data-testid="unknown"><p className="mt-2 text-xl text-brand-cream">No pudimos determinar tu nivel - Habla con Mo</p><ContactButtons className="mt-3" /></div> : <p className="mt-2 text-xl text-brand-cream">Tu nivel estimado: <b data-testid="rep-level">{rep.level}</b></p>}
-      <p className="text-sm font-semibold text-[#8A6D12]">Estimación, no certificado oficial · Revisado por profesor en 24h</p>
+      {rep.score.max === 0 || rep.score.score === 0 ? <div data-testid="unknown"><p className="mt-2 text-xl text-brand-cream">No pudimos determinar tu nivel - Habla con Mo</p><ContactButtons className="mt-3" /></div> : <p className="mt-2 text-xl text-brand-cream">Nivel orientativo: <b className="mt-2 block text-5xl text-[#0E3A6E]" data-testid="rep-level">{rep.level}</b></p>}
+      <p className="text-sm font-semibold text-[#8A6D12]">Estimación preliminar, no certificado oficial · Pendiente de revisión del profesor</p>
       <div className="mt-4 space-y-3">{SKILLS.map((s) => (
-        <div key={s}><p className="text-sm text-brand-cream">{s}: {rep.skills[s] == null ? "sin datos (na)" : rep.skills[s] + "%"}</p>
-          <div className="h-3 overflow-hidden rounded-full bg-black/10"><div className="h-full bg-gradient-to-r from-[#0F2A44] to-[#C9A227]" style={{ width: (rep.skills[s] ?? 0) + "%" }} /></div></div>))}</div>
+        <div key={s}><p className="text-sm text-brand-cream">{s}: {rep.skills[s] == null ? "Sin evaluar · لم يُختبر" : rep.skills[s] + "%"}</p>
+          {rep.skills[s] != null && <div className="mt-1 h-3 overflow-hidden rounded-full bg-black/10"><div className="h-full bg-[#0E3A6E]" style={{ width: rep.skills[s] + "%" }} /></div>}</div>))}</div>
       <p className="mt-4 font-semibold text-brand-cream">Puntos fuertes</p><p className="text-brand-cream/80">{rep.strengths.length ? rep.strengths.join(", ") : "Todavía no hay datos suficientes."}</p>
       <p className="mt-3 font-semibold text-brand-cream">Para mejorar</p>
-      <ul className="list-disc ps-5 text-brand-cream/80">{rep.gaps.length ? rep.gaps.map((g, i) => <li key={i}>{g.gap}</li>) : <li>Ninguno detectado en las preguntas disponibles.</li>}</ul>
+      <ul className="list-disc ps-5 text-brand-cream/80">{rep.gaps.length ? rep.gaps.map((g, i) => <li key={i}>{g.gap}</li>) : <li>No se detectaron dificultades en esta muestra limitada; eso no descarta que existan otras.</li>}</ul>
       <p className="mt-3 text-xs text-brand-muted">Puntuación ponderada provisional: {rep.score.score}/{rep.score.max}. IRT sin calibrar (hace falta un piloto de 50 alumnos). Preguntas usadas: {rep.n} de 40 previstas.</p>
             {saved === "no" && <p className="mt-1 text-xs text-[#8A6D12]">No se pudo guardar tu resultado ahora.</p>}
       <div className="no-print mt-5 flex gap-2"><button type="button" className={btn} onClick={() => setStep("review")} data-testid="to-review">Revisar mis respuestas</button></div>

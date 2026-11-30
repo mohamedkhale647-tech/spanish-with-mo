@@ -1,22 +1,19 @@
 // Replaces Base44 server functions: grading and saving now happen in the browser, stored in Firestore.
 import { base44 } from "@/api/base44Client";
 import { getAuthState } from "@/lib/AuthContext";
-import { gradeAnswer, ANSWER_KEYS } from "@/lib/answerKeys";
+import { gradeRemote } from "@/lib/remoteGrader";
 import { SECTIONS } from "@/content/session03";
 
 const findBlock = (id) => SECTIONS.flatMap((s) => s.blocks || []).find((b) => b.id === id);
 
-function correctText(block, activityId) {
-  const key = ANSWER_KEYS[activityId];
-  if (!key) return "";
-  if (key.answers) return Object.entries(key.answers).map(([k, v]) => `${k}: ${v}`).join(" · ");
-  if (key.categories) return "";
-  return block?.options?.[key.correct] ?? "";
+function correctText(block, activityId, graded) {
+  return graded?.correctText || (graded?.correctIndex != null ? block?.options?.[graded.correctIndex] ?? "" : "");
 }
 
 export const saveWork = async ({ data }) => {
   const u = getAuthState().user;
-  const graded = gradeAnswer(data.activityId, { choice: data.choice, values: data.values });
+  let idToken = ""; try { idToken = (await (await import("@/lib/firebase")).auth?.currentUser?.getIdToken?.()) || ""; } catch {}
+  const graded = await gradeRemote({ idToken, activityId: data.activityId, choice: data.choice, values: data.values });
   const payload = {
     session_slug: data.sessionSlug, section_key: data.sectionKey, activity_id: data.activityId, kind: data.kind,
     prompt: (data.prompt || "").slice(0, 600),
@@ -44,7 +41,7 @@ export const saveWork = async ({ data }) => {
       await base44.entities.Mistake.create({
         session_slug: data.sessionSlug, section_key: data.sectionKey, activity_id: data.activityId,
         prompt: (data.prompt || "").slice(0, 600), response: payload.response.slice(0, 600),
-        correct_text: correctText(block, data.activityId).slice(0, 300), explanation: (graded.explanation || "").slice(0, 600), skill: skillOf({ kind: data.kind, section_key: data.sectionKey, max_score: 1 }),
+        correct_text: correctText(block, data.activityId, graded).slice(0, 300), explanation: (graded.explanation || "").slice(0, 600), skill: skillOf({ kind: data.kind, section_key: data.sectionKey, max_score: 1 }),
         student_email: u.email, student_name: u.full_name || u.email, date: new Date().toISOString(),
       });
     }

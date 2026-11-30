@@ -136,10 +136,25 @@ function NewBlock({ b }) {
   const draftKey = "swm_s04_answer_" + (user?.id || "anon") + "_" + (b.id || (b.prompts || []).join("|"));
   const [v, setValue] = useState(() => { try { const saved = JSON.parse(localStorage.getItem(draftKey)); if (saved) return saved; const migrated = {}; (b.legacyIds || []).forEach((id, i) => { const old = JSON.parse(localStorage.getItem("swm_s04_answer_" + (user?.id || "anon") + "_" + id)); if (old?.[0]) migrated[i] = old[0]; }); return migrated; } catch { return {}; } });
   const setV = (next) => { setValue(next); try { localStorage.setItem(draftKey, JSON.stringify(next)); } catch { /* Keep the editable draft in memory if browser storage is unavailable. */ } };
+  const [sending, setSending] = useState(false);
+  const [submitState, setSubmitState] = useState(null);
+  async function submitAnswer() {
+    const values = b.type === "choice" ? { choice: v.choice || "", reason: v.reason || "" } : v;
+    if (b.type === "choice" && !v.choice) { setSubmitState({ error: "Elige una opción antes de enviar." }); return; }
+    if (!Object.values(values).some(x => String(x || "").trim())) { setSubmitState({ error: "Escribe tu respuesta antes de enviar." }); return; }
+    setSending(true); setSubmitState(null);
+    try {
+      await saveWork({ data: { sessionSlug: "b11-04", sectionKey: b.sectionKey || "practica", activityId: b.id, kind: b.type === "choice" ? "mcq" : "text", prompt: (b.prompts || [b.prompt || ""]).join(" | "), response: JSON.stringify(values), values } });
+      setSubmitState({ ok: true });
+    } catch { setSubmitState({ error: "No se pudo entregar. Tu borrador sigue en este navegador; no se ha confirmado el envío a Mo." }); }
+    finally { setSending(false); }
+  }
+  const submitBar = <div className="mt-4 rounded-xl border border-[#E6E1D6] p-3" data-testid="submit-work"><p className="!mt-0 !text-xs text-slate-500">Borrador en este navegador. Enviar entrega esta actividad a Mo.</p><button type="button" onClick={submitAnswer} disabled={sending} className="mt-2 min-h-11 rounded-full bg-[#0E3A6E] px-5 py-2 text-sm font-semibold text-white" data-testid="submit-answer">{sending ? "Enviando…" : "Enviar a Mo"}</button>{submitState?.ok && <p role="status" className="!text-sm">Entrega guardada. Pendiente de revisión de Mo; el autocorrector aún no está disponible.</p>}{submitState?.error && <p role="alert" className="!text-sm text-red-800">{submitState.error}</p>}</div>;
+  if (b.type === "choice") return <fieldset className="rounded-2xl border border-[#D9D4C8] p-4" data-testid="interactive-choice"><legend className="px-2 font-semibold">{b.prompt}</legend><div className="space-y-2">{b.options.map((t, i) => <label key={i} className={"flex cursor-pointer items-start gap-3 rounded-xl border p-3 " + (v.choice === t ? "border-[#0E3A6E] bg-[#EEF3F9]" : "border-[#E6E1D6] bg-white")}><input className="mt-1" type="radio" name={b.id} checked={v.choice === t} onChange={() => { setV({ ...v, choice: t }); setSubmitState(null); }} /><span>{t}</span></label>)}</div><label className="mt-4 block text-sm font-semibold">{b.reasonPrompt || "Explica tu decisión."}<textarea rows={3} value={v.reason || ""} onChange={e => setV({ ...v, reason: e.target.value })} className="mt-2 w-full rounded-xl border border-[#D9D4C8] bg-white p-3 text-base" /></label>{submitBar}</fieldset>;
   if (b.type === "p") return <p className="text-[17px] leading-[1.75]" style={{ color: C.text }}>{b.text}</p>;
   if (b.type === "note") return <p className="rounded-xl border-l-4 p-3 text-[15px] font-semibold" style={{ background: "#FFF4E0", borderColor: C.amber, color: C.text }}>{b.text}</p>;
   if (b.type === "list") return <ul className="list-disc space-y-1 ps-5 text-[16px]" style={{ color: C.text }}>{b.items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
-  if (b.type === "open") return <div><PagedOpen b={b} v={v} setV={setV} /><div className="mt-3 flex items-center justify-between gap-3"><span className="text-xs text-slate-500">Borrador en este navegador</span><button type="button" className="rounded-lg border px-3 py-2 text-sm text-[#173B63]" onClick={() => setV({})}>Borrar mis respuestas</button></div></div>;
+  if (b.type === "open") return <div><PagedOpen b={b} v={v} setV={setV} />{submitBar}<div className="mt-3 flex items-center justify-between gap-3"><span className="text-xs text-slate-500">Borrador en este navegador</span><button type="button" className="rounded-lg border px-3 py-2 text-sm text-[#173B63]" onClick={() => setV({})}>Borrar mis respuestas</button></div></div>;
   if (b.type === "pending") return <p className="rounded-xl border border-dashed p-4 text-sm" style={{ borderColor: C.muted, color: C.muted }} data-testid="audio-pending">{b.text}</p>;
   if (b.type === "video") return <div data-testid="video-card"><p className="mb-2 text-sm" style={{ color: C.muted }}><b style={{ color: C.navy }}>{b.title}</b> · {b.source} · EN CLASE</p><VideoExcerpt initialId={b.yt} teacher={user?.role === "admin"} /><a className="mt-1 inline-block text-xs underline" style={{ color: C.navy }} href={b.url} target="_blank" rel="noreferrer">Ver en YouTube</a></div>;
   if (b.type === "link") return <a href={b.url} target="_blank" rel="noreferrer" className="block rounded-2xl border bg-white p-4" style={{ borderColor: "#E3DED2" }} data-testid="video-card"><b style={{ color: C.navy }}>{b.title}</b><br /><span className="text-sm" style={{ color: C.muted }}>{b.source} · {b.text}</span><br /><span className="text-sm font-semibold" style={{ color: C.navy }}>Ver →</span></a>;
@@ -147,6 +162,13 @@ function NewBlock({ b }) {
 }
 function questionBlocks(sc) {
   const blocks = sc.blocks;
+  if (sc.title === "Una oportunidad inesperada") {
+    const first = blocks.findIndex(b => /^A\. /.test(b.text || ""));
+    if (first >= 0) {
+      const options = blocks.slice(first, first + 4).map(b => b.text);
+      return [...blocks.slice(0, first), { type: "choice", id: "s04_carlos_decision", sectionKey: "empieza", prompt: "¿Qué debería hacer Carlos?", options, reasonPrompt: "1. Elige una opción y explica tu decisión." }, ...blocks.slice(first + 5)];
+    }
+  }
   if (/Actividad 1\. Elige/.test(sc.title)) {
     const prompts = []; let current = [];
     blocks.forEach(b => { if (/^Situación [A-Z]:/.test(b.text || "") && current.length) { prompts.push(current.join("\n")); current = []; } current.push(b.text); });

@@ -7,6 +7,7 @@ import LiveClock, { useLiveSlots } from "@/components/LiveClock";
 import Attendance from "@/components/teacher/Attendance";
 import { BOXES } from "@/lib/skills";
 import { SKILLS } from "@/lib/skills";
+import { GOOGLE_GROUPS, listGoogleStudents } from "@/lib/swm";
 
 export default function LivePanel() {
   const [level, setLevel] = useState("B1.1");
@@ -50,16 +51,42 @@ export default function LivePanel() {
       setMsg("Enlace de Zoom guardado para " + level + ".");
     } catch { setMsg("No se pudo guardar."); }
   };
+  const [taskGroup, setTaskGroup] = useState(""); const [adding, setAdding] = useState(false);
+  useEffect(() => setTaskGroup(""), [level]);
   const [tt, setTt] = useState(""); const [tb, setTb] = useState(""); const [tk, setTk] = useState("task"); const [tu, setTu] = useState("");
   const addItem = async () => {
     setMsg("");
     if (!tt.trim()) { setMsg("Escribe el título."); return; }
     if (tu.trim() && !/^https?:\/\//i.test(tu.trim())) { setMsg("El enlace debe empezar con https://"); return; }
+    setAdding(true);
+    let saved = 0;
     try {
-      await base44.entities.TeacherItem.create({ audience: "level:" + level, level, kind: tk, title: tt.trim().slice(0, 140), body: tb.trim().slice(0, 2000), url: tu.trim() });
-      await notifyStudents({ data: { level, title: tk === "task" ? "Tarea nueva de Mo" : "Material nuevo de Mo", body: tt.trim().slice(0, 120), link: "/tasks", kind: "session" } });
-      setTt(""); setTb(""); setTu(""); setMsg("Añadido para todos los estudiantes de " + level + ".");
-    } catch { setMsg("No se pudo guardar (reglas o conexión)."); }
+      const item = { level, kind: tk, title: tt.trim().slice(0, 140), body: tb.trim().slice(0, 2000), url: tu.trim() };
+      if (taskGroup) {
+        const google = await listGoogleStudents();
+        const legacy = await base44.entities.AccessList.list();
+        const emails = new Set();
+        [...google.map(x => ({ ...x, email: x.id })), ...legacy].forEach(x => {
+          if (x.active === false || x.status === "inactive") return;
+          const sameLevel = String(x.level || "").toUpperCase() === level.toUpperCase();
+          const g = String(x.group || "").trim().toUpperCase();
+          if (sameLevel && (g === taskGroup || g === level.toUpperCase() + " GRUPO " + taskGroup) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email || "")) emails.add(x.email.toLowerCase());
+        });
+        if (!emails.size) { setMsg("No se encontraron estudiantes activos para ese grupo. No se ha enviado nada."); return; }
+        for (const email of emails) {
+          await base44.entities.TeacherItem.create({ ...item, audience: email, student_email: email, group: taskGroup });
+          saved++;
+        }
+        setTt(""); setTb(""); setTu("");
+        setMsg("Guardado para " + saved + " estudiante(s) de " + level + " · Grupo " + taskGroup + ". Aparece en sus tareas; no se envió un aviso adicional.");
+      } else {
+        await base44.entities.TeacherItem.create({ ...item, audience: "level:" + level });
+        saved = 1;
+        setTt(""); setTb(""); setTu("");
+        setMsg("Guardado para todo el nivel " + level + ". Aparece en sus tareas; no se envió un aviso adicional.");
+      }
+    } catch { setMsg(saved ? "Guardado parcial: " + saved + " registro(s). No repitas el envío sin revisar las tareas para evitar duplicados." : "No se pudo guardar (reglas o conexión). No se confirmó la entrega."); }
+    finally { setAdding(false); }
   };
   const close = async (id) => { await base44.entities.LiveQuestion.update(id, { open: false }); load(); };
   return (
@@ -78,12 +105,14 @@ export default function LivePanel() {
         <button type="button" onClick={ask} className="rounded-full bg-[#0E3A6E] px-4 py-2 text-sm font-semibold text-white">Enviar pregunta</button>
       </div>
       <div className="mt-5 border-t border-brand-line pt-4">
-        <p className="text-sm font-medium text-brand-cream">Añadir tarea o material para todo el nivel {level}</p>
-        <div className="mt-2 grid gap-2">
-          <div className="flex gap-2"><select value={tk} onChange={(e) => setTk(e.target.value)} className="rounded-xl border border-brand-line bg-white px-3 py-2 text-sm"><option value="task">Tarea</option><option value="material">Material</option></select><input value={tt} onChange={(e) => setTt(e.target.value)} placeholder="Título" className="flex-1 rounded-xl border border-brand-line bg-white px-3 py-2 text-sm" /></div>
+        <p className="text-sm font-medium text-brand-cream">Añadir tarea o material · {level}</p>
+        <div className="mt-2 grid gap-2" data-testid="group-assignment">
+          <label className="text-xs text-brand-muted">Destinatarios<select aria-label="Destinatarios de la tarea" value={taskGroup} onChange={e => setTaskGroup(e.target.value)} className="mt-1 block w-full rounded-xl border border-brand-line bg-white px-3 py-2 text-sm"><option value="">Todo el nivel {level}</option>{GOOGLE_GROUPS.filter(([l]) => l === level).map(([,g]) => <option key={g} value={g}>{level} · Grupo {g}</option>)}</select></label>
+          <p className="text-xs text-brand-muted">Se guarda en las tareas del alumnado seleccionado. No inicia una clase ni envía mensajes externos.</p>
+          <div className="flex min-w-0 flex-wrap gap-2"><select value={tk} onChange={(e) => setTk(e.target.value)} className="rounded-xl border border-brand-line bg-white px-3 py-2 text-sm"><option value="task">Tarea</option><option value="material">Material</option></select><input value={tt} onChange={(e) => setTt(e.target.value)} placeholder="Título" className="flex-1 rounded-xl border border-brand-line bg-white px-3 py-2 text-sm" /></div>
           <textarea value={tb} onChange={(e) => setTb(e.target.value)} rows={2} placeholder="Instrucciones" className="rounded-xl border border-brand-line bg-white px-3 py-2 text-sm" />
           <input value={tu} onChange={(e) => setTu(e.target.value)} placeholder="Enlace https:// (opcional)" className="rounded-xl border border-brand-line bg-white px-3 py-2 text-sm" />
-          <button type="button" onClick={addItem} className="justify-self-start rounded-full bg-[#0E3A6E] px-6 py-2.5 text-sm font-semibold text-white">+ Añadir tarea</button>
+          <button type="button" onClick={addItem} disabled={adding} className="justify-self-start rounded-full bg-[#0E3A6E] px-6 py-2.5 text-sm font-semibold text-white">{adding ? "Guardando…" : "+ Guardar para " + (taskGroup ? "Grupo " + taskGroup : "todo " + level)}</button>
         </div>
       </div>
       {msg && <p className="mt-3 text-xs text-brand-cream">{msg}</p>}

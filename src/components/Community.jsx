@@ -4,7 +4,12 @@ import { Users, X, BookOpen, UserRound, ChevronDown } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { base44 } from "@/api/base44Client";
 // Real groups: students grouped by the level/group saved in their real record. Read-only. No chat, nothing is written.
-export default function Community({ onClose }) {
+export default function Community({ onClose, compact }) {
+  const [shown, setShown] = useState(false);
+  if (compact || !onClose) return <><button type="button" onClick={() => setShown(true)} className="rounded-full border border-current px-4 py-2 text-sm">Ver comunidad</button>{shown && <Community onClose={() => setShown(false)} />}</>;
+  return <CommunityDialog onClose={onClose} />;
+}
+function CommunityDialog({ onClose }) {
   const { user, profile } = useAuth();
   const isAdmin = user?.role === "admin";
   const [rows, setRows] = useState(null), [open, setOpen] = useState(null), [err, setErr] = useState(false);
