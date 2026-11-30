@@ -36,14 +36,36 @@ function useLive(key, enabled) {
 }
 
 
-function LoginLog() {
+function StudentTable({ students, logs, ready, denied }) {
+  const last = {};
+  logs.forEach((r) => { if (r.ok && r.email) { const k = r.email.toLowerCase(); const d = r.at?.toDate ? r.at.toDate() : new Date(r.at); if (!last[k] || d > last[k]) last[k] = d; } });
+  const f = (d) => { try { return d.toLocaleString("es-ES", { timeZone: "Africa/Cairo", day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return "—"; } };
+  const joined = (r) => { const v = r.created_date || r.created_at || r.start_date || r.added_at; if (!v) return "—"; const d = v?.toDate ? v.toDate() : new Date(v); return isNaN(d) ? "—" : d.toLocaleDateString("es-ES", { timeZone: "Africa/Cairo" }); };
+  const rows = [...students].sort((a, b) => String(a.level || "~").localeCompare(String(b.level || "~")) || String(a.full_name || a.email).localeCompare(String(b.full_name || b.email)));
+  return (
+    <section className="rounded-3xl border border-brand-line bg-white p-5" data-testid="student-table">
+      <h2 className="flex items-center gap-2 text-lg font-semibold text-[#0E3A6E]"><Users className="h-5 w-5"/>Estudiantes: nivel, alta y último acceso</h2>
+      {!ready ? <p className="mt-3 text-sm text-brand-muted">…</p> : denied ? <p className="mt-3 text-sm text-brand-muted">No se pudo leer la lista de estudiantes (permisos).</p> : rows.length === 0 ? <p className="mt-3 text-sm text-brand-muted">No hay datos todavía</p> : (
+        <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[520px] text-left text-sm"><thead className="text-xs text-slate-500"><tr><th className="py-2 pr-3">Estudiante</th><th className="pr-3">Nivel</th><th className="pr-3">Grupo</th><th className="pr-3">Alta</th><th>Último acceso</th></tr></thead>
+        <tbody className="divide-y divide-brand-line">{rows.map((r) => <tr key={r.id}><td className="py-2 pr-3"><div className="font-semibold text-[#0E3A6E]">{r.full_name || "—"}</div><div className="break-all text-xs text-slate-500">{r.email}</div></td><td className="pr-3">{r.level || "—"}</td><td className="pr-3">{r.group || "—"}</td><td className="pr-3">{joined(r)}</td><td>{last[(r.email || "").toLowerCase()] ? f(last[(r.email || "").toLowerCase()]) : "—"}</td></tr>)}</tbody></table></div>
+      )}
+      <p className="mt-2 text-[11px] text-slate-500">"—" = el dato no existe en el registro. Último acceso viene del registro de inicios de sesión (últimos 200).</p>
+    </section>
+  );
+}
+
+function useLogs(n) {
   const [s, setS] = useState({ rows: [], ready: false, denied: false });
   useEffect(() => {
     if (import.meta.env.VITE_PREVIEW) { try { setS({ rows: JSON.parse(localStorage.getItem("swm_demo_loginlogs") || "[]"), ready: true, denied: false }); } catch { setS({ rows: [], ready: true, denied: false }); } return; }
-    return onSnapshot(query(collection(db, "login_logs"), orderBy("at", "desc"), limit(30)),
+    return onSnapshot(query(collection(db, "login_logs"), orderBy("at", "desc"), limit(n)),
       (snap) => setS({ rows: snap.docs.map((d) => ({ id: d.id, ...d.data() })), ready: true, denied: false }),
       () => setS({ rows: [], ready: true, denied: true }));
-  }, []);
+  }, [n]);
+  return s;
+}
+function LoginLog() {
+  const s = useLogs(30);
   const fmt = (r) => { try { const d = r.at?.toDate ? r.at.toDate() : new Date(r.at); return d.toLocaleString("es-ES", { timeZone: "Africa/Cairo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   return (
     <section className="rounded-3xl border border-brand-line bg-white p-5" data-testid="login-log">
@@ -67,6 +89,7 @@ function Dash() {
   const { user, isLoadingAuth } = useAuth();
   const ok = user?.role === "admin";
   const st = useLive("students", ok), at = useLive("attendance", ok), sb = useLive("submissions", ok), pr = useLive("progress", ok), sg = useLive("signals", ok);
+  const lg = useLogs(200);
   const [now, setNow] = useState(new Date());
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 5000); return () => clearInterval(t); }, []);
   const m = useMemo(() => {
@@ -108,6 +131,7 @@ function Dash() {
         <Bars title="Envíos por día, últimos 14 días" data={m.sub14} />
         <Bars title="Progreso medio por sesión (secciones completadas)" data={m.bySession} color="#1A5FA0" />
       </div>
+      <StudentTable students={st.rows} logs={lg.rows} ready={st.ready} denied={st.denied} />
       <LoginLog />
       <p className="text-[11px] text-brand-muted">Solo datos reales de Firestore. No se escribe nada desde esta página.</p>
     </div>

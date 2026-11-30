@@ -86,6 +86,7 @@ function StudentProfilePage() {
             {student?.full_name || email}
           </h1>
           <p className="mt-1 text-[12px] text-brand-muted">{email}{student?.sid ? " · " + student.sid : ""}</p>
+          {student && (String(student.phone || "").replace(/\D/g, "").length > 6 ? <a data-testid="student-whatsapp" href={"https://wa.me/" + String(student.phone).replace(/\D/g, "") + "?text=" + encodeURIComponent("Hola " + (student.full_name || "") + ", ")} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center rounded-full bg-[#25D366] px-5 text-sm font-semibold text-[#0F2A44]">Escribir por WhatsApp{student.phone ? " · " + student.phone : ""}</a> : <p className="mt-2 text-xs text-brand-muted" data-testid="student-no-phone">Este estudiante no tiene teléfono registrado.</p>)}
         </div>
         {student && (
           <div className="flex items-center gap-2">
