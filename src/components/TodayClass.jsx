@@ -13,7 +13,7 @@ const startOf = (s) => new Date(`${s.date}T${String(s.time).slice(0, 5)}:00`);
 const hms = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); return `${p2(Math.floor(t / 3600))}:${p2(Math.floor((t % 3600) / 60))}:${p2(t % 60)}`; };
 
 // Today's class for THIS group and level only. Uses the device clock and the start time from Calendario. No server timer.
-export default function TodayClass({ group, level }) {
+export default function TodayClass({ group, level, selectedSlot }) {
   const [slots, setSlots] = useState(null);
   const [now, setNow] = useState(Date.now());
   const [abs, setAbs] = useState(null); const [absOpen, setAbsOpen] = useState(false);
@@ -28,7 +28,7 @@ export default function TodayClass({ group, level }) {
   const d = new Date(now); const today = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
   const todays = mine.filter((s) => s.date === today).sort((a, b) => String(a.time).localeCompare(String(b.time)));
   const upcoming = mine.filter((s) => startOf(s).getTime() + CLASS_MINUTES * 6e4 > now).sort((a, b) => startOf(a) - startOf(b));
-  const slot = todays.find((s) => startOf(s).getTime() + CLASS_MINUTES * 6e4 > now) || todays[todays.length - 1];
+  const slot = selectedSlot || todays.find((s) => startOf(s).getTime() + CLASS_MINUTES * 6e4 > now) || todays[todays.length - 1];
   const wrap = "rounded-3xl bg-[#0F2A44] p-5 text-white sm:p-7";
   if (!slot) return (<section data-testid="today-card" className={wrap}><p className="text-[10px] uppercase tracking-[0.22em] text-white/60">Clase de hoy</p><p className="mt-3 text-lg">No hay clase hoy.</p></section>);
   const start = startOf(slot).getTime(); const end = start + CLASS_MINUTES * 6e4;
