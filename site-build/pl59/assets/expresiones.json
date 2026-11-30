@@ -114,42 +114,43 @@
   "source": "Spanish with Mo",
   "image": null,
   "slot": 1,
-  "schedule_key": "2026-12-01-1"
+  "schedule_key": "2026-12-01-1",
+  "also": [
+   {
+    "id": 5,
+    "date": "2026-12-02",
+    "type": "Verbo",
+    "term": "Chapurrear",
+    "emoji": "🗣️",
+    "arabic_msa": "يتحدث لغة بصعوبة",
+    "arabic_egyptian": "بيرطن / بيتكلم لغة مكسّرة",
+    "explanation_es": [
+     "Hablas un idioma un poco.",
+     "Hablas con errores.",
+     "Pero la gente te entiende."
+    ],
+    "examples": [
+     {
+      "es": "Chapurreo un poco de italiano.",
+      "ar": "بتكلم إيطالي مكسّر شوية."
+     },
+     {
+      "es": "Mi padre chapurrea inglés.",
+      "ar": "أبويا بيتكلم إنجليزي مكسّر."
+     }
+    ],
+    "level": "A1",
+    "source": "Spanish with Mo",
+    "image": null,
+    "slot": 0,
+    "conjugation_present": "yo / tú / él: chapurreo, chapurreas, chapurrea"
+   }
+  ]
  },
  {
   "id": 5,
   "date": "2026-12-02",
-  "type": "Verbo",
-  "term": "Chapurrear",
-  "emoji": "🗣️",
-  "arabic_msa": "يتحدث لغة بصعوبة",
-  "arabic_egyptian": "بيرطن / بيتكلم لغة مكسّرة",
-  "explanation_es": [
-   "Hablas un idioma un poco.",
-   "Hablas con errores.",
-   "Pero la gente te entiende."
-  ],
-  "examples": [
-   {
-    "es": "Chapurreo un poco de italiano.",
-    "ar": "بتكلم إيطالي مكسّر شوية."
-   },
-   {
-    "es": "Mi padre chapurrea inglés.",
-    "ar": "أبويا بيتكلم إنجليزي مكسّر."
-   }
-  ],
-  "level": "A1",
-  "source": "Spanish with Mo",
-  "image": null,
-  "slot": 0,
-  "conjugation_present": "yo / tú / él: chapurreo, chapurreas, chapurrea",
-  "schedule_key": "2026-12-02-0"
- },
- {
-  "id": 8,
-  "date": "2026-12-03",
-  "slot": 0,
+  "slot": 1,
   "type": "Verbo",
   "term": "Regatear",
   "emoji": "🤝",
@@ -174,10 +175,10 @@
   "source": "Spanish with Mo",
   "image": null,
   "conjugation_present": "yo / tú / él: regateo, regateas, regatea",
-  "schedule_key": "2026-12-03-0"
+  "schedule_key": "2026-12-02-1"
  },
  {
-  "id": 10,
+  "id": 6,
   "date": "2026-12-04",
   "type": "Expresión",
   "term": "Sonar la flauta",
@@ -206,7 +207,7 @@
   "schedule_key": "2026-12-04-1"
  },
  {
-  "id": 11,
+  "id": 7,
   "date": "2026-12-04",
   "slot": 2,
   "type": "Verbo",
@@ -236,7 +237,7 @@
   "schedule_key": "2026-12-04-2"
  },
  {
-  "id": 12,
+  "id": 8,
   "date": "2026-12-05",
   "type": "Palabra",
   "term": "Piropo",
@@ -265,7 +266,7 @@
   "schedule_key": "2026-12-05-1"
  },
  {
-  "id": 13,
+  "id": 9,
   "date": "2026-12-05",
   "slot": 2,
   "type": "Verbo",
@@ -295,7 +296,7 @@
   "schedule_key": "2026-12-05-2"
  },
  {
-  "id": 14,
+  "id": 10,
   "date": "2026-12-06",
   "type": "Palabra",
   "term": "Cumplido",
@@ -324,7 +325,7 @@
   "schedule_key": "2026-12-06-1"
  },
  {
-  "id": 15,
+  "id": 11,
   "date": "2026-12-06",
   "slot": 2,
   "type": "Verbo",
@@ -354,7 +355,7 @@
   "schedule_key": "2026-12-06-2"
  },
  {
-  "id": 16,
+  "id": 12,
   "date": "2026-12-07",
   "type": "Palabra",
   "term": "Complemento",
@@ -383,7 +384,7 @@
   "schedule_key": "2026-12-07-1"
  },
  {
-  "id": 17,
+  "id": 13,
   "date": "2026-12-07",
   "slot": 2,
   "type": "Verbo",
@@ -413,7 +414,7 @@
   "schedule_key": "2026-12-07-2"
  },
  {
-  "id": 18,
+  "id": 14,
   "date": "2026-12-08",
   "type": "Palabra",
   "term": "Trapicheo",
@@ -442,7 +443,7 @@
   "schedule_key": "2026-12-08-1"
  },
  {
-  "id": 19,
+  "id": 15,
   "date": "2026-12-08",
   "slot": 2,
   "type": "Verbo",
@@ -472,7 +473,7 @@
   "schedule_key": "2026-12-08-2"
  },
  {
-  "id": 20,
+  "id": 16,
   "date": "2026-12-09",
   "type": "Expresión",
   "term": "No entender ni papa",
@@ -501,7 +502,7 @@
   "schedule_key": "2026-12-09-1"
  },
  {
-  "id": 21,
+  "id": 17,
   "date": "2026-12-09",
   "slot": 2,
   "type": "Verbo",
@@ -531,7 +532,7 @@
   "schedule_key": "2026-12-09-2"
  },
  {
-  "id": 22,
+  "id": 18,
   "date": "2026-12-10",
   "type": "Expresión",
   "term": "Una barbaridad",
@@ -560,7 +561,7 @@
   "schedule_key": "2026-12-10-1"
  },
  {
-  "id": 23,
+  "id": 19,
   "date": "2026-12-10",
   "slot": 2,
   "type": "Verbo",
@@ -590,7 +591,7 @@
   "schedule_key": "2026-12-10-2"
  },
  {
-  "id": 24,
+  "id": 20,
   "date": "2026-12-11",
   "type": "Expresión",
   "term": "Tener pinta",
@@ -619,7 +620,7 @@
   "schedule_key": "2026-12-11-1"
  },
  {
-  "id": 25,
+  "id": 21,
   "date": "2026-12-11",
   "slot": 2,
   "type": "Verbo",
@@ -649,7 +650,7 @@
   "schedule_key": "2026-12-11-2"
  },
  {
-  "id": 26,
+  "id": 22,
   "date": "2026-12-12",
   "type": "Expresión",
   "term": "Quedarse en blanco",
@@ -678,7 +679,7 @@
   "schedule_key": "2026-12-12-1"
  },
  {
-  "id": 27,
+  "id": 23,
   "date": "2026-12-12",
   "slot": 2,
   "type": "Verbo",
@@ -708,7 +709,7 @@
   "schedule_key": "2026-12-12-2"
  },
  {
-  "id": 28,
+  "id": 24,
   "date": "2026-12-13",
   "type": "Palabra",
   "term": "Cachivache",
@@ -737,7 +738,7 @@
   "schedule_key": "2026-12-13-1"
  },
  {
-  "id": 29,
+  "id": 25,
   "date": "2026-12-13",
   "slot": 2,
   "type": "Verbo",
@@ -767,7 +768,7 @@
   "schedule_key": "2026-12-13-2"
  },
  {
-  "id": 30,
+  "id": 26,
   "date": "2026-12-14",
   "type": "Expresión",
   "term": "Culo inquieto",
@@ -796,7 +797,7 @@
   "schedule_key": "2026-12-14-1"
  },
  {
-  "id": 31,
+  "id": 27,
   "date": "2026-12-14",
   "slot": 2,
   "type": "Verbo",
@@ -826,7 +827,7 @@
   "schedule_key": "2026-12-14-2"
  },
  {
-  "id": 32,
+  "id": 28,
   "date": "2026-12-15",
   "type": "Palabra",
   "term": "Socarrat",
@@ -855,7 +856,7 @@
   "schedule_key": "2026-12-15-1"
  },
  {
-  "id": 33,
+  "id": 29,
   "date": "2026-12-15",
   "slot": 2,
   "type": "Verbo",
@@ -885,7 +886,7 @@
   "schedule_key": "2026-12-15-2"
  },
  {
-  "id": 34,
+  "id": 30,
   "date": "2026-12-16",
   "type": "Expresión",
   "term": "Estar sin blanca",
@@ -914,7 +915,7 @@
   "schedule_key": "2026-12-16-1"
  },
  {
-  "id": 35,
+  "id": 31,
   "date": "2026-12-16",
   "slot": 2,
   "type": "Verbo",
@@ -944,7 +945,7 @@
   "schedule_key": "2026-12-16-2"
  },
  {
-  "id": 36,
+  "id": 32,
   "date": "2026-12-17",
   "type": "Expresión",
   "term": "Pasar la noche en blanco",
@@ -973,7 +974,7 @@
   "schedule_key": "2026-12-17-1"
  },
  {
-  "id": 37,
+  "id": 33,
   "date": "2026-12-17",
   "slot": 2,
   "type": "Verbo",
@@ -1003,7 +1004,7 @@
   "schedule_key": "2026-12-17-2"
  },
  {
-  "id": 38,
+  "id": 34,
   "date": "2026-12-18",
   "type": "Expresión",
   "term": "Dar en el blanco",
@@ -1032,7 +1033,7 @@
   "schedule_key": "2026-12-18-1"
  },
  {
-  "id": 39,
+  "id": 35,
   "date": "2026-12-18",
   "slot": 2,
   "type": "Verbo",
@@ -1062,7 +1063,7 @@
   "schedule_key": "2026-12-18-2"
  },
  {
-  "id": 40,
+  "id": 36,
   "date": "2026-12-19",
   "type": "Expresión",
   "term": "Poner verde a alguien",
@@ -1091,7 +1092,7 @@
   "schedule_key": "2026-12-19-1"
  },
  {
-  "id": 41,
+  "id": 37,
   "date": "2026-12-19",
   "slot": 2,
   "type": "Verbo",
@@ -1121,7 +1122,7 @@
   "schedule_key": "2026-12-19-2"
  },
  {
-  "id": 42,
+  "id": 38,
   "date": "2026-12-20",
   "type": "Expresión",
   "term": "Verlo todo en negro",
@@ -1150,7 +1151,7 @@
   "schedule_key": "2026-12-20-1"
  },
  {
-  "id": 43,
+  "id": 39,
   "date": "2026-12-20",
   "slot": 2,
   "type": "Verbo",
@@ -1180,7 +1181,7 @@
   "schedule_key": "2026-12-20-2"
  },
  {
-  "id": 44,
+  "id": 40,
   "date": "2026-12-21",
   "type": "Expresión",
   "term": "Ponerse negro",
@@ -1209,7 +1210,7 @@
   "schedule_key": "2026-12-21-1"
  },
  {
-  "id": 45,
+  "id": 41,
   "date": "2026-12-21",
   "slot": 2,
   "type": "Verbo",
@@ -1239,7 +1240,7 @@
   "schedule_key": "2026-12-21-2"
  },
  {
-  "id": 46,
+  "id": 42,
   "date": "2026-12-22",
   "type": "Expresión",
   "term": "Prensa rosa",
@@ -1268,7 +1269,7 @@
   "schedule_key": "2026-12-22-1"
  },
  {
-  "id": 47,
+  "id": 43,
   "date": "2026-12-22",
   "slot": 2,
   "type": "Verbo",
@@ -1298,7 +1299,7 @@
   "schedule_key": "2026-12-22-2"
  },
  {
-  "id": 48,
+  "id": 44,
   "date": "2026-12-23",
   "type": "Expresión",
   "term": "Estar en números rojos",
@@ -1327,7 +1328,7 @@
   "schedule_key": "2026-12-23-1"
  },
  {
-  "id": 49,
+  "id": 45,
   "date": "2026-12-23",
   "slot": 2,
   "type": "Verbo",
@@ -1357,7 +1358,7 @@
   "schedule_key": "2026-12-23-2"
  },
  {
-  "id": 50,
+  "id": 46,
   "date": "2026-12-24",
   "type": "Expresión",
   "term": "Ser de sangre azul",
@@ -1386,7 +1387,7 @@
   "schedule_key": "2026-12-24-1"
  },
  {
-  "id": 51,
+  "id": 47,
   "date": "2026-12-24",
   "slot": 2,
   "type": "Verbo",
@@ -1416,7 +1417,7 @@
   "schedule_key": "2026-12-24-2"
  },
  {
-  "id": 52,
+  "id": 48,
   "date": "2026-12-25",
   "type": "Expresión",
   "term": "Ponerse morado",
@@ -1445,7 +1446,7 @@
   "schedule_key": "2026-12-25-1"
  },
  {
-  "id": 53,
+  "id": 49,
   "date": "2026-12-25",
   "slot": 2,
   "type": "Verbo",
@@ -1475,7 +1476,7 @@
   "schedule_key": "2026-12-25-2"
  },
  {
-  "id": 54,
+  "id": 50,
   "date": "2026-12-26",
   "type": "Expresión",
   "term": "Comerse un marrón",
@@ -1504,7 +1505,7 @@
   "schedule_key": "2026-12-26-1"
  },
  {
-  "id": 55,
+  "id": 51,
   "date": "2026-12-26",
   "slot": 2,
   "type": "Verbo",
@@ -1534,7 +1535,7 @@
   "schedule_key": "2026-12-26-2"
  },
  {
-  "id": 56,
+  "id": 52,
   "date": "2026-12-27",
   "slot": 1,
   "type": "Expresión",
@@ -1563,7 +1564,7 @@
   "schedule_key": "2026-12-27-1"
  },
  {
-  "id": 57,
+  "id": 53,
   "date": "2026-12-27",
   "slot": 2,
   "type": "Verbo",
@@ -1593,7 +1594,7 @@
   "schedule_key": "2026-12-27-2"
  },
  {
-  "id": 58,
+  "id": 54,
   "date": "2026-12-28",
   "slot": 1,
   "type": "Expresión",
@@ -1622,7 +1623,7 @@
   "schedule_key": "2026-12-28-1"
  },
  {
-  "id": 59,
+  "id": 55,
   "date": "2026-12-28",
   "slot": 2,
   "type": "Verbo",
@@ -1652,7 +1653,7 @@
   "schedule_key": "2026-12-28-2"
  },
  {
-  "id": 60,
+  "id": 56,
   "date": "2026-12-29",
   "slot": 1,
   "type": "Expresión",
@@ -1681,7 +1682,7 @@
   "schedule_key": "2026-12-29-1"
  },
  {
-  "id": 61,
+  "id": 57,
   "date": "2026-12-29",
   "slot": 2,
   "type": "Verbo",
@@ -1711,7 +1712,7 @@
   "schedule_key": "2026-12-29-2"
  },
  {
-  "id": 6,
+  "id": 58,
   "date": "2026-12-30",
   "type": "Expresión",
   "term": "Lo que faltaba",
@@ -1740,7 +1741,7 @@
   "schedule_key": "2026-12-30-1"
  },
  {
-  "id": 7,
+  "id": 59,
   "date": "2026-12-30",
   "slot": 2,
   "type": "Verbo",
@@ -1770,7 +1771,7 @@
   "schedule_key": "2026-12-30-2"
  },
  {
-  "id": 9,
+  "id": 60,
   "date": "2026-12-31",
   "type": "Expresión",
   "term": "Hacer la maleta",
