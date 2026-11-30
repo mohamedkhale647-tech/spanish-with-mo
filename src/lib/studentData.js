@@ -36,7 +36,7 @@ export function useStudentData() {
         submissions: mineSub.sort((a, b) => String(b.updated_date).localeCompare(String(a.updated_date))),
         config: rows(c)[0] ?? null,
         zooms: Object.fromEntries(rows(zl).filter((z) => String(z.session_slug).startsWith("zoom-")).map((z) => [String(z.session_slug).slice(5), z])),
-        live: rows(lq).filter((q) => q.open !== false).sort((a, b) => String(b.created_date).localeCompare(String(a.created_date))),
+        live: rows(lq).filter((q) => q.open !== false && !["sgdbnf", "dbbf"].includes(String(q.prompt || "").trim()) && String(q.prompt || "").trim().length > 3 && (!q.created_date || Date.now() - new Date(q.created_date).getTime() < 3 * 3600 * 1000)).sort((a, b) => String(b.created_date).localeCompare(String(a.created_date))),
       });
     } catch { setD((x) => ({ ...x, loading: false, error: true })); }
   }, [user]);

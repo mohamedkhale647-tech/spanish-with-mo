@@ -10,7 +10,7 @@ export default function LiveBanner({ data }) {
   const [busy, setBusy] = useState("");
   if (!user || user.role === "admin") return null;
   const mine = (data.live || []).filter((q) => (!q.level || q.level === profile?.level) && !data.submissions.some((s) => s.activity_id === "live_" + q.id));
-  if (!mine.length) return null;
+  if (!mine.length) return <p data-testid="no-live-q" className="mb-5 rounded-2xl border border-brand-line bg-white px-4 py-3 text-sm text-brand-muted">No hay pregunta en vivo ahora.</p>;
   const send = async (q) => {
     const response = (text[q.id] || "").trim();
     if (!response) return;

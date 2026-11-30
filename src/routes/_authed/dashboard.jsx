@@ -1,3 +1,4 @@
+import { stripUrls } from "@/lib/clean";
 import { useAuth } from "@/lib/AuthContext";
 import { groupZoom } from "@/lib/zoom";
 import { sessionForDate, todayIso } from "@/lib/schedule";
@@ -59,7 +60,7 @@ function Dashboard() {
           </div>
           <h2 className="mt-6 font-display text-3xl leading-tight sm:text-4xl" data-testid="next-title">{nextS ? nextS.title : "Sesión por confirmar"}</h2>
           <div className="mt-6 border-t border-white/15 pt-5 text-sm">
-            <p className="text-white/90">{nextS ? `${nextS.date.slice(8)}/${nextS.date.slice(5, 7)}/${nextS.date.slice(0, 4)}` : "Fecha y hora por confirmar"}</p>
+            <p className="text-white/90">{nextS ? `${nextS.date.slice(8)}/${nextS.date.slice(5, 7)}/${nextS.date.slice(0, 4)}${nextS.time ? " · " + nextS.time : ""}` : "Fecha y hora por confirmar"}</p>
             <p className="mt-1 text-white/60">La hora y el enlace de Zoom salen en la tarjeta "Clase de hoy".</p>
           </div>
           {nextS?.n === 4 ? <Link to="/sesion/$sub/$n" params={{ sub: "B1.1", n: "4" }} className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C9A227] px-5 py-3.5 text-sm font-semibold text-[#0F2A44]">Abrir Sesión 04 <ArrowRight className="h-4 w-4" /></Link> : null}
@@ -89,10 +90,6 @@ function Dashboard() {
             )}
             <Link to="/tasks" className="mt-3 inline-block text-xs font-medium text-[#0F2A44] underline">Ver todas las tareas</Link>
           </section>
-          <section className={card}>
-            <div className="flex items-center justify-between"><h3 className="font-display text-lg text-brand-cream">Por habilidad</h3><Link to="/progress" className="text-xs text-[#0F2A44] underline">Ver más</Link></div>
-            <div className="mt-3 space-y-3">{d.skills.map((k) => (<div key={k.key}><div className="flex justify-between text-xs"><span className="text-brand-cream">{k.label}</span><span className="flex items-center gap-1 text-brand-muted">{k.value}%{k.trend === "up" && <span className="text-[#2F8F7F]">▲</span>}{k.trend === "down" && <span className="text-[#b3261e]">▼</span>}</span></div><div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#E7F1EC]"><div className="h-full rounded-full bg-[#2F8F7F]" style={{ width: k.value + "%" }} /></div></div>))}</div>
-          </section>
         </div>
       </div>
 
@@ -103,8 +100,8 @@ function Dashboard() {
             <ul className="mt-3 divide-y divide-brand-line">
               {d.notifications.slice(0, 6).map((n) => (
                 <li key={n.id} className="py-3"><button type="button" onClick={() => !n.is_read && markRead(n.id)} className="w-full text-start">
-                  <div className="flex items-start justify-between gap-3"><p className={`text-sm ${n.is_read ? "text-brand-cream/55" : "font-medium text-brand-cream"}`}>{n.title}</p>{!n.is_read && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-amber" />}</div>
-                  {n.body && <p className="mt-1 text-xs leading-relaxed text-brand-muted">{n.body}</p>}
+                  <div className="flex items-start justify-between gap-3"><p className={`text-sm ${n.is_read ? "text-brand-cream/55" : "font-medium text-brand-cream"}`}>{stripUrls(n.title)}</p>{!n.is_read && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-amber" />}</div>
+                  {stripUrls(n.body) && <p className="mt-1 text-xs leading-relaxed text-brand-muted">{stripUrls(n.body)}</p>}
                 </button></li>
               ))}
             </ul>)}

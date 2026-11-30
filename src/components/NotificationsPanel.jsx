@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import { toast } from "sonner";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { stripUrls, isZoom } from "@/lib/clean";
 
 // Student notifications. X hides one notice only for this student (the teacher's copy is never touched). Hidden ids are kept on this device, and also written to the notice (field "hidden") when the rules allow it.
 const KEY = (e) => "swm_hidden_notices_" + String(e || "").toLowerCase();
@@ -21,7 +22,7 @@ function Thread({ n, me }) {
   };
   return (
     <div className="mt-2 space-y-1.5" data-testid="thread">
-      <div className="flex justify-end"><div className="max-w-[85%] rounded-2xl rounded-ee-sm bg-[#0E3A6E] px-3 py-1.5 text-xs text-white"><b>{n.title}</b>{n.body ? <span className="block">{n.body}</span> : null}<span className="block text-[10px] text-white/60">{when(n.created_date)}</span></div></div>
+      <div className="flex justify-end"><div className="max-w-[85%] rounded-2xl rounded-ee-sm bg-[#0E3A6E] px-3 py-1.5 text-xs text-white"><b>{stripUrls(n.title)}</b>{stripUrls(n.body) ? <span className="block">{stripUrls(n.body)}</span> : null}<span className="block text-[10px] text-white/60">{when(n.created_date)}</span></div></div>
       {(msgs || []).map((m) => m.from === "teacher"
         ? <div key={m.id} className="flex justify-end"><div className="max-w-[85%] rounded-2xl rounded-ee-sm bg-[#0E3A6E] px-3 py-1.5 text-xs text-white">{m.text}<span className="block text-[10px] text-white/60">Mo · {when(m.created_date)}</span></div></div>
         : <div key={m.id} className="flex justify-start"><div className="max-w-[85%] rounded-2xl rounded-es-sm bg-[#EDE8DA] px-3 py-1.5 text-xs text-[#172B42]" data-testid="my-reply">{m.text}<span className="block text-[10px] text-[#718096]">{when(m.created_date)}</span></div></div>)}
@@ -31,7 +32,7 @@ function Thread({ n, me }) {
   );
 }
 
-export default function NotificationsPanel({ items, onChanged }) {
+export default function NotificationsPanel({ items, onChanged, onClose }) {
   const { user } = useAuth(); const me = String(user?.email || "").toLowerCase();
   const [hid, setHid] = useState(() => getHid(me)); const [open, setOpen] = useState(null);
   useEffect(() => { setHid(getHid(me)); }, [me]);
@@ -48,15 +49,15 @@ export default function NotificationsPanel({ items, onChanged }) {
   };
   return (
     <div data-testid="notif-panel">
-      <div className="flex items-center justify-between px-2 pb-1"><span className="text-[11px] font-semibold uppercase tracking-wider text-brand-muted">Avisos</span>{shown.length > 0 && <button type="button" data-testid="notif-clear-all" onClick={hideAll} className="rounded-full border border-brand-line px-3 py-1 text-[11px] font-semibold">Borrar todas</button>}</div>
+      <div className="flex items-center justify-between px-2 pb-1"><span className="text-[11px] font-semibold uppercase tracking-wider text-brand-muted">Avisos</span><span className="flex items-center gap-2">{shown.length > 0 && <button type="button" data-testid="notif-clear-all" onClick={hideAll} className="rounded-full border border-brand-line px-3 py-1 text-[11px] font-semibold">Borrar todas</button>}{onClose && <button type="button" data-testid="notif-close" aria-label="Cerrar avisos" onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-line text-[#0E3A6E]"><X className="h-5 w-5" /></button>}</span></div>
       {shown.length === 0 ? <p className="px-3 py-3 text-xs text-brand-muted">Sin avisos. Aquí llegan el inicio de la clase y el enlace de Zoom.</p> : shown.slice(0, 30).map((n) => (
         <div key={n.id} className="rounded-xl px-2 py-1.5 hover:bg-black/5" data-testid="notif-item">
           <div className="flex items-start gap-2">
             <span className={"mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full " + (n.is_read ? "bg-transparent" : "bg-[#0E3A6E]")} data-testid={n.is_read ? "notif-read" : "notif-unread"} />
-            <button type="button" onClick={() => openOne(n)} className="min-w-0 flex-1 text-start"><span className={`block text-xs ${n.is_read ? "text-brand-muted" : "font-bold text-brand-cream"}`}>{n.title}</span>{n.body && <span className="block text-[11px] text-brand-muted">{n.body}</span>}<span className="block text-[10px] text-brand-muted">{when(n.created_date)}</span></button>
+            <button type="button" onClick={() => openOne(n)} className="min-w-0 flex-1 text-start"><span className={`block text-xs ${n.is_read ? "text-brand-muted" : "font-bold text-brand-cream"}`}>{stripUrls(n.title) || (isZoom(n.link) ? "La clase empezó: entra a Zoom ahora" : "Aviso")}</span>{stripUrls(n.body) && <span className="block break-words text-[12px] leading-snug text-brand-muted">{stripUrls(n.body)}</span>}<span className="block text-[10px] text-brand-muted">{when(n.created_date)}</span></button>
             <button type="button" data-testid="notif-x" aria-label="Borrar este aviso" onClick={() => hideOne(n)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-brand-muted hover:bg-black/10"><X className="h-4 w-4" /></button>
           </div>
-          {open === n.id && <>{/^https:\/\//i.test(n.link || "") && <a href={n.link} target="_blank" rel="noreferrer" className="mt-1 ms-5 inline-block rounded-full bg-[#0E3A6E] px-3 py-1 text-[11px] font-semibold text-white">Abrir enlace</a>}<div className="ms-5"><Thread n={n} me={me} /></div></>}
+          {open === n.id && <>{/^https:\/\//i.test(n.link || "") && <a href={n.link} target="_blank" rel="noreferrer" className="mt-1 ms-5 inline-block rounded-full bg-[#0E3A6E] px-3 py-1 text-[11px] font-semibold text-white">{isZoom(n.link) ? "Entrar a Zoom" : "Abrir enlace"}</a>}<div className="ms-5"><Thread n={n} me={me} /></div></>}
         </div>
       ))}
     </div>

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authed/calendar")({
   component: CalendarPage,
 });
 
-const CLASSES = KNOWN.map((k) => ({ date: k.date, label: `Sesión ${String(k.n).padStart(2, "0")}`, slug: `b11-0${k.n}`, title: k.title }));
+const CLASSES = KNOWN.filter((k) => k.n <= 4).map((k) => ({ date: k.date, label: `Sesión ${String(k.n).padStart(2, "0")}`, slug: `b11-0${k.n}`, title: k.title }));
 
 function buildMonth(year, monthIndex) {
   const first = new Date(year, monthIndex, 1);

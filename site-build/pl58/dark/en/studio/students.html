@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Student codes (teacher)</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="referrer" content="strict-origin-when-cross-origin">
+<style>:root{--bg:hsl(0 0% 4%);--card:hsl(30 7% 8%);--ink:hsl(38 44% 90%);--mut:hsl(34 16% 65%);--line:hsl(32 13% 18%);--acc:hsl(33 70% 57%);--accd:hsl(33 77% 52%);--chip:hsl(30 6% 12%);--dark:hsl(30 6% 12%);--g:hsl(33 70% 57%);--sage:hsl(30 6% 12%)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body)}
+.w{max-width:1000px;margin:0 auto;padding:90px 20px 80px}.eb{letter-spacing:.14em;font-size:12.5px;color:var(--mut);font-weight:600;text-transform:uppercase}h1{font:400 44px/1.1 var(--font-heading);margin:6px 0 10px}h1 em{font-style:italic}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:18px}.card h2{font:400 24px var(--font-heading);margin:0 0 10px}
+input,select{padding:11px 13px;border:1px solid hsl(32 13% 18%);border-radius:12px;font:inherit;background:hsl(30 7% 8%);min-width:0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:14px;padding:11px 22px;background:var(--g);color:#fff;font:600 15px system-ui;cursor:pointer}.btn.o{background:hsl(30 7% 8%);color:var(--ink);border:1px solid hsl(32 13% 18%)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:12px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+td input[type=number]{width:62px;padding:7px}code{background:hsl(30 6% 12%);border-radius:8px;padding:3px 8px;font-size:14px}.note{color:var(--mut);font-size:13.5px}.err{color:hsl(8 62% 62%);font-size:14px;margin-top:8px}.ok{color:#1f6b3a}
+@media(max-width:700px){h1{font-size:32px}table{display:block;overflow-x:auto}}</style><link rel="stylesheet" href="/dark/assets/theme.css"><style>.btn,.logo{color:hsl(30 25% 6%)!important}.av,.lvl{background:hsl(33 70% 57%/.15)!important}.hero{background:hsl(33 70% 57%/.1)!important;border:1px solid hsl(33 70% 57%/.4)}.hero,.hero *{color:hsl(38 44% 90%)}.hero .tag{color:hsl(33 70% 66%)}.hero .btn{color:hsl(30 25% 6%)!important}.hero .btn.g{background:rgba(255,255,255,.08)!important;color:hsl(38 44% 90%)!important}</style></head><body>
+<div class="w"><div class="eb">Teacher view · student codes</div><h1>Student <em>codes</em></h1>
+<div class="card" id="gate"><h2>Sign in</h2><button class="btn" id="si">Sign in with Google</button><p class="note" style="margin:14px 0 6px">Google not working on your phone? Use an email link (no extra window):</p><div class="row"><input id="le" type="email" value="" placeholder="tu correo / your email" autocomplete="off" style="min-width:240px"><button class="btn o" id="ls">Email me a sign-in link</button></div><div class="note" id="li"></div><div class="err" id="e0"></div></div>
+<div id="main" hidden>
+<div class="card"><h2>Add new student</h2><div class="row"><input id="em" type="email" placeholder="Student Google email" style="min-width:240px"><input id="nm" placeholder="First name (optional)" maxlength="30"><select id="lv"><option>A1</option><option>A2</option><option selected>B1</option></select><input id="gr" placeholder="Group (optional)" maxlength="12" style="width:140px"><button class="btn" id="mk">Add student</button></div>
+<p class="note" style="margin:8px 0 0">Next code: <b id="nx">…</b></p>
+<div id="mkout" style="margin-top:12px"></div><div class="err" id="e1"></div></div>
+<div class="card" id="acc"><h2>Students without Google (code login)</h2>
+<p class="note" style="margin:0 0 12px">Real system on Firebase. The code is shown once, never stored (only a one-way lookup key). Needs the v4 rules published and Anonymous sign-in ON, otherwise saving fails with "Permission denied".</p>
+<div class="row"><input id="an" placeholder="Student name" maxlength="40"><input id="ap" placeholder="Phone (optional)" inputmode="tel" maxlength="20"><input id="ae" type="email" placeholder="Email (required)" style="min-width:220px"><select id="ac"><option>A1.1</option><option>A1.2</option><option>A1.3</option><option>A2.1</option><option>A2.2</option><option>A2.3</option><option selected>B1.1</option><option>B1.2</option><option>B1.3</option><option>B2.1</option><option>B2.2</option><option>B2.3</option></select><select id="ag"><option value="">Group</option><option>A</option><option>B</option><option>C</option></select><span class="note">Access until</span><input id="ax" type="date" title="Access expires on (default: today + 40 days)"><label class="note" style="white-space:nowrap"><input type="checkbox" id="at"> TEST code (1 day)</label><button class="btn" id="ak">Generate code</button></div>
+<div id="aout" style="margin-top:12px"></div><div class="err" id="ae1"></div>
+<input id="aq" placeholder="Search name, email, phone or ID (MO-####)" style="margin:10px 0;min-width:300px"><p class="note">The secret login code is shown only once when you create it. It is not stored, so search by name or the MO-#### ID.</p><div id="alist" class="note" style="margin-top:14px"></div><div class="err" id="ae2"></div></div>
+<div class="card"><h2>Pick a student</h2><div class="row"><select id="pk" style="min-width:260px"><option value="">Choose a student…</option></select></div><div id="pkout" style="margin-top:12px"></div></div>
+<div class="card"><h2>Codes and students</h2><div id="list" class="note">Loading…</div><div class="err" id="e2"></div></div>
+<p class="note"><button class="btn o" id="so">Sign out</button></p></div></div>
+<script type="module">
+import{auth,db,isTeacher,signInGoogle,signOutNow,sendLinkTo,isLinkUrl,finishLink}from"/dark/es/alumno/auth.js";
+import{onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import{collection,doc,getDocs,getDoc,setDoc,updateDoc,deleteDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+var $=function(i){return document.getElementById(i)};
+function em(x){var c=x&&x.code||"";if(c=="auth/unauthorized-domain")return"Firebase blocks this site address. In Firebase console, Authentication, Settings, Authorized domains: add "+location.hostname+".";if(c=="auth/popup-blocked")return"Your browser blocked the Google window. Allow pop-ups for this site and click once.";if(c=="auth/popup-closed-by-user"||c=="auth/cancelled-popup-request")return"The Google window was closed or opened twice. Click once and finish in the window.";if(c=="auth/network-request-failed")return"Network problem. Try again.";return c=="permission-denied"?"Permission denied by the rules.":(c=="unavailable"||c=="failed-precondition"||c=="not-found")?"Database not available. Try again later.":"Error: "+(c||x&&x.message)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rnd(){var A="23456789ABCDEFGHJKMNPQRSTUVWXYZ",a=new Uint32Array(6);crypto.getRandomValues(a);return Array.from(a,function(v){return A[v%A.length]}).join("")}
+$("em").addEventListener("keydown",function(e){if(e.key=="Enter")$("mk").click()});
+$("si").onclick=function(){$("e0").textContent="";$("si").disabled=true;setTimeout(function(){$("si").disabled=false},4000);signInGoogle().catch(function(x){$("e0").textContent=em(x)})};
+$("ls").onclick=function(){$("e0").textContent="";$("li").textContent="";var e=$("le").value.trim().toLowerCase();sendLinkTo(e,location.origin+"/en/studio/students.html").then(function(){$("li").textContent="Link sent to "+e+". Open it on this same device and browser."}).catch(function(x){$("e0").textContent=x&&x.code=="auth/operation-not-allowed"?"Email link is not enabled yet in Firebase (Authentication > Sign-in method > Email/Password > Email link).":em(x)})};
+if(isLinkUrl()){var se=localStorage.getItem("swm_email_for_signin")||prompt("Confirm your email");finishLink(se).then(function(){history.replaceState(null,"",location.pathname)}).catch(function(x){$("e0").textContent=x&&x.code=="auth/invalid-action-code"?"This link was already used or expired. Send a new one.":em(x)})}
+$("so").onclick=function(){signOutNow()};
+var NEXT=73001;
+function draft(email,name,code){var link=location.origin+"/es/alumno/entrar.html";
+ var s="Tu código de Spanish with Mo";
+ var body="Hola"+(name?" "+name:"")+",\n\nTu código personal de Spanish with Mo: "+code+"\n\nCómo entrar:\n1. Abre "+link+"\n2. Escribe tu código.\n3. Pulsa «Continuar con Google» y entra con esta cuenta de Google: "+email+"\n\nEl código solo funciona con ese correo.\n\nHi"+(name?" "+name:"")+",\nYour personal Spanish with Mo code: "+code+"\nOpen "+link+", type the code, then choose Continue with Google using this account: "+email+". The code only works with that email.\n\nMo";
+ return{s:s,b:body}}
+$("mk").onclick=async function(){$("e1").textContent="";var em0=$("em").value.trim().toLowerCase(),n=$("nm").value.trim(),g=$("gr").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em0)){$("e1").textContent="Enter a valid email.";return}
+ try{await refreshNext();var code=String(NEXT);await setDoc(doc(db,"codes",code),{level:$("lv").value,group:g,name:n,email:em0,uid:null,createdAt:serverTimestamp()});
+  var d=draft(em0,n,code);
+  $("mkout").innerHTML="Code for <b>"+esc(em0)+"</b>: <code>"+code+"</code><div class=row style=margin-top:10px><a class=btn id=mt style=text-decoration:none href=\"mailto:"+encodeURIComponent(em0).replace(/%40/g,"@")+"?subject="+encodeURIComponent(d.s)+"&body="+encodeURIComponent(d.b)+"\">Open email draft</a><button class=\"btn o\" id=cc>Copy code</button><button class=\"btn o\" id=cp>Copy message</button></div>";
+  $("cc").onclick=function(){navigator.clipboard.writeText(code).then(function(){$("cc").textContent="Copied"})};
+  $("cp").onclick=function(){navigator.clipboard.writeText(d.b).then(function(){$("cp").textContent="Copied"})};
+  $("em").value="";$("nm").value="";load()}catch(x){$("e1").textContent=em(x)}};
+async function refreshNext(){var cs=await getDocs(collection(db,"codes")),m=73000;cs.forEach(function(d){var v=parseInt(d.id,10);if(/^\d+$/.test(d.id)&&v>m)m=v});NEXT=m+1;$("nx").textContent=NEXT}
+async function load(){$("e2").textContent="";try{
+ var cs=await getDocs(collection(db,"codes")),ss=await getDocs(collection(db,"students")),S={};ss.forEach(function(d){S[d.id]=d.data()});
+ var h="<table><tr><th>Name / email</th><th>Level / group</th><th>Code</th><th>Status</th><th>Speak</th><th>Listen</th><th>Write</th><th>Grammar</th><th></th></tr>",n=0;
+ var docs=[];cs.forEach(function(d){docs.push(d)});docs.sort(function(a,b){return a.id<b.id?-1:a.id>b.id?1:0});
+ docs.forEach(function(d){n++;var c=d.data(),s=c.uid&&S[c.uid],p=s&&s.progress||{};
+  h+="<tr><td>"+esc(c.name||"")+"<br><small class=note>"+esc(c.email||"")+"</small></td><td>"+esc(c.level)+" · "+esc(c.group)+"</td><td><code>"+esc(d.id)+"</code></td><td>"+(c.uid?"claimed":"not used yet")+"</td>";
+  ["speak","listen","write","grammar"].forEach(function(k){h+=s?"<td><input type=number min=0 max=100 data-u=\""+c.uid+"\" data-k=\""+k+"\" value=\""+(p[k]||0)+"\"></td>":"<td>–</td>"});
+  h+="<td>"+(s?"<button class=\"btn o sv\" data-u=\""+c.uid+"\">Save</button> ":"")+"<button class=\"btn o dl\" data-c=\""+esc(d.id)+"\">Delete code</button></td></tr>"});
+ $("list").innerHTML=n?h+"</table>":"No codes yet.";
+ var pk=$("pk");pk.innerHTML="<option value=\"\">Choose a student…</option>";docs.forEach(function(d){var c=d.data(),o=document.createElement("option");o.value=d.id;o.textContent=(c.name?c.name+" · ":"")+(c.email||"no email")+" · "+d.id;pk.appendChild(o)});
+ pk.onchange=function(){var o=$("pkout");o.textContent="";var d=docs.filter(function(x){return x.id==pk.value})[0];if(!d)return;var c=d.data();o.innerHTML="<div><b>"+esc(c.name||"")+"</b> "+esc(c.email||"")+"</div><div class=row style=margin-top:8px>Code <code>"+esc(d.id)+"</code> "+(c.uid?"(claimed)":"(not used yet)")+" <button class=\"btn o\" id=pc1>Copy code</button><button class=\"btn o\" id=pc2>Copy email</button></div>";$("pc1").onclick=function(){navigator.clipboard.writeText(d.id).then(function(){$("pc1").textContent="Copied"})};$("pc2").onclick=function(){navigator.clipboard.writeText(c.email||"").then(function(){$("pc2").textContent="Copied"})}};
+ document.querySelectorAll(".cpc").forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.dataset.c).then(function(){b.textContent="Copied"})}});
+ document.querySelectorAll(".sv").forEach(function(b){b.onclick=async function(){var u=b.dataset.u,pr={};document.querySelectorAll('input[data-u="'+u+'"]').forEach(function(i){pr[i.dataset.k]=Math.max(0,Math.min(100,parseInt(i.value,10)||0))});try{await updateDoc(doc(db,"students",u),{progress:pr,updatedAt:serverTimestamp()});b.textContent="Saved"}catch(x){$("e2").textContent=em(x)}}});
+ document.querySelectorAll(".dl").forEach(function(b){b.onclick=async function(){if(!confirm("Delete this code? The student profile stays."))return;try{await deleteDoc(doc(db,"codes",b.dataset.c));load()}catch(x){$("e2").textContent=em(x)}}});
+}catch(x){$("list").textContent="";$("e2").textContent=em(x)}}
+onAuthStateChanged(auth,function(u){var t=isTeacher(u);$("main").hidden=!t;$("gate").hidden=t;if(u&&!t){$("e0").innerHTML="You are signed in as <b>"+esc(u.email||"?")+(u.emailVerified?"":" (email not verified)")+"</b>, which is not the teacher account. Teacher account: <b>spanishwithmo.egy@gmail.com</b>. <button class=\"btn o\" id=\"so2\" style=\"margin-top:8px\">Sign out and use the teacher account</button>";$("so2").onclick=function(){signOutNow()}}else if(!u)$("e0").textContent="";$("gate").hidden=t;if(t){load();refreshNext().catch(function(){})}});
+
+/* ---- code login (no Google): owner side ---- */
+import{writeBatch}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+var AL="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+function rs(n){var a=new Uint32Array(n);crypto.getRandomValues(a);return Array.from(a,function(v){return AL[v%AL.length]}).join("")}
+function newCode(){return"MO-"+rs(4)+"-"+rs(4)}
+function normC(v){v=String(v||"").trim();return v.indexOf("@")>-1?v.toLowerCase():v.replace(/\D/g,"")}
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function waMsg(n,p,e,c){return"Hola"+(n?" "+n:"")+", tu código de acceso es: "+c+" - Entra en "+location.origin+"/app/#/login"}
+window.__swmAcc={newCode:newCode,normC:normC,sha:sha,waMsg:waMsg};
+function stat(c){var ex=c.expires&&c.expires.toDate?c.expires.toDate():null;if(c.active===false)return"Disabled";if(ex&&ex<new Date())return"Expired";return"Active"}
+function dPlus(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+$("ax").value=dPlus(40);$("at").onchange=function(){$("ax").value=dPlus($("at").checked?1:40)};
+$("ak").onclick=async function(){$("ae1").textContent="";var n=$("an").value.trim(),p=normC($("ap").value),e=$("ae").value.trim().toLowerCase(),x=$("ax").value;
+ if(n.length<2){$("ae1").textContent="Enter the student name.";return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$("ae1").textContent="Enter a valid email.";return}
+ if(p&&p.length<7){$("ae1").textContent="Phone looks too short.";return}
+ if(!x){$("ae1").textContent="Choose the expiry date.";return}
+ var exp=new Date(x+"T23:59:59");if(!(exp>new Date())){$("ae1").textContent="Expiry must be in the future.";return}
+ try{var code=newCode(),id=rs(20)+rs(8),lks=[await sha("|"+code)];
+  var mx=0;(await getDocs(collection(db,"access_codes"))).forEach(function(x){var m=/^MO-(\d+)$/.exec(x.data().sid||"");if(m)mx=Math.max(mx,+m[1])});var sid="MO-"+String(mx+1).padStart(4,"0");var b=writeBatch(db);b.set(doc(db,"access_codes",id),{sid:sid,name:n,phone:p,email:e,level:$("ac").value,group:$("ag").value,active:true,expires:exp,uid:null,lks:lks,createdAt:serverTimestamp()});
+  lks.forEach(function(h){b.set(doc(db,"lk",h),{acc:id})});await b.commit();
+  var m=waMsg(n,p,e,code);
+  $("aout").innerHTML="Student ID <b>"+sid+"</b> (display only). Login code for <b>"+esc(n||e)+"</b>: <code style=\"font-size:18px\">"+code+"</code> <span class=note>shown only now, copy it before leaving this page</span><div class=row style=margin-top:10px><button class=\"btn o\" id=ac1>Copy code</button><button class=\"btn\" id=ac2>Copy WhatsApp message</button></div>";
+  $("ac1").onclick=function(){navigator.clipboard.writeText(code).then(function(){$("ac1").textContent="Copied"})};
+  $("ac2").onclick=function(){navigator.clipboard.writeText(m).then(function(){$("ac2").textContent="Copied"})};
+  $("an").value="";$("ap").value="";$("ae").value="";loadAcc()}catch(z){$("ae1").textContent=em(z)}};
+function applyQ(){var q=($("aq")?$("aq").value:"").trim().toLowerCase();document.querySelectorAll("#alist tr").forEach(function(tr,i){if(i==0)return;tr.style.display=!q||tr.textContent.toLowerCase().indexOf(q)>-1?"":"none"})}
+async function loadAcc(){$("ae2").textContent="";try{var cs=await getDocs(collection(db,"access_codes")),rows=[];cs.forEach(function(d){rows.push(d)});
+ var h="<table><tr><th>Name / email</th><th>Level</th><th>Group</th><th>ID (MO-####)</th><th>Phone</th><th>Expiry</th><th>Active / Off</th><th>Device</th><th></th></tr>";
+ rows.forEach(function(d){var c=d.data(),s=stat(c),ex=c.expires&&c.expires.toDate?c.expires.toDate().toISOString().slice(0,10):"";
+  h+="<tr><td>"+esc(c.name||"")+"<br><small class=note>"+esc(c.email||"")+"</small></td><td>"+esc(c.level||"")+"</td><td>"+esc(c.group||"")+"</td><td><b>"+esc(c.sid||"")+"</b></td><td>"+esc(c.phone||"")+"</td><td>"+ex+"</td><td>"+(s=="Active"?"Active":"Off ("+s+")")+"</td><td>"+(c.uid?"claimed":"not used yet")+"</td><td><button class=\"btn o at\" data-i=\""+d.id+"\" data-a=\""+(c.active===false?"1":"0")+"\">"+(c.active===false?"Reactivate":"Deactivate")+"</button> "+(c.uid?"<button class=\"btn o ar\" data-i=\""+d.id+"\">Reset device</button> ":"")+"<button class=\"btn o ax\" data-i=\""+d.id+"\">Extend +40 days</button> <button class=\"btn o apl\" data-i=\""+d.id+"\">Plan: "+esc(c.planStatus||"not set")+(c.planPrice?" / "+esc(c.planPrice):"")+"</button> <button class=\"btn o ad\" data-i=\""+d.id+"\">Delete</button></td></tr>"});
+ $("alist").innerHTML=rows.length?h+"</table>":"No code-login students yet.";applyQ();
+ document.querySelectorAll(".at").forEach(function(b){b.onclick=async function(){try{await updateDoc(doc(db,"access_codes",b.dataset.i),{active:b.dataset.a=="1"});loadAcc()}catch(z){$("ae2").textContent=em(z)}}});
+ document.querySelectorAll(".apl").forEach(function(b){b.onclick=async function(){try{var r=rows.filter(function(x){return x.id==b.dataset.i})[0].data(),pr=prompt("Price shown to this student only (free text, empty = none):",r.planPrice||"");if(pr===null)return;var st=prompt("Payment status shown to this student only (e.g. Paid / Pending):",r.planStatus||"");if(st===null)return;await updateDoc(doc(db,"access_codes",b.dataset.i),{planPrice:pr.trim().slice(0,40),planStatus:st.trim().slice(0,40)});loadAcc()}catch(x){alert(em(x))}}});
+ document.querySelectorAll(".ax").forEach(function(b){b.onclick=async function(){try{var r=rows.filter(function(x){return x.id==b.dataset.i})[0].data(),cur=r.expires&&r.expires.toDate?r.expires.toDate():new Date(),base=cur>new Date()?cur:new Date(),n=new Date(base.getTime()+40*86400000);n.setHours(23,59,59,0);await updateDoc(doc(db,"access_codes",b.dataset.i),{expires:n,active:true});loadAcc()}catch(z){$("ae2").textContent=em(z)}}});
+ document.querySelectorAll(".ar").forEach(function(b){b.onclick=async function(){if(!confirm("Let this student sign in again on a new device?"))return;try{await updateDoc(doc(db,"access_codes",b.dataset.i),{uid:null});loadAcc()}catch(z){$("ae2").textContent=em(z)}}});
+ document.querySelectorAll(".ad").forEach(function(b){b.onclick=async function(){if(!confirm("Delete this student access? The code stops working."))return;try{var r=rows.filter(function(x){return x.id==b.dataset.i})[0].data(),bt=writeBatch(db);(r.lks||[]).forEach(function(k){bt.delete(doc(db,"lk",k))});bt.delete(doc(db,"access_codes",b.dataset.i));await bt.commit();loadAcc()}catch(z){$("ae2").textContent=em(z)}}});
+ }catch(z){$("alist").textContent="";$("ae2").textContent=em(z)}}
+onAuthStateChanged(auth,function(u){if(isTeacher(u))loadAcc()});if($("aq"))$("aq").oninput=applyQ;
+</script><script src="/dark/es/alumno/nav.js"></script><script src="/dark/assets/themeswitch.js"></script></body></html>

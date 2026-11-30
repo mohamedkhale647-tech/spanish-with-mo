@@ -9,6 +9,7 @@ import { pushSync, readSync, routeLabel } from "@/lib/sync";
 import { ZOOM_A } from "@/lib/zoom";
 import NotificationsPanel from "@/components/NotificationsPanel";
 import GlobalSearch from "@/components/GlobalSearch";
+import useDismiss from "@/hooks/useDismiss";
 import OwnerVideoBox from "@/components/OwnerVideoBox";
 import { OWNER_PHOTO, TYPED_GROUPS_COUNT } from "@/lib/contact";
 
@@ -35,6 +36,9 @@ export default function AppShell() {
   const data = useStudentData();
   const [now, setNow] = useState(new Date());
   const [bellOpen, setBellOpen] = useState(false);
+  useDismiss(langOpen, () => setLangOpen(false), "[data-popup=lang]");
+  useDismiss(bellOpen, () => setBellOpen(false), "[data-popup=bell]");
+  useEffect(() => { setLangOpen(false); setBellOpen(false); }, [pathname]);
   const [q, setQ] = useState("");
   const [people, setPeople] = useState(null);
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
@@ -88,18 +92,18 @@ export default function AppShell() {
           </Link>
           <div className="flex-1" />
           <div className="flex items-center gap-2">
-            <div className="relative">
+            <div className="relative" data-popup="lang">
               <button type="button" aria-label="Idioma / Language / اللغة" aria-haspopup="menu" aria-expanded={langOpen} onClick={() => setLangOpen((v) => !v)} className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-line bg-white text-brand-cream transition-colors hover:bg-black/5"><Globe className="h-4 w-4" /></button>
               {langOpen && (<div role="menu" className="absolute end-0 top-11 z-50 min-w-[150px] rounded-2xl border border-brand-line bg-white p-1.5 shadow-lg">{[["es","Español"],["en","English"],["ar","العربية"]].map(([l,n]) => (<button key={l} role="menuitem" type="button" onClick={() => { localStorage.setItem("swm_lang", l); setLangOpen(false); window.location.reload(); }} className="block w-full rounded-xl px-3 py-2 text-start text-sm text-[#0E3A6E] hover:text-[#1A5FA0] hover:bg-black/5">{n}</button>))}</div>)}
             </div>
-            <div className="relative">
+            <div className="relative" data-popup="bell">
               <button type="button" aria-label="Avisos" onClick={() => setBellOpen((v) => !v)} className="relative flex h-9 w-9 items-center justify-center rounded-full border border-brand-line bg-white text-[#0E3A6E] hover:text-[#1A5FA0] hover:bg-black/5">
                 <Bell className="h-4 w-4" />
                 {data.unread > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-amber px-1 text-[9px] font-semibold text-[#0F2A44]">{data.unread}</span>}
               </button>
               {bellOpen && (
-                <div className="absolute end-0 top-11 z-50 max-h-[70vh] w-[min(22rem,92vw)] overflow-y-auto rounded-2xl border border-brand-line bg-white p-2 shadow-lg">
-                  <NotificationsPanel items={data.notifications} onChanged={data.reload} />
+                <div className="fixed inset-x-3 top-[68px] z-50 max-h-[70vh] overflow-y-auto sm:absolute sm:inset-x-auto sm:end-0 sm:top-11 sm:w-[22rem] rounded-2xl border border-brand-line bg-white p-2 shadow-lg">
+                  <NotificationsPanel items={data.notifications} onChanged={data.reload} onClose={() => setBellOpen(false)} />
                 </div>
               )}
             </div>

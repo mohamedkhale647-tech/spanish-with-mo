@@ -25,7 +25,7 @@ export default function LocalBoard() {
   const clear = () => { const c = cv.current; c.getContext("2d").clearRect(0, 0, c.width, c.height); };
   return (
     <>
-      <button type="button" data-testid="board-open" onClick={() => setOpen(true)} className="no-print fixed right-4 z-40 rounded-full px-6 py-4 text-base font-extrabold tracking-wide text-white shadow-xl" style={{ background: "#0E3A6E", bottom: 90 }}>ABRIR PIZARRA</button>
+      <div className="no-print fixed inset-x-0 bottom-[64px] z-40 flex justify-center border-t bg-white py-2.5 lg:bottom-0" style={{ borderColor: "#E1DDCB" }}><button type="button" data-testid="board-open" onClick={() => setOpen(true)} className="rounded-full px-8 py-3 text-base font-extrabold tracking-wide text-white hover:opacity-90" style={{ background: "#0E3A6E" }}>ABRIR PIZARRA</button></div>
       {open && (
         <div data-testid="board" className="fixed inset-0 z-[100] flex flex-col bg-white">
           <div className="flex items-center gap-3 border-b px-3 py-2" style={{ borderColor: "#E1DDCB" }}>

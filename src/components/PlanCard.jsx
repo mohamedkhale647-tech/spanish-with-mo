@@ -12,7 +12,7 @@ export default function PlanCard() {
       <dl className="mt-3 space-y-2 text-sm">
         <div className="flex justify-between"><dt className="text-brand-muted">Grupo</dt><dd>{profile?.group || "—"}</dd></div>
         <div className="flex justify-between"><dt className="text-brand-muted">Nivel</dt><dd>{profile?.level || "—"}</dd></div>
-        <div className="flex justify-between"><dt className="text-brand-muted">Vence</dt><dd>{fmt(p?.expiryDate)}</dd></div>
+        
       </dl>
     </section>
   );

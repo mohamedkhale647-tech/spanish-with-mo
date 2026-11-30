@@ -41,9 +41,6 @@ function Progress() {
           ))}
         </div>
       </div>
-      <section className="rounded-3xl border border-brand-line bg-white p-5"><h2 className="font-display text-lg text-brand-cream">Progreso por habilidad</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">{d.skills.map((k) => (<div key={k.key}><div className="flex justify-between text-sm"><span className="text-brand-cream">{k.label}</span><span className="flex items-center gap-1 text-brand-muted">{k.value}%{k.trend === "up" && <span className="text-[#2F8F7F]">▲</span>}{k.trend === "down" && <span className="text-[#b3261e]">▼</span>}</span></div><div className="mt-1 h-2 overflow-hidden rounded-full bg-[#E7F1EC]"><div className={`h-full rounded-full transition-all ${k.trend === "down" ? "bg-[#C9A227]" : "bg-[#2F8F7F]"}`} style={{ width: k.value + "%" }} /></div></div>))}</div>
-        <p className="mt-4 text-xs text-brand-muted">Respuesta correcta: +8%. Respuesta incorrecta: −10% y se guarda el error en tu feedback. Grabaciones y textos enviados: +8%. Se calcula con tus respuestas actuales; si repites y aciertas, sube.</p></section>
       <section className="rounded-3xl border border-brand-line bg-white p-5"><h2 className="font-display text-lg text-brand-cream">Secciones</h2>
         <ul className="mt-3 divide-y divide-brand-line">{SECTIONS.map((s, i) => { const ok = d.completed.includes(s.key); return (
           <li key={s.key}><Link to="/session/$slug/$section" params={{ slug: LESSON.slug, section: s.key }} className="flex items-center gap-3 py-3 text-sm"><span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs ${ok ? "bg-[#2F8F7F] text-white" : "bg-[#F6F3EC] text-brand-muted"}`}>{ok ? "✓" : i + 1}</span><span className="flex-1 text-brand-cream">{s.label}</span><span className="text-xs text-brand-muted">{s.minutes} min</span></Link></li>); })}</ul>
