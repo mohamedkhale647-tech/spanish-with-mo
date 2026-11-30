@@ -164,7 +164,7 @@ function structuredQuestions(sc, blocks) {
   const out = []; const slug = sc.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_").toLowerCase();
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
-    if (b.type !== "p") { out.push(b); continue; }
+    if (b.type !== "p" || /^[A-E]\.\s/.test(b.text || "")) { out.push(b); continue; }
     let question = b.text || "";
     const next = blocks[i + 1];
     if (/^\d+\.\s/.test(question) && next?.type === "p" && /^«/.test(next.text || "")) question += "\n" + blocks[++i].text;
