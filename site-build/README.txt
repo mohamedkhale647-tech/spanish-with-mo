@@ -1,1 +1,1 @@
-Static build of live pl59 for the record. app/assets/index-*.js (app bundle) is left out because it embeds the answer keys; rebuild from src/.
+Static deploy-tree record of live pl91 (public pages, css, fonts, images). Left out on purpose: the compiled app bundle (app/assets/*.js) and .surge manifest. The app source is in src/ (pl88). Replaces the older pl59 and pl87-public records; those stay in git history only. Zoom pwd values are redacted.
