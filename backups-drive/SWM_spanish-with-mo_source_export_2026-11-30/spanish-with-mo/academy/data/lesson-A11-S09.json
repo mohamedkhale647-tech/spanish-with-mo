@@ -1,0 +1,178 @@
+{
+ "id": "A11-NUEVO-GRUPO-CANDIDATE",
+ "title": "Nuevo grupo",
+ "cefr": "A1 / A1.1",
+ "canonical_session": null,
+ "canonical_candidate": "A1.1-S09",
+ "canonical_mapping_status": "PROPOSED_UNCONFIRMED; EXISTING_OUTLINE_CONTINUED",
+ "status": "DRAFT_NOT_APPROVED",
+ "visibility": "STUDENT_CANDIDATE_NOT_RELEASED",
+ "version": "v1.0",
+ "source_sha256": "ecf64fc200a61897ccf8291922ed5090d8f6db2392d66e0ad0678cff4ddba5a2",
+ "review": {
+  "author_backward_review": "COMPLETE_WITH_RECORDED_LIMITS",
+  "exercise_key_check": "See actual private ledger",
+  "independent_academic_review": "NOT_COMPLETED",
+  "owner_approval": "NOT_GIVEN",
+  "classroom_trial": "NOT_COMPLETED",
+  "platform_test": "NOT_PERFORMED"
+ },
+ "delivery": {
+  "listening": "LIVE_TEACHER_READ_PRIVATE_SCRIPT",
+  "audio_recording": "NOT_PRODUCED",
+  "video": "NOT_PRODUCED",
+  "clip_lab": "NO_CHECKED_RESOURCE; PENDING"
+ },
+ "preamble": null,
+ "stages": {
+  "CONTEXT": {
+   "heading": "",
+   "md": "Look at the original notice board. It has separate spaces for a class, a day, a room, a time and classroom materials. A first-day introduction is about meeting people; a notice must also communicate accurate practical facts. Do not assume a person's name gives any of those facts.\n\n1. Point to the room field and the time field.\n2. Find the greeting and closing in the model story.\n3. Which details need to come from a source rather than your preference?\n\n## Story: meet, ask, check, close\nClose the story for the teacher's first reading. Listen: a first-day class exchange or a materials purchase? Then read.\n\n**Clara:** Hola. Me llamo Clara. ¿Y tú?\n\n**Joel:** Me llamo Joel. Mucho gusto.\n\n**Clara:** ¿Qué día es la clase?\n\n**Joel:** El lunes, en la sala dos, a las ocho y media de la mañana.\n\n**Clara:** ¿En la sala tres?\n\n**Joel:** No. En la sala dos.\n\n**Clara:** Sala dos, el lunes a las ocho y media de la mañana. Gracias.\n\n**Joel:** De nada. Hasta luego.\n\n**Clara:** Hasta luego.\n\nThis model brings familiar functions together. The initial room guess is corrected. **Mucho gusto** is the earlier meeting chunk; **Hasta luego** closes the exchange. A greeting alone does not verify a notice. The story gives no price, ending time or weekly recurrence."
+  },
+  "NOTICE": {
+   "heading": "",
+   "md": "Read again.\n\n1. Underline the two name statements.\n2. Find the day question and the final day.\n3. Find the room guess, correction and final room.\n4. Find the time and morning period.\n5. Find thanks and the closing.\n6. Which practical fact did Clara have to change? Which facts were not stated at all?"
+  },
+  "UNDERSTAND": {
+   "heading": "Retrieval bank with examples and Arabic meanings",
+   "md": "## Retrieval bank with examples and Arabic meanings\nThese are familiar expressions, not a new word list to memorize in one sitting. The bank supports the final task but does not reveal its private facts.\n\n| Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| Hola | مرحبًا | Hola. Me llamo Eva. | مرحبًا. اسمي إيفا. |\n| Me llamo… | اسمي… | Me llamo Luis. | اسمي لويس. |\n| ¿Y tú? | وأنت؟ | Me llamo Luis. ¿Y tú? | اسمي لويس. وأنت؟ |\n| Mucho gusto | تشرفت بمعرفتك | Hola. Mucho gusto. | مرحبًا. تشرفت بمعرفتك. |\n| una clase | حصة / درس | La clase es el martes. | الحصة يوم الثلاثاء. |\n| un grupo | مجموعة | Este es el grupo. | هذه هي المجموعة. |\n| un día | يوم | ¿Qué día es la clase? | في أي يوم تكون الحصة؟ |\n| una sala | قاعة / غرفة بحسب السياق | La clase es en la sala uno. | الحصة في القاعة رقم واحد. |\n| la hora | الساعة / الموعد هنا | ¿A qué hora es la clase? | في أي ساعة تكون الحصة؟ |\n| un lápiz | قلم رصاص | Necesito un lápiz. | أحتاج إلى قلم رصاص. |\n| una hoja | ورقة | Necesito una hoja. | أحتاج إلى ورقة. |\n| necesito ayuda | أحتاج إلى مساعدة | Necesito ayuda. No entiendo. | أحتاج إلى مساعدة. لا أفهم. |\n| ¿Puedes repetir? | هل يمكنك الإعادة؟ | ¿Puedes repetir, por favor? | هل يمكنك الإعادة من فضلك؟ |\n| gracias | شكرًا | Gracias por la ayuda. | شكرًا على المساعدة. |\n| Hasta luego | إلى اللقاء | Gracias. Hasta luego. | شكرًا. إلى اللقاء. |\n\n**Grupo** here refers to the fictional classmates as a group; **Este es el grupo** retrieves este+es. The final task uses a simple class notice and does not require a new plural verb. **Sala uno** is a room label; it does not follow the same pattern as **un lápiz**. Use the supplied room label rather than converting it to an invented quantity.\n\n## A. A function determines the useful question\nFor identity: **¿Cómo te llamas? Me llamo Eva** (ما اسمك؟ اسمي إيفا). For class day: **¿Qué día es la clase? El martes** (في أي يوم الحصة؟ يوم الثلاثاء). For room: **¿Qué sala? En la sala uno** (أي قاعة؟ في القاعة رقم واحد). For event time: **¿A qué hora es la clase? A las nueve** (في أي ساعة الحصة؟ الساعة التاسعة).\n\nThese are different information needs. A fluent name exchange does not answer a room question. **¿Y tú?** is useful when the previous question is clear; repeat the full question when the reference is not clear. Example: **Me llamo Eva. ¿Y tú?** asks the partner's name in this context, not a timetable.\n\nFor materials: **¿Qué necesitas? Necesito un lápiz** (ماذا تحتاج؟ أحتاج إلى قلم رصاص). For quantity: **¿Cuántos lápices? Dos lápices** (كم قلم رصاص؟ قلمان). Retrieve **cuántos / cuántas** with the noun, not the speaker's gender. Example: **¿Cuántas hojas? Tres hojas** (كم ورقة؟ ثلاث أوراق). The class notice records required materials, not what a person already has. **Necesito** and **tengo** are not interchangeable.\n\n## B. Make a notice, not a personal biography\nUse compact labels when making a practical notice: **Día: martes. Sala: uno. Hora: 09:00.** Meanings: اليوم: الثلاثاء؛ القاعة: واحد؛ الساعة: التاسعة. These are headings plus values, so they need not become a new complex sentence. The notice can also use familiar **La clase es…**: **La clase es el martes en la sala uno a las nueve de la mañana** (الحصة يوم الثلاثاء في القاعة رقم واحد الساعة التاسعة صباحًا).\n\nA fictional sender can add **Necesito un lápiz y una hoja** (أحتاج إلى قلم رصاص وورقة) as a personal materials note. A class notice can instead use simple taught noun groups under the English support label **Materials**. Do not force a new impersonal instruction verb or claim every learner has those objects. The task will state which list the notice needs.\n\nUse short lines and keep each label beside its value. **Sala: 09:00 / Hora: dos** misplaces fields even if each number is spelled correctly. If a source does not state a price or end time, omit it or ask; do not turn a blank into an invented value.\n\n## C. Retrieve only the forms the message needs\nName: **Me llamo…**, not the work verb. Event: **La clase es…**, not *la clase son* because the hour is plural. Day: **el martes** for the named day in the supplied fictional week, not **los martes** unless recurrence is actually stated. Time: **a la una**, **a las dos**, **a las ocho y media**, with the period if needed. Examples: **La clase es a la una** (الحصة الساعة الواحدة); **La clase es a las dos y media** (الحصة الساعة الثانية والنصف).\n\nRoom: **en la sala dos**; taught object: **un lápiz / dos lápices**, **una hoja / dos hojas**. These forms were taught earlier; use the reference before guessing a new rule. **No entiendo** names an understanding gap; **¿Puedes repetir, por favor?** asks for another presentation. **Más despacio, por favor** asks a speed change. Example: **No entiendo la hora. Más despacio, por favor** (لا أفهم الساعة المقصودة. ببطء أكثر من فضلك).\n\nNo new tense or full conjugation is introduced here. A full paradigm reference from earlier lessons may help, but the final notice does not require third-person reporting about a partner's biography. Speak in your own fictional role with I forms, and use the class sentence or labeled fields for shared practical information.\n\n## D. Check the source, then confirm\nWhen a listener asks **¿Sala tres?** and hears **No, sala dos**, the final record is two. Keep initial guesses separate from confirmed facts. When one person has only the day/time and another has only room/materials, neither person can finish the notice alone. Ask rather than filling missing facts from the story.\n\nA good check identifies the field: **¿El martes a las nueve de la mañana?** (الثلاثاء الساعة التاسعة صباحًا؟). If the answer corrects a field, revise that field and read the complete record back. **Sí** alone is not a clear answer to **¿Sala uno o sala dos?**. Ask for the actual alternative.\n\nBoth speakers should contribute information and verify the joint result. Copying a partner's card without an exchange does not show listening or clarification. Correct facts matter more than a long memorized performance. Nothing in the task authorizes sending a real class message or changing a calendar.\n\n## Arabic-Spanish bridge\nهذا درس دمج واسترجاع، لا درس زمن جديد. اختر السؤال حسب المعلومة الناقصة: **¿Cómo te llamas?** للاسم، و**¿Qué día es la clase?** لليوم، و**¿Qué sala?** للقاعة، و**¿A qué hora es la clase?** للساعة. عبارة **¿Y tú?** تعتمد على السؤال السابق؛ لا تجعلها بديلًا عن سؤال واضح إذا تغيّر الموضوع.\n\n**La clase es el martes en la sala uno a las nueve de la mañana** = الحصة يوم الثلاثاء في القاعة رقم واحد الساعة التاسعة صباحًا. يمكن تقسيمها إلى حقول قصيرة بدل جملة طويلة. وجود أكثر من معلومة لا يفرض فعلًا جديدًا أو تغيير **es** إلى **son**. الرقم بعد sala اسم للقاعة؛ لا تخلطه بعدد الأشياء أو رقم الساعة.\n\n**Necesito un lápiz y una hoja** = أحتاج إلى قلم رصاص وورقة. أما **Tengo un lápiz** = عندي قلم رصاص. الحاجة والامتلاك معلومتان مختلفتان. احفظ عدد كل مادة مع اسمها، ولا تستنتج أن كل ما يحتاجه الشخص موجود عنده.\n\nإذا قال المتكلم **No, sala dos** بعد سؤال **¿Sala tres?** فسجّل اثنين، لا التخمين الأول. **No entiendo** = لا أفهم؛ **¿Puedes repetir, por favor?** = هل يمكنك الإعادة من فضلك؟ الاستيضاح جزء من النجاح. لا تضف عنوانًا أو نهاية للحصة أو رسمًا أو تكرارًا أسبوعيًا لم يذكره المصدر.\n\n## Pronunciation and regional recognition\nRetrieve **me LLA-mo**, **gra-cias**, **SA-la**, and the taught day/time stress. Uppercase syllables here indicate practice stress only. Do not add spelling accents to every stressed syllable. Preserve written accents in **día**, **qué**, **miércoles**, **sábado**, **más** where relevant.\n\nThe Peninsular model is a reference, not a requirement to imitate one local accent. Legitimate seseo and yeísmo in Latin American and other Spanish varieties are not mistakes. **Me llamo** may sound different across regions while keeping the same meaning. Use earlier tú request forms; recognize polite usted or voseo requests when supplied without making them a new production test. Close with the taught **Hasta luego** rather than treating one country's informal acknowledgement as the only valid Spanish. Clarity and coherent confirmed information are the target."
+  },
+  "CONNECT": {
+   "heading": "",
+   "md": "Work in pairs with the story facts only. A greets and asks a name; B answers and asks back. A asks a class day, room and time; B supplies the story facts. A checks one field and records the final result; B confirms. Close politely. Switch roles. Then close the story and try one shorter exchange before reopening it to check.\n\n| Function | Support |\n|---|---|\n| Greet and introduce | Hola. Me llamo ___. ¿Y tú? |\n| Ask the day | ¿Qué día es la clase? |\n| Ask room/time | ¿Qué sala? ¿A qué hora? |\n| Ask materials | ¿Qué necesitas? ¿Cuántos lápices? ¿Cuántas hojas? |\n| Repair | No entiendo. ¿Puedes repetir, por favor? |\n| Confirm | El ___. Sala ___. A las ___. |\n| Close | Gracias. Hasta luego. |\n\nThis is supported rehearsal, not a final unseen task. Do not use the model facts to complete the later private notice."
+  },
+  "PRACTICE": {
+   "heading": "A. True or false?",
+   "md": "## A. True or false?\nWrite T or F and correct the wrong part of a false statement.\n\nA1. A greeting and a fictional name alone supply a class room and time.\n\nA2. The story's final room is two.\n\nA3. Necesito and tengo always mean the same thing.\n\nA4. A notice can use clear labels with values instead of one long sentence.\n\nA5. A source giving only a start time also supplies the class duration.\n\nA6. A polite clarification can help create an accurate notice.\n\n## B. Choose, match and repair\nB1. Match: a ¿Cómo te llamas?; b ¿Qué sala?; c ¿A qué hora? Options:1 event time;2 name;3 room.\n\nB2. Complete the name chunk: Me ___ Eva. (llamo / trabajo)\n\nB3. Correct only the class verb: La clase son el jueves a las nueve.\n\nB4. Choose the event phrase for01:00: a la una / a las una.\n\nB5. Choose the event phrase for09:30: a las nueve y media / a las nueve en punto.\n\nB6. Complete the object groups: dos ___; dos ___. (lápiz/lápices;hoja/hojas)\n\nB7. A source supplies jueves for one named day. Choose: el jueves / los jueves. Do not add recurrence.\n\nB8. The room is unclear but the time is clear. Write a focused question.\n\nB9. A class note gives room 4 but no price. Choose: ask or omit price / copy price from another lesson.\n\nB10. Correct the misplaced fields: Sala:08:00. Hora:tres. The source says room 3, time 08:00, morning. Write labels and correct values.\n\nB11. Write a short polite closing from the bank.\n\nB12. Say a simple fictional first-person materials need with one pencil and two sheets. Preserve the different quantities.\n\n## C. Reading: a first-day notice and a correction\nFirst choose the gist: first-day class information or a job application? Then read.\n\n**Hola. Me llamo Vera. Mucho gusto.**\n\n**Clase de español. Una semana de práctica.**\n\n| Field | Value |\n|---|---|\n| Día | miércoles |\n| Sala | seis |\n| Hora | 10:30, de la mañana |\n| Materials | dos lápices; una hoja |\n\n**Álvaro:** ¿En la sala siete?\n\n**Vera:** No, en la sala seis. El miércoles a las diez y media de la mañana.\n\n**Álvaro:** Gracias. Hasta luego.\n\nC1. Who introduces themself? Write the stated name.\n\nC2. What day and time does the notice give? Record two fields.\n\nC3. What room is finally confirmed?\n\nC4. Which room is rejected in the check?\n\nC5. What two material quantities does the notice list? Keep each quantity with its object.\n\nC6. Write T, F or NS (not stated). a The time is in the morning. b The final room is seven. c The class ending time is stated. d The notice gives an enrollment fee.\n\nC7. Ask a different useful check question about the notice. Unscored transfer, multiple possible answers.\n\n## D. Listening: a fresh first-day exchange\nHide reading C and the story. Keep a blank day/room/time record, the reference and a materials record if needed, but not the private script. The teacher reads new input. First choose the gist: first-day class information or a family description? Then listen again.\n\nD1. What day is supplied?\n\nD2. What room is finally confirmed?\n\nD3. What starting time is supplied? Include whole or half hour.\n\nD4. What room does the listener check incorrectly?\n\nD5. How many sheets are needed?\n\nD6. Does the exchange close politely?\n\nAsk for another reading if needed. Do not fill a private listening field from the reading notice. The names are not a spelling test."
+  },
+  "COMMUNICATE": {
+   "heading": "",
+   "md": "Receive only Role A or Role B. Each card supplies different fictional information. Keep it private; do not show or copy your partner's card. No one has the full notice at the start.\n\nGreet, introduce your fictional name and ask back. Ask for the fields you lack and give the fields you own accurately. Request clarification or a focused check when useful. Record day, room, time with period, and both material quantities. Read the complete record back; your partner confirms or corrects the fields they actually know. Both learners ask, answer and check. Close politely. If something remains missing, mark it missing and ask rather than borrowing from the story.\n\nThe shared result is one first-day practice notice. It does not enroll anyone, set a real timetable, disclose real classmates, authorize purchases or create a recurring class. No new grammar is needed; labeled fields and familiar chunks are enough.\n\n## Writing: a notice someone else can use\nEach learner writes the same confirmed practical facts in an original short notice. Add your own fictional greeting/name and a closing if writing it as a message. Use short lines, correct labels, day/room/time/period and the two material quantities. Do not insert a price, ending time, teacher's identity or address absent from the cards.\n\nSwap notices and check against the obtained information. Resolve a mismatch by asking the owner of that field. Revise a genuine content/clarity problem. If facts are already accurate, improve layout or make the morning period explicit, not invent an error to correct. Do not copy the story or reading notice."
+  },
+  "REVIEW": {
+   "heading": "",
+   "md": "Close the bank briefly. Retrieve a greeting/name exchange, a missing-room question, a time check, one repair and a closing. Reopen and check, then try a shorter new exchange with a different fictional name. Which field could you obtain independently? Which needed repetition or a prompt?\n\nReview your final notice: every fact has a source; guessed fields were checked; needed materials are not confused with owned stock; no extra promise was added. These are communication outcomes, not a CEFR award. A single final task does not prove every A1.1 topic is mastered. Independent academic review, classroom trial and owner approval remain separate. Homework is on a separate sheet; no learner key, recording or real account action is required."
+  }
+ },
+ "elements": [
+  {
+   "n": 1,
+   "element": "title",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 2,
+   "element": "cefr level",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 3,
+   "element": "learning objectives",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 4,
+   "element": "context and introduction",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 5,
+   "element": "vocabulary",
+   "stage": "UNDERSTAND",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 6,
+   "element": "grammar in context",
+   "stage": "UNDERSTAND",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 7,
+   "element": "spanish examples",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 8,
+   "element": "regional usage",
+   "stage": "UNDERSTAND",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 9,
+   "element": "listening",
+   "stage": "PRACTICE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 10,
+   "element": "reading",
+   "stage": "PRACTICE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 11,
+   "element": "speaking",
+   "stage": "CONNECT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 12,
+   "element": "writing",
+   "stage": "COMMUNICATE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 13,
+   "element": "interactive exercises",
+   "stage": "PRACTICE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 14,
+   "element": "communicative task",
+   "stage": "COMMUNICATE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 15,
+   "element": "review retrieval",
+   "stage": "REVIEW",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 16,
+   "element": "homework",
+   "stage": "REVIEW",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 17,
+   "element": "teacher guidance assessment",
+   "stage": "ALL",
+   "status": "TEACHER_ONLY",
+   "review": "not included"
+  }
+ ]
+}

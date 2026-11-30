@@ -1,0 +1,16 @@
+CREATE TABLE users(id INTEGER PRIMARY KEY,username TEXT UNIQUE NOT NULL,display_name TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN('student','teacher','admin','owner')),pw_salt BLOB NOT NULL,pw_hash BLOB NOT NULL,pw_iter INTEGER NOT NULL,active INTEGER NOT NULL DEFAULT 1,created_at TEXT NOT NULL);
+CREATE TABLE sessions(token_hash TEXT PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id),created_at REAL NOT NULL,expires_at REAL NOT NULL);
+CREATE TABLE login_attempts(username TEXT NOT NULL,ip TEXT NOT NULL,ts REAL NOT NULL);
+CREATE TABLE courses(id INTEGER PRIMARY KEY,code TEXT UNIQUE NOT NULL,title TEXT NOT NULL,published INTEGER NOT NULL DEFAULT 0,teacher_id INTEGER REFERENCES users(id));
+CREATE TABLE enrollments(id INTEGER PRIMARY KEY,student_id INTEGER NOT NULL REFERENCES users(id),course_id INTEGER NOT NULL REFERENCES courses(id),status TEXT NOT NULL CHECK(status IN('pending_payment','proof_submitted','active','rejected')),proof_note TEXT,proof_file TEXT,created_at TEXT NOT NULL,decided_by INTEGER,decided_at TEXT,UNIQUE(student_id,course_id));
+CREATE TABLE lessons(id INTEGER PRIMARY KEY,course_id INTEGER NOT NULL REFERENCES courses(id),position INTEGER NOT NULL,title TEXT NOT NULL,body TEXT NOT NULL,teacher_notes TEXT NOT NULL DEFAULT '');
+CREATE TABLE live_classes(id INTEGER PRIMARY KEY,course_id INTEGER NOT NULL REFERENCES courses(id),starts_at TEXT NOT NULL,join_info TEXT NOT NULL);
+CREATE TABLE completions(student_id INTEGER NOT NULL,lesson_id INTEGER NOT NULL,ts TEXT NOT NULL,PRIMARY KEY(student_id,lesson_id));
+CREATE TABLE assignments(id INTEGER PRIMARY KEY,course_id INTEGER NOT NULL REFERENCES courses(id),title TEXT NOT NULL,instructions TEXT NOT NULL);
+CREATE TABLE submissions(id INTEGER PRIMARY KEY,assignment_id INTEGER NOT NULL REFERENCES assignments(id),student_id INTEGER NOT NULL REFERENCES users(id),text TEXT,file TEXT,file_name TEXT,created_at TEXT NOT NULL,feedback TEXT,mark INTEGER,marked_by INTEGER,UNIQUE(assignment_id,student_id));
+CREATE TABLE assessments(id INTEGER PRIMARY KEY,course_id INTEGER NOT NULL REFERENCES courses(id),title TEXT NOT NULL,max_attempts INTEGER NOT NULL DEFAULT 2);
+CREATE TABLE questions(id INTEGER PRIMARY KEY,assessment_id INTEGER NOT NULL REFERENCES assessments(id),position INTEGER NOT NULL,prompt TEXT NOT NULL,options_json TEXT NOT NULL);
+CREATE TABLE assessment_keys(question_id INTEGER PRIMARY KEY REFERENCES questions(id),correct_index INTEGER NOT NULL,rationale TEXT NOT NULL DEFAULT '');
+CREATE TABLE attempts(assessment_id INTEGER NOT NULL,student_id INTEGER NOT NULL,n INTEGER NOT NULL,score INTEGER NOT NULL,total INTEGER NOT NULL,ts TEXT NOT NULL,PRIMARY KEY(assessment_id,student_id,n));
+CREATE TABLE notifications(id INTEGER PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id),text TEXT NOT NULL,read INTEGER NOT NULL DEFAULT 0,created_at TEXT NOT NULL);
+CREATE TABLE audit_log(id INTEGER PRIMARY KEY,ts TEXT NOT NULL,actor_id INTEGER,action TEXT NOT NULL,detail TEXT NOT NULL);

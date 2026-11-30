@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+*.env
+*.db
+*.sqlite
+platform/data/
+platform/store/
+academy/dist/
+*.mp3
+*.mp4
+*.wav
+*.zip
+*.pdf
+secrets*

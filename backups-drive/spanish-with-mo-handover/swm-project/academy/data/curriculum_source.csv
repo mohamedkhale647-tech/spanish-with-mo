@@ -1,0 +1,121 @@
+session,ladder_status,written_body,complete_16part,teacher_guide_private,listening_script_drafted,recording,playable_video,content_tested,pedagogical_review,native_review,owner_accepted,quality_checklist_17,note
+A1.1-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A1.1-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A1.1-S1,B,True,NO,DRAFTED,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,v2/libro/A1.1-S01-v2.html written (v1 page untouched); 16-part conformance not reviewed
+A1.1-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.1-S3,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.1-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.1-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.1-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.1-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.1-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.2-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A1.2-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A1.2-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.2-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.2-S3,B,True,NO,DRAFTED,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,"pilot libro-v1 (old 12-part names), 16-part re-review pending"
+A1.2-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.2-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.2-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.2-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.2-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.3-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A1.3-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A1.3-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.3-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.3-S3,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.3-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.3-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.3-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.3-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A1.3-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.1-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,"original written units (manual count, heuristic missed)"
+A2.1-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A2.1-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.1-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.1-S3,B,True,NO,DRAFTED,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,"pilot libro-v1 (old 12-part names), 16-part re-review pending"
+A2.1-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.1-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.1-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.1-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.1-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.2-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A2.2-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A2.2-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.2-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.2-S3,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.2-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.2-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.2-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.2-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.2-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.3-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A2.3-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+A2.3-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.3-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.3-S3,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.3-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.3-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.3-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.3-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+A2.3-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.1-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B1.1-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B1.1-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.1-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.1-S3,B,True,NO,DRAFTED,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,"pilot libro-v1 (old 12-part names), 16-part re-review pending"
+B1.1-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.1-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.1-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.1-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.1-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.2-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B1.2-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B1.2-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.2-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.2-S3,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.2-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.2-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.2-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.2-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.2-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.3-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B1.3-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B1.3-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.3-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.3-S3,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.3-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.3-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.3-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.3-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B1.3-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.1-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B2.1-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B2.1-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.1-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.1-S3,B,True,NO,DRAFTED,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,"pilot libro-v1 (old 12-part names), 16-part re-review pending"
+B2.1-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.1-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.1-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.1-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.1-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.2-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B2.2-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B2.2-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.2-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.2-S3,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.2-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.2-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.2-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.2-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.2-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.3-S08,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B2.3-S09,B,True,NO,NO,True,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,original written body (audit heuristic)
+B2.3-S1,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.3-S2,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.3-S3,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.3-S4,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.3-S5,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.3-S6,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.3-S7,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,
+B2.3-S8,A,False,NO,NO,False,0,0,NOT_TESTED,NOT_DONE,NOT_DONE,NO,NOT_STARTED per session,

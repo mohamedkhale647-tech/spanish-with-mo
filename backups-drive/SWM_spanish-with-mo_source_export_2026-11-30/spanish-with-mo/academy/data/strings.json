@@ -1,0 +1,707 @@
+{
+ "nav_home": {
+  "ar": "الرئيسية",
+  "en": "Home",
+  "es": "Inicio"
+ },
+ "nav_learn": {
+  "ar": "تعلّم الإسبانية",
+  "en": "Learn Spanish",
+  "es": "Aprende español"
+ },
+ "nav_career": {
+  "ar": "ابنِ مستقبلك المهني",
+  "en": "Build Your Career",
+  "es": "Construye tu carrera"
+ },
+ "nav_courses": {
+  "ar": "الكورسات",
+  "en": "Courses",
+  "es": "Cursos"
+ },
+ "nav_library": {
+  "ar": "المكتبة",
+  "en": "Library",
+  "es": "Biblioteca"
+ },
+ "nav_videos": {
+  "ar": "الفيديو",
+  "en": "Video",
+  "es": "Vídeo"
+ },
+ "lang_label": {
+  "ar": "اللغة",
+  "en": "Language",
+  "es": "Idioma"
+ },
+ "banner": {
+  "ar": "نسخة معاينة تجريبية: مسودة غير نهائية، غير مفهرسة، لا بيانات حقيقية.",
+  "en": "Staging preview: draft, not final, hidden from search engines, no real data.",
+  "es": "Vista previa de prueba: borrador no final, oculta a buscadores, sin datos reales."
+ },
+ "brand_pending": {
+  "ar": "الشعار مسودة غير مؤكدة. الألوان والعبارتان معتمدتان من المالك. المحتوى مسودة ولم تتم مراجعته أكاديميًا.",
+  "en": "Logo is an UNCONFIRMED draft. Colors and the two promises are owner-stated. Content is DRAFT and not academically reviewed.",
+  "es": "El logotipo es un borrador NO CONFIRMADO. Los colores y las dos promesas los indicó el propietario. El contenido es borrador y no ha tenido revisión académica."
+ },
+ "hero_sub": {
+  "ar": "أكاديمية للغة الإسبانية والاستعداد المهني",
+  "en": "Spanish Language & Career Readiness Academy",
+  "es": "Academia de lengua española y preparación profesional"
+ },
+ "intro": {
+  "ar": "ابدأ بمحادثة لها معنى. تعلّم إسبانية مفيدة، وافهم طريقة استخدامها، وتدرّب على التواصل مع الآخرين. نموذجنا الحالي أونلاين مباشر عبر Zoom، والمجموعة لا تزيد على 6 طلاب. الاستعداد المهني يعني تطوير اللغة والتدرّب على المهارات، وليس ضمان الحصول على وظيفة.",
+  "en": "Start with a real conversation. Learn useful Spanish, understand how it works and practise using it with others. Our current model is live online group learning via Zoom, with no more than six students in a group. Career readiness means preparation and skills practice, not guaranteed employment.",
+  "es": "Empieza con una conversación real. Aprende español útil, entiende cómo funciona y practícalo con otras personas. Nuestro modelo actual es aprendizaje en grupo en directo por Zoom, con un máximo de seis estudiantes. La preparación profesional significa preparación y práctica de habilidades, no un empleo garantizado."
+ },
+ "path_a": {
+  "ar": "المسار الأول: تعلّم الإسبانية",
+  "en": "Path A: Learn Spanish",
+  "es": "Ruta A: Aprende español"
+ },
+ "path_b": {
+  "ar": "المسار الثاني: ابنِ مستقبلك المهني بالإسبانية",
+  "en": "Path B: Build Your Career with Spanish",
+  "es": "Ruta B: Construye tu carrera con español"
+ },
+ "open_path": {
+  "ar": "افتح المسار",
+  "en": "Open the path",
+  "es": "Abrir la ruta"
+ },
+ "how_title": {
+  "ar": "كيف يعمل الدرس",
+  "en": "How a lesson works",
+  "es": "Cómo funciona una clase"
+ },
+ "how_sub": {
+  "ar": "سبع مراحل، وكل مرحلة لها محتوى حقيقي في الدرس النموذجي.",
+  "en": "Seven stages. Each one holds real content in the sample lesson.",
+  "es": "Siete etapas. Cada una tiene contenido real en la clase de muestra."
+ },
+ "see_sample": {
+  "ar": "افتح الدرس النموذجي",
+  "en": "Open the sample lesson",
+  "es": "Abrir la clase de muestra"
+ },
+ "stage_CONTEXT": {
+  "ar": "الموقف",
+  "en": "CONTEXT",
+  "es": "CONTEXTO"
+ },
+ "stage_NOTICE": {
+  "ar": "الملاحظة",
+  "en": "NOTICE",
+  "es": "OBSERVAR"
+ },
+ "stage_UNDERSTAND": {
+  "ar": "الفهم",
+  "en": "UNDERSTAND",
+  "es": "ENTENDER"
+ },
+ "stage_CONNECT": {
+  "ar": "الربط",
+  "en": "CONNECT",
+  "es": "CONECTAR"
+ },
+ "stage_PRACTICE": {
+  "ar": "التدريب",
+  "en": "PRACTICE",
+  "es": "PRACTICAR"
+ },
+ "stage_COMMUNICATE": {
+  "ar": "التواصل",
+  "en": "COMMUNICATE",
+  "es": "COMUNICAR"
+ },
+ "stage_REVIEW": {
+  "ar": "المراجعة",
+  "en": "REVIEW",
+  "es": "REPASAR"
+ },
+ "structure_title": {
+  "ar": "هيكل الكورسات",
+  "en": "Course structure",
+  "es": "Estructura de los cursos"
+ },
+ "structure_sub": {
+  "en": "Numbers come from the actual data. 'Approved lessons' counts only approved lessons: none yet. Draft lessons are counted separately.",
+  "es": "Las cifras vienen de los datos reales. 'Clases aprobadas' cuenta solo clases aprobadas: ninguna aún. Las clases borrador se cuentan aparte.",
+  "ar": "الأرقام من البيانات الفعلية. 'دروس معتمدة' تعد الدروس المعتمدة فقط: لا يوجد بعد. الدروس المسودة تُعدّ منفصلة."
+ },
+ "sessions_planned": {
+  "ar": "حصص في الخطة",
+  "en": "planned sessions",
+  "es": "sesiones planificadas"
+ },
+ "lessons_ready": {
+  "en": "approved lessons",
+  "es": "clases aprobadas",
+  "ar": "دروس معتمدة"
+ },
+ "status_not_started": {
+  "ar": "لم يبدأ",
+  "en": "NOT STARTED",
+  "es": "SIN EMPEZAR"
+ },
+ "status_sample": {
+  "ar": "درس نموذجي (مسودة)",
+  "en": "SAMPLE (draft)",
+  "es": "MUESTRA (borrador)"
+ },
+ "status_c1": {
+  "ar": "غير مفعّل",
+  "en": "NOT ACTIVE",
+  "es": "NO ACTIVO"
+ },
+ "a11_title": {
+  "ar": "كورس A1.1",
+  "en": "A1.1 course",
+  "es": "Curso A1.1"
+ },
+ "a11_desc": {
+  "ar": "A1.1 هو جزء البداية في تعلّم الإسبانية، وليس مستوى A1 كاملًا. النطاق الأكاديمي المقترح يبدأ بالتعارف ومعلومات بسيطة عن العمل أو الدراسة وطلب التوضيح.",
+  "en": "A1.1 is a first course component for beginner Spanish, not the whole A1 level. The proposed academic scope starts with introductions, simple work/study information and asking for clarification.",
+  "es": "A1.1 es un primer componente del curso de español para principiantes, no todo el nivel A1. El alcance académico propuesto empieza con presentaciones, información sencilla sobre trabajo o estudio y pedir aclaraciones."
+ },
+ "price_label": {
+  "ar": "السعر (بحسب المالك)",
+  "en": "Price (owner-stated)",
+  "es": "Precio (indicado por el propietario)"
+ },
+ "price_text": {
+  "ar": "A1: 900 جنيه مصري (بحسب المالك، 26 نوفمبر). نطاق السعر (مستوى كامل أم كورس من 10 جلسات) لم يحدده المالك بعد.",
+  "en": "A1: EGP 900 (owner-stated, 26 Nov). Whether this covers the whole level or one 10-session course is not yet stated by the owner.",
+  "es": "A1: 900 EGP (indicado por el propietario, 26 nov). Aún no indica si cubre todo el nivel o un curso de 10 sesiones."
+ },
+ "delivery_text": {
+  "ar": "أونلاين مباشر عبر Zoom، بحد أقصى 6 طلاب.",
+  "en": "Live online via Zoom, maximum six students.",
+  "es": "En directo por Zoom, máximo seis estudiantes."
+ },
+ "unconfirmed_list": {
+  "ar": "غير محدد بعد ويحتاج تأكيد المالك: عدد الحصص، الساعات، المواعيد، إتاحة المواد، التسجيلات، الشهادة، التقييم والفيدباك، شروط الدفع والاسترداد.",
+  "en": "Not yet set, owner confirmation needed: number of sessions, hours, schedule, materials access, recordings, certificate, assessment and feedback, payment and refund terms.",
+  "es": "Aún sin fijar, requiere confirmación del propietario: número de sesiones, horas, horario, acceso a materiales, grabaciones, certificado, evaluación y comentarios, condiciones de pago y reembolso."
+ },
+ "enrol_status": {
+  "ar": "التسجيل غير مفتوح بعد.",
+  "en": "Enrolment is not open yet.",
+  "es": "La inscripción aún no está abierta."
+ },
+ "sessions_table": {
+  "ar": "الحصص المعتمدة في الخطة (معرّفات ثابتة)",
+  "en": "Planned canonical sessions (fixed IDs)",
+  "es": "Sesiones canónicas planificadas (IDs fijos)"
+ },
+ "col_session": {
+  "ar": "الحصة",
+  "en": "Session",
+  "es": "Sesión"
+ },
+ "col_new": {
+  "ar": "الحالة في الأكاديمية الجديدة",
+  "en": "Status in the new academy",
+  "es": "Estado en la nueva academia"
+ },
+ "col_legacy": {
+  "ar": "مادة قديمة مرجعية",
+  "en": "Legacy reference material",
+  "es": "Material antiguo de referencia"
+ },
+ "legacy_yes": {
+  "ar": "موجودة (للمرجع فقط)",
+  "en": "on file (reference only)",
+  "es": "en archivo (solo referencia)"
+ },
+ "legacy_no": {
+  "ar": "لا توجد",
+  "en": "none",
+  "es": "ninguno"
+ },
+ "sample_note": {
+  "en": "{N} draft lessons are available to read ({RANGE}). None is approved, reviewed by an academic specialist, or tested with a class. Mapping to canonical sessions is UNCONFIRMED.",
+  "es": "Hay {N} clases borrador para leer ({RANGE}). Ninguna está aprobada, revisada por un especialista académico ni probada en clase. La correspondencia con las sesiones canónicas NO está confirmada.",
+  "ar": "هناك {N} دروس مسودة للقراءة ({RANGE}). لا يوجد درس معتمد أو مراجَع من متخصص أكاديمي أو مُجرَّب في فصل. ربطها بالحصص المعتمدة غير مؤكد."
+ },
+ "lesson_note": {
+  "ar": "نص الدرس مكتوب بالإنجليزية مع الإسبانية والعربية. لغة الواجهة تغيّر القوائم فقط.",
+  "en": "The lesson text is written in English with Spanish and Arabic support. The interface language changes the navigation only.",
+  "es": "El texto de la clase está en inglés con apoyo en español y árabe. El idioma de la interfaz solo cambia la navegación."
+ },
+ "elements_title": {
+  "ar": "عناصر الدرس السبعة عشر",
+  "en": "The 17 lesson elements",
+  "es": "Los 17 elementos de la clase"
+ },
+ "el_present": {
+  "ar": "موجود في صفحة الطالب",
+  "en": "present on student page",
+  "es": "presente en la página del alumno"
+ },
+ "el_teacher": {
+  "ar": "للمدرس فقط (لا يظهر هنا)",
+  "en": "teacher only (not shown here)",
+  "es": "solo docente (no se muestra aquí)"
+ },
+ "el_absent": {
+  "ar": "غير موجود",
+  "en": "absent",
+  "es": "ausente"
+ },
+ "practice_note": {
+  "ar": "التدريبات هنا للقراءة فقط: لا توجد إجابات ولا تصحيح في هذه المعاينة. التصحيح يتم على الخادم لاحقًا بنتيجة فقط.",
+  "en": "Exercises here are read-only: no answers and no scoring in this preview. Scoring will run on the server later, score only.",
+  "es": "Los ejercicios aquí son de solo lectura: sin respuestas ni puntuación en esta vista previa. La puntuación se hará en el servidor más adelante, solo con nota."
+ },
+ "library_title": {
+  "ar": "مكتبة المواد",
+  "en": "Materials library",
+  "es": "Biblioteca de materiales"
+ },
+ "library_sub": {
+  "ar": "كل مادة مرتبطة بمستوى ودرس ومهارة ونوع. تظهر المواد الحقيقية فقط.",
+  "en": "Every resource is tied to a level, lesson, skill and type. Only real resources appear.",
+  "es": "Cada recurso está vinculado a un nivel, clase, habilidad y tipo. Solo aparecen recursos reales."
+ },
+ "f_skill": {
+  "ar": "المهارة",
+  "en": "Skill",
+  "es": "Habilidad"
+ },
+ "f_type": {
+  "ar": "النوع",
+  "en": "Type",
+  "es": "Tipo"
+ },
+ "f_all": {
+  "ar": "الكل",
+  "en": "All",
+  "es": "Todos"
+ },
+ "res_hidden": {
+  "ar": "مواد يوزّعها المدرّس أثناء الحصة (غير معروضة هنا)",
+  "en": "Resources the teacher hands out in class (not shown here)",
+  "es": "Recursos que reparte el docente en clase (no se muestran aquí)"
+ },
+ "videos_title": {
+  "ar": "موارد الفيديو",
+  "en": "Video resources",
+  "es": "Recursos de vídeo"
+ },
+ "videos_pending": {
+  "ar": "لا يوجد أي فيديو معتمد حاليًا. لن يظهر مشغّل فارغ ولن تُضاف روابط عشوائية. كل فيديو يحتاج ارتباطًا بدرس، وملاءمة للمستوى، وفحص إتاحة، ونسب المصدر، ثم اعتماد.",
+  "en": "No approved video exists yet. No empty player is shown and no random links are added. Each video needs a lesson link, level fit, an availability check, attribution and approval.",
+  "es": "Todavía no hay ningún vídeo aprobado. No se muestra un reproductor vacío ni se añaden enlaces al azar. Cada vídeo necesita vínculo con una clase, ajuste de nivel, comprobación de disponibilidad, atribución y aprobación."
+ },
+ "video_states": {
+  "ar": "الحالات: لم يبدأ، مرشّح، تم فحصه، معتمد، غير متاح",
+  "en": "States: NOT_STARTED, CANDIDATE, CHECKED, APPROVED, UNAVAILABLE",
+  "es": "Estados: NOT_STARTED, CANDIDATE, CHECKED, APPROVED, UNAVAILABLE"
+ },
+ "learn_title": {
+  "ar": "تعلّم الإسبانية",
+  "en": "Learn Spanish",
+  "es": "Aprende español"
+ },
+ "learn_steps": {
+  "ar": "الخطوات",
+  "en": "Steps",
+  "es": "Pasos"
+ },
+ "learn_s1": {
+  "ar": "اختر المستوى (اختبار تحديد المستوى مجمّد حاليًا ولا يوجد رابط له).",
+  "en": "Choose your level (the placement test is frozen and not linked).",
+  "es": "Elige tu nivel (la prueba de nivel está congelada y no se enlaza)."
+ },
+ "learn_s2": {
+  "ar": "اطّلع على هيكل الكورس والدرس النموذجي.",
+  "en": "Read the course structure and the sample lesson.",
+  "es": "Lee la estructura del curso y la clase de muestra."
+ },
+ "learn_s3": {
+  "ar": "اعرف ما هو مؤكد وما ينتظر قرار المالك في صفحة A1.1.",
+  "en": "See what is set and what awaits the owner's decision on the A1.1 page.",
+  "es": "Consulta lo fijado y lo pendiente de decisión del propietario en la página A1.1."
+ },
+ "learn_s4": {
+  "ar": "التسجيل غير مفتوح بعد.",
+  "en": "Enrolment is not open yet.",
+  "es": "La inscripción aún no está abierta."
+ },
+ "career_title": {
+  "ar": "ابنِ مستقبلك المهني بالإسبانية",
+  "en": "Build Your Career with Spanish",
+  "es": "Construye tu carrera con español"
+ },
+ "career_state": {
+  "ar": "هذا المسار قيد الإعداد. لا يوجد حاليًا محتوى مهني متاح للطلاب في هذه المعاينة.",
+  "en": "This path is in preparation. No career content is available to students in this preview yet.",
+  "es": "Esta ruta está en preparación. Todavía no hay contenido profesional disponible para estudiantes en esta vista previa."
+ },
+ "career_plan": {
+  "ar": "ما سيُبنى: التواصل في العمل، مواقف خدمة العملاء، المفردات المهنية، والاستعداد المهني، بناءً على محتوى حقيقي يعدّه الفريق الأكاديمي.",
+  "en": "What will be built: workplace communication, customer-service scenarios, professional vocabulary and career preparation, from real content the academic team writes.",
+  "es": "Qué se construirá: comunicación laboral, escenarios de atención al cliente, vocabulario profesional y preparación profesional, a partir de contenido real que prepara el equipo académico."
+ },
+ "career_nopromise": {
+  "ar": "لا نعد بوظيفة أو راتب. الاستعداد المهني يعني تطوير اللغة والمهارات.",
+  "en": "We do not promise a job or a salary. Career readiness means developing language and skills.",
+  "es": "No prometemos empleo ni salario. La preparación profesional significa desarrollar idioma y habilidades."
+ },
+ "footer": {
+  "ar": "Spanish with Mo · مسودة محلية",
+  "en": "Spanish with Mo · local draft",
+  "es": "Spanish with Mo · borrador local"
+ },
+ "ui_strings_draft": {
+  "ar": "نصوص الواجهة العربية والإسبانية مسودة من الفريق ولم تُراجع من مختص.",
+  "en": "Arabic and Spanish interface strings are team drafts, not reviewed by a specialist.",
+  "es": "Los textos de interfaz en árabe y español son borradores del equipo, sin revisión especializada."
+ },
+ "back": {
+  "ar": "رجوع",
+  "en": "Back",
+  "es": "Volver"
+ },
+ "stages_title": {
+  "ar": "المراحل السبع",
+  "en": "The seven stages",
+  "es": "Las siete etapas"
+ },
+ "status_label": {
+  "ar": "الحالة",
+  "en": "Status",
+  "es": "Estado"
+ },
+ "price_src": {
+  "en": "Source: the owner's own message of 25 Nov 2026, 08:37 (checked against the message record). Price for A1.1 only.",
+  "es": "Fuente: mensaje propio del propietario del 25 nov 2026, 08:37 (verificado en el registro de mensajes). Precio solo de A1.1.",
+  "ar": "المصدر: رسالة المالك نفسه بتاريخ 25 نوفمبر 2026 الساعة 08:37 (تم التحقق منها في سجل الرسائل). السعر لمستوى A1.1 فقط."
+ },
+ "sessions_note": {
+  "en": "Session IDs are fixed canonical IDs, shown exactly as defined. S8, S08 and S09 are three distinct IDs, not padding variants. {N} draft lessons are authored ({RANGE}); none is approved. The other sessions are NOT STARTED. The last column only says whether older reference text exists in the archive; it is not new academy content.",
+  "es": "Los IDs de sesión son IDs canónicos fijos, mostrados tal como están definidos. S8, S08 y S09 son tres IDs distintos, no variantes de relleno. Hay {N} clases borrador escritas ({RANGE}); ninguna está aprobada. Las demás sesiones están SIN EMPEZAR. La última columna solo indica si existe texto antiguo de referencia en el archivo; no es contenido de la nueva academia.",
+  "ar": "معرّفات الحصص ثابتة ومعتمدة كما هي. S8 وS08 وS09 ثلاثة معرّفات مختلفة وليست صيغ حشو. هناك {N} دروس مسودة مكتوبة ({RANGE}) ولا يوجد درس معتمد. بقية الحصص لم تبدأ. العمود الأخير يوضّح فقط هل يوجد نص قديم للمرجعية في الأرشيف، وليس محتوى الأكاديمية الجديدة."
+ },
+ "outline_note": {
+  "en": "Titles and objectives below are a PROPOSED outline from the course team. The mapping to canonical sessions is UNCONFIRMED. {N} draft lessons are authored ({RANGE}), with no independent academic review. None is approved.",
+  "es": "Los títulos y objetivos son un esquema PROPUESTO por el equipo del curso. La correspondencia con las sesiones canónicas NO está confirmada. Hay {N} clases borrador escritas ({RANGE}), sin revisión académica independiente. Ninguna está aprobada.",
+  "ar": "العناوين والأهداف التالية مخطط مقترح من فريق المنهج. ربطه بالحصص المعتمدة غير مؤكد. هناك {N} دروس مسودة مكتوبة ({RANGE}) بلا مراجعة أكاديمية مستقلة. لا يوجد درس معتمد."
+ },
+ "col_title": {
+  "en": "Proposed lesson title",
+  "es": "Título propuesto",
+  "ar": "عنوان الدرس المقترح"
+ },
+ "col_obj": {
+  "en": "Objective (proposed, English)",
+  "es": "Objetivo (propuesto, en inglés)",
+  "ar": "الهدف (مقترح، بالإنجليزية)"
+ },
+ "st_authored": {
+  "en": "DRAFT LESSON AUTHORED",
+  "es": "CLASE BORRADOR ESCRITA",
+  "ar": "درس مسودة مكتوب"
+ },
+ "st_outline": {
+  "en": "OUTLINE ONLY, NOT AUTHORED",
+  "es": "SOLO ESQUEMA, SIN ESCRIBIR",
+  "ar": "مخطط فقط، غير مكتوب"
+ },
+ "lesson_v2_note": {
+  "en": "This is a first-contact draft lesson (v2.0) from the course team. Status: draft, not approved, no independent academic review, not tested with a class. Mapping to canonical session A1.1-S1 is UNCONFIRMED. No recorded audio or video exists: the teacher reads the dialogue live. The picture board below is the course team's original still illustration (SVG). The Role A/B handouts and homework sheet are not shown here.",
+  "es": "Esta es una clase borrador de primer contacto (v2.0) del equipo del curso. Estado: borrador, no aprobada, sin revisión académica independiente, sin prueba en clase. La correspondencia con la sesión canónica A1.1-S1 NO está confirmada. No hay audio ni vídeo grabados: el profesor lee el diálogo en vivo. El tablero de imágenes de abajo es la ilustración fija original del equipo del curso (SVG). Las fichas Rol A/B y la hoja de tareas no se muestran aquí.",
+  "ar": "هذا درس مسودة للتعارف الأول (v2.0) من فريق المنهج. الحالة: مسودة، غير معتمدة، بلا مراجعة أكاديمية مستقلة، ولم تُجرَّب في فصل. ربطه بالحصة A1.1-S1 غير مؤكد. لا يوجد تسجيل صوتي أو فيديو: المعلم يقرأ الحوار مباشرة. لوحة الصور أدناه هي الرسم الثابت الأصلي من فريق المنهج (SVG). بطاقات الدور A/B وورقة الواجب غير معروضة هنا."
+ },
+ "proposed_titles_note": {
+  "en": "PROPOSED titles and objectives from the course team. Topic allocations are not approved and not mapped to canonical topics. Draft lessons are authored only for {RANGE}.",
+  "es": "Títulos y objetivos PROPUESTOS por el equipo del curso. Las asignaciones de temas no están aprobadas ni vinculadas a temas canónicos. Solo hay clases borrador escritas para {RANGE}.",
+  "ar": "عناوين وأهداف مقترحة من فريق المنهج. توزيع الموضوعات غير معتمد وغير مربوط بالموضوعات المعتمدة. الدروس المسودة مكتوبة فقط لـ {RANGE}."
+ },
+ "col_sub": {
+  "en": "Sublevel",
+  "es": "Subnivel",
+  "ar": "المستوى الفرعي"
+ },
+ "lesson_s2_note": {
+  "en": "This is a draft lesson (v1.0) from the course team: content complete, author self-reviewed only. Status: not approved, no independent academic review, not tested with a class, not tested on the platform. Mapping to canonical session A1.1-S2 is UNCONFIRMED (proposed). No recorded audio or video exists: the teacher reads the listening live. Teacher guidance and keys are not shown.",
+  "es": "Esta es una clase borrador (v1.0) del equipo del curso: contenido completo, solo autorrevisada por el autor. Estado: no aprobada, sin revisión académica independiente, sin prueba en clase ni en la plataforma. La correspondencia con la sesión canónica A1.1-S2 NO está confirmada (propuesta). No hay audio ni vídeo grabados: el profesor lee la comprensión oral en vivo. La guía del profesor y las claves no se muestran.",
+  "ar": "هذا درس مسودة (v1.0) من فريق المنهج: المحتوى مكتمل ومراجعته ذاتية من المؤلف فقط. الحالة: غير معتمد، بلا مراجعة أكاديمية مستقلة، ولم يُجرَّب في فصل أو على المنصة. ربطه بالحصة A1.1-S2 غير مؤكد (مقترح). لا يوجد تسجيل صوتي أو فيديو: المعلم يقرأ الاستماع مباشرة. دليل المعلم والمفاتيح غير معروضة."
+ },
+ "drafts_label": {
+  "en": "draft lessons authored",
+  "es": "clases borrador escritas",
+  "ar": "دروس مسودة مكتوبة"
+ },
+ "pricing_title": {
+  "ar": "الأسعار",
+  "en": "Pricing",
+  "es": "Precios"
+ },
+ "pricing_sub": {
+  "ar": "أسعار حددها المالك. أقصى عدد في المجموعة 6 طلاب. التدريس مباشر أونلاين عبر Zoom.",
+  "en": "Prices stated by the owner. Maximum group size is 6 students. Live online teaching via Zoom.",
+  "es": "Precios indicados por el propietario. Grupo máximo de 6 estudiantes. Clases en directo por Zoom."
+ },
+ "price_cur_a1": {
+  "ar": "900 جنيه مصري",
+  "en": "EGP 900",
+  "es": "900 EGP"
+ },
+ "price_cur_a2": {
+  "ar": "1,000 جنيه مصري",
+  "en": "EGP 1,000",
+  "es": "1.000 EGP"
+ },
+ "price_cur_b1": {
+  "ar": "1,200 جنيه مصري",
+  "en": "EGP 1,200",
+  "es": "1.200 EGP"
+ },
+ "price_cur_b2": {
+  "ar": "لم يُحدد بعد",
+  "en": "Not set yet",
+  "es": "Aún sin fijar"
+ },
+ "price_rules": {
+  "ar": "لا توجد حاليا قواعد خصم أو تقسيط معتمدة داخل هذا الموقع، ولذلك لا نعرضها. الدفع يتم يدويا ويؤكده المالك.",
+  "en": "No discount or installment rules have been provided to this site, so none are shown. Payment is manual and confirmed by the owner.",
+  "es": "No se han proporcionado reglas de descuento ni de pago a plazos a este sitio, por eso no se muestran. El pago es manual y lo confirma el propietario."
+ },
+ "founder_title": {
+  "ar": "المؤسس",
+  "en": "Founder",
+  "es": "Fundador"
+ },
+ "founder_text": {
+  "ar": "محمد (Mo) يدرّس الإسبانية في مجموعات صغيرة مباشرة عبر Zoom. الاسم ونمط التدريس من بيانات المالك.",
+  "en": "Mo teaches Spanish live on Zoom in small groups. The name and teaching format come from the owner's own statements.",
+  "es": "Mo enseña español en directo por Zoom en grupos pequeños. El nombre y el formato vienen de lo que indicó el propietario."
+ },
+ "founder_pending": {
+  "ar": "السيرة المهنية والصورة تنتظر نصا معتمدا من المالك. لا نعرض مؤهلات أو شهادات أو آراء طلاب غير موثقة.",
+  "en": "The professional bio and photo are waiting for text approved by the owner. No unverified qualifications, credentials or student testimonials are shown.",
+  "es": "La biografía profesional y la foto esperan un texto aprobado por el propietario. No se muestran títulos, credenciales ni testimonios sin verificar."
+ },
+ "pathways_title": {
+  "ar": "المسارات من A1 إلى B2",
+  "en": "Pathways A1 to B2",
+  "es": "Rutas de A1 a B2"
+ },
+ "pathways_sub": {
+  "ar": "اثنا عشر مستوى فرعيا، كل واحد عشر جلسات. C1 غير مفعّل.",
+  "en": "Twelve sublevels of ten sessions each. C1 is not active.",
+  "es": "Doce subniveles de diez sesiones. C1 no está activo."
+ },
+ "pf_title": {
+  "ar": "مزايا المنصة (ما هو مبني فعلا)",
+  "en": "Platform features (what is actually built)",
+  "es": "Funciones de la plataforma (lo que existe de verdad)"
+ },
+ "pf_list": {
+  "ar": "حسابات للطالب والمعلم والمالك|دروس وواجبات ودرجات|تسليم تسجيل صوتي للتحدث ومراجعة المعلم|رفع إثبات الدفع وتأكيده يدويا من المالك|إشعارات داخل المنصة",
+  "en": "Student, teacher and owner accounts|Lessons, assignments and scores|Speaking recordings with teacher review|Payment proof upload, confirmed by hand by the owner|In-platform notifications",
+  "es": "Cuentas de estudiante, profesor y propietario|Lecciones, tareas y notas|Grabaciones de habla con revisión del profesor|Comprobante de pago confirmado a mano por el propietario|Notificaciones dentro de la plataforma"
+ },
+ "pf_not": {
+  "ar": "غير مبني بعد: المدفوعات الإلكترونية، البث المباشر داخل المنصة، لوحة مالية للمالك.",
+  "en": "Not built yet: online payments, in-platform live video, an owner finance dashboard.",
+  "es": "Aún no existe: pagos en línea, vídeo en directo en la plataforma, panel financiero del propietario."
+ },
+ "faq_title": {
+  "ar": "أسئلة شائعة",
+  "en": "FAQ",
+  "es": "Preguntas frecuentes"
+ },
+ "faq1q": {
+  "ar": "كيف تتم الحصص؟",
+  "en": "How are classes taught?",
+  "es": "¿Cómo son las clases?"
+ },
+ "faq1a": {
+  "ar": "مباشرة أونلاين عبر Zoom، وأقصى عدد في المجموعة 6 طلاب.",
+  "en": "Live online via Zoom, maximum 6 students per group.",
+  "es": "En directo por Zoom, máximo 6 estudiantes por grupo."
+ },
+ "faq2q": {
+  "ar": "كم عدد الجلسات؟",
+  "en": "How many sessions are there?",
+  "es": "¿Cuántas sesiones hay?"
+ },
+ "faq2a": {
+  "ar": "كل مستوى فرعي عشر جلسات، ومن A1 إلى B2 اثنا عشر مستوى فرعيا.",
+  "en": "Each sublevel has ten sessions, and A1 to B2 has twelve sublevels.",
+  "es": "Cada subnivel tiene diez sesiones, y de A1 a B2 hay doce subniveles."
+ },
+ "faq3q": {
+  "ar": "كم السعر؟",
+  "en": "What does it cost?",
+  "es": "¿Cuánto cuesta?"
+ },
+ "faq3a": {
+  "ar": "A1: 900 جنيه، A2: 1,000 جنيه، B1: 1,200 جنيه. سعر B2 لم يُحدد بعد.",
+  "en": "A1: EGP 900, A2: EGP 1,000, B1: EGP 1,200. The B2 price is not set yet.",
+  "es": "A1: 900 EGP, A2: 1.000 EGP, B1: 1.200 EGP. El precio de B2 aún no está fijado."
+ },
+ "faq4q": {
+  "ar": "كيف أدفع؟",
+  "en": "How do I pay?",
+  "es": "¿Cómo pago?"
+ },
+ "faq4a": {
+  "ar": "الدفع يدوي: ترفع إثبات الدفع داخل المنصة ويؤكده المالك. لا توجد بيانات دفع منشورة هنا.",
+  "en": "Payment is manual: you upload proof inside the platform and the owner confirms it. No payment details are published here.",
+  "es": "El pago es manual: subes el comprobante en la plataforma y el propietario lo confirma. Aquí no se publican datos de pago."
+ },
+ "faq5q": {
+  "ar": "هل الدروس كلها جاهزة؟",
+  "en": "Are all lessons ready?",
+  "es": "¿Están listas todas las lecciones?"
+ },
+ "faq5a": {
+  "ar": "لا. المتاح الآن مسودات لجلسات A1.1 فقط، والباقي لم يبدأ. التفاصيل في صفحة الكورسات.",
+  "en": "No. Only draft A1.1 sessions exist now; the rest is not started. See the courses page.",
+  "es": "No. Ahora solo hay borradores de sesiones A1.1; el resto no ha empezado. Mira la página de cursos."
+ },
+ "cta_title": {
+  "ar": "ابدأ من هنا",
+  "en": "Start here",
+  "es": "Empieza aquí"
+ },
+ "cta_note": {
+  "ar": "التسجيل الفعلي يتم من داخل المنصة بعد فتح حسابك من المالك.",
+  "en": "Real enrolment happens inside the platform after the owner opens your account.",
+  "es": "La inscripción real se hace dentro de la plataforma cuando el propietario abre tu cuenta."
+ },
+ "nav_lessons": {
+  "ar": "درس تجريبي (إسبانية)",
+  "en": "Pilot lesson (Spanish)",
+  "es": "Lección piloto"
+ },
+ "lab_title": {
+  "ar": "دروس A2 وB1 (مسودات)",
+  "en": "A2 and B1 lessons (drafts)",
+  "es": "Lecciones A2 y B1 (borradores)"
+ },
+ "lab_sub": {
+  "ar": "كل درس مسودة كتبها المؤلف وراجعها بنفسه فقط. لم تتم مراجعة أكاديمية مستقلة. لا توجد مفاتيح إجابات: التقييم بالدرجة فقط.",
+  "en": "Each lesson is an author draft, self-reviewed only. No independent academic review yet. No answer keys are shown: assessment is score-only.",
+  "es": "Cada lección es un borrador del autor, solo autorrevisado. Aún sin revisión académica independiente. No hay claves de respuestas: evaluación solo con puntuación."
+ },
+ "lab_media": {
+  "ar": "الصوت والفيديو لهذا الدرس لم يُنتجا بعد. لا يوجد مشغّل لأنه لا توجد وسائط حقيقية.",
+  "en": "Audio and video for this lesson are not produced yet. There is no player because there is no real media.",
+  "es": "El audio y el vídeo de esta lección aún no están producidos. No hay reproductor porque no hay medios reales."
+ },
+ "lab_noscore": {
+  "ar": "التمارين تُعرض للقراءة والحل على ورقة. لا يوجد تصحيح تلقائي لأن المفاتيح غير متاحة للطلاب.",
+  "en": "Exercises are shown to work on paper. There is no automatic marking because answer keys are not available to students.",
+  "es": "Los ejercicios se muestran para resolverlos en papel. No hay corrección automática porque las claves no están disponibles para los estudiantes."
+ },
+ "lab_back": {
+  "ar": "كل الدروس",
+  "en": "All lessons",
+  "es": "Todas las lecciones"
+ },
+ "lab_prev": {
+  "ar": "السابق",
+  "en": "Previous",
+  "es": "Anterior"
+ },
+ "lab_next": {
+  "ar": "التالي",
+  "en": "Next",
+  "es": "Siguiente"
+ },
+ "lab_col_session": {
+  "ar": "الجلسة",
+  "en": "Session",
+  "es": "Sesión"
+ },
+ "lab_col_title": {
+  "ar": "العنوان",
+  "en": "Title",
+  "es": "Título"
+ },
+ "sec_learning_objectives": {
+  "ar": "الأهداف",
+  "en": "Goals",
+  "es": "Objetivos"
+ },
+ "sec_context_and_introduction": {
+  "ar": "السياق والمقدمة",
+  "en": "Context and introduction",
+  "es": "Contexto e introducción"
+ },
+ "sec_vocabulary": {
+  "ar": "المفردات",
+  "en": "Vocabulary",
+  "es": "Vocabulario"
+ },
+ "sec_grammar_in_context": {
+  "ar": "القواعد في السياق",
+  "en": "Grammar in context",
+  "es": "Gramática en contexto"
+ },
+ "sec_spanish_examples": {
+  "ar": "أمثلة إسبانية",
+  "en": "Spanish examples",
+  "es": "Ejemplos en español"
+ },
+ "sec_regional_usage": {
+  "ar": "الإسبانية في إسبانيا وأمريكا اللاتينية",
+  "en": "Spain and Latin America",
+  "es": "España y Latinoamérica"
+ },
+ "sec_listening": {
+  "ar": "الاستماع",
+  "en": "Listening",
+  "es": "Comprensión auditiva"
+ },
+ "sec_reading": {
+  "ar": "القراءة",
+  "en": "Reading",
+  "es": "Lectura"
+ },
+ "sec_speaking": {
+  "ar": "التحدث",
+  "en": "Speaking",
+  "es": "Expresión oral"
+ },
+ "sec_writing": {
+  "ar": "الكتابة",
+  "en": "Writing",
+  "es": "Escritura"
+ },
+ "sec_interactive_exercises": {
+  "ar": "التمارين",
+  "en": "Exercises",
+  "es": "Ejercicios"
+ },
+ "sec_communicative_task": {
+  "ar": "مهمة تواصلية",
+  "en": "Communicative task",
+  "es": "Tarea comunicativa"
+ },
+ "sec_review_retrieval": {
+  "ar": "المراجعة",
+  "en": "Review",
+  "es": "Repaso"
+ },
+ "sec_homework": {
+  "ar": "الواجب",
+  "en": "Homework",
+  "es": "Tarea"
+ },
+ "pilot_link": {
+  "ar": "افتح الدرس التجريبي A2.2-S1 (واجهة بالإسبانية فقط، مسودة)",
+  "en": "Open pilot lesson A2.2-S1 (Spanish-only interface, draft)",
+  "es": "Abrir la lección piloto"
+ },
+ "hero_pill": {
+  "ar": "أكاديمية إسبانية مباشرة على Zoom",
+  "en": "Live Spanish academy on Zoom",
+  "es": "Academia de español en directo"
+ }
+}

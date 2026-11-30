@@ -1,0 +1,178 @@
+{
+ "id": "A11-NOMBRES-LETRAS-CANDIDATE",
+ "title": "Nombres y letras",
+ "cefr": "A1 / A1.1",
+ "canonical_session": null,
+ "canonical_candidate": "A1.1-S2",
+ "canonical_mapping_status": "PROPOSED_UNCONFIRMED; EXISTING_OUTLINE_CONTINUED",
+ "status": "DRAFT_NOT_APPROVED",
+ "visibility": "STUDENT_CANDIDATE_NOT_RELEASED",
+ "version": "v1.0",
+ "source_sha256": "1027497d9ebc90a8adf9a6f22bf4c148e1ba30c588cf7ef34ef2a6a0ea120a0c",
+ "review": {
+  "author_backward_review": "COMPLETE_WITH_RECORDED_LIMITS",
+  "exercise_key_check": "37_ROWS_SELF_REVIEWED",
+  "independent_academic_review": "NOT_COMPLETED",
+  "owner_approval": "NOT_GIVEN",
+  "classroom_trial": "NOT_COMPLETED",
+  "platform_test": "NOT_PERFORMED"
+ },
+ "delivery": {
+  "listening": "LIVE_TEACHER_READ_PRIVATE_SCRIPT",
+  "audio_recording": "NOT_PRODUCED",
+  "video": "NOT_PRODUCED",
+  "clip_lab": "NO_CHECKED_RESOURCE; PENDING"
+ },
+ "preamble": null,
+ "stages": {
+  "CONTEXT": {
+   "heading": "",
+   "md": "Look at the original picture board. A teacher is preparing blank name badges for a Spanish practice group. One person says a name. The listener needs its spelling, not a phone number or nationality.\n\n1. Point to the blank badge and the pencil.\n2. What can a listener do if a letter is unclear?\n3. What matters more here: guessing quickly or checking the name accurately?\n\n## Story: ¿Cómo se escribe?\nClose the story for the first teacher reading. Listen for a meeting or a food order. Then open it and follow the picture sequence.\n\n**A:** Hola. Me llamo Lina.\n\n**B:** Hola, Lina. ¿Cómo se escribe?\n\n**A:** Ele, i, ene, a.\n\n**B:** ¿Lina?\n\n**A:** Sí, Lina. ¿Y tú?\n\n**B:** Me llamo Beto.\n\n**A:** ¿Cómo se escribe?\n\n**B:** Be, e, te, o.\n\n**A:** Gracias, Beto.\n\nThe people use letter names to create accurate badges. This story is teaching input, not an answer to the later private-role task."
+  },
+  "NOTICE": {
+   "heading": "",
+   "md": "Read the story again.\n\n1. Find the question that asks about spelling, not the person's name.\n2. Underline the four letter names after Lina's spelling question.\n3. Find a line that checks the complete name.\n4. Compare **Lina** with **ele, i, ene, a**. Which is the written name? Which is its spelling aloud?\n\nFirst understand what the question does. You do not need to analyze every word of **se escribe** before using it."
+  },
+  "UNDERSTAND": {
+   "heading": "Useful words and chunks",
+   "md": "## Useful words and chunks\nThe picture-board tiles show a badge, letters in sequence, a repeat and a correction. Every new chunk below has a use in today's task.\n\n| Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| un nombre | اسم | Mi nombre es Lina. | اسمي لينا. |\n| una letra | حرف | La letra es ele. | الحرف هو «إلي»، اسم حرف L. |\n| una tarjeta | بطاقة | La tarjeta dice Lina. | البطاقة مكتوب عليها «لينا». |\n| ¿Cómo se escribe? | كيف يُكتب؟، عن الاسم المذكور هنا | Me llamo Beto. ¿Cómo se escribe? | اسمي بيتو. كيف يُكتب؟ |\n| ¿Puedes repetir? | هل يمكنك الإعادة؟ لشخص واحد بصيغة غير رسمية | ¿Puedes repetir, por favor? | هل يمكنك الإعادة، من فضلك؟ |\n| Más despacio, por favor. | أبطأ، من فضلك. | Más despacio, por favor. | أبطأ، من فضلك. |\n| con | مع / بـ، لتحديد حرف هنا | Beto, con be. | بيتو، بحرف B الذي اسمه «بي». |\n| sin | من دون | Escribo la letra sin cambiar el nombre. | أكتب الحرف من دون تغيير الاسم. |\n| una tilde | علامة النبرة الكتابية هنا | Inés lleva tilde en la e. | اسم إينيس فيه علامة نبرة على حرف e. |\n| mayúscula | حرف كبير | Ana empieza con mayúscula. | يبدأ اسم آنا بحرف كبير. |\n| minúscula | حرف صغير | La a de Ana es una letra minúscula al final. | حرف a في نهاية Ana مكتوب بحرف صغير. |\n| Gracias. | شكرًا. | Gracias. Hasta luego. | شكرًا. إلى اللقاء. |\n\n**Mi nombre es…**, **La letra es…**, **La tarjeta dice…**, **lleva tilde** and **empieza con…** explain the reference and examples. You may use the shorter familiar **Me llamo…** in your own meeting. You do not need to learn every verb in the example column before the task. Your teacher explains unfamiliar meaning. **Sin** contrasts with **con** here; it does not mean a written accent can be omitted from a name that requires it.\n\n## A. Ask a name and ask its spelling\n**¿Cómo te llamas?** asks the person's name. **¿Cómo se escribe?** asks how the already mentioned name is written. The context supplies the name:\n\n**Me llamo Lina. — ¿Cómo se escribe? — Ele, i, ene, a.**\n\nUse **¿Cómo se escribe tu nombre?** if the reference is unclear. **Tu nombre** means your name here. There is no written accent on this **tu**. The familiar pronoun **tú** in **¿Y tú?** does have its accent. You need the distinction to read these examples, not a full accent-rule lesson.\n\nTreat **¿Cómo se escribe?** as a useful complete question today. It is not “How do you call yourself?” and **se** should not be translated as one fixed Arabic word. **¿Puedes repetir?** asks a person to repeat. Keep **puedes + repetir** together; do not turn it into **puedes repites**. **Puedes** comes from **poder**. Today it is a useful tú chunk, not a regular -ar form or a full new conjugation table.\n\nThe question words use both signs: **¿Cómo se escribe?** Normal spelling includes the accent on **Cómo**. The response does not need a whole new question: the speaker can simply give the letters.\n\n## B. Letter names are not the same as word sounds\nTo spell **Lina**, say **ele, i, ene, a**, not the syllables **Li-na**. **Ele** is the name of L; it is not the sound of the whole syllable **li**. To spell **Beto**, say **be, e, te, o**.\n\nStart with the vowels, whose letter names are **a, e, i, o, u**. Listen to the teacher and point to the letter heard. Do not use English letter names automatically. Then add the consonants needed for the model names: **be, ele, ene, te**. Use the chart for another letter, with teacher modeling before independent listening.\n\n## Full alphabet reference, not one memorization test\nThe standard Spanish alphabet has 27 letters. **Ñ** is a distinct letter from **N**. In this chart, the first column is the written letter; the second is the name you say when spelling it. Names below are the recommended reference forms. Recognized regional alternatives are explained afterward.\n\n| Letter | Name | Letter | Name | Letter | Name |\n|---|---|---|---|---|---|\n| A a | a | J j | jota | R r | erre |\n| B b | be | K k | ka | S s | ese |\n| C c | ce | L l | ele | T t | te |\n| D d | de | M m | eme | U u | u |\n| E e | e | N n | ene | V v | uve |\n| F f | efe | Ñ ñ | eñe | W w | uve doble |\n| G g | ge | O o | o | X x | equis |\n| H h | hache | P p | pe | Y y | ye |\n| I i | i | Q q | cu | Z z | zeta |\n\nRead the chart down each pair of columns. **Ch**, **ll** and **rr** are combinations of letters, not three extra alphabet letters. If spelling **Lola**, say **ele, o, ele, a**; do not substitute the name of a sound. If a name contains two identical letters, saying each one in order is a clear beginner strategy.\n\n## C. Check a detail rather than invent it\nAfter hearing a spelling, you can check the complete name: **¿Lina? — Sí, Lina.** If the listener says a different name, the speaker can repair it: **No, Lina. Ele, i, ene, a.** Here **no** rejects the guessed name; it does not make a name inherently incorrect in another context.\n\nFor a B/V uncertainty, use a useful contrast: **¿Con be o con uve?** Both letter names help distinguish the spelling. A speaker may answer **Con be** or **Con uve**, as appropriate. You cannot always decide B or V from a name's pronunciation alone. Ask rather than invent a spelling.\n\n**Más despacio, por favor** asks for slower speech. **Otra vez, por favor**, from the first lesson, asks for a repeat. They are related but not identical: someone can repeat at the same speed, so ask for what you need.\n\n## D. Names, capitals and written accents\nWrite a person's chosen name with an initial capital: **Lina**, not **lina**, for a normal name badge. A badge written entirely in capitals can also be appropriate: **LINA**. Capitals do not remove required accent marks. The Spanish name **Inés** keeps its accent as **INÉS**. When spelling that name explicitly, say **i, ene, e con tilde, ese**.\n\nThe mark over **ñ** is part of a different letter. Spell that letter **eñe**. Do not confuse a name containing **n** with a name containing **ñ**. This lesson does not require you to assign Spanish spelling rules to every name in another language. Confirm the fictional character's supplied spelling or a real person's chosen spelling rather than “correcting” an unfamiliar name into a different one.\n\n## Arabic–Spanish bridge\n<div lang=\"ar\" dir=\"rtl\">\nفي الدرس السابق سألنا <bdi>¿Cómo te llamas?</bdi>، أي «ما اسمك؟». بعد سماع الاسم، قد نحتاج إلى معرفة حروفه. نسأل عندئذٍ <bdi>¿Cómo se escribe?</bdi>، أي «كيف يُكتب؟» عن الاسم المذكور. لا نترجم <bdi>se</bdi> وحدها إلى كلمة عربية ثابتة؛ نحفظ السؤال مع وظيفته في هذا الموقف.\n\nالاسم <bdi>Lina</bdi> يُهجَّأ بأسماء الحروف: <bdi>ele, i, ene, a</bdi>. هذا يختلف عن تقسيم نطق الاسم إلى مقطعين. اسم الحرف الإسباني ليس بالضرورة اسم الحرف الذي تعرفه بالإنجليزية. الحرفان <bdi>N</bdi> و<bdi>Ñ</bdi> مختلفان؛ اسماهما <bdi>ene</bdi> و<bdi>eñe</bdi>.\n\nللتأكد من حرف يمكن السؤال <bdi>¿Con be o con uve?</bdi>، أي «بحرف B أم بحرف V؟». لا نختار أحدهما بمجرد التخمين من الصوت. ولطلب الإعادة نستعمل <bdi>¿Puedes repetir?</bdi>، ولطلب سرعة أبطأ نقول <bdi>Más despacio, por favor.</bdi>\n\nيبدأ الاسم بحرف كبير في الكتابة العادية، مثل <bdi>Lina</bdi>. وإذا كتبنا الاسم الإسباني <bdi>Inés</bdi> كله بحروف كبيرة، تبقى علامة النبرة: <bdi>INÉS</bdi>. في تهجئة هذا الاسم نقول <bdi>e con tilde</bdi> لتوضيح علامة النبرة على حرف e. لا نغيّر اسم شخص من لغة أخرى لمجرد أنه غير مألوف لنا.\n</div>\n\n## Pronunciation and regional recognition\nHear **re-pe-TIR**, **des-PA-cio**, **es-CRI-be**, **MA-YÚS-cu-la**, **mi-NÚS-cu-la**. Capitals mark stress for practice only. Keep **¿Cómo se escribe?** together as a question, then leave time for the answer. Listen for individual letter names in spelling, not a memorized rhythm.\n\nContemporary Peninsular Spanish is the reference model. Letter-name **ce** and **zeta** may use the sound /θ/ in much of Spain; in seseante varieties, widespread across Latin America and also present in Spain, they use /s/. Both can convey the same letter name in context. This is not a reason to mark a learner's accepted variety wrong.\n\nFor V, **uve** is usual in Spain and also known in Latin America; **ve**, often with **corta**, **chica** or **baja**, is common in many American settings. B may then be distinguished with **be larga/grande/alta**. For Y, **ye** and **i griega** are recognized. W has variants including **uve doble**, **doble ve** and **doble u**. Recognize these when a speaker uses them, but do not memorize all variants as extra required output today. Use one clear, consistent set and ask when uncertain. Latin America does not have one single letter-name or pronunciation system."
+  },
+  "CONNECT": {
+   "heading": "",
+   "md": "Choose a new fictional name with three to five letters using the chart. Write it on your own paper, not where the partner can see it. Avoid the two teaching-model names for this round.\n\nWith the question bank open:\n\n1. Greet a partner and give your name.\n2. Ask how their name is written.\n3. Say the letters of yours, using the reference if needed.\n4. Check what you heard and close.\n\nThe listener shows only the name they wrote, not the speaker's original paper. The speaker confirms or repeats. Swap who starts. This is guided practice; your teacher can model an unfamiliar letter before a fresh attempt."
+  },
+  "PRACTICE": {
+   "heading": "A. True or false?",
+   "md": "## A. True or false?\nMark T or F. Give a short reason in English or simple Spanish.\n\nA1. **¿Cómo se escribe?** can ask about the spelling of a name already mentioned.\n\nA2. Saying **Li-na** is spelling Lina letter by letter.\n\nA3. **N** and **Ñ** are different letters.\n\nA4. Writing **INÉS** in capitals means its accent can be removed.\n\nA5. **Más despacio** asks for slower speech, not a different name.\n\n## B. Match, choose and build\nB1. Match the need to a phrase.\n\n- a. You want the spelling of the name.\n- b. You need the person to speak more slowly.\n- c. You need to hear the same information again.\n\nOptions: 1. **Otra vez, por favor.** 2. **¿Cómo se escribe?** 3. **Más despacio, por favor.**\n\nB2. Complete with **se escribe / te llamas**: You have heard a name and need its spelling. ¿Cómo ___?\n\nB3. Put in order: **repetir / Puedes**. Add both question marks.\n\nB4. The written name is **Lina**. Choose its letter sequence: **ele, i, ene, a / ele, e, ene, a / ele, i, eme, a**.\n\nB5. Someone gives **be, e, te, o**. Choose: **Beto / Veto / Bote**.\n\nB6. The character has supplied the Spanish name **Inés**. Write it all in capitals, keeping the same spelling and required mark.\n\nB7. The letter is **Ñ**. Choose its name: **ene / eñe / eme**.\n\nB8. A listener writes **Lena**, but the speaker's card says **Lina**. Write a short spoken repair using the name and its letter sequence. Do not leave the mismatch unchanged.\n\nB9. Pair practice: one person points to a letter on the reference without saying it. The other says its name. Check with the teacher's model when needed, then change to a different letter. This is a supported activity, not a race to recite the alphabet.\n\n## C. Reading: una tarjeta para practicar\nRead a new fictional exchange. First choose the purpose: **make a name badge / order food / ask a price**. Then find evidence for the details.\n\n**Persona A:** Hola. Me llamo Eva.\n\n**Persona B:** Hola, Eva. ¿Cómo se escribe?\n\n**Persona A:** E, uve, a.\n\n**Persona B:** ¿Con be o con uve?\n\n**Persona A:** Con uve.\n\n**Persona B:** Eva. Gracias. Me llamo Samir.\n\n**Persona A:** ¿Cómo se escribe?\n\n**Persona B:** Ese, a, eme, i, erre.\n\n**Persona A:** Samir. Gracias.\n\nC1. Write the two names.\n\nC2. Which letter choice does Persona B check?\n\nC3. What spelling does Persona A confirm for the second letter of the first name?\n\nC4. Who gives the name spelled **ese, a, eme, i, erre**: Persona A or Persona B?\n\nC5. Mark T, F or NS (not stated).\n\n- The first name starts with E.\n- The first name contains B.\n- Persona B's age is given.\n- Both people give a name and respond to a spelling question.\n\nC6. Copy the question that asks how a name is written. Then use it orally with a new fictional name, not the two from the text.\n\n## D. Listening: write what you hear, not what you expect\nClose the story and reading. Keep only the alphabet chart visible if the teacher permits it. The teacher reads a new private script, not the reading text. No audio recording is attached. Tell the teacher if you cannot hear before scoring.\n\nFirst listen: choose **spelling names / ordering drinks / asking a price**.\n\nSecond listen:\n\nD1. Write the first speaker's chosen name from the letter sequence.\n\nD2. Write the second speaker's chosen name from the letter sequence.\n\nD3. Who asks for slower speech: first or second speaker?\n\nD4. Does the spelling of the second speaker's name include **hache**? Choose **yes / no**.\n\nD5. Who asks for the first name's spelling: first or second speaker?\n\nAsk for a repeat if needed. Do not use a name from the reading just because it is familiar. Your teacher records supports. No transcript or answer key is shown in your saved result."
+  },
+  "COMMUNICATE": {
+   "heading": "Speaking with separate role cards",
+   "md": "## Speaking with separate role cards\nYour teacher privately gives you Role A or Role B. Do not show the card or look at the partner's card. The shared picture board contains no role names. Both speakers ask and answer; the teacher can model an unfamiliar letter before the attempt starts.\n\nGreet, ask the person's name and ask how it is written. Spell your own fictional name. Use the reference chart for letter names if needed, but do not read a complete model dialogue. Write the partner's name on a blank badge from what they say. Check an unclear letter by asking, not guessing.\n\nShow the finished badge to its owner, who confirms or repairs the spelling aloud. Close naturally. Swap roles with new private names for a fresh retry. The goal is an accurate confirmed badge and a responsive exchange, not speed or native-accent imitation.\n\n## Writing for a new meeting\nChoose a different short fictional name, not one from the teaching input, reading, listening or your assigned role. Write a five-to-seven-line exchange where a listener asks for the spelling and checks the result. Include a greeting, name, spelling question, letter sequence, confirmation or repair and a closing. Use taught chunks; you may consult the alphabet reference.\n\nCheck your own work:\n\n- Does the letter sequence make the written name?\n- Is each speaker's name consistent?\n- Does the spelling question refer to the name just mentioned?\n- Are the question marks present?\n- Did I keep a needed accent or Ñ if I chose one?\n\nKeep a first version and a revision after a safe teacher strategy prompt. No complete model answer to this task appears in this handout."
+  },
+  "REVIEW": {
+   "heading": "",
+   "md": "Close the question bank. Ask for the spelling of a new fictional name and ask for a slower repeat. Keep the alphabet chart only if you need that agreed support. Reopen the question bank after trying, then repeat the task with another name.\n\nTell the teacher one thing you checked rather than guessed and one letter you still want to hear. An unobserved or inaccessible listening opportunity is not a zero. A successful supported spelling exchange is not a CEFR certificate.\n\nUse the separate homework sheet. At the next agreed class, retrieve the question and spell one new short name before looking at the model. The following proposed lesson concerns fictional countries/languages, not a reason to infer someone's nationality from their name.\n\nMedia state: written content and original still illustration exist; actual live teacher-read script is separate and private. Recorded audio/video and a checked Clip Lab resource are NOT PRODUCED. No unverified clip link or empty player is supplied."
+  }
+ },
+ "elements": [
+  {
+   "n": 1,
+   "element": "title",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 2,
+   "element": "cefr level",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 3,
+   "element": "learning objectives",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 4,
+   "element": "context and introduction",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 5,
+   "element": "vocabulary",
+   "stage": "UNDERSTAND",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 6,
+   "element": "grammar in context",
+   "stage": "UNDERSTAND",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 7,
+   "element": "spanish examples",
+   "stage": "UNDERSTAND",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 8,
+   "element": "regional usage",
+   "stage": "UNDERSTAND",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 9,
+   "element": "listening",
+   "stage": "PRACTICE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 10,
+   "element": "reading",
+   "stage": "PRACTICE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 11,
+   "element": "speaking",
+   "stage": "CONNECT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 12,
+   "element": "writing",
+   "stage": "COMMUNICATE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 13,
+   "element": "interactive exercises",
+   "stage": "PRACTICE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 14,
+   "element": "communicative task",
+   "stage": "COMMUNICATE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 15,
+   "element": "review retrieval",
+   "stage": "REVIEW",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 16,
+   "element": "homework",
+   "stage": "REVIEW",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED,NOTACADEMICALLYREVIEWED"
+  },
+  {
+   "n": 17,
+   "element": "teacher guidance assessment",
+   "stage": "ALL",
+   "status": "TEACHER_ONLY",
+   "review": "not included"
+  }
+ ]
+}

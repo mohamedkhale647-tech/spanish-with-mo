@@ -1,0 +1,3 @@
+-- Group calendar: sessions per group. join_info stays empty until the teacher enters a real link. DEMO rows are never created by migration.
+CREATE TABLE group_sessions(id INTEGER PRIMARY KEY,group_id INTEGER NOT NULL REFERENCES groups(id),starts_at TEXT NOT NULL CHECK(starts_at GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] [0-9][0-9]:[0-9][0-9]'),duration_min INTEGER NOT NULL DEFAULT 60,session_code TEXT NOT NULL DEFAULT '',title TEXT NOT NULL,join_info TEXT NOT NULL DEFAULT '',created_by INTEGER NOT NULL,created_at TEXT NOT NULL);
+CREATE INDEX idx_gs_group_time ON group_sessions(group_id,starts_at);

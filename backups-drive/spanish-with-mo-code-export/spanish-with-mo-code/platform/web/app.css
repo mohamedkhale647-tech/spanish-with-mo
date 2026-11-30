@@ -1,0 +1,23 @@
+body{font-family:system-ui,"Cairo",sans-serif;background:#F3F6FB;color:#102544;margin:0}header{background:#102544;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tag{background:#EDC857;color:#102544;border-radius:8px;padding:2px 8px;font-size:.8rem}main{max-width:960px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #D8E0EC;border-radius:14px;padding:14px;margin:12px 0}button,input,select,textarea{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #9fb0c8;margin:3px 0}
+button{background:#2858A3;color:#fff;border:0;cursor:pointer}button.alt{background:#fff;color:#2858A3;border:1px solid #2858A3}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.err{color:#B72C3F;font-weight:700}.ok{color:#14733a;font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #D8E0EC;padding:6px;text-align:left}
+.card input:not([type=file]),.card textarea,.card select{display:block;width:100%;box-sizing:border-box;margin:6px 0}.card .row input{display:inline-block;width:auto}.card button{margin:4px 0}
+.card input[type=file]{max-width:100%;box-sizing:border-box;display:block;margin:6px 0}audio,video{max-width:100%}
+
+.lv{line-height:1.5}.lv p{margin:6px 0;overflow-wrap:anywhere}.tasklabel{background:#FFF4CC;border:1px solid #EDC857;border-radius:8px;padding:8px;font-weight:600}
+
+/* Brand skin (26 Nov 2026): approved palette only. Navy #173B63, Sky #55A6CF, Amber #E8A04A, Cloud #F5F7FA, Sage #E7F1EC */
+body{font-family:"Tajawal","IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,"Segoe UI",Arial,sans-serif;background:#F5F7FA;color:#173B63;line-height:1.55}
+header{background:#173B63;border-bottom:4px solid #55A6CF}.tag{background:#E8A04A;color:#173B63;font-weight:700}
+.card{border:1px solid #cfd8e3;border-top:5px solid #55A6CF;border-radius:14px}
+button{background:#173B63;color:#fff;font-weight:700}button.alt{background:#fff;color:#173B63;border:1px solid #173B63}
+header button{background:#E8A04A;color:#173B63}
+input,select,textarea{border:1px solid #55A6CF;color:#173B63;background:#fff}
+th{background:#E7F1EC;color:#173B63}td,th{border-bottom:1px solid #cfd8e3}
+.ok{color:#173B63;background:#E7F1EC;padding:2px 8px;border-radius:6px}.err{color:#173B63;background:#fff;border:2px solid #E8A04A;padding:2px 8px;border-radius:6px}
+.tasklabel{background:#E7F1EC;border:1px solid #55A6CF}h3,h4{color:#173B63}
+html[dir=rtl] td,html[dir=rtl] th{text-align:right}
+@media(max-width:640px){main{padding:10px}header{padding:8px 10px}}
+main,.card,.row{min-width:0;max-width:100%}.card .row input,.card .row select{max-width:100%;min-width:0}.card input[type=file]{width:100%}.row{overflow-wrap:anywhere}

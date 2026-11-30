@@ -1,0 +1,178 @@
+{
+ "id": "A11-EN-CLASE-CANDIDATE",
+ "title": "En clase",
+ "cefr": "A1 / A1.1",
+ "canonical_session": null,
+ "canonical_candidate": "A1.1-S4",
+ "canonical_mapping_status": "PROPOSED_UNCONFIRMED; EXISTING_OUTLINE_CONTINUED",
+ "status": "DRAFT_NOT_APPROVED",
+ "visibility": "STUDENT_CANDIDATE_NOT_RELEASED",
+ "version": "v1.0",
+ "source_sha256": "ab9da06a4a195b514676a145944e5839acd87937bb77357e2b00e62cc878c250",
+ "review": {
+  "author_backward_review": "COMPLETE_WITH_RECORDED_LIMITS",
+  "exercise_key_check": "See actual private ledger",
+  "independent_academic_review": "NOT_COMPLETED",
+  "owner_approval": "NOT_GIVEN",
+  "classroom_trial": "NOT_COMPLETED",
+  "platform_test": "NOT_PERFORMED"
+ },
+ "delivery": {
+  "listening": "LIVE_TEACHER_READ_PRIVATE_SCRIPT",
+  "audio_recording": "NOT_PRODUCED",
+  "video": "NOT_PRODUCED",
+  "clip_lab": "NO_CHECKED_RESOURCE; PENDING"
+ },
+ "preamble": null,
+ "stages": {
+  "CONTEXT": {
+   "heading": "",
+   "md": "Look at the original object board. Match a picture to the whole label, including **un** or **una**. Then look at the story board: an empty writing space, a request and a response.\n\n1. Point to something used for writing.\n2. Point to the loose sheet, not the notebook.\n3. If a partner needs one object, is any classroom object a useful answer?\n\n## Story: necesito + un/una + object\nClose the text for the first teacher reading. Listen for **a classroom need / a country / a language**. Then open the text.\n\n**Paula:** Hola. Necesito un bolígrafo, por favor.\n\n**Sergio:** ¿Un bolígrafo?\n\n**Paula:** Sí, un bolígrafo. ¿Tienes un bolígrafo?\n\n**Sergio:** Sí, tengo un bolígrafo. Mira, este bolígrafo.\n\n**Paula:** Gracias. También necesito una hoja.\n\n**Sergio:** Sí, tengo una hoja. Mira, esta hoja.\n\n**Paula:** Gracias, Sergio.\n\n**Sergio:** De nada.\n\nThe picture establishes which objects **este** and **esta** point to. This is a classroom simulation, not permission to take another person's property. **También** adds another need; it does not change the first object into a different one."
+  },
+  "NOTICE": {
+   "heading": "",
+   "md": "Read and point to the story pictures.\n\n1. Underline the two objects Paula needs.\n2. Find the form for the speaker's need and the question asking a partner about possession/availability.\n3. Compare **un bolígrafo / una hoja**. Which small word belongs with each whole object label?\n4. Find **este bolígrafo / esta hoja**. Point to what the speaker shows.\n5. Find the words for a polite request, thanks and a response to thanks.\n6. Does the text say Sergio does not have a sheet, or does he say he has one?"
+  },
+  "UNDERSTAND": {
+   "heading": "Vocabulary with use and meaning",
+   "md": "## Vocabulary with use and meaning\nUse the original object board while reading. Keep each noun with its article instead of learning a bare word and guessing gender later. Not every word ending predicts grammatical gender. Arabic meanings help understanding; task instructions remain English or simple Spanish.\n\n| Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| un libro | كتاب | Necesito un libro. | أحتاج إلى كتاب. |\n| un cuaderno | كراسة / دفتر | Tengo un cuaderno. | عندي كراسة. |\n| un bolígrafo | قلم حبر جاف | Necesito un bolígrafo. | أحتاج إلى قلم حبر جاف. |\n| un lápiz | قلم رصاص | Tengo un lápiz. | عندي قلم رصاص. |\n| una hoja | ورقة منفصلة هنا | Necesito una hoja. | أحتاج إلى ورقة. |\n| una tarjeta | بطاقة | Tengo una tarjeta. | عندي بطاقة. |\n| una goma | ممحاة هنا | Necesito una goma. | أحتاج إلى ممحاة. |\n| una regla | مسطرة هنا | Tengo una regla. | عندي مسطرة. |\n| necesito | أحتاج، للمتكلم | Necesito una tarjeta. | أحتاج إلى بطاقة. |\n| tengo | عندي / لديّ هنا | Tengo una hoja. | عندي ورقة. |\n| también | أيضًا | También necesito un lápiz. | أحتاج أيضًا إلى قلم رصاص. |\n| por favor | من فضلك | Una hoja, por favor. | ورقة، من فضلك. |\n| de nada | العفو، جواب الشكر | Gracias. — De nada. | شكرًا. العفو. |\n| mira | انظر، لمخاطَب مفرد بصيغة tú | Mira este libro. | انظر إلى هذا الكتاب. |\n| escucha | استمع، لمخاطَب مفرد بصيغة tú | Escucha, por favor. | استمع، من فضلك. |\n| lee | اقرأ، لمخاطَب مفرد بصيغة tú | Lee, por favor. | اقرأ، من فضلك. |\n| escribe | اكتب، لمخاطَب مفرد بصيغة tú | Escribe tu nombre. | اكتب اسمك. |\n\n**Goma**, **regla** and **hoja** have other meanings in other situations. Here the classroom pictures set eraser, ruler and a loose sheet. **Un cuaderno** is not the same pictured item as **una hoja**. An object label is not a verb instruction: **un libro** names a thing; **lee** tells the listener what to do.\n\n## A. Un and una before one classroom object\nIn **Necesito un libro**, **un libro** introduces a singular object, a book. In **Necesito una hoja**, **una hoja** introduces a sheet. For the nouns in today's reference, **un** goes with grammatical masculine and **una** with grammatical feminine.\n\n| Article | Nouns in today's object board | New sentence |\n|---|---|---|\n| un | libro, cuaderno, bolígrafo, lápiz | Necesito un cuaderno. |\n| una | hoja, tarjeta, goma, regla | Necesito una regla. |\n\nThe article comes before the noun: **un lápiz**, not **lápiz un**. Before a masculine noun here, use **un**, not **uno**: **un libro**. A standalone **uno** has a different structure; you do not need it to finish this task. Do not make **un** mean male person or **una** female person for these objects. A notebook has grammatical gender, not human sex.\n\nMany -o nouns are masculine and many -a nouns feminine, but the ending is a clue, not a universal rule. **Lápiz** is masculine though it does not end in -o; learn **un lápiz**. Learn new nouns with their articles and consult a reference when unsure. Spanish has other patterns, such as feminine nouns with a stressed initial a sound taking **un** in some contexts; none of today's eight objects tests that exception. Do not extend this small table into a rule that every feminine noun always follows **una** immediately.\n\nThe plural article forms **unos/unas** exist, but today's task requests one named object at a time. Plural formation and exact quantities belong to later work. You can repeat a second singular request with **también**, as in the story, without new plural forms.\n\n## B. Necesitar: need, not identity or possession\n**Necesito una hoja** states a need. **¿Qué necesitas?** asks a familiar partner what they need. This does not mean **I am a sheet** or **I already have a sheet**.\n\n**Necesitar** is an -ar infinitive. Remove **-ar** to see **necesit-**. Add **-o** for **necesito**, the speaker, and **-as** for **necesitas**, the familiar listener. This reuses the pattern **habl-o / habl-as** from the previous lesson with a different meaning.\n\n| Person/reference | Present form | Example | Arabic example meaning |\n|---|---|---|---|\n| yo | necesito | Necesito un lápiz. | أحتاج إلى قلم رصاص. |\n| tú | necesitas | Necesitas una hoja. | أنت تحتاج إلى ورقة. |\n| él / ella / usted | necesita | Ella necesita un libro. | هي تحتاج إلى كتاب. |\n| nosotros / nosotras | necesitamos | Necesitamos una regla. | نحتاج إلى مسطرة. |\n| vosotros / vosotras | necesitáis | Necesitáis un cuaderno. | أنتم / أنتن تحتاجون إلى كراسة. |\n| ellos / ellas / ustedes | necesitan | Ellos necesitan una goma. | هم يحتاجون إلى ممحاة. |\n\nFull present reference, not six new productive goals. **¿Qué necesitas? — Necesito…** is the useful pair. **Qué** keeps its written accent and both question marks. A partner's answer can specify one object; it does not have to reproduce the whole chart.\n\n## C. Tener: have/available here, not need\n**¿Tienes un lápiz?** asks one familiar partner whether they have a pencil. **Sí, tengo un lápiz** confirms. **No, no tengo un lápiz** denies it. A response **No tengo un lápiz** is also a complete negative clause. The first **no** in **No, no tengo…** answers the question; the second negates the verb. Do not put the clause's **no** after **tengo** in this basic pattern.\n\n**Tener** is irregular. The speaker says **tengo**, not **teno**; the tú form is **tienes**, not **tenes** in this tú reference. Some legitimate regional vos forms differ, as noted below. Do not derive all forms from a single beginner -ar rule.\n\n| Person/reference | Present form | Example | Arabic example meaning |\n|---|---|---|---|\n| yo | tengo | Tengo un bolígrafo. | عندي قلم حبر جاف. |\n| tú | tienes | Tienes una tarjeta. | عندك بطاقة. |\n| él / ella / usted | tiene | Él tiene un cuaderno. | عنده كراسة. |\n| nosotros / nosotras | tenemos | Tenemos una regla. | عندنا مسطرة. |\n| vosotros / vosotras | tenéis | Tenéis una hoja. | عندكم ورقة. |\n| ellos / ellas / ustedes | tienen | Ellas tienen un libro. | عندهن كتاب. |\n\nHere **tener** concerns having the practice object available. **Necesito un libro** does not prove **Tengo un libro**, and **Tengo un libro** does not prove I need one. Ask the relevant question rather than treat the verbs as synonyms. No real loan, gift or ownership transfer is created by the classroom simulation.\n\n## D. Este / esta: recognize the pointed object\nIn the story picture, Sergio shows a pen and says **este bolígrafo**. He shows a sheet and says **esta hoja**. These are singular noun groups for something presented as near the speaker in this situation.\n\n- **este libro / este cuaderno / este bolígrafo / este lápiz**\n- **esta hoja / esta tarjeta / esta goma / esta regla**\n\nChoose the form with the noun's grammatical gender, not the speaker's gender. **Este** and **esta** here already determine the noun; do not combine the article and demonstrative as **este un libro**. Compare **un libro** (a book) with **este libro** (this book). The construction is useful, but pointing alone without a shared view cannot identify an object on a phone call.\n\nThese determiners do not take a written accent: **este libro, esta hoja**. **Está** with an accent is a different verb form, not a feminine demonstrative. Keep **esta hoja** unaccented. Other demonstrative distances/plurals are not task targets today. This is recognition and picture-supported selection, not a full unseen location system.\n\n## E. Recognize a short classroom instruction\nThe teacher uses one familiar singular instruction with a clear cue:\n\n| Instruction | Meaning | Response in practice |\n|---|---|---|\n| Mira este libro. | Look at this book. | Direct your eyes to the indicated book. |\n| Escucha, por favor. | Listen, please. | Attend to the teacher's next spoken model. |\n| Lee, por favor. | Read, please. | Read the clearly indicated short line. |\n| Escribe tu nombre. | Write your name. | Write a fictional/chosen name in the indicated blank. |\n\nThese are affirmative **tú** instruction forms, learned as short meaningful chunks here. **Lee** comes from **leer** and **escribe** from **escribir**, not from adding -a to every infinitive. You are not being asked to generate every imperative/person or negative command. Saying **no** before **mira** is not the taught way to form all negative commands; negative imperative forms need a later explanation.\n\n**Escribe tu nombre** asks you to write, while **¿Cómo se escribe?** from S2 asks about spelling. The shared root does not make their function identical. **Tu** in **tu nombre** has no written accent; **tú** as a subject pronoun does. If the instruction's object or line is unclear, ask **¿Puedes repetir?** or point and check before acting.\n\n## Arabic–Spanish bridge\n<div lang=\"ar\" dir=\"rtl\">\nنقول «أحتاج إلى ورقة»: <bdi>Necesito una hoja</bdi>. الفعل <bdi>necesito</bdi> للمتكلم، و<bdi>necesitas</bdi> للمخاطَب المفرد بصيغة <bdi>tú</bdi>. المصدر <bdi>necesitar</bdi> ينتهي بـ<bdi>-ar</bdi>؛ الجذر <bdi>necesit-</bdi> مع <bdi>-o</bdi> أو <bdi>-as</bdi> يعطينا هاتين الصيغتين.\n\nأما «عندي ورقة» ففي هذا الموقف <bdi>Tengo una hoja</bdi>. لا نخلط بين الحاجة ووجود الشيء عند الشخص. <bdi>Tener</bdi> غير منتظم، فنقول <bdi>tengo / tienes</bdi> في النموذج المعروض، ولا نطبق عليه قاعدة <bdi>-ar</bdi>. للنفي نقول <bdi>No tengo un lápiz</bdi>، أي «ليس عندي قلم رصاص».\n\nنتعلم الاسم مع أداته: <bdi>un libro</bdi> «كتاب»، و<bdi>una hoja</bdi> «ورقة». الجنس النحوي للاسم الإسباني لا يُستنتج من ترجمة الاسم إلى العربية، ولا يعني أن الشيء ذكر أو أنثى. ترتيب الأدوات يختلف أيضًا: نضع <bdi>un / una</bdi> قبل الاسم، ولا نضيفهما بعده كأنهما علامة عربية على آخر الكلمة.\n\nفي الإشارة إلى الشيء نقول <bdi>este libro</bdi> «هذا الكتاب»، و<bdi>esta hoja</bdi> «هذه الورقة». نختار الصيغة حسب الاسم الإسباني، لا حسب جنس المتكلم. لا نكتب <bdi>este un libro</bdi>، ولا نضع نبرة على <bdi>esta</bdi> في هذا الاستعمال.\n\nالتعليمات القصيرة لها فعلها ووظيفتها: <bdi>Mira</bdi> «انظر»، و<bdi>Escucha</bdi> «استمع»، و<bdi>Lee</bdi> «اقرأ»، و<bdi>Escribe</bdi> «اكتب». نفهمها مع الإشارة إلى الكتاب أو السطر المطلوب. هذا تدريب على فهم عبارات محددة، وليس قاعدة لكل صيغ الأمر أو النهي في الإسبانية.\n</div>\n\n## Pronunciation and regional recognition\nPractice **bo-LÍ-gra-fo**, **CUA-der-no**, **LÁ-piz**, **HO-ja**, **ne-ce-SI-to**, **TEN-go**, **TIE-nes**. Stress capitals are practice aids, not normal spelling. The h in **hoja** is silent; **j** has the Spanish sound modeled by the teacher, not an English j. **Necesito** may have /θ/ for c in much of Spain and /s/ in seseante varieties; accepted varieties are not errors.\n\nPeninsular reference: **bolígrafo**, informal **boli**. **Lapicero** can mean a ballpoint pen in many American settings but also has pencil-related senses, so confirm the object rather than map it to one meaning everywhere. **Birome** is used for a ballpoint pen in Argentina, Paraguay and Uruguay and is feminine: **una birome**. Recognition-only alternatives do not change the reference **un bolígrafo** or make one Latin American vocabulary system. **Lápiz** and **bolígrafo** are different objects in the pictured task.\n\nThe reference tables show **vosotros necesitáis / tenéis** and **ustedes necesitan / tienen**. In voseante settings you may hear **vos necesitás / tenés**. These are regional forms, not defective tú forms. The fixed reference activity uses **tú necesitas / tienes**; consistent clear accepted regional output can still work. No native-accent imitation is required."
+  },
+  "CONNECT": {
+   "heading": "",
+   "md": "Choose one pictured object privately. Use the bank:\n\n| Need | Beginning/question |\n|---|---|\n| Ask the need | ¿Qué necesitas? |\n| State the need | Necesito… , por favor. |\n| Check availability | ¿Tienes…? |\n| Confirm/deny | Sí, tengo… / No, no tengo… |\n| Check the shown object | ¿Este…? / ¿Esta…? |\n| Thanks/response | Gracias. / De nada. |\n\nAsk and answer both ways. Use real classroom props only with the teacher's permission, or point to pictures. Show the chosen picture after the exchange to verify the need was understood. This round is supported rehearsal. If an object is unavailable, say so; do not pretend any object satisfies the need. Do not change or take another person's property."
+  },
+  "PRACTICE": {
+   "heading": "A. True or false?",
+   "md": "## A. True or false?\nMark T/F. Explain with a short taught example or in English.\n\nA1. **Necesito una hoja** and **Tengo una hoja** always mean the same thing.\n\nA2. **Un lápiz** is the article+noun label in this reference.\n\nA3. A female speaker must say **esta libro** because she is female.\n\nA4. **No tengo un bolígrafo** is a negative clause.\n\nA5. **Mira** and **escucha** ask for exactly the same response.\n\nA6. The determiner in **esta hoja** needs a written accent.\n\n## B. Match, choose and build\nB1. Match the instruction to the action: a. **Mira**; b. **Escucha**; c. **Lee**; d. **Escribe**.\nOptions: 1. write in the blank; 2. look at the indicated object; 3. attend to the spoken model; 4. read the indicated line.\n\nB2. Choose: **un / una cuaderno**.\n\nB3. Choose: **un / una regla**.\n\nB4. Choose: **este / esta lápiz**.\n\nB5. Choose: **este / esta tarjeta**.\n\nB6. Choose for your own need: **Yo necesito / necesitas una goma**.\n\nB7. Choose the question to a familiar partner: **¿Qué necesito / necesitas?**\n\nB8. Choose for the speaker's available object: **Yo tengo / tienes una hoja**.\n\nB9. Put in order: **un libro / Necesito / por favor**. Add appropriate punctuation.\n\nB10. Put in order: **tengo / No / un lápiz**. Add a full stop.\n\nB11. Repair the noun group, keeping “this sheet”: **está una hoja**. Use the taught demonstrative+noun pattern, not the verb estar.\n\nB12. Your partner says they need **un cuaderno**, but you heard **una hoja**. Write a brief Spanish check asking whether the needed object is a notebook. Do not silently substitute the loose sheet.\n\nB13. Pair recognition: the teacher points clearly to a different pictured object and says **Mira…**. Point to the intended item, then swap who gives the cue with teacher support. The teacher records which item was indicated; no single unseen answer is invented.\n\n## C. Reading: materiales para practicar\nFirst choose the purpose: **find a needed classroom object / ask origin / order food**. Then read the new fictional exchange.\n\n**Lucía:** Hola. Necesito una regla y un lápiz, por favor.\n\n**Raúl:** Tengo un lápiz. No tengo una regla.\n\n**Lucía:** ¿Tienes una goma?\n\n**Raúl:** Sí, tengo una goma. Mira, esta goma.\n\n**Lucía:** Gracias. También necesito una hoja.\n\n**Raúl:** Sí, tengo una hoja.\n\n**Lucía:** Gracias, Raúl.\n\n**Raúl:** De nada.\n\nC1. Which two objects does Lucía name in her first request?\n\nC2. Which requested object does Raúl explicitly say he does not have?\n\nC3. Which feminine object does Raúl identify with **esta**?\n\nC4. What additional object does Lucía later say she needs?\n\nC5. Mark T/F/NS (not stated).\n- Raúl says he has a pencil.\n- Raúl says he has a ruler.\n- Raúl says he has a red notebook.\n- Lucía pays a stated price.\n\nC6. Copy the short response to thanks, then use it after a fresh partner request. Unscored transfer, not another reading point.\n\n## Useful reading patterns\n| Pattern | Use | New example |\n|---|---|---|\n| Necesito una regla. | state a need | Necesito una tarjeta. |\n| No tengo una regla. | deny availability | No tengo un libro. |\n| ¿Tienes una goma? | ask availability | ¿Tienes una hoja? |\n| Mira, esta goma. | identify with a shared pointing cue | Mira, este cuaderno. |\n\nUse the pattern bank after the first attempt. It does not reveal the separate listening/role facts.\n\n## D. Listening: a new request and one instruction\nClose the reading. The teacher reads a different private script; no recording or transcript is attached. Keep the object-word reference only as agreed support. First listen: choose **classroom materials / origin / languages**.\n\nListen again:\nD1. Which object does the first speaker need first?\nD2. Does the second speaker say they have that first object? Choose **yes / no**.\nD3. Which different object does the second speaker say they do have?\nD4. Which object does the first speaker request next?\nD5. Does the second speaker say they have that next object? Choose **yes / no**.\nD6. Which is the final instruction spoken: **Mira / Escucha / Escribe**?\n\nAsk for a repeat if necessary. Tell the teacher about inaccessible hearing before a result. Do not answer from the reading's object combination."
+  },
+  "COMMUNICATE": {
+   "heading": "",
+   "md": "Your teacher privately assigns Role A or B. Do not show the card or read a complete dialogue. Both people have a need and availability information; both ask and answer. Ask **¿Qué necesitas?**, then check availability with the relevant **¿Tienes…?** question. Respond truthfully to the fictional card. Record **needed object / available or not** in separate spaces.\n\nCheck one uncertain detail by repeating it as a question or asking for a repeat. Show the completed record to its owner. Confirm or repair. An accurate **not available** result can be successful communication; do not change a no into yes to make the story end happily. No real object or money changes hands. Retry with newly assigned private combinations, not the same memorized card.\n\n## Writing: a short materials-desk exchange\nCreate a new fictional six-to-ten-line exchange with a different combination of objects. Include a need, relevant availability question, an honest negative or positive response, one confirmation or repair, thanks and a natural closing/response. Keep the facts consistent. Use one **este/esta + noun** only if you supply a clear picture/pointing context.\n\nCheck, then revise:\n- Did I distinguish **necesito** from **tengo**?\n- Does the article/demonstrative match the taught noun?\n- Is **no** before the verb where needed?\n- Do questions have both marks?\n- Does each answer respond to the object actually asked about?\n- Is any instruction used in a meaningful clear context?\n\nKeep first and revised versions. There is no single model final exchange to reveal."
+  },
+  "REVIEW": {
+   "heading": "",
+   "md": "Close the question bank. Ask what a partner needs and whether the relevant object is available. Use the word/picture reference only as agreed support. If hearing or the pointing cue is unclear, check it. Then reopen the bank and try again with fresh facts.\n\nAt the next agreed class, retrieve one need question and one availability question before looking. The separate homework sheet supports that return. Say which article or verb still needs practice. A supported task success is not proof of complete present/imperative mastery or a CEFR award.\n\nMedia state: original lesson, schematic object/story/grammar pictures and real private teacher-read script exist. Recorded audio/video, per-word playback and checked Clip Lab resource are NOT PRODUCED. No empty player or unverified video link. The next existing outline concerns close people; allocation remains PROPOSED."
+  }
+ },
+ "elements": [
+  {
+   "n": 1,
+   "element": "title",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 2,
+   "element": "cefr level",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 3,
+   "element": "learning objectives",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 4,
+   "element": "context and introduction",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 5,
+   "element": "vocabulary",
+   "stage": "UNDERSTAND",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 6,
+   "element": "grammar in context",
+   "stage": "UNDERSTAND",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 7,
+   "element": "spanish examples",
+   "stage": "CONTEXT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 8,
+   "element": "regional usage",
+   "stage": "UNDERSTAND",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 9,
+   "element": "listening",
+   "stage": "PRACTICE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 10,
+   "element": "reading",
+   "stage": "PRACTICE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 11,
+   "element": "speaking",
+   "stage": "CONNECT",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 12,
+   "element": "writing",
+   "stage": "COMMUNICATE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 13,
+   "element": "interactive exercises",
+   "stage": "PRACTICE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 14,
+   "element": "communicative task",
+   "stage": "COMMUNICATE",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 15,
+   "element": "review retrieval",
+   "stage": "REVIEW",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 16,
+   "element": "homework",
+   "stage": "REVIEW",
+   "status": "PRESENT",
+   "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+  },
+  {
+   "n": 17,
+   "element": "teacher guidance assessment",
+   "stage": "ALL",
+   "status": "TEACHER_ONLY",
+   "review": "not included"
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+  "lesson_id": "SAMPLE-FIRST-CONTACT",
+  "version": "2.0.1",
+  "canonical_session_id_candidate": "A1.1-S1",
+  "canonical_mapping_status": "UNCONFIRMED_PROPOSED_ONLY",
+  "level": "A1",
+  "sublevel": "A1.1",
+  "proposed_unit": "A1.1 / Unit 1",
+  "title": "Primer contacto",
+  "status": "AUTHORED",
+  "approval_status": "DRAFT_NOT_APPROVED",
+  "visibility": "OWNER_ONLY_REVIEW_CANDIDATE",
+  "intended_visibility": "STUDENT_VISIBLE_AFTER_APPROVAL",
+  "source": {
+    "kind": "ORIGINAL_AUTHOR_REVISION",
+    "lineage": "Revision of EDU-001 first-contact v1.1, not a seventh distinct unit. Full sample reworked against owner 17-element reset.",
+    "original_source": "SWM-IMPORT-PACKAGE-0825-v1/SOURCE_FILES/SWM-A11-S1-STUDENT-v1.1-CANDIDATE.md",
+    "rights": "Original written content and original schematic still; no external clip reused.",
+    "revision_note": "Package v1.1: shared practice names changed to Maia; print table borders approved Sky Blue. Roles, objectives and scores unchanged."
+  },
+  "review": {
+    "author_backward_check": "PERFORMED_WITH_RECORDED_LIMITS",
+    "structural_tests": "AUTHOR_LOCAL_CHECKS_PASS_WITH_LIMITS",
+    "visual_review": "LEARNER_PDF_PAGES_INSPECTED; WEBSITE_NOT_TESTED",
+    "independent_academic_review": "NOT_COMPLETED",
+    "classroom_trial": "NOT_COMPLETED",
+    "owner_acceptance": "NOT_ACCEPTED"
+  },
+  "delivery": {
+    "mode": "LIVE_TEACHER_READ",
+    "recorded_audio": "NOT_PRODUCED",
+    "video": "NOT_PRODUCED",
+    "clip_lab": "PENDING_ACTUAL_CHECKED_VIDEO",
+    "self_study_listening_ready": false
+  },
+  "stages": [
+    {
+      "stage": "CONTEXT",
+      "content_markdown": "Look at the separate picture board, panels 1–4. Two adults meet at the door of a Spanish class. Their badges are blank. These are fictional people, not real students.\n\nLook first. Do not try to read a long speech.\n\n1. Point to the two people.\n2. What could they say first?\n3. What information is missing from the badges?\n\n### A short story: Me llamo / ¿Cómo te llamas?\nClose this text for the first teacher reading. Listen for meeting or shopping. Open it after listening.\n\n**Ana:** Hola.\n\n**Leo:** Hola. **Me llamo Leo. ¿Cómo te llamas?**\n\n**Ana:** **Me llamo Ana.**\n\n**Leo:** Encantado.\n\n**Ana:** Igualmente.\n\n**Leo:** Hasta luego, Ana.\n\n**Ana:** Adiós, Leo.\n\nListen again. Point to the person speaking. The bold sentences carry the name pattern. This is learning input, not a finished answer to your later task."
+    },
+    {
+      "stage": "NOTICE",
+      "content_markdown": "Read the story after the first listening.\n\n1. Find the words Leo uses to give his name.\n2. Find the question Leo asks Ana.\n3. Circle **me / te** and underline **llamo / llamas**.\n4. Point to a greeting and a closing.\n\nDo not change the words yet. First connect each phrase to its speaker or listener."
+    },
+    {
+      "stage": "UNDERSTAND",
+      "content_markdown": "## Words you can use\nUse the numbered visual tiles on the picture board. Each tile shows the meaning or speech action. The same name can be fictional. Read the sentence as a complete useful chunk.\n\n| Tile | Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|---|\n| 1 | Hola. | مرحبًا. | Hola, Ana. | مرحبًا يا آنا. |\n| 2 | Me llamo… | اسمي… | Me llamo Leo. | اسمي ليو. |\n| 3 | ¿Cómo te llamas? | ما اسمك؟ لشخص واحد بصيغة غير رسمية | Hola. ¿Cómo te llamas? | مرحبًا. ما اسمك؟ |\n| 4 | Soy… | أنا… عند التعريف بالنفس هنا | Soy Ana. | أنا آنا. |\n| 5 | Encantado. / Encantada. | تشرفت بمعرفتك. | Soy Ana. Encantada. | أنا آنا. تشرفت بمعرفتك. |\n| 6 | Igualmente. | وأنا أيضًا، في هذا الرد | Encantado. Igualmente. | تشرفت بمعرفتك. وأنا أيضًا. |\n| 7 | Otra vez, por favor. | مرة أخرى، من فضلك. | Otra vez, por favor. | مرة أخرى، من فضلك. |\n| 8 | Hasta luego. / Adiós. | إلى اللقاء. / وداعًا. | Hasta luego, Leo. | إلى اللقاء يا ليو. |\n| 9 | Sí. / No. | نعم. / لا. | ¿Ana? Sí, Ana. | آنا؟ نعم، آنا. |\n\n**¿Y tú?** is one extra useful chunk: “And you?” (وأنت؟). After giving your name, **Me llamo Ana. ¿Y tú?** invites the other person to give theirs. Your teacher models it before listening.\n\nThe slash shows alternatives; you do not say both automatically. Igualmente is a useful reply here, not an exact substitute for every use of “also”.\n\n## Give a name: Me llamo Ana\n**Me llamo Ana.** tells the listener the speaker's name. Keep **me llamo** together. Then add the name. **Me llamo Leo.** uses the same pattern with a different name.\n\n**Yo me llamo Ana.** is also correct. **Yo** makes the speaker explicit. Spanish often leaves it out here because the verb form and context already help identify the person. Do not add yo to every sentence, but do not mark a sentence wrong only because yo is present.\n\n## Ask a name: ¿Cómo te llamas?\n**¿Cómo te llamas?** asks one person their name using informal **tú**. In this question, **te llamas** goes with the listener. For your own answer, return to **me llamo**.\n\n| Meaning in this meeting | Useful form | Example |\n|---|---|---|\n| I give my name | me + llam-o | Me llamo Ana. |\n| I ask your name | te + llam-as | ¿Cómo te llamas? |\n\nThe dictionary form is **llamarse**. For this small present-tense pattern, the stem **llam-** stays and the ending changes. The pronoun changes too: **me llamo → te llamas**. This is not a claim that all Spanish verbs work like this. Do not learn the whole verb system in this first exchange. Start with the two forms you need, then use them with a partner.\n\n**Yo te llamo Ana** can mean that I call you Ana in another situation. It does not give my own name. The meaning, not just the spelling, decides whether a line fits.\n\n## Another natural introduction: Soy Ana\n**Soy Ana.** is also a correct way to introduce yourself. **Soy** is a form of **ser**. It is not made by adding the regular **-o** ending to a stem. Learn it as a useful optional chunk today. The teacher will not require a full ser table in this first task.\n\n**¿Cómo te llamas? — Soy Ana.** can be a natural exchange. Practise **me llamo** as well so you can hear the name-question pattern. Do not call soy wrong just because it is different.\n\n## Respond and close\n**Encantado / Encantada** expresses pleasure at meeting someone. In this use its ending agrees with the person speaking, not the person being greeted. For example, a speaker may say **Soy Ana. Encantada.** A speaker may also choose the simple reply **Igualmente**, which avoids that ending choice.\n\n**Hasta luego** and **Adiós** can close the exchange. The listener's name can be added: **Hasta luego, Ana.** You do not need to say every closing you know.\n\n## Check rather than guess\nIf the name is unclear, say **Otra vez, por favor.** You can repeat the name with questioning intonation: **¿Ana?** The other person can confirm: **Sí, Ana.** If needed: **No, Sara.** Practise the sound and the meaning with the teacher before the pair task. A repeat is successful communication, not a failure.\n\n## Arabic–Spanish bridge\n<div lang=\"ar\" dir=\"rtl\">\nفي العربية نقول «اسمي آنا». وفي الإسبانية نستطيع أن نقول <bdi>Me llamo Ana.</bdi> نحفظ التعبير مع معناه، ولا نفترض أن كل كلمة إسبانية لها كلمة عربية مطابقة في كل سياق.\n\nللتعريف باسمك استخدم <bdi>me llamo</bdi>، ولسؤال شخص واحد بصيغة غير رسمية استخدم <bdi>¿Cómo te llamas?</bdi> يتغير الضمير وتتغير نهاية الفعل معًا. مثال للمتكلم: <bdi>Me llamo Leo.</bdi> ومعناه «اسمي ليو». ومثال للسؤال: <bdi>¿Cómo te llamas?</bdi> ومعناه «ما اسمك؟».\n\nيمكن قول <bdi>Yo me llamo Ana.</bdi> أو <bdi>Me llamo Ana.</bdi> وجود <bdi>yo</bdi> أو حذفه لا يجعل إحدى الجملتين خطأ هنا. في العربية قد نصرّح بالضمير أو نعتمد على السياق أيضًا، لكننا لا ننقل قواعد اللغتين كلمة بكلمة.\n\nالجملة <bdi>Soy Ana.</bdi> طبيعية أيضًا. تعني «أنا آنا» هنا، رغم أن العربية لا تحتاج إلى فعل ظاهر بمعنى «أكون» في هذا التعريف بالمضارع. احفظ <bdi>soy</bdi> كوحدة مفيدة، لا كتصريف منتظم على نمط <bdi>llamo</bdi>.\n\nفي <bdi>Encantado / Encantada</bdi> ترتبط النهاية بالمتكلم. ويمكن استعمال <bdi>Igualmente</bdi> ردًا بمعنى «وأنا أيضًا» في هذا السياق. وإذا لم تسمع الاسم بوضوح فاستعمل <bdi>Otra vez, por favor.</bdi>، أي «مرة أخرى، من فضلك»، بدلًا من تخمين اسم آخر.\n</div>\n\n## Hear the chunks\nThe capitals below show the stressed syllable for practice. They are not normal spelling.\n\n- me **LLA**-mo → Me llamo Ana.\n- **CÓ**-mo te **LLA**-mas → ¿Cómo te llamas?\n- en-can-**TA**-do / en-can-**TA**-da\n- i-gual-**MEN**-te\n\nListen to your teacher. First try the chunk slowly, then use the complete question. Keep **¿Cómo te llamas?** together; do not pause after every small word. The **h** in **Hola** is silent. In normal spelling, **Cómo** has its written question accent; **llamo** and **llamas** do not need one.\n\n## Spain and Latin America\nThe taught tú question **¿Cómo te llamas?** is used in Spain and many Latin American settings. In an usted exchange you may hear **¿Cómo se llama?** In some voseo-speaking communities you may hear **¿Cómo te llamás?** These are recognition notes, not three extra forms you must produce today. The choice depends on relationship, context and community, not simply “Spain informal, Latin America formal”.\n\nThe pronunciation of **ll** varies within Spain and across Latin American communities. A specifically labeled Rioplatense model is not “the Latin American accent”. Aim to understand and be understood, not to erase an accepted variety. No regional voice recording is supplied in this draft."
+    },
+    {
+      "stage": "CONNECT",
+      "content_markdown": "Choose a fictional name. Do not choose Ana or Leo for this round. Keep it on your own paper.\n\n1. With the useful-language section open, greet a partner.\n2. Give your chosen name and ask theirs.\n3. Respond to the name your partner actually says.\n4. Close the meeting. Swap who starts.\n\nNow change your name. Your partner must listen rather than repeat the old name. Use **Otra vez, por favor** if needed. Do not ask for a phone number or private profile."
+    },
+    {
+      "stage": "PRACTICE",
+      "content_markdown": "## A. Common ideas: true or false?\nRead each idea. Mark T or F and give a short reason in English or simple Spanish. These are ideas about the language, not a list of corrected answers.\n\nA1. “Me llamo Ana” gives the speaker's name.\n\nA2. “Yo me llamo Ana” is always incorrect.\n\nA3. In “Encantada”, the ending is chosen to match the listener's name.\n\nA4. Asking for repetition is useful when a name is unclear.\n\n## B. Choose and build\nB1. Give your own name: Me **llamo / llamas** Sara.\n\nB2. Ask your partner: ¿Cómo **me llamo / te llamas**?\n\nB3. Put in order: **Omar / llamo / Me**.\n\nB4. Put in order: **llamas / Cómo / te**. Add both question marks and any written accent.\n\nB5. Complete: Hola. Me ___ Maia. ¿Cómo te ___?\n\nB6. Your intention is to give your own name. Revise this line: “Yo te llamo Maia.”\n\nB7. You did not hear the name. Choose a useful response: **Otra vez, por favor / Hasta luego**.\n\nB8. Choose two different greetings or closings from the word table. Make a short exchange with a partner. Do not read the whole opening story.\n\n## C. Read a different meeting\nRead once for the situation. Then read for the names and actions. You do not need outside information.\n\n**Sara:** Hola. Soy Sara. ¿Cómo te llamas?\n\n**Omar:** Me llamo Omar.\n\n**Sara:** ¿Omar?\n\n**Omar:** Sí, Omar. Encantado.\n\n**Sara:** Igualmente. Hasta luego, Omar.\n\n**Omar:** Adiós, Sara.\n\nC1. Choose the situation: **a first meeting / buying food / asking a price**.\n\nC2. Write the two names.\n\nC3. Who asks “¿Cómo te llamas?”\n\nC4. What does Sara do after hearing Omar's name? Choose: **checks the name / gives a phone number / asks for a price**.\n\nC5. Mark T, F or NS (not stated). Underline the words that help. Do not invent a fact that is missing.\n\n- The first speaker is Sara.\n- Omar asks Sara's name in this text.\n- They say goodbye.\n- Omar is Sara's brother.\n\nC6. Find one greeting, one name statement and one closing. Copy only those short chunks, not a full answer to the later speaking task.\n\n## D. Listen without seeing the script\nClose the reading and all input dialogues. Your teacher reads a new exchange from a separate private script. There is no audio download in this version. Tell the teacher if sound is unclear before scoring.\n\nFirst listen: choose **meeting / ordering a meal / asking a price**.\n\nSecond listen:\n\nD1. Write the two names.\n\nD2. Who asks the full name question, the first or second speaker?\n\nD3. Who asks for repetition, the first or second speaker?\n\nD4. Write one closing you hear.\n\nIf needed, ask for one more reading. Keep an uncertain answer marked uncertain instead of copying a name from the earlier text. Your teacher keeps the script and key private. A silent reading of a transcript is not this listening activity."
+    },
+    {
+      "stage": "COMMUNICATE",
+      "content_markdown": "## Speaking: two people, two separate handouts\nYour teacher gives you Role A or Role B, not both. Keep your own handout private. Close the story and word table for the independent attempt. You may ask for the taught repetition phrase to be modeled before starting if needed.\n\nMeet at the door of a fictional class. Learn the other person's chosen name and give your own. Write their name on a blank paper badge. Do not look at their card. Check what you heard and close the meeting. Both people must ask and answer during the exchange.\n\nShow only the completed badge to the person whose name it represents. They confirm whether it represents their chosen name. If it does not, ask again. Do not look at both cards or silently copy a prepared dialogue. The purpose is to find out new information accurately.\n\nSwap roles with a new fictional name. Your teacher observes a fresh attempt and notes what support you used. No real student badge or contact record is created.\n\n## Writing: a different meeting\nWrite four to six lines for two fictional people meeting. Use different names from the story, reading and your role card. Include a greeting, both names, a name question and a closing. Do not copy one complete input dialogue with only the names changed.\n\nCheck your own work:\n\n- Can a reader tell who is speaking?\n- Do the name question and reply fit their speaker?\n- Are the chosen names consistent?\n- Have you used **¿** and **?** in the question?\n- Does each person contribute?\n\nAfter a teacher-approved strategy prompt, revise one unclear line. Keep the first attempt and the revision. No model final answer is included in this student file."
+    },
+    {
+      "stage": "REVIEW",
+      "content_markdown": "Close the lesson. Without looking, greet someone, ask a name, give a chosen name and close. Then open the word bank only to practise what you could not retrieve. Try again with a different fictional name or partner.\n\nTell the teacher in English or simple Spanish:\n\n- One thing I can do now.\n- One thing I want to practise.\n- Whether I needed the word bank, a repeat or another support.\n\nYour teacher may return the permitted final aggregate score and a safe next step. No answer key, per-question correctness or private marking notes are part of your result. A practice attempt is not a CEFR certificate.\n\n## Independent practice\nUse the separate homework handout. Write a new short meeting, retrieve the question without looking and revisit it at the next agreed class. No public recording or personal-data submission is required."
+    }
+  ],
+  "elements": [
+    {
+      "number": 1,
+      "name": "title",
+      "stage": "CONTEXT",
+      "content_markdown": "Primer contacto",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 2,
+      "name": "cefr_level",
+      "stage": "CONTEXT",
+      "content_markdown": "A1/A1.1, provisional teaching placement; zero-beginner supported task, not CEFR calibration.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 3,
+      "name": "learning_objectives",
+      "stage": "CONTEXT",
+      "content_markdown": "# Primer contacto\nSpanish with Mo\nLearn Spanish. Build Your Future.\n\nA1 · A1.1 · Written sample v2.0 · AUTHORED · DRAFT_NOT_APPROVED\nProposed canonical relation: A1.1-S1. Topic mapping UNCONFIRMED. Not a released lesson.\n\nMedia state: original still board supplied; live teacher-read listening supplied through the teacher; recorded audio NOT PRODUCED; video/Clip Lab asset NOT PRODUCED. No empty play button is used.\n\n## Before class\nBring paper. You may use a fictional name. You do not need to share your real name, phone, nationality or other personal information. No recording or video file is included. Your teacher reads the listening live. The picture board is an original still illustration, not a video.\n\n### What you will be able to try\n- Recognize a greeting, two names and a closing in a short, slow exchange.\n- Ask and give a chosen name, respond to the name you hear and ask for repetition.\n- Read a different short meeting and find information actually stated.\n- Write a short original meeting and revise it after a check.\n\nNo previous Spanish is required. Your teacher models the task and explains the words before the independent attempt. A supported first exchange is not a full A1 qualification.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 4,
+      "name": "context_and_introduction",
+      "stage": "CONTEXT",
+      "content_markdown": "Look at the separate picture board, panels 1–4. Two adults meet at the door of a Spanish class. Their badges are blank. These are fictional people, not real students.\n\nLook first. Do not try to read a long speech.\n\n1. Point to the two people.\n2. What could they say first?\n3. What information is missing from the badges?\n\n### A short story: Me llamo / ¿Cómo te llamas?\nClose this text for the first teacher reading. Listen for meeting or shopping. Open it after listening.\n\n**Ana:** Hola.\n\n**Leo:** Hola. **Me llamo Leo. ¿Cómo te llamas?**\n\n**Ana:** **Me llamo Ana.**\n\n**Leo:** Encantado.\n\n**Ana:** Igualmente.\n\n**Leo:** Hasta luego, Ana.\n\n**Ana:** Adiós, Leo.\n\nListen again. Point to the person speaking. The bold sentences carry the name pattern. This is learning input, not a finished answer to your later task.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 5,
+      "name": "vocabulary",
+      "stage": "UNDERSTAND",
+      "content_markdown": "## Words you can use\nUse the numbered visual tiles on the picture board. Each tile shows the meaning or speech action. The same name can be fictional. Read the sentence as a complete useful chunk.\n\n| Tile | Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|---|\n| 1 | Hola. | مرحبًا. | Hola, Ana. | مرحبًا يا آنا. |\n| 2 | Me llamo… | اسمي… | Me llamo Leo. | اسمي ليو. |\n| 3 | ¿Cómo te llamas? | ما اسمك؟ لشخص واحد بصيغة غير رسمية | Hola. ¿Cómo te llamas? | مرحبًا. ما اسمك؟ |\n| 4 | Soy… | أنا… عند التعريف بالنفس هنا | Soy Ana. | أنا آنا. |\n| 5 | Encantado. / Encantada. | تشرفت بمعرفتك. | Soy Ana. Encantada. | أنا آنا. تشرفت بمعرفتك. |\n| 6 | Igualmente. | وأنا أيضًا، في هذا الرد | Encantado. Igualmente. | تشرفت بمعرفتك. وأنا أيضًا. |\n| 7 | Otra vez, por favor. | مرة أخرى، من فضلك. | Otra vez, por favor. | مرة أخرى، من فضلك. |\n| 8 | Hasta luego. / Adiós. | إلى اللقاء. / وداعًا. | Hasta luego, Leo. | إلى اللقاء يا ليو. |\n| 9 | Sí. / No. | نعم. / لا. | ¿Ana? Sí, Ana. | آنا؟ نعم، آنا. |\n\n**¿Y tú?** is one extra useful chunk: “And you?” (وأنت؟). After giving your name, **Me llamo Ana. ¿Y tú?** invites the other person to give theirs. Your teacher models it before listening.\n\nThe slash shows alternatives; you do not say both automatically. Igualmente is a useful reply here, not an exact substitute for every use of “also”.\n\n",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 6,
+      "name": "grammar_in_context",
+      "stage": "UNDERSTAND",
+      "content_markdown": "## Words you can use\nUse the numbered visual tiles on the picture board. Each tile shows the meaning or speech action. The same name can be fictional. Read the sentence as a complete useful chunk.\n\n| Tile | Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|---|\n| 1 | Hola. | مرحبًا. | Hola, Ana. | مرحبًا يا آنا. |\n| 2 | Me llamo… | اسمي… | Me llamo Leo. | اسمي ليو. |\n| 3 | ¿Cómo te llamas? | ما اسمك؟ لشخص واحد بصيغة غير رسمية | Hola. ¿Cómo te llamas? | مرحبًا. ما اسمك؟ |\n| 4 | Soy… | أنا… عند التعريف بالنفس هنا | Soy Ana. | أنا آنا. |\n| 5 | Encantado. / Encantada. | تشرفت بمعرفتك. | Soy Ana. Encantada. | أنا آنا. تشرفت بمعرفتك. |\n| 6 | Igualmente. | وأنا أيضًا، في هذا الرد | Encantado. Igualmente. | تشرفت بمعرفتك. وأنا أيضًا. |\n| 7 | Otra vez, por favor. | مرة أخرى، من فضلك. | Otra vez, por favor. | مرة أخرى، من فضلك. |\n| 8 | Hasta luego. / Adiós. | إلى اللقاء. / وداعًا. | Hasta luego, Leo. | إلى اللقاء يا ليو. |\n| 9 | Sí. / No. | نعم. / لا. | ¿Ana? Sí, Ana. | آنا؟ نعم، آنا. |\n\n**¿Y tú?** is one extra useful chunk: “And you?” (وأنت؟). After giving your name, **Me llamo Ana. ¿Y tú?** invites the other person to give theirs. Your teacher models it before listening.\n\nThe slash shows alternatives; you do not say both automatically. Igualmente is a useful reply here, not an exact substitute for every use of “also”.\n\n## Give a name: Me llamo Ana\n**Me llamo Ana.** tells the listener the speaker's name. Keep **me llamo** together. Then add the name. **Me llamo Leo.** uses the same pattern with a different name.\n\n**Yo me llamo Ana.** is also correct. **Yo** makes the speaker explicit. Spanish often leaves it out here because the verb form and context already help identify the person. Do not add yo to every sentence, but do not mark a sentence wrong only because yo is present.\n\n## Ask a name: ¿Cómo te llamas?\n**¿Cómo te llamas?** asks one person their name using informal **tú**. In this question, **te llamas** goes with the listener. For your own answer, return to **me llamo**.\n\n| Meaning in this meeting | Useful form | Example |\n|---|---|---|\n| I give my name | me + llam-o | Me llamo Ana. |\n| I ask your name | te + llam-as | ¿Cómo te llamas? |\n\nThe dictionary form is **llamarse**. For this small present-tense pattern, the stem **llam-** stays and the ending changes. The pronoun changes too: **me llamo → te llamas**. This is not a claim that all Spanish verbs work like this. Do not learn the whole verb system in this first exchange. Start with the two forms you need, then use them with a partner.\n\n**Yo te llamo Ana** can mean that I call you Ana in another situation. It does not give my own name. The meaning, not just the spelling, decides whether a line fits.\n\n## Another natural introduction: Soy Ana\n**Soy Ana.** is also a correct way to introduce yourself. **Soy** is a form of **ser**. It is not made by adding the regular **-o** ending to a stem. Learn it as a useful optional chunk today. The teacher will not require a full ser table in this first task.\n\n**¿Cómo te llamas? — Soy Ana.** can be a natural exchange. Practise **me llamo** as well so you can hear the name-question pattern. Do not call soy wrong just because it is different.\n\n## Respond and close\n**Encantado / Encantada** expresses pleasure at meeting someone. In this use its ending agrees with the person speaking, not the person being greeted. For example, a speaker may say **Soy Ana. Encantada.** A speaker may also choose the simple reply **Igualmente**, which avoids that ending choice.\n\n**Hasta luego** and **Adiós** can close the exchange. The listener's name can be added: **Hasta luego, Ana.** You do not need to say every closing you know.\n\n## Check rather than guess\nIf the name is unclear, say **Otra vez, por favor.** You can repeat the name with questioning intonation: **¿Ana?** The other person can confirm: **Sí, Ana.** If needed: **No, Sara.** Practise the sound and the meaning with the teacher before the pair task. A repeat is successful communication, not a failure.\n\n## Arabic–Spanish bridge\n<div lang=\"ar\" dir=\"rtl\">\nفي العربية نقول «اسمي آنا». وفي الإسبانية نستطيع أن نقول <bdi>Me llamo Ana.</bdi> نحفظ التعبير مع معناه، ولا نفترض أن كل كلمة إسبانية لها كلمة عربية مطابقة في كل سياق.\n\nللتعريف باسمك استخدم <bdi>me llamo</bdi>، ولسؤال شخص واحد بصيغة غير رسمية استخدم <bdi>¿Cómo te llamas?</bdi> يتغير الضمير وتتغير نهاية الفعل معًا. مثال للمتكلم: <bdi>Me llamo Leo.</bdi> ومعناه «اسمي ليو». ومثال للسؤال: <bdi>¿Cómo te llamas?</bdi> ومعناه «ما اسمك؟».\n\nيمكن قول <bdi>Yo me llamo Ana.</bdi> أو <bdi>Me llamo Ana.</bdi> وجود <bdi>yo</bdi> أو حذفه لا يجعل إحدى الجملتين خطأ هنا. في العربية قد نصرّح بالضمير أو نعتمد على السياق أيضًا، لكننا لا ننقل قواعد اللغتين كلمة بكلمة.\n\nالجملة <bdi>Soy Ana.</bdi> طبيعية أيضًا. تعني «أنا آنا» هنا، رغم أن العربية لا تحتاج إلى فعل ظاهر بمعنى «أكون» في هذا التعريف بالمضارع. احفظ <bdi>soy</bdi> كوحدة مفيدة، لا كتصريف منتظم على نمط <bdi>llamo</bdi>.\n\nفي <bdi>Encantado / Encantada</bdi> ترتبط النهاية بالمتكلم. ويمكن استعمال <bdi>Igualmente</bdi> ردًا بمعنى «وأنا أيضًا» في هذا السياق. وإذا لم تسمع الاسم بوضوح فاستعمل <bdi>Otra vez, por favor.</bdi>، أي «مرة أخرى، من فضلك»، بدلًا من تخمين اسم آخر.\n</div>\n\n## Hear the chunks\nThe capitals below show the stressed syllable for practice. They are not normal spelling.\n\n- me **LLA**-mo → Me llamo Ana.\n- **CÓ**-mo te **LLA**-mas → ¿Cómo te llamas?\n- en-can-**TA**-do / en-can-**TA**-da\n- i-gual-**MEN**-te\n\nListen to your teacher. First try the chunk slowly, then use the complete question. Keep **¿Cómo te llamas?** together; do not pause after every small word. The **h** in **Hola** is silent. In normal spelling, **Cómo** has its written question accent; **llamo** and **llamas** do not need one.\n\n## Spain and Latin America\nThe taught tú question **¿Cómo te llamas?** is used in Spain and many Latin American settings. In an usted exchange you may hear **¿Cómo se llama?** In some voseo-speaking communities you may hear **¿Cómo te llamás?** These are recognition notes, not three extra forms you must produce today. The choice depends on relationship, context and community, not simply “Spain informal, Latin America formal”.\n\nThe pronunciation of **ll** varies within Spain and across Latin American communities. A specifically labeled Rioplatense model is not “the Latin American accent”. Aim to understand and be understood, not to erase an accepted variety. No regional voice recording is supplied in this draft.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 7,
+      "name": "spanish_examples",
+      "stage": "UNDERSTAND",
+      "content_markdown": "Teaching examples are integrated in the story and explanation, not final assessment responses.\nLook at the separate picture board, panels 1–4. Two adults meet at the door of a Spanish class. Their badges are blank. These are fictional people, not real students.\n\nLook first. Do not try to read a long speech.\n\n1. Point to the two people.\n2. What could they say first?\n3. What information is missing from the badges?\n\n### A short story: Me llamo / ¿Cómo te llamas?\nClose this text for the first teacher reading. Listen for meeting or shopping. Open it after listening.\n\n**Ana:** Hola.\n\n**Leo:** Hola. **Me llamo Leo. ¿Cómo te llamas?**\n\n**Ana:** **Me llamo Ana.**\n\n**Leo:** Encantado.\n\n**Ana:** Igualmente.\n\n**Leo:** Hasta luego, Ana.\n\n**Ana:** Adiós, Leo.\n\nListen again. Point to the person speaking. The bold sentences carry the name pattern. This is learning input, not a finished answer to your later task.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 8,
+      "name": "regional_usage",
+      "stage": "UNDERSTAND",
+      "content_markdown": "The taught tú question **¿Cómo te llamas?** is used in Spain and many Latin American settings. In an usted exchange you may hear **¿Cómo se llama?** In some voseo-speaking communities you may hear **¿Cómo te llamás?** These are recognition notes, not three extra forms you must produce today. The choice depends on relationship, context and community, not simply “Spain informal, Latin America formal”.\n\nThe pronunciation of **ll** varies within Spain and across Latin American communities. A specifically labeled Rioplatense model is not “the Latin American accent”. Aim to understand and be understood, not to erase an accepted variety. No regional voice recording is supplied in this draft.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 9,
+      "name": "listening",
+      "stage": "PRACTICE",
+      "content_markdown": "Close the reading and all input dialogues. Your teacher reads a new exchange from a separate private script. There is no audio download in this version. Tell the teacher if sound is unclear before scoring.\n\nFirst listen: choose **meeting / ordering a meal / asking a price**.\n\nSecond listen:\n\nD1. Write the two names.\n\nD2. Who asks the full name question, the first or second speaker?\n\nD3. Who asks for repetition, the first or second speaker?\n\nD4. Write one closing you hear.\n\nIf needed, ask for one more reading. Keep an uncertain answer marked uncertain instead of copying a name from the earlier text. Your teacher keeps the script and key private. A silent reading of a transcript is not this listening activity.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 10,
+      "name": "reading",
+      "stage": "PRACTICE",
+      "content_markdown": "Read once for the situation. Then read for the names and actions. You do not need outside information.\n\n**Sara:** Hola. Soy Sara. ¿Cómo te llamas?\n\n**Omar:** Me llamo Omar.\n\n**Sara:** ¿Omar?\n\n**Omar:** Sí, Omar. Encantado.\n\n**Sara:** Igualmente. Hasta luego, Omar.\n\n**Omar:** Adiós, Sara.\n\nC1. Choose the situation: **a first meeting / buying food / asking a price**.\n\nC2. Write the two names.\n\nC3. Who asks “¿Cómo te llamas?”\n\nC4. What does Sara do after hearing Omar's name? Choose: **checks the name / gives a phone number / asks for a price**.\n\nC5. Mark T, F or NS (not stated). Underline the words that help. Do not invent a fact that is missing.\n\n- The first speaker is Sara.\n- Omar asks Sara's name in this text.\n- They say goodbye.\n- Omar is Sara's brother.\n\nC6. Find one greeting, one name statement and one closing. Copy only those short chunks, not a full answer to the later speaking task.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 11,
+      "name": "speaking",
+      "stage": "COMMUNICATE",
+      "content_markdown": "Choose a fictional name. Do not choose Ana or Leo for this round. Keep it on your own paper.\n\n1. With the useful-language section open, greet a partner.\n2. Give your chosen name and ask theirs.\n3. Respond to the name your partner actually says.\n4. Close the meeting. Swap who starts.\n\nNow change your name. Your partner must listen rather than repeat the old name. Use **Otra vez, por favor** if needed. Do not ask for a phone number or private profile.\n\n## Speaking: two people, two separate handouts\nYour teacher gives you Role A or Role B, not both. Keep your own handout private. Close the story and word table for the independent attempt. You may ask for the taught repetition phrase to be modeled before starting if needed.\n\nMeet at the door of a fictional class. Learn the other person's chosen name and give your own. Write their name on a blank paper badge. Do not look at their card. Check what you heard and close the meeting. Both people must ask and answer during the exchange.\n\nShow only the completed badge to the person whose name it represents. They confirm whether it represents their chosen name. If it does not, ask again. Do not look at both cards or silently copy a prepared dialogue. The purpose is to find out new information accurately.\n\nSwap roles with a new fictional name. Your teacher observes a fresh attempt and notes what support you used. No real student badge or contact record is created.\n\n",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 12,
+      "name": "writing",
+      "stage": "COMMUNICATE",
+      "content_markdown": "a different meeting\nWrite four to six lines for two fictional people meeting. Use different names from the story, reading and your role card. Include a greeting, both names, a name question and a closing. Do not copy one complete input dialogue with only the names changed.\n\nCheck your own work:\n\n- Can a reader tell who is speaking?\n- Do the name question and reply fit their speaker?\n- Are the chosen names consistent?\n- Have you used **¿** and **?** in the question?\n- Does each person contribute?\n\nAfter a teacher-approved strategy prompt, revise one unclear line. Keep the first attempt and the revision. No model final answer is included in this student file.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 13,
+      "name": "interactive_exercises",
+      "stage": "PRACTICE",
+      "content_markdown": "## A. Common ideas: true or false?\nRead each idea. Mark T or F and give a short reason in English or simple Spanish. These are ideas about the language, not a list of corrected answers.\n\nA1. “Me llamo Ana” gives the speaker's name.\n\nA2. “Yo me llamo Ana” is always incorrect.\n\nA3. In “Encantada”, the ending is chosen to match the listener's name.\n\nA4. Asking for repetition is useful when a name is unclear.\n\n## B. Choose and build\nB1. Give your own name: Me **llamo / llamas** Sara.\n\nB2. Ask your partner: ¿Cómo **me llamo / te llamas**?\n\nB3. Put in order: **Omar / llamo / Me**.\n\nB4. Put in order: **llamas / Cómo / te**. Add both question marks and any written accent.\n\nB5. Complete: Hola. Me ___ Maia. ¿Cómo te ___?\n\nB6. Your intention is to give your own name. Revise this line: “Yo te llamo Maia.”\n\nB7. You did not hear the name. Choose a useful response: **Otra vez, por favor / Hasta luego**.\n\nB8. Choose two different greetings or closings from the word table. Make a short exchange with a partner. Do not read the whole opening story.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 14,
+      "name": "communicative_task",
+      "stage": "COMMUNICATE",
+      "content_markdown": "## Speaking: two people, two separate handouts\nYour teacher gives you Role A or Role B, not both. Keep your own handout private. Close the story and word table for the independent attempt. You may ask for the taught repetition phrase to be modeled before starting if needed.\n\nMeet at the door of a fictional class. Learn the other person's chosen name and give your own. Write their name on a blank paper badge. Do not look at their card. Check what you heard and close the meeting. Both people must ask and answer during the exchange.\n\nShow only the completed badge to the person whose name it represents. They confirm whether it represents their chosen name. If it does not, ask again. Do not look at both cards or silently copy a prepared dialogue. The purpose is to find out new information accurately.\n\nSwap roles with a new fictional name. Your teacher observes a fresh attempt and notes what support you used. No real student badge or contact record is created.\n\n",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 15,
+      "name": "review_retrieval",
+      "stage": "REVIEW",
+      "content_markdown": "Close the lesson. Without looking, greet someone, ask a name, give a chosen name and close. Then open the word bank only to practise what you could not retrieve. Try again with a different fictional name or partner.\n\nTell the teacher in English or simple Spanish:\n\n- One thing I can do now.\n- One thing I want to practise.\n- Whether I needed the word bank, a repeat or another support.\n\nYour teacher may return the permitted final aggregate score and a safe next step. No answer key, per-question correctness or private marking notes are part of your result. A practice attempt is not a CEFR certificate.\n\n## Independent practice\nUse the separate homework handout. Write a new short meeting, retrieve the question without looking and revisit it at the next agreed class. No public recording or personal-data submission is required.",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    },
+    {
+      "number": 16,
+      "name": "homework",
+      "stage": "REVIEW",
+      "content_markdown": "# Primer contacto · Independent practice\nSpanish with Mo | A1/A1.1 sample v2.0 | AUTHORED · DRAFT_NOT_APPROVED\n\n1. Close the lesson. Write the name question and one fictional name statement from memory.\n2. Write a four-to-six-line meeting for two new fictional people. Include a greeting, both names, a name question and a closing. Do not copy the whole teaching model.\n3. Reopen the language explanation. Check that each line expresses the intended speaker's meaning and that your question has both question marks. Revise one line if needed; keep both versions.\n4. Read your own exchange aloud privately if you can. No upload or recording is required. If you cannot practise aloud, tell the teacher so you can have a listening/speaking opportunity in class; writing is not a replacement for that evidence.\n5. At the next agreed class, close the page and exchange names with a new partner. Ask for repetition if needed. Compare how much support you need now with the first attempt.\n\nPlanning suggestion: about 8–10 minutes, not a measured workload or promised course timetable. Bring one question. Do not share classmates' names, recordings or work publicly.\n",
+      "visibility": "STUDENT_CANDIDATE",
+      "status": "AUTHORED",
+      "source": "Original v2.0 content; see lesson-level lineage",
+      "review": "AUTHOR_CHECK_ONLY"
+    }
+  ],
+  "teacher_guidance_status": "Available to authorized teacher only; not included."
+}

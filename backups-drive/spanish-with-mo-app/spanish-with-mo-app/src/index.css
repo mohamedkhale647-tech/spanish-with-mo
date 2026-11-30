@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 38 44% 90%;
+    --card: 30 7% 8%;
+    --card-foreground: 38 44% 90%;
+    --popover: 30 7% 7%;
+    --popover-foreground: 38 44% 90%;
+    --primary: 33 70% 57%;
+    --primary-foreground: 30 25% 6%;
+    --secondary: 30 6% 12%;
+    --secondary-foreground: 38 44% 90%;
+    --muted: 30 6% 11%;
+    --muted-foreground: 34 16% 65%;
+    --accent: 30 42% 46%;
+    --accent-foreground: 30 25% 6%;
+    --destructive: 8 58% 50%;
+    --destructive-foreground: 38 44% 95%;
+    --border: 32 13% 18%;
+    --input: 32 13% 18%;
+    --ring: 33 70% 57%;
+    --chart-1: 33 70% 57%;
+    --chart-2: 30 42% 46%;
+    --chart-3: 38 32% 70%;
+    --chart-4: 174 42% 51%;
+    --chart-5: 270 38% 72%;
+    --radius: 0.85rem;
+    --font-heading: 'Spectral', Georgia, serif;
+    --font-display: 'Spectral', Georgia, serif;
+    --font-reading: 'Literata', Georgia, serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 30 7% 7%;
+    --sidebar-foreground: 38 44% 90%;
+    --sidebar-primary: 33 70% 57%;
+    --sidebar-primary-foreground: 30 25% 6%;
+    --sidebar-accent: 30 6% 12%;
+    --sidebar-accent-foreground: 38 44% 90%;
+    --sidebar-border: 32 13% 18%;
+    --sidebar-ring: 33 70% 57%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-body text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background:  #E2A651;
+    color:  #0A0908;
+  }
+}
+
+@layer utilities {
+  .font-reading {
+    font-family: var(--font-reading);
+    letter-spacing: 0.002em;
+  }
+
+  .prose-reading {
+    font-family: var(--font-reading);
+    font-size: 1.075rem;
+    line-height: 1.9;
+    color:  #F3E6CF;
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+    direction: rtl;
+    text-align: right;
+    line-height: 2.1;
+  }
+
+  .grain {
+    background-image: radial-gradient( rgba(226, 166, 81, 0.07) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

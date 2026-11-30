@@ -1,0 +1,232 @@
+{
+  "lesson_id": "A11-TRABAJO-ESTUDIO-CANDIDATE",
+  "version": "2.0",
+  "canonical_session_id_candidate": "A1.1-S8",
+  "canonical_mapping_status": "PROPOSED_UNCONFIRMED; EXISTING_OUTLINE_CONTINUED",
+  "level": "A1",
+  "sublevel": "A1.1",
+  "proposed_unit": "A1.1 / Unit 4, PROPOSED",
+  "title": "Trabajo y estudio",
+  "status": "SELF-REVIEWED",
+  "workflow_statuses": {
+    "DRAFT": true,
+    "CONTENT COMPLETE": true,
+    "SELF-REVIEWED": true,
+    "ACADEMICALLY REVIEWED": false,
+    "APPROVED": false
+  },
+  "approval_status": "DRAFT_NOT_APPROVED",
+  "visibility": "STUDENT_CANDIDATE_NOT_RELEASED",
+  "source": {
+    "type": "EXISTING_SAMPLE_REVISED_EXPANDED",
+    "baseline": "Resetv1.1 proposed A1.1-S8; no new topic allocation",
+    "rights": "Retained original earlier sample prose/story/cards and original schematic recolored; new exercises/script/explanations/grammarboard. No external photo/video."
+  },
+  "review": {
+    "author_backward_review": "COMPLETE_WITH_RECORDED_LIMITS",
+    "exercise_key_check": "See actual private ledger",
+    "independent_academic_review": "NOT_COMPLETED",
+    "owner_approval": "NOT_GIVEN",
+    "classroom_trial": "NOT_COMPLETED",
+    "platform_test": "NOT_PERFORMED"
+  },
+  "delivery": {
+    "listening": "LIVE_TEACHER_READ_PRIVATE_SCRIPT",
+    "audio_recording": "NOT_PRODUCED",
+    "video": "NOT_PRODUCED",
+    "clip_lab": "NO_CHECKED_RESOURCE; PENDING"
+  },
+  "stages": [
+    {
+      "stage": "CONTEXT",
+      "content_markdown": "Look at the three pictures: una tienda, una oficina, un estudiante. Imagine two people meeting in a Spanish class. They use fictional identities.\n\nA: Hola. Me llamo Sara. ¿Y tú?\nB: Me llamo Leo.\nA: ¿En qué trabajas?\nB: Trabajo en una tienda. ¿Y tú?\nA: Estudio español. No trabajo.\nB: Ah, vale.\n\nMeaning support: Hola = مرحبًا. Me llamo Sara = اسمي سارة. ¿Y tú? = وأنت؟ Ah, vale = آه، حسنًا / تمام في هذا السياق. This is teaching input, not a final answer to the later unseen task.\n\nListening: your teacher reads this exchange clearly. Listen once for the people and again for work/study information. No recording or video is attached; this is a live teacher-read activity. You can ask: Otra vez, por favor = مرة أخرى، من فضلك."
+    },
+    {
+      "stage": "NOTICE",
+      "content_markdown": "Find trabajo and trabajas in the exchange. Circle the ending in each word. Point to the phrase that asks the other person a question. Also find who says No trabajo. Does a negative work sentence tell you whether someone studies? Underline en + place and compare it with estudio + language. The full reference later is support, not a test of every form today."
+    },
+    {
+      "stage": "UNDERSTAND",
+      "content_markdown": "| Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| trabajar | يعمل؛ عمل | Trabajo en una tienda. | أعمل في متجر. |\n| estudiar | يدرس | Estudio español. | أدرس الإسبانية. |\n| una tienda | متجر | Trabajo en una tienda. | أعمل في متجر. |\n| una oficina | مكتب / مقر عمل مكتبي | Trabajo en una oficina. | أعمل في مكتب. |\n| un estudiante / una estudiante | طالب / طالبة | Soy estudiante. | أنا طالب / طالبة. |\n| español | اللغة الإسبانية هنا | Estudio español. | أدرس الإسبانية. |\n| no | لا، للنفي في هذه الجملة | No trabajo. | لا أعمل. |\n| en | في، مع المكان هنا | Trabajo en una oficina. | أعمل في مكتب. |\n\nSoy estudiante is an optional useful chunk: soy = أنا أكون في هذا الوصف، but Arabic normally says أنا طالب without a separate present-tense verb. Do not translate every Spanish word mechanically into one Arabic word. You may use Estudio español instead if soy is not yet comfortable.\n\n## A. Ask and answer\n¿En qué trabajas? = ما عملك؟ / بتشتغل إيه؟ It asks about the other person’s work. It does not mean you must give a company name, salary or private information. In Spanish, this question is a useful complete chunk; do not translate en and qué word by word and expect the Arabic expression to match exactly.\n\nYo trabajo… = أنا أعمل…; tú trabajas… = أنت تعمل… . Spanish can leave out yo/tú here because the verb form helps identify the person: Trabajo en una tienda. The ending changes: trabaj-o for I; trabaj-as for informal you. This is a limited present-tense contrast, not a complete conjugation lesson.\n\nEstudio español = أدرس الإسبانية. ¿Estudias español? = هل تدرس الإسبانية؟ Notice the same useful -o / -as contrast in these two regular -ar verbs. Do not apply this pattern automatically to every Spanish verb.\n\nNo trabajo = لا أعمل. Put no before the verb. Example: No trabajo. Estudio español. The two facts are separate; someone may also work and study. A useful extra is Trabajo y estudio: أعمل وأدرس، where y = و.\n\nPlace: trabajo en + place. Example: Trabajo en una oficina. In these examples una introduces a feminine singular place noun. Learn una tienda and una oficina together; article/gender forms are retrieved from the earlier classroom lessons. Learn each noun with its article; do not infer gender from a picture or an English translation.\n\n## B. Regular present reference: trabajar and estudiar\nCore production remains **trabajo / trabajas / estudio / estudias**. Other present forms are a teacher-modeled reference for recognizing who is speaking, not a new six-person memorization test. Start with two people and point to I/you before using larger groups. The infinitive names an action; **trabajar** alone is not the finite answer **Trabajo…**. Both verbs are regular **-ar** in these present forms. Do not transfer the pattern to every Spanish verb; earlier **soy / eres** and **tengo / tienes** are different.\n\n| Person | trabajar | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| yo | trabajo | Yo trabajo en una tienda. | أنا أعمل في متجر. |\n| tú | trabajas | Tú trabajas en una tienda. | أنت تعمل في متجر. |\n| él / ella / usted | trabaja | Ella trabaja en una tienda. | هي تعمل في متجر. |\n| nosotros / nosotras | trabajamos | Nosotros trabajamos en una tienda. | نحن نعمل في متجر. |\n| vosotros / vosotras | trabajáis | Vosotras trabajáis en una tienda. | أنتن تعملن في متجر. |\n| ellos / ellas / ustedes | trabajan | Ustedes trabajan en una tienda. | أنتم تعملون في متجر. |\n\nThe reference groups pronouns by verb form, not by identical social meaning. **Usted** addresses one person with trabaja; **ustedes** addresses more than one with trabajan. **Él / ella** refer to someone rather than address them. Vosotros/vosotras are familiar plural forms common in Spain; ustedes is the usual plural address across Latin America and is also used in Spain in relevant contexts. No one must use every address form in the core pair task.\n\n| Person | estudiar | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| yo | estudio | Yo estudio español. | أنا أدرس الإسبانية. |\n| tú | estudias | Tú estudias español. | أنت تدرس الإسبانية. |\n| él / ella / usted | estudia | Él estudia español. | هو يدرس الإسبانية. |\n| nosotros / nosotras | estudiamos | Nosotras estudiamos español. | نحن ندرس الإسبانية. |\n| vosotros / vosotras | estudiáis | Vosotros estudiáis español. | أنتم تدرسون الإسبانية. |\n| ellos / ellas / ustedes | estudian | Ellas estudian español. | هن يدرسن الإسبانية. |\n\nThe verb ending does not change with male/female gender for these persons. **Yo trabajo** can describe a woman or a man. **Nosotros / nosotras trabajamos** share the same verb form. Spanish often omits a recoverable subject: **Estudio español**. It does not mean the subject is missing from the meaning.\n\n## C. Negation, yes/no questions and two independent facts\n**No** comes before the finite verb: **No trabajo** (لا أعمل), **No estudio español** (لا أدرس الإسبانية). A full response may repeat the negative: **No, no trabajo** (لا، لا أعمل). The first no answers; the second negates the verb. Do not move the only negative after the verb: *Trabajo no* is not our neutral pattern.\n\n**¿Trabajas?** asks whether the partner works. **¿En qué trabajas?** asks about work and can be answered with the taught place chunk. In this lesson **Trabajo en una tienda** is a useful general answer, not a precise job title. Do not claim it tells the person's profession, employer name or salary. **¿Estudias español?** asks whether they study Spanish; **Estudio español** is a statement with the I form. Question marks do not turn estudio into the you form. Intonation helps when speech has no visible question marks.\n\n**Trabajo y estudio** (أعمل وأدرس) can be true. **No trabajo** alone does not prove **Estudio español**. **No estudio español** does not prove no other study. Keep the negative attached to the actual statement. Language names are normally small-letter nouns: **español**. The short frame **¿Y tú?** passes a relevant question back; if the referent is unclear, ask the full question.\n\n## Arabic-Spanish bridge\nفي الإسبانية يتغيّر آخر الفعل مع المتكلم والمخاطب: **Trabajo** = أعمل، و**trabajas** = تعمل عند مخاطبة شخص بصيغة tú. يمكن حذف **yo / tú** عندما يوضح الفعل والسياق المقصود: **Trabajo en una tienda** = أعمل في متجر. لا نضيف ضميرًا لمجرد تقليد العربية ولا نحذفه إذا سبّب غموضًا.\n\n**¿En qué trabajas?** تعني هنا «ما عملك؟» ويمكن الرد في هذا المستوى بمكان العمل العام **Trabajo en una oficina** = أعمل في مكتب. ليست ترجمة كلمة بكلمة لحروف الجر العربية، ولا تطلب اسم الشركة أو الراتب. **Estudio español** = أدرس الإسبانية؛ و**¿Estudias español?** = هل تدرس الإسبانية؟ الفرق في آخر الفعل مهم، لا علامة الاستفهام وحدها.\n\nللنفي في الأمثلة نضع **no** قبل الفعل: **No trabajo** = لا أعمل. من يقول «لا أعمل» لم يقل تلقائيًا إنه يدرس. قد يجمع الشخص الأمرين: **Trabajo y estudio** = أعمل وأدرس. و**No estudio español** = لا أدرس الإسبانية، وليست نفيًا لكل دراسة. احفظ معنى الجملة المحددة ولا تضف معلومات غير مذكورة.\n\n**Soy estudiante** = أنا طالب / طالبة. قد تستغني العربية عن فعل ظاهر في هذا الوصف، لكن **soy** جزء من الجملة الإسبانية. أما **Trabajo** ففيها فعل بالفعل؛ فلا نقول *Soy trabajo* للتعبير عن «أعمل». أمثلة الدرس شخصيات تخيّلية؛ لا يطلب منك الإفصاح عن عملك أو دراستك الحقيقيين.\n\n## Pronunciation and regional recognition\nPractise tra-BA-jo, tra-BA-jas and es-TU-dio. The capital syllable shows prominence for practice, not an extra spelling accent. Normal spelling: trabajo, trabajas, estudio. Trabajas has ordinary penultimate stress, not initial TRA. The j in trabajo/trabajas is not the English j sound; listen to your teacher’s model, which can be stronger or softer across Spanish varieties. Aim for intelligibility, not an exaggerated throat sound. Link ¿En qué trabajas? as a question after practising it slowly. The written accent in qué belongs to the interrogative word; it does not move the stress of trabajas.\n\n### Spain and Latin America\nThe tú question ¿En qué trabajas? is used in Spain and many Latin American settings, but it is not the only form everywhere. With usted: ¿En qué trabaja? In voseo-speaking communities, a form such as ¿En qué trabajás? may be heard. These are recognition notes only, not three new forms you must produce in this beginner task. Choose the taught tú version here. Relationship, region and context affect address; do not claim every stranger must always use one form. Vale is frequent in Spain; you can use the already explained Gracias as a simple acknowledgement without learning regional slang."
+    },
+    {
+      "stage": "CONNECT",
+      "content_markdown": "Choose one picture and a fictional name. Say a short sentence using it. You may choose study instead of work. Ask your teacher for support if the word you need has not been taught. Do not invent a real job or employer for another learner."
+    },
+    {
+      "stage": "PRACTICE",
+      "content_markdown": "## A. True or false?\nWrite T or F. For false statements, correct only the wrong part.\n\nA1. In the opening dialogue, Leo works in a shop.\n\nA2. Sara says she works in an office.\n\nA3. No trabajo and Estudio español must always describe opposite alternatives; one person cannot work and study.\n\nA4. The neutral negative pattern is no + finite verb in the taught examples.\n\nA5. Trabajo en una oficina gives the person's exact salary.\n\nA6. In ¿En qué trabajas?, the question is about the partner's work, not the partner's name.\n\n## B. Choose, match and repair\nB1. Yo ___ en una oficina. (trabajo / trabajas)\n\nB2. ¿___ español? (Estudio / Estudias) Ask your partner.\n\nB3. ___ trabajo. Estudio español. (No / En)\n\nB4. Trabajo ___ una tienda. (no / en)\n\nB5. Match: a trabajar; b trabajo. Options:1 the action's infinitive label;2 the finite I-form in this lesson.\n\nB6. Correct the negative position: Trabajo no. Use the neutral pattern you learned.\n\nB7. Correct the verb only: Yo trabajas en una tienda.\n\nB8. Put both facts into one short sentence: Trabajo. Estudio. Use the taught connector, not a negative.\n\nB9. Choose the supported first-person meaning: No estudio español. a I do not study Spanish. b I never study anything.\n\nB10. Write a short polite repeat request from the lesson. Different taught versions are possible.\n\nB11. A fictional partner studies but does not work. Ask a useful yes/no Spanish-study question and let the partner answer using the card facts. Do not assume what subject they study from no trabajo alone.\n\nB12. Choose the I-form, not the occupation chunk: Soy estudiante / Soy trabajo. Then explain the first expression's meaning briefly in English or Spanish.\n\n## C. Reading: two new class profiles\nChoose the gist first: work/study introductions or a class timetable? Then read. The profiles speak in the first person; you may copy a short fact without inventing third-person grammar.\n\n**Ana:** Hola. Me llamo Ana. Trabajo en una oficina. Estudio español.\n\n**Rosa:** Hola. Me llamo Rosa. Trabajo en una tienda. No estudio español.\n\nC1. Where does Ana work?\n\nC2. What does Ana study?\n\nC3. Where does Rosa work, and does she study Spanish? Record two separate facts.\n\nC4. Who both works and studies Spanish?\n\nC5. Write T, F or NS (not stated). a Ana says she does not work. b Rosa works in a shop. c Ana's salary is stated. d Rosa's work starting time is stated.\n\nC6. Choose one profile and ask a partner a work or study question as if you were meeting that character. Unscored transfer, not one model answer.\n\n## D. Listening: fresh introductions\nHide reading C and the story. Your teacher reads a new private exchange, not the visible opening dialogue. The word bank can remain available, but not the teacher script. First choose the gist: work/study or classroom quantities? Listen again for the details. Use short Spanish words or a simple work/study record.\n\nD1. Where does the first speaker work?\n\nD2. Does the first speaker study Spanish?\n\nD3. Does the second speaker work?\n\nD4. What does the second speaker study?\n\nD5. Does anyone ask for repetition?\n\nD6. Do both speakers work?\n\nAsk for another reading if needed. A no is a fact, not a missing answer. Do not supply a workplace for someone who explicitly says no trabajo."
+    },
+    {
+      "stage": "COMMUNICATE",
+      "content_markdown": "Use your own role handout only. Do not look at your partner’s handout. Ask the work/study question, listen, and complete the missing place and Spanish-study status. Ask for repetition if needed. Then change asking order and repeat from memory after checking the first outcome. The same facts do not become a new unseen assessment merely because you change turns. Your partner must get a turn to ask and a turn to answer. The goal is to learn the missing information accurately, not to copy the demonstration.\n\nSupport you may request: Otra vez, por favor. ¿Y tú? Teacher can explain an unfamiliar word before you start. No real booking, purchase, employer enquiry or customer contact is involved.\n\n## Writing: a revised fictional profile\n choose a new fictional name and write two or three sentences about that person as if you were that character speaking. Use only taught words, and say clearly if the character both works and studies. Do not copy the complete opening dialogue or report a partner with unexplained third-person grammar. Ask your partner to compare the message with the chosen fictional facts. Revise one genuine content or clarity issue; if accurate already, expand one supported fact without inventing an employer or salary."
+    },
+    {
+      "stage": "REVIEW",
+      "content_markdown": "Can I ask the question? Can I give my fictional information? Did I understand my partner or ask again? Did I invent a missing detail? Try again with one changed picture after teacher guidance.\n\nSeparate homework sheet is included. Teacher-arranged retrieval can use a different fictional picture at the next agreed study opportunity. No recording submission, real-employer contact, personal-data disclosure or fixed course timetable is required. A supported retry is not a CEFR award."
+    }
+  ],
+  "elements": [
+    {
+      "number": 1,
+      "name": "title",
+      "stage": "CONTEXT",
+      "content_markdown": "Trabajo y estudio",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 2,
+      "name": "cefr_level",
+      "stage": "CONTEXT",
+      "content_markdown": "A1/A1.1 provisional task placement; supported fictional work-study missing-place exchange, not a CEFR award.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 3,
+      "name": "learning_objectives",
+      "stage": "CONTEXT",
+      "content_markdown": "# Trabajo y estudio\nSpanish with Mo | A1/A1.1 | existing candidate A1.1-S8 | v2.0\nCONTENT COMPLETE · SELF-REVIEWED · DRAFT_NOT_APPROVED\nRevision of the actual earlier ¿En qué trabajas? sample. Existing allocation PROPOSED; no canonical overwrite.\n\n## Before you start\nDraft learning sample, not released course material. Use a fictional person. You do not need to share your real job, employer, salary or private details. This lesson teaches a short supported exchange, not job-interview fluency. Picture board: STUDENT/WORK_STUDY_BOARD.svg, an original schematic illustration.\n\nGoals: ask about a fictional person’s work; say where you work or that you study; ask for a repeat; understand a short clear exchange; write two or three short original sentences. Previous support: Hola, Me llamo…, ¿Y tú? and gracias are explained below if new. No duration is assigned. The existing proposed S8 outline is continued, not owner-approved.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 4,
+      "name": "context_and_introduction",
+      "stage": "CONTEXT",
+      "content_markdown": "Look at the three pictures: una tienda, una oficina, un estudiante. Imagine two people meeting in a Spanish class. They use fictional identities.\n\nA: Hola. Me llamo Sara. ¿Y tú?\nB: Me llamo Leo.\nA: ¿En qué trabajas?\nB: Trabajo en una tienda. ¿Y tú?\nA: Estudio español. No trabajo.\nB: Ah, vale.\n\nMeaning support: Hola = مرحبًا. Me llamo Sara = اسمي سارة. ¿Y tú? = وأنت؟ Ah, vale = آه، حسنًا / تمام في هذا السياق. This is teaching input, not a final answer to the later unseen task.\n\nListening: your teacher reads this exchange clearly. Listen once for the people and again for work/study information. No recording or video is attached; this is a live teacher-read activity. You can ask: Otra vez, por favor = مرة أخرى، من فضلك.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 5,
+      "name": "vocabulary",
+      "stage": "UNDERSTAND",
+      "content_markdown": "| Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| trabajar | يعمل؛ عمل | Trabajo en una tienda. | أعمل في متجر. |\n| estudiar | يدرس | Estudio español. | أدرس الإسبانية. |\n| una tienda | متجر | Trabajo en una tienda. | أعمل في متجر. |\n| una oficina | مكتب / مقر عمل مكتبي | Trabajo en una oficina. | أعمل في مكتب. |\n| un estudiante / una estudiante | طالب / طالبة | Soy estudiante. | أنا طالب / طالبة. |\n| español | اللغة الإسبانية هنا | Estudio español. | أدرس الإسبانية. |\n| no | لا، للنفي في هذه الجملة | No trabajo. | لا أعمل. |\n| en | في، مع المكان هنا | Trabajo en una oficina. | أعمل في مكتب. |\n\nSoy estudiante is an optional useful chunk: soy = أنا أكون في هذا الوصف، but Arabic normally says أنا طالب without a separate present-tense verb. Do not translate every Spanish word mechanically into one Arabic word. You may use Estudio español instead if soy is not yet comfortable.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 6,
+      "name": "grammar_in_context",
+      "stage": "UNDERSTAND",
+      "content_markdown": "| Spanish | Arabic meaning | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| trabajar | يعمل؛ عمل | Trabajo en una tienda. | أعمل في متجر. |\n| estudiar | يدرس | Estudio español. | أدرس الإسبانية. |\n| una tienda | متجر | Trabajo en una tienda. | أعمل في متجر. |\n| una oficina | مكتب / مقر عمل مكتبي | Trabajo en una oficina. | أعمل في مكتب. |\n| un estudiante / una estudiante | طالب / طالبة | Soy estudiante. | أنا طالب / طالبة. |\n| español | اللغة الإسبانية هنا | Estudio español. | أدرس الإسبانية. |\n| no | لا، للنفي في هذه الجملة | No trabajo. | لا أعمل. |\n| en | في، مع المكان هنا | Trabajo en una oficina. | أعمل في مكتب. |\n\nSoy estudiante is an optional useful chunk: soy = أنا أكون في هذا الوصف، but Arabic normally says أنا طالب without a separate present-tense verb. Do not translate every Spanish word mechanically into one Arabic word. You may use Estudio español instead if soy is not yet comfortable.\n\n## A. Ask and answer\n¿En qué trabajas? = ما عملك؟ / بتشتغل إيه؟ It asks about the other person’s work. It does not mean you must give a company name, salary or private information. In Spanish, this question is a useful complete chunk; do not translate en and qué word by word and expect the Arabic expression to match exactly.\n\nYo trabajo… = أنا أعمل…; tú trabajas… = أنت تعمل… . Spanish can leave out yo/tú here because the verb form helps identify the person: Trabajo en una tienda. The ending changes: trabaj-o for I; trabaj-as for informal you. This is a limited present-tense contrast, not a complete conjugation lesson.\n\nEstudio español = أدرس الإسبانية. ¿Estudias español? = هل تدرس الإسبانية؟ Notice the same useful -o / -as contrast in these two regular -ar verbs. Do not apply this pattern automatically to every Spanish verb.\n\nNo trabajo = لا أعمل. Put no before the verb. Example: No trabajo. Estudio español. The two facts are separate; someone may also work and study. A useful extra is Trabajo y estudio: أعمل وأدرس، where y = و.\n\nPlace: trabajo en + place. Example: Trabajo en una oficina. In these examples una introduces a feminine singular place noun. Learn una tienda and una oficina together; article/gender forms are retrieved from the earlier classroom lessons. Learn each noun with its article; do not infer gender from a picture or an English translation.\n\n## B. Regular present reference: trabajar and estudiar\nCore production remains **trabajo / trabajas / estudio / estudias**. Other present forms are a teacher-modeled reference for recognizing who is speaking, not a new six-person memorization test. Start with two people and point to I/you before using larger groups. The infinitive names an action; **trabajar** alone is not the finite answer **Trabajo…**. Both verbs are regular **-ar** in these present forms. Do not transfer the pattern to every Spanish verb; earlier **soy / eres** and **tengo / tienes** are different.\n\n| Person | trabajar | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| yo | trabajo | Yo trabajo en una tienda. | أنا أعمل في متجر. |\n| tú | trabajas | Tú trabajas en una tienda. | أنت تعمل في متجر. |\n| él / ella / usted | trabaja | Ella trabaja en una tienda. | هي تعمل في متجر. |\n| nosotros / nosotras | trabajamos | Nosotros trabajamos en una tienda. | نحن نعمل في متجر. |\n| vosotros / vosotras | trabajáis | Vosotras trabajáis en una tienda. | أنتن تعملن في متجر. |\n| ellos / ellas / ustedes | trabajan | Ustedes trabajan en una tienda. | أنتم تعملون في متجر. |\n\nThe reference groups pronouns by verb form, not by identical social meaning. **Usted** addresses one person with trabaja; **ustedes** addresses more than one with trabajan. **Él / ella** refer to someone rather than address them. Vosotros/vosotras are familiar plural forms common in Spain; ustedes is the usual plural address across Latin America and is also used in Spain in relevant contexts. No one must use every address form in the core pair task.\n\n| Person | estudiar | Spanish example | Arabic example meaning |\n|---|---|---|---|\n| yo | estudio | Yo estudio español. | أنا أدرس الإسبانية. |\n| tú | estudias | Tú estudias español. | أنت تدرس الإسبانية. |\n| él / ella / usted | estudia | Él estudia español. | هو يدرس الإسبانية. |\n| nosotros / nosotras | estudiamos | Nosotras estudiamos español. | نحن ندرس الإسبانية. |\n| vosotros / vosotras | estudiáis | Vosotros estudiáis español. | أنتم تدرسون الإسبانية. |\n| ellos / ellas / ustedes | estudian | Ellas estudian español. | هن يدرسن الإسبانية. |\n\nThe verb ending does not change with male/female gender for these persons. **Yo trabajo** can describe a woman or a man. **Nosotros / nosotras trabajamos** share the same verb form. Spanish often omits a recoverable subject: **Estudio español**. It does not mean the subject is missing from the meaning.\n\n## C. Negation, yes/no questions and two independent facts\n**No** comes before the finite verb: **No trabajo** (لا أعمل), **No estudio español** (لا أدرس الإسبانية). A full response may repeat the negative: **No, no trabajo** (لا، لا أعمل). The first no answers; the second negates the verb. Do not move the only negative after the verb: *Trabajo no* is not our neutral pattern.\n\n**¿Trabajas?** asks whether the partner works. **¿En qué trabajas?** asks about work and can be answered with the taught place chunk. In this lesson **Trabajo en una tienda** is a useful general answer, not a precise job title. Do not claim it tells the person's profession, employer name or salary. **¿Estudias español?** asks whether they study Spanish; **Estudio español** is a statement with the I form. Question marks do not turn estudio into the you form. Intonation helps when speech has no visible question marks.\n\n**Trabajo y estudio** (أعمل وأدرس) can be true. **No trabajo** alone does not prove **Estudio español**. **No estudio español** does not prove no other study. Keep the negative attached to the actual statement. Language names are normally small-letter nouns: **español**. The short frame **¿Y tú?** passes a relevant question back; if the referent is unclear, ask the full question.\n\n## Arabic-Spanish bridge\nفي الإسبانية يتغيّر آخر الفعل مع المتكلم والمخاطب: **Trabajo** = أعمل، و**trabajas** = تعمل عند مخاطبة شخص بصيغة tú. يمكن حذف **yo / tú** عندما يوضح الفعل والسياق المقصود: **Trabajo en una tienda** = أعمل في متجر. لا نضيف ضميرًا لمجرد تقليد العربية ولا نحذفه إذا سبّب غموضًا.\n\n**¿En qué trabajas?** تعني هنا «ما عملك؟» ويمكن الرد في هذا المستوى بمكان العمل العام **Trabajo en una oficina** = أعمل في مكتب. ليست ترجمة كلمة بكلمة لحروف الجر العربية، ولا تطلب اسم الشركة أو الراتب. **Estudio español** = أدرس الإسبانية؛ و**¿Estudias español?** = هل تدرس الإسبانية؟ الفرق في آخر الفعل مهم، لا علامة الاستفهام وحدها.\n\nللنفي في الأمثلة نضع **no** قبل الفعل: **No trabajo** = لا أعمل. من يقول «لا أعمل» لم يقل تلقائيًا إنه يدرس. قد يجمع الشخص الأمرين: **Trabajo y estudio** = أعمل وأدرس. و**No estudio español** = لا أدرس الإسبانية، وليست نفيًا لكل دراسة. احفظ معنى الجملة المحددة ولا تضف معلومات غير مذكورة.\n\n**Soy estudiante** = أنا طالب / طالبة. قد تستغني العربية عن فعل ظاهر في هذا الوصف، لكن **soy** جزء من الجملة الإسبانية. أما **Trabajo** ففيها فعل بالفعل؛ فلا نقول *Soy trabajo* للتعبير عن «أعمل». أمثلة الدرس شخصيات تخيّلية؛ لا يطلب منك الإفصاح عن عملك أو دراستك الحقيقيين.\n\n## Pronunciation and regional recognition\nPractise tra-BA-jo, tra-BA-jas and es-TU-dio. The capital syllable shows prominence for practice, not an extra spelling accent. Normal spelling: trabajo, trabajas, estudio. Trabajas has ordinary penultimate stress, not initial TRA. The j in trabajo/trabajas is not the English j sound; listen to your teacher’s model, which can be stronger or softer across Spanish varieties. Aim for intelligibility, not an exaggerated throat sound. Link ¿En qué trabajas? as a question after practising it slowly. The written accent in qué belongs to the interrogative word; it does not move the stress of trabajas.\n\n### Spain and Latin America\nThe tú question ¿En qué trabajas? is used in Spain and many Latin American settings, but it is not the only form everywhere. With usted: ¿En qué trabaja? In voseo-speaking communities, a form such as ¿En qué trabajás? may be heard. These are recognition notes only, not three new forms you must produce in this beginner task. Choose the taught tú version here. Relationship, region and context affect address; do not claim every stranger must always use one form. Vale is frequent in Spain; you can use the already explained Gracias as a simple acknowledgement without learning regional slang.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 7,
+      "name": "spanish_examples",
+      "stage": "CONTEXT",
+      "content_markdown": "Look at the three pictures: una tienda, una oficina, un estudiante. Imagine two people meeting in a Spanish class. They use fictional identities.\n\nA: Hola. Me llamo Sara. ¿Y tú?\nB: Me llamo Leo.\nA: ¿En qué trabajas?\nB: Trabajo en una tienda. ¿Y tú?\nA: Estudio español. No trabajo.\nB: Ah, vale.\n\nMeaning support: Hola = مرحبًا. Me llamo Sara = اسمي سارة. ¿Y tú? = وأنت؟ Ah, vale = آه، حسنًا / تمام في هذا السياق. This is teaching input, not a final answer to the later unseen task.\n\nListening: your teacher reads this exchange clearly. Listen once for the people and again for work/study information. No recording or video is attached; this is a live teacher-read activity. You can ask: Otra vez, por favor = مرة أخرى، من فضلك.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 8,
+      "name": "regional_usage",
+      "stage": "UNDERSTAND",
+      "content_markdown": "Practise tra-BA-jo, tra-BA-jas and es-TU-dio. The capital syllable shows prominence for practice, not an extra spelling accent. Normal spelling: trabajo, trabajas, estudio. Trabajas has ordinary penultimate stress, not initial TRA. The j in trabajo/trabajas is not the English j sound; listen to your teacher’s model, which can be stronger or softer across Spanish varieties. Aim for intelligibility, not an exaggerated throat sound. Link ¿En qué trabajas? as a question after practising it slowly. The written accent in qué belongs to the interrogative word; it does not move the stress of trabajas.\n\n### Spain and Latin America\nThe tú question ¿En qué trabajas? is used in Spain and many Latin American settings, but it is not the only form everywhere. With usted: ¿En qué trabaja? In voseo-speaking communities, a form such as ¿En qué trabajás? may be heard. These are recognition notes only, not three new forms you must produce in this beginner task. Choose the taught tú version here. Relationship, region and context affect address; do not claim every stranger must always use one form. Vale is frequent in Spain; you can use the already explained Gracias as a simple acknowledgement without learning regional slang.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 9,
+      "name": "listening",
+      "stage": "PRACTICE",
+      "content_markdown": "Listening: fresh introductions\nHide reading C and the story. Your teacher reads a new private exchange, not the visible opening dialogue. The word bank can remain available, but not the teacher script. First choose the gist: work/study or classroom quantities? Listen again for the details. Use short Spanish words or a simple work/study record.\n\nD1. Where does the first speaker work?\n\nD2. Does the first speaker study Spanish?\n\nD3. Does the second speaker work?\n\nD4. What does the second speaker study?\n\nD5. Does anyone ask for repetition?\n\nD6. Do both speakers work?\n\nAsk for another reading if needed. A no is a fact, not a missing answer. Do not supply a workplace for someone who explicitly says no trabajo.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 10,
+      "name": "reading",
+      "stage": "PRACTICE",
+      "content_markdown": "Reading: two new class profiles\nChoose the gist first: work/study introductions or a class timetable? Then read. The profiles speak in the first person; you may copy a short fact without inventing third-person grammar.\n\n**Ana:** Hola. Me llamo Ana. Trabajo en una oficina. Estudio español.\n\n**Rosa:** Hola. Me llamo Rosa. Trabajo en una tienda. No estudio español.\n\nC1. Where does Ana work?\n\nC2. What does Ana study?\n\nC3. Where does Rosa work, and does she study Spanish? Record two separate facts.\n\nC4. Who both works and studies Spanish?\n\nC5. Write T, F or NS (not stated). a Ana says she does not work. b Rosa works in a shop. c Ana's salary is stated. d Rosa's work starting time is stated.\n\nC6. Choose one profile and ask a partner a work or study question as if you were meeting that character. Unscored transfer, not one model answer.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 11,
+      "name": "speaking",
+      "stage": "CONNECT",
+      "content_markdown": "Choose one picture and a fictional name. Say a short sentence using it. You may choose study instead of work. Ask your teacher for support if the word you need has not been taught. Do not invent a real job or employer for another learner.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 12,
+      "name": "writing",
+      "stage": "COMMUNICATE",
+      "content_markdown": "a revised fictional profile\n choose a new fictional name and write two or three sentences about that person as if you were that character speaking. Use only taught words, and say clearly if the character both works and studies. Do not copy the complete opening dialogue or report a partner with unexplained third-person grammar. Ask your partner to compare the message with the chosen fictional facts. Revise one genuine content or clarity issue; if accurate already, expand one supported fact without inventing an employer or salary.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 13,
+      "name": "interactive_exercises",
+      "stage": "PRACTICE",
+      "content_markdown": "## A. True or false?\nWrite T or F. For false statements, correct only the wrong part.\n\nA1. In the opening dialogue, Leo works in a shop.\n\nA2. Sara says she works in an office.\n\nA3. No trabajo and Estudio español must always describe opposite alternatives; one person cannot work and study.\n\nA4. The neutral negative pattern is no + finite verb in the taught examples.\n\nA5. Trabajo en una oficina gives the person's exact salary.\n\nA6. In ¿En qué trabajas?, the question is about the partner's work, not the partner's name.\n\n## B. Choose, match and repair\nB1. Yo ___ en una oficina. (trabajo / trabajas)\n\nB2. ¿___ español? (Estudio / Estudias) Ask your partner.\n\nB3. ___ trabajo. Estudio español. (No / En)\n\nB4. Trabajo ___ una tienda. (no / en)\n\nB5. Match: a trabajar; b trabajo. Options:1 the action's infinitive label;2 the finite I-form in this lesson.\n\nB6. Correct the negative position: Trabajo no. Use the neutral pattern you learned.\n\nB7. Correct the verb only: Yo trabajas en una tienda.\n\nB8. Put both facts into one short sentence: Trabajo. Estudio. Use the taught connector, not a negative.\n\nB9. Choose the supported first-person meaning: No estudio español. a I do not study Spanish. b I never study anything.\n\nB10. Write a short polite repeat request from the lesson. Different taught versions are possible.\n\nB11. A fictional partner studies but does not work. Ask a useful yes/no Spanish-study question and let the partner answer using the card facts. Do not assume what subject they study from no trabajo alone.\n\nB12. Choose the I-form, not the occupation chunk: Soy estudiante / Soy trabajo. Then explain the first expression's meaning briefly in English or Spanish.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 14,
+      "name": "communicative_task",
+      "stage": "COMMUNICATE",
+      "content_markdown": "Use your own role handout only. Do not look at your partner’s handout. Ask the work/study question, listen, and complete the missing place and Spanish-study status. Ask for repetition if needed. Then change asking order and repeat from memory after checking the first outcome. The same facts do not become a new unseen assessment merely because you change turns. Your partner must get a turn to ask and a turn to answer. The goal is to learn the missing information accurately, not to copy the demonstration.\n\nSupport you may request: Otra vez, por favor. ¿Y tú? Teacher can explain an unfamiliar word before you start. No real booking, purchase, employer enquiry or customer contact is involved.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 15,
+      "name": "review_retrieval",
+      "stage": "REVIEW",
+      "content_markdown": "Can I ask the question? Can I give my fictional information? Did I understand my partner or ask again? Did I invent a missing detail? Try again with one changed picture after teacher guidance.\n\nSeparate homework sheet is included. Teacher-arranged retrieval can use a different fictional picture at the next agreed study opportunity. No recording submission, real-employer contact, personal-data disclosure or fixed course timetable is required. A supported retry is not a CEFR award.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    },
+    {
+      "number": 16,
+      "name": "homework",
+      "stage": "REVIEW",
+      "content_markdown": "# Homework · Trabajo y estudio\nA1.1-S8 candidate | v2.0 | DRAFT_NOT_APPROVED\nUse fictional people only. No real job, salary, employer or contact is required.\n\n1. Close the lesson. Write one work question and one Spanish-study question from memory. Reopen the reference after trying; mark one correction or confirm accuracy.\n2. Draw or choose one of the original shop/office/study pictures. Write a new fictional first-person profile of three short sentences. State the work place or no-work fact, and Spanish-study status. Someone may do both. Do not invent a workplace for no trabajo.\n3. Write two short negative sentences, one about work and one about studying Spanish. Compare them with no + verb. Add a brief private Arabic meaning note if useful, but write your task response in Spanish.\n4. Make a tiny I/you work/study contrast using trabajo/trabajas and estudio/estudias. Then consult the full reference and identify one familiar plural form without claiming mastery of all forms.\n5. Ask a partner, playing a new fictional character, a work and a study question. Record only what the character actually says. If working alone, write clearly labeled invented speakers rather than pretend to have received a real reply.\n6. Revise a real content or clarity issue after checking the message against the facts. Bring one unresolved question. No recording, live account or real-employer inquiry is needed.",
+      "status": "SELF-REVIEWED",
+      "visibility": "STUDENT_CANDIDATE",
+      "source": "Original sample expanded v2.0; bibliography/limits in owner self-review",
+      "review": "SELF-REVIEWED; NOT ACADEMICALLY REVIEWED"
+    }
+  ],
+  "teacher_guidance_status": "Separate authorized teacher material, not included."
+}

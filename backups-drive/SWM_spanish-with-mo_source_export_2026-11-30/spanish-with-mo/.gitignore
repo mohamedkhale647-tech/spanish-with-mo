@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.env
+*.env
+*.db
+*.sqlite
+platform/data/
+platform/store/
+academy/dist/
+*.mp3
+*.mp4
+*.wav
+*.zip
+*.pdf
+secrets*
+
+# teacher-only material: never commit or publish
+academy/teacher-private/
+**/teacher-private/
+*TEACHER-GUIDE*
+*TEACHER_GUIDE*
+*PRIVATE_ANSWER_KEY*
+academy/tests/private_fixtures/
+*.teacher.*

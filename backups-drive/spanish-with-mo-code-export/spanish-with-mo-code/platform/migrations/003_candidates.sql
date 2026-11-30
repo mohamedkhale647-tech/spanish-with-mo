@@ -1,0 +1,2 @@
+CREATE TABLE candidate_units(id INTEGER PRIMARY KEY,batch TEXT NOT NULL,title TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'DRAFT' CHECK(status='DRAFT'),source_name TEXT NOT NULL,source_sha256 TEXT NOT NULL UNIQUE,student_md TEXT NOT NULL,video_md TEXT NOT NULL,meta_md TEXT NOT NULL,imported_at TEXT NOT NULL);
+CREATE TABLE candidate_private(unit_id INTEGER PRIMARY KEY REFERENCES candidate_units(id),private_md TEXT NOT NULL);
