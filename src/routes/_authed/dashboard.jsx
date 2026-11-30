@@ -15,6 +15,7 @@ import { useStudentData } from "@/lib/studentData";
 import { base44 } from "@/api/base44Client";
 import NoAccess from "@/components/NoAccess";
 import MistakeList from "@/components/MistakeList";
+import MySessions from "@/components/MySessions";
 import useStudentAccess from "@/hooks/useStudentAccess";
 import { LESSON, SECTIONS } from "@/content/session03";
 

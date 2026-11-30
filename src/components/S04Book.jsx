@@ -6,6 +6,7 @@ import LocalBoard from "@/components/LocalBoard";
 import { useAuth } from "@/lib/AuthContext";
 import { myAbsence } from "@/lib/absence";
 import { S04_SECTIONS } from "@/content/session04";
+import S04Capsule from "@/components/S04Capsule";
 import VideoExcerpt from "@/components/VideoExcerpt";
 import Recorder from "@/components/s04/Recorder";
 import { saveWork } from "@/lib/server-fns";
@@ -189,11 +190,12 @@ export default function S04Book({ S }) {
   const bodies = Object.fromEntries([1,2,3,4,5,6,7,8,9].map((k) => [k, <NewSection key={k} k={k} />]));
   const body = bodies[step];
   const [printing, setPrinting] = useState(false);
+  const [capsule, setCapsule] = useState(false);
   const downloadPdf = () => { setPrinting(true); const done = () => { setPrinting(false); window.removeEventListener("afterprint", done); }; window.addEventListener("afterprint", done); setTimeout(() => window.print(), 400); };
   const pct = Math.round((done.length / 9) * 100);
   return (
     <div className="s04b" style={{ background: C.bg }} data-testid="s04-book">
-      <style>{CSS}</style><style>{`[data-testid=global-search]>div{max-width:680px!important;margin-inline:auto!important}[data-testid=global-search] input{text-align:center}[data-testid=board-open]{position:fixed!important;right:0;top:40%;z-index:40;border-radius:16px 0 0 16px!important;padding:12px 6px!important;writing-mode:vertical-rl;font-size:11px!important;letter-spacing:.08em;box-shadow:0 2px 8px rgba(0,0,0,.25)}.s04b [data-testid=board-open]{margin:0}.s04b{padding-right:30px;overflow-wrap:anywhere;word-break:normal;min-width:0}.s04b [data-testid=section-select]{font-size:12px!important;padding-inline:4px!important;gap:4px!important}.s04b [data-testid=section-select]{white-space:normal!important;line-height:1.15!important;text-align:center}.s04b [data-testid=section-select] span{min-width:0;white-space:normal}.s04b p,.s04b li,.s04b span,.s04b label{max-width:100%;overflow-wrap:anywhere}`}</style>
+      {capsule && <S04Capsule onClose={() => setCapsule(false)} />}<style>{CSS}</style><style>{`[data-testid=global-search]>div{max-width:680px!important;margin-inline:auto!important}[data-testid=global-search] input{text-align:center}[data-testid=board-open]{position:fixed!important;right:0;top:40%;z-index:40;border-radius:16px 0 0 16px!important;padding:12px 6px!important;writing-mode:vertical-rl;font-size:11px!important;letter-spacing:.08em;box-shadow:0 2px 8px rgba(0,0,0,.25)}.s04b [data-testid=board-open]{margin:0}.s04b{padding-right:30px;overflow-wrap:anywhere;word-break:normal;min-width:0}.s04b [data-testid=section-select]{font-size:12px!important;padding-inline:4px!important;gap:4px!important}.s04b [data-testid=section-select]{white-space:normal!important;line-height:1.15!important;text-align:center}.s04b [data-testid=section-select] span{min-width:0;white-space:normal}.s04b p,.s04b li,.s04b span,.s04b label{max-width:100%;overflow-wrap:anywhere}`}</style>
       <LocalBoard />
       <div ref={top} />
       <header className="mt-2" data-testid="book-header">
@@ -207,6 +209,7 @@ export default function S04Book({ S }) {
             <span data-testid="book-current">{"Sesión 04 · Sección " + step + " de 9"}</span><span aria-hidden="true" className="text-xs">{menu ? "▲" : "▼"}</span>
           </button>
           <button type="button" aria-label="Sección siguiente" disabled={step === 9} onClick={() => go(step + 1)} className="flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border bg-white text-xl font-bold disabled:opacity-30" style={{ borderColor: "#E6E1D6", color: C.navy }} data-testid="bar-next">›</button>
+          <button type="button" aria-label="Cápsula del día" title="Cápsula del día" onClick={() => setCapsule(true)} data-testid="capsule-open" className="flex h-11 shrink-0 items-center justify-center rounded-xl border bg-white px-2 text-xs font-semibold" style={{ borderColor: "#E6E1D6", color: C.navy }}>Cápsula</button>
           <button type="button" aria-label="Descargar PDF / Libro" title="Descargar PDF / Libro" onClick={downloadPdf} data-testid="download-pdf" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border bg-white text-lg" style={{ borderColor: "#E6E1D6", color: C.navy }}>⬇</button>
         </div>
         <div className="mt-1.5 h-1 overflow-hidden rounded-full" style={{ background: "#ECE7DA" }} role="progressbar" aria-valuemin={0} aria-valuemax={9} aria-valuenow={step}><div className="h-full" style={{ width: Math.round((step / 9) * 100) + "%", background: C.amber }} data-testid="book-progress" /></div>
