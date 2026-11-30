@@ -1,5 +1,5 @@
 import { Link, Outlet, useRouterState, useNavigate } from "@tanstack/react-router";
-import { Clapperboard, Search, Globe, BookOpen, CalendarDays, LayoutDashboard, LogOut, Presentation, ListChecks, TrendingUp, Bell, Video } from "lucide-react";
+import { Clapperboard, Search, Globe, BookOpen, CalendarDays, LayoutDashboard, LogOut, Presentation, ListChecks, TrendingUp, Bell, Video, BarChart3 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link as RLink } from "@tanstack/react-router";
 import { base44 } from "@/api/base44Client";
@@ -62,6 +62,7 @@ export default function AppShell() {
 
   const links = [
     { to: "/dashboard", label: "Resumen", icon: LayoutDashboard },
+    ...(isAdmin ? [{ to: "/teacher/dashboard", label: "Dashboard", icon: BarChart3 }] : []),
     { to: "/sessions", label: "Sesiones", icon: BookOpen },
     { to: "/cinema", label: "Cine", icon: Clapperboard },
     { to: "/calendar", label: "Calendario", icon: CalendarDays },

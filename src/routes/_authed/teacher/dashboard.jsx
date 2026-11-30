@@ -1,0 +1,103 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { collection, onSnapshot } from "firebase/firestore";
+import { db } from "@/lib/firebase";
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
+
+export const Route = createFileRoute("/_authed/teacher/dashboard")({
+  ssr: false,
+  head: () => ({ meta: [{ title: "Dashboard · Spanish with Mo" }] }),
+  component: Dash,
+});
+
+// Real data only. Live listeners on collections the teacher can already read. Nothing is written here.
+const SRC = { students: "students", attendance: "ent_Attendance", submissions: "ent_Submission", progress: "ent_Progress", signals: "ent_Signal" };
+const PREVIEW_ENT = { students: "AccessList", attendance: "Attendance", submissions: "Submission", progress: "Progress", signals: "Signal" };
+const day = (iso) => { try { return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" }); } catch { return ""; } };
+const today = () => day(new Date().toISOString());
+const lastDays = (n) => Array.from({ length: n }, (_, i) => day(new Date(Date.now() - (n - 1 - i) * 86400000).toISOString()));
+
+function useLive(key, enabled) {
+  const [s, setS] = useState({ rows: [], ready: false, denied: false });
+  useEffect(() => {
+    if (!enabled) return;
+    if (import.meta.env.VITE_PREVIEW) {
+      let off = false;
+      const run = async () => { try { const r = await base44.entities[PREVIEW_ENT[key]].list(); if (!off) setS({ rows: Array.isArray(r) ? r : r?.items ?? [], ready: true, denied: false }); } catch { if (!off) setS({ rows: [], ready: true, denied: true }); } };
+      run(); const t = setInterval(run, 1500); return () => { off = true; clearInterval(t); };
+    }
+    return onSnapshot(collection(db, SRC[key]),
+      (snap) => setS({ rows: snap.docs.map((d) => ({ id: d.id, ...d.data() })), ready: true, denied: false }),
+      () => setS({ rows: [], ready: true, denied: true }));
+  }, [key, enabled]);
+  return s;
+}
+
+function Bars({ title, data, empty = "No hay datos todavía", color = "#0E3A6E", fmt = (v) => String(v) }) {
+  const max = Math.max(0, ...data.map((d) => d.v));
+  const W = 320, H = 130, bw = data.length ? Math.min(34, (W - 10) / data.length - 6) : 0;
+  return (
+    <section className="rounded-3xl border border-brand-line bg-white p-5" data-testid={"chart-" + title}>
+      <h2 className="font-display text-lg text-brand-cream">{title}</h2>
+      {!data.length || max === 0 ? <p className="mt-6 text-sm text-brand-muted" data-testid="chart-empty">{empty}</p> : (
+        <svg viewBox={`0 0 ${W} ${H + 36}`} className="mt-3 w-full" role="img" aria-label={title}>
+          {data.map((d, i) => { const h = Math.round((d.v / max) * H), x = 8 + i * ((W - 10) / data.length) + 3; return (
+            <g key={d.k + i}><rect x={x} y={H - h + 14} width={bw} height={h} rx="4" fill={color} /><text x={x + bw / 2} y={H + 10} textAnchor="middle" fontSize="10" fill="#111">{fmt(d.v)}</text><text x={x + bw / 2} y={H + 26} textAnchor="middle" fontSize="9" fill="#6B6B60">{String(d.k).slice(-5)}</text></g>); })}
+        </svg>)}
+    </section>
+  );
+}
+const Kpi = ({ label, value, note }) => (
+  <div className="rounded-3xl border border-brand-line bg-white p-5" data-testid={"kpi-" + label}><p className="text-xs text-brand-muted">{label}</p><p className="mt-2 font-display text-3xl text-brand-cream">{value}</p>{note && <p className="mt-1 text-[11px] text-brand-muted">{note}</p>}</div>
+);
+
+function Dash() {
+  const { user, isLoadingAuth } = useAuth();
+  const ok = user?.role === "admin";
+  const st = useLive("students", ok), at = useLive("attendance", ok), sb = useLive("submissions", ok), pr = useLive("progress", ok), sg = useLive("signals", ok);
+  const [now, setNow] = useState(new Date());
+  useEffect(() => { const t = setInterval(() => setNow(new Date()), 5000); return () => clearInterval(t); }, []);
+  const m = useMemo(() => {
+    const T = today();
+    const byLevel = Object.entries(st.rows.reduce((o, r) => { const k = r.level || "Sin nivel"; o[k] = (o[k] || 0) + 1; return o; }, {})).map(([k, v]) => ({ k, v }));
+    const attToday = at.rows.filter((r) => r.date === T);
+    const presentToday = attToday.filter((r) => r.status === "present" || r.status === "late").length;
+    const days7 = lastDays(7);
+    const att7 = days7.map((k) => ({ k, v: at.rows.filter((r) => r.date === k && (r.status === "present" || r.status === "late")).length }));
+    const days14 = lastDays(14);
+    const sub14 = days14.map((k) => ({ k, v: sb.rows.filter((r) => day(r.created_date) === k).length }));
+    const graded = sb.rows.filter((r) => r.max_score);
+    const sc = graded.reduce((a, r) => a + (r.score || 0), 0), mx = graded.reduce((a, r) => a + r.max_score, 0);
+    const act = (r) => r.updated_date || r.created_date;
+    const recent = new Set([...pr.rows, ...sb.rows, ...sg.rows].filter((r) => act(r) && now - new Date(act(r)) < 15 * 60000).map((r) => (r.student_email || r.created_by_id || "").toLowerCase()).filter(Boolean));
+    const inter = [...pr.rows, ...sb.rows, ...sg.rows].filter((r) => day(act(r)) === T).length;
+    const bySession = Object.entries(pr.rows.reduce((o, r) => { const k = r.session_slug || "?"; (o[k] = o[k] || []).push((r.completed_sections || []).length); return o; }, {})).map(([k, a]) => ({ k, v: Math.round((a.reduce((x, y) => x + y, 0) / a.length) * 10) / 10 }));
+    return { byLevel, attToday: attToday.length, presentToday, att7, sub14, score: mx ? Math.round((sc / mx) * 100) : null, nScored: graded.length, active: recent.size, inter, bySession };
+  }, [st.rows, at.rows, sb.rows, pr.rows, sg.rows, now]);
+
+  if (isLoadingAuth) return <div className="py-16 text-center text-sm text-brand-muted">Cargando…</div>;
+  if (!ok) return <div className="mx-auto max-w-md rounded-2xl border border-brand-line bg-brand-surface p-8 text-center"><h1 className="font-display text-2xl text-brand-cream">Acceso reservado</h1><p className="mt-2 text-sm text-brand-muted">Solo el profesor puede ver el dashboard.</p><Link to="/dashboard" className="mt-5 inline-block text-sm text-[#0E3A6E] underline">Volver</Link></div>;
+  const ready = [st, at, sb, pr, sg].every((x) => x.ready), denied = [st, at, sb, pr, sg].filter((x) => x.denied).length;
+  const none = (v) => (ready ? v : "…");
+  return (
+    <div className="space-y-5" data-testid="teacher-dashboard">
+      <div className="flex items-center justify-between gap-3"><h1 className="font-display text-3xl text-brand-cream">Dashboard</h1><p className="text-xs text-brand-muted" data-testid="dash-live"><span className="me-1 inline-block h-2 w-2 rounded-full bg-[#1A5FA0]" />En vivo · {now.toLocaleTimeString("es", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", second: "2-digit" })}</p></div>
+      {denied > 0 && <p className="rounded-2xl border border-brand-line bg-white p-3 text-sm text-brand-muted" data-testid="dash-denied">{denied} de 5 fuentes no se pudieron leer (permisos). Esos datos aparecen como "No hay datos todavía".</p>}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Kpi label="Estudiantes" value={none(String(st.rows.length))} />
+        <Kpi label="Activos ahora" value={none(String(m.active))} note="Actividad en los últimos 15 min" />
+        <Kpi label="Interacciones hoy" value={none(String(m.inter))} note="Envíos, progreso y señales" />
+        <Kpi label="Asistencia hoy" value={ready ? (m.attToday ? `${m.presentToday} / ${m.attToday}` : "Sin datos") : "…"} />
+      </div>
+      <Kpi label="Nota media" value={ready ? (m.score == null ? "Sin datos" : m.score + "%") : "…"} note={m.score == null ? null : `${m.nScored} envíos con nota`} />
+      <div className="grid gap-4 md:grid-cols-2">
+        <Bars title="Estudiantes por nivel" data={m.byLevel} />
+        <Bars title="Asistencia, últimos 7 días" data={m.att7} color="#1A5FA0" />
+        <Bars title="Envíos por día, últimos 14 días" data={m.sub14} />
+        <Bars title="Progreso medio por sesión (secciones completadas)" data={m.bySession} color="#1A5FA0" />
+      </div>
+      <p className="text-[11px] text-brand-muted">Solo datos reales de Firestore. No se escribe nada desde esta página.</p>
+    </div>
+  );
+}

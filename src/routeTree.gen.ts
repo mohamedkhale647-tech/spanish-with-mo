@@ -29,6 +29,7 @@ import { Route as SitePlacementV71RouteImport } from './routes/_site/placement-v
 import { Route as SiteSignupRouteImport } from './routes/_site/signup'
 import { Route as AuthedGrupoGRouteImport } from './routes/_authed/grupo.$g'
 import { Route as AuthedTeacherIndexRouteImport } from './routes/_authed/teacher/index'
+import { Route as AuthedTeacherDashboardRouteImport } from './routes/_authed/teacher/dashboard'
 import { Route as AuthedTeacherEditSessionsRouteImport } from './routes/_authed/teacher/edit-sessions'
 import { Route as AuthedTeacherGroupsRouteImport } from './routes/_authed/teacher/groups'
 import { Route as AuthedTeacherJobsRouteImport } from './routes/_authed/teacher/jobs'
@@ -148,6 +149,11 @@ const AuthedGrupoGRoute = AuthedGrupoGRouteImport.update({
 const AuthedTeacherIndexRoute = AuthedTeacherIndexRouteImport.update({
   id: '/teacher/',
   path: '/teacher/',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedTeacherDashboardRoute = AuthedTeacherDashboardRouteImport.update({
+  id: '/teacher/dashboard',
+  path: '/teacher/dashboard',
   getParentRoute: () => AuthedRoute,
 } as any)
 const AuthedTeacherEditSessionsRoute =
@@ -284,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/placement-v71': typeof SitePlacementV71Route
   '/signup': typeof SiteSignupRoute
   '/grupo/$g': typeof AuthedGrupoGRoute
+  '/teacher/dashboard': typeof AuthedTeacherDashboardRoute
   '/teacher/edit-sessions': typeof AuthedTeacherEditSessionsRoute
   '/teacher/groups': typeof AuthedTeacherGroupsRoute
   '/teacher/jobs': typeof AuthedTeacherJobsRoute
@@ -326,6 +333,7 @@ export interface FileRoutesByTo {
   '/placement-v71': typeof SitePlacementV71Route
   '/signup': typeof SiteSignupRoute
   '/grupo/$g': typeof AuthedGrupoGRoute
+  '/teacher/dashboard': typeof AuthedTeacherDashboardRoute
   '/teacher/edit-sessions': typeof AuthedTeacherEditSessionsRoute
   '/teacher/groups': typeof AuthedTeacherGroupsRoute
   '/teacher/jobs': typeof AuthedTeacherJobsRoute
@@ -371,6 +379,7 @@ export interface FileRoutesById {
   '/_site/signup': typeof SiteSignupRoute
   '/_site/': typeof SiteIndexRoute
   '/_authed/grupo/$g': typeof AuthedGrupoGRoute
+  '/_authed/teacher/dashboard': typeof AuthedTeacherDashboardRoute
   '/_authed/teacher/edit-sessions': typeof AuthedTeacherEditSessionsRoute
   '/_authed/teacher/groups': typeof AuthedTeacherGroupsRoute
   '/_authed/teacher/jobs': typeof AuthedTeacherJobsRoute
@@ -415,6 +424,7 @@ export interface FileRouteTypes {
     | '/placement-v71'
     | '/signup'
     | '/grupo/$g'
+    | '/teacher/dashboard'
     | '/teacher/edit-sessions'
     | '/teacher/groups'
     | '/teacher/jobs'
@@ -457,6 +467,7 @@ export interface FileRouteTypes {
     | '/placement-v71'
     | '/signup'
     | '/grupo/$g'
+    | '/teacher/dashboard'
     | '/teacher/edit-sessions'
     | '/teacher/groups'
     | '/teacher/jobs'
@@ -501,6 +512,7 @@ export interface FileRouteTypes {
     | '/_site/signup'
     | '/_site/'
     | '/_authed/grupo/$g'
+    | '/_authed/teacher/dashboard'
     | '/_authed/teacher/edit-sessions'
     | '/_authed/teacher/groups'
     | '/_authed/teacher/jobs'
@@ -674,6 +686,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedTeacherIndexRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/_authed/teacher/dashboard': {
+      id: '/_authed/teacher/dashboard'
+      path: '/teacher/dashboard'
+      fullPath: '/teacher/dashboard'
+      preLoaderRoute: typeof AuthedTeacherDashboardRouteImport
+      parentRoute: typeof AuthedRoute
+    }
     '/_authed/teacher/edit-sessions': {
       id: '/_authed/teacher/edit-sessions'
       path: '/teacher/edit-sessions'
@@ -841,6 +860,7 @@ interface AuthedRouteChildren {
   AuthedSessionsRoute: typeof AuthedSessionsRoute
   AuthedTasksRoute: typeof AuthedTasksRoute
   AuthedGrupoGRoute: typeof AuthedGrupoGRoute
+  AuthedTeacherDashboardRoute: typeof AuthedTeacherDashboardRoute
   AuthedTeacherEditSessionsRoute: typeof AuthedTeacherEditSessionsRoute
   AuthedTeacherGroupsRoute: typeof AuthedTeacherGroupsRoute
   AuthedTeacherJobsRoute: typeof AuthedTeacherJobsRoute
@@ -872,6 +892,7 @@ const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedSessionsRoute: AuthedSessionsRoute,
   AuthedTasksRoute: AuthedTasksRoute,
   AuthedGrupoGRoute: AuthedGrupoGRoute,
+  AuthedTeacherDashboardRoute: AuthedTeacherDashboardRoute,
   AuthedTeacherEditSessionsRoute: AuthedTeacherEditSessionsRoute,
   AuthedTeacherGroupsRoute: AuthedTeacherGroupsRoute,
   AuthedTeacherJobsRoute: AuthedTeacherJobsRoute,

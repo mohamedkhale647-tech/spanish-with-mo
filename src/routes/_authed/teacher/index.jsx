@@ -237,6 +237,12 @@ function TeacherPanel() {
             <Search className="h-4 w-4" /> Perfiles
           </Link>
           <Link
+            to="/teacher/dashboard"
+            className="inline-flex items-center gap-2 rounded-full border border-brand-line px-4 py-2.5 text-sm font-medium text-[#0E3A6E]"
+          >
+            Dashboard
+          </Link>
+          <Link
             to="/teacher/review"
             className="inline-flex items-center gap-2 rounded-full border border-brand-line px-4 py-2.5 text-sm font-medium text-[#0E3A6E]"
           >
