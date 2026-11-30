@@ -36,6 +36,9 @@ export default function TodayClass({ group, level }) {
   const isToday = slot.date === today;
   const title = slot.session || slot.title || sessionLabel(slot.date);
   const hhmm = String(slot.time).slice(0, 5);
+  const okU = (x) => /^https:\/\//i.test(x || "");
+  const u2 = slot.zoom_url2; const u1 = okU(slot.zoom_url1) ? slot.zoom_url1 : slot.zoom_url;
+  const two = okU(u1) && okU(u2) && u1 !== u2;
   return (
     <section data-testid="today-card" className={wrap}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -50,6 +53,11 @@ export default function TodayClass({ group, level }) {
       {state === "done" ? <button type="button" disabled data-testid="zoom-btn" className="mt-5 w-full cursor-not-allowed rounded-2xl bg-white/15 px-5 py-3.5 text-sm font-semibold text-white/60">Clase terminada</button>
         : state === "wait" && !/^https:\/\//i.test(slot.zoom_url || "") ? <button type="button" disabled data-testid="zoom-btn" className="mt-5 w-full cursor-not-allowed rounded-2xl bg-gray-400/40 px-5 py-3.5 text-sm font-semibold text-white/70">Empieza a las {hhmm}</button>
         : !/^https:\/\//i.test(slot.zoom_url || "") ? <button type="button" disabled data-testid="zoom-btn" className="mt-5 w-full cursor-not-allowed rounded-2xl bg-gray-400/40 px-5 py-3.5 text-sm font-semibold text-white/80">Link pendiente</button>
+        : two ? <div className="mt-5 flex flex-col gap-3">
+            <a data-testid="zoom-btn" href={u1} target="_blank" rel="noreferrer" className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C9A227] px-5 py-3.5 text-sm font-semibold text-[#0F2A44]">Entrar a Zoom - Parte 1 <ExternalLink className="h-4 w-4" /></a>
+            <a data-testid="zoom-btn-2" href={u2} target="_blank" rel="noreferrer" className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C9A227] px-5 py-3.5 text-sm font-semibold text-[#0F2A44]">Entrar a Zoom - Parte 2 <ExternalLink className="h-4 w-4" /></a>
+            <p className="text-center text-xs text-white/70">Si la Parte 1 se corta, entra a la Parte 2.</p>
+          </div>
         : <a data-testid="zoom-btn" href={slot.zoom_url} target="_blank" rel="noreferrer" className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#C9A227] px-5 py-3.5 text-sm font-semibold text-[#0F2A44]">Entrar a Zoom - Grupo {groupLetter(slot.group)} <ExternalLink className="h-4 w-4" /></a>}
       {isToday && state !== "done" && (abs
         ? <p data-testid="absent-badge" className="mt-3 rounded-2xl bg-white/15 px-4 py-3 text-center text-sm font-semibold text-white">Ausente (con justificación)</p>

@@ -58,10 +58,28 @@ function TeacherPanel() {
     }
   };
   const zNotify = async (title, link) => { let n = 0; for (const m of zTicked) { await base44.entities.Notification.create({ user_email: m.id, title, body: "Toca para entrar a Zoom", link, kind: "zoom", is_read: false }); n++; } return n; };
-  const okUrl = (u) => /^https:\/\//i.test(String(u || "").trim());
+  const normUrl = (u) => { let x = String(u || "").replace(/\s+/g, ""); if (!x) return ""; if (/^http:\/\//i.test(x)) x = "https://" + x.slice(7); else if (!/^https:\/\//i.test(x) && /^[a-z0-9-]+(\.[a-z0-9-]+)+\//i.test(x)) x = "https://" + x; return x; };
+  const okUrl = (u) => /^https:\/\//i.test(normUrl(u));
+  const [zStatus, setZStatus] = useState("");
+  const saveLinksNow = async () => {
+    const u1 = normUrl(zf.url1), u2 = normUrl(zf.url2);
+    if (!okUrl(u1) || (u2 && !okUrl(u2))) { toast.error("Los enlaces deben ser https:// (revisa Link 1 y Link 2)."); setZStatus("NO guardado: enlace inválido."); return; }
+    setZf({ ...zf, url1: u1, url2: u2 }); const local = saveFixedLinks(u1, u2);
+    const slot = zMine[0];
+    if (!slot) { setZStatus((local ? "Guardado solo en este navegador" : "NO guardado") + ": no hay clase de hoy para este grupo todavía. Se guardan en el sitio cuando pulses Empezar Clase Ahora."); toast.message("Guardado en este navegador. Falta Empezar Clase para guardarlo en el sitio."); return; }
+    try {
+      await base44.entities.ClassSlot.update(slot.id, { zoom_url1: u1, zoom_url2: u2, zoom_url: slot.current === 2 && u2 ? u2 : u1 });
+      const r = await base44.entities.ClassSlot.list(); const back = (Array.isArray(r) ? r : r?.items ?? []).find((x) => x.id === slot.id);
+      const ok1 = back && back.zoom_url1 === u1, ok2 = !u2 || (back && back.zoom_url2 === u2);
+      setZStatus(ok1 && ok2 ? "Guardado y verificado en el sitio: Link 1 " + (u2 ? "y Link 2 " : "") + "(" + zGL + " Grupo " + zG + ")." : "NO se pudo verificar el guardado. Vuelve a intentar.");
+      if (ok1 && ok2) toast.success("Links guardados y verificados."); else toast.error("No se pudo verificar el guardado.");
+      loadZ();
+    } catch (e) { setZStatus("NO guardado en el sitio: " + String(e?.message || "error").slice(0, 80)); toast.error("No se pudo guardar en el sitio (solo el propietario)."); }
+  };
   const startClass = async (ev) => {
     ev.preventDefault();
-    if (!okUrl(zf.url1) || (zf.url2.trim() && !okUrl(zf.url2))) { toast.error("Los enlaces deben empezar con https://"); return; }
+    if (!okUrl(zf.url1) || (zf.url2.trim() && !okUrl(zf.url2))) { toast.error("Los enlaces deben ser https:// (revisa Link 1 y Link 2)."); return; }
+    zf.url1 = normUrl(zf.url1); zf.url2 = normUrl(zf.url2); saveFixedLinks(zf.url1, zf.url2);
     try {
       const cur0 = zMine[0]; const keepStart = cur0 && cur0.status === "live" && cur0.date === cairoToday() && Number(cur0.startedAt) > 0;
       await zWrite({ zoom_url1: zf.url1.trim(), zoom_url2: zf.url2.trim(), zoom_url: zf.url1.trim(), current: 1, status: "live", active: true, time: cairoNow(), startedAt: keepStart ? Number(cur0.startedAt) : Date.now() });
@@ -70,7 +88,7 @@ function TeacherPanel() {
     } catch { toast.error("No se pudo guardar (solo el propietario)."); }
   };
   const nextLink = async () => {
-    const cur = zMine[0]; const u2 = (cur?.zoom_url2 || zf.url2 || "").trim();
+    const cur = zMine[0]; const u2 = normUrl(cur?.zoom_url2 || zf.url2 || "");
     if (!cur || cur.status !== "live" || !okUrl(u2)) { toast.error("Empieza la clase con el Link 2 puesto primero."); return; }
     try {
       await zWrite({ zoom_url2: u2, zoom_url: u2, current: 2, status: "live", active: true });
@@ -415,7 +433,9 @@ function TeacherPanel() {
             <p className="mt-3 text-xs font-medium text-brand-cream">Avisar en la campana a ({zTicked.length} de {zMembers.length}):</p>
             {gList === null ? <p className="mt-1 text-xs text-brand-muted">No se puede leer la lista (reglas v14.4 sin publicar).</p> : zMembers.length === 0 ? <p className="mt-1 text-xs text-brand-muted">Nadie en este grupo todavía (usa Permitir Gmail).</p> : <ul className="mt-1 space-y-1" data-testid="zoom-members">{zMembers.map((m) => <li key={m.id}><label className="flex items-center gap-2 text-xs text-brand-cream"><input type="checkbox" checked={!off[m.id]} onChange={(e) => setOff({ ...off, [m.id]: !e.target.checked })} /> {m.name || "—"} · {m.id}</label></li>)}</ul>}
             {zMine[0] && <div className="mt-3"><LiveClock slot={zMine[0]} label={"Grupo " + zG} /></div>}
-            <button type="button" data-testid="zoom-save-links" onClick={() => { if (!okUrl(zf.url1) || (zf.url2.trim() && !okUrl(zf.url2))) { toast.error("Los enlaces deben empezar con https://"); return; } saveFixedLinks(zf.url1, zf.url2); toast.success("Links fijos guardados para todos los grupos (este navegador)."); }} className="mt-3 w-full rounded-full border border-brand-line px-4 py-2 text-xs font-medium text-brand-cream">Guardar Link 1 y Link 2 como fijos</button>
+            <button type="button" data-testid="zoom-save-links" onClick={saveLinksNow} className="mt-3 w-full rounded-full border border-brand-line px-4 py-2 text-xs font-medium text-brand-cream">Guardar Link 1 y Link 2 (en el sitio)</button>
+            {zStatus && <p className="mt-2 text-xs font-semibold text-brand-cream" data-testid="zoom-save-status">{zStatus}</p>}
+            <p className="mt-2 rounded-xl bg-amber-50 p-2 text-xs text-[#172B42]" data-testid="zoom-leave-hint">Al salir de Zoom usa «Leave meeting» (Salir de la reunión) y deja a otra persona como anfitrión. NO uses «End meeting for all» (Finalizar reunión para todos): cierra la reunión y el enlace deja de servir.</p>
             <button type="submit" data-testid="zoom-start" className="mt-3 w-full rounded-full bg-[#0E3A6E] px-4 py-2.5 text-xs font-medium text-white">Empezar Clase Ahora</button>
             <button type="button" data-testid="zoom-next" onClick={nextLink} className="mt-2 w-full rounded-full border border-brand-line px-4 py-2.5 text-xs font-medium text-brand-cream">Link 1 terminó, mandar Link 2</button>
             <button type="button" data-testid="zoom-end" onClick={endClass} className="mt-2 w-full rounded-full border border-brand-line px-4 py-2.5 text-xs font-medium text-brand-muted">Terminar clase</button>

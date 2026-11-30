@@ -5,6 +5,10 @@ import S04Tasks from "@/components/S04Tasks";
 import LocalBoard from "@/components/LocalBoard";
 import { useAuth } from "@/lib/AuthContext";
 import { myAbsence } from "@/lib/absence";
+import { S04_SECTIONS } from "@/content/session04";
+import VideoExcerpt from "@/components/VideoExcerpt";
+import Recorder from "@/components/s04/Recorder";
+import { saveWork } from "@/lib/server-fns";
 
 // Sesión 04 as an interactive Student Book. ALL text comes from Mo's pasted HTML (s04-student-material.html), split by his own <hr> sections and re-arranged into 9 steps by his mapping (20:07 message).
 // No answer keys, no teacher guide content here. Teacher Guide = separate route /teacher/guia/4 (role + Firestore rule).
@@ -38,7 +42,7 @@ export const breakItems = (h) => {
   return x.replace(/(<\/b>|[.?!:…])\s+(?=\d{1,2}\.\s)/g, "$1<br/>").replace(/(Preguntas)\s+(?=1\.\s)/g, "$1<br/>");
 };
 const H = ({ h, className = "" }) => <div className={className} dangerouslySetInnerHTML={{ __html: breakItems(h) }} />;
-const panel = "border-t border-[#EBCB94] pt-6 pb-2";
+const panel = "rounded-2xl border border-[#E6E1D6] bg-white px-4 py-6 mb-7 shadow-sm";
 const lbl = "text-[11px] font-semibold uppercase tracking-[0.18em]";
 
 function Chips({ p }) {
@@ -107,6 +111,43 @@ function Listening({ h, p }) {
     </div>);
 }
 
+
+
+function PagedOpen({ b, v, setV }) {
+  const [i, setI] = useState(0); const n = b.prompts.length;
+  if (n === 1) return <label className="block"><span className="text-[16px] font-medium" style={{ color: C.text }}>{b.prompts[0]}</span><textarea rows={3} value={v[0] || ""} onChange={(e) => setV({ ...v, 0: e.target.value })} className="mt-1 w-full rounded-xl border bg-white p-3 text-[16px]" style={{ borderColor: "#D9D4C8" }} /></label>;
+  return (<div data-testid="paged-q" className="rounded-2xl border bg-white p-4" style={{ borderColor: "#E3DED2" }}>
+    <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: C.blue }}>{i + 1} de {n}</p>
+    <label className="mt-2 block"><span className="text-[17px] font-medium leading-snug" style={{ color: C.text }}>{b.prompts[i]}</span><textarea rows={4} value={v[i] || ""} onChange={(e) => setV({ ...v, [i]: e.target.value })} className="mt-2 w-full rounded-xl border bg-white p-3 text-[16px]" style={{ borderColor: "#D9D4C8" }} /></label>
+    <div className="mt-3 flex items-center justify-between gap-3">
+      <button type="button" aria-label="Pregunta anterior" data-testid="q-prev" disabled={i === 0} onClick={() => setI(i - 1)} className="min-h-11 flex-1 rounded-xl border-2 px-3 text-base font-bold disabled:opacity-30" style={{ borderColor: C.navy, color: C.navy }}>←</button>
+      <span className="flex gap-1" aria-hidden="true">{b.prompts.map((_, k) => <span key={k} className="h-2 w-2 rounded-full" style={{ background: k === i ? C.navy : "#D9D4C8" }} />)}</span>
+      <button type="button" aria-label="Pregunta siguiente" data-testid="q-next" disabled={i === n - 1} onClick={() => setI(i + 1)} className="min-h-11 flex-1 rounded-xl px-3 text-base font-bold text-white disabled:opacity-30" style={{ background: C.navy }}>→</button>
+    </div>
+  </div>);
+}
+function OralRecorder({ sec }) {
+  const [sent, setSent] = useState(false);
+  return <Recorder minSec={120} maxSec={180} sent={sent} onSend={async (uri, secs) => { await saveWork({ data: { sessionSlug: "b11-04", sectionKey: sec, activityId: "s4n_oral_audio", kind: "audio", prompt: "Producción oral", response: "Grabación de " + secs + " s", audioUri: uri } }); setSent(true); }} />;
+}
+function NewBlock({ b }) {
+  const { user } = useAuth();
+  const draftKey = "swm_s04_answer_" + (user?.id || "anon") + "_" + (b.id || (b.prompts || []).join("|"));
+  const [v, setValue] = useState(() => { try { return JSON.parse(localStorage.getItem(draftKey)) || {}; } catch { return {}; } });
+  const setV = (next) => { setValue(next); try { localStorage.setItem(draftKey, JSON.stringify(next)); } catch { /* Keep the editable draft in memory if browser storage is unavailable. */ } };
+  if (b.type === "p") return <p className="text-[17px] leading-[1.75]" style={{ color: C.text }}>{b.text}</p>;
+  if (b.type === "note") return <p className="rounded-xl border-l-4 p-3 text-[15px] font-semibold" style={{ background: "#FFF4E0", borderColor: C.amber, color: C.text }}>{b.text}</p>;
+  if (b.type === "list") return <ul className="list-disc space-y-1 ps-5 text-[16px]" style={{ color: C.text }}>{b.items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
+  if (b.type === "open") return <div><PagedOpen b={b} v={v} setV={setV} /><div className="mt-3 flex items-center justify-between gap-3"><span className="text-xs text-slate-500">Borrador en este navegador</span><button type="button" className="rounded-lg border px-3 py-2 text-sm text-[#173B63]" onClick={() => setV({})}>Borrar mis respuestas</button></div></div>;
+  if (b.type === "pending") return <p className="rounded-xl border border-dashed p-4 text-sm" style={{ borderColor: C.muted, color: C.muted }} data-testid="audio-pending">{b.text}</p>;
+  if (b.type === "video") return <div data-testid="video-card"><p className="mb-2 text-sm" style={{ color: C.muted }}><b style={{ color: C.navy }}>{b.title}</b> · {b.source} · EN CLASE</p><VideoExcerpt initialId={b.yt} teacher={user?.role === "admin"} /><a className="mt-1 inline-block text-xs underline" style={{ color: C.navy }} href={b.url} target="_blank" rel="noreferrer">Ver en YouTube</a></div>;
+  if (b.type === "link") return <a href={b.url} target="_blank" rel="noreferrer" className="block rounded-2xl border bg-white p-4" style={{ borderColor: "#E3DED2" }} data-testid="video-card"><b style={{ color: C.navy }}>{b.title}</b><br /><span className="text-sm" style={{ color: C.muted }}>{b.source} · {b.text}</span><br /><span className="text-sm font-semibold" style={{ color: C.navy }}>Ver →</span></a>;
+  return null;
+}
+function NewSection({ k }) {
+  const sec = S04_SECTIONS[k - 1];
+  return <>{sec.screens.map((sc, i) => <div key={i} className={panel}><p className={lbl + " !mt-0"} style={{ color: C.blue }}>{sc.title}</p><div className="mt-2 space-y-3">{sc.blocks.map((b, j) => <div key={j}><NewBlock b={b} />{b.type === "p" && /^Graba un audio/i.test(b.text) && <div className="mt-3" data-testid="oral-recorder"><OralRecorder sec={sec.key} /></div>}</div>)}</div></div>)}</>;
+}
 export default function S04Book({ S }) {
   const { user } = useAuth();
   const [absent, setAbsent] = useState(false);
@@ -127,29 +168,19 @@ export default function S04Book({ S }) {
   const next = () => { setDone((d) => (d.includes(step) ? d : [...d, step])); go(step + 1); };
   const [seg0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12] = segs;
   // s3 = vocabulary [h3, chips, naturales, practica]; s4 = grammar [h3, A, B, C, D]; s6 = expresiones [h3, 4 blocks, mini reto]
-  const bodies = {
-    1: <><div className={panel}>{seg0.map((h, i) => <H key={i} h={h} />)}</div><div className={panel}>{s1.map((h, i) => <H key={i} h={h} />)}</div></>,
-    2: <div className={panel}><H h={s3[0]} /><Chips p={s3[1]} /><H h={s3[2]} /></div>,
-    3: <><div className={panel}>{s2.map((h, i) => <H key={i} h={h} />)}</div><div className={panel}>{s5.map((h, i) => <H key={i} h={h} />)}</div></>,
-    4: <><div className="px-1"><H h={s4[0]} /><p className="text-sm font-semibold" style={{ color: C.muted }}>Descubre la regla: 1 situación · 2 ejemplos · 3 qué notas · 4 tu intento · 5 se revela la regla</p></div><Discover ps={[s4[1], s4[2]]} /><div className={panel} data-testid="expresiones">{s6.slice(0, -1).map((h, i) => <H key={i} h={h} />)}</div></>,
-    5: <><Listening h={s9[0]} p={s9[1]} /><div className="space-y-3" data-testid="video-block"><p className={lbl + " mt-4"} style={{ color: C.blue }}>Vídeo · RTVE</p><H h={s10[0]} />{s10.slice(1).map((h, i) => <VideoCard key={i} p={h} n={i + 1} />)}</div></>,
-    6: <><div className={panel}><p className={lbl + " !mt-0"} style={{ color: C.muted }}>Práctica guiada</p>{s3[3] && <H h={s3[3]} />}{s4.slice(3).map((h, i) => <H key={i} h={h} />)}<H h={s6[s6.length - 1]} /></div><div data-testid="my-answers"><p className={lbl + " mb-2"} style={{ color: C.muted }}>Tus respuestas de la sesión (se guardan en tu cuenta)</p><S04Tasks /></div></>,
-    7: <><div className={panel} data-testid="convo"><H h={s7[0]} /><H h={s7[1]} /><div className="mt-4 flex flex-wrap gap-2" aria-label="Etapas">{STAGES.map((x, i) => <span key={x} className="rounded-full px-3 py-1.5 text-sm" style={{ background: C.green, color: C.navy }}>{i + 1}. {x}</span>)}</div><p className="!mt-2 text-xs" style={{ color: C.muted }}>Etapas de la conversación. Las rondas de abajo son el texto de Mo; no hay diálogo para memorizar.</p></div>{s7.slice(2).map((h, i) => <div key={i} className={panel}><H h={h} /></div>)}<div className={panel}>{s8.map((h, i) => <H key={i} h={h} />)}</div><div className={panel}>{s11.map((h, i) => <H key={i} h={h} />)}</div></>,
-    8: <div className={panel}>{s12.slice(0, 2).map((h, i) => <H key={i} h={h} />)}<button type="button" onClick={() => go(6)} className="mt-4 min-h-11 rounded-full border px-5 py-2.5 text-sm font-semibold" style={{ borderColor: C.navy, color: C.navy }}>Escribir mis respuestas (Practica)</button></div>,
-    9: <div className={panel}>{s12.slice(2).map((h, i) => <H key={i} h={h} />)}<button type="button" onClick={() => go(6)} className="mt-4 min-h-11 rounded-full border px-5 py-2.5 text-sm font-semibold" style={{ borderColor: C.navy, color: C.navy }}>Escribir mis respuestas (Practica)</button></div>,
-  };
+  const bodies = Object.fromEntries([1,2,3,4,5,6,7,8,9].map((k) => [k, <NewSection key={k} k={k} />]));
   const body = bodies[step];
   const [printing, setPrinting] = useState(false);
   const downloadPdf = () => { setPrinting(true); const done = () => { setPrinting(false); window.removeEventListener("afterprint", done); }; window.addEventListener("afterprint", done); setTimeout(() => window.print(), 400); };
   const pct = Math.round((done.length / 9) * 100);
   return (
     <div className="s04b" style={{ background: C.bg }} data-testid="s04-book">
-      <style>{CSS}</style>
+      <style>{CSS}</style><style>{`[data-testid=global-search]>div{max-width:680px!important;margin-inline:auto!important}[data-testid=global-search] input{text-align:center}[data-testid=board-open]{position:fixed!important;right:0;top:40%;z-index:40;border-radius:16px 0 0 16px!important;padding:12px 6px!important;writing-mode:vertical-rl;font-size:11px!important;letter-spacing:.08em;box-shadow:0 2px 8px rgba(0,0,0,.25)}.s04b [data-testid=board-open]{margin:0}.s04b{padding-right:30px;overflow-wrap:anywhere;word-break:normal;min-width:0}.s04b [data-testid=section-select]{font-size:12px!important;padding-inline:4px!important;gap:4px!important}.s04b [data-testid=section-select]{white-space:normal!important;line-height:1.15!important;text-align:center}.s04b [data-testid=section-select] span{min-width:0;white-space:normal}.s04b p,.s04b li,.s04b span,.s04b label{max-width:100%;overflow-wrap:anywhere}`}</style>
       <LocalBoard />
       <div ref={top} />
       <header className="mt-2" data-testid="book-header">
         {absent && <p className="!mt-2 inline-block rounded-full px-3 py-1.5 text-sm font-semibold" style={{ background: C.green, color: C.navy }} data-testid="book-absent">Ausente (con justificación)</p>}
-        {isAdmin && <Link to="/teacher/guia/$n" params={{ n: "4" }} className="mt-2 block text-sm underline" style={{ color: "#8A6D12" }} data-testid="guide-link">Guía del profesor (privada) →</Link>}
+        {false && isAdmin && <Link to="/teacher/guia/$n" params={{ n: "4" }} className="mt-2 block text-sm underline" style={{ color: "#8A6D12" }} data-testid="guide-link">Guía del profesor (privada) →</Link>}
       </header>
       <div ref={navRef} className="mt-3" style={{ minHeight: stuck ? navH : undefined }}><nav className="z-30 py-2" style={stuck ? { position: "fixed", top: 0, left: 12, right: 12, background: "#fff", boxShadow: "0 1px 0 #E6E1D6" } : { background: C.bg }} aria-label="Secciones" data-testid="book-nav"><div className="mx-auto max-w-2xl">
         <div className="flex items-center gap-1.5">
@@ -166,12 +197,12 @@ export default function S04Book({ S }) {
         </ul>}
       </div></nav></div>
       <main className="mt-3 space-y-4" data-testid="book-body">{body}</main>
-      {printing && <div className="s04-printarea" data-testid="print-area"><h1>B1.1 — Sesión 04 · Consejos, opiniones y soluciones</h1>{STEPS.map((x, k) => <section key={x}><h2>{"Sección " + (k + 1) + " de 9 · " + x}</h2>{bodies[k + 1]}</section>)}</div>}
+      {printing && <div className="s04-printarea" data-testid="print-area"><h1>B1.1 — Sesión 04 · Decisiones, oportunidades y arrepentimientos</h1>{STEPS.map((x, k) => <section key={x}><h2>{"Sección " + (k + 1) + " de 9 · " + x}</h2>{bodies[k + 1]}</section>)}</div>}
       <footer className="mt-5 flex items-center justify-between gap-3 pb-28">
         <button type="button" disabled={step === 1} onClick={() => go(step - 1)} className="min-h-14 flex-1 rounded-2xl border-2 px-3 py-3 text-base font-bold whitespace-nowrap disabled:opacity-30" style={{ borderColor: C.navy, color: C.navy }} data-testid="prev">← Anterior</button>
         
         {step < 9 ? <button type="button" onClick={next} className="min-h-14 flex-1 rounded-2xl px-3 py-3 text-base font-bold whitespace-nowrap text-white" style={{ background: C.navy }} data-testid="next">Siguiente →</button>
-          : <Link to="/sessions" onClick={() => setDone((d) => (d.includes(9) ? d : [...d, 9]))} className="inline-flex min-h-14 flex-1 items-center justify-center rounded-2xl px-4 py-3 text-center text-lg font-bold text-white" style={{ background: C.navy }} data-testid="finish">Terminar y volver a Sesiones</Link>}
+          : <Link to="/sessions" onClick={() => setDone((d) => (d.includes(9) ? d : [...d, 9]))} className="inline-flex min-h-14 flex-1 items-center justify-center rounded-2xl px-4 py-3 text-center text-lg font-bold" style={{ background: C.navy, color: "#FFFFFF" }} data-testid="finish">Fin</Link>}
       </footer>
     </div>);
 }

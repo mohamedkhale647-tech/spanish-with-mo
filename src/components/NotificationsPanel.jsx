@@ -39,10 +39,11 @@ export default function NotificationsPanel({ items, onChanged, onClose }) {
   const save = (h) => { setHid(h); try { localStorage.setItem(KEY(me), JSON.stringify(h)); } catch { /* ignore */ } };
   const isAdmin = user?.role === "admin"; const raw = String(user?.email || "");
   // Teacher/admin always sees everything (no hide filter). A student sees a notice unless hiddenFor[his email] is true.
-  const shown = isAdmin ? items : items.filter((n) => !hid.includes(n.id) && !(n.hiddenFor && n.hiddenFor[raw] === true));
+  const shown0 = isAdmin ? items : items.filter((n) => !hid.includes(n.id) && !(n.hiddenFor && n.hiddenFor[raw] === true));
+  const shown = (() => { const seen = new Set(); return shown0.filter((n) => { const k = [n.title, n.body, n.link, n.kind].join("|"); if (seen.has(k)) return false; seen.add(k); return true; }); })(); // display only: same notice repeated shows once
   const mark = async (n) => { if (isAdmin) { await base44.entities.Notification.delete(n.id).catch(() => {}); return; } if (!n.is_read) await base44.entities.Notification.update(n.id, { is_read: true }).catch(() => {}); await base44.entities.Notification.hideFor(n.id, raw).catch(() => {}); };
   const hideOne = async (n) => { if (!isAdmin) save([...hid, n.id]); await mark(n); onChanged && onChanged(); };
-  const hideAll = async () => { if (!isAdmin) save([...new Set([...hid, ...shown.map((n) => n.id)])]); await Promise.all(shown.map(mark)); onChanged && onChanged(); toast.success("Avisos borrados (solo en tu cuenta)."); };
+  const hideAll = async () => { if (!isAdmin) save([...new Set([...hid, ...shown0.map((n) => n.id)])]); await Promise.all(shown0.map(mark)); onChanged && onChanged(); toast.success("Avisos borrados (solo en tu cuenta)."); };
   const openOne = async (n) => {
     setOpen(open === n.id ? null : n.id);
     if (!n.is_read) { try { await base44.entities.Notification.update(n.id, { is_read: true }); } catch { /* keep */ } onChanged && onChanged(); }

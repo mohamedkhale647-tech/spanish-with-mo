@@ -1,41 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-
-// Private scratch board for one student. Drawn on this device only: nothing is saved or sent anywhere.
-const COLS = [["#111111", "Negro"], ["#C0392B", "Rojo"], ["#0E3A6E", "Azul"]];
-
+import { useAuth } from "@/lib/AuthContext";
+const COLS = [["#111111", "Negro"], ["#C0392B", "Rojo"], ["#0E3A6E", "Azul"], ["#22804A", "Verde"]];
 export default function LocalBoard() {
-  const [open, setOpen] = useState(false), [col, setCol] = useState(COLS[0][0]);
-  const cv = useRef(null), drawing = useRef(false), last = useRef(null), colRef = useRef(col);
-  colRef.current = col;
-  useEffect(() => {
-    if (!open) return;
-    const c = cv.current; if (!c) return;
-    const fit = () => { const r = c.getBoundingClientRect(); if (c.width !== Math.round(r.width) || c.height !== Math.round(r.height)) { c.width = Math.round(r.width); c.height = Math.round(r.height); } };
-    fit();
-    const prev = document.body.style.overflow; document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
-  }, [open]);
-  const pos = (e) => { const r = cv.current.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  const down = (e) => { drawing.current = true; last.current = pos(e); cv.current.setPointerCapture?.(e.pointerId); };
-  const move = (e) => {
-    if (!drawing.current) return; const x = cv.current.getContext("2d"), p = pos(e), l = last.current;
-    x.strokeStyle = colRef.current; x.lineWidth = 3; x.lineCap = "round"; x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(p[0], p[1]); x.stroke(); last.current = p;
-  };
-  const up = () => { drawing.current = false; };
-  const clear = () => { const c = cv.current; c.getContext("2d").clearRect(0, 0, c.width, c.height); };
-  return (
-    <>
-      <div className="no-print my-4 flex justify-center py-1" style={{ borderColor: "#E1DDCB" }}><button type="button" data-testid="board-open" onClick={() => setOpen(true)} className="rounded-full px-8 py-3 text-base font-extrabold tracking-wide text-white hover:opacity-90" style={{ background: "#0E3A6E" }}>ABRIR PIZARRA</button></div>
-      {open && (
-        <div data-testid="board" className="fixed inset-0 z-[100] flex flex-col bg-white">
-          <div className="flex items-center gap-3 border-b px-3 py-2" style={{ borderColor: "#E1DDCB" }}>
-            {COLS.map(([c, n]) => <button key={c} type="button" aria-label={n} data-testid={"board-color-" + n} onClick={() => setCol(c)} className="h-8 w-8 rounded-full" style={{ background: c, outline: col === c ? "3px solid #0E3A6E" : "none", outlineOffset: 2 }} />)}
-            <button type="button" data-testid="board-clear" onClick={clear} className="ms-auto rounded-full border px-4 py-1.5 text-sm font-semibold" style={{ borderColor: "#0E3A6E", color: "#0E3A6E" }}>Borrar</button>
-            <button type="button" data-testid="board-close" onClick={() => setOpen(false)} className="rounded-full px-4 py-1.5 text-sm font-bold text-white" style={{ background: "#0E3A6E" }}>Cerrar</button>
-          </div>
-          <canvas ref={cv} data-testid="board-canvas" className="min-h-0 flex-1" style={{ touchAction: "none", width: "100%" }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
-        </div>
-      )}
-    </>
-  );
+  const { user } = useAuth();
+  const storageKey = "swm_board_s04_" + (user?.id || "anon");
+  const [open,setOpen]=useState(false),[max,setMax]=useState(false),[col,setCol]=useState(COLS[0][0]),[tool,setTool]=useState("pen"),[status,setStatus]=useState("");
+  const [board,setBoard]=useState(()=>{try{return JSON.parse(localStorage.getItem(storageKey))||{strokes:[],text:""};}catch{return {strokes:[],text:""};}});
+  const [draft,setDraft]=useState(null);const scroll=useRef(null),svg=useRef(null),current=useRef(null);
+  useEffect(()=>{try{localStorage.setItem(storageKey,JSON.stringify(board));setStatus("Guardado en este navegador");}catch{setStatus("No se pudo guardar: el navegador está lleno");}},[board,storageKey]);
+  const pos=e=>{const r=svg.current.getBoundingClientRect();return [(e.clientX-r.left)*1000/r.width,(e.clientY-r.top)*2400/r.height];};
+  const erase=p=>setBoard(b=>({...b,strokes:b.strokes.filter(s=>!s.points.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<24))}));
+  const down=e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);const p=pos(e);if(tool==="erase"){current.current={erase:true};erase(p);}else{current.current={color:col,points:[p]};setDraft({...current.current});}};
+  const move=e=>{if(!current.current)return;const p=pos(e);if(current.current.erase)erase(p);else{current.current.points.push(p);setDraft({...current.current,points:[...current.current.points]});}const r=scroll.current?.getBoundingClientRect();if(r&&e.clientY>r.bottom-55)scroll.current.scrollTop+=10;};
+  const up=()=>{const s=current.current;if(s&&!s.erase)setBoard(b=>({...b,strokes:[...b.strokes,s]}));current.current=null;setDraft(null);};
+  const btn={border:"1px solid #CBD5E1",borderRadius:9,padding:"8px 10px",background:"#fff",color:"#173B63",fontSize:14,fontWeight:600,minHeight:40};
+  return <><div className="no-print my-4 flex justify-center py-1"><button type="button" data-testid="board-open" onClick={()=>setOpen(true)} className="rounded-full px-8 py-3 text-base font-extrabold tracking-wide text-white" style={{background:"#0E3A6E"}}>ABRIR PIZARRA</button></div>{open&&<div role="dialog" aria-label="Pizarra" data-testid="board" style={{position:"fixed",right:0,bottom:0,width:max?"100vw":"70vw",height:max?"100dvh":"85dvh",minWidth:"min(330px,100vw)",zIndex:100,background:"white",boxShadow:"0 0 0 2px #173B63,0 0 30px #0005",display:"flex",flexDirection:"column",borderRadius:max?0:"16px 0 0 0"}}>
+    <header style={{padding:10,borderBottom:"1px solid #ddd",flexShrink:0}}><div className="flex flex-wrap items-center gap-2"><b style={{color:"#173B63"}}>Pizarra</b><button type="button" data-testid="board-max" style={btn} onClick={()=>setMax(!max)}>{max?"↙ Reducir":"↗ Maximizar"}</button><button type="button" data-testid="board-close" style={{...btn,marginLeft:"auto",background:"#173B63",color:"white"}} onClick={()=>{up();setOpen(false);}}>Cerrar</button></div><div className="mt-2 flex flex-wrap items-center gap-2">{COLS.map(([c,n])=><button type="button" aria-label={n} key={c} data-testid={"board-color-"+n} onClick={()=>{setCol(c);setTool("pen");}} style={{width:32,height:32,borderRadius:"50%",background:c,border:col===c&&tool==="pen"?"3px solid #E8A04A":"2px solid white",outline:"1px solid #ccc"}}/>)}<button type="button" data-testid="board-eraser" onClick={()=>setTool("erase")} style={{...btn,background:tool==="erase"?"#FFF0CD":"white"}}>Borrador por trazo</button><button type="button" data-testid="board-clear" style={btn} onClick={()=>setBoard({strokes:[],text:""})}>Borrar todo</button></div><p className="mt-2 text-xs" style={{color:status.startsWith("No")?"#B3261E":"#526578"}} data-testid="board-status">{status}. Pizarra personal, no compartida.</p></header>
+    <div ref={scroll} data-testid="board-scroll" style={{overflowY:"auto",flex:1,minHeight:0,overscrollBehavior:"contain"}}><div style={{padding:12}}><label style={{fontSize:14,color:"#173B63"}}>Copia texto del libro y pégalo aquí<textarea data-testid="board-text" value={board.text} onChange={e=>setBoard(b=>({...b,text:e.target.value}))} placeholder="Pega o escribe texto aquí…" style={{display:"block",width:"100%",minHeight:120,padding:12,marginTop:6,fontSize:18,lineHeight:1.7,border:"1px solid #ddd",borderRadius:8,resize:"vertical"}}/></label><p style={{fontSize:12,color:"#526578",marginTop:8}}>Dibuja debajo. Desplaza dentro de la pizarra para seguir escribiendo.</p></div><svg ref={svg} viewBox="0 0 1000 2400" data-testid="board-canvas" style={{display:"block",width:"100%",touchAction:"none",background:"repeating-linear-gradient(white 0px,white 39px,#eef2f5 40px)"}} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>{[...board.strokes,...(draft?[draft]:[])].map((s,i)=><polyline key={i} points={s.points.map(p=>p.join(",")).join(" ")} stroke={s.color} fill="none" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>)}</svg></div></div>}</>;
 }

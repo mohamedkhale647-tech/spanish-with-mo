@@ -1,5 +1,5 @@
 import { Link, Outlet, useRouterState, useNavigate } from "@tanstack/react-router";
-import { Clapperboard, Search, Globe, BookOpen, CalendarDays, LayoutDashboard, LogOut, Presentation, ListChecks, TrendingUp, Bell, Video, BarChart3 } from "lucide-react";
+import { Home as HomeIcon, Clapperboard, Search, Globe, BookOpen, CalendarDays, LayoutDashboard, LogOut, Presentation, ListChecks, TrendingUp, Bell, Video, BarChart3 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link as RLink } from "@tanstack/react-router";
 import { base44 } from "@/api/base44Client";
@@ -65,8 +65,9 @@ export default function AppShell() {
   const live = !!zoomUrl;
 
   const links = [
+    ...(isAdmin ? [{ to: "/teacher/dashboard", label: "Home", icon: HomeIcon, home: true }] : []),
     { to: "/dashboard", label: "Resumen", icon: LayoutDashboard },
-    ...(isAdmin ? [{ to: "/teacher/dashboard", label: "Dashboard", icon: BarChart3 }] : []),
+    
     { to: "/sessions", label: "Sesiones", icon: BookOpen },
     { to: "/cinema", label: "Cine", icon: Clapperboard },
     { to: "/calendar", label: "Calendario", icon: CalendarDays },
@@ -130,9 +131,9 @@ export default function AppShell() {
             </div>
           </div>
           <nav className="mt-5 flex flex-col gap-1">
-            {links.map(({ to, label, icon: Icon, badge, badgeTone }) => (
-              <Link key={to} to={to} className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] transition-colors ${active(to) ? "bg-white/15 text-white" : "text-white/70 hover:bg-white/10 hover:text-white"}`}>
-                <Icon className="h-3.5 w-3.5" />
+            {links.map(({ to, label, icon: Icon, badge, badgeTone, home }) => (
+              <Link key={to + label} to={to} data-testid={label === "Home" ? "nav-home" : undefined} className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] transition-colors ${active(to) ? "bg-white/15 text-white" : "text-white/70 hover:bg-white/10 hover:text-white"}`}>
+                <Icon className={"h-4 w-4 " + (home ? "text-[#F5A623]" : "")} />
                 <span className="flex-1">{label}</span>
                 {badge ? <span className={badgeTone === "live" ? "text-[10px] font-semibold tracking-wider text-[#FFB4A8]" : "flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C9A227] px-1.5 text-[11px] font-semibold text-[#0F2A44]"}>{badge}</span> : null}
               </Link>
@@ -145,7 +146,7 @@ export default function AppShell() {
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-line bg-white/95 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-md items-stretch justify-between px-2 py-1.5">
-          {links.filter((l) => ["/dashboard", "/session/b11-03", "/tasks", "/progress"].includes(l.to) || (isAdmin && l.to === "/teacher")).map(({ to, label, icon: Icon, badge }) => (
+          {links.filter((l) => ["/dashboard", "/session/b11-03", "/tasks", "/progress"].includes(l.to) || (isAdmin && (l.to === "/teacher" || l.home))).map(({ to, label, icon: Icon, badge }) => (
             <Link key={to} to={to} className={`relative flex flex-1 flex-col items-center gap-1 rounded-lg py-2 text-[10px] ${active(to) ? "text-[#0E3A6E] font-semibold" : "text-[#0E3A6E] hover:text-[#1A5FA0]"}`}>
               <Icon className="h-5 w-5" />
               {label}

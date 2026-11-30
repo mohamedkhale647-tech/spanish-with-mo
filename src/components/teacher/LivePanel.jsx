@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Radio, Play } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { notifyStudents } from "@/lib/server-fns";
+import { slotZoomLink, NO_LINK_MSG } from "@/lib/zoomLink";
 import LiveClock, { useLiveSlots } from "@/components/LiveClock";
 import Attendance from "@/components/teacher/Attendance";
 import { BOXES } from "@/lib/skills";
@@ -23,7 +24,8 @@ export default function LivePanel() {
   const start = async () => {
     setMsg("");
     try {
-      const n = await notifyStudents({ data: { level, title: "La clase empezó: entra a Zoom ahora", byGroup: true, kind: "session" } });
+      const zl = await slotZoomLink(level); if (!zl) { setMsg(NO_LINK_MSG); return; }
+      const n = await notifyStudents({ data: { level, title: "La clase empezó: entra a Zoom ahora", link: zl, byGroup: true, kind: "session" } });
       setMsg(`Aviso enviado a ${n.sent} estudiante(s) de ${level}.`);
     } catch { setMsg("No se pudo enviar (reglas o conexión)."); }
   };

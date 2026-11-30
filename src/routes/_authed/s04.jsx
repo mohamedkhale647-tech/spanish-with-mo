@@ -10,7 +10,7 @@ import { S04, S04_SECTIONS, S04_BLOCK_IDS } from "@/content/session04";
 // ARCHIVED (disabled): old 31-screen Session 04. Kept in code until Mo confirms the new Sesión 03 page works. Nothing links here.
 export const Route = createFileRoute("/_authed/s04")({
   ssr: false,
-  beforeLoad: () => { throw redirect({ to: "/sessions" }); },
+  beforeLoad: () => { if (!import.meta.env.VITE_PREVIEW) throw redirect({ to: "/sessions" }); },
   head: () => ({ meta: [{ title: "B1.1 Sesión 04 · Spanish with Mo" }] }),
   component: Page,
 });

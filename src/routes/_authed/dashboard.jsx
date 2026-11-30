@@ -27,6 +27,17 @@ export const Route = createFileRoute("/_authed/dashboard")({
 function greeting() { const h = new Date().getHours(); return h < 12 ? "Buenos días" : h < 20 ? "Buenas tardes" : "Buenas noches"; }
 const card = "rounded-3xl border border-brand-line bg-white p-5 sm:p-6";
 
+function OwnerLinks() {
+  const [slots, setSlots] = useState([]);
+  useEffect(() => { const load = () => base44.entities.ClassSlot.list().then((r) => setSlots(Array.isArray(r) ? r : r?.items ?? [])).catch(() => {}); load(); const t = setInterval(load, 15000); return () => clearInterval(t); }, []);
+  const d = new Date(); const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const cur = slots.filter((x) => x.date === today && x.active !== false).sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0))[0];
+  const ok = (x) => /^https:\/\//i.test(x || "");
+  const l1 = ok(cur?.zoom_url1) ? cur.zoom_url1 : ok(cur?.zoom_url) ? cur.zoom_url : ""; const l2 = ok(cur?.zoom_url2) ? cur.zoom_url2 : "";
+  if (!l1) return <span data-testid="owner-link-status" className="inline-flex items-center gap-2 rounded-full bg-gray-300 px-5 py-2.5 text-sm font-medium text-[#0F2A44]">Link pendiente</span>;
+  return <div data-testid="owner-link-status" className="flex flex-wrap gap-2"><a href={l1} target="_blank" rel="noreferrer" className="rounded-full bg-[#2D8CFF] px-5 py-2.5 text-sm font-semibold text-white">Entrar a Zoom - Parte 1</a>{l2 && <a href={l2} target="_blank" rel="noreferrer" className="rounded-full bg-[#16A34A] px-5 py-2.5 text-sm font-semibold text-white">Entrar a Zoom - Parte 2</a>}</div>;
+}
+
 function Dashboard() {
   const { user, granted, loading, isAdmin, record } = useStudentAccess();
   const d = useStudentData();
@@ -48,8 +59,8 @@ function Dashboard() {
           <h1 className="mt-2 flex items-center gap-2 font-display text-3xl text-brand-cream sm:text-4xl">¡{greeting()}, {first}! <Sparkles className="h-6 w-6 text-[#8A6D12]" /></h1>
         </div>
         {isAdmin ? (
-          <span className="inline-flex items-center gap-2 rounded-full bg-gray-300 px-5 py-2.5 text-sm font-medium text-[#0F2A44]">Link pendiente</span>
-        ) : null}
+<OwnerLinks />
+) : null}
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
@@ -68,14 +79,14 @@ function Dashboard() {
 
         <div className="min-w-0 space-y-5">
           {!isAdmin && <PlanCard />}
-          <section className={card}>
+          {!isAdmin && <section className={card}>
             <div className="flex items-center justify-between"><h3 className="font-display text-lg text-brand-cream">Progreso del curso</h3><span className="text-xs text-brand-muted">{d.completed.length} / {d.total}</span></div>
             <div className="mt-4 flex justify-center"><ProgressRing percent={d.percent} /></div>
             <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#E7F1EC]"><div className="h-full bg-[#2F8F7F]" style={{ width: d.percent + "%" }} /></div>
             <p className="mt-2 text-xs text-brand-muted">{d.completed.length === 0 ? "Todavía no tienes actividad. Empieza con la primera sección." : `${d.completed.length} de ${d.total} secciones completadas en ${LESSON.title}.`}</p>
-          </section>
+          </section>}
 
-          <section className={card}>
+          {!isAdmin && <section className={card}>
             <div className="flex items-center justify-between"><h3 className="font-display text-lg text-brand-cream">Tareas pendientes</h3>{d.pendingTasks.length > 0 && <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#C9A227] px-2 text-xs font-semibold text-[#0F2A44]">{d.pendingTasks.length}</span>}</div>
             {d.pendingTasks.length === 0 ? <p className="mt-3 text-sm text-brand-muted">No tienes tareas pendientes.</p> : (
               <ul className="mt-3 space-y-2">
@@ -89,7 +100,7 @@ function Dashboard() {
               </ul>
             )}
             <Link to="/tasks" className="mt-3 inline-block text-xs font-medium text-[#0F2A44] underline">Ver todas las tareas</Link>
-          </section>
+          </section>}
         </div>
       </div>
 

@@ -16,10 +16,10 @@ export default function MonthGrid({ user, slots, reload, zoom }) {
   const [slot, setSlot] = useState(null);
   const [msg, setMsg] = useState("");
   const [f, setF] = useState({ time: "14:00", group: "A", level: "B1.1", zoom_url: "" });
-  const first = new Date(ym.y, ym.m, 1).getDay();
+  const first = (new Date(ym.y, ym.m, 1).getDay() + 6) % 7;
   const dim = new Date(ym.y, ym.m + 1, 0).getDate();
   const cells = [...Array(first).fill(null), ...Array.from({ length: dim }, (_, i) => i + 1)];
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const nd = new Date(); const todayIso = iso(nd.getFullYear(), nd.getMonth(), nd.getDate());
   const bySlot = (d) => slots.filter((x) => x.date === iso(ym.y, ym.m, d)).sort((a, b) => String(a.time).localeCompare(String(b.time)));
   const go = (n) => { const d = new Date(ym.y, ym.m + n, 1); setYm({ y: d.getFullYear(), m: d.getMonth() }); setDay(null); };
   const add = async () => {
@@ -35,8 +35,9 @@ export default function MonthGrid({ user, slots, reload, zoom }) {
   const start = async (sl) => {
     setMsg("");
     try {
-      const link = /^https:\/\//i.test(sl.zoom_url || "") ? sl.zoom_url : "";
-      const r = await notifyStudents({ data: { level: sl.level, group: sl.group, title: "La clase empezó: entra a Zoom ahora", body: link ? "Toca para entrar a Zoom" : "Mo todavía no puso el enlace de Zoom.", kind: "session" } });
+      const zl = sl.zoom_url1 || sl.zoom_url || ""; const link = /^https:\/\//i.test(zl) ? zl : "";
+      if (!link) { setMsg("No se envió el aviso: este grupo todavía no tiene enlace de Zoom. Pon el enlace en el panel y vuelve a empezar la clase."); return; }
+      const r = await notifyStudents({ data: { level: sl.level, group: sl.group, title: "La clase empezó: entra a Zoom ahora", link, body: link ? "Toca para entrar a Zoom" : "Mo todavía no puso el enlace de Zoom.", kind: "session" } });
       setMsg(`Aviso enviado a ${r.sent} estudiante(s) del Grupo ${sl.group} (${sl.level}).`);
     } catch { setMsg("No se pudo enviar (reglas o conexión)."); }
   };
@@ -47,14 +48,14 @@ export default function MonthGrid({ user, slots, reload, zoom }) {
         <p className="font-display text-2xl text-brand-cream">{MONTHS[ym.m]} {ym.y}</p>
         <button type="button" onClick={() => go(1)} className="rounded-full border border-brand-line p-2" aria-label="Mes siguiente"><ChevronRight className="h-4 w-4" /></button>
       </div>
-      <div className="mt-4 grid grid-cols-7 gap-1.5 text-center text-[10px] uppercase tracking-[0.1em] text-brand-muted">{["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"].map((d) => <span key={d}>{d}</span>)}</div>
+      <div className="mt-4 grid grid-cols-7 gap-1.5 text-center text-[10px] uppercase tracking-[0.1em] text-brand-muted">{["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map((d) => <span key={d}>{d}</span>)}</div>
       <div className="mt-1.5 grid grid-cols-7 gap-1.5">
         {cells.map((d, i) => {
           if (!d) return <div key={"e" + i} />;
           const key = iso(ym.y, ym.m, d), ss = bySlot(d), on = day === d;
           return (
             <div key={key} onClick={() => { setDay(d); setSlot(null); setMsg(""); }} className={`min-h-[84px] cursor-pointer rounded-xl border p-1.5 text-left ${on ? "border-[#0F2A44] bg-[#EEF3F9]" : "border-brand-line bg-[#FBFAF7]"} ${key === todayIso ? "ring-2 ring-[#2F8F7F]/50" : ""}`}>
-              <span className="text-xs font-medium text-brand-cream">{d}</span>
+              <span className="text-xs font-medium text-brand-cream">{d}</span>{key === todayIso && <span data-testid="cal-hoy" className="ml-1 rounded bg-[#C9A227] px-1 py-0.5 text-[9px] font-bold text-[#0F2A44]">HOY</span>}
               {SESSIONS[key] && <span className="mt-1 block truncate rounded bg-[#0F2A44] px-1 py-0.5 text-[9px] text-white">{SESSIONS[key]}</span>}
               {ss.map((x) => <button key={x.id} type="button" onClick={(e) => { e.stopPropagation(); setDay(d); setSlot(x); setMsg(""); }} className="mt-1 block w-full truncate rounded bg-[#C9A227] px-1 py-0.5 text-left text-[9px] font-medium text-[#0F2A44]">{String(x.time).replace(/^0/, "")} G{x.group}</button>)}
             </div>
@@ -64,7 +65,8 @@ export default function MonthGrid({ user, slots, reload, zoom }) {
       {day && (
         <div className="mt-4 rounded-2xl border border-brand-line bg-[#FBFAF7] p-4">
           <div className="flex items-center justify-between"><p className="text-sm font-medium text-brand-cream">{day} de {MONTHS[ym.m]}</p><button type="button" onClick={() => { setDay(null); setSlot(null); }} aria-label="Cerrar"><X className="h-4 w-4" /></button></div>
-          {bySlot(day).length === 0 && <p className="mt-2 text-xs text-brand-muted">No hay clases este día.</p>}
+          {SESSIONS[iso(ym.y, ym.m, day)] && <p data-testid="cal-day-session" className="mt-2 text-sm font-semibold text-[#0F2A44]">{SESSIONS[iso(ym.y, ym.m, day)]}</p>}
+          {bySlot(day).length === 0 && !SESSIONS[iso(ym.y, ym.m, day)] && <p className="mt-2 text-xs text-brand-muted">No hay clases este día.</p>}
           <ul className="mt-2 space-y-1.5">{bySlot(day).map((x) => <li key={x.id}><button type="button" onClick={() => { setSlot(x); setMsg(""); }} className={`w-full rounded-xl border px-3 py-2 text-left text-sm ${slot?.id === x.id ? "border-[#0F2A44] bg-white" : "border-brand-line"}`}>{x.time} · Grupo {x.group} · {x.level}</button></li>)}</ul>
           {slot && (
             <div className="mt-3 rounded-xl bg-white p-3 text-sm">

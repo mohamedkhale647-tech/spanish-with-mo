@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/contact";
 import { ClipboardCheck, Hand, HelpCircle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { notifyStudents } from "@/lib/server-fns";
+import { slotZoomLink, NO_LINK_MSG } from "@/lib/zoomLink";
 import Collapsible from "@/components/Collapsible";
 import { groupLetter, groupZoom } from "@/lib/zoom";
 
@@ -36,7 +37,7 @@ export default function Attendance({ level }) {
   const waText = () => `Entra ahora - Clase ${level} Grupo ${grp} empezó.  Sitio: ${SITE_URL}/app/`;
   const waOne = (phone) => { const d = String(phone || "").replace(/\D/g, ""); return d ? `https://wa.me/${d}?text=${encodeURIComponent(waText())}` : ""; };
   const waGroup = () => `https://wa.me/?text=${encodeURIComponent(waText())}`;
-  const startClass = async () => { setErr(""); try { const r = await notifyStudents({ data: { level, group: grp, title: `Entra ahora - Clase ${level} empezó`, body: "", byGroup: true, kind: "session" } }); setStarted(`Aviso en el sitio enviado a ${r.sent} estudiante(s) del Grupo ${grp}.`); } catch { setErr("No se pudo enviar el aviso."); } };
+  const startClass = async () => { setErr(""); try { const zl = await slotZoomLink(level, grp); if (!zl) { setErr(NO_LINK_MSG); return; } const r = await notifyStudents({ data: { level, group: grp, title: `Entra ahora - Clase ${level} empezó`, body: "", link: zl, byGroup: true, kind: "session" } }); setStarted(`Aviso en el sitio enviado a ${r.sent} estudiante(s) del Grupo ${grp}.`); } catch { setErr("No se pudo enviar el aviso."); } };
   const mark = async (email, status) => {
     const cur = att[email];
     try {

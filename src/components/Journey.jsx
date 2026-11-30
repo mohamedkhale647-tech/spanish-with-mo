@@ -50,7 +50,7 @@ export default function Journey({ name, level }) {
             </label>
           </div>
           <div className={card} data-testid="journey-grid">
-            <p className="text-sm uppercase tracking-widest text-brand-muted">Mi recorrido · 40 días</p>
+            <p className="text-sm uppercase tracking-widest text-brand-muted">Mi recorrido · días del programa 1 a 40 (no son fechas)</p>
             <div className="mt-3 grid grid-cols-8 gap-1.5">
               {Array.from({ length: 40 }, (_, i) => i + 1).map((n) => (
                 <span key={n} className={`flex h-9 items-center justify-center rounded-lg text-sm font-semibold ${done.includes("d" + n) ? "bg-[#1F6B5E] text-white" : n === day ? "bg-[#C9A227] text-[#0F2A44]" : n < day ? "bg-black/10 text-brand-muted" : "border border-brand-line text-brand-muted"}`}>{n}</span>))}
