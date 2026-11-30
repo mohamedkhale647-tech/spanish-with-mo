@@ -90,10 +90,10 @@ export default function AppShell() {
           <div className="flex items-center gap-2">
             <div className="relative">
               <button type="button" aria-label="Idioma / Language / اللغة" aria-haspopup="menu" aria-expanded={langOpen} onClick={() => setLangOpen((v) => !v)} className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-line bg-white text-brand-cream transition-colors hover:bg-black/5"><Globe className="h-4 w-4" /></button>
-              {langOpen && (<div role="menu" className="absolute end-0 top-11 z-50 min-w-[150px] rounded-2xl border border-brand-line bg-white p-1.5 shadow-lg">{[["es","Español"],["en","English"],["ar","العربية"]].map(([l,n]) => (<button key={l} role="menuitem" type="button" onClick={() => { localStorage.setItem("swm_lang", l); setLangOpen(false); window.location.reload(); }} className="block w-full rounded-xl px-3 py-2 text-start text-sm text-brand-cream hover:bg-black/5">{n}</button>))}</div>)}
+              {langOpen && (<div role="menu" className="absolute end-0 top-11 z-50 min-w-[150px] rounded-2xl border border-brand-line bg-white p-1.5 shadow-lg">{[["es","Español"],["en","English"],["ar","العربية"]].map(([l,n]) => (<button key={l} role="menuitem" type="button" onClick={() => { localStorage.setItem("swm_lang", l); setLangOpen(false); window.location.reload(); }} className="block w-full rounded-xl px-3 py-2 text-start text-sm text-[#0E3A6E] hover:text-[#1A5FA0] hover:bg-black/5">{n}</button>))}</div>)}
             </div>
             <div className="relative">
-              <button type="button" aria-label="Avisos" onClick={() => setBellOpen((v) => !v)} className="relative flex h-9 w-9 items-center justify-center rounded-full border border-brand-line bg-white text-brand-cream hover:bg-black/5">
+              <button type="button" aria-label="Avisos" onClick={() => setBellOpen((v) => !v)} className="relative flex h-9 w-9 items-center justify-center rounded-full border border-brand-line bg-white text-[#0E3A6E] hover:text-[#1A5FA0] hover:bg-black/5">
                 <Bell className="h-4 w-4" />
                 {data.unread > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-amber px-1 text-[9px] font-semibold text-[#0F2A44]">{data.unread}</span>}
               </button>
@@ -142,7 +142,7 @@ export default function AppShell() {
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-line bg-white/95 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-md items-stretch justify-between px-2 py-1.5">
           {links.filter((l) => ["/dashboard", "/session/b11-03", "/tasks", "/progress"].includes(l.to) || (isAdmin && l.to === "/teacher")).map(({ to, label, icon: Icon, badge }) => (
-            <Link key={to} to={to} className={`relative flex flex-1 flex-col items-center gap-1 rounded-lg py-2 text-[10px] ${active(to) ? "text-[#0F2A44] font-semibold" : "text-brand-muted"}`}>
+            <Link key={to} to={to} className={`relative flex flex-1 flex-col items-center gap-1 rounded-lg py-2 text-[10px] ${active(to) ? "text-[#0E3A6E] font-semibold" : "text-[#0E3A6E] hover:text-[#1A5FA0]"}`}>
               <Icon className="h-5 w-5" />
               {label}
               {typeof badge === "number" && <span className="absolute right-3 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-amber px-1 text-[9px] font-semibold text-[#0F2A44]">{badge}</span>}

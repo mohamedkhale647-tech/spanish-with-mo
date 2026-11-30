@@ -124,3 +124,10 @@
   main, header > div { min-width: 0; }
   img, svg, video, iframe { max-width: 100%; }
 }
+
+/* final-code: icons/links petrol */
+[data-testid="sesion-page"] a, [data-testid="book-wrap"] a { color: #0E3A6E; }
+[data-testid="sesion-page"] a:hover, [data-testid="book-wrap"] a:hover { color: #1A5FA0; }
+header button svg, nav a svg { color: #0E3A6E; }
+header button:hover svg, nav a:hover svg { color: #1A5FA0; }
+main { padding-bottom: max(1.5rem, 0px); }

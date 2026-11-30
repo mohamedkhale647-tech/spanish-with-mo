@@ -23,12 +23,12 @@ function Page() {
   if (!S) return <div className="mx-auto max-w-xl px-5 py-12" data-testid="sesion-na"><p className="text-brand-cream">Sesión {n} de {sub}: en preparación.</p><Link to="/sessions" className="underline">← Sesiones</Link></div>;
   const completed = 0;
   const [scene, setScene] = useState(1);
-  if (S.html) return (<div className="mx-auto max-w-2xl py-2" style={{ marginInline: -6, paddingInline: 0 }} data-testid="book-wrap"><Link to="/sessions" className="text-sm text-brand-muted underline">← Sesiones</Link><S04Book S={S} /></div>);
+  if (S.html) return (<div className="mx-auto max-w-2xl py-2" style={{ marginInline: -6, paddingInline: 0, paddingBottom: 160 }} data-testid="book-wrap"><Link to="/sessions" className="text-sm text-[#0E3A6E] hover:text-[#1A5FA0] underline">← Sesiones</Link><S04Book S={S} /></div>);
   return (
-    <div className="mx-auto max-w-2xl bg-white py-6" style={{ marginInline: -6, paddingInline: 0 }} data-testid="sesion-page">
+    <div className="mx-auto max-w-2xl bg-white py-6" style={{ marginInline: -6, paddingInline: 0, paddingBottom: 160 }} data-testid="sesion-page">
       <style>{BOOK_CSS}</style>
       <LocalBoard />
-      <Link to="/sessions" className="text-sm text-brand-muted underline no-print">← Sesiones</Link>
+      <Link to="/sessions" className="text-sm text-[#0E3A6E] hover:text-[#1A5FA0] underline no-print">← Sesiones</Link>
       <button type="button" onClick={() => window.print()} data-testid="download-pdf" className="no-print mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full border-2 border-[#173B63] bg-white px-5 py-2.5 text-base font-semibold text-[#173B63]">⬇ Descargar PDF / Libro</button>
       <div className="mt-3 rounded-2xl bg-[#0F2A44] p-5 text-white" data-testid="sesion-header">
         <p className="text-[11px] uppercase tracking-[0.2em] text-[#C9A227]">{S.sub} · {S.group} · Sesión {String(S.n).padStart(2, "0")} / {S.total}</p>

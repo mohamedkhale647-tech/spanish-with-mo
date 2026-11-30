@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, sendSignInLinkToEmail, signInAnonymously, isSignInWithEmailLink, signInWithEmailLink, signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, sendSignInLinkToEmail, signInAnonymously, isSignInWithEmailLink, signInWithEmailLink, signInWithEmailAndPassword, sendPasswordResetEmail, createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
 import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, query, where, collection, serverTimestamp } from "firebase/firestore";
 const app = initializeApp({
   apiKey: "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8",
@@ -72,3 +72,9 @@ export async function googleStudentEntry(u) {
     return { ok: true, name };
   } catch (x) { return no("reglas-perfil", x); }
 }
+
+export const signUpPassword = async (email, pw) => { const cr = await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), pw); try { await sendEmailVerification(cr.user); } catch { /* ignore */ } return cr; };
+export { sendEmailVerification };
+
+// login_logs: email, time, ok, device. Never the password. Best effort: if the rules do not allow it yet, nothing happens.
+export const logLogin = (email, ok) => { try { const ua = (typeof navigator !== "undefined" ? navigator.userAgent : "") || ""; const dev = (/iPhone|iPad/.test(ua) ? "iPhone/iPad" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "Mac" : "otro") + " · " + (/Edg\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : /Firefox\//.test(ua) ? "Firefox" : "navegador"); setDoc(doc(collection(db, "login_logs")), { email: String(email || "").toLowerCase().slice(0, 120), ok: !!ok, device: dev, at: serverTimestamp() }).catch(() => {}); } catch { /* ignore */ } };

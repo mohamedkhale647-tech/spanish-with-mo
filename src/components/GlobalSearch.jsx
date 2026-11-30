@@ -59,7 +59,7 @@ export default function GlobalSearch({ isAdmin, notices = [] }) {
     <div className="no-print sticky top-16 z-30 border-b border-brand-line bg-brand-ink/95 backdrop-blur-md" data-testid="global-search" ref={box}>
       <div className="relative mx-auto w-full max-w-[1400px] px-4 py-2 md:px-6">
         <div className="relative">
-          <Search className="pointer-events-none absolute start-3 top-3 h-4 w-4 text-brand-muted" />
+          <Search className="pointer-events-none absolute start-3 top-3 h-4 w-4 text-[#0E3A6E]" />
           <input data-testid="gs-input" type="text" value={q} onChange={(e) => { setQ(e.target.value); setFocus(true); }} onFocus={() => setFocus(true)} onKeyDown={(e) => { if (e.key === "Escape") { setQ(""); e.currentTarget.blur(); } if (e.key === "Enter" && res[0]) pick(res[0]); }} placeholder="Buscar sesiones, palabras, expresiones, materiales, avisos…" aria-label="Buscar" className="w-full rounded-full border border-brand-line bg-white py-2.5 ps-10 pe-10 text-sm outline-none focus:border-[#C9A227]" />
           {q && <button type="button" data-testid="gs-clear" aria-label="Borrar búsqueda" onMouseDown={(e) => e.preventDefault()} onClick={() => setQ("")} className="absolute end-2 top-1.5 flex h-8 w-8 items-center justify-center rounded-full text-brand-muted hover:bg-black/5"><X className="h-4 w-4" /></button>}
         </div>

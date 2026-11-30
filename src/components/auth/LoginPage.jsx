@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "@tanstack/react-router";
-import { TEACHERS, signOutNow, sendEmailLink, isEmailLink, finishEmailLink, auth, isTeacher, signInGoogle, signInPassword, resetPassword, googleStudentEntry } from "@/lib/firebase";
+import { TEACHERS, signOutNow, sendEmailLink, isEmailLink, finishEmailLink, auth, isTeacher, signInGoogle, signInPassword, resetPassword, sendEmailVerification, logLogin, googleStudentEntry } from "@/lib/firebase";
 import { getProfile } from "@/lib/firebase";
 import { refreshProfile } from "@/lib/AuthContext";
 import { GoogleIcon } from "./GoogleIcon";
@@ -23,6 +23,11 @@ export function LoginPage() {
   const [email, setEmail] = useState("");
   const [field, setField] = useState("");
   const [info, setInfo] = useState("");
+  const [eMail, setEMail] = useState(""); const [ePw, setEPw] = useState(""); const [eMode, setEMode] = useState("in");
+  const LK = "swm_fail";
+  const lockLeft = () => { try { const o = JSON.parse(localStorage.getItem(LK) || "{}"); return o.until && o.until > Date.now() ? o.until - Date.now() : 0; } catch { return 0; } };
+  const failAdd = () => { try { const o = JSON.parse(localStorage.getItem(LK) || "{}"); const n = (o.until && o.until < Date.now() ? 0 : o.n || 0) + 1; localStorage.setItem(LK, JSON.stringify(n >= 3 ? { n: 0, until: Date.now() + 300000 } : { n })); return n; } catch { return 1; } };
+  const failReset = () => { try { localStorage.removeItem(LK); } catch { /* ignore */ } };
   const [linkMode, setLinkMode] = useState(false);
   useEffect(() => {
     try { if (isEmailLink()) { setLinkMode(true); const e = localStorage.getItem("swm_email_for_signin"); if (e) { setEmail(e); setField(e); finishLink(e); } else setInfo(T("sameMail")); } } catch { /* ignore */ }
@@ -86,7 +91,22 @@ export function LoginPage() {
           <p className="mt-2 text-base text-[#64779a]">{T("sub")}</p>
         </div>
         {err && <p role="alert" data-testid="login-err" className="mb-4 rounded-xl border border-[#b3261e]/30 bg-white p-3 text-sm font-medium text-[#b3261e]">{err}</p>}
-        <div className="mb-4 rounded-3xl border border-[#e6e1d6] bg-white p-6 shadow-sm" data-testid="student-google-card"><p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#64779a]">Estudiantes</p><button data-testid="student-google" type="button" onClick={async () => { setErr(""); if (inApp) { setErr("Google no funciona en el navegador de WhatsApp/Instagram. Copia el enlace y ábrelo en Chrome o Safari."); return; } if (tBusy.current) return; tBusy.current = true; try { const u = (await signInGoogle()).user; await after(u); } catch (x) { setErr(msg(x)); } tBusy.current = false; }} className="flex w-full touch-manipulation items-center justify-center gap-3 rounded-xl bg-[#0F2A44] px-4 py-3.5 text-base font-semibold text-white"><GoogleIcon className="h-5 w-5" />Entrar con Google</button><p className="mt-2 text-center text-xs text-[#64779a]">Elige el Gmail que le diste a Mo. Entras directo a Sesión 4 · B1.1.</p></div>
+        <div className="mb-4 rounded-3xl border border-[#e6e1d6] bg-white p-6 shadow-sm" data-testid="student-google-card">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#0E3A6E]">Entrar con Email</p>
+          <form noValidate className="space-y-3" data-testid="email-form" onSubmit={async (e) => { e.preventDefault(); setErr(""); setInfo(""); const em = eMail.trim().toLowerCase(); if (!MAIL.test(em)) { setErr("Escribe tu Gmail."); return; } if (ePw.length < 6) { setErr("Tu contraseña debe tener al menos 6 caracteres."); return; } const lk = lockLeft(); if (lk > 0) { setErr("Demasiados intentos. Espera " + Math.ceil(lk / 60000) + " min e inténtalo otra vez."); return; } if (tBusy.current) return; tBusy.current = true; setBusy(true); try { { const u = (await signInPassword(em, ePw)).user; if (!u.emailVerified) { try { await sendEmailVerification(u); } catch { /* ignore */ } try { await signOutNow(); } catch { /* ignore */ } setErr("Tu Gmail todavía no está verificado. Te enviamos otro correo con el enlace."); } else { failReset(); logLogin(em, true); await after(u); } } } catch (x) { const c = x?.code || ""; if (c === "auth/email-already-in-use") { setEMode("in"); setErr("Ese Gmail ya tiene contraseña. Escríbela y entra, o pulsa «Olvidé mi contraseña»."); } else if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found") { const n = failAdd(); logLogin(em, false); setErr(n >= 3 ? "Demasiados intentos. Espera 5 min." : "Gmail o contraseña incorrectos."); } else if (c === "auth/too-many-requests") setErr("Demasiados intentos. Espera unos minutos."); else if (c === "auth/weak-password") setErr("Contraseña demasiado débil (mínimo 6 caracteres)."); else setErr(msg(x)); } tBusy.current = false; setBusy(false); }}>
+            <input data-testid="email-input" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={eMail} onChange={(e) => setEMail(e.target.value)} placeholder="Tu Gmail" aria-label="Tu Gmail" className="w-full rounded-xl border-2 border-[#0E3A6E] bg-white px-4 py-3 text-base text-[#111111]" />
+            <input data-testid="email-pw" name="password" type="password" autoComplete="current-password" value={ePw} onChange={(e) => setEPw(e.target.value)} placeholder="Tu contraseña" aria-label="Tu contraseña" className="w-full rounded-xl border-2 border-[#0E3A6E] bg-white px-4 py-3 text-base text-[#111111]" />
+            <button data-testid="email-btn" type="submit" className="w-full touch-manipulation rounded-xl bg-[#0E3A6E] px-4 py-3.5 text-base font-semibold text-white hover:bg-[#1A5FA0]">{"Entrar"}</button>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+              <button data-testid="email-change" type="button" onClick={async () => { setErr(""); setInfo(""); const em = eMail.trim().toLowerCase(); if (!MAIL.test(em)) { setErr("Escribe tu Gmail arriba y vuelve a pulsar."); return; } try { await resetPassword(em); } catch { /* same message either way */ } setInfo("Si ese Gmail tiene cuenta, te enviamos un enlace para cambiar la contraseña."); }} className="font-semibold text-[#0E3A6E] underline hover:text-[#1A5FA0]">Cambiar contraseña</button>
+              <button data-testid="email-forgot" type="button" onClick={async () => { setErr(""); setInfo(""); const em = eMail.trim().toLowerCase(); if (!MAIL.test(em)) { setErr("Escribe tu Gmail arriba y vuelve a pulsar."); return; } try { await resetPassword(em); } catch { /* same message either way */ } setInfo("Si ese Gmail tiene cuenta, te enviamos un enlace para cambiar la contraseña."); }} className="font-semibold text-[#0E3A6E] underline hover:text-[#1A5FA0]">¿Olvidaste tu contraseña?</button>
+            </div>
+          </form>
+          {info && <p role="status" data-testid="email-info" className="mt-3 rounded-xl bg-[#EAF1F8] p-3 text-sm text-[#0E3A6E]">{info}</p>}
+          <div className="my-4 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#64779a]"><span className="h-px flex-1 bg-[#e6e1d6]" />o<span className="h-px flex-1 bg-[#e6e1d6]" /></div>
+          <button data-testid="student-google" type="button" onClick={async () => { setErr(""); if (inApp) { setErr("Google no funciona en el navegador de WhatsApp/Instagram. Copia el enlace y ábrelo en Chrome o Safari."); return; } if (tBusy.current) return; tBusy.current = true; try { const u = (await signInGoogle()).user; await after(u); } catch (x) { setErr(msg(x)); } tBusy.current = false; }} className="flex w-full touch-manipulation items-center justify-center gap-3 rounded-xl border-2 border-[#0E3A6E] bg-white px-4 py-2.5 text-sm font-semibold text-[#0E3A6E] hover:text-[#1A5FA0]"><GoogleIcon className="h-5 w-5" />Entrar con Google</button>
+          <p className="mt-2 text-center text-xs text-[#64779a]">Solo entra el Gmail que le diste a Mo. Si cierras la ventana de Google, usa tu Gmail y contraseña arriba.</p>
+        </div>
         {(typeof window !== "undefined" && /portal/.test(window.location.hash + window.location.search)) && (
         <div className="rounded-3xl border border-[#e6e1d6] bg-white p-6 shadow-sm sm:p-8">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#64779a]">Profesor</p>

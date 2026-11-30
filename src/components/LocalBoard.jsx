@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Private scratch board for one student. Drawn on this device only: nothing is saved or sent anywhere.
-const COLS = [["#1A1A1A", "Negro"], ["#B3261E", "Rojo"], ["#1F5FBF", "Azul"]];
+const COLS = [["#111111", "Negro"], ["#C0392B", "Rojo"], ["#0E3A6E", "Azul"]];
 
 export default function LocalBoard() {
   const [open, setOpen] = useState(false), [col, setCol] = useState(COLS[0][0]);

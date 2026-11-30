@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { collection, onSnapshot } from "firebase/firestore";
+import { collection, onSnapshot, query, orderBy, limit } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_authed/teacher/dashboard")({
 });
 
 // Real data only. Live listeners on collections the teacher can already read. Nothing is written here.
-const SRC = { students: "students", attendance: "ent_Attendance", submissions: "ent_Submission", progress: "ent_Progress", signals: "ent_Signal" };
+const SRC = { students: "students", attendance: "attendance", submissions: "ent_Submission", progress: "ent_Progress", signals: "ent_Signal" };
 const PREVIEW_ENT = { students: "AccessList", attendance: "Attendance", submissions: "Submission", progress: "Progress", signals: "Signal" };
 const day = (iso) => { try { return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" }); } catch { return ""; } };
 const today = () => day(new Date().toISOString());
@@ -32,6 +32,26 @@ function useLive(key, enabled) {
       () => setS({ rows: [], ready: true, denied: true }));
   }, [key, enabled]);
   return s;
+}
+
+
+function LoginLog() {
+  const [s, setS] = useState({ rows: [], ready: false, denied: false });
+  useEffect(() => {
+    if (import.meta.env.VITE_PREVIEW) { try { setS({ rows: JSON.parse(localStorage.getItem("swm_demo_loginlogs") || "[]"), ready: true, denied: false }); } catch { setS({ rows: [], ready: true, denied: false }); } return; }
+    return onSnapshot(query(collection(db, "login_logs"), orderBy("at", "desc"), limit(30)),
+      (snap) => setS({ rows: snap.docs.map((d) => ({ id: d.id, ...d.data() })), ready: true, denied: false }),
+      () => setS({ rows: [], ready: true, denied: true }));
+  }, []);
+  const fmt = (r) => { try { const d = r.at?.toDate ? r.at.toDate() : new Date(r.at); return d.toLocaleString("es-ES", { timeZone: "Africa/Cairo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
+  return (
+    <section className="rounded-3xl border border-brand-line bg-white p-5" data-testid="login-log">
+      <h2 className="font-display text-xl text-[#0E3A6E]">Últimos inicios de sesión</h2>
+      {!s.ready ? <p className="mt-3 text-sm text-brand-muted">…</p> : s.denied ? <p className="mt-3 text-sm text-brand-muted" data-testid="login-log-denied">No hay datos todavía (el registro de accesos necesita las reglas nuevas).</p> : s.rows.length === 0 ? <p className="mt-3 text-sm text-brand-muted" data-testid="login-log-empty">No hay datos todavía</p> : (
+        <ul className="mt-3 divide-y divide-brand-line">{s.rows.map((r) => <li key={r.id} className="py-2 text-sm"><div className="flex items-center justify-between gap-2"><span className="font-semibold" style={{ color: r.ok ? "#0E3A6E" : "#C0392B" }}>{r.ok ? "Entró" : "Falló"}</span><span className="text-xs text-brand-muted">{fmt(r)}</span></div><div className="break-all text-[#111111]">{r.email}</div><div className="text-xs text-brand-muted">{r.device}</div></li>)}</ul>
+      )}
+    </section>
+  );
 }
 
 function Bars({ title, data, empty = "No hay datos todavía", color = "#0E3A6E", fmt = (v) => String(v) }) {
@@ -62,9 +82,9 @@ function Dash() {
     const T = today();
     const byLevel = Object.entries(st.rows.reduce((o, r) => { const k = r.level || "Sin nivel"; o[k] = (o[k] || 0) + 1; return o; }, {})).map(([k, v]) => ({ k, v }));
     const attToday = at.rows.filter((r) => r.date === T);
-    const presentToday = attToday.filter((r) => r.status === "present" || r.status === "late").length;
+    const presentToday = attToday.filter((r) => !r.status || r.status === "present" || r.status === "late").length;
     const days7 = lastDays(7);
-    const att7 = days7.map((k) => ({ k, v: at.rows.filter((r) => r.date === k && (r.status === "present" || r.status === "late")).length }));
+    const att7 = days7.map((k) => ({ k, v: at.rows.filter((r) => r.date === k && (!r.status || r.status === "present" || r.status === "late")).length }));
     const days14 = lastDays(14);
     const sub14 = days14.map((k) => ({ k, v: sb.rows.filter((r) => day(r.created_date) === k).length }));
     const graded = sb.rows.filter((r) => r.max_score);
@@ -97,6 +117,7 @@ function Dash() {
         <Bars title="Envíos por día, últimos 14 días" data={m.sub14} />
         <Bars title="Progreso medio por sesión (secciones completadas)" data={m.bySession} color="#1A5FA0" />
       </div>
+      <LoginLog />
       <p className="text-[11px] text-brand-muted">Solo datos reales de Firestore. No se escribe nada desde esta página.</p>
     </div>
   );
