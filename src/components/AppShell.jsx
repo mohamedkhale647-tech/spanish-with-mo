@@ -81,16 +81,15 @@ export default function AppShell() {
 
   return (
     <div className="min-h-screen bg-brand-ink pb-20 lg:pb-0">
-      <div className="mx-auto w-full max-w-2xl px-3" data-testid="small-search"><GlobalSearch isAdmin={isAdmin} notices={data.notifications || []} /></div>
-      <CompactHeader links={links} isAdmin={isAdmin} profile={profile} logout={logout} notifications={data.notifications} onChanged={data.reload} />
+      <CompactHeader links={links} isAdmin={isAdmin} profile={profile} logout={logout} notifications={data.notifications} onChanged={data.reload} search={<GlobalSearch isAdmin={isAdmin} notices={data.notifications || []} />} />
 
-      <div className="mx-auto flex w-full max-w-[1400px] gap-6 px-4 py-6 md:px-6">
-        <aside data-testid="left-sidebar" className={"sticky top-[112px] hidden lg:flex " + (pathname.startsWith("/live") ? "h-[calc(100vh-306px)] " : "h-[calc(100vh-168px)] ") + " w-[200px] overflow-y-auto shrink-0 flex-col rounded-3xl bg-[#0F2A44] p-3 text-white"}>
-          <div className="flex items-center gap-3 rounded-2xl bg-white/10 p-3">
+      <div className="flex w-full gap-0">
+        <aside data-testid="left-sidebar" className="sticky top-[67px] hidden h-[calc(100dvh-67px)] w-[220px] shrink-0 flex-col overflow-y-auto bg-[#0F2A44] p-3 text-white lg:flex">
+          <div className="flex items-center gap-3 border-b border-white/20 px-1 py-3">
             {isAdmin && OWNER_PHOTO ? <img src={OWNER_PHOTO} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C9A227] text-sm font-semibold text-[#0F2A44]">{initials}</span>}
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-sm font-medium">{isAdmin ? "Muhammad" : name}{!isAdmin && profile?.sid && <span className="ms-2 rounded-full bg-white/15 px-2 py-0.5 text-[10px] tracking-wider">{profile.sid}</span>}</p>
-              <p className="mt-0.5 truncate text-[11px] text-white/60">{isAdmin ? "Profesor" : [profile?.level, profile?.group && "Grupo " + profile.group].filter(Boolean).join(" · ") || "Estudiante"}</p>
+              <p className="break-words text-sm font-medium">{isAdmin ? "Muhammad" : name}{!isAdmin && profile?.sid && <span className="ms-2 rounded-full bg-white/15 px-2 py-0.5 text-[10px] tracking-wider">{profile.sid}</span>}</p>
+              <p className="mt-0.5 text-[11px] text-white/60">{isAdmin ? "Profesor" : [profile?.level, profile?.group && "Grupo " + profile.group].filter(Boolean).join(" · ") || "Estudiante"}</p>
             </div>
           </div>
           <nav className="mt-5 flex flex-col gap-1">
@@ -104,10 +103,10 @@ export default function AppShell() {
           </nav>
           <p className="mt-auto px-2 text-[10px] leading-relaxed text-white/45">Learn Spanish. Build Your Future.</p>
         </aside>
-        <main className={`min-w-0 flex-1 ${isAdmin && !pathname.startsWith("/live") ? "pb-[100px]" : "pb-6"}`}>{isAdmin && syncOn && <p className="no-print mb-3 rounded-xl bg-[#E7F1EC] px-4 py-2 text-xs font-medium text-[#1F6B5E]">SYNC ON · Los estudiantes ven lo mismo que tú (se actualiza cada ~5 s)</p>}{!isAdmin && follow && <p className="no-print mb-3 rounded-xl bg-[#E7F1EC] px-4 py-2 text-xs font-medium text-[#1F6B5E]">SYNC ON · Ves lo mismo que Mo</p>}{isAdmin && <TeacherTabs pathname={pathname} extra={<button type="button" onClick={toggleSync} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${syncOn ? "bg-[#0E3A6E] text-white" : "border border-[#0E3A6E] text-[#0E3A6E]"}`} title={"Nivel " + syncLevel} data-testid="sync-toggle">{syncOn ? "SYNC ON · " + syncLevel : "SYNC OFF"}</button>} />}<Outlet /></main>
+        <main className={`min-w-0 flex-1 px-4 py-5 ${isAdmin && !pathname.startsWith("/live") ? "pb-[100px]" : "pb-6"}`}>{isAdmin && syncOn && <p className="no-print mb-3 rounded-xl bg-[#E7F1EC] px-4 py-2 text-xs font-medium text-[#1F6B5E]">SYNC ON · Los estudiantes ven lo mismo que tú (se actualiza cada ~5 s)</p>}{!isAdmin && follow && <p className="no-print mb-3 rounded-xl bg-[#E7F1EC] px-4 py-2 text-xs font-medium text-[#1F6B5E]">SYNC ON · Ves lo mismo que Mo</p>}{isAdmin && <TeacherTabs pathname={pathname} extra={<button type="button" onClick={toggleSync} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${syncOn ? "bg-[#0E3A6E] text-white" : "border border-[#0E3A6E] text-[#0E3A6E]"}`} title={"Nivel " + syncLevel} data-testid="sync-toggle">{syncOn ? "SYNC ON · " + syncLevel : "SYNC OFF"}</button>} />}<Outlet /></main>
       </div>
 
-      <ZoomPopupBar />
+
     </div>
   );
 }
