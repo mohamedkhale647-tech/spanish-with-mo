@@ -105,6 +105,16 @@ body.todo .mhd{position:static}
 @media print{body.todo,body.todo .pg{display:block!important}body.todo .pg{max-width:none!important}body::before{display:none}}
 .zoomrow a{background:var(--mg)!important;color:var(--mn)!important;border-radius:14px!important;padding:14px 22px!important}
 .hero .chips,.hero .tags{gap:6px}
+.zoomrow{display:none!important}
+.zc{background:#0F2A44;color:#fff;border-radius:24px;padding:22px 22px 18px;margin:18px 0 8px;box-shadow:0 12px 30px rgba(15,42,68,.18)}
+.zc .r1{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#A9B8C9;font-weight:700}
+.zc .tag{display:inline-flex;align-items:center;gap:6px}.zc .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#718096}
+.zc.on .tag{color:#8EE0B0}.zc.on .tag::before{background:#8EE0B0}
+.zc h2{font-family:var(--mf)!important;color:#fff!important;font-size:2rem!important;margin:.35em 0 0!important;font-weight:400!important}
+.zc p{margin:.25em 0 0;color:#DCE4EE!important}
+.zc .r3{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #2F4A66;border-bottom:1px solid #2F4A66;margin:16px 0;padding:12px 0;font-size:.9rem;color:#DCE4EE}
+.zc a.go{display:block;text-align:center;background:#C9A227;color:#0F2A44!important;font-weight:800;border-radius:14px;padding:15px;text-decoration:none}
+.zc .note{font-size:.8rem;color:#A9B8C9!important;text-align:center;margin-top:10px}
 </style><script>window.__todo=/[?&]todo=1/.test(location.search)</script><script id="pasos-js">(function(){
 var root=document.getElementById("b11s4"),main=root.querySelector("main");[].slice.call(root.querySelectorAll(".stnav")).forEach(function(x){x.remove()});[].slice.call(root.querySelectorAll("section.step")).forEach(function(x){x.removeAttribute("hidden")});
 var secs=["s01","s02","s03","s05","s04","s06","s07","s08"].map(function(i){return document.getElementById(i)});
@@ -157,4 +167,14 @@ document.getElementById("capbtn").onclick=function(){
  document.getElementById("capx").onclick=function(){ov.classList.remove("on");document.body.classList.remove("cpon")};document.getElementById("capp").onclick=function(){window.print()}};
 })();</script><script>(function(){var h=document.createElement("div");h.className="mhd";h.innerHTML='<a class="br" href="/es/"><span class="mo">M</span><span><b>Spanish with Mo</b><small>B1.1 · SESIÓN 4</small></span></a><a class="dl" href="/es/b11-s4-completo.pdf" download>⬇ PDF completo</a>';document.body.insertBefore(h,document.body.firstChild);
 if(window.__todo){document.body.classList.add("todo");[].forEach.call(document.querySelectorAll(".step"),function(x){x.classList.remove("hid")})}})();
+(function(){
+/* Class schedule: only real data. Empty until Mo gives days/time: {days:[3],start:"19:00",minutes:120} (0=Sun..6=Sat, Cairo time) */
+var S=window.SWM_CLASS||{days:[],start:"",minutes:120};
+function cairo(){var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];return{d:wd,m:(+o.hour%24)*60+ +o.minute}}
+var has=S.days&&S.days.length&&S.start,live=false,txt="Horario por confirmar";
+if(has){var t=cairo(),a=+S.start.split(":")[0]*60+ +S.start.split(":")[1];live=S.days.indexOf(t.d)>-1&&t.m>=a-10&&t.m<=a+S.minutes;txt=live?"En directo":(S.days.indexOf(t.d)>-1&&t.m<a-10?"Hoy · empieza a las "+S.start:"No activa ahora")}
+var c=document.createElement("div");c.className="zc"+(live?" on":"");
+c.innerHTML='<div class="r1"><span>Clase de hoy</span><span class="tag">'+(live?"EN DIRECTO":(has?"NO ACTIVA":"HORARIO PENDIENTE"))+'</span></div><h2>Sesión 04</h2><p>Consejos, opiniones y soluciones</p><div class="r3"><span><b>'+(has?S.start:"—")+'</b> · Zoom</span><span>B1.1</span></div><a class="go" href="/app/#/login" target="_blank" rel="noopener noreferrer">Entrar a Zoom ↗</a><div class="note">'+txt+' · se abre en una pestaña nueva</div>';
+var hero=document.querySelector(".hero");if(hero)hero.parentNode.insertBefore(c,hero);
+})();
 </script></body></html>
