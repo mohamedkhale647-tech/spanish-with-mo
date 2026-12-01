@@ -5,21 +5,41 @@ function emojiOK(){try{var c=document.createElement('canvas');c.width=c.height=2
 if(!emojiOK())document.documentElement.className+=(document.documentElement.className?' ':'')+'noemoji';
 function lab(d,y){return new Date(d+'T12:00:00').toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long',year:y?'numeric':undefined})}
 (function(){var st=document.createElement('style');st.textContent='.espk{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:50%;border:2px solid #0E3A6E;background:#fff;color:#0E3A6E;cursor:pointer;vertical-align:middle;margin-inline-start:8px;padding:0}.espk[aria-pressed=true]{background:#0E3A6E;color:#fff}.eexr{display:flex;gap:10px;align-items:center;justify-content:center}.eexr .etx{margin:0}.eexr .espk{margin:0}.ef-photo{width:100%;max-width:240px;height:140px;object-fit:cover;border-radius:14px;display:block;margin:6px auto}.efig{grid-column:1/-1;margin:6px 0 10px;text-align:center}.efig-i{width:100%;max-width:420px;max-height:240px;object-fit:contain;background:#000;border-radius:14px;display:block;margin:0 auto}.efig-c{font-size:12px;color:#5b6573;margin-top:6px}.efig-c a{color:inherit;text-decoration:underline}';document.head.appendChild(st)})();
-var speechJob=0;
+var speechJob=0,audioMap=null,audioMapP=null,sharedAudio=null;
+function loadMap(){if(audioMap)return Promise.resolve(audioMap);if(!audioMapP)audioMapP=fetch('/assets/audio/map.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(m){audioMap=m;return m});return audioMapP}
+function stopAll(){try{if(window.speechSynthesis){speechSynthesis.cancel()}}catch(e){}if(sharedAudio){try{sharedAudio.pause()}catch(e){}sharedAudio=null}var ps=document.querySelectorAll('.espk[aria-pressed="true"]');for(var i=0;i<ps.length;i++)ps[i].setAttribute('aria-pressed','false')}
 function say(x,button,status){
 var job=++speechJob;
 function message(t){if(status)status.textContent=t}
-if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){message('Tu navegador no admite audio de pronunciación.');return}
+function live(){return job===speechJob}
 x=String(x||'').replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+/g,' ').replace(/\s+/g,' ').trim();
-if(!x)return;speechSynthesis.cancel();message('Preparando voz en español…');
-var tries=0;
-function go(){if(job!==speechJob)return;var vs=speechSynthesis.getVoices()||[];var es=vs.filter(function(v){return /^es([-_]|$)/i.test(v.lang)});var voice=es.filter(function(v){return /^es[-_]es$/i.test(v.lang)})[0]||es[0];
-if(!voice){if(tries++<4){setTimeout(go,300);return}message('No hay una voz en español disponible en este navegador. Activa una voz española en el dispositivo o prueba otro navegador.');return}
-var u=new SpeechSynthesisUtterance(x);u.voice=voice;u.lang=voice.lang;u.rate=0.9;
-u.onstart=function(){if(job===speechJob){message('Reproduciendo · '+voice.lang+' · voz del dispositivo');if(button)button.setAttribute('aria-pressed','true')}};
-u.onend=function(){if(job===speechJob){message('Audio finalizado · voz del dispositivo');if(button)button.setAttribute('aria-pressed','false')}};
-u.onerror=function(){if(job===speechJob){message('No se pudo reproducir. Prueba de nuevo o usa otro navegador.');if(button)button.setAttribute('aria-pressed','false')}};
-speechSynthesis.speak(u)}go();
+if(!x)return;stopAll();message('Cargando audio…');
+function press(v){if(button)button.setAttribute('aria-pressed',v?'true':'false')}
+function tts(){
+if(!live())return;
+if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){message('No se pudo reproducir el audio. Prueba con otro navegador (Chrome o Edge).');return}
+message('Preparando voz del dispositivo…');
+var tries=0,started=false,spoke=false;
+function pick(){var vs=speechSynthesis.getVoices()||[];var es=vs.filter(function(v){return /^es([-_]|$)/i.test(v.lang)});return es.filter(function(v){return /^es[-_]es$/i.test(v.lang)})[0]||es[0]}
+function go(){if(!live()||spoke)return;var voice=pick();
+if(!voice){if(tries++<10){setTimeout(go,300);return}message('Este dispositivo no tiene voz en español y el audio grabado no cargó. Revisa tu conexión o instala una voz española en Windows (Configuración > Hora e idioma > Voz).');return}
+spoke=true;var u=new SpeechSynthesisUtterance(x);u.voice=voice;u.lang=voice.lang;u.rate=0.9;
+u.onstart=function(){started=true;if(live()){message('Reproduciendo · voz del dispositivo');press(true)}};
+u.onend=function(){if(live()){message('Audio finalizado');press(false)}};
+u.onerror=function(){if(live()){message('No se pudo reproducir. Prueba de nuevo.');press(false)}};
+try{speechSynthesis.cancel();speechSynthesis.resume()}catch(e){}
+setTimeout(function(){if(!live())return;try{speechSynthesis.speak(u);speechSynthesis.resume()}catch(e){}
+setTimeout(function(){if(live()&&!started){try{speechSynthesis.cancel()}catch(e){}message('La voz del dispositivo no respondió. Toca otra vez o usa Chrome o Edge.');press(false)}},3500)},120)}
+try{speechSynthesis.onvoiceschanged=function(){if(live()&&!spoke)go()}}catch(e){}
+go()}
+loadMap().then(function(m){if(!live())return;var f=m&&m[x];if(!f){tts();return}
+var a=new Audio('/assets/audio/'+f);sharedAudio=a;var ok=false,fell=false;
+function fall(){if(fell||ok||!live())return;fell=true;try{a.pause()}catch(e){}tts()}
+a.onplaying=function(){ok=true;if(live()){message('Reproduciendo · audio grabado (voz sintética neural)');press(true)}};
+a.onended=function(){if(live()){message('Audio finalizado');press(false)}};
+a.onerror=fall;
+var pr=a.play();if(pr&&pr.catch)pr.catch(fall);
+setTimeout(fall,4000)})
 }
 function spk(text,label,status){var b=el('button','espk');b.type='button';b.setAttribute('aria-label',label+': '+text);b.setAttribute('aria-pressed','false');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';b.onclick=function(ev){ev.stopPropagation();say(text,b,status)};return b}
 function parts(c,w,first){var status=el('p','audio-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
@@ -33,7 +53,7 @@ var sh=c.short_es;if(c.explanation_es&&c.explanation_es.length)sh=c.explanation_
 if(sh){var e1=el('div','ebox');e1.appendChild(el('b','elab','Significado'));e1.appendChild(el('p','etx',sh));w.appendChild(e1)}
 if(c.examples&&c.examples.length){var e2=el('div','ebox');e2.appendChild(el('b','elab','Ejemplos'));c.examples.forEach(function(e){var p=el('div','eex');var rw=el('div','eexr');rw.appendChild(spk(e.es,'Escuchar la frase',status));rw.appendChild(el('p','etx',e.es));p.appendChild(rw);if(e.ar){var a=el('p','eara',e.ar);a.dir='rtl';p.appendChild(a)}e2.appendChild(p)});w.appendChild(e2)}
 if(c.arabic_egyptian){var e4=el('div','ebox eeg');e4.appendChild(el('b','elab','بالمصري · Equivalente en egipcio'));var eg=el('p','etx eara2',c.arabic_egyptian);eg.dir='rtl';e4.appendChild(eg);w.appendChild(e4)}
-var hint=el('p','audio-hint','Voz sintética del dispositivo, no grabación del profesor.');w.appendChild(hint);w.appendChild(status);if(c.review_note)w.appendChild(el('p','review-note',c.review_note))
+var hint=el('p','audio-hint','Voz sintética, no es una grabación del profesor.');w.appendChild(hint);w.appendChild(status);if(c.review_note)w.appendChild(el('p','review-note',c.review_note))
 }
 function card(c){if(c.also&&c.also.length){var pair=el('div','ef-pair');var primary=Object.assign({},c);delete primary.also;pair.appendChild(card(primary));c.also.forEach(function(a){pair.appendChild(card(a))});return pair}var w=el('div','ecard');var fl=el('div','eflip');var inn=el('div','ef-in');var fr=el('button','ef-face ef-front');fr.type='button';fr.setAttribute('aria-label','Ver significado de '+c.term);fr.setAttribute('aria-expanded','false');if(c.type)fr.appendChild(el('span','ety',c.type+(c.level?' · '+c.level:'')));if(c.image&&c.image.src){var ph=el('img','ef-photo');ph.src=c.image.src;ph.alt=c.image.alt||c.term;ph.loading='lazy';ph.decoding='async';fr.appendChild(ph)}else fr.appendChild(el('span','ef-emoji',c.emoji||'💬'));var sv=el('span','ef-svg');sv.setAttribute('aria-hidden','true');sv.innerHTML='<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0E3A6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>';if(!c.image)fr.appendChild(sv);fr.appendChild(el('span','ef-term',c.term));fr.appendChild(el('span','ef-hint','Toca para ver el significado'));var bkf=el('div','ef-face ef-back');parts(c,bkf,true);(c.also||[]).forEach(function(a){parts(a,bkf,false)});var tg=el('button','ef-back-btn','Volver');tg.type='button';bkf.appendChild(tg);inn.appendChild(fr);inn.appendChild(bkf);fl.appendChild(inn);function flip(){var o=fl.classList.toggle('on');fr.tabIndex=o?-1:0;fr.setAttribute('aria-expanded',String(o));fr.setAttribute('aria-hidden',String(o));bkf.inert=!o;bkf.setAttribute('aria-hidden',o?'false':'true');if(o)tg.focus({preventScroll:true});else fr.focus({preventScroll:true})}fr.onclick=flip;tg.onclick=flip;bkf.setAttribute('aria-hidden','true');bkf.inert=true;w.appendChild(fl);
 var ac=el('div','eac');var k='swm_ent_'+(c.id||c.term);var en=el('button','ebtn2');en.type='button';function paint(){var on=false;try{on=localStorage.getItem(k)==='1'}catch(e){}en.textContent=on?'✓ Entendido':'Entendido';en.className='ebtn2'+(on?' on':'')}paint();en.onclick=function(){try{localStorage.setItem(k,localStorage.getItem(k)==='1'?'0':'1')}catch(e){}paint()};ac.appendChild(en);var bk=el('a','ebook','Reserva tu clase');bk.href='https://wa.me/201093486391';bk.target='_blank';bk.rel='noopener';ac.appendChild(bk);w.appendChild(ac);return w}
