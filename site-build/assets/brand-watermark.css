@@ -1,15 +1,16 @@
+/* Brand watermark — shared by every page (pl102). The mark stays on all pages. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 2147483000;
   pointer-events: none;
-  background: url("/assets/logo-mo.png") center / min(46vmin, 360px) no-repeat;
-  opacity: 0.055;
+  background: url("/assets/logo-mo.png") center / min(52vmin, 470px) no-repeat;
+  opacity: 0.095;
 }
 
 @media (max-width: 640px) {
-  body::before { background-size: min(58vw, 280px); }
+  body::before { background-size: min(64vw, 300px); opacity: 0.08; }
 }
 
 @media print {
