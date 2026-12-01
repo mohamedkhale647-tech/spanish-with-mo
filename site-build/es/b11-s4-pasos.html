@@ -31,7 +31,7 @@ secs.forEach(function(sec,k){var n=document.createElement("div");n.className="st
 var pb=document.createElement("p");pb.className="sup";pb.id="stp";
 function go(k,sc){if(k<0||k>=secs.length)return;idx=k;secs.forEach(function(s,m){s.hidden=(m!=k)});links.forEach(function(a){var on=a.dataset.n==secs[k].dataset.n;a.className=on?"on":"";if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});try{history.replaceState(null,"","#"+secs[k].id)}catch(e){}if(sc)secs[k].scrollIntoView({block:"start"})}
 [].slice.call(root.querySelectorAll('a[href^="#s0"]')).forEach(function(a){a.addEventListener("click",function(e){var k=secs.map(function(s){return "#"+s.id}).indexOf(a.getAttribute("href"));if(k>=0){e.preventDefault();go(k,1)}})});
-var h0=secs.map(function(s){return "#"+s.id}).indexOf(location.hash);go(h0>0?h0:0,0)})()</script><script>document.documentElement.classList.add("swmc")</script><script src="/es/alumno/nav.js"></script><script src="/assets/themeswitch.js"></script><script src="/assets/lesson-pdf.js"></script><style id="pasos-css">
+var h0=secs.map(function(s){return "#"+s.id}).indexOf(location.hash);go(h0>0?h0:0,0)})()</script><script>document.documentElement.classList.add("swmc")</script><script src="/es/alumno/nav.js"></script><script src="/assets/themeswitch.js"></script><style id="pasos-css">
 .road,.sb,.lay>nav{display:none!important}
 .swmw{background:#FBFAF7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.pbar{position:sticky;top:65px;z-index:19;background:#fff;border-bottom:1px solid #E7E3DA;margin:0;padding:8px 0 6px}
 .pbar .trk{height:6px;border-radius:99px;background:#E7E3DA;overflow:hidden;margin-bottom:8px}.pbar .trk i{display:block;height:100%;background:#E8A04A;width:0;transition:width .25s}
@@ -52,9 +52,60 @@ var h0=secs.map(function(s){return "#"+s.id}).indexOf(location.hash);go(h0>0?h0:
 #capov .cp h2{font-size:1.15rem;border-bottom:2px solid #FFC107;padding-bottom:4px;margin:20px 0 8px;color:#0A2540}
 #capov .cp h3{font-size:1rem;margin:12px 0 4px}
 #capov .step{border:0;padding:0;margin:0}#capov .story{background:#fff;border:0;padding:0}#capov .tw{overflow:visible}#capov .cft{margin-top:22px;padding-top:10px;border-top:1px solid #E7E3DA;color:#4A5B70;font-size:.85rem}
-@media print{body>*:not(#capov){display:none!important}#capov{position:static;display:block!important}#capov .ctop{display:none}@page{size:A4;margin:14mm}}
+@media print{body.cpon>*:not(#capov){display:none!important}body.cpon #capov{position:static;display:block!important}#capov .ctop{display:none}@page{size:A4;margin:14mm}}
 @media(max-width:640px){.pfoot button{min-width:96px}}
-</style><script id="pasos-js">(function(){
+</style><style id="manus-css">:root{--mn:#0F2A44;--mg:#C9A227;--ma:#E8A04A;--mt:#172B42;--mm:#718096;--ml:#E6E1D6;--mf:Fraunces,"Iowan Old Style",Georgia,"Times New Roman",serif}
+body{background:#F7F8FA!important;color:var(--mt)}
+.swmw,.swmd,.swmb,.swmh,.pdf-ui,.sb{display:none!important}
+.mhd{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;background:#F7F8FA;border-bottom:1px solid var(--ml);padding:12px 16px}
+.mhd .br{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--mn)}
+.mhd .mo{width:38px;height:38px;border-radius:50%;background:var(--mn);color:var(--mg);display:grid;place-items:center;font:700 1.25rem var(--mf)}
+.mhd b{display:block;font:700 1rem var(--mf);color:var(--mn)}.mhd small{display:block;color:var(--mm);font-size:.72rem;letter-spacing:.08em}
+.mhd .dl{background:var(--mn);color:#fff!important;border-radius:999px;padding:9px 14px;font-weight:700;font-size:.82rem;text-decoration:none;white-space:nowrap}
+.pg{max-width:760px!important;margin:0 auto!important;padding:0 16px!important;background:transparent!important}
+.hero{background:transparent!important;border:0!important;box-shadow:none!important;padding:24px 0 6px!important}
+.hero .kick,.hero .pub,.hero small{letter-spacing:.14em;text-transform:uppercase;color:var(--mm)!important;font-size:.72rem;font-weight:700}
+h1,h2,h3,.step h2{font-family:var(--mf)!important;color:var(--mn)!important;font-weight:500!important;letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem,7vw,3.4rem)!important;line-height:1.02!important}
+.step{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.step h2{font-size:clamp(1.7rem,5vw,2.4rem)!important;border:0!important;padding:0!important;margin:.2em 0 .3em!important}
+.step h2::before,.step h2::after{display:none!important}
+.step .kick{color:var(--mg)!important;font-family:var(--mf);letter-spacing:.1em;font-size:.85rem!important}
+.step .sup{color:var(--mm)!important}
+.step h3{font-size:1.25rem!important;margin:1.4em 0 .4em!important}
+.step p,.step li{color:var(--mt);line-height:1.65}
+.step table{border-collapse:separate;border-spacing:0;border:1px solid var(--ml);border-radius:14px;overflow:hidden;background:#fff}
+.step th{background:var(--mn)!important;color:#fff!important;font-size:.72rem!important;letter-spacing:.1em;text-transform:uppercase}
+.step td{border-color:var(--ml)!important}
+.step .task,.step .tk,.step details,.step .box,.step .story,.step .card{background:#fff!important;border:1px solid var(--ml)!important;border-radius:16px!important;box-shadow:none!important}
+.step textarea,.step input[type=text]{border:1px solid var(--ml)!important;border-radius:12px!important;background:#fff!important;font-family:inherit}
+.step button,.step .btn,.pfoot button,.capb button{border-radius:999px!important;font-weight:700!important}
+.step button:not(.pv):not(.nx),.step .btn{background:var(--mn)!important;color:#fff!important;border:0!important}
+.pbar{top:63px!important;background:#F7F8FA!important;border:0!important;padding:10px 0 4px!important}
+.pbar .trk{height:5px!important;background:#E5E7EA!important}.pbar .trk i{background:var(--ma)!important}
+.pbar .pills{gap:2px!important}
+.pbar .pills button{border:0!important;background:transparent!important;color:var(--mm)!important;font-weight:500!important;border-radius:14px!important;padding:8px 14px!important}
+.pbar .pills button i{color:#A0AEC0!important;font-weight:400}
+.pbar .pills button.on{background:var(--mn)!important;color:#fff!important}.pbar .pills button.on i{color:#CBD5E0!important}
+.pcnt{font-size:.72rem!important;letter-spacing:.12em;text-transform:uppercase;color:var(--mm)!important}
+.pfoot{border-top:1px solid var(--ml)!important}
+.pfoot .nx{background:var(--mg)!important;color:var(--mn)!important}
+.pfoot .pv{background:#fff!important;color:var(--mn)!important;border:1px solid var(--ml)!important}
+.capb button{background:var(--mn)!important;color:#fff!important}
+#capov{background:#F7F8FA!important}#capov .cp{background:var(--mn);color:#fff;border-radius:24px;margin:16px auto;padding:28px 24px}
+#capov .cp h1,#capov .cp h2,#capov .cp h3{color:#fff!important}#capov .cp h2{border-color:var(--ma)!important}#capov .cp .cs,#capov .cp .pub{color:var(--ma)!important}
+#capov .cp table{background:transparent;border-color:#35506b}#capov .cp td{border-color:#35506b!important;color:#fff}
+body.todo .pbar,body.todo .pfoot,body.todo .capb,body.todo .mhd .dl,body.todo .zoomrow{display:none!important}body.todo .step.hid{display:block!important}
+body.todo .step{margin:0 0 26px!important;padding-top:10px!important;border-top:1px solid var(--ml)!important}
+body.todo .step button,body.todo .step textarea,body.todo .step video,body.todo .step iframe{display:none!important}
+body.todo .mhd{position:static}
+@media print{.mhd .dl{display:none!important}.mhd{position:static}@page{size:A4;margin:14mm}}
+
+.swm-ts{display:none!important}
+@media print{body.todo,body.todo .pg{display:block!important}body.todo .pg{max-width:none!important}body::before{display:none}}
+.zoomrow a{background:var(--mg)!important;color:var(--mn)!important;border-radius:14px!important;padding:14px 22px!important}
+.hero .chips,.hero .tags{gap:6px}
+</style><script>window.__todo=/[?&]todo=1/.test(location.search)</script><script id="pasos-js">(function(){
 var root=document.getElementById("b11s4"),main=root.querySelector("main");[].slice.call(root.querySelectorAll(".stnav")).forEach(function(x){x.remove()});[].slice.call(root.querySelectorAll("section.step")).forEach(function(x){x.removeAttribute("hidden")});
 var secs=["s01","s02","s03","s05","s04","s06","s07","s08"].map(function(i){return document.getElementById(i)});
 var s08=document.getElementById("s08");
@@ -102,6 +153,8 @@ document.getElementById("capbtn").onclick=function(){
  ov.innerHTML='<div class="cp"><div class="ctop"><button type="button" id="capx">← Volver a la sesión</button><button type="button" id="capp" class="btn">Imprimir / guardar PDF</button></div><p class="pub">RESUMEN DE LA SESIÓN · B1.1 SESIÓN 4</p><h1>Cápsula · '+t+'</h1><p class="cs">Spanish with Mo</p><h2>¿Qué le aconsejamos? · frases</h2><div id="c1"></div><h2>Gramática</h2><div id="c2"></div><div class="cft">Spanish with Mo · Guárdala para repasar antes de tu próxima clase.</div></div>';
  var a=clean(secs[2]);[].slice.call(a.querySelectorAll("h2")).forEach(function(x){x.remove()});ov.querySelector("#c1").appendChild(a);
  var g=clean(secs[3]);[].slice.call(g.querySelectorAll("h2")).forEach(function(x){x.remove()});ov.querySelector("#c2").appendChild(g);
- ov.classList.add("on");window.scrollTo(0,0);
- document.getElementById("capx").onclick=function(){ov.classList.remove("on")};document.getElementById("capp").onclick=function(){window.print()}};
-})();</script></body></html>
+ ov.classList.add("on");document.body.classList.add("cpon");window.scrollTo(0,0);
+ document.getElementById("capx").onclick=function(){ov.classList.remove("on");document.body.classList.remove("cpon")};document.getElementById("capp").onclick=function(){window.print()}};
+})();</script><script>(function(){var h=document.createElement("div");h.className="mhd";h.innerHTML='<a class="br" href="/es/"><span class="mo">M</span><span><b>Spanish with Mo</b><small>B1.1 · SESIÓN 4</small></span></a><a class="dl" href="/es/b11-s4-completo.pdf" download>⬇ PDF completo</a>';document.body.insertBefore(h,document.body.firstChild);
+if(window.__todo){document.body.classList.add("todo");[].forEach.call(document.querySelectorAll(".step"),function(x){x.classList.remove("hid")})}})();
+</script></body></html>
