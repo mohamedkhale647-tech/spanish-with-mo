@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1.1 · Sesión 05 · 120 min · Una oportunidad inesperada · Spanish with Mo</title>
+<style>
+:root{
+  --navy:#012547; --navy-2:#0E3A6E; --cream:#FAF7F0; --gold:#B4741C; --gold-2:#8A5A12;
+  --ink:#2C3A4A; --line:#E4DCCB; --card:#FFFFFF; --soft:#F2EDE1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 Gentium,Georgia,serif}
+h1,h2,h3,h4{color:var(--navy);margin:0 0 .4em;line-height:1.2}
+h2{font-size:clamp(22px,2.4vw,30px)}
+h3{font-size:clamp(18px,1.8vw,22px)}
+p{margin:0 0 .7em}
+a{color:var(--navy-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(1,37,71,.18)}
+.top .bar{display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);display:inline-block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps a{color:#dfe6ef;text-decoration:none;font-size:13.5px;padding:6px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.16)}
+.steps a b{color:var(--gold);margin-right:4px}
+.steps a.active,.steps a:hover{background:rgba(255,255,255,.12);color:#fff}
+.topbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 12px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:6px 10px}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;color:#fff}
+.timer .lbl{font-size:12px;color:#c9d4e2}
+.timerbar{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:2px}
+.timerbar i{display:block;height:100%;background:var(--gold);width:0%}
+.hero{padding:34px 0 8px}
+.hero .kicker{color:var(--gold-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:6px 0 6px}
+.hero .sub{color:#5B6675;max-width:62ch}
+.reto{margin:18px 0 6px;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px}
+.reto h3{color:var(--gold);margin-bottom:6px}
+.reto p{color:#e7edf4;margin:0}
+section.step{padding:30px 0 6px;border-top:1px solid var(--line);margin-top:26px}
+.stephead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.num{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+.mins{color:#6b7688;font-size:14px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.guide h4{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.guide ol{margin:0;padding-left:20px}
+.guide li{margin:.25em 0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(1,37,71,.04)}
+.card h4{margin:0 0 6px;color:var(--navy)}
+.card .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.phrase{background:var(--soft);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0}
+.phrase b{color:var(--navy)}
+.ar{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif}
+.ar b{color:var(--gold)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--gold-2)}
+details[open]>summary::before{content:"▾ "}
+details .body{padding:0 14px 12px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+.audio{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+audio{width:100%}
+.transcript{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.transcript p{margin:0 0 .55em}
+.transcript .gap{color:var(--gold-2);font-weight:700}
+.frames{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.frames figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;height:120px;object-fit:cover}
+.frames figcaption{font-size:13.5px;padding:7px 9px;color:var(--ink)}
+.vocab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.vocab .v{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vocab .v img{width:100%;height:110px;object-fit:cover;display:block}
+.vocab .v .t{padding:9px 11px}
+.vocab .v b{color:var(--navy);font-size:17px}
+.vocab .v .pron{color:#6b7688;font-size:13.5px}
+.vocab .v .ex{font-size:14.5px;margin-top:4px}
+.counter{display:inline-flex;gap:10px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--navy);font-weight:700}
+.pending{background:#FFF8EC;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;color:var(--gold-2);font-weight:700;font-size:14px}
+button.mini{font-size:12.5px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);margin-left:6px}
+body.presentar .guide{display:none}
+body.presentar .card{padding:22px 24px}
+body.presentar h2{font-size:clamp(26px,3vw,36px)}
+body.presentar .steps a{font-size:14px}
+.practice input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:170px}
+.practice .ok{color:#1f6f5c;font-weight:700}
+.practice .no{color:#9b2c2c;font-weight:700}
+footer{padding:34px 0 60px;color:#6b7688;font-size:14px;text-align:center}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .top .bar{padding:8px 12px;gap:6px}
+  .brand{font-size:15px}
+  .topbtns{gap:6px;flex:1 1 100%;order:2}
+  .timer{padding:4px 8px}
+  .timer .t{font-size:15px}
+  button,.btn{padding:6px 10px;font-size:14px}
+  .steps{order:3;width:100%;margin-left:0;gap:5px}
+  .steps a{font-size:12px;padding:5px 7px}
+  .hero{padding:22px 0 4px}
+  .card,.guide{padding:13px 14px}
+  .frames img{height:104px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="dot"></span> Spanish with Mo</div>
+    <nav class="steps" id="steps">
+      <a href="index.html#s1"><b>01</b>Escucha · 15′</a>
+      <a href="index.html#s2"><b>02</b>Gramática · 30′</a>
+      <a href="index.html#s3"><b>03</b>Vídeo · 15′</a>
+      <a href="index.html#s4"><b>04</b>Vocabulario · 20′</a>
+      <a href="index.html#s5"><b>05</b>Conversación · 25′</a>
+      <a href="index.html#s6"><b>06</b>Práctica · 10′</a>
+      <a href="index.html#s7"><b>07</b>Cierre · 5′</a>
+    </nav>
+    <div class="topbtns">
+      <div class="timer"><div>
+        <div class="lbl" id="timerLabel">Clase · 120 min</div>
+        <div class="t" id="timerClock">2:00:00</div>
+        <div class="timerbar"><i id="timerFill"></i></div>
+      </div></div>
+      <button class="primary" id="btnStart">Iniciar la clase</button>
+      <button class="ghost" id="btnPresent">Presentar</button>
+      <button class="ghost" id="btnPause">Pausar</button>
+      <button class="ghost" id="btnReset">Reiniciar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">B1.1 · Sesión 05 · 120 min</p>
+    <h1>Una oportunidad inesperada</h1>
+    <p class="sub">Decisiones, oportunidades y arrepentimientos: condicional simple y condicional compuesto.</p>
+  </div>
+
+  <div class="reto">
+    <h3>El reto abre la clase</h3>
+    <p>Antes de empezar: cuenta en una frase una oportunidad que tuviste y qué hiciste con ella. Después escucha las dos historias de la carta.</p>
+  </div>
+
+  <section class="step" id="s1">
+    <div class="stephead"><span class="num">01</span><h2>Escucha</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden — toca un bloque y vas a esa parte</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las seis viñetas y di qué crees que pasó.</li>
+        <li>Escucha el audio sin leer el texto.</li>
+        <li>Lee y escucha otra vez, con los huecos.</li>
+        <li>Contesta las seis preguntas en voz alta.</li>
+      </ol>
+    </div>
+    <div class="frames"><div class="card"><p class="tag">Viñeta 1</p><p>Dos cartas iguales, dos decisiones distintas.</p></div><div class="card"><p class="tag">Viñeta 2</p><p>Marta recibe la carta de Berlín.</p></div><div class="card"><p class="tag">Viñeta 3</p><p>Su madre está enferma y se queda.</p></div><div class="card"><p class="tag">Viñeta 4</p><p>Ahmed recibe la misma carta.</p></div><div class="card"><p class="tag">Viñeta 5</p><p>Espera una semana y decide irse.</p></div><div class="card"><p class="tag">Viñeta 6</p><p>Cinco años después, los dos piensan en la carta.</p></div></div>
+
+    <h3 style="margin-top:22px">1 · Escucha sin leer</h3>
+    <div class="audio"><span class="tag">Audio</span><audio controls preload="metadata" src="assets/audio/historia.mp3"></audio></div>
+    <p>Escucha una vez sin leer. Después pasa al texto y escucha otra vez con el texto delante.</p>
+
+    <h3>2 · Lee y escucha: los huecos</h3><details><summary>Mostrar el texto con huecos</summary><div class="body transcript"><p>Marta tenía veinticuatro años cuando recibió la carta. Una universidad de Berlín le <span class="gap">______</span> una beca para estudiar un año.</p></div></details>
+    <details><summary>Ver respuesta esperada (solo después de hablar)</summary><div class="body">
+      <p><b>ofreció</b> · <b>decidió</b> · <b>hubiera aceptado</b> · <b>decidió</b></p>
+      <p><b>Por qué:</b> cada hueco es la forma que corresponde al antes o al ahora de la historia.</p>
+      <details><summary>بالعربي</summary><div class="body"><p>كل فراغ بياخد الصيغة اللي تناسب «قبل» أو «دلوقتي» في الحكاية.</p></div></details>
+    </div></details>
+
+    <h3>3 · Habla: seis preguntas</h3>
+    <p>Contesta en voz alta, con frases completas. Primero hablas tú; después abres la respuesta esperada.</p>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué recibió Marta y qué decidió?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Recibió una beca para Berlín, pero decidió quedarse porque su madre estaba enferma.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>¿De qué se arrepiente Marta?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Se arrepiente de no haber aceptado: si hubiera aceptado, habría estudiado fuera.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>¿Qué hizo Ahmed con la misma carta?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Esperó una semana, su madre mejoró y decidió irse.</p></div></details></div><div class="card"><p class="tag">Pregunta 4</p><h4>¿Qué habrías hecho tú en el lugar de Marta?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Yo habría hablado con mi familia antes de decidir; quizá habría aceptado y habría vuelto un año después.</p></div></details></div><div class="card"><p class="tag">Pregunta 5</p><h4>¿Te arrepientes de algo que no hiciste?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Me arrepiento de no haber estudiado inglés antes; si lo hubiera hecho, habría encontrado trabajo más fácil.</p></div></details></div><div class="card"><p class="tag">Pregunta 6</p><h4>¿Qué harías si recibieras una beca mañana?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Si recibiera una beca mañana, la aceptaría y haría las maletas en una semana.</p></div></details></div></div>
+    <p style="margin-top:10px"><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <details><summary>بالعربي · شرح الخطوة</summary><div class="body"><p>اسمع الحكاية مرة من غير ما تقرا، وبعدين اقرا مع السماع، وبعد كده جاوب الست أسئلة بصوت عالي قبل ما تفتح الإجابة.</p></div></details>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="stephead"><span class="num">02</span><h2>Gramática</h2><span class="mins">30 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las dos parejas de frases y di qué cambia.</li>
+        <li>Mira la forma en la tabla.</li>
+        <li>Lee los tres usos con sus ejemplos.</li>
+        <li>Ahora habla tú: cuenta tu caso.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">El contraste</p>
+      <h4>Qué cambia entre las dos frases</h4>
+      <p><b>Si aceptara</b> la beca, <b>estudiaría</b> fuera.</p><p><b>Si hubiera aceptado</b>, <b>habría estudiado</b> fuera.</p>
+      <p><b>Haría</b> la maleta mañana.</p><p><b>Habría hecho</b> la maleta hace cinco años.</p>
+      <p>El <b>condicional simple</b> habla de lo que harías ahora o en el futuro (haría). El <b>condicional compuesto</b> habla de lo que habrías hecho en el pasado, y casi siempre va con <b>si + pluscuamperfecto de subjuntivo</b> (si hubiera aceptado).</p>
+      <details><summary>بالعربي</summary><div class="body"><p>El &lt;b&gt;condicional simple&lt;/b&gt; habla de lo que harías ahora o en el futuro (haría). El &lt;b&gt;condicional compuesto&lt;/b&gt; habla de lo que habrías hecho en el pasado, y casi siempre va con &lt;b&gt;si + pluscuamperfecto de subjuntivo&lt;/b&gt; (si hubiera aceptado).</p></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <p class="tag">La forma</p>
+        <h4>Tabla resumen</h4>
+        <table><tr><th>Estructura</th><th>Forma</th><th>Ejemplo</th></tr><tr><td>condicional simple</td><td>haría, harías, haría, haríamos, haríais, harían</td><td>Haría la maleta mañana.</td></tr><tr><td>condicional compuesto</td><td>habría + participio</td><td>Habría estudiado fuera.</td></tr><tr><td>si + imperfecto de subjuntivo</td><td>si aceptara, si tuviera, si pudiera</td><td>Si aceptara, me iría.</td></tr><tr><td>si + pluscuamperfecto de subjuntivo</td><td>si hubiera aceptado</td><td>Si hubiera aceptado, habría estudiado.</td></tr><tr><td>arrepentirse de</td><td>me arrepiento de + infinitivo / de haber + participio</td><td>Me arrepiento de no haber aceptado.</td></tr></table>
+        <div class="audio"><span class="tag">Audio</span><audio controls preload="metadata" src="assets/audio/cond-simple.mp3"></audio></div>
+      </div>
+      <div class="card">
+        <p class="tag">Los usos</p>
+        <h4>Cuándo lo usamos</h4>
+        <p><b>1 · Lo que harías</b></p><p>Si aceptara la beca, estudiaría fuera.</p><p><i>condicional simple: situación abierta, todavía posible.</i></p><p><b>2 · Lo que habrías hecho</b></p><p>Si hubiera aceptado, habría estudiado fuera.</p><p><i>condicional compuesto: el pasado ya no se puede cambiar.</i></p><p><b>3 · El arrepentimiento</b></p><p>Me arrepiento de no haber aceptado.</p><p><i>arrepentirse de + haber + participio.</i></p>
+        <div class="audio"><span class="tag">Audio</span><audio controls preload="metadata" src="assets/audio/cond-compuesto.mp3"></audio></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Ahora habla tú</p>
+      <h4>Cuenta tu caso con estas estructuras</h4>
+      <details><summary>¿Cómo hablo y cómo respondo? (3 pasos)</summary><div class="body">
+        <ol><li><b>Imita:</b> usa la frase del ejemplo con tus palabras.</li><li><b>Di tu idea:</b> tu caso real, con detalles.</li><li><b>Responde y pregunta:</b> «¿Y tú?».</li></ol>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="stephead"><span class="num">03</span><h2>Vídeo</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira el clip y di de qué habla, sin leer nada.</li>
+        <li>Escucha cómo usa la estructura de la clase.</li>
+        <li>Contesta las dos preguntas del clip.</li>
+        <li>Habla un minuto imitando el uso.</li>
+      </ol>
+    </div>
+    <p>Cuatro entrevistas reales en español. Mira un clip, escucha cómo usa la estructura, y después imita su forma de hablar.</p>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Clip 1 · condicional simple</p><h4>Mi largo viaje por la vida</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Ramón Bayés, psicólogo</p>
+        <p><a href="https://www.youtube.com/watch?v=vSrjyUELkKM" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> cómo dice lo que <b>haría</b> o lo que <b>podría</b> hacer.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 2 · condicional compuesto</p><h4>Por qué algunas personas superan el trauma y otras no</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Boris Cyrulnik, neuropsiquiatra</p>
+        <p><a href="https://www.youtube.com/watch?v=_IugzPwpsyY" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> las frases con <b>habría</b> + participio al hablar del pasado.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 3 · oportunidad</p><h4>Somos lo que la educación hace de nosotros</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Francisco Mora, neurocientífico</p>
+        <p><a href="https://www.youtube.com/watch?v=ETagN9TDZJI" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> cómo cuenta la oportunidad que cambió su camino.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 4 · arrepentimiento</p><h4>Una filosofía ancestral para la vida</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Francesc Miralles, escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=uWZx5pakm7E" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> las frases con <b>me arrepiento de</b> o <b>si hubiera</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div></div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="stephead"><span class="num">04</span><h2>Vocabulario y lectura</h2><span class="mins">20 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las nueve palabras y su frase.</li>
+        <li>Lee el texto en voz alta.</li>
+        <li>Contesta las dos preguntas.</li>
+        <li>Repasa el banco de palabras del final.</li>
+      </ol>
+    </div>
+    <div class="vocab"><div class="v"><div class="t"><b>la beca</b> <span class="pron">la BE-ca</span><div class="ex">el dinero que te paga una institución para estudiar.</div><details><summary>بالعربي</summary><div class="body"><p>المنحة</p></div></details></div></div><div class="v"><div class="t"><b>la solicitud</b> <span class="pron">la so-li-ci-TUD</span><div class="ex">el papel que envías para pedir algo.</div><details><summary>بالعربي</summary><div class="body"><p>الطلب</p></div></details></div></div><div class="v"><div class="t"><b>la plaza</b> <span class="pron">la PLA-za</span><div class="ex">el sitio libre en un curso o en una universidad.</div><details><summary>بالعربي</summary><div class="body"><p>المكان / المقعد</p></div></details></div></div><div class="v"><div class="t"><b>la oportunidad</b> <span class="pron">la o-por-tu-ni-DAD</span><div class="ex">el momento bueno para hacer algo.</div><details><summary>بالعربي</summary><div class="body"><p>الفرصة</p></div></details></div></div><div class="v"><div class="t"><b>el extranjero</b> <span class="pron">el ex-tran-JE-ro</span><div class="ex">un país que no es el tuyo.</div><details><summary>بالعربي</summary><div class="body"><p>الخارج</p></div></details></div></div><div class="v"><div class="t"><b>el miedo</b> <span class="pron">el MIE-do</span><div class="ex">lo que sientes cuando algo te asusta.</div><details><summary>بالعربي</summary><div class="body"><p>الخوف</p></div></details></div></div><div class="v"><div class="t"><b>la logística</b> <span class="pron">la lo-GÍS-ti-ca</span><div class="ex">organizar el transporte y los almacenes.</div><details><summary>بالعربي</summary><div class="body"><p>اللوجستيك</p></div></details></div></div><div class="v"><div class="t"><b>arrepentirse</b> <span class="pron">a-rre-pen-TIR-se</span><div class="ex">pensar que habrías hecho otra cosa.</div><details><summary>بالعربي</summary><div class="body"><p>يندم</p></div></details></div></div></div>
+    <h3 style="margin-top:22px">Leo: «Dos cartas, dos decisiones»</h3>
+    <div class="card">
+      <p>Marta tenía veinticuatro años cuando recibió la carta. Una universidad de Berlín le ofreció una beca para estudiar un año. Era la oportunidad de su vida, pero su madre estaba enferma y Marta decidió quedarse. Dijo que no podía dejarla sola. Cinco años después, Marta trabaja en la misma oficina y piensa en la carta casi todos los días. Si hubiera aceptado, habría estudiado fuera. Ahmed recibió la misma carta. La dejó encima de la mesa y esperó una semana. Cuando por fin decidió irse, su madre ya estaba mejor y él hizo la maleta.</p>
+      <details><summary>Glosario del texto</summary><div class="body"><table><tr><th>Palabra</th><th>Significado</th></tr><tr><td>la beca</td><td>el dinero que te dan para estudiar.</td></tr><tr><td>la solicitud</td><td>el papel que entregas para pedir algo.</td></tr><tr><td>la plaza</td><td>el sitio que consigues en un curso o un trabajo.</td></tr><tr><td>el extranjero</td><td>otro país.</td></tr><tr><td>el miedo</td><td>lo que sientes cuando algo te asusta.</td></tr><tr><td>la logística</td><td>los planes prácticos de un viaje o una mudanza.</td></tr><tr><td>arrepentirse</td><td>sentir pena por algo que hiciste o no hiciste.</td></tr></table></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Por qué se quedó Marta?</h4><p>A) Porque no le gustaba Berlín.<br>B) Porque su madre estaba enferma.<br>C) Porque no tenía dinero.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. Su madre estaba enferma y decidió quedarse.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>¿Qué hizo Ahmed al final?</h4><p>A) Rompió la carta.<br>B) Hizo la maleta y se fue.<br>C) Vendió la beca.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. Esperó una semana y decidió irse.</p></div></details></div></div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Banco de palabras · 9</p>
+      <h4>Las palabras clave de la sesión</h4>
+      <div class="grid g3" style="margin-top:8px"><div class="phrase"><b>la beca</b><br>el dinero que te paga una institución para estudiar.</div><div class="phrase"><b>la solicitud</b><br>el papel que envías para pedir algo.</div><div class="phrase"><b>la plaza</b><br>el sitio libre en un curso o en una universidad.</div><div class="phrase"><b>la oportunidad</b><br>el momento bueno para hacer algo.</div><div class="phrase"><b>el extranjero</b><br>un país que no es el tuyo.</div><div class="phrase"><b>el miedo</b><br>lo que sientes cuando algo te asusta.</div><div class="phrase"><b>la logística</b><br>organizar el transporte y los almacenes.</div><div class="phrase"><b>arrepentirse</b><br>pensar que habrías hecho otra cosa.</div></div>
+    </div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="stephead"><span class="num">05</span><h2>Conversación</h2><span class="mins">25 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> lee el diálogo con un compañero.</li>
+        <li>Cambiad los papeles.</li>
+        <li>Cuenta tu caso dos minutos.</li>
+        <li>Escucha a tu compañero y pregúntale.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">Diálogo modelo</p>
+      <h4>Hablamos</h4>
+      <p><b>A:</b> ¿Te arrepientes de algo?</p><p><b>B:</b> Sí. Me arrepiento de no haber aceptado una beca.</p><p><b>A:</b> ¿Y qué habrías hecho?</p><p><b>B:</b> Si la hubiera aceptado, habría estudiado un año en Berlín.</p><p><b>A:</b> ¿Y ahora qué harías si te la dieran otra vez?</p><p><b>B:</b> Ahora la aceptaría sin pensarlo.</p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><p class="tag">Rol A</p><h4>Pregunta</h4><p>Pregunta a tu compañero por su caso: qué hacía antes / qué meta tiene, y por qué. Reacciona a lo que te cuenta.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Y antes qué hacías? ¿Desde cuándo? ¿Y qué harás si sale bien?</p></div></details></div>
+      <div class="card"><p class="tag">Rol B</p><h4>Cuenta</h4><p>Cuenta tu caso con las estructuras de la clase: tres ejemplos mínimo, con detalles reales.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Marta tenía veinticuatro años cuando recibió la carta. Una universidad de Berlín le ofreció una beca para estudiar un año.</p></div></details></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Habla dos minutos</p>
+      <h4>Tu turno</h4>
+      <p>Escribe seis frases: tres con si + imperfecto de subjuntivo + condicional y tres con si + pluscuamperfecto de subjuntivo + condicional compuesto.</p>
+      <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    </div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="stephead"><span class="num">06</span><h2>Práctica</h2><span class="mins">10 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> completa las cuatro frases.</li>
+        <li>Escucha los tres dictados y escribe la frase.</li>
+        <li>Mira la pizarra de errores al final.</li>
+      </ol>
+    </div>
+    <div class="card practice">
+      <p class="tag">1 · Completa</p>
+      <h4>Las estructuras de la clase</h4>
+      <p>1. Si <input type="text" data-a="tuviera"> dinero, viajaría a Berlín. (tener)</p><p>2. Si hubiera estudiado, <input type="text" data-a="habría aprobado"> el examen. (aprobar)</p><p>3. Me arrepiento de no <input type="text" data-a="haber aceptado"> la beca. (aceptar)</p><p>4. Yo <input type="text" data-a="habría hecho"> lo mismo en tu lugar. (hacer)</p>
+      <button class="primary" id="btnCheck">Comprobar</button>
+      <p id="checkOut" style="margin-top:10px"></p>
+      <details><summary>Ver respuesta esperada</summary><div class="body"><p><b>tuviera</b> · <b>habría aprobado</b> · <b>haber aceptado</b> · <b>habría hecho</b></p></div></details>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">2 · Dictados</p>
+      <h4>Escucha y escribe</h4>
+      <div class="audio"><span class="tag">Dictado 1</span><audio controls preload="metadata" src="assets/audio/dictado-1.mp3"></audio></div><details><summary>Ver la frase</summary><div class="body"><p>Si hubiera aceptado, habría estudiado fuera.</p></div></details><div class="audio"><span class="tag">Dictado 2</span><audio controls preload="metadata" src="assets/audio/dictado-2.mp3"></audio></div><details><summary>Ver la frase</summary><div class="body"><p>Me arrepiento de no haber aceptado la beca.</p></div></details><div class="audio"><span class="tag">Dictado 3</span><audio controls preload="metadata" src="assets/audio/dictado-3.mp3"></audio></div><details><summary>Ver la frase</summary><div class="body"><p>Si tuviera otra oportunidad, la aceptaría.</p></div></details>
+    </div>
+    <details style="margin-top:14px"><summary>Pizarra de errores</summary><div class="body">
+      <table><tr><th>Error</th><th>Corrección</th><th>Por qué</th></tr>
+      <tr><td>Antes vivo en un pueblo</td><td>Antes vivía en un pueblo</td><td>lo de antes va en imperfecto</td></tr>
+      <tr><td>Ya no fumo todavía</td><td>Ya no fumo / Todavía fumo</td><td>son opuestos: elige uno</td></tr>
+      <tr><td>Si ahorro, compro el billete</td><td>Si ahorro, compraré el billete</td><td>con si + presente, el resultado va en futuro</td></tr></table>
+    </div></details>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="stephead"><span class="num">07</span><h2>Cierre</h2><span class="mins">5 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> di la idea más útil de la clase.</li>
+        <li>Resume en dos frases lo que has aprendido.</li>
+        <li>Mira la tarea y el reto de la próxima sesión.</li>
+      </ol>
+    </div>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué idea te llevas de la clase?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Me llevo la diferencia: condicional simple para lo que harías, condicional compuesto para lo que habrías hecho.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>Resume tu oportunidad en dos frases.</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Recibí una oferta para trabajar fuera y no la acepté. Si la hubiera aceptado, habría aprendido otro idioma.</p></div></details></div></div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Tarea y próxima sesión</p>
+      <h4>Para la próxima clase</h4>
+      <p>Escribe seis frases: tres con si + imperfecto de subjuntivo + condicional y tres con si + pluscuamperfecto de subjuntivo + condicional compuesto.</p>
+      <p><b>Reto de la próxima sesión: llega con algo que quieres pedirle a alguien.</b></p>
+      <p><b>¿Cómo lo dirías…?</b> «إزاي تقول: لو كنت عرفت، كنت جيت بدري؟»</p>
+      <details><summary>Convertirlo a español</summary><div class="body"><p>Si lo hubiera sabido, habría venido antes.</p></div></details>
+    </div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+  </section>
+</main>
+<footer>© 2026 Spanish with Mo · B1.1 · Sesión 05 · 120 min</footer>
+<script>
+(function(){
+  var SPLIT=[15,30,15,20,25,10,5], TOTAL=SPLIT.reduce(function(a,b){return a+b;},0);
+  var sec=0, left=SPLIT[0]*60, running=false, tick=null;
+  var clock=document.getElementById('timerClock'), label=document.getElementById('timerLabel');
+  var fill=document.getElementById('timerFill');
+  function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
+    return (h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+  function render(){
+    clock.textContent=fmt(left);
+    var rest=left; for(var k=sec+1;k<SPLIT.length;k++){rest+=SPLIT[k]*60;}
+    label.textContent='Paso '+String(sec+1).padStart(2,'0')+' · '+SPLIT[sec]+' min · quedan '+Math.ceil(rest/60)+' min de clase';
+    var total=SPLIT[sec]*60;
+    fill.style.width=Math.min(100,Math.max(0,(1-left/total)*100))+'%';
+    if(left<=0){clock.style.color='#ffd79a';}
+  }
+  function step(){ if(!running)return; left--; if(left===0){document.body.dataset.alerta='1';}
+    if(left<0){left=0;running=false;clearInterval(tick);} render(); }
+  document.getElementById('btnStart').onclick=function(){ if(!running){running=true;clearInterval(tick);tick=setInterval(step,1000);} };
+  document.getElementById('btnPause').onclick=function(){ running=false;clearInterval(tick); };
+  document.getElementById('btnReset').onclick=function(){ running=false;clearInterval(tick); left=SPLIT[sec]*60; render(); };
+  document.querySelectorAll('#steps a').forEach(function(a,i){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('#steps a').forEach(function(b){b.classList.remove('active');});
+      a.classList.add('active'); sec=i; left=SPLIT[i]*60; render();
+    });
+  });
+  render();
+  // contadores de habla y preguntas
+  var counts={talk:0,ask:0};
+  document.querySelectorAll('[data-inc]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.inc; counts[k]=(counts[k]||0)+1;
+      document.querySelectorAll('[data-count="'+k+'"]').forEach(function(e){e.textContent=counts[k];});
+    });
+  });
+  // modo Presentar
+  var pres=document.getElementById('btnPresent');
+  if(pres){pres.addEventListener('click',function(){
+    document.body.classList.toggle('presentar');
+    pres.textContent=document.body.classList.contains('presentar')?'Salir de Presentar':'Presentar';
+  });}
+  // práctica: comprobar
+  var btn=document.getElementById('btnCheck');
+  if(btn){btn.onclick=function(){
+    var ok=0,tot=0;
+    document.querySelectorAll('.practice input[type=text]').forEach(function(inp){
+      tot++;
+      var v=(inp.value||'').trim().toLowerCase().replace(/\s+/g,' ');
+      var good=(inp.dataset.a||'').toLowerCase();
+      var right = v===good;
+      inp.style.borderColor = right? '#1f6f5c':'#9b2c2c';
+      if(right) ok++;
+    });
+    document.getElementById('checkOut').innerHTML='<span class="'+(ok===tot?'ok':'no')+'">'+ok+' / '+tot+' correctas</span>';
+  };}
+})();
+</script>
+</body>
+</html>

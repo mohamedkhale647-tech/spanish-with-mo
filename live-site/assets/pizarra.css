@@ -1,0 +1,155 @@
+/* Pizarra · lienzo infinito para las páginas de sesión de Spanish with Mo.
+   Se carga después del <style> de la página, así que gana sobre las reglas viejas.
+   Dos montajes: tablero dentro de la página (.pizarra) y tablero a pantalla completa (.bd--dark). */
+
+.pizarra{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.pizarra .bdwrap{margin:12px 0 0}
+
+/* barra de herramientas */
+.pizarra .bdbar, .bd--dark .bdbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.bd--dark .bd-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px}
+.bd--dark .bd-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bd--dark .bdbar{margin:0}
+
+/* botones */
+.pizarra .bd-btn, .bd--dark .bd-btn{
+  appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;line-height:1;
+  padding:10px 12px;border-radius:10px;border:1px solid var(--line,#E8DFCD);
+  background:#fff;color:var(--ink,#241A12);cursor:pointer;min-height:40px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+}
+.pizarra .bd-btn:hover{background:#F4F7FC}
+.pizarra .bd-btn.on{background:var(--navy,#0E3A6E);color:#fff;border-color:var(--navy,#0E3A6E)}
+.bd--dark .bd-btn{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.bd--dark .bd-btn:hover{background:rgba(255,255,255,.14)}
+.bd--dark .bd-btn.on{background:#C9A227;border-color:#C9A227;color:#0F2A44}
+.pizarra .bd-btn:active, .bd--dark .bd-btn:active{transform:translateY(1px)}
+.pizarra .bd-btn:focus-visible, .bd--dark .bd-btn:focus-visible{outline:2px solid #0E3A6E;outline-offset:2px}
+.bd--dark .bd-btn:focus-visible{outline-color:#C9A227}
+.pizarra .bd-btn[disabled], .bd--dark .bd-btn[disabled]{cursor:default}
+
+.pizarra .bd-sep, .bd--dark .bd-sep{flex:0 0 1px;align-self:stretch;background:var(--line,#E8DFCD);margin:2px 4px;width:1px}
+.bd--dark .bd-sep{background:rgba(255,255,255,.25);height:24px;align-self:center}
+
+/* colores */
+.pizarra .bd-sw, .bd--dark .bd-sw{
+  width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;
+  border:1px solid rgba(0,0,0,.18);cursor:pointer;box-shadow:inset 0 0 0 2px #fff;
+}
+.pizarra .bd-sw.on{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--navy,#0E3A6E)}
+.bd--dark .bd-sw{border-color:rgba(255,255,255,.55)}
+.bd--dark .bd-sw.on{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #C9A227}
+.pizarra .bd-sw:focus-visible, .bd--dark .bd-sw:focus-visible{outline:2px solid #0E3A6E;outline-offset:2px}
+.pizarra .bd-colorwrap, .bd--dark .bd-colorwrap{
+  width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;overflow:hidden;
+  border:1px dashed var(--line,#E8DFCD);cursor:pointer;position:relative;background:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.bd--dark .bd-colorwrap{border-color:rgba(255,255,255,.5);background:transparent}
+.pizarra .bd-colorwrap input, .bd--dark .bd-colorwrap input{
+  position:absolute;inset:-8px;width:56px;height:56px;border:none;padding:0;cursor:pointer;background:none;
+}
+
+/* grosores */
+.pizarra .bd-width, .bd--dark .bd-width{
+  width:34px;height:34px;min-height:34px;padding:0;border-radius:10px;
+  border:1px solid var(--line,#E8DFCD);background:#fff;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.pizarra .bd-width.on{background:var(--navy,#0E3A6E);border-color:var(--navy,#0E3A6E)}
+.pizarra .bd-width i, .bd--dark .bd-width i{display:block;border-radius:50%;background:var(--ink,#241A12)}
+.bd--dark .bd-width{background:transparent;border-color:rgba(255,255,255,.35)}
+.bd--dark .bd-width i{background:#fff}
+.bd--dark .bd-width.on{background:#C9A227;border-color:#C9A227}
+.bd--dark .bd-width.on i{background:#0F2A44}
+
+.pizarra .bd-zoom, .bd--dark .bd-zoom{min-width:62px;justify-content:center;font-variant-numeric:tabular-nums}
+.bd-break{flex:0 0 100%;height:0;margin:0;padding:0}
+.bd-colors, .bd-widths{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap}
+
+/* lienzo */
+.pizarra .bdcanvas{
+  position:relative;border:1px solid var(--line,#E8DFCD);border-radius:12px;overflow:hidden;
+  background:#fff;touch-action:none;height:clamp(340px,62vh,620px);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.bd--dark .bdcanvas{position:relative;overflow:hidden;background:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bd--dark .bdcanvas--fill{flex:1 1 auto;min-height:0;height:auto}
+@media (max-width:640px){ .pizarra .bdcanvas{height:clamp(300px,58vh,460px)} }
+
+.pizarra .bdcanvas canvas, .bd--dark .bdcanvas canvas{
+  display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;outline:none;
+}
+.pizarra .bdcanvas canvas.mode-pan, .bd--dark .bdcanvas canvas.mode-pan{cursor:grab}
+.pizarra .bdcanvas canvas.mode-pan.panning, .bd--dark .bdcanvas canvas.mode-pan.panning{cursor:grabbing}
+.pizarra .bdcanvas canvas.mode-text, .bd--dark .bdcanvas canvas.mode-text{cursor:text}
+.pizarra .bdcanvas canvas.mode-select, .bd--dark .bdcanvas canvas.mode-select{cursor:default}
+.pizarra .bdcanvas canvas.mode-eraser, .bd--dark .bdcanvas canvas.mode-eraser{cursor:cell}
+
+/* cuadro de texto */
+.bd-textedit{
+  position:absolute;z-index:5;margin:0;padding:2px 4px;border:1px dashed #0E3A6E;
+  border-radius:6px;background:rgba(255,255,255,.96);resize:none;overflow:hidden;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.25;
+  color:#0E3A6E;box-shadow:0 4px 14px rgba(14,58,110,.12);outline:none;
+}
+
+/* aviso */
+.bd-toast{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+  background:rgba(14,58,110,.94);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:999px;
+  pointer-events:none;opacity:0;transition:opacity .18s ease;z-index:6;max-width:90%;text-align:center;
+}
+.bd-toast.show{opacity:1}
+
+/* en el móvil la barra se reparte en varias filas: todos los controles a la vista */
+@media (max-width:640px){
+  .pizarra .bdbar, .bd--dark .bdbar{flex-wrap:wrap;gap:5px;overflow:visible;padding-bottom:0}
+  .bd--dark .bd-bar{flex-wrap:wrap;gap:5px;padding:7px 8px}
+  .bd--dark .bd-grp{flex-wrap:wrap;gap:5px;flex:1 1 auto}
+  .bd--dark .bd-close{flex:0 0 auto;margin-left:auto}
+  .pizarra .bd-btn, .bd--dark .bd-btn{padding:8px 9px;font-size:12px;min-height:36px;border-radius:9px}
+  .pizarra .bd-sw, .bd--dark .bd-sw{width:26px;height:26px;min-height:26px}
+  .pizarra .bd-colorwrap, .bd--dark .bd-colorwrap{width:28px;height:28px;min-height:28px}
+  .pizarra .bd-width, .bd--dark .bd-width{width:30px;height:30px;min-height:30px}
+  .pizarra .bd-zoom, .bd--dark .bd-zoom{min-width:50px}
+  .pizarra .bd-sep, .bd--dark .bd-sep{display:none}
+  .bd-break{display:none}
+}
+
+/* floating round Pizarra button + full-screen panel (site-wide) */
+.bd{position:fixed;inset:0;width:100%;height:100%;z-index:9999;background:#fff;display:none;flex-direction:column}
+.bd.open{display:flex}
+.bd.open ~ .bfab{display:none}
+.bfab{position:fixed;right:16px;bottom:16px;z-index:55;width:56px;height:56px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#0F2A44;color:#fff;box-shadow:0 6px 18px rgba(15,42,68,.32);cursor:pointer}
+.bfab:hover{background:#173A5E}
+.bfab svg{width:26px;height:26px;display:block}
+@media(max-width:520px){.bfab{right:12px;bottom:12px;width:52px;height:52px}}
+
+/* barra del tablero a pantalla completa: fondo y contraste (igual que las páginas libro) */
+.bd--dark .bd-bar{background:#0F2A44;color:#fff;box-shadow:0 2px 10px rgba(15,42,68,.25)}
+.bd--dark .bd-btn.on{background:#C9A227;border-color:#C9A227;color:#0F2A44}
+.bd--dark .bd-close{margin-left:auto;min-height:40px;padding:10px 16px;border:0;border-radius:10px;background:#C9A227;color:#0F2A44;font:700 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.bd--dark .bd-sep{width:1px;height:24px;background:rgba(255,255,255,.25)}
+.bd--dark .bd-sw{width:30px;height:30px;min-height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.6);padding:0;cursor:pointer}
+.bd--dark .bd-sw.on{box-shadow:0 0 0 3px #C9A227;border-color:#fff}
+.bd--dark .bd-width{border-radius:8px}
+
+/* the floating Arabic toggle must never sit on content: reserve its footprint (36px button + 14px offset + 14px margin, plus any phone safe area) at the end of every page that carries it */
+body:has(.artog){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+
+/* phones: the Arabic toggle leaves the floating corner and takes its own row inside the sticky band, so it never sits over content */
+@media (max-width:560px){
+  body:has(.spine > .artog){padding-bottom:0}
+  .spine{flex-wrap:wrap}
+  .spine>.artog{position:static;left:auto;right:auto;bottom:auto;top:auto;margin:6px 0 2px auto;flex:0 0 100%;justify-content:center;grid-column:1/-1;justify-self:end;z-index:auto}
+  /* pages with no sticky header of their own: the toggle becomes its own sticky row at the top */
+  body>.artog{position:sticky;top:0;left:auto;right:auto;bottom:auto;width:100%;margin:0;justify-content:center;background:var(--bg,#fbfbfa);border-left:0;border-right:0;border-top:0;z-index:35}
+  body:has(> .artog){padding-bottom:0}
+}
+
+/* botón que abre la pizarra como capa desde la lección */
+.pz-open{appearance:none;-webkit-appearance:none;font:600 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px 22px;border-radius:10px;border:1px solid var(--navy,#0E3A6E);background:var(--navy,#0E3A6E);color:#fff;cursor:pointer;margin:6px 0 4px;display:inline-flex;align-items:center;gap:8px}
+.pz-open:hover{background:#0A2E57;border-color:#0A2E57}
+.pz-open:focus-visible{outline:2px solid #C9A227;outline-offset:2px}
+.pizarra .bdwrap[style*="display: none"]{display:none !important}

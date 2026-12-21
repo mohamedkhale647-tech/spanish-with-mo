@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1.3 · Sesión 04 · 120 min · El mensaje de la jefa · Spanish with Mo</title>
+<style>
+:root{
+  --navy:#012547; --navy-2:#0E3A6E; --cream:#FAF7F0; --gold:#B4741C; --gold-2:#8A5A12;
+  --ink:#2C3A4A; --line:#E4DCCB; --card:#FFFFFF; --soft:#F2EDE1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 Gentium,Georgia,serif}
+h1,h2,h3,h4{color:var(--navy);margin:0 0 .4em;line-height:1.2}
+h2{font-size:clamp(22px,2.4vw,30px)}
+h3{font-size:clamp(18px,1.8vw,22px)}
+p{margin:0 0 .7em}
+a{color:var(--navy-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(1,37,71,.18)}
+.top .bar{display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);display:inline-block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps a{color:#dfe6ef;text-decoration:none;font-size:13.5px;padding:6px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.16)}
+.steps a b{color:var(--gold);margin-right:4px}
+.steps a.active,.steps a:hover{background:rgba(255,255,255,.12);color:#fff}
+.topbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 12px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:6px 10px}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;color:#fff}
+.timer .lbl{font-size:12px;color:#c9d4e2}
+.timerbar{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:2px}
+.timerbar i{display:block;height:100%;background:var(--gold);width:0%}
+.hero{padding:34px 0 8px}
+.hero .kicker{color:var(--gold-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:6px 0 6px}
+.hero .sub{color:#5B6675;max-width:62ch}
+.reto{margin:18px 0 6px;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px}
+.reto h3{color:var(--gold);margin-bottom:6px}
+.reto p{color:#e7edf4;margin:0}
+section.step{padding:30px 0 6px;border-top:1px solid var(--line);margin-top:26px}
+.stephead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.num{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+.mins{color:#6b7688;font-size:14px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.guide h4{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.guide ol{margin:0;padding-left:20px}
+.guide li{margin:.25em 0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(1,37,71,.04)}
+.card h4{margin:0 0 6px;color:var(--navy)}
+.card .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.phrase{background:var(--soft);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0}
+.phrase b{color:var(--navy)}
+.ar{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif}
+.ar b{color:var(--gold)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--gold-2)}
+details[open]>summary::before{content:"▾ "}
+details .body{padding:0 14px 12px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+.audio{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+audio{width:100%}
+.transcript{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.transcript p{margin:0 0 .55em}
+.transcript .gap{color:var(--gold-2);font-weight:700}
+.frames{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.frames figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;height:120px;object-fit:cover}
+.frames figcaption{font-size:13.5px;padding:7px 9px;color:var(--ink)}
+.vocab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.vocab .v{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vocab .v img{width:100%;height:110px;object-fit:cover;display:block}
+.vocab .v .t{padding:9px 11px}
+.vocab .v b{color:var(--navy);font-size:17px}
+.vocab .v .pron{color:#6b7688;font-size:13.5px}
+.vocab .v .ex{font-size:14.5px;margin-top:4px}
+.counter{display:inline-flex;gap:10px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--navy);font-weight:700}
+.pending{background:#FFF8EC;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;color:var(--gold-2);font-weight:700;font-size:14px}
+button.mini{font-size:12.5px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);margin-left:6px}
+body.presentar .guide{display:none}
+body.presentar .card{padding:22px 24px}
+body.presentar h2{font-size:clamp(26px,3vw,36px)}
+body.presentar .steps a{font-size:14px}
+.practice input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:170px}
+.practice .ok{color:#1f6f5c;font-weight:700}
+.practice .no{color:#9b2c2c;font-weight:700}
+footer{padding:34px 0 60px;color:#6b7688;font-size:14px;text-align:center}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .top .bar{padding:8px 12px;gap:6px}
+  .brand{font-size:15px}
+  .topbtns{gap:6px;flex:1 1 100%;order:2}
+  .timer{padding:4px 8px}
+  .timer .t{font-size:15px}
+  button,.btn{padding:6px 10px;font-size:14px}
+  .steps{order:3;width:100%;margin-left:0;gap:5px}
+  .steps a{font-size:12px;padding:5px 7px}
+  .hero{padding:22px 0 4px}
+  .card,.guide{padding:13px 14px}
+  .frames img{height:104px}
+}
+
+.pending{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff6e0;border:1px solid #f0d9a8;font-size:14px;color:#6b4e12;line-height:1.6}
+.ttsbtn{margin-top:4px;padding:9px 13px;border-radius:10px;border:1px solid #d8c9a6;background:#fff;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="dot"></span> Spanish with Mo</div>
+    <nav class="steps" id="steps">
+      <a href="index.html#s1"><b>01</b>Escucha · 15′</a>
+      <a href="index.html#s2"><b>02</b>Gramática · 30′</a>
+      <a href="index.html#s3"><b>03</b>Vídeo · 15′</a>
+      <a href="index.html#s4"><b>04</b>Vocabulario · 20′</a>
+      <a href="index.html#s5"><b>05</b>Conversación · 25′</a>
+      <a href="index.html#s6"><b>06</b>Práctica · 10′</a>
+      <a href="index.html#s7"><b>07</b>Cierre · 5′</a>
+    </nav>
+    <div class="topbtns">
+      <div class="timer"><div>
+        <div class="lbl" id="timerLabel">Clase · 120 min</div>
+        <div class="t" id="timerClock">2:00:00</div>
+        <div class="timerbar"><i id="timerFill"></i></div>
+      </div></div>
+      <button class="primary" id="btnStart">Iniciar la clase</button>
+      <button class="ghost" id="btnPresent">Presentar</button>
+      <button class="ghost" id="btnPause">Pausar</button>
+      <button class="ghost" id="btnReset">Reiniciar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">B1.3 · Sesión 04 · 120 min</p>
+    <h1>El mensaje de la jefa</h1>
+    <p class="sub">El estilo indirecto: decir que, pedir que y preguntar si, en un mensaje que pasa de boca en boca por la oficina.</p>
+  </div>
+
+  <div class="reto">
+    <h3>El reto abre la clase</h3>
+    <p>Antes de empezar: cuenta en dos frases un mensaje que te llegó mal esta semana, con «me dijo que». Después escucha el mensaje de la jefa pasar por la oficina.</p>
+  </div>
+
+  <section class="step" id="s1">
+    <div class="stephead"><span class="num">01</span><h2>Escucha</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden — toca un bloque y vas a esa parte</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las seis viñetas y di qué crees que pasó.</li>
+        <li>Escucha el audio sin leer el texto.</li>
+        <li>Escucha otra vez y sigue la conversación en el paso 05.</li>
+        <li>Contesta las seis preguntas en voz alta.</li>
+      </ol>
+    </div>
+    <div class="frames"><figure><img src="assets/img/panel-1.jpg" alt="La jefa dice: la reunión es el lunes."><figcaption>1. La jefa dice: la reunión es el lunes.</figcaption></figure><figure><img src="assets/img/panel-2.jpg" alt="El empleado le cuenta la noticia a su colega."><figcaption>2. El empleado le cuenta la noticia a su colega.</figcaption></figure><figure><img src="assets/img/panel-3.jpg" alt="El colega lo repite por teléfono."><figcaption>3. El colega lo repite por teléfono.</figcaption></figure><figure><img src="assets/img/panel-4.jpg" alt="Todos lo escriben en la pizarra."><figcaption>4. Todos lo escriben en la pizarra.</figcaption></figure><figure><img src="assets/img/panel-5.jpg" alt="El lunes todos llegan a tiempo."><figcaption>5. El lunes todos llegan a tiempo.</figcaption></figure><figure><img src="assets/img/panel-6.jpg" alt="La jefa agradece al equipo."><figcaption>6. La jefa agradece al equipo.</figcaption></figure></div>
+
+    <h3 style="margin-top:22px">1 · Escucha sin leer</h3>
+    <div class="audio"><span class="tag">Audio · la historia</span><audio controls preload="metadata" src="assets/audio/historia.mp3"></audio></div>
+    <p>Escucha una vez sin leer. Después pasa al texto y escucha otra vez con el texto delante.</p>
+
+    <h3>2 · Lee y escucha: el texto</h3><details><summary>Mostrar el texto con huecos</summary><div class="body transcript"><p>La jefa dice: la reunión es el lunes. El empleado le cuenta la noticia a su colega. El colega lo repite por teléfono. Todos lo escriben en la pizarra. El lunes todos llegan a tiempo. La jefa agradece al equipo.</p></div></details>
+    
+
+    <h3>3 · Habla: seis preguntas</h3>
+    <p>Contesta en voz alta, con frases completas. Primero hablas tú; después abres la respuesta esperada.</p>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué dice la jefa al principio?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Que la reunión es el lunes.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>¿Cómo pasa el mensaje por la oficina?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>El empleado se lo cuenta a su colega, el colega lo repite por teléfono y todos lo escriben en la pizarra.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>¿Qué pasa el lunes?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Todos llegan a tiempo a la reunión.</p></div></details></div><div class="card"><p class="tag">Pregunta 4</p><h4>¿Qué hace la jefa al final?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Agradece al equipo.</p></div></details></div><div class="card"><p class="tag">Pregunta 5</p><h4>En el diálogo, ¿qué dijo la jefa sobre la reunión?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Que era el lunes y no el martes, que empezaba a las nueve y pidió que avisaran al equipo.</p></div></details></div><div class="card"><p class="tag">Pregunta 6</p><h4>Cuenta un mensaje que te dieron, con «dijo que» y «me preguntó si».</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Mi jefa me dijo que la reunión era el lunes y me preguntó si tenía el informe listo.</p></div></details></div></div>
+    <p style="margin-top:10px"><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <details><summary>بالعربي · شرح الخطوة</summary><div class="body"><p>اسمع الحكاية مرة من غير ما تقرا، وبعدين اقرا مع السماع، وبعد كده جاوب الست أسئلة بصوت عالي قبل ما تفتح الإجابة.</p></div></details>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="stephead"><span class="num">02</span><h2>Gramática</h2><span class="mins">30 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las dos parejas de frases y di qué cambia.</li>
+        <li>Mira la forma en la tabla.</li>
+        <li>Lee los tres usos con sus ejemplos.</li>
+        <li>Ahora habla tú: cuenta tu caso.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">El contraste</p>
+      <h4>Qué cambia entre las dos frases</h4>
+      <p><b>Dijo que</b> la reunión <b>era</b> el lunes. (presente → imperfecto)</p><p><b>Dice que</b> la reunión <b>es</b> el lunes. (introductor en presente)</p>
+      <p><b>Me pidió que le ayudara</b>. (mandato → subjuntivo)</p><p><b>Me preguntó si estaba bien</b>. (sí o no → si)</p>
+      <p>Cuando contamos lo que otra persona dijo, no repetimos sus palabras: las contamos con nuestro verbo, y el verbo del mensaje da un paso atrás si el verbo introductor está en pasado. Presente → imperfecto, pretérito → pluscuamperfecto, futuro → condicional. Un mandato pasa a subjuntivo, una pregunta de sí o no lleva «si», y una pregunta con palabra lleva su palabra sin «si». Con el verbo introductor en presente, el tiempo no cambia.</p>
+      <details><summary>بالعربي</summary><div class="body"><p>Cuando contamos lo que otra persona dijo, no repetimos sus palabras: las contamos con nuestro verbo, y el verbo del mensaje da un paso atrás si el verbo introductor está en pasado. Presente → imperfecto, pretérito → pluscuamperfecto, futuro → condicional. Un mandato pasa a subjuntivo, una pregunta de sí o no lleva «si», y una pregunta con palabra lleva su palabra sin «si». Con el verbo introductor en presente, el tiempo no cambia.</p></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <p class="tag">La forma</p>
+        <h4>Tabla resumen</h4>
+        <table><tr><th>Estructura</th><th>Forma</th><th>Ejemplo</th></tr><tr><td>«La reunión es el lunes»</td><td>Dijo que la reunión era el lunes</td><td>presente → imperfecto</td></tr><tr><td>«Trabajé ayer»</td><td>Dijo que había trabajado ayer</td><td>pretérito → pluscuamperfecto</td></tr><tr><td>«Iré mañana»</td><td>Dijo que iría mañana</td><td>futuro → condicional</td></tr><tr><td>«Ayúdame»</td><td>Me pidió que le ayudara</td><td>mandato → subjuntivo</td></tr><tr><td>«¿Estás bien?»</td><td>Me preguntó si estaba bien</td><td>pregunta de sí o no → si</td></tr><tr><td>«¿Dónde vives?»</td><td>Me preguntó dónde vivía</td><td>pregunta con palabra → su palabra, sin si</td></tr><tr><td>«Estoy cansado» (hoy)</td><td>Dice que está cansado</td><td>introductor en presente: no cambia</td></tr></table>
+        <div class="audio"><span class="tag">Audio · la escucha</span><audio controls preload="metadata" src="assets/audio/escucha.mp3"></audio></div>
+      </div>
+      <div class="card">
+        <p class="tag">Los usos</p>
+        <h4>Cuándo lo usamos</h4>
+        <p><b>USO 1 · contar una información</b></p><p>Dijo que la reunión era el lunes.</p><p><i>el mensaje, con el tiempo un paso atrás.</i></p><p><b>USO 2 · contar un mandato</b></p><p>Me pidió que avisara al equipo.</p><p><i>el mandato pasa a imperfecto de subjuntivo.</i></p><p><b>USO 3 · contar una pregunta</b></p><p>Me preguntó si estaba bien. / Me preguntó dónde vivía.</p><p><i>con si, o con su palabra sin si.</i></p>
+        <div class="audio"><span class="tag">Audio · la escucha 2</span><audio controls preload="metadata" src="assets/audio/escucha-2.mp3"></audio></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Ahora habla tú</p>
+      <h4>Cuenta tu caso con estas estructuras</h4>
+      <details><summary>¿Cómo hablo y cómo respondo? (3 pasos)</summary><div class="body">
+        <ol><li><b>Imita:</b> usa la frase del ejemplo con tus palabras.</li><li><b>Di tu idea:</b> tu caso real, con detalles.</li><li><b>Responde y pregunta:</b> «¿Y tú?».</li></ol>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="stephead"><span class="num">03</span><h2>Vídeo</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira el clip y di de qué habla, sin leer nada.</li>
+        <li>Escucha cómo usa la estructura de la clase.</li>
+        <li>Contesta las dos preguntas del clip.</li>
+        <li>Habla un minuto imitando el uso.</li>
+      </ol>
+    </div>
+    <p>Cuatro entrevistas reales en español. Mira un clip, escucha cómo usa la estructura, y después imita su forma de hablar.</p>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Clip 1 · el mensaje · la comunicación</p><h4>Lo que piensas no siempre es real</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · David del Rosario, investigador en neurociencia</p>
+        <p><a href="https://www.youtube.com/watch?v=nJMwKB5JAuU" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> contar lo que otro dijo: <b>dijo que</b>, <b>me preguntó si</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 2 · avisar · la educación</p><h4>&quot;Somos lo que la educación hace de nosotros&quot;</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Francisco Mora, doctor en Neurociencia</p>
+        <p><a href="https://www.youtube.com/watch?v=ETagN9TDZJI" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> avisar y explicar con <b>me pidió que avisara</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 3 · repetir · el tiempo</p><h4>&quot;Intento que cada día sea una pequeña vida en 24 horas&quot;</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Jordi Sierra i Fabra, escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=eZPcCyFSN-Y" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> repetir un mensaje sin cambiarlo: <b>dice que</b> / <b>dijo que</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 4 · prometer · el deporte</p><h4>&quot;En la vida solo perseguimos lo que creemos que merecemos&quot;</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Millán Ludeña, deportista</p>
+        <p><a href="https://www.youtube.com/watch?v=z_McGpKA6fE" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> las promesas contadas: <b>prometió que mandaría</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div></div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="stephead"><span class="num">04</span><h2>Vocabulario y lectura</h2><span class="mins">20 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las nueve palabras y su frase.</li>
+        <li>Lee el texto en voz alta.</li>
+        <li>Contesta las dos preguntas.</li>
+        <li>Repasa el banco de palabras del final.</li>
+      </ol>
+    </div>
+    <div class="vocab"><div class="v"><img src="assets/img/01.jpg" alt="contar"><div class="t"><b>contar</b> <span class="pron">kon-TAR</span><div class="ex">Me gusta contar lo que me pasa en el trabajo.</div><details><summary>بالعربي</summary><div class="body"><p>بحب أحكي اللي بيحصلي في الشغل.</p></div></details></div></div><div class="v"><img src="assets/img/02.jpg" alt="decir"><div class="t"><b>decir</b> <span class="pron">de-SIR</span><div class="ex">Es difícil decir la verdad en ese momento.</div><details><summary>بالعربي</summary><div class="body"><p>صعب تقول الحقيقة في اللحظة دي.</p></div></details></div></div><div class="v"><img src="assets/img/03.jpg" alt="preguntar"><div class="t"><b>preguntar</b> <span class="pron">pre-gun-TAR</span><div class="ex">Prefiero preguntar antes de hacer nada.</div><details><summary>بالعربي</summary><div class="body"><p>بفضّل أسأل قبل ما أعمل أي حاجة.</p></div></details></div></div><div class="v"><img src="assets/img/04.jpg" alt="el mensaje"><div class="t"><b>el mensaje</b> <span class="pron">el men-SA-je</span><div class="ex">El mensaje de la jefa llegó a toda la oficina.</div><details><summary>بالعربي</summary><div class="body"><p>رسالة المديرة وصلت لكل المكتب.</p></div></details></div></div><div class="v"><img src="assets/img/05.jpg" alt="repetir"><div class="t"><b>repetir</b> <span class="pron">re-pe-TIR</span><div class="ex">No hace falta repetir la noticia dos veces.</div><details><summary>بالعربي</summary><div class="body"><p>مش لازم تكرر الخبر مرتين.</p></div></details></div></div><div class="v"><img src="assets/img/06.jpg" alt="prometer"><div class="t"><b>prometer</b> <span class="pron">pro-me-TER</span><div class="ex">Es fácil prometer y difícil cumplir.</div><details><summary>بالعربي</summary><div class="body"><p>سهل توعد وصعب تنفذ.</p></div></details></div></div><div class="v"><img src="assets/img/07.jpg" alt="explicar"><div class="t"><b>explicar</b> <span class="pron">eks-pli-KAR</span><div class="ex">Voy a explicar la razón al equipo.</div><details><summary>بالعربي</summary><div class="body"><p>هشرح السبب للفريق.</p></div></details></div></div><div class="v"><img src="assets/img/08.jpg" alt="avisar"><div class="t"><b>avisar</b> <span class="pron">a-vi-SAR</span><div class="ex">Hay que avisar del cambio de hora.</div><details><summary>بالعربي</summary><div class="body"><p>لازم نبلّغ بتغيير الميعاد.</p></div></details></div></div><div class="v"><img src="assets/img/09.jpg" alt="el chisme"><div class="t"><b>el chisme</b> <span class="pron">el CHIS-me</span><div class="ex">No me gustan los chismes de la oficina.</div><details><summary>بالعربي</summary><div class="body"><p>مش بحب نميمة المكتب.</p></div></details></div></div></div>
+    <h3 style="margin-top:22px">Leo: «El mensaje que llegó mal»</h3>
+    <div class="card">
+      <p>La jefa dice que la reunión es el lunes y no el martes, y que empieza a las nueve. Karim se lo cuenta a Nour por teléfono: dijo que la reunión era el lunes y me pidió que avisara al equipo. Pero ayer alguien le contó a Nour que era a las diez, así que alguien lo contó mal. Karim lo confirma otra vez: lunes a las nueve, y la jefa prometió que mandaría el orden del día.</p>
+      <details><summary>Glosario del texto</summary><div class="body"><table><tr><th>Palabra</th><th>Significado</th></tr><tr><td>el mensaje</td><td>الرسالة</td></tr><tr><td>avisar</td><td>يبلّغ</td></tr><tr><td>la noticia</td><td>الخبر</td></tr></table></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Pregunta 1</p><h4>«Iré a España», dijo. → ¿cómo se cuenta?</h4><p>A) Dijo que iré a España.<br>B) Dijo que iría a España.<br>C) Dijo que iba a España ayer.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. El futuro pasa a condicional.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>«¿Estás bien?», me preguntó. →</h4><p>A) Me preguntó que estás bien.<br>B) Me preguntó si estaba bien.<br>C) Me preguntó si estás bien.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. Pregunta de sí o no: si + imperfecto.</p></div></details></div></div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Banco de palabras · 9</p>
+      <h4>Las palabras clave de la sesión</h4>
+      <div class="grid g3" style="margin-top:8px"><div class="phrase"><b>contar</b><br>Me gusta contar lo que me pasa en el trabajo.</div><div class="phrase"><b>decir</b><br>Es difícil decir la verdad en ese momento.</div><div class="phrase"><b>preguntar</b><br>Prefiero preguntar antes de hacer nada.</div><div class="phrase"><b>el mensaje</b><br>El mensaje de la jefa llegó a toda la oficina.</div><div class="phrase"><b>repetir</b><br>No hace falta repetir la noticia dos veces.</div><div class="phrase"><b>prometer</b><br>Es fácil prometer y difícil cumplir.</div><div class="phrase"><b>explicar</b><br>Voy a explicar la razón al equipo.</div><div class="phrase"><b>avisar</b><br>Hay que avisar del cambio de hora.</div><div class="phrase"><b>el chisme</b><br>No me gustan los chismes de la oficina.</div></div>
+    </div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="stephead"><span class="num">05</span><h2>Conversación</h2><span class="mins">25 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> lee el diálogo con un compañero.</li>
+        <li>Cambiad los papeles.</li>
+        <li>Cuenta tu caso dos minutos.</li>
+        <li>Escucha a tu compañero y pregúntale.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">Diálogo modelo</p>
+      <h4>Hablamos</h4>
+      <div class="audio"><span class="tag">Audio · el diálogo</span><audio controls preload="metadata" src="assets/audio/dialogo.mp3"></audio></div>
+      <p><b>Karim:</b> ¿Sabes lo de la reunión? La jefa me lo dijo esta mañana.</p><p><b>Nour:</b> No. ¿Qué dijo exactamente?</p><p><b>Karim:</b> Dijo que la reunión era el lunes y no el martes.</p><p><b>Nour:</b> ¿Y te dijo a qué hora empezaba?</p><p><b>Karim:</b> Me dijo que empezaba a las nueve y me pidió que avisara al equipo.</p><p><b>Nour:</b> ¿Avisaste a todos? Porque ayer alguien me contó que era a las diez.</p><p><b>Karim:</b> Me avisó de que el horario había cambiado, y lo repetí en el grupo.</p><p><b>Nour:</b> Entonces alguien lo contó mal. ¿Me lo confirmas otra vez?</p><p><b>Karim:</b> Te lo confirmo: lunes a las nueve, y la jefa prometió que mandaría el orden del día.</p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><p class="tag">Rol A</p><h4>Pregunta</h4><p>Pregunta a tu compañero por su caso: qué hacía antes / qué meta tiene, y por qué. Reacciona a lo que te cuenta.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Y antes qué hacías? ¿Desde cuándo? ¿Y qué harás si sale bien?</p></div></details></div>
+      <div class="card"><p class="tag">Rol B</p><h4>Cuenta</h4><p>Cuenta tu caso con las estructuras de la clase: tres ejemplos mínimo, con detalles reales.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>La jefa dice: la reunión es el lunes. El empleado le cuenta la noticia a su colega. El colega lo repite por teléfono. Todos lo escriben en la pizarra. El lunes todos llegan a tiempo. La jefa agradece al equipo.</p></div></details></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Habla dos minutos</p>
+      <h4>Tu turno</h4>
+      <p>Prepara una tarea oral de dos minutos: cuenta un mensaje de la oficina (quién lo dijo, qué dijo, qué te pidió y qué te preguntó) con dijo que, me pidió que y me preguntó si.</p>
+      <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    </div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="stephead"><span class="num">06</span><h2>Práctica</h2><span class="mins">10 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> completa las cuatro frases.</li>
+        <li>Escucha los tres dictados y escribe la frase.</li>
+        <li>Mira la pizarra de errores al final.</li>
+      </ol>
+    </div>
+    <div class="card practice">
+      <p class="tag">1 · Completa</p>
+      <h4>Las estructuras de la clase</h4>
+      <p>1. «Estoy ocupado». → Dijo que <input type="text" data-a="estaba"> ocupado.</p><p>2. «Iré a España». → Dijo que <input type="text" data-a="iría"> a España.</p><p>3. «Vi la película». → Dijo que <input type="text" data-a="había visto"> la película.</p><p>4. Dice que <input type="text" data-a="quiere"> venir hoy. (querer)</p><p>5. «Ayúdame». → Me pidió que le <input type="text" data-a="ayudara">.</p><p>6. «¿Estás bien?». → Me preguntó <input type="text" data-a="si"> estaba bien.</p>
+      <button class="primary" id="btnCheck">Comprobar</button>
+      <p id="checkOut" style="margin-top:10px"></p>
+      <details><summary>Ver respuesta esperada</summary><div class="body"><p><b>estaba</b> · <b>iría</b> · <b>había visto</b> · <b>quiere</b> · <b>ayudara</b> · <b>si</b></p></div></details>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">2 · Dictados</p>
+      <h4>Escucha y escribe</h4>
+      <div class="card"><p class="tag">Dictado 1 · lo lee el profesor</p><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Dijo que la reunión era el lunes.</p></div></details></div><div class="card"><p class="tag">Dictado 2 · lo lee el profesor</p><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Me preguntó si estaba bien.</p></div></details></div><div class="card"><p class="tag">Dictado 3 · lo lee el profesor</p><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Me pidió que le ayudara.</p></div></details></div>
+    </div>
+    <details style="margin-top:14px"><summary>Pizarra de errores</summary><div class="body">
+      <table><tr><th>Error</th><th>Corrección</th><th>Por qué</th></tr>
+      <tr><td>Antes vivo en un pueblo</td><td>Antes vivía en un pueblo</td><td>lo de antes va en imperfecto</td></tr>
+      <tr><td>Ya no fumo todavía</td><td>Ya no fumo / Todavía fumo</td><td>son opuestos: elige uno</td></tr>
+      <tr><td>Si ahorro, compro el billete</td><td>Si ahorro, compraré el billete</td><td>con si + presente, el resultado va en futuro</td></tr></table>
+    </div></details>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="stephead"><span class="num">07</span><h2>Cierre</h2><span class="mins">5 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> di la idea más útil de la clase.</li>
+        <li>Resume en dos frases lo que has aprendido.</li>
+        <li>Mira la tarea y el reto de la próxima sesión.</li>
+      </ol>
+    </div>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué tres cosas te llevas de la sesión?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Me llevo decir que y pedir que, las preguntas con si, y la diferencia entre dice que (no cambia) y dijo que (un paso atrás).</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>Cuenta un mandato y una pregunta, en estilo indirecto.</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Me pidió que avisara al equipo. Me preguntó si tenía el informe.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>Di la misma frase con «dice» y con «dijo».</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Dice que está cansado. Dijo que estaba cansado.</p></div></details></div></div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Tarea y próxima sesión</p>
+      <h4>Para la próxima clase</h4>
+      <p>Prepara una tarea oral de dos minutos: cuenta un mensaje de la oficina (quién lo dijo, qué dijo, qué te pidió y qué te preguntó) con dijo que, me pidió que y me preguntó si.</p>
+      <p><b>Sesión 5 · La llamada de Omar — hablar por teléfono, dejar un recado y contar la llamada después.</b></p>
+      <p><b>¿Cómo lo dirías…?</b> «إزاي تقول: قالت إن الاجتماع كان يوم الاتنين؟»</p>
+      <details><summary>Convertirlo a español</summary><div class="body"><p>Dijo que la reunión era el lunes.</p></div></details>
+    </div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+  </section>
+</main>
+<footer>© 2026 Spanish with Mo · B1.3 · Sesión 04 · 120 min</footer>
+<script>
+(function(){
+  var SPLIT=[15,30,15,20,25,10,5], TOTAL=SPLIT.reduce(function(a,b){return a+b;},0);
+  var sec=0, left=SPLIT[0]*60, running=false, tick=null;
+  var clock=document.getElementById('timerClock'), label=document.getElementById('timerLabel');
+  var fill=document.getElementById('timerFill');
+  function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
+    return (h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+  function render(){
+    clock.textContent=fmt(left);
+    var rest=left; for(var k=sec+1;k<SPLIT.length;k++){rest+=SPLIT[k]*60;}
+    label.textContent='Paso '+String(sec+1).padStart(2,'0')+' · '+SPLIT[sec]+' min · quedan '+Math.ceil(rest/60)+' min de clase';
+    var total=SPLIT[sec]*60;
+    fill.style.width=Math.min(100,Math.max(0,(1-left/total)*100))+'%';
+    if(left<=0){clock.style.color='#ffd79a';}
+  }
+  function step(){ if(!running)return; left--; if(left===0){document.body.dataset.alerta='1';}
+    if(left<0){left=0;running=false;clearInterval(tick);} render(); }
+  document.getElementById('btnStart').onclick=function(){ if(!running){running=true;clearInterval(tick);tick=setInterval(step,1000);} };
+  document.getElementById('btnPause').onclick=function(){ running=false;clearInterval(tick); };
+  document.getElementById('btnReset').onclick=function(){ running=false;clearInterval(tick); left=SPLIT[sec]*60; render(); };
+  document.querySelectorAll('#steps a').forEach(function(a,i){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('#steps a').forEach(function(b){b.classList.remove('active');});
+      a.classList.add('active'); sec=i; left=SPLIT[i]*60; render();
+    });
+  });
+  render();
+  // contadores de habla y preguntas
+  var counts={talk:0,ask:0};
+  document.querySelectorAll('[data-inc]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.inc; counts[k]=(counts[k]||0)+1;
+      document.querySelectorAll('[data-count="'+k+'"]').forEach(function(e){e.textContent=counts[k];});
+    });
+  });
+  // modo Presentar
+  var pres=document.getElementById('btnPresent');
+  if(pres){pres.addEventListener('click',function(){
+    document.body.classList.toggle('presentar');
+    pres.textContent=document.body.classList.contains('presentar')?'Salir de Presentar':'Presentar';
+  });}
+  // práctica: comprobar
+  var btn=document.getElementById('btnCheck');
+  if(btn){btn.onclick=function(){
+    var ok=0,tot=0;
+    document.querySelectorAll('.practice input[type=text]').forEach(function(inp){
+      tot++;
+      var v=(inp.value||'').trim().toLowerCase().replace(/\s+/g,' ');
+      var good=(inp.dataset.a||'').toLowerCase();
+      var right = v===good;
+      inp.style.borderColor = right? '#1f6f5c':'#9b2c2c';
+      if(right) ok++;
+    });
+    document.getElementById('checkOut').innerHTML='<span class="'+(ok===tot?'ok':'no')+'">'+ok+' / '+tot+' correctas</span>';
+  };}
+})();
+</script>
+</body>
+</html>

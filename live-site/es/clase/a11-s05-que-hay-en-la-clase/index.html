@@ -1,0 +1,1008 @@
+<!doctype html><html lang="es" translate="no"><head><meta name="google" content="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A1.1 · 5 · ¿Qué hay en la clase? · Spanish with Mo</title><style>:root{--paper:#F8F6EF;--card:#fff;--ink:#241A12;--body:#3B2219;--muted:#6B5A4E;--line:#E8DFCD;
+--navy:#0E3A6E;--petrol:#0E3A6E;--soft:#E9EEF6;--ok:#2F6E52;--okbg:#E7F1EC;--bad:#A3241C;--badbg:#FBEAE7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--body);
+font:16px/24px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 72px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.mm{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;
+font-family:Fraunces,Georgia,serif;font-size:18px}
+.bt b{display:block;font-size:14px;line-height:1.2}
+.bt span{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav a{font-size:13px;color:var(--navy);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:#fff}
+.crumb{font-size:12.5px;color:var(--muted);margin:18px 0 6px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:34px;line-height:1.06;margin:0 0 6px;color:var(--ink)}
+h1 em{font-style:italic}
+.h1ar{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:17px;line-height:1.9;color:var(--muted);
+direction:ltr;text-align:left;margin:0 0 20px}
+.spine{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
+background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:0 0 8px}
+.spine a{text-decoration:none;color:var(--muted);padding:4px 2px 7px;border-bottom:2px solid transparent;display:block}
+.spine .n{display:block;font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+.spine .l{display:block;font-size:12.5px;line-height:1.2;color:var(--body)}
+.spine a[aria-current="step"]{color:var(--navy);border-bottom-color:transparent}
+.spine a[aria-current="step"] .l{color:var(--navy);font-weight:600;display:inline-block;border-bottom:2px solid var(--navy);padding-bottom:2px}
+.step{padding:34px 0 10px;border-top:1px solid var(--line);scroll-margin-top:76px}
+#s1{border-top:0}
+.snum{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.sh{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:24px;line-height:1.25;margin:0 0 6px;color:var(--ink)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.block h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;line-height:1.25;margin:2px 0 6px;color:var(--ink)}
+.kick2{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.chip{display:inline-block;font-size:11px;color:var(--navy);background:var(--soft);border-radius:999px;padding:2px 9px;margin:2px 0 8px}
+.es{font-size:16px;line-height:24px;color:var(--body);margin:6px 0 0}
+.ar{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;line-height:1.95;color:var(--muted);
+direction:ltr;text-align:left;margin:4px 0 0}
+.clip{display:flex;gap:14px;align-items:center;background:#1E2429;border-radius:12px;padding:16px;margin:0 0 14px;color:#fff}
+.clipbox{flex:0 0 auto;width:96px;height:72px;border-radius:9px;background:#2B333A;display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:6px}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;
+font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.play:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ptime{font-size:11.5px;color:#C9CFD4;margin:8px 0 0}
+.pbar{height:3px;background:#3A424A;border-radius:2px;margin:6px 0 0;overflow:hidden}
+.pbar span{display:block;height:100%;width:0;background:#fff;transition:width .2s}
+.cliptag{font-size:9px;letter-spacing:.1em;color:#C9CFD4}
+.cl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#C9CFD4;margin:0 0 6px}
+.cliptxt{flex:1 1 auto;min-width:0}
+.cliptxt .es{color:#F2EEE6;margin:0}
+.cliptxt .ar{color:#B9C0C6}
+.note{font-size:12.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px;margin:0 0 16px}
+.tl{border-top:1px dashed var(--line);padding:10px 0 0;margin:0 0 10px;cursor:pointer;border-radius:6px}
+.tl.on{background:var(--soft);box-shadow:0 0 0 6px var(--soft)}
+.tl:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.tl:first-child{border-top:0;padding-top:0}
+.who{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#B4741C;margin:0 0 2px}
+.tl:nth-child(even) .who{color:var(--navy)}
+.disc{border-top:1px solid var(--line);padding:14px 0 0;margin:14px 0 0}
+.disc:first-child{border-top:0;padding-top:0;margin-top:0}
+.disc .q{font-family:Fraunces,Georgia,serif;font-size:17px;color:var(--ink);margin:0}
+.tag2{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:8px 0 2px}
+.frow{display:grid;grid-template-columns:6.5rem 5rem 1fr;gap:6px 10px;align-items:baseline;
+border-top:1px solid var(--line);padding:8px 0}
+.frow:first-of-type{border-top:0}
+.frow .pn{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.frow .fv{font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--navy)}
+.frow .fe{font-size:14px;color:var(--muted)}
+.frow .fa{grid-column:1/-1;margin:0;font-size:14px}
+.sub{border-top:1px solid var(--line);margin:18px 0 0;padding:14px 0 0}
+.rule{border-top:1px solid var(--line);margin:12px 0 0;padding:12px 0 0}
+.rule:first-of-type{border-top:0;padding-top:0}
+.rule2{font-size:14px;color:var(--muted);margin:8px 0 0}
+.ex{font-size:15px;color:var(--ink);margin:6px 0 0}
+.pair{margin:4px 0 0;font-size:15px;color:var(--ink)}
+.tag3{display:inline-block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#B4741C;width:44px}
+.why{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.bad{color:var(--bad);text-decoration:line-through;margin:0;font-size:15px}
+.good{color:var(--ok);font-weight:600;margin:2px 0 0;font-size:15px}
+.cl-line{font-size:15.5px;margin:6px 0 0;color:var(--ink)}
+.nextp{border-top:1px solid var(--line);margin:18px 0 0;padding:14px 0 0}
+.np{font-size:16px;margin:0 0 2px}
+.foot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin:40px 0 0}
+/* question component */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.qhead{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.qhead .dot{width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.qnum{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.35;color:var(--ink);margin:10px 0 2px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+border-radius:10px;padding:11px 12px;margin:8px 0;font:inherit;color:var(--body);cursor:pointer}
+.opt:hover{border-color:#CFC6B2}
+.opt:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.opt .lt{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+font-size:11.5px;color:var(--muted)}
+.opt .ol{display:block}
+.opt .ot{display:block;font-size:15.5px}
+.opt .ar2{display:block;font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:13.5px;line-height:1.85;
+color:var(--muted);direction:rtl;text-align:right;margin-top:2px}
+.opt[data-state="sel"]{border-color:var(--navy);background:var(--soft)}
+.opt[data-state="ok"]{border-color:var(--ok);background:var(--okbg)}
+.opt[data-state="ok"] .lt{border-color:var(--ok);color:var(--ok)}
+.opt[data-state="no"]{border-color:var(--bad);background:var(--badbg)}
+.opt[data-state="no"] .lt{border-color:var(--bad);color:var(--bad)}
+.inrow{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.gap{flex:1 1 200px;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit}
+.gap[data-state="ok"]{border-color:var(--ok);background:var(--okbg)}
+.gap[data-state="no"]{border-color:var(--bad);background:var(--badbg)}
+.check{margin:10px 0 0}
+.check:disabled{opacity:.45;cursor:default}
+.check,.next{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);
+color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.fb{margin:12px 0 0;padding:12px;border-radius:10px;font-size:14.5px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.no{background:var(--badbg);border:1px solid var(--bad)}
+.fb .fbt{font-weight:700;margin-right:4px}
+.fb .ar2{display:block;font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:13.5px;line-height:1.85;
+color:var(--muted);direction:rtl;text-align:right;margin-top:4px}
+.next{margin:12px 0 0}
+.qdone .qhead2{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.qsum{font-size:15px;color:var(--muted);margin:6px 0 0}
+@media (max-width:560px){
+  .clip{flex-direction:column;align-items:stretch;gap:10px}
+  .clipbox{width:auto;height:auto;flex-direction:row;justify-content:flex-start;gap:10px;background:transparent;padding:0}
+  .spine{grid-template-columns:repeat(3,1fr);row-gap:6px}
+  .wrap{padding:0 16px 64px}
+  h1{font-size:28px}
+  .frow{grid-template-columns:5.6rem 4.4rem 1fr}
+}
+
+.pt{border-top:1px solid var(--line);padding:14px 0 0;margin:14px 0 0}
+.pt:first-child{border-top:0;padding-top:0;margin-top:0}
+.ptag{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+.pline{font-size:16px;line-height:1.5;color:var(--ink);margin:0 0 4px}
+.pex{font-size:14.5px;color:var(--muted);margin:2px 0 0}
+.rev{appearance:none;font:inherit;font-size:11.5px;color:var(--muted);background:#FDFCF8;border:1px solid var(--line);
+border-radius:999px;min-height:44px;padding:2px 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:10px 0 0}
+.rev .rl{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;line-height:1}
+.rev .chev{font-size:9px;color:var(--muted);transition:transform .15s}
+.rev[aria-expanded="true"]{color:var(--navy);border-color:var(--navy)}
+.rev[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.rev:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.arwrap{margin:8px 0 0}
+.arwrap .ar2{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;line-height:1.95;color:var(--muted);
+direction:rtl;text-align:right;margin:0 0 4px}
+.chipwrap{margin:10px 0 0}
+.vwrap{margin:14px 0 0;border-radius:12px;overflow:hidden;background:#111}
+.vplay{display:block;position:relative;width:100%;border:0;padding:0;background:#111;cursor:pointer}
+.vplay img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.88}
+.vbtn{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.vframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+
+.pform{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.2;color:var(--navy);margin:0 0 2px}
+
+.vcards{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 0;max-width:100%}
+@media (min-width:900px){.vcards{grid-template-columns:1fr 1fr;align-items:start}}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+@media (min-width:900px){.vcard.vid{min-height:170px}}
+.vctr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.vcard .var{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:17px;line-height:1.9;color:var(--ink);margin:0;text-align:right}
+.rvl{appearance:none;font:inherit;font-size:12px;color:var(--navy);background:#FDFCF8;border:1px solid var(--line);
+border-radius:999px;min-height:40px;padding:4px 12px;cursor:pointer}
+.rvl:focus-visible,.say:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.rvd{margin:0}
+.vex{font-size:15.5px;line-height:1.5;color:var(--ink);margin:0 0 4px}
+.vex mark{background:#FBF0CF;color:inherit;padding:0 2px;border-radius:3px}
+.ves{font-size:13.5px;color:var(--muted);margin:0}
+.say{appearance:none;font:inherit;font-size:12px;color:var(--petrol);background:#fff;border:1px solid var(--petrol);
+border-radius:999px;min-height:40px;padding:4px 12px;cursor:pointer;margin:0}
+.vpl{display:block;width:100%;height:auto;border-radius:12px;margin:14px 0 0;background:#000}
+
+.say.on{background:var(--petrol);color:#fff}
+
+.gintro{font-size:15px;color:var(--muted);margin:6px 0 12px;line-height:1.6}
+.gunit{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;margin:0 0 12px}
+.gunit.locked{display:none}
+.guname{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;margin:2px 0 8px}
+.glock{display:none;font-size:13px;color:var(--muted)}
+.gunit .ghost{margin-top:12px}
+
+/* --- condicional --- */
+.aud{width:100%;max-width:520px;margin:10px 0 4px;display:block}
+.fbox{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;margin:0 0 16px}
+.ftab{border-collapse:collapse;margin:8px 0 10px;font-size:15px}
+.ftab td{border-bottom:1px solid var(--line);padding:4px 18px 4px 0}
+.bhead{font-size:12px;letter-spacing:.14em;color:var(--petrol);margin:22px 0 8px;font-weight:600}
+.gsrc{font-size:12px;color:var(--muted);margin:8px 0 0}
+.vgrid{display:grid;grid-template-columns:1fr;gap:14px;margin:12px 0 0}
+@media (min-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
+.vframe{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vtitle{font-weight:600;margin:8px 0 2px}
+.vnote{color:var(--muted);font-size:14px;margin:0}
+.inrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.inrow .gap{flex:1 1 180px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit}
+.fb2{margin:10px 0 0;font-size:15px}
+.fb2.ok{color:#0a6b3d}
+.fb2.no{color:#8a2b1d}
+.rvl2{appearance:none;font:inherit;font-size:13px;color:var(--petrol);background:#fff;border:1px solid var(--petrol);border-radius:999px;min-height:40px;padding:4px 14px;cursor:pointer;margin:8px 0 0}
+.dct{font-weight:600}
+
+.vdef{font-size:13px;color:var(--muted);margin:2px 0 0}
+.say.on{background:var(--petrol);color:#fff}
+
+
+.vcex{font-size:14.5px;line-height:1.55;color:var(--body);margin:8px 0 0}
+.vcol{font-size:12.5px;line-height:1.4;color:var(--muted);margin:4px 0 0;font-style:italic}
+.pair{border-top:1px solid var(--line);padding:10px 0 4px}
+.pair:first-of-type{border-top:0;padding-top:2px}
+.pair .pline{margin:2px 0 0}
+.spine a{cursor:pointer}
+.spine a:hover .l{color:var(--navy)}
+.spine a:hover{border-bottom-color:var(--line)}
+@media (max-width:640px){.spine a{min-height:42px;padding:6px 2px 8px}}
+
+.step{scroll-margin-top:96px}
+
+.audrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 2px}
+.audrow .aud{flex:1 1 320px}
+.adur{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.adur{display:none}}
+
+/* one step at a time */
+.step{display:none}
+.step.active{display:block}
+.stepnav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:28px 0 0;flex-wrap:wrap}
+.stepnav button{appearance:none;font:inherit;font-size:14px;min-height:46px;padding:0 18px;border-radius:999px;
+  border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.stepnav button.nx{background:var(--navy);color:#fff}
+.stepnav button:disabled{opacity:.35;cursor:default}
+.qdots{display:flex;gap:6px;margin:2px 0 10px}
+.qdot{width:9px;height:9px;border-radius:50%;background:#D8DFEA;display:inline-block}
+.qdot.done{background:#9FB2CC}
+.qdot.cur{background:var(--navy);transform:scale(1.25)}
+
+.rvl2.wide{display:block;width:100%;min-height:46px;margin:6px 0 0;font-size:14px}
+#storybox{margin:10px 0 0}
+
+.vq{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.vqq{font-size:15px;line-height:1.45;color:var(--ink);margin:2px 0 8px}
+.vo{display:block;width:100%;text-align:left;appearance:none;font:inherit;font-size:14px;line-height:1.4;
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 6px;cursor:pointer}
+.vo[data-state="ok"]{border-color:#2F6E52;background:#E7F1EC}
+.vo[data-state="no"]{border-color:#A3241C;background:#FBEAE7}
+.vfb{font-size:13.5px;line-height:1.5;color:var(--body);margin:6px 0 0}
+
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vfacade{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+.vfacade img{width:100%;height:100%;object-fit:cover;display:block}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:46px;
+  background:rgba(14,58,110,.92);border-radius:12px}
+.vfacade .vplay:after{content:"";position:absolute;left:26px;top:13px;border-style:solid;border-width:10px 0 10px 17px;
+  border-color:transparent transparent transparent #fff}
+.vplayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---- deck pager (one thing on screen at a time) ---- */
+.deck>.pane[hidden]{display:none!important}
+.deckbar{display:flex;align-items:center;gap:10px;justify-content:space-between;
+  margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.dcnt{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dprev,.dnext{appearance:none;font:inherit;font-size:12.5px;color:#fff;background:var(--navy);
+  border:1px solid var(--navy);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.dprev{background:#fff;color:var(--navy)}
+.dprev:disabled,.dnext:disabled{opacity:.35;cursor:default}
+.vcards,.vgrid{display:block}
+.vhead{font-size:22px;line-height:1.25;font-weight:600;color:var(--ink);margin:12px 0 0}
+.vpron{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.vcard.vprod .var{font-size:19px;line-height:2}
+.vopen{display:inline-block;margin:8px 0 0;font-size:12.5px;color:var(--navy)}
+@media (max-width:520px){.dprev,.dnext{padding:6px 11px;font-size:12px}.dcnt{font-size:10.5px}}
+/* video pane: picture left, question right, so one clip fits one screen */
+@media (min-width:900px){
+  .deck .vcard.vid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);column-gap:22px;align-items:start}
+  .deck .vcard.vid .vframe{grid-column:1;grid-row:1 / span 4;margin:0}
+  .deck .vcard.vid .vtitle,.deck .vcard.vid .vnote,.deck .vcard.vid .vq,.deck .vcard.vid .vopen{grid-column:2}
+}
+.vcard.vprod{min-height:230px;padding:20px}
+.vcard.vprod .var{font-size:21px}
+/* compact step header + two-column uso pane */
+.step h2{font-size:23px;line-height:1.25}
+.deck .pane .ptag{margin-top:0}
+@media (min-width:900px){
+  .pane[data-gkey]{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:26px;align-items:start}
+  .gright .gqtag{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:0 0 8px}
+  .gright .qcard{margin:0}
+}
+/* final trim: keep the point of every pane above the fold */
+.step h2{margin:0 0 6px}
+.step .block>.lead{font-size:15px;line-height:1.45;margin:4px 0 10px}
+.step .block>.chipwrap{margin:6px 0 10px}
+/* tighter question controls so a whole pane fits one screen */
+.opt,.vo{padding:9px 12px;font-size:13.5px}
+.qcard{padding:14px 16px}
+.qdots{margin:4px 0 8px}
+.vtitle{font-size:15.5px}
+.vnote{font-size:13px}
+.vqq{font-size:14.5px}
+.nextp .np{margin:4px 0 8px}
+/* card sizes to its sentence; the video columns size to each other */
+.vcard.vprod{min-height:0;padding:16px}
+@media (min-width:900px){
+  .deck .vcard.vid{align-items:stretch}
+  .deck .vcard.vid .vframe{aspect-ratio:auto;height:100%;min-height:210px}
+}
+/* the listen button keeps its pill even where a page resets buttons */
+.vcard .vctr .say{border:1px solid var(--petrol);color:var(--petrol);background:#fff;border-radius:999px;
+  padding:4px 12px;min-height:40px;font-size:12px;appearance:none;cursor:pointer}
+.vcard .vctr .say.on{background:var(--petrol);color:#fff}
+/* a closed card hugs its sentence and its buttons, on every page */
+.vcard:not(.vid){min-height:0}
+.deck .vcard{gap:6px;padding:14px}
+/* NOTHING inside a step is hidden behind a next button: the six-step bar is the only pager */
+.deck>.pane{display:block!important}
+.deckbar{display:none!important}
+/* the vocabulary flip is the one pager he asked for: its bar stays, at the top of the deck */
+.deck.flip>.deckbar{display:flex!important;position:sticky;top:52px;z-index:5;background:var(--cream,#faf6ef);padding:6px 0;margin:0 0 6px}
+.vcards{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:900px){.vcards{grid-template-columns:1fr 1fr;align-items:start}}
+.vcards>.pane:not(.vcard){grid-column:1/-1}
+.vgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:900px){.vgrid{grid-template-columns:1fr 1fr;align-items:start}}
+@media (min-width:900px){
+  .deck .vcard.vid{display:flex;flex-direction:column;min-height:0}
+  .deck .vcard.vid .vframe{aspect-ratio:16/9;height:auto;min-height:0;grid-row:auto}
+}
+.qlist{margin:10px 0 0}
+.qlist .qcard{margin:0 0 12px}
+.qtally,.gtally{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px}
+.gright .qcard{margin:0 0 12px}
+.gright .qcard:last-child{margin-bottom:0}
+/* the vocabulary flip is the only pager inside a step */
+.deck:not(.flip)>.pane{display:block!important}
+.deck.flip{display:block}
+.deck.flip>.pane[hidden]{display:none!important}
+/* a uso is one block: heading, explanation, examples and its three questions inside it */
+.pane[data-gkey]{display:block!important;border:1px solid var(--line);border-radius:14px;padding:16px;
+  margin:0 0 18px;background:#fff}
+.pane[data-gkey] .gleft{margin:0 0 14px}
+.pane[data-gkey] .gright .gqtag{margin:0 0 8px}
+@media (max-width:600px){.pane[data-gkey]{padding:12px;margin-bottom:14px}}
+
+.vsrc{font-size:11px;color:var(--muted);margin:2px 0 0}
+
+/* the clip and its player always sit inside the card, at every width */
+.vframe{position:relative;width:100%;aspect-ratio:16/9;height:auto;min-height:0;background:#000;border-radius:10px;overflow:hidden}
+.vframe iframe.vplayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vframe .vfacade img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* the picture on a vocabulary card: inside the card, same 16:9 box everywhere */
+.vcard .vimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 10px}
+
+/* the locked block shape, used by the form block at the top of the grammar step */
+.gblock{display:block!important;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px;background:#fff}
+.gblock .guname{font-size:17px;line-height:1.3;font-weight:600;color:var(--ink);margin:2px 0 8px}
+.irr{margin:7px 0;font-size:15px;line-height:1.5}
+.irstem{display:inline-block;min-width:104px;font-weight:600;color:var(--navy)}
+.irr mark{background:#ffe9a8;color:inherit;padding:0 2px;border-radius:3px;font-weight:600}
+.irsrc{font-size:11px;color:var(--muted)}
+@media (max-width:600px){.gblock{padding:12px}.irstem{min-width:92px}}
+
+/* 05 conversación: un turno por línea, quién habla a la izquierda */
+.conv{margin:12px 0 0}
+.turn{border-left:3px solid var(--line);padding:6px 0 6px 10px;margin:0 0 10px;text-transform:none}
+.turn-a{border-left-color:var(--navy)}
+.turn-b{border-left-color:var(--petrol)}
+.turn .ces{color:var(--ink);text-transform:none;letter-spacing:0}
+.cwho{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 2px}
+.ces{font-size:15.5px;line-height:1.5;margin:0}
+.role{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 0;background:#fff}
+.role .pline{margin:4px 0}
+
+/* 02 vídeo: un uso, un clip */
+.vuso .ukick{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#B4741C;margin:0}
+.vuso .utitle{font-size:18px;line-height:1.3;margin:2px 0 6px;color:var(--navy)}
+.vuso .vframe{margin:0 0 2px}
+@media (min-width:900px){.vuso{max-width:760px}}
+
+/* 03 vocabulario: la palabra árabe marcada dentro de su frase */
+.var .armk{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 3px;font-weight:700}
+
+/* tablas anchas: caben en 390 y, si no, se desplazan dentro de su caja, nunca la página */
+.tabwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ftab.tight th,.ftab.tight td{padding:5px 4px;font-size:12.5px;line-height:1.25}
+.ftab.tight th{font-size:11px;letter-spacing:.02em}
+
+/* la tabla de la forma, en líneas: cabe en 390 sin desplazar nada */
+.flist{margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line,#e6e0d4);border-radius:10px}
+.flist .fhead{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#7a6f5f;margin:0 0 6px}
+.flist .frow{margin:2px 0;font-size:14.5px;line-height:1.35}
+.flist .frow b{color:#2b2b2b;font-weight:600}
+.flist .frow{display:block}
+
+/* foto: crédito y licencia en cada tarjeta */
+.vcred{margin:.5rem 0 0;font-size:.78rem;line-height:1.35;color:#6b6257}
+.vcred a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.vbare{font-style:italic;opacity:.85}
+
+.qinstr{font-size:14px;line-height:1.4;color:var(--muted);margin:2px 0 10px}
+
+/* --- desktop: one centred column, the header and the step nav aligned to it --- */
+.top{max-width:900px;margin:0 auto;padding:18px 20px 14px}
+.blogo{width:32px;height:32px;border-radius:9px;object-fit:cover;display:block}
+.bname{font-size:14px;font-weight:600;color:var(--ink);line-height:1.2}
+.spine{max-width:900px;margin:0 auto;padding:8px 20px;box-sizing:border-box}
+.spine a{min-width:0;overflow-wrap:break-word}
+@media (min-width:900px){
+  .top{max-width:980px;padding:18px 24px 14px}
+  .spine{max-width:980px;padding:8px 24px}
+  .wrap{max-width:980px;padding:0 24px 72px}
+  .spine .l{font-size:13px}
+  .qcard{padding:16px 18px}
+  .block{padding:24px}
+}
+/* the uso card: same shape as the session page (Main 11:15) */
+.uso{border:1px solid var(--line);border-radius:12px;background:#FCFBF6;padding:12px 14px;margin:4px 0}
+.uso .gkick{margin:0 0 4px}
+.uso .usot{margin:0;font-weight:700;font-size:17px;line-height:1.3;color:var(--navy)}
+.uso .usota{margin:2px 0 0;font-size:14.5px;color:var(--muted);text-align:right}
+.uso .usoe{margin:8px 0 0;font-size:15px;line-height:1.55}
+.uso .usoa{margin:6px 0 0;font-size:14.5px;line-height:1.75;text-align:right}
+.uso .usoex{margin:8px 0 0}
+.uso .gex{font-size:14.5px;margin:4px 0 0;color:var(--body)}
+.uso .gqtag{margin:14px 0 8px}
+.uso .ghost .qcard{margin:0 0 12px}
+.lat{unicode-bidi:isolate;white-space:nowrap}
+/* full conjugation under each uso (Main 11:30: nothing removed, only added) */
+.conj{margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:#fff}
+.conj .gkick{margin:0 0 6px}
+.conj table.ftab{margin:0}
+.conj .ftab td{padding:3px 14px 3px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.conj .ftab tr:last-child td{border-bottom:0}
+.conj mark{background:#ffe9a8;color:inherit;padding:0 2px;border-radius:3px;font-weight:600}
+.conj .cnote{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.conj .cnote b{color:var(--navy)}
+
+/* a quoted Spanish example inside an Arabic paragraph gets its own LTR line (Main 11:32) */
+.esar{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;margin:3px 0;font-size:14px;line-height:1.5;color:var(--body)}
+
+/* the punto block: the whole rule, its table and what it is for, above the usos (Main 11:37) */
+.punto{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 14px 12px;margin:0 0 14px}
+.punto .puntot{margin:2px 0 8px;font-size:19px;line-height:1.25;color:var(--navy)}
+.punto .pline{margin:6px 0 0}
+.punto .ftab{margin:10px 0 0}
+.punto .cnote{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.punto .cnote b{color:var(--navy)}
+
+.pizarra{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.pizarra .bdwrap{margin:12px 0 0}
+.vsec{margin-top:26px}
+.vgh{font-size:20px;margin:0 0 6px;color:var(--navy)}
+.vgl{margin:0 0 14px;color:var(--mute);font-size:15px}
+.vcard .var2{margin:6px 0 0;font-size:16px;color:#2b3a4a}
+.vqg+.vqg{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.vqn{font-weight:700;color:var(--navy)}
+.pizarra .bdbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.pizarra .bd-btn{appearance:none;font:inherit;font-size:14px;line-height:1;padding:10px 14px;border-radius:10px;
+ border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.pizarra .bd-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pizarra .bd-btn:active{transform:translateY(1px)}
+.pizarra .bd-sep{flex:0 0 1px;align-self:stretch;background:var(--line);margin:0 2px}
+.pizarra .bdcanvas{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;touch-action:none}
+.pizarra canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+@media (max-width:560px){ .pizarra .bd-btn{font-size:13px;padding:9px 11px} }
+
+/* the punto's tables: the paradigm and the markers. Wide tables scroll inside their own box
+   instead of pushing the page sideways on a phone. */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff;margin:12px 0 0;max-width:100%}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.tbl th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--soft)}
+.tbl tr:last-child td{border-bottom:0}
+
+
+/* the recorder, as it looked on the pre-rebuild session pages */
+.rec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.rec button{background:#fff;border:1px solid #C24A0B;color:#C24A0B;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.rec button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.rec #rectimer{font-variant-numeric:tabular-nums;color:var(--navy);font-weight:600}
+.rec .pend{flex:1 1 240px;margin:0;font-size:12px;color:#8a877d}
+.twx{position:relative}.twx::after{content:"";position:absolute;top:0;right:0;bottom:0;width:18px;pointer-events:none;background:linear-gradient(to left,rgba(15,42,68,.20),rgba(15,42,68,0));border-radius:0 12px 12px 0}.bw{font:inherit;color:inherit;display:inline;cursor:pointer;border-radius:6px;padding:0 1px;text-decoration:underline dotted rgba(138,106,31,.5);text-underline-offset:3px}
+.bw.on{text-decoration:none;background:#FFF8E6;box-shadow:0 0 0 3px #FFF8E6}
+.bw .arx{display:none;font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:13.5px;line-height:1.7;color:var(--muted);margin:0 4px;direction:rtl;unicode-bidi:isolate}
+.bw .arx mark{background:none;color:#8A6A1F;font-weight:700}
+.bw.on .arx{display:inline}
+.bw:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.bw .bsay{display:none;font:inherit;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:#FDFCF8;border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin:0 0 0 4px;cursor:pointer}
+.bw.on .bsay{display:inline}
+.bctl .bsay{font:inherit;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:#FDFCF8;border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin:0 0 0 6px;cursor:pointer}
+.bw .bsay:hover,.bctl .bsay:hover{color:var(--navy);border-color:var(--navy)}
+.bctl{white-space:nowrap}
+.revtag{display:none;font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:#8A6A1F;background:#FFF8E6;border:1px solid #E8D08A;border-radius:999px;padding:1px 6px;margin:0 0 0 6px;vertical-align:middle}
+.hasrev .revtag{display:inline-block}
+</style><link rel="stylesheet" href="../../../assets/pizarra.css"><style id="arswitch">.artog{position:fixed;left:14px;bottom:14px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8d2c4;border-radius:22px;padding:9px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(15,42,68,.14);font:600 13px/1 Inter,system-ui,sans-serif;color:#0f2a44}.artog .dot{width:9px;height:9px;border-radius:50%;background:#c9c2b2;display:inline-block}.artog[aria-pressed="true"] .dot{background:#2b7a4b}html:not(.ar-on) .var,html:not(.ar-on) .var2,html:not(.ar-on) .ar2,html:not(.ar-on) .arx,html:not(.ar-on) .rar,html:not(.ar-on) .rvar2,html:not(.ar-on) .usoa{display:none !important}html:not(.ar-on) .arwrap[hidden]{display:none !important}html:not(.ar-on) .arwrap:not([hidden]) .var,html:not(.ar-on) .arwrap:not([hidden]) .var2,html:not(.ar-on) .arwrap:not([hidden]) .ar2,html:not(.ar-on) .arwrap:not([hidden]) .rar,html:not(.ar-on) .arwrap:not([hidden]) .rvar2,html:not(.ar-on) .arwrap:not([hidden]) .usoa{display:block !important}html:not(.ar-on) .arwrap:not([hidden]) .arx{display:inline !important}</style>
+</head><body><header class="top"><a class="brand" href="../../index.html"><img class="blogo" src="../../../assets/logo-mo.png" alt="" width="32" height="32"><span class="bname">Spanish with Mo</span></a></header><nav class="spine"><a class="l" href="index.html#s1"><span class="n">01</span><span class="t">Escucha</span></a><a class="l" href="index.html#s2"><span class="n">02</span><span class="t">Gramática</span></a><a class="l" href="index.html#s4"><span class="n">03</span><span class="t">Vocabulario</span></a><a class="l" href="index.html#s5"><span class="n">04</span><span class="t">Conversación</span></a><a class="l" href="index.html#s6"><span class="n">05</span><span class="t">Práctica</span></a><a class="l" href="index.html#s7"><span class="n">06</span><span class="t">Cierre</span></a></nav><main class="wrap"><p class="crumb">A1.1 &middot; 5 &middot; ¿Qué hay en la clase?</p><section class="step active" id="s1"><p class="snum">01 · ESCUCHA · PASO 01 DE 06</p><div class="block"><p class="kick2">ANOTACIÓN</p><p class="es">Karim manda una foto de su habitación al grupo. Escucha una vez sin leer y después lee y escucha otra vez: fíjate en cuándo dice «hay» y cuándo dice «está».</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-1"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-1" hidden><p class="ar2" dir="rtl" lang="ar">كريم بيبعت صورة أوضته في الجروب. اسمع مرة من غير ما تقرا، وبعدين اقرا واسمع تاني: خد بالك هو بيقول ⁦«hay»⁩ إمتى و⁦«está»⁩ إمتى.</p></div></div><p class="kick2">ENTRENAMIENTO · ESCUCHAR</p><h2>¿Qué hay en la clase?</h2><p class="lead">Escucha una vez sin leer. Después lee y escucha otra vez.</p><div class="block"><p class="tag2">ESCUCHAR</p><div class="audrow"><audio class="aud" controls preload="metadata" src="historia.mp3"></audio></div></div><div class="block"><button class="rvl2 wide" type="button" id="rstory">Leer la historia completa</button><div id="storybox" hidden><p class="tag2">LA HISTORIA COMPLETA</p><p class="pline">Karim manda una foto de su habitación al grupo.<span class="bctl"><button type="button" class="bsay" data-say="Karim manda una foto de su habitación al grupo." aria-label="Oír la frase">oír</button></span></p><p class="pline">«Es <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">pequeña<span class="arx" dir="rtl" lang="ar"><mark>صغيرة</mark></span><button type="button" class="bsay" data-say="pequeña" aria-label="Oír la palabra">oír</button></span>, pero <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span> <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">muchas<span class="arx" dir="rtl" lang="ar"><mark>كتير</mark></span><button type="button" class="bsay" data-say="muchas" aria-label="Oír la palabra">oír</button></span> cosas», escribe.<span class="bctl"><button type="button" class="bsay" data-say="«Es pequeña, pero hay muchas cosas», escribe." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline"><span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">Hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="Hay" aria-label="Oír la palabra">oír</button></span> una cama, una mesa y <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">dos<span class="arx" dir="rtl" lang="ar"><mark>اتنين</mark></span><button type="button" class="bsay" data-say="dos" aria-label="Oír la palabra">oír</button></span> sillas.<span class="bctl"><button type="button" class="bsay" data-say="Hay una cama, una mesa y dos sillas." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">En la mesa <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span> un ordenador <span class="bw" role="button" tabindex="0" aria-expanded="false">negro<span class="arx" dir="rtl" lang="ar"><mark>أسود</mark></span><button type="button" class="bsay" data-say="negro" aria-label="Oír la palabra">oír</button></span>.<span class="bctl"><button type="button" class="bsay" data-say="En la mesa hay un ordenador negro." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">En la pared <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span> un cuadro <span class="bw" role="button" tabindex="0" aria-expanded="false">azul<span class="arx" dir="rtl" lang="ar"><mark>أزرق</mark></span><button type="button" class="bsay" data-say="azul" aria-label="Oír la palabra">oír</button></span> y un reloj.<span class="bctl"><button type="button" class="bsay" data-say="En la pared hay un cuadro azul y un reloj." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">No <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span> televisión en la habitación.<span class="bctl"><button type="button" class="bsay" data-say="No hay televisión en la habitación." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">Los libros <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">están<span class="arx" dir="rtl" lang="ar"><mark>موجودين</mark></span><button type="button" class="bsay" data-say="están" aria-label="Oír la palabra">oír</button></span> en el armario.<span class="bctl"><button type="button" class="bsay" data-say="Los libros están en el armario." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">La mochila <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>موجود</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">debajo<span class="arx" dir="rtl" lang="ar"><mark>تحت</mark></span><button type="button" class="bsay" data-say="debajo" aria-label="Oír la palabra">oír</button></span> de la mesa.<span class="bctl"><button type="button" class="bsay" data-say="La mochila está debajo de la mesa." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">La ventana <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>موجود</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> al lado de la cama.<span class="bctl"><button type="button" class="bsay" data-say="La ventana está al lado de la cama." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">«¿Y tu habitación?», pregunta Karim.<span class="bctl"><button type="button" class="bsay" data-say="«¿Y tu habitación?», pregunta Karim." aria-label="Oír la frase">oír</button></span></p><p class="pline">Ana contesta con una foto: <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span> <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">dos<span class="arx" dir="rtl" lang="ar"><mark>اتنين</mark></span><button type="button" class="bsay" data-say="dos" aria-label="Oír la palabra">oír</button></span> camas y una alfombra <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">roja<span class="arx" dir="rtl" lang="ar"><mark>حمرا</mark></span><button type="button" class="bsay" data-say="roja" aria-label="Oír la palabra">oír</button></span>.<span class="bctl"><button type="button" class="bsay" data-say="Ana contesta con una foto: hay dos camas y una alfombra roja." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">«Tu habitación es <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">más<span class="arx" dir="rtl" lang="ar"><mark>أكتر</mark></span><button type="button" class="bsay" data-say="más" aria-label="Oír la palabra">oír</button></span> <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">grande<span class="arx" dir="rtl" lang="ar"><mark>كبير</mark></span><button type="button" class="bsay" data-say="grande" aria-label="Oír la palabra">oír</button></span>», dice Karim.<span class="bctl"><button type="button" class="bsay" data-say="«Tu habitación es más grande», dice Karim." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p></div></div></div><div class="stepnav"><span></span><button type="button" class="nx" data-go="s2">Gramática &#8594;</button></div></section><section class="step" id="s2"><p class="snum">02 · GRAMÁTICA · PASO 02 DE 06</p><div class="block"><p class="kick2">EL PUNTO, ENTERO</p><h2>El artículo, el plural, hay y estar</h2><p class="es">El artículo va con el nombre y concuerda con él: el / la / los / las y un / una / unos / unas. Casi todos los nombres en -o son masculinos y casi todos los que acaban en -a son femeninos; los que acaban en -ción o -dad son femeninos (la lección, la ciudad). El plural añade -s tras vocal (libros), -es tras consonante (ciudades), y las palabras en -z hacen -ces (lápices). Hay dice que algo existe y no cambia en plural; está y están dicen dónde está algo conocido.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-26"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-26" hidden><p class="ar2" dir="rtl" lang="ar">الأداة بتيجي مع الاسم وبتتفق معاه:⁦ el / la / los / las⁩ و⁦un / una / unos / unas.⁩ وأغلب الأسماء اللي بتخلص بـ-⁦o⁩ مذكر واللي بتخلص بـ-⁦a⁩ مؤنث؛ واللي بتخلص بـ-⁦ción⁩ أو -⁦dad⁩ مؤنث ⁦(la lección⁩ و⁦la ciudad).⁩ والجمع بياخد -⁦s⁩ بعد حرف متحرك ⁦(libros)⁩ و-⁦es⁩ بعد ساكن ⁦(ciudades)⁩، والكلمات اللي بتخلص بـ-⁦z⁩ بتبقى -⁦ces (lápices).⁩ و⁦«hay»⁩ بتقول فيه حاجة ومابتتغيرش في الجمع؛ و⁦«está»⁩ و⁦«están»⁩ بيقولوا حاجة معروفة فين.</p></div></div><div class="tw twx"><table class="tbl"><thead><tr><th>Tipo</th><th>Masc. sg.</th><th>Fem. sg.</th><th>Masc. pl.</th><th>Fem. pl.</th></tr></thead><tbody><tr><td>Definido</td><td>el</td><td>la</td><td>los</td><td>las</td></tr><tr><td>Indefinido</td><td>un</td><td>una</td><td>unos</td><td>unas</td></tr></tbody></table></div><p class="kick2">PARA QUÉ SIRVE</p><p class="es">con el artículo dices si la cosa es nueva o conocida, con el plural cuentas más de una, con hay dices qué existe y con estar dices dónde está lo que ya conoces.</p></div><div class="block uso" data-gkey="uso-1"><p class="ukick">USO 1</p><h3 class="utitle">USO 1 · El artículo: el / la / los / las y un / una / unos / unas</h3><p class="es">El artículo va con el nombre y concuerda con él en género y número. El definido (el, la, los, las) señala algo conocido; el indefinido (un, una, unos, unas) presenta algo nuevo: «hay un libro» es nuevo, «el libro está en la mesa» ya lo conocemos.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-2"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-2" hidden><p class="ar2" dir="rtl" lang="ar">الأداة بتيجي مع الاسم وبتتفق معاه في النوع والعدد. المعرّفة ⁦(el⁩ و⁦la⁩ و⁦los⁩ و⁦las)⁩ بتشاور على حاجة معروفة؛ والنكرة ⁦(un⁩ و⁦una⁩ و⁦unos⁩ و⁦unas)⁩ بتقدّم حاجة جديدة:⁦ «hay un libro»⁩ جديد، و⁦«el libro está en la mesa»⁩ إحنا عارفينه.</p></div></div><p class="gex">Hay un libro en la mesa.</p><p class="gex">El libro está en la mesa.</p><p class="gex">Unos cuadernos nuevos.</p><p class="gex">Las sillas son azules.</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«Hay un libro en la mesa». ¿Por qué «un» y no «el»?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Porque el libro es nuevo en la conversación.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Porque «libro» es masculino.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Porque la frase es una pregunta.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Con hay se presenta algo nuevo, y lo nuevo lleva «un / una».</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-3"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-3" hidden><p class="ar2" dir="rtl" lang="ar">مع ⁦hay⁩ بنقدّم حاجة جديدة، والجديد بياخد ⁦«un / una».⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«Las sillas son azules». ¿Por qué «las»?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Porque «sillas» es femenino plural.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Porque hay dos sillas nuevas.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Porque la frase es negativa.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">El artículo concuerda: silla es femenino y en plural lleva «las».</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-4"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-4" hidden><p class="ar2" dir="rtl" lang="ar">الأداة بتتفق:⁦ silla⁩ مؤنث وفي الجمع بتاخد ⁦«las».⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">¿Cuál de estas tres frases es la correcta?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Hay una ventana en mi habitación.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Hay la ventana en mi habitación.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Hay un ventana en mi habitación.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Con hay, lo nuevo lleva «una» porque «ventana» es femenino. El libro marca el error «hay el…».</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-5"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-5" hidden><p class="ar2" dir="rtl" lang="ar">مع ⁦hay⁩ الجديد بياخد ⁦«una»⁩ لأن ⁦«ventana»⁩ مؤنث. والكتاب بيعلّم غلط ⁦«hay el…».⁩</p></div></div></div></div></div><div class="block uso" data-gkey="uso-2"><p class="ukick">USO 2</p><h3 class="utitle">USO 2 · El género del nombre</h3><p class="es">Casi todos los nombres en -o son masculinos y casi todos los que acaban en -a son femeninos. Los que acaban en -ción o en -dad son femeninos: la lección, la ciudad. Y hay excepciones que se aprenden de memoria: el día, el mapa, la mano, el problema.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-6"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-6" hidden><p class="ar2" dir="rtl" lang="ar">أغلب الأسماء اللي بتخلص بـ-⁦o⁩ مذكر واللي بتخلص بـ-⁦a⁩ مؤنث. واللي بتخلص بـ-⁦ción⁩ أو -⁦dad⁩ مؤنث:⁦ la lección⁩ و⁦la ciudad.⁩ وفيه استثناءات بتتحفظ:⁦ el día⁩ و⁦el mapa⁩ و⁦la mano⁩ و⁦el problema.⁩</p></div></div><p class="gex">El libro es nuevo.</p><p class="gex">La mesa es grande.</p><p class="gex">La lección es fácil.</p><p class="gex">El día es largo.</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«La lección es fácil». ¿Por qué «la»?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Porque los nombres en -ción son femeninos.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Porque la lección es corta.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Porque la frase es una pregunta.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Los nombres en -ción y en -dad son femeninos: la lección, la ciudad.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-7"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-7" hidden><p class="ar2" dir="rtl" lang="ar">الأسماء اللي بتخلص بـ-⁦ción⁩ أو -⁦dad⁩ مؤنث:⁦ la lección⁩ و⁦la ciudad.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«El día es largo». ¿Por qué «el» y no «la»?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Porque «día» es una excepción: es masculino aunque acabe en -a.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Porque los días son largos.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Porque la frase es negativa.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Hay excepciones que se aprenden de memoria: el día, el mapa, el problema.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-8"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-8" hidden><p class="ar2" dir="rtl" lang="ar">فيه استثناءات بتتحفظ:⁦ el día⁩ و⁦el mapa⁩ و⁦el problema.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">«La mano». ¿Qué muestra este ejemplo?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Que hay nombres en -o que son femeninos.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Que todas las palabras en -o son masculinas.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Que la mano es pequeña.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">«La mano» es la excepción más conocida: acaba en -o y es femenino.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-9"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-9" hidden><p class="ar2" dir="rtl" lang="ar">⁦«la mano»⁩ أشهر استثناء: بتخلص بـ-⁦o⁩ وهي مؤنث.</p></div></div></div></div></div><div class="block uso" data-gkey="uso-3"><p class="ukick">USO 3</p><h3 class="utitle">USO 3 · El plural: -s, -es, -ces</h3><p class="es">El plural añade -s si el nombre acaba en vocal (libro → libros), -es si acaba en consonante (ciudad → ciudades), y las palabras en -z hacen -ces (lápiz → lápices). Las palabras en -ción pierden la tilde en el plural: lección → lecciones.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-10"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-10" hidden><p class="ar2" dir="rtl" lang="ar">الجمع بياخد -⁦s⁩ لو الاسم بيخلص بحرف متحرك ⁦(libro⁩ ← ⁦libros)⁩، و-⁦es⁩ لو بيخلص بساكن ⁦(ciudad⁩ ← ⁦ciudades)⁩، والكلمات اللي بتخلص بـ-⁦z⁩ بتبقى -⁦ces (lápiz⁩ ← ⁦lápices).⁩ والكلمات اللي بتخلص بـ-⁦ción⁩ بتفقد الشدة في الجمع:⁦ lección⁩ ← ⁦lecciones.⁩</p></div></div><p class="gex">libro → libros</p><p class="gex">ciudad → ciudades</p><p class="gex">lápiz → lápices</p><p class="gex">lección → lecciones</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«libro → libros». ¿Por qué solo -s?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Porque «libro» termina en vocal.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Porque es masculino.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Porque hay dos libros.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Tras vocal el plural añade -s.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-11"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-11" hidden><p class="ar2" dir="rtl" lang="ar">بعد حرف متحرك الجمع بياخد -⁦s.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«ciudad → ciudades». ¿Por qué -es?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Porque «ciudad» termina en consonante.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Porque es femenino.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Porque la ciudad es grande.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Tras consonante el plural añade -es.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-12"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-12" hidden><p class="ar2" dir="rtl" lang="ar">بعد ساكن الجمع بياخد -⁦es.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">«lápiz → lápices». ¿Qué pasa con la -z?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">La -z se convierte en -c y se añade -es.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">La -z se queda y se añade -s.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">La -z desaparece sin más.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Las palabras en -z hacen el plural en -ces: lápiz → lápices.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-13"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-13" hidden><p class="ar2" dir="rtl" lang="ar">الكلمات اللي بتخلص بـ-⁦z⁩ جمعها -⁦ces: lápiz⁩ ← ⁦lápices.⁩</p></div></div></div></div></div><div class="block uso" data-gkey="uso-4"><p class="ukick">USO 4</p><h3 class="utitle">USO 4 · hay: decir qué existe</h3><p class="es">«Hay» dice que algo existe, y es igual para uno y para muchos: hay una mesa, hay dos mesas. No cambia nunca y no lleva sujeto: no se dice «hayn» ni «ellos hay».</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-14"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-14" hidden><p class="ar2" dir="rtl" lang="ar">⁦«hay»⁩ بتقول فيه حاجة، وهي زي ما هي لواحد أو كتير:⁦ hay una mesa⁩ و⁦hay dos mesas.⁩ ومابتتغيرش أبدًا ومالهاش فاعل: مبنقولش ⁦«hayn»⁩ ولا ⁦«ellos hay».⁩</p></div></div><p class="gex">Hay una mesa.</p><p class="gex">Hay dos camas.</p><p class="gex">No hay televisión.</p><p class="gex">¿Qué hay en la clase?</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«Hay dos camas». ¿Por qué «hay» y no «han»?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Porque «hay» es igual para uno y para muchos.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Porque las camas son nuevas.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Porque la frase es negativa.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">«Hay» no tiene plural: hay una cama, hay dos camas.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-15"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-15" hidden><p class="ar2" dir="rtl" lang="ar">⁦«hay»⁩ ملهاش جمع:⁦ hay una cama⁩ و⁦hay dos camas.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«No hay televisión». ¿Qué dice la frase?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Que la televisión no existe en ese sitio.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Que la televisión está apagada.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Que hay dos televisiones.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">«No hay» niega la existencia: allí no existe televisión.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-16"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-16" hidden><p class="ar2" dir="rtl" lang="ar">⁦«no hay»⁩ بتنفي الوجود: مفيش تليفزيون هناك.</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">«¿Qué hay en la clase?». ¿Qué pregunta?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Qué cosas existen en la clase.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Dónde está la clase.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Quién es el profesor.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">«Qué hay» pregunta por las cosas que existen en un sitio.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-17"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-17" hidden><p class="ar2" dir="rtl" lang="ar">⁦«qué hay»⁩ بتسأل عن الحاجات اللي موجودة في مكان.</p></div></div></div></div></div><div class="block uso" data-gkey="uso-5"><p class="ukick">USO 5</p><h3 class="utitle">USO 5 · hay o está: nuevo o conocido</h3><p class="es">Hay presenta algo nuevo y no dice dónde; está y están dicen dónde está algo que ya conocemos: «hay un libro en la mesa» (lo presento), «el libro está en la mesa» (ya lo conocemos y digo dónde). El libro marca el error «hay el libro en la mesa».</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-18"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-18" hidden><p class="ar2" dir="rtl" lang="ar">⁦«hay»⁩ بتقدّم حاجة جديدة ومابتقولش فين؛ و⁦«está»⁩ و⁦«están»⁩ بيقولوا حاجة معروفة فين:⁦ «hay un libro en la mesa» ⁩(بقدّمه)، و⁦«el libro está en la mesa» ⁩(عارفينه وبقول هو فين). والكتاب بيحذّر إن ⁦«hay el libro en la mesa»⁩ غلط.</p></div></div><p class="gex">Hay un libro en la mesa.</p><p class="gex">El libro está en la mesa.</p><p class="gex">Los libros están en el armario.</p><p class="gex">Hay dos sillas y la mesa está al lado.</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«El libro está en la mesa». ¿Por qué «está» y no «hay»?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Porque el libro ya se conoce y decimos dónde está.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Porque el libro es nuevo.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Porque la mesa es grande.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Con «estar» se dice el lugar de algo conocido.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-19"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-19" hidden><p class="ar2" dir="rtl" lang="ar">بـ⁦«estar»⁩ بنقول مكان حاجة معروفة.</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«Hay un libro en la mesa». ¿Qué hace esta frase?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Presenta el libro como algo nuevo.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Dice dónde está el libro que ya conocemos.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Dice cuántos libros hay.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">«Hay» presenta; el lugar concreto de algo conocido se dice con «está».</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-20"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-20" hidden><p class="ar2" dir="rtl" lang="ar">⁦«hay»⁩ بتقدّم؛ ومكان الحاجة المعروفة بـ⁦«está».⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">¿Cuál de estas tres frases es la correcta?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Hay dos camas grandes.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Hay dos camas grande.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Hay el libro en la mesa.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">El adjetivo concuerda con el plural (grandes) y con hay no va «el».</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-21"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-21" hidden><p class="ar2" dir="rtl" lang="ar">الصفة بتتفق مع الجمع ⁦(grandes)⁩ ومع ⁦hay⁩ مابنجيبش ⁦«el».⁩</p></div></div></div></div></div><div class="block uso" data-gkey="uso-6"><p class="ukick">USO 6</p><h3 class="utitle">USO 6 · estar: dónde está algo o alguien</h3><p class="es">Estar dice el lugar: estoy, estás, está, estamos, estáis, están. «El libro está en la mesa», «los libros están en el armario», «¿dónde estás?». El libro marca el error «el libro es en la mesa» por «está».</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-22"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-22" hidden><p class="ar2" dir="rtl" lang="ar">⁦estar⁩ بتقول المكان:⁦ estoy⁩ و⁦estás⁩ و⁦está⁩ و⁦estamos⁩ و⁦estáis⁩ و⁦están. «El libro está en la mesa»⁩ و⁦«los libros están en el armario»⁩ و⁦«¿dónde estás?».⁩ والكتاب بيحذّر إن ⁦«el libro es en la mesa»⁩ غلط، والصح ⁦«está».⁩</p></div></div><p class="gex">El libro está en la mesa.</p><p class="gex">Los libros están en el armario.</p><p class="gex">Estamos en clase.</p><p class="gex">¿Dónde está la mochila?</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«Los libros están en el armario». ¿Por qué «están»?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Porque el sujeto es plural: los libros.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Porque el armario es grande.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Porque la frase es negativa.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">El verbo concuerda con el sujeto: los libros → están.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-23"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-23" hidden><p class="ar2" dir="rtl" lang="ar">الفعل بيتفق مع الفاعل:⁦ los libros⁩ ← ⁦están.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«¿Dónde está la mochila?». ¿Qué pregunta?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">El lugar de la mochila.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">El color de la mochila.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Si hay mochila.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">«¿Dónde está…?» pregunta el lugar de algo conocido.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-24"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-24" hidden><p class="ar2" dir="rtl" lang="ar">⁦«¿dónde está…?»⁩ بتسأل عن مكان حاجة معروفة.</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">¿Cuál de estas tres frases es la correcta?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">El libro está en la mesa.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">El libro es en la mesa.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">El libro hay en la mesa.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">El lugar de algo conocido se dice con estar: «está en la mesa».</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-25"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-25" hidden><p class="ar2" dir="rtl" lang="ar">مكان الحاجة المعروفة بـ⁦estar: «está en la mesa».⁩</p></div></div></div></div></div><div class="stepnav"><button type="button" class="pv" data-go="s1">&#8592; Escucha</button><button type="button" class="nx" data-go="s4">Vocabulario &#8594;</button></div></section><section class="step" id="s4"><p class="snum">03 · VOCABULARIO · PASO 03 DE 06</p><div class="block"><h2>50 palabras, en dos grupos</h2><p class="lead">Primero las palabras que pide el libro, después las que necesitas para seguir la historia. Cada tarjeta trae su frase entera y de dónde sale.</p><div class="vsec"><h3 class="vgh">Las palabras del libro</h3><p class="vgl">20 palabras. </p><div class="vcards flip"><article class="vcard vprod"><p class="vword">la pizarra</p><p class="var" dir="rtl" lang="ar">السبورة</p><div class="rvd" hidden><p class="vex">La pizarra de la clase es blanca y grande.</p><p class="var2" dir="rtl" lang="ar">سبورة الفصل بيضا وكبيرة.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el libro</p><p class="var" dir="rtl" lang="ar">الكتاب</p><div class="rvd" hidden><p class="vex">Mi libro de español está en la mochila.</p><p class="var2" dir="rtl" lang="ar">كتاب الإسباني بتاعي في الشنطة.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el cuaderno</p><p class="var" dir="rtl" lang="ar">الكشكول</p><div class="rvd" hidden><p class="vex">Escribo los ejercicios en un cuaderno pequeño.</p><p class="var2" dir="rtl" lang="ar">بكتب التمارين في كشكول صغير.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el bolígrafo</p><p class="var" dir="rtl" lang="ar">القلم الجاف</p><div class="rvd" hidden><p class="vex">¿Tienes un bolígrafo azul para el examen?</p><p class="var2" dir="rtl" lang="ar">عندك قلم جاف أزرق للامتحان؟</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el lápiz</p><p class="var" dir="rtl" lang="ar">القلم الرصاص</p><div class="rvd" hidden><p class="vex">El lápiz está debajo de la silla.</p><p class="var2" dir="rtl" lang="ar">القلم الرصاص تحت الكرسي.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la papelera</p><p class="var" dir="rtl" lang="ar">سلة المهملات</p><div class="rvd" hidden><p class="vex">La papelera está al lado de la puerta.</p><p class="var2" dir="rtl" lang="ar">سلة المهملات جنب الباب.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el mapa</p><p class="var" dir="rtl" lang="ar">الخريطة</p><div class="rvd" hidden><p class="vex">En la pared hay un mapa de España.</p><p class="var2" dir="rtl" lang="ar">على الحيطة فيه خريطة إسبانيا.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la puerta</p><p class="var" dir="rtl" lang="ar">الباب</p><div class="rvd" hidden><p class="vex">La puerta de la clase está abierta.</p><p class="var2" dir="rtl" lang="ar">باب الفصل مفتوح.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el color</p><p class="var" dir="rtl" lang="ar">اللون</p><div class="rvd" hidden><p class="vex">¿De qué color es tu mochila?</p><p class="var2" dir="rtl" lang="ar">شنطتك لونها إيه؟</p><p class="vsrc">Libro, los colores (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">rojo</p><p class="var" dir="rtl" lang="ar">أحمر</p><div class="rvd" hidden><p class="vex">La mochila de Ana es roja y muy grande.</p><p class="var2" dir="rtl" lang="ar">شنطة آنا حمرا وكبيرة جدًا.</p><p class="vsrc">Libro, los colores (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">azul</p><p class="var" dir="rtl" lang="ar">أزرق</p><div class="rvd" hidden><p class="vex">El cuadro de la pared es azul.</p><p class="var2" dir="rtl" lang="ar">الصورة اللي على الحيطة زرقا.</p><p class="vsrc">Libro, los colores (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">verde</p><p class="var" dir="rtl" lang="ar">أخضر</p><div class="rvd" hidden><p class="vex">Mi cuaderno verde tiene cien páginas.</p><p class="var2" dir="rtl" lang="ar">كشكولي الأخضر فيه مية صفحة.</p><p class="vsrc">Libro, los colores (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">amarillo</p><p class="var" dir="rtl" lang="ar">أصفر</p><div class="rvd" hidden><p class="vex">El lápiz amarillo escribe muy bien.</p><p class="var2" dir="rtl" lang="ar">القلم الأصفر بيكتب حلو جدًا.</p><p class="vsrc">Libro, los colores (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">blanco</p><p class="var" dir="rtl" lang="ar">أبيض</p><div class="rvd" hidden><p class="vex">La pared blanca tiene un reloj pequeño.</p><p class="var2" dir="rtl" lang="ar">الحيطة البيضا فيها ساعة صغيرة.</p><p class="vsrc">Libro, los colores (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">negro</p><p class="var" dir="rtl" lang="ar">أسود</p><div class="rvd" hidden><p class="vex">Su ordenador negro está en la mesa.</p><p class="var2" dir="rtl" lang="ar">اللابتوب الأسود بتاعه على الترابيزة.</p><p class="vsrc">Libro, los colores (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la clase</p><p class="var" dir="rtl" lang="ar">الفصل</p><div class="rvd" hidden><p class="vex">En la clase hay quince sillas y una pizarra.</p><p class="var2" dir="rtl" lang="ar">في الفصل فيه خمستاشر كرسي وسبورة.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el estudiante</p><p class="var" dir="rtl" lang="ar">الطالب</p><div class="rvd" hidden><p class="vex">El estudiante nuevo tiene un libro rojo.</p><p class="var2" dir="rtl" lang="ar">الطالب الجديد عنده كتاب أحمر.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la profesora</p><p class="var" dir="rtl" lang="ar">المدرّسة</p><div class="rvd" hidden><p class="vex">La profesora escribe la lección en la pizarra.</p><p class="var2" dir="rtl" lang="ar">المدرّسة بتكتب الدرس على السبورة.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el ejercicio</p><p class="var" dir="rtl" lang="ar">التمرين</p><div class="rvd" hidden><p class="vex">El ejercicio cinco está en la página veinte.</p><p class="var2" dir="rtl" lang="ar">التمرين الخمسة في صفحة عشرين.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la palabra</p><p class="var" dir="rtl" lang="ar">الكلمة</p><div class="rvd" hidden><p class="vex">No entiendo esta palabra de la lección.</p><p class="var2" dir="rtl" lang="ar">مش فاهم الكلمة دي من الدرس.</p><p class="vsrc">Libro, objetos de la clase (sesión 5)</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article></div></div><div class="vsec"><h3 class="vgh">Las palabras de la historia</h3><p class="vgl">30 palabras sin las que no se entiende el audio.</p><div class="vcards flip"><article class="vcard vprod"><p class="vword">la cama</p><p class="var" dir="rtl" lang="ar">السرير</p><div class="rvd" hidden><p class="vex">Hay una cama y una mesa en la habitación.</p><p class="var2" dir="rtl" lang="ar">في الأوضة فيه سرير وترابيزة.</p><p class="vsrc">Historia, frase 3</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el armario</p><p class="var" dir="rtl" lang="ar">الدولاب</p><div class="rvd" hidden><p class="vex">Los libros están dentro del armario de su cuarto.</p><p class="var2" dir="rtl" lang="ar">الكتب جوه دولاب أوضته.</p><p class="vsrc">Historia, frase 7</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la alfombra</p><p class="var" dir="rtl" lang="ar">السجادة</p><div class="rvd" hidden><p class="vex">Ana tiene una alfombra roja en su habitación.</p><p class="var2" dir="rtl" lang="ar">آنا عندها سجادة حمرا في أوضتها.</p><p class="vsrc">Historia, frase 11</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la televisión</p><p class="var" dir="rtl" lang="ar">التليفزيون</p><div class="rvd" hidden><p class="vex">No hay televisión en la habitación de Karim.</p><p class="var2" dir="rtl" lang="ar">مفيش تليفزيون في أوضة كريم.</p><p class="vsrc">Historia, frase 6</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la foto</p><p class="var" dir="rtl" lang="ar">الصورة</p><div class="rvd" hidden><p class="vex">Karim manda una foto de su habitación.</p><p class="var2" dir="rtl" lang="ar">كريم بيبعت صورة أوضته.</p><p class="vsrc">Historia, frase 1</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el cuadro</p><p class="var" dir="rtl" lang="ar">اللوحة</p><div class="rvd" hidden><p class="vex">En la pared hay un cuadro azul.</p><p class="var2" dir="rtl" lang="ar">على الحيطة فيه لوحة زرقا.</p><p class="vsrc">Historia, frase 5</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">debajo</p><p class="var" dir="rtl" lang="ar">تحت</p><div class="rvd" hidden><p class="vex">La mochila está debajo de la mesa del cuarto.</p><p class="var2" dir="rtl" lang="ar">الشنطة تحت ترابيزة الأوضة.</p><p class="vsrc">Historia, frase 8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">al lado</p><p class="var" dir="rtl" lang="ar">جنب</p><div class="rvd" hidden><p class="vex">La ventana está al lado de la cama de Karim.</p><p class="var2" dir="rtl" lang="ar">الشباك جنب سرير كريم.</p><p class="vsrc">Historia, frase 9</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">mandar</p><p class="var" dir="rtl" lang="ar">يبعت</p><div class="rvd" hidden><p class="vex">Karim va a mandar la foto al grupo.</p><p class="var2" dir="rtl" lang="ar">كريم هيبعت الصورة في الجروب.</p><p class="vsrc">Historia, frase 1</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">preguntar</p><p class="var" dir="rtl" lang="ar">يسأل</p><div class="rvd" hidden><p class="vex">Karim quiere preguntar por la habitación de Ana.</p><p class="var2" dir="rtl" lang="ar">كريم عايز يسأل عن أوضة آنا.</p><p class="vsrc">Historia, frase 10</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">contestar</p><p class="var" dir="rtl" lang="ar">يرد</p><div class="rvd" hidden><p class="vex">Ana va a contestar con una foto.</p><p class="var2" dir="rtl" lang="ar">آنا هترد بصورة.</p><p class="vsrc">Historia, frase 11</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">escribir</p><p class="var" dir="rtl" lang="ar">يكتب</p><div class="rvd" hidden><p class="vex">Karim va a escribir tres frases sobre su cuarto.</p><p class="var2" dir="rtl" lang="ar">كريم هيكتب تلات جمل عن أوضته.</p><p class="vsrc">Historia, frase 2</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">roja</p><p class="var" dir="rtl" lang="ar">حمرا</p><div class="rvd" hidden><p class="vex">La alfombra de Ana es roja y nueva.</p><p class="var2" dir="rtl" lang="ar">سجادة آنا حمرا وجديدة.</p><p class="vsrc">Historia, frase 11</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">más</p><p class="var" dir="rtl" lang="ar">أكتر</p><div class="rvd" hidden><p class="vex">La habitación de Ana es más grande.</p><p class="var2" dir="rtl" lang="ar">أوضة آنا أكبر.</p><p class="vsrc">Historia, frase 12</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">pequeño</p><p class="var" dir="rtl" lang="ar">صغير</p><div class="rvd" hidden><p class="vex">El cuarto de Karim es pequeño pero tiene muchas cosas.</p><p class="var2" dir="rtl" lang="ar">أوضة كريم صغيرة بس فيها حاجات كتير.</p><p class="vsrc">Historia, frase 2</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">las cosas</p><p class="var" dir="rtl" lang="ar">الحاجات</p><div class="rvd" hidden><p class="vex">En la habitación hay muchas cosas.</p><p class="var2" dir="rtl" lang="ar">في الأوضة فيه حاجات كتير.</p><p class="vsrc">Historia, frase 2</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la habitación</p><p class="var" dir="rtl" lang="ar">الأوضة</p><div class="rvd" hidden><p class="vex">La habitación de Karim tiene una ventana.</p><p class="var2" dir="rtl" lang="ar">أوضة كريم فيها شباك.</p><p class="vsrc">Historia, frase 1</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el ordenador</p><p class="var" dir="rtl" lang="ar">الكمبيوتر</p><div class="rvd" hidden><p class="vex">El ordenador negro está en la mesa.</p><p class="var2" dir="rtl" lang="ar">الكمبيوتر الأسود على الترابيزة.</p><p class="vsrc">Historia, frase 4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la pared</p><p class="var" dir="rtl" lang="ar">الحيطة</p><div class="rvd" hidden><p class="vex">En la pared hay un reloj.</p><p class="var2" dir="rtl" lang="ar">على الحيطة فيه ساعة.</p><p class="vsrc">Historia, frase 5</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la mochila</p><p class="var" dir="rtl" lang="ar">الشنطة</p><div class="rvd" hidden><p class="vex">La mochila está debajo de la mesa.</p><p class="var2" dir="rtl" lang="ar">الشنطة تحت الترابيزة.</p><p class="vsrc">Historia, frase 8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la ventana</p><p class="var" dir="rtl" lang="ar">الشباك</p><div class="rvd" hidden><p class="vex">La ventana está al lado de la cama.</p><p class="var2" dir="rtl" lang="ar">الشباك جنب السرير.</p><p class="vsrc">Historia, frase 9</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la mesa</p><p class="var" dir="rtl" lang="ar">الترابيزة</p><div class="rvd" hidden><p class="vex">En la mesa hay un ordenador negro.</p><p class="var2" dir="rtl" lang="ar">على الترابيزة فيه كمبيوتر أسود.</p><p class="vsrc">Historia, frase 4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la silla</p><p class="var" dir="rtl" lang="ar">الكرسي</p><div class="rvd" hidden><p class="vex">Hay dos sillas y una mesa pequeña.</p><p class="var2" dir="rtl" lang="ar">فيه كرسيين وترابيزة صغيرة.</p><p class="vsrc">Historia, frase 3</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">grande</p><p class="var" dir="rtl" lang="ar">كبير</p><div class="rvd" hidden><p class="vex">Tu habitación es más grande que la mía.</p><p class="var2" dir="rtl" lang="ar">أوضتك أكبر من أوضتي.</p><p class="vsrc">Historia, frase 12</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">dos</p><p class="var" dir="rtl" lang="ar">اتنين</p><div class="rvd" hidden><p class="vex">En la foto hay dos camas.</p><p class="var2" dir="rtl" lang="ar">في الصورة فيه سريرين.</p><p class="vsrc">Historia, frase 11</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">muchas</p><p class="var" dir="rtl" lang="ar">كتير</p><div class="rvd" hidden><p class="vex">En su cuarto hay muchas cosas.</p><p class="var2" dir="rtl" lang="ar">في أوضته فيه حاجات كتير.</p><p class="vsrc">Historia, frase 2</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">hay</p><p class="var" dir="rtl" lang="ar">فيه</p><div class="rvd" hidden><p class="vex">Hay un cuadro azul en la pared.</p><p class="var2" dir="rtl" lang="ar">فيه لوحة زرقا على الحيطة.</p><p class="vsrc">Historia, frase 5</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">está</p><p class="var" dir="rtl" lang="ar">موجود</p><div class="rvd" hidden><p class="vex">El reloj está en la pared.</p><p class="var2" dir="rtl" lang="ar">الساعة موجودة على الحيطة.</p><p class="vsrc">Historia, frase 7</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">están</p><p class="var" dir="rtl" lang="ar">موجودين</p><div class="rvd" hidden><p class="vex">Los libros están en el armario.</p><p class="var2" dir="rtl" lang="ar">الكتب موجودة في الدولاب.</p><p class="vsrc">Historia, frase 7</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">pequeña</p><p class="var" dir="rtl" lang="ar">صغيرة</p><div class="rvd" hidden><p class="vex">La habitación de Karim es pequeña.</p><p class="var2" dir="rtl" lang="ar">أوضة كريم صغيرة.</p><p class="vsrc">Historia, frase 2</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article></div></div></div><div class="stepnav"><button type="button" class="pv" data-go="s2">&#8592; Gramática</button><button type="button" class="nx" data-go="s5">Conversación &#8594;</button></div></section><section class="step" id="s5"><p class="snum">04 · CONVERSACIÓN · PASO 04 DE 06</p><div class="block"><h2></h2><p class="lead"></p><div class="block conv"><p class="tag2">LA CONVERSACIÓN</p><div class="cline"><span class="cwho">Omar</span><p class="ces">¿Qué <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span> en esta clase?<span class="bctl"><button type="button" class="bsay" data-say="¿Qué hay en esta clase?" aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-27"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-27" hidden><p class="ar2" dir="rtl" lang="ar">فيه إيه في الفصل ده؟</p></div></div></div><div class="cline silent"><span class="cwho">Nadia</span><p class="ces"><span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">Hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="Hay" aria-label="Oír la palabra">oír</button></span> una pizarra <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">grande<span class="arx" dir="rtl" lang="ar"><mark>كبير</mark></span><button type="button" class="bsay" data-say="grande" aria-label="Oír la palabra">oír</button></span> y <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">dos<span class="arx" dir="rtl" lang="ar"><mark>اتنين</mark></span><button type="button" class="bsay" data-say="dos" aria-label="Oír la palabra">oír</button></span> ventanas.<span class="bctl"><button type="button" class="bsay" data-say="Hay una pizarra grande y dos ventanas." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-28"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-28" hidden><p class="ar2" dir="rtl" lang="ar">فيه سبورة كبيرة وشباكين.</p></div></div></div><div class="cline"><span class="cwho">Omar</span><p class="ces">¿Y cuántas sillas <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span>?<span class="bctl"><button type="button" class="bsay" data-say="¿Y cuántas sillas hay?" aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-29"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-29" hidden><p class="ar2" dir="rtl" lang="ar">وفيه كام كرسي؟</p></div></div></div><div class="cline silent"><span class="cwho">Nadia</span><p class="ces"><span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">Hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="Hay" aria-label="Oír la palabra">oír</button></span> quince sillas y una mesa para la profesora.<span class="bctl"><button type="button" class="bsay" data-say="Hay quince sillas y una mesa para la profesora." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-30"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-30" hidden><p class="ar2" dir="rtl" lang="ar">فيه خمستاشر كرسي وترابيزة للمدرّسة.</p></div></div></div><div class="cline"><span class="cwho">Omar</span><p class="ces">La mesa de la profesora <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>موجود</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> al lado de la pizarra.<span class="bctl"><button type="button" class="bsay" data-say="La mesa de la profesora está al lado de la pizarra." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-31"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-31" hidden><p class="ar2" dir="rtl" lang="ar">ترابيزة المدرّسة جنب السبورة.</p></div></div></div><div class="cline silent"><span class="cwho">Nadia</span><p class="ces">Sí, y <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span> un mapa de España en la pared.<span class="bctl"><button type="button" class="bsay" data-say="Sí, y hay un mapa de España en la pared." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-32"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-32" hidden><p class="ar2" dir="rtl" lang="ar">أيوه، وفيه خريطة إسبانيا على الحيطة.</p></div></div></div><div class="cline"><span class="cwho">Omar</span><p class="ces">¿Dónde <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>موجود</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> la papelera?<span class="bctl"><button type="button" class="bsay" data-say="¿Dónde está la papelera?" aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-33"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-33" hidden><p class="ar2" dir="rtl" lang="ar">سلة المهملات فين؟</p></div></div></div><div class="cline silent"><span class="cwho">Nadia</span><p class="ces"><span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">Está<span class="arx" dir="rtl" lang="ar"><mark>موجود</mark></span><button type="button" class="bsay" data-say="Está" aria-label="Oír la palabra">oír</button></span> <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">debajo<span class="arx" dir="rtl" lang="ar"><mark>تحت</mark></span><button type="button" class="bsay" data-say="debajo" aria-label="Oír la palabra">oír</button></span> de la ventana, al lado de la puerta.<span class="bctl"><button type="button" class="bsay" data-say="Está debajo de la ventana, al lado de la puerta." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-34"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-34" hidden><p class="ar2" dir="rtl" lang="ar">تحت الشباك، جنب الباب.</p></div></div></div><div class="cline"><span class="cwho">Omar</span><p class="ces">¿Y mi libro? No lo veo.<span class="bctl"><button type="button" class="bsay" data-say="¿Y mi libro? No lo veo." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-35"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-35" hidden><p class="ar2" dir="rtl" lang="ar">وكتابي؟ مش شايفه.</p></div></div></div><div class="cline silent"><span class="cwho">Nadia</span><p class="ces">Tu libro <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>موجود</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> en tu mochila, como siempre.<span class="bctl"><button type="button" class="bsay" data-say="Tu libro está en tu mochila, como siempre." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-36"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-36" hidden><p class="ar2" dir="rtl" lang="ar">كتابك في شنطتك، زي دايمًا.</p></div></div></div><div class="cline"><span class="cwho">Omar</span><p class="ces">¡Es verdad! ¿De qué color es tu cuaderno?<span class="bctl"><button type="button" class="bsay" data-say="¡Es verdad! ¿De qué color es tu cuaderno?" aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-37"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-37" hidden><p class="ar2" dir="rtl" lang="ar">صح! كشكولك لونه إيه؟</p></div></div></div><div class="cline silent"><span class="cwho">Nadia</span><p class="ces">Es <span class="bw" role="button" tabindex="0" aria-expanded="false">verde<span class="arx" dir="rtl" lang="ar"><mark>أخضر</mark></span><button type="button" class="bsay" data-say="verde" aria-label="Oír la palabra">oír</button></span>. Tengo <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">dos<span class="arx" dir="rtl" lang="ar"><mark>اتنين</mark></span><button type="button" class="bsay" data-say="dos" aria-label="Oír la palabra">oír</button></span> cuadernos verdes y un bolígrafo <span class="bw" role="button" tabindex="0" aria-expanded="false">azul<span class="arx" dir="rtl" lang="ar"><mark>أزرق</mark></span><button type="button" class="bsay" data-say="azul" aria-label="Oír la palabra">oír</button></span>.<span class="bctl"><button type="button" class="bsay" data-say="Es verde. Tengo dos cuadernos verdes y un bolígrafo azul." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-38"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-38" hidden><p class="ar2" dir="rtl" lang="ar">أخضر. عندي كشكولين خضر وقلم جاف أزرق.</p></div></div></div><div class="cline"><span class="cwho">Omar</span><p class="ces">La clase es <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">pequeña<span class="arx" dir="rtl" lang="ar"><mark>صغيرة</mark></span><button type="button" class="bsay" data-say="pequeña" aria-label="Oír la palabra">oír</button></span>, pero <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span> <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">muchas<span class="arx" dir="rtl" lang="ar"><mark>كتير</mark></span><button type="button" class="bsay" data-say="muchas" aria-label="Oír la palabra">oír</button></span> cosas.<span class="bctl"><button type="button" class="bsay" data-say="La clase es pequeña, pero hay muchas cosas." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-39"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-39" hidden><p class="ar2" dir="rtl" lang="ar">الفصل صغير، بس فيه حاجات كتير.</p></div></div></div><div class="cline silent"><span class="cwho">Nadia</span><p class="ces">Y no <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span> televisión, ¿verdad?<span class="bctl"><button type="button" class="bsay" data-say="Y no hay televisión, ¿verdad?" aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-40"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-40" hidden><p class="ar2" dir="rtl" lang="ar">ومفيش تليفزيون، صح؟</p></div></div></div><div class="cline"><span class="cwho">Omar</span><p class="ces">No <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="hay" aria-label="Oír la palabra">oír</button></span>. Empezamos en cinco minutos.<span class="bctl"><button type="button" class="bsay" data-say="No hay. Empezamos en cinco minutos." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-41"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-41" hidden><p class="ar2" dir="rtl" lang="ar">مفيش. نبدأ بعد خمس دقايق.</p></div></div></div></div><div class="block"><p class="tag2">AHORA LO HACÉIS VOSOTROS</p><p class="lead">Dos papeles, con estas frases de apoyo. Después se cambian.</p><p class="pline">Omar<span class="bctl"><button type="button" class="bsay" data-say="Omar" aria-label="Oír la frase">oír</button></span></p><p class="pline">Nadia<span class="bctl"><button type="button" class="bsay" data-say="Nadia" aria-label="Oír la frase">oír</button></span></p><div class="rec"><button type="button" id="recbtn">Grabar mi turno</button><span id="rectimer">00:00</span><p id="recnote" class="pend">El micrófono solo funciona con permiso del navegador; la grabación no se guarda.</p></div></div></div><div class="stepnav"><button type="button" class="pv" data-go="s4">&#8592; Vocabulario</button><button type="button" class="nx" data-go="s6">Práctica &#8594;</button></div></section><section class="step" id="s6"><p class="snum">05 · PRÁCTICA · PASO 05 DE 06</p><div class="block"><h2>Seis frases y tres dictados</h2><p class="lead">Escribe la forma, comprueba, y mira por qué. Después, el oído: tres dictados cortos.</p><div class="pt"><p class="ptag">FRASE 1</p><p class="pline">___ una ventana en mi habitación.<span class="bctl"><button type="button" class="bsay" data-say="___ una ventana en mi habitación." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-42"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-42" hidden><p class="ar2" dir="rtl" lang="ar">فيه شباك في أوضتي.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="Hay">Comprobar</button></div><p class="fb2" hidden>Para lo que existe se usa «hay», y no cambia con el número.</p></div><div class="pt"><p class="ptag">FRASE 2</p><p class="pline">El libro ___ en la mesa.<span class="bctl"><button type="button" class="bsay" data-say="El libro ___ en la mesa." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-43"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-43" hidden><p class="ar2" dir="rtl" lang="ar">الكتاب على الترابيزة.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="está">Comprobar</button></div><p class="fb2" hidden>El lugar de algo conocido se dice con «está».</p></div><div class="pt"><p class="ptag">FRASE 3</p><p class="pline">Los libros ___ en el armario.<span class="bctl"><button type="button" class="bsay" data-say="Los libros ___ en el armario." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-44"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-44" hidden><p class="ar2" dir="rtl" lang="ar">الكتب في الدولاب.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="están">Comprobar</button></div><p class="fb2" hidden>«Los libros» es plural: «están».</p></div><div class="pt"><p class="ptag">FRASE 4</p><p class="pline"><span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">Hay<span class="arx" dir="rtl" lang="ar"><mark>فيه</mark></span><button type="button" class="bsay" data-say="Hay" aria-label="Oír la palabra">oír</button></span> <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">dos<span class="arx" dir="rtl" lang="ar"><mark>اتنين</mark></span><button type="button" class="bsay" data-say="dos" aria-label="Oír la palabra">oír</button></span> camas ___.<span class="bctl"><button type="button" class="bsay" data-say="Hay dos camas ___." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-45"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-45" hidden><p class="ar2" dir="rtl" lang="ar">فيه سريرين كبار.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="grandes">Comprobar</button></div><p class="fb2" hidden>El adjetivo concuerda con el plural: grandes.</p></div><div class="pt"><p class="ptag">FRASE 5</p><p class="pline">La ___ de español es fácil.<span class="bctl"><button type="button" class="bsay" data-say="La ___ de español es fácil." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-46"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-46" hidden><p class="ar2" dir="rtl" lang="ar">درس الإسباني سهل.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="lección">Comprobar</button></div><p class="fb2" hidden>Los nombres en -ción son femeninos: la lección.</p></div><div class="pt"><p class="ptag">FRASE 6</p><p class="pline">unos ___ nuevos<span class="bctl"><button type="button" class="bsay" data-say="unos ___ nuevos" aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-47"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-47" hidden><p class="ar2" dir="rtl" lang="ar">كشاكيل جديدة</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="cuadernos">Comprobar</button></div><p class="fb2" hidden>«unos» y «nuevos» están en plural: el nombre también.</p></div><p class="tag2">DICTADOS</p><div class="pt"><p class="ptag">DICTADO 1</p><div class="audrow"><audio class="aud" controls preload="metadata" src="dictados/dictado-1.mp3"></audio></div><button class="rvl2" type="button">Ver la frase</button><p class="pline dct" hidden>Hay una mesa y dos sillas.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-48"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-48" hidden><p class="ar2" dir="rtl" lang="ar">فيه ترابيزة وكرسيين.</p></div></div></div><div class="pt"><p class="ptag">DICTADO 2</p><div class="audrow"><audio class="aud" controls preload="metadata" src="dictados/dictado-2.mp3"></audio></div><button class="rvl2" type="button">Ver la frase</button><p class="pline dct" hidden>Los libros están en el armario.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-49"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-49" hidden><p class="ar2" dir="rtl" lang="ar">الكتب في الدولاب.</p></div></div></div><div class="pt"><p class="ptag">DICTADO 3</p><div class="audrow"><audio class="aud" controls preload="metadata" src="dictados/dictado-3.mp3"></audio></div><button class="rvl2" type="button">Ver la frase</button><p class="pline dct" hidden>En la pared hay un cuadro azul.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-50"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-50" hidden><p class="ar2" dir="rtl" lang="ar">على الحيطة فيه لوحة زرقا.</p></div></div></div></div><div class="block pizarra"><h2>Pizarra</h2><p class="lead">Dibuja con el dedo o con el ratón. Lápiz para escribir, goma para borrar, mover para llevar el dibujo a otro sitio, y deshacer y rehacer para los errores.</p>
+<div class="bdwrap" data-pizarra="1"><div class="bdbar" role="toolbar" aria-label="Herramientas de la pizarra"><button class="bd-btn on" type="button" data-tool="pen" aria-pressed="true" title="Lápiz (P)">Lápiz</button>
+<button class="bd-btn" type="button" data-tool="marker" aria-pressed="false" title="Resaltador (M)">Resaltador</button>
+<button class="bd-btn" type="button" data-tool="eraser" aria-pressed="false" title="Goma (E)">Goma</button>
+<button class="bd-btn" type="button" data-tool="text" aria-pressed="false" title="Texto (T)">Texto</button>
+<button class="bd-btn" type="button" data-tool="select" aria-pressed="false" title="Seleccionar y mover (V)">Seleccionar</button>
+<button class="bd-btn" type="button" data-tool="pan" aria-pressed="false" title="Mover el lienzo (H)">Mover</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="undo" title="Deshacer (Ctrl+Z)">Deshacer</button>
+<button class="bd-btn" type="button" data-act="redo" title="Rehacer (Ctrl+Mayús+Z)">Rehacer</button>
+<button class="bd-btn" type="button" data-act="clear" title="Borrar todo">Borrar todo</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-colors" role="group" aria-label="Color">
+<button class="bd-sw on" type="button" data-color="#0E3A6E" aria-label="Azul" title="Azul" style="background:#0E3A6E"></button>
+<button class="bd-sw" type="button" data-color="#111111" aria-label="Negro" title="Negro" style="background:#111111"></button>
+<button class="bd-sw" type="button" data-color="#C0392B" aria-label="Rojo" title="Rojo" style="background:#C0392B"></button>
+<button class="bd-sw" type="button" data-color="#1E8449" aria-label="Verde" title="Verde" style="background:#1E8449"></button>
+<button class="bd-sw" type="button" data-color="#B9770E" aria-label="Naranja" title="Naranja" style="background:#B9770E"></button>
+<button class="bd-sw" type="button" data-color="#7D3C98" aria-label="Morado" title="Morado" style="background:#7D3C98"></button>
+<span class="bd-colorwrap" title="Otro color"><input type="color" value="#0e3a6e" aria-label="Otro color"></span>
+</span>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-widths" role="group" aria-label="Grosor">
+<button class="bd-width" type="button" data-width="2" aria-label="Grosor fino" title="Fino"><i style="width:5px;height:5px"></i></button>
+<button class="bd-width on" type="button" data-width="3.4" aria-label="Grosor medio" title="Medio"><i style="width:9px;height:9px"></i></button>
+<button class="bd-width" type="button" data-width="6.5" aria-label="Grosor grueso" title="Grueso"><i style="width:14px;height:14px"></i></button>
+</span>
+<span class="bd-break" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="zoomout" title="Alejar">-</button>
+<button class="bd-btn bd-zoom" type="button" data-act="zoomreset" title="Volver al 100 %">100 %</button>
+<button class="bd-btn" type="button" data-act="zoomin" title="Acercar">+</button>
+<button class="bd-btn" type="button" data-act="fit" title="Ajustar el dibujo a la pantalla">Ajustar</button>
+<button class="bd-btn" type="button" data-act="save" title="Guardar la pizarra como imagen PNG">Guardar imagen</button></div><div class="bdcanvas"><canvas id="pzcanvas" aria-label="Pizarra para dibujar" tabindex="0"></canvas></div></div></div><div class="stepnav"><button type="button" class="pv" data-go="s5">&#8592; Conversación</button><button type="button" class="nx" data-go="s7">Cierre &#8594;</button></div></section><section class="step" id="s7"><p class="snum">06 · CIERRE</p><div class="block"><h2>Lo que te llevas de esta sesión</h2><p class="lead">Tres cosas que ya puedes decir en voz alta.</p><div class="pt"><p class="pline">Hay una mesa y dos sillas.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-51"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-51" hidden><p class="ar2" dir="rtl" lang="ar">فيه ترابيزة وكرسيين:⁦ «hay»⁩ للجديد ومابتتغيرش مع العدد.</p></div></div></div><div class="pt"><p class="pline">El libro está en la mesa.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-52"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-52" hidden><p class="ar2" dir="rtl" lang="ar">الكتاب على الترابيزة:⁦ «está»⁩ لمكان حاجة معروفة.</p></div></div></div><div class="pt"><p class="pline">unos cuadernos verdes</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-53"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-53" hidden><p class="ar2" dir="rtl" lang="ar">كشاكيل خضر: الأداة والصفة والاسم كلهم في الجمع.</p></div></div></div><div class="nextp"><p class="kick2">SIGUIENTE</p><p class="np">Sesión 6 · ¿Dónde está el gato? Las preposiciones de lugar y la casa.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-54"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-54" hidden><p class="ar2" dir="rtl" lang="ar">الحصة ٦ · القطة فين؟ حروف المكان والبيت.</p></div></div></div></div><div class="stepnav"><button type="button" class="pv" data-go="s6">&#8592; Práctica</button><span></span></div></section></main><script>
+(function(){
+  var uid=0;
+  function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;}
+  function norm(s){return (s||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function chip(parts){
+    var id='qc-'+(++uid);
+    var wrap=el('div','chipwrap');
+    var b=el('button','rev'); b.type='button'; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls',id);
+    b.innerHTML='<span class="rl">\u0628\u0627\u0644\u0639\u0631\u0628\u064a</span><span class="chev" aria-hidden="true">&#9662;</span>';
+    var w=el('div','arwrap'); w.id=id; w.hidden=true;
+    parts.forEach(function(p){ if(p) w.appendChild(el('p','ar2',p)); });
+    wrap.appendChild(b); wrap.appendChild(w);
+    return wrap;
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest?e.target.closest('button.rev'):null;
+    if(!b) return;
+    var t=document.getElementById(b.getAttribute('aria-controls'));
+    if(!t) return;
+    var open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded', open?'false':'true');
+    t.hidden=open;
+  });
+
+  /* every question on the screen at once; each keeps its own state */
+  function one(it, idx, total, onAnswer){
+    var card=el('div','qcard');
+    var head=el('div','qhead');
+    head.appendChild(el('span','dot'));
+    head.appendChild(el('span',null,'Pregunta '+(it.n!=null?it.n:(idx+1))+' de '+(it.total!=null?it.total:total)+(it.use?(' \u00b7 '+it.use):'')));
+    card.appendChild(head);
+    var stem = el('p','qnum', it.q);
+    if(/[\u0600-\u06ff]/.test(String(it.q||''))){ stem.setAttribute('dir','rtl'); stem.setAttribute('lang','ar'); }
+    card.appendChild(stem);
+    if(it.instr) card.appendChild(el('p','qinstr', it.instr));
+    var fb=el('div','fb'); fb.hidden=true; fb.setAttribute('role','status');
+    var arabic=[]; if(it.qar) arabic.push(it.qar);
+    var answered=false, picked=null, opts=[], inp=null;
+    function reveal(ok){
+      fb.hidden=false; fb.className='fb '+(ok?'ok':'no');
+      fb.appendChild(el('span','fbt', ok?'Correcto. ':'Casi. '));
+      fb.appendChild(el('span','fbs', it.why||''));
+      if(it.whyar) fb.appendChild(chip([it.whyar]));
+    }
+    var check=el('button','check','Comprobar'); check.type='button';
+    if(it.opts){
+      it.opts.forEach(function(o,k){
+        var b=el('button','opt'); b.type='button';
+        b.appendChild(el('span','lt', String.fromCharCode(65+k)));
+        b.appendChild(el('span','ot', o.t));
+        if(o.ar) arabic.push(String.fromCharCode(65+k)+'. '+o.ar);
+        opts.push(b);
+        b.onclick=function(){
+          if(answered) return;
+          picked=k;
+          opts.forEach(function(x){ x.dataset.state=''; });
+          b.dataset.state='sel';
+          check.disabled=false;
+        };
+        card.appendChild(b);
+      });
+      check.disabled=true;
+      check.onclick=function(){
+        if(answered||picked===null) return;
+        answered=true; check.hidden=true;
+        opts.forEach(function(x){ x.disabled=true; });
+        var ok = picked===it.a;
+        if(ok){ opts[picked].dataset.state='ok'; }
+        else { opts[picked].dataset.state='no'; if(opts[it.a]) opts[it.a].dataset.state='ok'; }
+        reveal(ok);
+        if(onAnswer) onAnswer(ok);
+      };
+    } else {
+      var row=el('div','inrow');
+      inp=el('input','gap'); inp.type='text'; inp.placeholder='Escribe aqu\u00ed';
+      inp.autocapitalize='off'; inp.autocomplete='off';
+      row.appendChild(inp); card.appendChild(row);
+      check.onclick=function(){
+        if(answered) return;
+        var acc=(it.type instanceof Array)?it.type:[it.type];
+        var ok=acc.some(function(x){ return norm(inp.value)===norm(x); });
+        answered=true;
+        inp.dataset.state = ok ? 'ok' : 'no';
+        inp.disabled=true; check.disabled=true;
+        check.textContent = ok ? 'Correcto' : 'Mira la respuesta: '+(acc[0]||'');
+        reveal(ok);
+        if(onAnswer) onAnswer(ok);
+      };
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); check.click(); } });
+    }
+    if(arabic.length) card.appendChild(chip(arabic));
+    card.appendChild(check); card.appendChild(fb);
+    return card;
+  }
+
+  function mount(host, items, onDone){
+    if(!host) return;
+    host.innerHTML='';
+    var list=el('div','qlist');
+    var right=0, done=0;
+    var tally=el('p','qtally','0 de '+items.length+' contestadas');
+    function bump(ok){ done++; if(ok) right++; tally.textContent=done+' de '+items.length+' contestadas \u00b7 '+right+(right===1?' correcta':' correctas'); if(done===items.length && onDone) onDone(right, items.length); }
+    list.appendChild(tally);
+    items.forEach(function(it, i){ list.appendChild(one(it, i, items.length, bump)); });
+    host.appendChild(list);
+  }
+
+  /* a uso's three questions, all on the screen, beside the uso */
+  function mountGate(host, items, onPass){
+    if(!host) return;
+    host.innerHTML='';
+    var right=0, done=0;
+    var tally=el('p','gtally','0 de '+items.length+' correctas');
+    host.appendChild(tally);
+    items.forEach(function(it, i){
+      var c=one(it, i, items.length, function(ok){
+        done++; if(ok) right++;
+        tally.textContent=right+' de '+items.length+' correctas';
+        if(done===items.length && onPass) onPass(right===items.length);
+      });
+      host.appendChild(c);
+    });
+  }
+  /* one honest tally across several containers (the video step: 2 questions per clip, 16 in all) */
+  function mountSplit(groups, tallyHost, total, onDone){
+    var right=0, done=0, n=0;
+    var tally=el('p','qtally','0 de '+total+' contestadas');
+    if(tallyHost){ tallyHost.innerHTML=''; tallyHost.appendChild(tally); }
+    groups.forEach(function(g){
+      if(!g.host) return;
+      g.host.innerHTML='';
+      g.items.forEach(function(it){
+        n++; it.n=n; it.total=total;
+        g.host.appendChild(one(it, n-1, total, function(ok){
+          done++; if(ok) right++;
+          tally.textContent=done+' de '+total+' contestadas \u00b7 '+right+(right===1?' correcta':' correctas');
+          if(done===total && onDone) onDone(right, total);
+        }));
+      });
+    });
+  }
+  window.QC={mount:mount, mountGate:mountGate, mountSplit:mountSplit};
+})();
+</script><script>
+(function(){
+  var C=[{"q": "«Hay una cama, una mesa y dos sillas». ¿Por qué «hay» no cambia con «dos sillas»?", "qar": "", "opts": [{"t": {"t": "Porque «hay» es igual para uno y para muchos."}}, {"t": {"t": "Porque «sillas» es femenino."}}, {"t": {"t": "Porque la frase es negativa."}}], "a": 0, "why": "«Hay» dice que algo existe y no tiene plural: hay una cama, hay dos sillas.", "whyar": "«hay» بتقول فيه حاجة وملهاش جمع: hay una cama وhay dos sillas.", "instr": ""}, {"q": "«En la mesa hay un ordenador negro». ¿Por qué «un» y no «el»?", "qar": "", "opts": [{"t": {"t": "Porque el ordenador es nuevo en la conversación."}}, {"t": {"t": "Porque «ordenador» es masculino."}}, {"t": {"t": "Porque la frase es una pregunta."}}], "a": 0, "why": "Con hay se presenta algo nuevo, y lo nuevo lleva «un / una»; el libro marca el error «hay el libro».", "whyar": "مع hay بنقدّم حاجة جديدة، والجديد بياخد «un / una»؛ والكتاب بيعلّم غلط «hay el libro».", "instr": ""}, {"q": "«Los libros están en el armario». ¿Por qué «están» y no «hay»?", "qar": "", "opts": [{"t": {"t": "Porque los libros ya se conocen y decimos dónde están."}}, {"t": {"t": "Porque son muchos libros."}}, {"t": {"t": "Porque el armario es grande."}}], "a": 0, "why": "«Estar» dice dónde está algo conocido; «hay» solo dice que existe.", "whyar": "«estar» بتقول حاجة معروفة فين؛ و«hay» بتقول فيه حاجة بس.", "instr": ""}, {"q": "«En la pared hay un cuadro azul». ¿Qué dice «azul»?", "qar": "", "opts": [{"t": {"t": "El color del cuadro."}}, {"t": {"t": "El tamaño del cuadro."}}, {"t": {"t": "El lugar del cuadro."}}], "a": 0, "why": "Los colores van después del nombre y no cambian en singular: un cuadro azul.", "whyar": "الألوان بتيجي بعد الاسم ومابتتغيرش في المفرد: un cuadro azul.", "instr": ""}, {"q": "«No hay televisión en la habitación». ¿Qué hace «no» delante de «hay»?", "qar": "", "opts": [{"t": {"t": "Dice que la televisión no existe allí."}}, {"t": {"t": "Dice dónde está la televisión."}}, {"t": {"t": "Dice que hay dos televisiones."}}], "a": 0, "why": "«No hay» niega la existencia: en la habitación no hay televisión.", "whyar": "«no hay» بتنفي الوجود: في الأوضة مافيش تليفزيون.", "instr": ""}, {"q": "«Dos sillas». ¿Por qué el plural añade -s?", "qar": "", "opts": [{"t": {"t": "Porque «silla» termina en vocal."}}, {"t": {"t": "Porque «silla» es femenino."}}, {"t": {"t": "Porque la frase es negativa."}}], "a": 0, "why": "Si el nombre termina en vocal, el plural añade -s: silla → sillas.", "whyar": "لو الاسم بيخلص بحرف متحرك، الجمع بياخد -s: silla ← sillas.", "instr": ""}, {"q": "«La mochila está debajo de la mesa». ¿Por qué «está» y no «hay»?", "qar": "", "opts": [{"t": {"t": "Porque dice dónde está una cosa conocida."}}, {"t": {"t": "Porque la mochila es nueva."}}, {"t": {"t": "Porque la mesa es grande."}}], "a": 0, "why": "Con «estar» se dice el lugar de algo que ya conocemos.", "whyar": "بـ«estar» بنقول مكان حاجة معروفة.", "instr": ""}, {"q": "¿Cuál de estas tres frases es la correcta?", "qar": "", "opts": [{"t": {"t": "Hay un libro en la mesa."}}, {"t": {"t": "Hay el libro en la mesa."}}, {"t": {"t": "El libro es en la mesa."}}], "a": 0, "why": "Con hay, lo nuevo lleva «un»; y el lugar de algo conocido se dice con «está».", "whyar": "مع hay الجديد بياخد «un»؛ ومكان الحاجة المعروفة بـ«está».", "instr": ""}, {"q": "«Una alfombra roja». ¿Por qué «roja» y no «rojo»?", "qar": "", "opts": [{"t": {"t": "Porque «alfombra» es femenino."}}, {"t": {"t": "Porque la alfombra es nueva."}}, {"t": {"t": "Porque la frase es una pregunta."}}], "a": 0, "why": "El color concuerda con el nombre: alfombra (femenino) → roja.", "whyar": "اللون بيتفق مع الاسم: alfombra مؤنث ← roja.", "instr": ""}, {"q": "«Tu habitación es más grande». ¿Qué dice «más grande»?", "qar": "", "opts": [{"t": {"t": "Que la habitación de Ana es mayor que la de Karim."}}, {"t": {"t": "Que la habitación es muy pequeña."}}, {"t": {"t": "Que la habitación tiene dos camas."}}], "a": 0, "why": "«Más + adjetivo» compara dos cosas: la de Ana es mayor que la de Karim.", "whyar": "«más + صفة» بتقارن حاجتين: بتاعة آنا أكبر من بتاعة كريم.", "instr": ""}, {"q": "¿Cuál de estas tres frases dice en español «فيه كرسيين في الأوضة»؟", "qar": "", "opts": [{"t": {"t": "Hay dos sillas en la habitación."}}, {"t": {"t": "Están dos sillas en la habitación."}}, {"t": {"t": "Hay dos silla en la habitación."}}], "a": 0, "why": "«Hay» no cambia y el nombre va en plural: «hay dos sillas».", "whyar": "«hay» مابتتغيرش والاسم بيبقى جمع: «hay dos sillas».", "instr": "Elige la frase que lo dice en español, con la misma forma."}, {"q": "«Los libros están en el armario». ¿Por qué «los» y no «el»?", "qar": "", "opts": [{"t": {"t": "Porque «libros» es masculino plural."}}, {"t": {"t": "Porque hay muchos armarios."}}, {"t": {"t": "Porque la frase es negativa."}}], "a": 0, "why": "El artículo concuerda con el nombre: libros, masculino plural → los.", "whyar": "الأداة بتتفق مع الاسم: libros مذكر جمع ← los.", "instr": ""}], GD={"uso-1": [{"q": "«Hay un libro en la mesa». ¿Por qué «un» y no «el»?", "qar": "", "opts": [{"t": {"t": "Porque el libro es nuevo en la conversación."}}, {"t": {"t": "Porque «libro» es masculino."}}, {"t": {"t": "Porque la frase es una pregunta."}}], "a": 0, "why": "Con hay se presenta algo nuevo, y lo nuevo lleva «un / una».", "whyar": "مع hay بنقدّم حاجة جديدة، والجديد بياخد «un / una».", "instr": ""}, {"q": "«Las sillas son azules». ¿Por qué «las»?", "qar": "", "opts": [{"t": {"t": "Porque «sillas» es femenino plural."}}, {"t": {"t": "Porque hay dos sillas nuevas."}}, {"t": {"t": "Porque la frase es negativa."}}], "a": 0, "why": "El artículo concuerda: silla es femenino y en plural lleva «las».", "whyar": "الأداة بتتفق: silla مؤنث وفي الجمع بتاخد «las».", "instr": ""}, {"q": "¿Cuál de estas tres frases es la correcta?", "qar": "", "opts": [{"t": {"t": "Hay una ventana en mi habitación."}}, {"t": {"t": "Hay la ventana en mi habitación."}}, {"t": {"t": "Hay un ventana en mi habitación."}}], "a": 0, "why": "Con hay, lo nuevo lleva «una» porque «ventana» es femenino. El libro marca el error «hay el…».", "whyar": "مع hay الجديد بياخد «una» لأن «ventana» مؤنث. والكتاب بيعلّم غلط «hay el…».", "instr": ""}], "uso-2": [{"q": "«La lección es fácil». ¿Por qué «la»?", "qar": "", "opts": [{"t": {"t": "Porque los nombres en -ción son femeninos."}}, {"t": {"t": "Porque la lección es corta."}}, {"t": {"t": "Porque la frase es una pregunta."}}], "a": 0, "why": "Los nombres en -ción y en -dad son femeninos: la lección, la ciudad.", "whyar": "الأسماء اللي بتخلص بـ-ción أو -dad مؤنث: la lección وla ciudad.", "instr": ""}, {"q": "«El día es largo». ¿Por qué «el» y no «la»?", "qar": "", "opts": [{"t": {"t": "Porque «día» es una excepción: es masculino aunque acabe en -a."}}, {"t": {"t": "Porque los días son largos."}}, {"t": {"t": "Porque la frase es negativa."}}], "a": 0, "why": "Hay excepciones que se aprenden de memoria: el día, el mapa, el problema.", "whyar": "فيه استثناءات بتتحفظ: el día وel mapa وel problema.", "instr": ""}, {"q": "«La mano». ¿Qué muestra este ejemplo?", "qar": "", "opts": [{"t": {"t": "Que hay nombres en -o que son femeninos."}}, {"t": {"t": "Que todas las palabras en -o son masculinas."}}, {"t": {"t": "Que la mano es pequeña."}}], "a": 0, "why": "«La mano» es la excepción más conocida: acaba en -o y es femenino.", "whyar": "«la mano» أشهر استثناء: بتخلص بـ-o وهي مؤنث.", "instr": ""}], "uso-3": [{"q": "«libro → libros». ¿Por qué solo -s?", "qar": "", "opts": [{"t": {"t": "Porque «libro» termina en vocal."}}, {"t": {"t": "Porque es masculino."}}, {"t": {"t": "Porque hay dos libros."}}], "a": 0, "why": "Tras vocal el plural añade -s.", "whyar": "بعد حرف متحرك الجمع بياخد -s.", "instr": ""}, {"q": "«ciudad → ciudades». ¿Por qué -es?", "qar": "", "opts": [{"t": {"t": "Porque «ciudad» termina en consonante."}}, {"t": {"t": "Porque es femenino."}}, {"t": {"t": "Porque la ciudad es grande."}}], "a": 0, "why": "Tras consonante el plural añade -es.", "whyar": "بعد ساكن الجمع بياخد -es.", "instr": ""}, {"q": "«lápiz → lápices». ¿Qué pasa con la -z?", "qar": "", "opts": [{"t": {"t": "La -z se convierte en -c y se añade -es."}}, {"t": {"t": "La -z se queda y se añade -s."}}, {"t": {"t": "La -z desaparece sin más."}}], "a": 0, "why": "Las palabras en -z hacen el plural en -ces: lápiz → lápices.", "whyar": "الكلمات اللي بتخلص بـ-z جمعها -ces: lápiz ← lápices.", "instr": ""}], "uso-4": [{"q": "«Hay dos camas». ¿Por qué «hay» y no «han»?", "qar": "", "opts": [{"t": {"t": "Porque «hay» es igual para uno y para muchos."}}, {"t": {"t": "Porque las camas son nuevas."}}, {"t": {"t": "Porque la frase es negativa."}}], "a": 0, "why": "«Hay» no tiene plural: hay una cama, hay dos camas.", "whyar": "«hay» ملهاش جمع: hay una cama وhay dos camas.", "instr": ""}, {"q": "«No hay televisión». ¿Qué dice la frase?", "qar": "", "opts": [{"t": {"t": "Que la televisión no existe en ese sitio."}}, {"t": {"t": "Que la televisión está apagada."}}, {"t": {"t": "Que hay dos televisiones."}}], "a": 0, "why": "«No hay» niega la existencia: allí no existe televisión.", "whyar": "«no hay» بتنفي الوجود: مفيش تليفزيون هناك.", "instr": ""}, {"q": "«¿Qué hay en la clase?». ¿Qué pregunta?", "qar": "", "opts": [{"t": {"t": "Qué cosas existen en la clase."}}, {"t": {"t": "Dónde está la clase."}}, {"t": {"t": "Quién es el profesor."}}], "a": 0, "why": "«Qué hay» pregunta por las cosas que existen en un sitio.", "whyar": "«qué hay» بتسأل عن الحاجات اللي موجودة في مكان.", "instr": ""}], "uso-5": [{"q": "«El libro está en la mesa». ¿Por qué «está» y no «hay»?", "qar": "", "opts": [{"t": {"t": "Porque el libro ya se conoce y decimos dónde está."}}, {"t": {"t": "Porque el libro es nuevo."}}, {"t": {"t": "Porque la mesa es grande."}}], "a": 0, "why": "Con «estar» se dice el lugar de algo conocido.", "whyar": "بـ«estar» بنقول مكان حاجة معروفة.", "instr": ""}, {"q": "«Hay un libro en la mesa». ¿Qué hace esta frase?", "qar": "", "opts": [{"t": {"t": "Presenta el libro como algo nuevo."}}, {"t": {"t": "Dice dónde está el libro que ya conocemos."}}, {"t": {"t": "Dice cuántos libros hay."}}], "a": 0, "why": "«Hay» presenta; el lugar concreto de algo conocido se dice con «está».", "whyar": "«hay» بتقدّم؛ ومكان الحاجة المعروفة بـ«está».", "instr": ""}, {"q": "¿Cuál de estas tres frases es la correcta?", "qar": "", "opts": [{"t": {"t": "Hay dos camas grandes."}}, {"t": {"t": "Hay dos camas grande."}}, {"t": {"t": "Hay el libro en la mesa."}}], "a": 0, "why": "El adjetivo concuerda con el plural (grandes) y con hay no va «el».", "whyar": "الصفة بتتفق مع الجمع (grandes) ومع hay مابنجيبش «el».", "instr": ""}], "uso-6": [{"q": "«Los libros están en el armario». ¿Por qué «están»?", "qar": "", "opts": [{"t": {"t": "Porque el sujeto es plural: los libros."}}, {"t": {"t": "Porque el armario es grande."}}, {"t": {"t": "Porque la frase es negativa."}}], "a": 0, "why": "El verbo concuerda con el sujeto: los libros → están.", "whyar": "الفعل بيتفق مع الفاعل: los libros ← están.", "instr": ""}, {"q": "«¿Dónde está la mochila?». ¿Qué pregunta?", "qar": "", "opts": [{"t": {"t": "El lugar de la mochila."}}, {"t": {"t": "El color de la mochila."}}, {"t": {"t": "Si hay mochila."}}], "a": 0, "why": "«¿Dónde está…?» pregunta el lugar de algo conocido.", "whyar": "«¿dónde está…?» بتسأل عن مكان حاجة معروفة.", "instr": ""}, {"q": "¿Cuál de estas tres frases es la correcta?", "qar": "", "opts": [{"t": {"t": "El libro está en la mesa."}}, {"t": {"t": "El libro es en la mesa."}}, {"t": {"t": "El libro hay en la mesa."}}], "a": 0, "why": "El lugar de algo conocido se dice con estar: «está en la mesa».", "whyar": "مكان الحاجة المعروفة بـestar: «está en la mesa».", "instr": ""}]}, V=[], CQ=[{"q": "Nadia dice «Hay una pizarra grande». ¿Por qué «hay» y no «está»?", "qar": "", "opts": [{"t": {"t": "Porque presenta algo nuevo en la clase."}}, {"t": {"t": "Porque la pizarra es grande."}}, {"t": {"t": "Porque la frase es una pregunta."}}], "a": 0, "why": "«Hay» presenta lo nuevo; «está» diría dónde está algo conocido.", "whyar": "«hay» بتقدّم الجديد؛ و«está» بتقول حاجة معروفة فين.", "instr": ""}, {"q": "Omar dice «La mesa está al lado de la pizarra». ¿Por qué «está»?", "qar": "", "opts": [{"t": {"t": "Porque dice dónde está algo que ya conocemos."}}, {"t": {"t": "Porque la mesa es nueva."}}, {"t": {"t": "Porque hay dos mesas."}}], "a": 0, "why": "Con estar se dice el lugar de algo conocido.", "whyar": "بـestar بنقول مكان حاجة معروفة.", "instr": ""}, {"q": "«Hay quince sillas». ¿Por qué «hay» no cambia con quince?", "qar": "", "opts": [{"t": {"t": "Porque «hay» es igual para uno y para muchos."}}, {"t": {"t": "Porque «sillas» es femenino."}}, {"t": {"t": "Porque la frase es negativa."}}], "a": 0, "why": "«Hay» no tiene plural: hay una silla, hay quince sillas.", "whyar": "«hay» ملهاش جمع: hay una silla وhay quince sillas.", "instr": ""}, {"q": "«Tengo dos cuadernos verdes». ¿Por qué «verdes» lleva -s?", "qar": "", "opts": [{"t": {"t": "Porque «cuadernos» es plural."}}, {"t": {"t": "Porque el color es verde."}}, {"t": {"t": "Porque la frase es una pregunta."}}], "a": 0, "why": "El color concuerda con el nombre: cuadernos (plural) → verdes.", "whyar": "اللون بيتفق مع الاسم: cuadernos جمع ← verdes.", "instr": ""}, {"q": "«No hay televisión». ¿Qué dice la frase?", "qar": "", "opts": [{"t": {"t": "Que en esa clase no existe televisión."}}, {"t": {"t": "Que la televisión está apagada."}}, {"t": {"t": "Que hay dos televisiones."}}], "a": 0, "why": "«No hay» niega la existencia.", "whyar": "«no hay» بتنفي الوجود.", "instr": ""}, {"q": "«Tu libro está en tu mochila». ¿De quién es el libro y la mochila?", "qar": "", "opts": [{"t": {"t": "De Omar, porque Nadia le habla de tú."}}, {"t": {"t": "De Nadia."}}, {"t": {"t": "De la profesora."}}], "a": 0, "why": "«Tu» es de la persona a la que habla: Nadia habla de lo de Omar.", "whyar": "«tu» للشخص اللي بتكلمه: نادية بتتكلم عن حاجته.", "instr": ""}, {"q": "«¿De qué color es tu cuaderno?». ¿Qué pregunta Omar?", "qar": "", "opts": [{"t": {"t": "El color del cuaderno."}}, {"t": {"t": "El tamaño del cuaderno."}}, {"t": {"t": "Dónde está el cuaderno."}}], "a": 0, "why": "«¿De qué color…?» pregunta el color, no el lugar ni el tamaño.", "whyar": "«¿de qué color…?» بتسأل عن اللون، مش المكان ولا الحجم.", "instr": ""}, {"q": "«Hay quince sillas y una mesa». ¿Por qué «una mesa» y no «la mesa»?", "qar": "", "opts": [{"t": {"t": "Porque la mesa se presenta como algo nuevo en la lista."}}, {"t": {"t": "Porque la mesa es de la profesora."}}, {"t": {"t": "Porque hay una sola mesa."}}], "a": 0, "why": "En una lista de lo que hay, cada cosa nueva entra con «un / una».", "whyar": "في لستة اللي فيه، كل حاجة جديدة بتيجي بـ«un / una».", "instr": ""}];
+  QC.mount(document.getElementById('qc'), C);
+  if(document.getElementById('vuse')) QC.mount(document.getElementById('vuse'), V);
+  if(document.getElementById('cq')) QC.mount(document.getElementById('cq'), CQ);
+  document.querySelectorAll('.chk').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pt=b.closest('.pt'), fb=pt.querySelector('.fb2');
+      var inp=pt.querySelector('input.gap');
+      var ok=inp && inp.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')===b.dataset.a.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      fb.hidden=false; fb.className='fb2 '+(ok?'ok':'no');
+      b.textContent = ok ? 'Correcto' : 'Mira la respuesta: '+b.dataset.a;
+    });
+  });
+  var au=new Audio(); au.id='vau'; au.preload='none'; au.style.display='none'; document.body.appendChild(au);
+  var nowBtn=null;
+  function clearNow(){ if(nowBtn){ nowBtn.classList.remove('on'); nowBtn=null; } }
+  au.addEventListener('ended', clearNow);
+  document.querySelectorAll('.vcards .vcard').forEach(function(c){
+    var rv=c.querySelector('.rvl'), d=c.querySelector('.rvd'), say=c.querySelector('.say');
+    rv.addEventListener('click', function(){
+      var open=rv.getAttribute('aria-expanded')==='true';
+      rv.setAttribute('aria-expanded', open?'false':'true'); d.hidden=open;
+      rv.textContent = open ? 'Ver en español' : 'Ocultar';
+    });
+    if(say) say.addEventListener('click', function(){
+      au.pause(); clearNow();
+      au.src=say.getAttribute('data-audio');
+      say.classList.add('on'); nowBtn=say;
+      var pr=au.play(); if(pr&&pr.catch) pr.catch(clearNow);
+    });
+  });
+  var rs=document.getElementById('rstory'), sb=document.getElementById('storybox');
+  if(rs&&sb){ rs.addEventListener('click', function(){ sb.hidden=!sb.hidden; rs.textContent = sb.hidden ? 'Leer la historia completa' : 'Ocultar la historia'; }); }
+  function vReset(fr){
+    var ifr=fr.querySelector('iframe.vplayer'); if(ifr) ifr.remove();
+    var op=fr.parentNode.querySelector('.vopen'); if(op) op.remove();
+    var fa=fr.querySelector('.vfacade'); if(fa) fa.style.display='';
+  }
+  document.querySelectorAll('.vfacade').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id=b.getAttribute('data-id'), st=b.getAttribute('data-start');
+      var fr=b.parentNode;
+      /* only one clip at a time: any other player goes back to its poster */
+      document.querySelectorAll('.vframe').forEach(function(o){ if(o!==fr) vReset(o); });
+      vReset(fr);
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube.com/embed/'+id+'?start='+st+'&autoplay=1&enablejsapi=1&rel=0&playsinline=1';
+      f.title=b.getAttribute('aria-label')||'';
+      f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.setAttribute('allowfullscreen','');
+      f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      f.className='vplayer';
+      fr.appendChild(f);
+      b.style.display='none';
+      var a=document.createElement('a');
+      a.className='vopen'; a.href='https://www.youtube.com/watch?v='+id+'&t='+st+'s';
+      a.target='_blank'; a.rel='noopener'; a.textContent='Abrir en YouTube ↗';
+      fr.parentNode.insertBefore(a, fr.nextSibling);
+    });
+  });
+  /* the poster comes back when the clip pauses or ends */
+  window.addEventListener('message', function(e){
+    if(!/youtube\.com$/.test((e.origin||'').replace(/^https?:\/\//,''))) return;
+    var d; try{ d=JSON.parse(e.data); }catch(err){ return; }
+    if(!d || d.event!=='onStateChange') return;
+    if(d.info===0 || d.info===2){
+      document.querySelectorAll('.vframe').forEach(function(fr){
+        if(fr.querySelector('iframe.vplayer') && !fr.querySelector('.vfacade').offsetParent) vReset(fr);
+      });
+    }
+  });
+  document.querySelectorAll('.vcard.vid .vqg').forEach(function(g){
+    var key=parseInt(g.getAttribute('data-key'),10), fb=g.querySelector('.vfb');
+    g.querySelectorAll('.vo').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i=parseInt(b.getAttribute('data-i'),10);
+        g.querySelectorAll('.vo').forEach(function(x){ x.removeAttribute('data-state'); });
+        b.setAttribute('data-state', i===key?'ok':'no');
+        if(i!==key){ var k=g.querySelector('.vo[data-i="'+key+'"]'); if(k) k.setAttribute('data-state','ok'); }
+        if(fb) fb.hidden=false;
+      });
+    });
+  });
+  document.querySelectorAll('.rvl2').forEach(function(b){
+    if(b.id==='rstory') return;
+    b.addEventListener('click', function(){ var p=b.parentNode.querySelector('.dct'); if(!p) return;
+      p.hidden=!p.hidden;
+      b.textContent = p.hidden ? 'Ver la frase' : 'Ocultar'; });
+  });
+  var passed={};
+  function makeDeck(id){
+    var host=document.getElementById(id); if(!host) return null;
+    var panes=[].slice.call(host.children).filter(function(x){return x.classList.contains('pane');});
+    if(!panes.length) return null;
+    var i=0;
+    var bar=document.createElement('div'); bar.className='deckbar';
+    var prev=document.createElement('button'); prev.type='button'; prev.className='dprev';
+    prev.innerHTML='&#8592; <span class="dlab">Anterior</span>';
+    var cnt=document.createElement('span'); cnt.className='dcnt';
+    var next=document.createElement('button'); next.type='button'; next.className='dnext'; next.textContent='Siguiente';
+    bar.appendChild(prev); bar.appendChild(cnt); bar.appendChild(next);
+    host.insertBefore(bar, host.firstChild);
+    function deckTop(){
+      var y = host.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo(0, Math.max(0, y));
+    }
+    function paint(){
+      panes.forEach(function(p,k){ p.hidden = k!==i; });
+      var p=panes[i];
+      cnt.textContent = p.getAttribute('data-label') || ((i+1)+' de '+panes.length);
+      prev.disabled = (i===0);
+      var last = (i===panes.length-1);
+      next.disabled = last;
+      next.textContent = last ? 'Fin del paso' : 'Siguiente';
+    }
+    prev.onclick=function(){ if(i>0){ i--; paint(); deckTop(); } };
+    next.onclick=function(){ if(i<panes.length-1){ i++; paint(); deckTop(); } };
+    paint();
+    return {go:function(n){ i=n; paint(); }};
+  }
+  var dk3=makeDeck('dk3');
+  if(false) [].forEach.call(document.querySelectorAll('#s2 .pane[data-gkey]'), function(p){
+    var k=p.getAttribute('data-gkey'), g=p.querySelector('.ghost');
+    if(g && g.getAttribute('data-mounted')!=='1'){
+      g.setAttribute('data-mounted','1');
+      QC.mountGate(g, GD[k], function(allRight){ passed[k]=allRight; });
+    }
+  });
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  function showStep(id, focusTop){
+    steps.forEach(function(x){ x.classList.toggle('active', x.id===id); });
+    document.querySelectorAll('.spine a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','step'); else a.removeAttribute('aria-current');
+    });
+    if(id==='s4' && dk3) dk3.go(0);
+    if(focusTop!==false) window.scrollTo({top:0,behavior:'instant' in window ? 'instant' : 'auto'});
+  }
+  document.querySelectorAll('.spine a').forEach(function(a){
+    a.addEventListener('click', function(ev){ ev.preventDefault(); showStep(a.getAttribute('href').slice(1)); });
+  });
+  document.querySelectorAll('.stepnav button[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ showStep(b.getAttribute('data-go')); });
+  });
+  showStep('s1', false);
+})();
+</script><script>
+(function(){
+  var cv=document.getElementById('pzc'); if(!cv) return;
+  var box=cv.parentNode, ctx=cv.getContext('2d');
+  var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,3);
+  var tool='pen', strokes=[], redo=[], cur=null, off={x:0,y:0}, panning=false, panFrom=null;
+  var INK='#0E3A6E', ERASE=26, PEN=3.2;
+  function size(){
+    var r=box.getBoundingClientRect();
+    W=Math.max(200,Math.round(r.width)); H=Math.round(Math.min(420,Math.max(260,W*0.62)));
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    cv.style.width=W+'px'; cv.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    paint();
+  }
+  function paint(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,W,H);
+    strokes.forEach(function(st){
+      ctx.save();
+      ctx.lineJoin='round'; ctx.lineCap='round';
+      ctx.lineWidth = st.t==='eraser' ? ERASE : PEN;
+      if(st.t==='eraser'){ ctx.globalCompositeOperation='destination-out'; }
+      else { ctx.strokeStyle=INK; }
+      ctx.beginPath();
+      st.pts.forEach(function(p,i){
+        var x=p[0]+off.x, y=p[1]+off.y;
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      });
+      if(st.pts.length===1){ ctx.lineTo(st.pts[0][0]+off.x+0.1, st.pts[0][1]+off.y+0.1); }
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+  function pos(e){
+    var r=cv.getBoundingClientRect();
+    return [Math.round((e.clientX-r.left)), Math.round((e.clientY-r.top))];
+  }
+  cv.addEventListener('pointerdown',function(e){
+    cv.setPointerCapture(e.pointerId);
+    if(tool==='pan'){ panning=true; panFrom=[e.clientX,e.clientY]; return; }
+    cur={t:tool, pts:[pos(e)]}; strokes.push(cur); redo.length=0; paint();
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(panning && panFrom){
+      off.x += e.clientX-panFrom[0]; off.y += e.clientY-panFrom[1];
+      panFrom=[e.clientX,e.clientY]; paint(); return;
+    }
+    if(!cur) return;
+    cur.pts.push(pos(e)); paint();
+  });
+  function end(e){
+    if(panning){ panning=false; panFrom=null; return; }
+    if(cur){ if(cur.pts.length===1) cur.pts.push([cur.pts[0][0]+0.1,cur.pts[0][1]+0.1]); cur=null; }
+  }
+  cv.addEventListener('pointerup',end);
+  cv.addEventListener('pointercancel',end);
+  cv.addEventListener('pointerleave',end);
+  document.querySelectorAll('.pizarra .bd-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-tool'), a=b.getAttribute('data-act');
+      if(t){
+        tool=t;
+        document.querySelectorAll('.pizarra .bd-btn[data-tool]').forEach(function(x){
+          var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false');
+        });
+        cv.style.cursor = t==='pan' ? 'grab' : 'crosshair';
+        return;
+      }
+      if(a==='undo'){ if(strokes.length){ redo.push(strokes.pop()); paint(); } }
+      if(a==='redo'){ if(redo.length){ strokes.push(redo.pop()); paint(); } }
+      if(a==='clear'){ strokes.length=0; redo.length=0; off={x:0,y:0}; paint(); }
+    });
+  });
+  window.addEventListener('resize',size);
+  size();
+})();
+</script><script>
+/* wires the grammar questions that are already in the HTML; it builds nothing */
+(function(){
+  function norm(s){return (s||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  document.querySelectorAll('.gtally').forEach(function(tally){
+    var host=tally.parentNode, cards=[].slice.call(host.querySelectorAll('.qcard')), right=0, done=0;
+    cards.forEach(function(card){
+      var key=parseInt(card.getAttribute('data-a'),10);
+      var opts=[].slice.call(card.querySelectorAll('button.opt'));
+      var check=card.querySelector('button.check'), fb=card.querySelector('.fb'), fbt=card.querySelector('.fbt');
+      var picked=null, answered=false;
+      opts.forEach(function(b){
+        b.addEventListener('click',function(){
+          if(answered) return;
+          picked=parseInt(b.getAttribute('data-i'),10);
+          opts.forEach(function(x){ x.removeAttribute('data-state'); });
+          b.setAttribute('data-state','sel');
+          check.disabled=false;
+        });
+      });
+      check.addEventListener('click',function(){
+        if(answered||picked===null) return;
+        answered=true; check.hidden=true;
+        opts.forEach(function(x){ x.disabled=true; });
+        var ok = picked===key;
+        if(ok){ opts[picked].setAttribute('data-state','ok'); }
+        else { opts[picked].setAttribute('data-state','no'); if(opts[key]) opts[key].setAttribute('data-state','ok'); }
+        fb.hidden=false; fb.className='fb '+(ok?'ok':'no');
+        if(fbt) fbt.textContent = ok ? 'Correcto. ' : 'Casi. ';
+        done++; if(ok) right++;
+        tally.textContent = right+' de '+cards.length+' correctas';
+      });
+    });
+  });
+})();
+</script><script>
+var rec=document.getElementById('recbtn'), timer=document.getElementById('rectimer'), note=document.getElementById('recnote');
+var t0=null,tick=null,r1=null;
+function stop(){ if(r1&&r1.state==='recording') r1.stop(); clearInterval(tick); t0=null; rec.textContent='Grabar mi turno'; }
+rec.addEventListener('click',function(){
+  if(t0){stop();return;}
+  if(!navigator.mediaDevices||!window.MediaRecorder){note.textContent='Este navegador no permite grabar aquí.';return;}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+    r1=new MediaRecorder(s); r1.start(); rec.textContent='Parar'; t0=Date.now();
+    tick=setInterval(function(){var x=Math.floor((Date.now()-t0)/1000);
+      timer.textContent=String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');},250);
+    r1.onstop=function(){s.getTracks().forEach(function(t){t.stop();});};
+  }).catch(function(){note.textContent='No hay micrófono disponible en este navegador.';});
+});
+</script><script src="../../../assets/pizarra.js" defer></script><div class="bd bd--dark" id="board" data-pizarra="1" aria-hidden="true" style="display:none">
+  <div class="bd-bar"><div class="bd-grp"><button class="bd-btn on" type="button" data-tool="pen" aria-pressed="true" title="Lápiz (P)">Lápiz</button>
+<button class="bd-btn" type="button" data-tool="marker" aria-pressed="false" title="Resaltador (M)">Resaltador</button>
+<button class="bd-btn" type="button" data-tool="eraser" aria-pressed="false" title="Goma (E)">Goma</button>
+<button class="bd-btn" type="button" data-tool="text" aria-pressed="false" title="Texto (T)">Texto</button>
+<button class="bd-btn" type="button" data-tool="select" aria-pressed="false" title="Seleccionar y mover (V)">Seleccionar</button>
+<button class="bd-btn" type="button" data-tool="pan" aria-pressed="false" title="Mover el lienzo (H)">Mover</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="undo" title="Deshacer (Ctrl+Z)">Deshacer</button>
+<button class="bd-btn" type="button" data-act="redo" title="Rehacer (Ctrl+Mayús+Z)">Rehacer</button>
+<button class="bd-btn" type="button" data-act="clear" title="Borrar todo">Borrar todo</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-colors" role="group" aria-label="Color">
+<button class="bd-sw on" type="button" data-color="#0E3A6E" aria-label="Azul" title="Azul" style="background:#0E3A6E"></button>
+<button class="bd-sw" type="button" data-color="#111111" aria-label="Negro" title="Negro" style="background:#111111"></button>
+<button class="bd-sw" type="button" data-color="#C0392B" aria-label="Rojo" title="Rojo" style="background:#C0392B"></button>
+<button class="bd-sw" type="button" data-color="#1E8449" aria-label="Verde" title="Verde" style="background:#1E8449"></button>
+<button class="bd-sw" type="button" data-color="#B9770E" aria-label="Naranja" title="Naranja" style="background:#B9770E"></button>
+<button class="bd-sw" type="button" data-color="#7D3C98" aria-label="Morado" title="Morado" style="background:#7D3C98"></button>
+<span class="bd-colorwrap" title="Otro color"><input type="color" value="#0e3a6e" aria-label="Otro color"></span>
+</span>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-widths" role="group" aria-label="Grosor">
+<button class="bd-width" type="button" data-width="2" aria-label="Grosor fino" title="Fino"><i style="width:5px;height:5px"></i></button>
+<button class="bd-width on" type="button" data-width="3.4" aria-label="Grosor medio" title="Medio"><i style="width:9px;height:9px"></i></button>
+<button class="bd-width" type="button" data-width="6.5" aria-label="Grosor grueso" title="Grueso"><i style="width:14px;height:14px"></i></button>
+</span>
+<span class="bd-break" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="zoomout" title="Alejar">-</button>
+<button class="bd-btn bd-zoom" type="button" data-act="zoomreset" title="Volver al 100 %">100 %</button>
+<button class="bd-btn" type="button" data-act="zoomin" title="Acercar">+</button>
+<button class="bd-btn" type="button" data-act="fit" title="Ajustar el dibujo a la pantalla">Ajustar</button>
+<button class="bd-btn" type="button" data-act="save" title="Guardar la pizarra como imagen PNG">Guardar imagen</button></div><button class="bd-close" type="button" aria-label="Cerrar la pizarra">&#10005; Cerrar</button></div>
+  <div class="bdcanvas bdcanvas--fill"><canvas id="pzcanvas-board" aria-label="Pizarra para dibujar" tabindex="0"></canvas></div>
+</div>
+<button class="bfab" type="button" aria-label="Abrir la pizarra" title="Pizarra"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+<script>
+(function(){
+  function speak(t){ if(!t||!window.speechSynthesis) return; var u=new SpeechSynthesisUtterance(t); u.lang='es-ES'; u.rate=0.92; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+  function upd(p){ if(p) p.classList.toggle('hasrev', !!p.querySelector('.bw.on[data-rev]')); }
+  function toggle(w){ var on=w.classList.toggle('on'); w.setAttribute('aria-expanded',on?'true':'false'); upd(w.closest('p,li,div')); }
+  document.addEventListener('click',function(e){
+    var say=e.target.closest('.bsay');
+    if(say){ e.stopPropagation(); speak(say.getAttribute('data-say')||''); return; }
+    var w=e.target.closest('.bw');
+    if(w){ toggle(w); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var w=e.target.closest('.bw'); if(!w) return; e.preventDefault(); toggle(w);
+  });
+})();
+</script>
+<script src="../../../assets/zoom-buttons.js" defer></script><button class="artog" id="artog" type="button" aria-pressed="false" aria-label="Mostrar u ocultar el árabe"><span class="dot" aria-hidden="true"></span><span class="rl">بالعربي</span></button>
+<script id="arswitchjs">
+(function(){
+  var b=document.getElementById('artog'); if(!b) return;
+  function set(on){
+    document.documentElement.classList.toggle('ar-on', on);
+    b.setAttribute('aria-pressed', on?'true':'false');
+    var w=document.querySelectorAll('.arwrap');
+    for(var i=0;i<w.length;i++){ if(on){w[i].removeAttribute('hidden');} else {w[i].setAttribute('hidden','');} }
+  }
+  b.addEventListener('click', function(){ set(!document.documentElement.classList.contains('ar-on')); });
+})();
+</script>
+</body></html>

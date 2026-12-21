@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1.3 · Sesión 02 · 120 min · Preguntas de café · Spanish with Mo</title>
+<style>
+:root{
+  --navy:#012547; --navy-2:#0E3A6E; --cream:#FAF7F0; --gold:#B4741C; --gold-2:#8A5A12;
+  --ink:#2C3A4A; --line:#E4DCCB; --card:#FFFFFF; --soft:#F2EDE1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 Gentium,Georgia,serif}
+h1,h2,h3,h4{color:var(--navy);margin:0 0 .4em;line-height:1.2}
+h2{font-size:clamp(22px,2.4vw,30px)}
+h3{font-size:clamp(18px,1.8vw,22px)}
+p{margin:0 0 .7em}
+a{color:var(--navy-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(1,37,71,.18)}
+.top .bar{display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);display:inline-block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps a{color:#dfe6ef;text-decoration:none;font-size:13.5px;padding:6px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.16)}
+.steps a b{color:var(--gold);margin-right:4px}
+.steps a.active,.steps a:hover{background:rgba(255,255,255,.12);color:#fff}
+.topbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 12px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:6px 10px}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;color:#fff}
+.timer .lbl{font-size:12px;color:#c9d4e2}
+.timerbar{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:2px}
+.timerbar i{display:block;height:100%;background:var(--gold);width:0%}
+.hero{padding:34px 0 8px}
+.hero .kicker{color:var(--gold-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:6px 0 6px}
+.hero .sub{color:#5B6675;max-width:62ch}
+.reto{margin:18px 0 6px;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px}
+.reto h3{color:var(--gold);margin-bottom:6px}
+.reto p{color:#e7edf4;margin:0}
+section.step{padding:30px 0 6px;border-top:1px solid var(--line);margin-top:26px}
+.stephead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.num{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+.mins{color:#6b7688;font-size:14px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.guide h4{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.guide ol{margin:0;padding-left:20px}
+.guide li{margin:.25em 0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(1,37,71,.04)}
+.card h4{margin:0 0 6px;color:var(--navy)}
+.card .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.phrase{background:var(--soft);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0}
+.phrase b{color:var(--navy)}
+.ar{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif}
+.ar b{color:var(--gold)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--gold-2)}
+details[open]>summary::before{content:"▾ "}
+details .body{padding:0 14px 12px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+.audio{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+audio{width:100%}
+.transcript{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.transcript p{margin:0 0 .55em}
+.transcript .gap{color:var(--gold-2);font-weight:700}
+.frames{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.frames figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;height:120px;object-fit:cover}
+.frames figcaption{font-size:13.5px;padding:7px 9px;color:var(--ink)}
+.vocab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.vocab .v{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vocab .v img{width:100%;height:110px;object-fit:cover;display:block}
+.vocab .v .t{padding:9px 11px}
+.vocab .v b{color:var(--navy);font-size:17px}
+.vocab .v .pron{color:#6b7688;font-size:13.5px}
+.vocab .v .ex{font-size:14.5px;margin-top:4px}
+.counter{display:inline-flex;gap:10px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--navy);font-weight:700}
+.pending{background:#FFF8EC;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;color:var(--gold-2);font-weight:700;font-size:14px}
+button.mini{font-size:12.5px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);margin-left:6px}
+body.presentar .guide{display:none}
+body.presentar .card{padding:22px 24px}
+body.presentar h2{font-size:clamp(26px,3vw,36px)}
+body.presentar .steps a{font-size:14px}
+.practice input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:170px}
+.practice .ok{color:#1f6f5c;font-weight:700}
+.practice .no{color:#9b2c2c;font-weight:700}
+footer{padding:34px 0 60px;color:#6b7688;font-size:14px;text-align:center}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .top .bar{padding:8px 12px;gap:6px}
+  .brand{font-size:15px}
+  .topbtns{gap:6px;flex:1 1 100%;order:2}
+  .timer{padding:4px 8px}
+  .timer .t{font-size:15px}
+  button,.btn{padding:6px 10px;font-size:14px}
+  .steps{order:3;width:100%;margin-left:0;gap:5px}
+  .steps a{font-size:12px;padding:5px 7px}
+  .hero{padding:22px 0 4px}
+  .card,.guide{padding:13px 14px}
+  .frames img{height:104px}
+}
+
+.pending{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff6e0;border:1px solid #f0d9a8;font-size:14px;color:#6b4e12;line-height:1.6}
+.ttsbtn{margin-top:4px;padding:9px 13px;border-radius:10px;border:1px solid #d8c9a6;background:#fff;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="dot"></span> Spanish with Mo</div>
+    <nav class="steps" id="steps">
+      <a href="index.html#s1"><b>01</b>Escucha · 15′</a>
+      <a href="index.html#s2"><b>02</b>Gramática · 30′</a>
+      <a href="index.html#s3"><b>03</b>Vídeo · 15′</a>
+      <a href="index.html#s4"><b>04</b>Vocabulario · 20′</a>
+      <a href="index.html#s5"><b>05</b>Conversación · 25′</a>
+      <a href="index.html#s6"><b>06</b>Práctica · 10′</a>
+      <a href="index.html#s7"><b>07</b>Cierre · 5′</a>
+    </nav>
+    <div class="topbtns">
+      <div class="timer"><div>
+        <div class="lbl" id="timerLabel">Clase · 120 min</div>
+        <div class="t" id="timerClock">2:00:00</div>
+        <div class="timerbar"><i id="timerFill"></i></div>
+      </div></div>
+      <button class="primary" id="btnStart">Iniciar la clase</button>
+      <button class="ghost" id="btnPresent">Presentar</button>
+      <button class="ghost" id="btnPause">Pausar</button>
+      <button class="ghost" id="btnReset">Reiniciar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">B1.3 · Sesión 02 · 120 min</p>
+    <h1>Preguntas de café</h1>
+    <p class="sub">Si + imperfecto de subjuntivo + condicional, y el condicional de cortesía: dos amigos que imaginan mundos imposibles en un café.</p>
+  </div>
+
+  <div class="reto">
+    <h3>El reto abre la clase</h3>
+    <p>Antes de empezar: hazle a alguien una pregunta imposible con «¿qué harías si…?». Después escucha a los dos amigos en el café.</p>
+  </div>
+
+  <section class="step" id="s1">
+    <div class="stephead"><span class="num">01</span><h2>Escucha</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden — toca un bloque y vas a esa parte</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las seis viñetas y di qué crees que pasó.</li>
+        <li>Escucha el audio sin leer el texto.</li>
+        <li>Escucha otra vez y sigue la conversación en el paso 05.</li>
+        <li>Contesta las seis preguntas en voz alta.</li>
+      </ol>
+    </div>
+    <div class="frames"><figure><img src="assets/img/panel-1.jpg" alt="Dos amigos toman té en un café y empiezan a imaginar."><figcaption>1. Dos amigos toman té en un café y empiezan a imaginar.</figcaption></figure><figure><img src="assets/img/panel-2.jpg" alt="Ella imagina ganar la lotería."><figcaption>2. Ella imagina ganar la lotería.</figcaption></figure><figure><img src="assets/img/panel-3.jpg" alt="Él imagina una isla tropical."><figcaption>3. Él imagina una isla tropical.</figcaption></figure><figure><img src="assets/img/panel-4.jpg" alt="Los dos imaginan volar sobre la ciudad y se ríen de sus ideas locas."><figcaption>4. Los dos imaginan volar sobre la ciudad y se ríen de sus ideas locas.</figcaption></figure><figure><img src="assets/img/panel-5.jpg" alt="En el diálogo, Karim pregunta con si y Nour contesta con condicional."><figcaption>5. En el diálogo, Karim pregunta con si y Nour contesta con condicional.</figcaption></figure><figure><img src="assets/img/panel-6.jpg" alt="Nour quiere escribir un libro y Karim le pide con cortesía que empiece por el café de su barrio."><figcaption>6. Nour quiere escribir un libro y Karim le pide con cortesía que empiece por el café de su barrio.</figcaption></figure></div>
+
+    <h3 style="margin-top:22px">1 · Escucha sin leer</h3>
+    <div class="audio"><span class="tag">Audio · la historia</span><audio controls preload="metadata" src="assets/audio/historia.mp3"></audio></div>
+    <p>Escucha una vez sin leer. Después pasa al texto y escucha otra vez con el texto delante.</p>
+
+    <h3>2 · Lee y escucha: el texto</h3><details><summary>Mostrar el texto con huecos</summary><div class="body transcript"><p>Dos amigos toman té en un café. Ella imagina ganar la lotería. Él imagina una isla tropical. Los dos imaginan volar sobre la ciudad. Se ríen de sus ideas locas. Brindan con el té y siguen soñando.</p></div></details>
+    
+
+    <h3>3 · Habla: seis preguntas</h3>
+    <p>Contesta en voz alta, con frases completas. Primero hablas tú; después abres la respuesta esperada.</p>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Dónde están los dos amigos?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>En un café, tomando té.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>¿Qué imagina ella y qué imagina él?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Ella imagina ganar la lotería; él imagina una isla tropical.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>¿Qué imaginan los dos juntos?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Volar sobre la ciudad.</p></div></details></div><div class="card"><p class="tag">Pregunta 4</p><h4>¿Qué hacen al final de la historia?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Se ríen de sus ideas locas, brindan con el té y siguen soñando.</p></div></details></div><div class="card"><p class="tag">Pregunta 5</p><h4>En el diálogo, ¿qué haría Nour con una máquina del tiempo?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Volvería a los años veinte y abriría un café.</p></div></details></div><div class="card"><p class="tag">Pregunta 6</p><h4>¿Y tú? Haz tres preguntas imposibles con «si».</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Qué harías si pudieras vivir en otro planeta? ¿Y si tuvieras una máquina del tiempo? ¿Y si te tocara la lotería?</p></div></details></div></div>
+    <p style="margin-top:10px"><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <details><summary>بالعربي · شرح الخطوة</summary><div class="body"><p>اسمع الحكاية مرة من غير ما تقرا، وبعدين اقرا مع السماع، وبعد كده جاوب الست أسئلة بصوت عالي قبل ما تفتح الإجابة.</p></div></details>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="stephead"><span class="num">02</span><h2>Gramática</h2><span class="mins">30 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las dos parejas de frases y di qué cambia.</li>
+        <li>Mira la forma en la tabla.</li>
+        <li>Lee los tres usos con sus ejemplos.</li>
+        <li>Ahora habla tú: cuenta tu caso.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">El contraste</p>
+      <h4>Qué cambia entre las dos frases</h4>
+      <p><b>Si tuviera tiempo</b>, viajaría. (condición imaginaria)</p><p><b>Si tengo tiempo</b>, viajaré. (condición real)</p>
+      <p><b>¿Podrías</b> abrir la ventana? (cortesía)</p><p><b>Yo que tú</b>, estudiaría. (consejo)</p>
+      <p>La frase de la imaginación tiene dos mitades: la condición con si + imperfecto de subjuntivo (si tuviera dinero) y el resultado con condicional (viajaría). Pueden ir en cualquier orden y significan lo mismo. Después de si nunca va el condicional. El condicional es además la forma cortés: ¿podrías?, quisiera, deberías, yo que tú. Y para el pasado que ya no cambia: si hubiera estudiado, habría aprobado.</p>
+      <details><summary>بالعربي</summary><div class="body"><p>La frase de la imaginación tiene dos mitades: la condición con si + imperfecto de subjuntivo (si tuviera dinero) y el resultado con condicional (viajaría). Pueden ir en cualquier orden y significan lo mismo. Después de si nunca va el condicional. El condicional es además la forma cortés: ¿podrías?, quisiera, deberías, yo que tú. Y para el pasado que ya no cambia: si hubiera estudiado, habría aprobado.</p></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <p class="tag">La forma</p>
+        <h4>Tabla resumen</h4>
+        <table><tr><th>Estructura</th><th>Forma</th><th>Ejemplo</th></tr><tr><td>real: si + presente</td><td>futuro</td><td>Si tengo tiempo, iré.</td></tr><tr><td>imaginaria: si + imperfecto de subjuntivo</td><td>condicional</td><td>Si tuviera tiempo, iría.</td></tr><tr><td>cortesía</td><td>condicional</td><td>¿Podrías ayudarme? / Quisiera un café.</td></tr><tr><td>consejo</td><td>yo que tú / si yo fuera tú + condicional</td><td>Yo que tú, estudiaría.</td></tr><tr><td>pasado que no cambia</td><td>si + pluscuamperfecto → habría + participio</td><td>Si hubiera estudiado, habría aprobado.</td></tr></table>
+        <div class="audio"><span class="tag">Audio · la escucha</span><audio controls preload="metadata" src="assets/audio/escucha.mp3"></audio></div>
+      </div>
+      <div class="card">
+        <p class="tag">Los usos</p>
+        <h4>Cuándo lo usamos</h4>
+        <p><b>USO 1 · imaginar</b></p><p>Si pudiera elegir, viviría en Argentina.</p><p><i>condición imaginaria + resultado en condicional.</i></p><p><b>USO 2 · preguntar por otro</b></p><p>¿Qué harías si vivieras aquí?</p><p><i>preguntar qué haría otra persona.</i></p><p><b>USO 3 · cortesía y consejo</b></p><p>¿Podrías ayudarme? Yo que tú, empezaría hoy.</p><p><i>pedir con educación y dar un consejo.</i></p>
+        <div class="audio"><span class="tag">Audio · la escucha 2</span><audio controls preload="metadata" src="assets/audio/escucha-2.mp3"></audio></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Ahora habla tú</p>
+      <h4>Cuenta tu caso con estas estructuras</h4>
+      <details><summary>¿Cómo hablo y cómo respondo? (3 pasos)</summary><div class="body">
+        <ol><li><b>Imita:</b> usa la frase del ejemplo con tus palabras.</li><li><b>Di tu idea:</b> tu caso real, con detalles.</li><li><b>Responde y pregunta:</b> «¿Y tú?».</li></ol>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="stephead"><span class="num">03</span><h2>Vídeo</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira el clip y di de qué habla, sin leer nada.</li>
+        <li>Escucha cómo usa la estructura de la clase.</li>
+        <li>Contesta las dos preguntas del clip.</li>
+        <li>Habla un minuto imitando el uso.</li>
+      </ol>
+    </div>
+    <p>Cuatro entrevistas reales en español. Mira un clip, escucha cómo usa la estructura, y después imita su forma de hablar.</p>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Clip 1 · imaginar · la oportunidad</p><h4>Por qué algunas personas superan el trauma y otras no</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Boris Cyrulnik, psiquiatra</p>
+        <p><a href="https://www.youtube.com/watch?v=_IugzPwpsyY" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> lo que la persona habría hecho si hubiera podido, con <b>si + pluscuamperfecto</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 2 · el consejo · la motivación</p><h4>La motivación no basta para cambiar tu vida</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Mago More, conferenciante y humorista</p>
+        <p><a href="https://www.youtube.com/watch?v=CsGbnenVlvA" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> el consejo con <b>yo que tú</b> + condicional.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 3 · la cortesía · las emociones</p><h4>Por qué tus emociones afectan a tu cuerpo</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Marian Rojas-Estapé, psiquiatra y escritora</p>
+        <p><a href="https://www.youtube.com/watch?v=TjqrualxgkI" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> pedir con cortesía: <b>¿podrías?</b>, <b>quisiera</b>, <b>deberías</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 4 · preguntar · el amor</p><h4>¿Por qué nos equivocamos tanto en el amor?</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Walter Riso, doctor en Psicología y escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=u4duNKPm9cM" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> las preguntas imposibles: <b>¿qué harías si…?</b></p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div></div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="stephead"><span class="num">04</span><h2>Vocabulario y lectura</h2><span class="mins">20 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las nueve palabras y su frase.</li>
+        <li>Lee el texto en voz alta.</li>
+        <li>Contesta las dos preguntas.</li>
+        <li>Repasa el banco de palabras del final.</li>
+      </ol>
+    </div>
+    <div class="vocab"><div class="v"><img src="assets/img/01.jpg" alt="la isla"><div class="t"><b>la isla</b> <span class="pron">la IS-la</span><div class="ex">Viviría en una isla con dos palmeras.</div><details><summary>بالعربي</summary><div class="body"><p>كنت عشت في جزيرة فيها نخلتين.</p></div></details></div></div><div class="v"><img src="assets/img/02.jpg" alt="famoso / famosa"><div class="t"><b>famoso / famosa</b> <span class="pron">fa-MO-so</span><div class="ex">Si fuera famoso, no podría salir a la calle.</div><details><summary>بالعربي</summary><div class="body"><p>لو كنت مشهور، ما كنتش هقدر أنزل الشارع.</p></div></details></div></div><div class="v"><img src="assets/img/03.jpg" alt="invisible"><div class="t"><b>invisible</b> <span class="pron">in-vi-SI-ble</span><div class="ex">Si pudiera ser invisible, entraría en el concierto gratis.</div><details><summary>بالعربي</summary><div class="body"><p>لو أقدر أبقى غير مرئي، كنت دخلت الحفلة ببلاش.</p></div></details></div></div><div class="v"><img src="assets/img/04.jpg" alt="la máquina del tiempo"><div class="t"><b>la máquina del tiempo</b> <span class="pron">la MÁ-ki-na del TIEM-po</span><div class="ex">Con una máquina del tiempo volvería a los años veinte.</div><details><summary>بالعربي</summary><div class="body"><p>بماكينة زمن كنت رجعت للتلاتينات.</p></div></details></div></div><div class="v"><img src="assets/img/05.jpg" alt="la paz"><div class="t"><b>la paz</b> <span class="pron">la PAZ</span><div class="ex">Si hubiera paz, la gente dormiría mejor.</div><details><summary>بالعربي</summary><div class="body"><p>لو كان في سلام، الناس كانت نامت أحسن.</p></div></details></div></div><div class="v"><img src="assets/img/06.jpg" alt="la oportunidad"><div class="t"><b>la oportunidad</b> <span class="pron">la o-por-tu-ni-DAD</span><div class="ex">Si tuviera la oportunidad, estudiaría en España.</div><details><summary>بالعربي</summary><div class="body"><p>لو كانت عندي الفرصة، كنت درست في إسبانيا.</p></div></details></div></div><div class="v"><img src="assets/img/07.jpg" alt="volar"><div class="t"><b>volar</b> <span class="pron">vo-LAR</span><div class="ex">Si pudieran volar, verían la ciudad desde arriba.</div><details><summary>بالعربي</summary><div class="body"><p>لو كانوا يقدروا يطيروا، كانوا شافوا المدينة من فوق.</p></div></details></div></div><div class="v"><img src="assets/img/08.jpg" alt="el superpoder"><div class="t"><b>el superpoder</b> <span class="pron">el su-per-po-DER</span><div class="ex">¿Qué superpoder elegirías para un día?</div><details><summary>بالعربي</summary><div class="body"><p>هتختار أنهي قدرة خارقة ليوم واحد؟</p></div></details></div></div><div class="v"><img src="assets/img/09.jpg" alt="elegir"><div class="t"><b>elegir</b> <span class="pron">e-le-JIR</span><div class="ex">Si pudiera elegir, elegiría la teletransportación.</div><details><summary>بالعربي</summary><div class="body"><p>لو أقدر أختار، كنت اخترت الانتقال الفوري.</p></div></details></div></div></div>
+    <h3 style="margin-top:22px">Leo: «Dos amigos en el café»</h3>
+    <div class="card">
+      <p>Dos amigos toman té en un café del barrio y empiezan a imaginar. Ella imagina ganar la lotería y él imagina una isla tropical. Los dos imaginan volar sobre la ciudad, se ríen de sus ideas locas, brindan con el té y siguen soñando. En el diálogo, Karim pregunta con si y Nour contesta con condicional: si pudiera elegir, viviría en un planeta con dos lunas; con una máquina del tiempo volvería a los años veinte y abriría un café.</p>
+      <details><summary>Glosario del texto</summary><div class="body"><table><tr><th>Palabra</th><th>Significado</th></tr><tr><td>la isla</td><td>الجزيرة</td></tr><tr><td>la oportunidad</td><td>الفرصة</td></tr><tr><td>el consejo</td><td>النصيحة</td></tr></table></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Pregunta 1</p><h4>Después de «si» de condición imaginada va…</h4><p>A) condicional.<br>B) imperfecto de subjuntivo.<br>C) presente.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. Si tuviera tiempo, viajaría: después de si nunca va el condicional.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>¿Cuál pide con cortesía?</h4><p>A) Dame un café.<br>B) ¿Podrías darme un café?<br>C) Me das un café.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. El condicional es la forma cortés: ¿podrías…?</p></div></details></div></div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Banco de palabras · 9</p>
+      <h4>Las palabras clave de la sesión</h4>
+      <div class="grid g3" style="margin-top:8px"><div class="phrase"><b>la isla</b><br>Viviría en una isla con dos palmeras.</div><div class="phrase"><b>famoso / famosa</b><br>Si fuera famoso, no podría salir a la calle.</div><div class="phrase"><b>invisible</b><br>Si pudiera ser invisible, entraría en el concierto gratis.</div><div class="phrase"><b>la máquina del tiempo</b><br>Con una máquina del tiempo volvería a los años veinte.</div><div class="phrase"><b>la paz</b><br>Si hubiera paz, la gente dormiría mejor.</div><div class="phrase"><b>la oportunidad</b><br>Si tuviera la oportunidad, estudiaría en España.</div><div class="phrase"><b>volar</b><br>Si pudieran volar, verían la ciudad desde arriba.</div><div class="phrase"><b>el superpoder</b><br>¿Qué superpoder elegirías para un día?</div><div class="phrase"><b>elegir</b><br>Si pudiera elegir, elegiría la teletransportación.</div></div>
+    </div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="stephead"><span class="num">05</span><h2>Conversación</h2><span class="mins">25 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> lee el diálogo con un compañero.</li>
+        <li>Cambiad los papeles.</li>
+        <li>Cuenta tu caso dos minutos.</li>
+        <li>Escucha a tu compañero y pregúntale.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">Diálogo modelo</p>
+      <h4>Hablamos</h4>
+      <div class="audio"><span class="tag">Audio · el diálogo</span><audio controls preload="metadata" src="assets/audio/dialogo.mp3"></audio></div>
+      <p><b>Karim:</b> ¿Qué harías si pudieras vivir en otro planeta?</p><p><b>Nour:</b> Si pudiera elegir, viviría en uno con dos lunas.</p><p><b>Karim:</b> ¿Y si tuvieras una máquina del tiempo?</p><p><b>Nour:</b> Volvería a los años veinte y abriría un café.</p><p><b>Karim:</b> Yo que tú, escribiría un libro con esas historias.</p><p><b>Nour:</b> ¿Podrías ayudarme con el primer capítulo?</p><p><b>Karim:</b> Claro. Deberías empezar por el café de tu barrio.</p><p><b>Nour:</b> Si empezara esta noche, tendría algo en un mes.</p><p><b>Karim:</b> Me gustaría leerlo cuando esté.</p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><p class="tag">Rol A</p><h4>Pregunta</h4><p>Pregunta a tu compañero por su caso: qué hacía antes / qué meta tiene, y por qué. Reacciona a lo que te cuenta.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Y antes qué hacías? ¿Desde cuándo? ¿Y qué harás si sale bien?</p></div></details></div>
+      <div class="card"><p class="tag">Rol B</p><h4>Cuenta</h4><p>Cuenta tu caso con las estructuras de la clase: tres ejemplos mínimo, con detalles reales.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Dos amigos toman té en un café. Ella imagina ganar la lotería. Él imagina una isla tropical. Los dos imaginan volar sobre la ciudad. Se ríen de sus ideas locas. Brindan con el té y siguen soñando.</p></div></details></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Habla dos minutos</p>
+      <h4>Tu turno</h4>
+      <p>Prepara una tarea oral de dos minutos: tres preguntas imposibles con si + imperfecto de subjuntivo, sus respuestas en condicional, un favor pedido con cortesía y un consejo con yo que tú.</p>
+      <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    </div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="stephead"><span class="num">06</span><h2>Práctica</h2><span class="mins">10 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> completa las cuatro frases.</li>
+        <li>Escucha los tres dictados y escribe la frase.</li>
+        <li>Mira la pizarra de errores al final.</li>
+      </ol>
+    </div>
+    <div class="card practice">
+      <p class="tag">1 · Completa</p>
+      <h4>Las estructuras de la clase</h4>
+      <p>1. Si <input type="text" data-a="pudiera">, te ayudaría. (poder)</p><p>2. ¿Qué <input type="text" data-a="harías"> si fueras profesor? (hacer)</p><p>3. Si <input type="text" data-a="tuviera"> coche, no tomaría el metro. (tener)</p><p>4. ¿<input type="text" data-a="Podrías"> abrir la ventana, por favor? (poder)</p><p>5. Yo que tú, <input type="text" data-a="estudiaría"> cada día. (estudiar)</p><p>6. Si <input type="text" data-a="llueve"> mañana, nos quedaremos en casa. (llover)</p>
+      <button class="primary" id="btnCheck">Comprobar</button>
+      <p id="checkOut" style="margin-top:10px"></p>
+      <details><summary>Ver respuesta esperada</summary><div class="body"><p><b>pudiera</b> · <b>harías</b> · <b>tuviera</b> · <b>Podrías</b> · <b>estudiaría</b> · <b>llueve</b></p></div></details>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">2 · Dictados</p>
+      <h4>Escucha y escribe</h4>
+      <div class="card"><p class="tag">Dictado 1 · lo lee el profesor</p><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Si ganara la lotería, compraría una casa cerca del mar.</p></div></details></div><div class="card"><p class="tag">Dictado 2 · lo lee el profesor</p><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>¿Qué harías tú si pudieras vivir en otro país?</p></div></details></div><div class="card"><p class="tag">Dictado 3 · lo lee el profesor</p><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Yo que tú, empezaría hoy: si empezara esta noche, tendría algo en un mes.</p></div></details></div>
+    </div>
+    <details style="margin-top:14px"><summary>Pizarra de errores</summary><div class="body">
+      <table><tr><th>Error</th><th>Corrección</th><th>Por qué</th></tr>
+      <tr><td>Antes vivo en un pueblo</td><td>Antes vivía en un pueblo</td><td>lo de antes va en imperfecto</td></tr>
+      <tr><td>Ya no fumo todavía</td><td>Ya no fumo / Todavía fumo</td><td>son opuestos: elige uno</td></tr>
+      <tr><td>Si ahorro, compro el billete</td><td>Si ahorro, compraré el billete</td><td>con si + presente, el resultado va en futuro</td></tr></table>
+    </div></details>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="stephead"><span class="num">07</span><h2>Cierre</h2><span class="mins">5 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> di la idea más útil de la clase.</li>
+        <li>Resume en dos frases lo que has aprendido.</li>
+        <li>Mira la tarea y el reto de la próxima sesión.</li>
+      </ol>
+    </div>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué tres cosas te llevas de la sesión?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Me llevo la condición imaginaria (si + imperfecto de subjuntivo + condicional), la pregunta ¿qué harías si…? y la cortesía con ¿podrías…? y yo que tú.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>Haz una pregunta imposible y contéstala.</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Qué harías si tuvieras un millón de euros? Compraría una casa y viajaría un año.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>Pide un favor con cortesía y da un consejo.</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Podrías abrir la ventana? Yo que tú, descansaría un poco.</p></div></details></div></div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Tarea y próxima sesión</p>
+      <h4>Para la próxima clase</h4>
+      <p>Prepara una tarea oral de dos minutos: tres preguntas imposibles con si + imperfecto de subjuntivo, sus respuestas en condicional, un favor pedido con cortesía y un consejo con yo que tú.</p>
+      <p><b>Sesión 3 · La visita de Laila — el imperfecto de subjuntivo para hablar de cómo era el barrio antes y de lo que ha cambiado.</b></p>
+      <p><b>¿Cómo lo dirías…?</b> «إزاي تقول: هتعمل إيه لو كان عندك سنة فاضية؟»</p>
+      <details><summary>Convertirlo a español</summary><div class="body"><p>¿Qué harías si tuvieras un año libre?</p></div></details>
+    </div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+  </section>
+</main>
+<footer>© 2026 Spanish with Mo · B1.3 · Sesión 02 · 120 min</footer>
+<script>
+(function(){
+  var SPLIT=[15,30,15,20,25,10,5], TOTAL=SPLIT.reduce(function(a,b){return a+b;},0);
+  var sec=0, left=SPLIT[0]*60, running=false, tick=null;
+  var clock=document.getElementById('timerClock'), label=document.getElementById('timerLabel');
+  var fill=document.getElementById('timerFill');
+  function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
+    return (h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+  function render(){
+    clock.textContent=fmt(left);
+    var rest=left; for(var k=sec+1;k<SPLIT.length;k++){rest+=SPLIT[k]*60;}
+    label.textContent='Paso '+String(sec+1).padStart(2,'0')+' · '+SPLIT[sec]+' min · quedan '+Math.ceil(rest/60)+' min de clase';
+    var total=SPLIT[sec]*60;
+    fill.style.width=Math.min(100,Math.max(0,(1-left/total)*100))+'%';
+    if(left<=0){clock.style.color='#ffd79a';}
+  }
+  function step(){ if(!running)return; left--; if(left===0){document.body.dataset.alerta='1';}
+    if(left<0){left=0;running=false;clearInterval(tick);} render(); }
+  document.getElementById('btnStart').onclick=function(){ if(!running){running=true;clearInterval(tick);tick=setInterval(step,1000);} };
+  document.getElementById('btnPause').onclick=function(){ running=false;clearInterval(tick); };
+  document.getElementById('btnReset').onclick=function(){ running=false;clearInterval(tick); left=SPLIT[sec]*60; render(); };
+  document.querySelectorAll('#steps a').forEach(function(a,i){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('#steps a').forEach(function(b){b.classList.remove('active');});
+      a.classList.add('active'); sec=i; left=SPLIT[i]*60; render();
+    });
+  });
+  render();
+  // contadores de habla y preguntas
+  var counts={talk:0,ask:0};
+  document.querySelectorAll('[data-inc]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.inc; counts[k]=(counts[k]||0)+1;
+      document.querySelectorAll('[data-count="'+k+'"]').forEach(function(e){e.textContent=counts[k];});
+    });
+  });
+  // modo Presentar
+  var pres=document.getElementById('btnPresent');
+  if(pres){pres.addEventListener('click',function(){
+    document.body.classList.toggle('presentar');
+    pres.textContent=document.body.classList.contains('presentar')?'Salir de Presentar':'Presentar';
+  });}
+  // práctica: comprobar
+  var btn=document.getElementById('btnCheck');
+  if(btn){btn.onclick=function(){
+    var ok=0,tot=0;
+    document.querySelectorAll('.practice input[type=text]').forEach(function(inp){
+      tot++;
+      var v=(inp.value||'').trim().toLowerCase().replace(/\s+/g,' ');
+      var good=(inp.dataset.a||'').toLowerCase();
+      var right = v===good;
+      inp.style.borderColor = right? '#1f6f5c':'#9b2c2c';
+      if(right) ok++;
+    });
+    document.getElementById('checkOut').innerHTML='<span class="'+(ok===tot?'ok':'no')+'">'+ok+' / '+tot+' correctas</span>';
+  };}
+})();
+</script>
+</body>
+</html>

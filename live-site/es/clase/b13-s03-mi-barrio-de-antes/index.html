@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1.3 · Sesión 03 · 120 min · La visita de Laila · Spanish with Mo</title>
+<style>
+:root{
+  --navy:#012547; --navy-2:#0E3A6E; --cream:#FAF7F0; --gold:#B4741C; --gold-2:#8A5A12;
+  --ink:#2C3A4A; --line:#E4DCCB; --card:#FFFFFF; --soft:#F2EDE1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 Gentium,Georgia,serif}
+h1,h2,h3,h4{color:var(--navy);margin:0 0 .4em;line-height:1.2}
+h2{font-size:clamp(22px,2.4vw,30px)}
+h3{font-size:clamp(18px,1.8vw,22px)}
+p{margin:0 0 .7em}
+a{color:var(--navy-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(1,37,71,.18)}
+.top .bar{display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);display:inline-block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps a{color:#dfe6ef;text-decoration:none;font-size:13.5px;padding:6px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.16)}
+.steps a b{color:var(--gold);margin-right:4px}
+.steps a.active,.steps a:hover{background:rgba(255,255,255,.12);color:#fff}
+.topbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 12px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:6px 10px}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;color:#fff}
+.timer .lbl{font-size:12px;color:#c9d4e2}
+.timerbar{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:2px}
+.timerbar i{display:block;height:100%;background:var(--gold);width:0%}
+.hero{padding:34px 0 8px}
+.hero .kicker{color:var(--gold-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:6px 0 6px}
+.hero .sub{color:#5B6675;max-width:62ch}
+.reto{margin:18px 0 6px;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px}
+.reto h3{color:var(--gold);margin-bottom:6px}
+.reto p{color:#e7edf4;margin:0}
+section.step{padding:30px 0 6px;border-top:1px solid var(--line);margin-top:26px}
+.stephead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.num{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+.mins{color:#6b7688;font-size:14px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.guide h4{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.guide ol{margin:0;padding-left:20px}
+.guide li{margin:.25em 0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(1,37,71,.04)}
+.card h4{margin:0 0 6px;color:var(--navy)}
+.card .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.phrase{background:var(--soft);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0}
+.phrase b{color:var(--navy)}
+.ar{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif}
+.ar b{color:var(--gold)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--gold-2)}
+details[open]>summary::before{content:"▾ "}
+details .body{padding:0 14px 12px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+.audio{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+audio{width:100%}
+.transcript{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.transcript p{margin:0 0 .55em}
+.transcript .gap{color:var(--gold-2);font-weight:700}
+.frames{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.frames figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;height:120px;object-fit:cover}
+.frames figcaption{font-size:13.5px;padding:7px 9px;color:var(--ink)}
+.vocab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.vocab .v{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vocab .v img{width:100%;height:110px;object-fit:cover;display:block}
+.vocab .v .t{padding:9px 11px}
+.vocab .v b{color:var(--navy);font-size:17px}
+.vocab .v .pron{color:#6b7688;font-size:13.5px}
+.vocab .v .ex{font-size:14.5px;margin-top:4px}
+.counter{display:inline-flex;gap:10px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--navy);font-weight:700}
+.pending{background:#FFF8EC;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;color:var(--gold-2);font-weight:700;font-size:14px}
+button.mini{font-size:12.5px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);margin-left:6px}
+body.presentar .guide{display:none}
+body.presentar .card{padding:22px 24px}
+body.presentar h2{font-size:clamp(26px,3vw,36px)}
+body.presentar .steps a{font-size:14px}
+.practice input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:170px}
+.practice .ok{color:#1f6f5c;font-weight:700}
+.practice .no{color:#9b2c2c;font-weight:700}
+footer{padding:34px 0 60px;color:#6b7688;font-size:14px;text-align:center}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .top .bar{padding:8px 12px;gap:6px}
+  .brand{font-size:15px}
+  .topbtns{gap:6px;flex:1 1 100%;order:2}
+  .timer{padding:4px 8px}
+  .timer .t{font-size:15px}
+  button,.btn{padding:6px 10px;font-size:14px}
+  .steps{order:3;width:100%;margin-left:0;gap:5px}
+  .steps a{font-size:12px;padding:5px 7px}
+  .hero{padding:22px 0 4px}
+  .card,.guide{padding:13px 14px}
+  .frames img{height:104px}
+}
+
+.pending{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff6e0;border:1px solid #f0d9a8;font-size:14px;color:#6b4e12;line-height:1.6}
+.ttsbtn{margin-top:4px;padding:9px 13px;border-radius:10px;border:1px solid #d8c9a6;background:#fff;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="dot"></span> Spanish with Mo</div>
+    <nav class="steps" id="steps">
+      <a href="index.html#s1"><b>01</b>Escucha · 15′</a>
+      <a href="index.html#s2"><b>02</b>Gramática · 30′</a>
+      <a href="index.html#s3"><b>03</b>Vídeo · 15′</a>
+      <a href="index.html#s4"><b>04</b>Vocabulario · 20′</a>
+      <a href="index.html#s5"><b>05</b>Conversación · 25′</a>
+      <a href="index.html#s6"><b>06</b>Práctica · 10′</a>
+      <a href="index.html#s7"><b>07</b>Cierre · 5′</a>
+    </nav>
+    <div class="topbtns">
+      <div class="timer"><div>
+        <div class="lbl" id="timerLabel">Clase · 120 min</div>
+        <div class="t" id="timerClock">2:00:00</div>
+        <div class="timerbar"><i id="timerFill"></i></div>
+      </div></div>
+      <button class="primary" id="btnStart">Iniciar la clase</button>
+      <button class="ghost" id="btnPresent">Presentar</button>
+      <button class="ghost" id="btnPause">Pausar</button>
+      <button class="ghost" id="btnReset">Reiniciar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">B1.3 · Sesión 03 · 120 min</p>
+    <h1>La visita de Laila</h1>
+    <p class="sub">Los relativos que, donde, lo que, cuyo y los dos pronombres juntos, en el regreso de Laila a su barrio.</p>
+  </div>
+
+  <div class="reto">
+    <h3>El reto abre la clase</h3>
+    <p>Antes de empezar: describe en una frase el barrio donde creciste con «donde» y «lo que». Después escucha a Laila volver a su barrio después de diez años.</p>
+  </div>
+
+  <section class="step" id="s1">
+    <div class="stephead"><span class="num">01</span><h2>Escucha</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden — toca un bloque y vas a esa parte</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las seis viñetas y di qué crees que pasó.</li>
+        <li>Escucha el audio sin leer el texto.</li>
+        <li>Escucha otra vez y sigue la conversación en el paso 05.</li>
+        <li>Contesta las seis preguntas en voz alta.</li>
+      </ol>
+    </div>
+    <div class="frames"><figure><img src="assets/img/panel-1.jpg" alt="Laila llega a su barrio antiguo."><figcaption>1. Laila llega a su barrio antiguo.</figcaption></figure><figure><img src="assets/img/panel-2.jpg" alt="Ve la casa donde creció."><figcaption>2. Ve la casa donde creció.</figcaption></figure><figure><img src="assets/img/panel-3.jpg" alt="Recuerda el fútbol de la calle."><figcaption>3. Recuerda el fútbol de la calle.</figcaption></figure><figure><img src="assets/img/panel-4.jpg" alt="Visita el colegio donde estudió."><figcaption>4. Visita el colegio donde estudió.</figcaption></figure><figure><img src="assets/img/panel-5.jpg" alt="Habla con la vecina que la conocía."><figcaption>5. Habla con la vecina que la conocía.</figcaption></figure><figure><img src="assets/img/panel-6.jpg" alt="Saca una foto con nostalgia antes de irse."><figcaption>6. Saca una foto con nostalgia antes de irse.</figcaption></figure></div>
+
+    <h3 style="margin-top:22px">1 · Escucha sin leer</h3>
+    <div class="audio"><span class="tag">Audio · la historia</span><audio controls preload="metadata" src="assets/audio/historia.mp3"></audio></div>
+    <p>Escucha una vez sin leer. Después pasa al texto y escucha otra vez con el texto delante.</p>
+
+    <h3>2 · Lee y escucha: el texto</h3><details><summary>Mostrar el texto con huecos</summary><div class="body transcript"><p>Laila llega a su barrio antiguo. Ve la casa donde creció. Recuerda el fútbol de la calle. Visita el colegio donde estudió. Habla con la vecina que la conocía. Saca una foto con nostalgia.</p></div></details>
+    
+
+    <h3>3 · Habla: seis preguntas</h3>
+    <p>Contesta en voz alta, con frases completas. Primero hablas tú; después abres la respuesta esperada.</p>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Adónde vuelve Laila?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>A su barrio antiguo, después de muchos años.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>¿Qué ve y qué recuerda?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Ve la casa donde creció y recuerda el fútbol de la calle.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>¿Qué visita y con quién habla?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Visita el colegio donde estudió y habla con la vecina que la conocía.</p></div></details></div><div class="card"><p class="tag">Pregunta 4</p><h4>¿Qué hace antes de irse?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Saca una foto con nostalgia.</p></div></details></div><div class="card"><p class="tag">Pregunta 5</p><h4>En el diálogo, ¿qué recuerda Laila de su barrio?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>El fútbol en la calle, el patio del colegio y el kiosco de la esquina.</p></div></details></div><div class="card"><p class="tag">Pregunta 6</p><h4>¿Y tú? Describe tu barrio de antes con «donde» y «lo que».</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>El barrio donde crecí tenía un parque donde jugábamos. Lo que más recuerdo es la panadería de la esquina.</p></div></details></div></div>
+    <p style="margin-top:10px"><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <details><summary>بالعربي · شرح الخطوة</summary><div class="body"><p>اسمع الحكاية مرة من غير ما تقرا، وبعدين اقرا مع السماع، وبعد كده جاوب الست أسئلة بصوت عالي قبل ما تفتح الإجابة.</p></div></details>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="stephead"><span class="num">02</span><h2>Gramática</h2><span class="mins">30 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las dos parejas de frases y di qué cambia.</li>
+        <li>Mira la forma en la tabla.</li>
+        <li>Lee los tres usos con sus ejemplos.</li>
+        <li>Ahora habla tú: cuenta tu caso.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">El contraste</p>
+      <h4>Qué cambia entre las dos frases</h4>
+      <p><b>La casa donde</b> crecí. (lugar)</p><p><b>La vecina que</b> me conocía. (persona)</p>
+      <p><b>Lo que</b> más recuerdo. (idea entera)</p><p><b>La vecina cuyos hijos</b> jugaban conmigo. (posesión)</p>
+      <p>Un relativo une dos ideas en una sola frase y evita repetir el nombre: que para personas y cosas, donde para lugares, lo que para una idea entera, quien / el que después de preposición, y cuyo / cuya delante del nombre para decir de quién es algo. Y cuando hay dos pronombres, primero la persona y después la cosa, y se juntan: me lo, te la, se lo (nunca «le lo»).</p>
+      <details><summary>بالعربي</summary><div class="body"><p>Un relativo une dos ideas en una sola frase y evita repetir el nombre: que para personas y cosas, donde para lugares, lo que para una idea entera, quien / el que después de preposición, y cuyo / cuya delante del nombre para decir de quién es algo. Y cuando hay dos pronombres, primero la persona y después la cosa, y se juntan: me lo, te la, se lo (nunca «le lo»).</p></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <p class="tag">La forma</p>
+        <h4>Tabla resumen</h4>
+        <table><tr><th>Estructura</th><th>Forma</th><th>Ejemplo</th></tr><tr><td>que</td><td>personas y cosas</td><td>El libro que compré. La chica que vino.</td></tr><tr><td>donde</td><td>lugares</td><td>La casa donde nací.</td></tr><tr><td>lo que</td><td>una cosa o una idea entera</td><td>No entiendo lo que dices.</td></tr><tr><td>quien / el que</td><td>personas, tras preposición</td><td>El amigo a quien llamé.</td></tr><tr><td>cuyo / cuya / cuyos / cuyas</td><td>posesión, delante del nombre</td><td>La vecina cuyos hijos jugaban.</td></tr><tr><td>me lo · te la · se lo</td><td>persona + cosa, juntos</td><td>¿Me lo das? Se lo dije.</td></tr></table>
+        <div class="audio"><span class="tag">Audio · la escucha</span><audio controls preload="metadata" src="assets/audio/escucha.mp3"></audio></div>
+      </div>
+      <div class="card">
+        <p class="tag">Los usos</p>
+        <h4>Cuándo lo usamos</h4>
+        <p><b>USO 1 · hablar de personas y cosas</b></p><p>La vecina que me conocía. La casa donde crecí.</p><p><i>sin repetir el nombre.</i></p><p><b>USO 2 · decir de quién es algo</b></p><p>La vecina cuyos hijos jugaban conmigo.</p><p><i>cuyo concuerda con la cosa poseída.</i></p><p><b>USO 3 · no repetir dos complementos</b></p><p>¿Me lo das? Se lo dije.</p><p><i>persona primero, cosa después.</i></p>
+        <div class="audio"><span class="tag">Audio · la escucha 2</span><audio controls preload="metadata" src="assets/audio/escucha-2.mp3"></audio></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Ahora habla tú</p>
+      <h4>Cuenta tu caso con estas estructuras</h4>
+      <details><summary>¿Cómo hablo y cómo respondo? (3 pasos)</summary><div class="body">
+        <ol><li><b>Imita:</b> usa la frase del ejemplo con tus palabras.</li><li><b>Di tu idea:</b> tu caso real, con detalles.</li><li><b>Responde y pregunta:</b> «¿Y tú?».</li></ol>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="stephead"><span class="num">03</span><h2>Vídeo</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira el clip y di de qué habla, sin leer nada.</li>
+        <li>Escucha cómo usa la estructura de la clase.</li>
+        <li>Contesta las dos preguntas del clip.</li>
+        <li>Habla un minuto imitando el uso.</li>
+      </ol>
+    </div>
+    <p>Cuatro entrevistas reales en español. Mira un clip, escucha cómo usa la estructura, y después imita su forma de hablar.</p>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Clip 1 · los recuerdos · la vida</p><h4>Cómo vivir cuando la vida te cambia todo</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Albert Espinosa, escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=IoKHaljIXxc" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> los recuerdos con <b>lo que</b> y <b>donde</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 2 · el barrio · la lectura</p><h4>El secreto para que tus hijos amen los libros</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Miguel Salas, doctor en Literatura</p>
+        <p><a href="https://www.youtube.com/watch?v=_OuMQdjsa6A" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> los lugares de la infancia: <b>la casa donde</b>, <b>el colegio donde</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 3 · cuyo · los hijos</p><h4>&quot;Los hijos recuerdan momentos, no horas con sus padres&quot;</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Lucía Galán, pediatra</p>
+        <p><a href="https://www.youtube.com/watch?v=1KCr_6fWOyI" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> la posesión con <b>cuyo</b>: la familia cuyos hijos…</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 4 · los pronombres · los libros</p><h4>¿Para qué sirve leer si todo está en una pantalla?</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Antonio Basanta, editor</p>
+        <p><a href="https://www.youtube.com/watch?v=CxxXBWwoXGo" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> los dos pronombres juntos: <b>se lo</b> dije, <b>me lo</b> contó.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div></div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="stephead"><span class="num">04</span><h2>Vocabulario y lectura</h2><span class="mins">20 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las nueve palabras y su frase.</li>
+        <li>Lee el texto en voz alta.</li>
+        <li>Contesta las dos preguntas.</li>
+        <li>Repasa el banco de palabras del final.</li>
+      </ol>
+    </div>
+    <div class="vocab"><div class="v"><img src="assets/img/01.jpg" alt="donde"><div class="t"><b>donde</b> <span class="pron">DON-de</span><div class="ex">La casa donde crecí todavía está en la esquina.</div><details><summary>بالعربي</summary><div class="body"><p>البيت اللي اتربيت فيه لسه في الناصية.</p></div></details></div></div><div class="v"><img src="assets/img/02.jpg" alt="cuyo / cuya"><div class="t"><b>cuyo / cuya</b> <span class="pron">KU-yo / KU-ya</span><div class="ex">El niño cuya madre es médica juega con nosotros.</div><details><summary>بالعربي</summary><div class="body"><p>الطفل اللي أمه دكتورة بيلعب معانا.</p></div></details></div></div><div class="v"><img src="assets/img/03.jpg" alt="lo que"><div class="t"><b>lo que</b> <span class="pron">lo ke</span><div class="ex">Lo que más me gusta es el barrio de mi infancia.</div><details><summary>بالعربي</summary><div class="body"><p>أكتر حاجة بتعجبني هي حي طفولتي.</p></div></details></div></div><div class="v"><img src="assets/img/04.jpg" alt="el barrio"><div class="t"><b>el barrio</b> <span class="pron">el BA-rrio</span><div class="ex">Mi barrio de la infancia tenía un kiosco en cada esquina.</div><details><summary>بالعربي</summary><div class="body"><p>حي طفولتي كان فيه كشك في كل ناصية.</p></div></details></div></div><div class="v"><img src="assets/img/05.jpg" alt="los recuerdos"><div class="t"><b>los recuerdos</b> <span class="pron">los re-KUER-dos</span><div class="ex">Tengo buenos recuerdos de aquella época.</div><details><summary>بالعربي</summary><div class="body"><p>عندي ذكريات حلوة من الوقت ده.</p></div></details></div></div><div class="v"><img src="assets/img/06.jpg" alt="la esquina"><div class="t"><b>la esquina</b> <span class="pron">la es-KI-na</span><div class="ex">El kiosco de la esquina ya no vende periódicos.</div><details><summary>بالعربي</summary><div class="body"><p>كشك الناصية مبقاش يبيع جرانين.</p></div></details></div></div><div class="v"><img src="assets/img/07.jpg" alt="el colegio"><div class="t"><b>el colegio</b> <span class="pron">el ko-LE-jio</span><div class="ex">Mi colegio está cerca de la casa de mi abuela.</div><details><summary>بالعربي</summary><div class="body"><p>مدرستي قريبة من بيت جدتي.</p></div></details></div></div><div class="v"><img src="assets/img/08.jpg" alt="la azotea"><div class="t"><b>la azotea</b> <span class="pron">la a-zo-TE-a</span><div class="ex">Jugábamos en la azotea hasta que se hacía de noche.</div><details><summary>بالعربي</summary><div class="body"><p>كنا بنلعب على السطح لحد ما الدنيا تضلم.</p></div></details></div></div><div class="v"><img src="assets/img/09.jpg" alt="criarse"><div class="t"><b>criarse</b> <span class="pron">kri-AR-se</span><div class="ex">Me crié con mis abuelos en ese barrio.</div><details><summary>بالعربي</summary><div class="body"><p>اتربيت مع جدودي في الحي ده.</p></div></details></div></div></div>
+    <h3 style="margin-top:22px">Leo: «El regreso de Laila»</h3>
+    <div class="card">
+      <p>Laila vuelve a su barrio después de diez años. Ve la casa donde creció, que está cerrada desde marzo, y recuerda el fútbol de la calle y el patio del colegio. Habla con doña Carmen, la vecina que la conocía y cuya madre era la mujer cuyo jardín todos admiraban. El kiosco de la esquina sigue abierto: lo lleva el hijo del dueño, al que todos llamaban Tito. Laila quiere sacar una foto de la azotea antes de irse.</p>
+      <details><summary>Glosario del texto</summary><div class="body"><table><tr><th>Palabra</th><th>Significado</th></tr><tr><td>la esquina</td><td>الناصية</td></tr><tr><td>la azotea</td><td>السطح</td></tr><tr><td>los recuerdos</td><td>الذكريات</td></tr></table></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Pregunta 1</p><h4>«La casa ___ crecí» — ¿qué relativo?</h4><p>A) que<br>B) donde<br>C) cuyo</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. Para lugares usamos donde (o en la que).</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>«La vecina ___ hijos jugaban conmigo»</h4><p>A) cuyo<br>B) cuyos<br>C) cuya</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. Cuya concuerda con «hijos»: masculino plural, cuyos.</p></div></details></div></div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Banco de palabras · 9</p>
+      <h4>Las palabras clave de la sesión</h4>
+      <div class="grid g3" style="margin-top:8px"><div class="phrase"><b>donde</b><br>La casa donde crecí todavía está en la esquina.</div><div class="phrase"><b>cuyo / cuya</b><br>El niño cuya madre es médica juega con nosotros.</div><div class="phrase"><b>lo que</b><br>Lo que más me gusta es el barrio de mi infancia.</div><div class="phrase"><b>el barrio</b><br>Mi barrio de la infancia tenía un kiosco en cada esquina.</div><div class="phrase"><b>los recuerdos</b><br>Tengo buenos recuerdos de aquella época.</div><div class="phrase"><b>la esquina</b><br>El kiosco de la esquina ya no vende periódicos.</div><div class="phrase"><b>el colegio</b><br>Mi colegio está cerca de la casa de mi abuela.</div><div class="phrase"><b>la azotea</b><br>Jugábamos en la azotea hasta que se hacía de noche.</div><div class="phrase"><b>criarse</b><br>Me crié con mis abuelos en ese barrio.</div></div>
+    </div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="stephead"><span class="num">05</span><h2>Conversación</h2><span class="mins">25 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> lee el diálogo con un compañero.</li>
+        <li>Cambiad los papeles.</li>
+        <li>Cuenta tu caso dos minutos.</li>
+        <li>Escucha a tu compañero y pregúntale.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">Diálogo modelo</p>
+      <h4>Hablamos</h4>
+      <div class="audio"><span class="tag">Audio · el diálogo</span><audio controls preload="metadata" src="assets/audio/dialogo.mp3"></audio></div>
+      <p><b>Carmen:</b> ¡Laila! ¿Eres tú? No te reconocía.</p><p><b>Laila:</b> Soy yo, doña Carmen. He vuelto al barrio después de diez años.</p><p><b>Carmen:</b> La casa donde creciste está cerrada desde marzo.</p><p><b>Laila:</b> Lo que más recuerdo es el fútbol en la calle y el patio del colegio.</p><p><b>Carmen:</b> Tu madre era la mujer cuyo jardín todos admirábamos.</p><p><b>Laila:</b> ¿Y el kiosco de la esquina? ¿Sigue abierto?</p><p><b>Carmen:</b> Sí, el hijo del dueño, al que todos llamábamos Tito, lo lleva ahora.</p><p><b>Laila:</b> Me alegro. ¿Me lo cuentas todo mientras tomamos un café?</p><p><b>Carmen:</b> Claro. Te lo cuento en el bar de abajo, que tiene terraza.</p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><p class="tag">Rol A</p><h4>Pregunta</h4><p>Pregunta a tu compañero por su caso: qué hacía antes / qué meta tiene, y por qué. Reacciona a lo que te cuenta.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Y antes qué hacías? ¿Desde cuándo? ¿Y qué harás si sale bien?</p></div></details></div>
+      <div class="card"><p class="tag">Rol B</p><h4>Cuenta</h4><p>Cuenta tu caso con las estructuras de la clase: tres ejemplos mínimo, con detalles reales.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Laila llega a su barrio antiguo. Ve la casa donde creció. Recuerda el fútbol de la calle. Visita el colegio donde estudió. Habla con la vecina que la conocía. Saca una foto con nostalgia.</p></div></details></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Habla dos minutos</p>
+      <h4>Tu turno</h4>
+      <p>Prepara una tarea oral de dos minutos: cuenta cómo era tu barrio de antes con que, donde, lo que y cuyo, y usa me lo, te lo y se lo al menos una vez cada uno.</p>
+      <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    </div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="stephead"><span class="num">06</span><h2>Práctica</h2><span class="mins">10 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> completa las cuatro frases.</li>
+        <li>Escucha los tres dictados y escribe la frase.</li>
+        <li>Mira la pizarra de errores al final.</li>
+      </ol>
+    </div>
+    <div class="card practice">
+      <p class="tag">1 · Completa</p>
+      <h4>Las estructuras de la clase</h4>
+      <p>1. El amigo <input type="text" data-a="que"> vive cerca es médico.</p><p>2. No entiendo <input type="text" data-a="lo que"> dices.</p><p>3. La casa <input type="text" data-a="donde"> crecí era pequeña.</p><p>4. La persona con <input type="text" data-a="quien"> hablé es mi jefa.</p><p>5. La vecina <input type="text" data-a="cuyos"> hijos jugaban contigo se acuerda.</p><p>6. Doy el libro a Juan. — <input type="text" data-a="Se lo"> doy.</p>
+      <button class="primary" id="btnCheck">Comprobar</button>
+      <p id="checkOut" style="margin-top:10px"></p>
+      <details><summary>Ver respuesta esperada</summary><div class="body"><p><b>que</b> · <b>lo que</b> · <b>donde</b> · <b>quien</b> · <b>cuyos</b> · <b>Se lo</b></p></div></details>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">2 · Dictados</p>
+      <h4>Escucha y escribe</h4>
+      <div class="card"><p class="tag">Dictado 1 · lo lee el profesor</p><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>La casa donde crecí ya no existe.</p></div></details></div><div class="card"><p class="tag">Dictado 2 · lo lee el profesor</p><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>No entiendo lo que dices.</p></div></details></div><div class="card"><p class="tag">Dictado 3 · lo lee el profesor</p><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Se lo dije todo ayer.</p></div></details></div>
+    </div>
+    <details style="margin-top:14px"><summary>Pizarra de errores</summary><div class="body">
+      <table><tr><th>Error</th><th>Corrección</th><th>Por qué</th></tr>
+      <tr><td>Antes vivo en un pueblo</td><td>Antes vivía en un pueblo</td><td>lo de antes va en imperfecto</td></tr>
+      <tr><td>Ya no fumo todavía</td><td>Ya no fumo / Todavía fumo</td><td>son opuestos: elige uno</td></tr>
+      <tr><td>Si ahorro, compro el billete</td><td>Si ahorro, compraré el billete</td><td>con si + presente, el resultado va en futuro</td></tr></table>
+    </div></details>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="stephead"><span class="num">07</span><h2>Cierre</h2><span class="mins">5 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> di la idea más útil de la clase.</li>
+        <li>Resume en dos frases lo que has aprendido.</li>
+        <li>Mira la tarea y el reto de la próxima sesión.</li>
+      </ol>
+    </div>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué tres cosas te llevas de la sesión?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Me llevo los relativos que, donde, lo que y cuyo, y los dos pronombres juntos: me lo, te la, se lo.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>Une estas dos frases: «Vivo en un barrio». «El barrio tiene un parque».</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>El barrio donde vivo tiene un parque.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>Di una frase con «cuyo» y otra con «se lo».</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>La vecina cuyos hijos juegan conmigo es amable. Se lo dije ayer.</p></div></details></div></div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Tarea y próxima sesión</p>
+      <h4>Para la próxima clase</h4>
+      <p>Prepara una tarea oral de dos minutos: cuenta cómo era tu barrio de antes con que, donde, lo que y cuyo, y usa me lo, te lo y se lo al menos una vez cada uno.</p>
+      <p><b>Sesión 4 · El mensaje de la jefa — cómo contar lo que otra persona dijo, con el estilo indirecto.</b></p>
+      <p><b>¿Cómo lo dirías…?</b> «إزاي تقول: البيت اللي اتربيت فيه لسه في الناصية؟»</p>
+      <details><summary>Convertirlo a español</summary><div class="body"><p>La casa donde crecí todavía está en la esquina.</p></div></details>
+    </div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+  </section>
+</main>
+<footer>© 2026 Spanish with Mo · B1.3 · Sesión 03 · 120 min</footer>
+<script>
+(function(){
+  var SPLIT=[15,30,15,20,25,10,5], TOTAL=SPLIT.reduce(function(a,b){return a+b;},0);
+  var sec=0, left=SPLIT[0]*60, running=false, tick=null;
+  var clock=document.getElementById('timerClock'), label=document.getElementById('timerLabel');
+  var fill=document.getElementById('timerFill');
+  function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
+    return (h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+  function render(){
+    clock.textContent=fmt(left);
+    var rest=left; for(var k=sec+1;k<SPLIT.length;k++){rest+=SPLIT[k]*60;}
+    label.textContent='Paso '+String(sec+1).padStart(2,'0')+' · '+SPLIT[sec]+' min · quedan '+Math.ceil(rest/60)+' min de clase';
+    var total=SPLIT[sec]*60;
+    fill.style.width=Math.min(100,Math.max(0,(1-left/total)*100))+'%';
+    if(left<=0){clock.style.color='#ffd79a';}
+  }
+  function step(){ if(!running)return; left--; if(left===0){document.body.dataset.alerta='1';}
+    if(left<0){left=0;running=false;clearInterval(tick);} render(); }
+  document.getElementById('btnStart').onclick=function(){ if(!running){running=true;clearInterval(tick);tick=setInterval(step,1000);} };
+  document.getElementById('btnPause').onclick=function(){ running=false;clearInterval(tick); };
+  document.getElementById('btnReset').onclick=function(){ running=false;clearInterval(tick); left=SPLIT[sec]*60; render(); };
+  document.querySelectorAll('#steps a').forEach(function(a,i){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('#steps a').forEach(function(b){b.classList.remove('active');});
+      a.classList.add('active'); sec=i; left=SPLIT[i]*60; render();
+    });
+  });
+  render();
+  // contadores de habla y preguntas
+  var counts={talk:0,ask:0};
+  document.querySelectorAll('[data-inc]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.inc; counts[k]=(counts[k]||0)+1;
+      document.querySelectorAll('[data-count="'+k+'"]').forEach(function(e){e.textContent=counts[k];});
+    });
+  });
+  // modo Presentar
+  var pres=document.getElementById('btnPresent');
+  if(pres){pres.addEventListener('click',function(){
+    document.body.classList.toggle('presentar');
+    pres.textContent=document.body.classList.contains('presentar')?'Salir de Presentar':'Presentar';
+  });}
+  // práctica: comprobar
+  var btn=document.getElementById('btnCheck');
+  if(btn){btn.onclick=function(){
+    var ok=0,tot=0;
+    document.querySelectorAll('.practice input[type=text]').forEach(function(inp){
+      tot++;
+      var v=(inp.value||'').trim().toLowerCase().replace(/\s+/g,' ');
+      var good=(inp.dataset.a||'').toLowerCase();
+      var right = v===good;
+      inp.style.borderColor = right? '#1f6f5c':'#9b2c2c';
+      if(right) ok++;
+    });
+    document.getElementById('checkOut').innerHTML='<span class="'+(ok===tot?'ok':'no')+'">'+ok+' / '+tot+' correctas</span>';
+  };}
+})();
+</script>
+</body>
+</html>

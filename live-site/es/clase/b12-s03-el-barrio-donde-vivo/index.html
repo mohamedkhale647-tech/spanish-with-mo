@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1.2 · Sesión 03 · 120 min · El barrio donde vivo · Spanish with Mo</title>
+<style>
+:root{
+  --navy:#012547; --navy-2:#0E3A6E; --cream:#FAF7F0; --gold:#B4741C; --gold-2:#8A5A12;
+  --ink:#2C3A4A; --line:#E4DCCB; --card:#FFFFFF; --soft:#F2EDE1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 Gentium,Georgia,serif}
+h1,h2,h3,h4{color:var(--navy);margin:0 0 .4em;line-height:1.2}
+h2{font-size:clamp(22px,2.4vw,30px)}
+h3{font-size:clamp(18px,1.8vw,22px)}
+p{margin:0 0 .7em}
+a{color:var(--navy-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(1,37,71,.18)}
+.top .bar{display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);display:inline-block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps a{color:#dfe6ef;text-decoration:none;font-size:13.5px;padding:6px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.16)}
+.steps a b{color:var(--gold);margin-right:4px}
+.steps a.active,.steps a:hover{background:rgba(255,255,255,.12);color:#fff}
+.topbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 12px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:6px 10px}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;color:#fff}
+.timer .lbl{font-size:12px;color:#c9d4e2}
+.timerbar{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:2px}
+.timerbar i{display:block;height:100%;background:var(--gold);width:0%}
+.hero{padding:34px 0 8px}
+.hero .kicker{color:var(--gold-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:6px 0 6px}
+.hero .sub{color:#5B6675;max-width:62ch}
+.reto{margin:18px 0 6px;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px}
+.reto h3{color:var(--gold);margin-bottom:6px}
+.reto p{color:#e7edf4;margin:0}
+section.step{padding:30px 0 6px;border-top:1px solid var(--line);margin-top:26px}
+.stephead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.num{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+.mins{color:#6b7688;font-size:14px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.guide h4{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.guide ol{margin:0;padding-left:20px}
+.guide li{margin:.25em 0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(1,37,71,.04)}
+.card h4{margin:0 0 6px;color:var(--navy)}
+.card .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.phrase{background:var(--soft);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0}
+.phrase b{color:var(--navy)}
+.ar{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif}
+.ar b{color:var(--gold)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--gold-2)}
+details[open]>summary::before{content:"▾ "}
+details .body{padding:0 14px 12px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+.audio{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+audio{width:100%}
+.transcript{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.transcript p{margin:0 0 .55em}
+.transcript .gap{color:var(--gold-2);font-weight:700}
+.frames{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.frames figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;height:120px;object-fit:cover}
+.frames figcaption{font-size:13.5px;padding:7px 9px;color:var(--ink)}
+.vocab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.vocab .v{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vocab .v img{width:100%;height:110px;object-fit:cover;display:block}
+.vocab .v .t{padding:9px 11px}
+.vocab .v b{color:var(--navy);font-size:17px}
+.vocab .v .pron{color:#6b7688;font-size:13.5px}
+.vocab .v .ex{font-size:14.5px;margin-top:4px}
+.counter{display:inline-flex;gap:10px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--navy);font-weight:700}
+.pending{background:#FFF8EC;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;color:var(--gold-2);font-weight:700;font-size:14px}
+button.mini{font-size:12.5px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);margin-left:6px}
+body.presentar .guide{display:none}
+body.presentar .card{padding:22px 24px}
+body.presentar h2{font-size:clamp(26px,3vw,36px)}
+body.presentar .steps a{font-size:14px}
+.practice input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:170px}
+.practice .ok{color:#1f6f5c;font-weight:700}
+.practice .no{color:#9b2c2c;font-weight:700}
+footer{padding:34px 0 60px;color:#6b7688;font-size:14px;text-align:center}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .top .bar{padding:8px 12px;gap:6px}
+  .brand{font-size:15px}
+  .topbtns{gap:6px;flex:1 1 100%;order:2}
+  .timer{padding:4px 8px}
+  .timer .t{font-size:15px}
+  button,.btn{padding:6px 10px;font-size:14px}
+  .steps{order:3;width:100%;margin-left:0;gap:5px}
+  .steps a{font-size:12px;padding:5px 7px}
+  .hero{padding:22px 0 4px}
+  .card,.guide{padding:13px 14px}
+  .frames img{height:104px}
+}
+
+.pending{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff6e0;border:1px solid #f0d9a8;font-size:14px;color:#6b4e12;line-height:1.6}
+.ttsbtn{margin-top:4px;padding:9px 13px;border-radius:10px;border:1px solid #d8c9a6;background:#fff;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="dot"></span> Spanish with Mo</div>
+    <nav class="steps" id="steps">
+      <a href="index.html#s1"><b>01</b>Escucha · 15′</a>
+      <a href="index.html#s2"><b>02</b>Gramática · 30′</a>
+      <a href="index.html#s3"><b>03</b>Vídeo · 15′</a>
+      <a href="index.html#s4"><b>04</b>Vocabulario · 20′</a>
+      <a href="index.html#s5"><b>05</b>Conversación · 25′</a>
+      <a href="index.html#s6"><b>06</b>Práctica · 10′</a>
+      <a href="index.html#s7"><b>07</b>Cierre · 5′</a>
+    </nav>
+    <div class="topbtns">
+      <div class="timer"><div>
+        <div class="lbl" id="timerLabel">Clase · 120 min</div>
+        <div class="t" id="timerClock">2:00:00</div>
+        <div class="timerbar"><i id="timerFill"></i></div>
+      </div></div>
+      <button class="primary" id="btnStart">Iniciar la clase</button>
+      <button class="ghost" id="btnPresent">Presentar</button>
+      <button class="ghost" id="btnPause">Pausar</button>
+      <button class="ghost" id="btnReset">Reiniciar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">B1.2 · Sesión 03 · 120 min</p>
+    <h1>El barrio donde vivo</h1>
+    <p class="sub">Los relativos que, donde y lo que, y los dos pronombres juntos (me lo, te lo, se lo), en una visita al piso.</p>
+  </div>
+
+  <div class="reto">
+    <h3>El reto abre la clase</h3>
+    <p>Antes de empezar: describe tu barrio en una sola frase larga, sin cortarla. Después escucha a Sara enseñarle el barrio a Tamer.</p>
+  </div>
+
+  <section class="step" id="s1">
+    <div class="stephead"><span class="num">01</span><h2>Escucha</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden — toca un bloque y vas a esa parte</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las seis viñetas y di qué crees que pasó.</li>
+        <li>Escucha el audio sin leer el texto.</li>
+        <li>Escucha otra vez y sigue la conversación en el paso 05.</li>
+        <li>Contesta las seis preguntas en voz alta.</li>
+      </ol>
+    </div>
+    <div class="frames"><div class="card"><p class="tag">Viñeta 1</p><p>Sara enseña a Tamer el barrio donde creció: lo conoce muy bien.</p></div><div class="card"><p class="tag">Viñeta 2</p><p>Tamer dice que es un barrio que tiene de todo.</p></div><div class="card"><p class="tag">Viñeta 3</p><p>Sara le muestra la tienda que le dijo, donde venden muebles de segunda mano.</p></div><div class="card"><p class="tag">Viñeta 4</p><p>El piso que van a ver está en el tercer piso.</p></div><div class="card"><p class="tag">Viñeta 5</p><p>A Tamer lo que más le importa es la luz: odia los pisos oscuros.</p></div><div class="card"><p class="tag">Viñeta 6</p><p>Después de la visita le encanta: la habitación es grande y la cocina tiene todo lo que necesita.</p></div></div>
+
+    <h3 style="margin-top:22px">1 · Escucha sin leer</h3><div class="audio"><span class="tag">Audio · la historia</span><audio controls preload="metadata" src="assets/audio/historia.mp3"></audio></div>
+    <p>Escucha una vez entera, sin leer. Después contesta las seis preguntas de abajo.</p>
+
+    <p class="pending">Esta sesión se escucha sin texto delante: primero el audio, después las preguntas.</p>
+    
+
+    <h3>2 · Habla: seis preguntas</h3>
+    <p>Contesta en voz alta, con frases completas. Primero hablas tú; después abres la respuesta esperada.</p>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Dónde creció Sara?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>En el barrio que están visitando; lo conoce muy bien.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>¿Qué venden en la tienda que le dijo Sara?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Muebles de segunda mano.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>¿En qué piso está el piso que van a ver?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>En el tercer piso.</p></div></details></div><div class="card"><p class="tag">Pregunta 4</p><h4>¿Qué es lo que más le importa a Tamer?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>La luz: odia los pisos oscuros.</p></div></details></div><div class="card"><p class="tag">Pregunta 5</p><h4>¿Qué le dijo el dueño sobre la luz?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Que el piso tiene mucha luz.</p></div></details></div><div class="card"><p class="tag">Pregunta 6</p><h4>¿Y tú? Describe tu barrio en una frase con «que», «donde» y «lo que».</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Vivo en un barrio que está cerca del centro, donde hay un mercado, y lo que más me gusta es el parque.</p></div></details></div></div>
+    <p style="margin-top:10px"><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <details><summary>بالعربي · شرح الخطوة</summary><div class="body"><p>اسمع الحكاية مرة من غير ما تقرا، وبعدين اقرا مع السماع، وبعد كده جاوب الست أسئلة بصوت عالي قبل ما تفتح الإجابة.</p></div></details>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="stephead"><span class="num">02</span><h2>Gramática</h2><span class="mins">30 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las dos parejas de frases y di qué cambia.</li>
+        <li>Mira la forma en la tabla.</li>
+        <li>Lee los tres usos con sus ejemplos.</li>
+        <li>Ahora habla tú: cuenta tu caso.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">El contraste</p>
+      <h4>Qué cambia entre las dos frases</h4>
+      <p><b>El piso que</b> vi es grande. (persona o cosa)</p><p><b>El barrio donde</b> vivo es tranquilo. (lugar)</p>
+      <p><b>Lo que</b> me gusta es la luz. (sin nombre delante)</p><p><b>Me lo</b> das mañana. (persona + cosa)</p>
+      <p>Que une personas y cosas y no cambia nunca: el piso que vi, la tienda que te dije. Donde une lugares y sustituye a «en el que»: el barrio donde crecí. Lo que se usa cuando no hay nombre delante: lo que más me gusta. Y los dos pronombres van juntos: me lo, te lo, se lo; cuando le o les va delante de lo, la, los, las, se convierte en se: le lo doy se dice se lo doy.</p>
+      <details><summary>بالعربي</summary><div class="body"><p>Que une personas y cosas y no cambia nunca: el piso que vi, la tienda que te dije. Donde une lugares y sustituye a «en el que»: el barrio donde crecí. Lo que se usa cuando no hay nombre delante: lo que más me gusta. Y los dos pronombres van juntos: me lo, te lo, se lo; cuando le o les va delante de lo, la, los, las, se convierte en se: le lo doy se dice se lo doy.</p></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <p class="tag">La forma</p>
+        <h4>Tabla resumen</h4>
+        <table><tr><th>Estructura</th><th>Forma</th><th>Ejemplo</th></tr><tr><td>que</td><td>personas y cosas</td><td>El piso que vi es grande.</td></tr><tr><td>donde</td><td>lugares (= en el que)</td><td>El barrio donde crecí.</td></tr><tr><td>lo que</td><td>sin nombre delante</td><td>Lo que más me gusta es la luz.</td></tr><tr><td>me lo / te lo / nos lo</td><td>persona + cosa</td><td>Te lo doy mañana.</td></tr><tr><td>le + lo → se lo</td><td>se lo</td><td>Le doy el contrato → se lo doy.</td></tr></table>
+        <p class="pending">لسه مفيش صوت مسجل للجزء ده.</p><div class="card" style="margin-top:10px"><p class="tag">مؤقت · مش تسجيل الدرس</p><p>صوت المتصفح بيقرا النص المكتوب بس. ده بديل مؤقت لحد ما التسجيل الحقيقي يتسجل.</p><p><button type="button" class="ttsbtn" data-tts="#ttstext">🔊 اسمع صوت المتصفح (مؤقت)</button></p></div>
+      </div>
+      <div class="card">
+        <p class="tag">Los usos</p>
+        <h4>Cuándo lo usamos</h4>
+        <p><b>USO 1 · que</b></p><p>El piso que vi es grande.</p><p><i>une personas y cosas; no cambia con el género ni el número.</i></p><p><b>USO 2 · donde</b></p><p>El barrio donde vivo es tranquilo.</p><p><i>une lugares y sustituye a «en el que».</i></p><p><b>USO 3 · lo que</b></p><p>Lo que más me importa es la luz.</p><p><i>cuando no hay nombre delante.</i></p>
+        <p class="pending">لسه مفيش صوت مسجل للجزء ده.</p><div class="card" style="margin-top:10px"><p class="tag">مؤقت · مش تسجيل الدرس</p><p>صوت المتصفح بيقرا النص المكتوب بس. ده بديل مؤقت لحد ما التسجيل الحقيقي يتسجل.</p><p><button type="button" class="ttsbtn" data-tts="#ttstext">🔊 اسمع صوت المتصفح (مؤقت)</button></p></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Ahora habla tú</p>
+      <h4>Cuenta tu caso con estas estructuras</h4>
+      <details><summary>¿Cómo hablo y cómo respondo? (3 pasos)</summary><div class="body">
+        <ol><li><b>Imita:</b> usa la frase del ejemplo con tus palabras.</li><li><b>Di tu idea:</b> tu caso real, con detalles.</li><li><b>Responde y pregunta:</b> «¿Y tú?».</li></ol>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="stephead"><span class="num">03</span><h2>Vídeo</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira el clip y di de qué habla, sin leer nada.</li>
+        <li>Escucha cómo usa la estructura de la clase.</li>
+        <li>Contesta las dos preguntas del clip.</li>
+        <li>Habla un minuto imitando el uso.</li>
+      </ol>
+    </div>
+    <p>Cuatro entrevistas reales en español. Mira un clip, escucha cómo usa la estructura, y después imita su forma de hablar.</p>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Clip 1 · que · la vida cambia</p><h4>Cómo vivir cuando la vida te cambia todo</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Albert Espinosa, escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=IoKHaljIXxc" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> las frases largas con <b>que</b> al describir lo que cambia.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 2 · donde · el lugar propio</p><h4>&quot;Intento que cada día sea una pequeña vida en 24 horas&quot;</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Jordi Sierra i Fabra, escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=eZPcCyFSN-Y" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> los lugares con <b>donde</b>: el sitio donde escribe, donde vive.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 3 · lo que · el móvil</p><h4>La dieta digital: pautas para educar en el buen uso del móvil</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Marc Masip, psicólogo</p>
+        <p><a href="https://www.youtube.com/watch?v=xVZ38RgvWlM" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> <b>lo que</b> sin nombre delante: lo que pasa, lo que hacemos.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 4 · los pronombres · los libros</p><h4>El secreto para que tus hijos amen los libros</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Miguel Salas, doctor en Literatura</p>
+        <p><a href="https://www.youtube.com/watch?v=_OuMQdjsa6A" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> los dos pronombres juntos: <b>se lo</b> leo, <b>te lo</b> cuento.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div></div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="stephead"><span class="num">04</span><h2>Vocabulario y lectura</h2><span class="mins">20 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las nueve palabras y su frase.</li>
+        <li>Lee el texto en voz alta.</li>
+        <li>Contesta las dos preguntas.</li>
+        <li>Repasa el banco de palabras del final.</li>
+      </ol>
+    </div>
+    <div class="vocab"><div class="v"><div class="t"><b>la visita</b> <span class="pron">la VIS-ta</span><div class="ex">La visita al piso es a las cinco.</div><details><summary>بالعربي</summary><div class="body"><p>المعاينة الساعة خمسة.</p></div></details></div></div><div class="v"><div class="t"><b>visitar</b> <span class="pron">vi-si-TAR</span><div class="ex">Visitamos el piso ayer por la tarde.</div><details><summary>بالعربي</summary><div class="body"><p>عاينا الشقة إمبارح بعد الضهر.</p></div></details></div></div><div class="v"><div class="t"><b>enseñar</b> <span class="pron">en-se-ÑAR</span><div class="ex">El dueño nos enseñó el piso.</div><details><summary>بالعربي</summary><div class="body"><p>المالك ورّانا الشقة.</p></div></details></div></div><div class="v"><div class="t"><b>la cocina</b> <span class="pron">la ko-SI-na</span><div class="ex">La cocina es pequeña pero bonita.</div><details><summary>بالعربي</summary><div class="body"><p>المطبخ صغير بس حلو.</p></div></details></div></div><div class="v"><div class="t"><b>el baño</b> <span class="pron">el BA-ño</span><div class="ex">El baño tiene ventana.</div><details><summary>بالعربي</summary><div class="body"><p>الحمام فيه شباك.</p></div></details></div></div><div class="v"><div class="t"><b>la habitación</b> <span class="pron">la a-bi-ta-SIÓN</span><div class="ex">La habitación da a la calle.</div><details><summary>بالعربي</summary><div class="body"><p>الأوضة على الشارع.</p></div></details></div></div><div class="v"><div class="t"><b>el ruido</b> <span class="pron">el RUI-do</span><div class="ex">Con la ventana abierta hay mucho ruido.</div><details><summary>بالعربي</summary><div class="body"><p>والشباك مفتوح فيه دوشة كتير.</p></div></details></div></div><div class="v"><div class="t"><b>decidir</b> <span class="pron">de-si-DIR</span><div class="ex">Decidimos el piso en una tarde.</div><details><summary>بالعربي</summary><div class="body"><p>قررنا الشقة في عصرية واحدة.</p></div></details></div></div><div class="v"><div class="t"><b>firmar</b> <span class="pron">fir-MAR</span><div class="ex">Firmé el contrato el lunes.</div><details><summary>بالعربي</summary><div class="body"><p>مضيت العقد يوم الاتنين.</p></div></details></div></div><div class="v"><div class="t"><b>el contrato</b> <span class="pron">el kon-TRA-to</span><div class="ex">El contrato es de un año.</div><details><summary>بالعربي</summary><div class="body"><p>العقد لمدة سنة.</p></div></details></div></div></div>
+    <h3 style="margin-top:22px">Leo: «Mi barrio, en una frase larga»</h3>
+    <div class="card">
+      <p>El barrio donde vivo es tranquilo. La tienda donde venden muebles está en la esquina. El piso que voy a ver está en el tercer piso. Lo que más me importa es la luz. El dueño me dijo que tiene mucha luz y la cocina tiene todo lo que necesito. Te lo enseño cuando vengas a visitarme el sábado.</p>
+      <details><summary>Glosario del texto</summary><div class="body"><table><tr><th>Palabra</th><th>Significado</th></tr><tr><td>el barrio</td><td>الحي</td></tr><tr><td>la visita</td><td>المعاينة / الزيارة</td></tr><tr><td>la luz</td><td>النور</td></tr></table></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Cuál es correcta?</h4><p>A) El barrio que vivo es tranquilo.<br>B) El barrio donde vivo es tranquilo.<br>C) El barrio lo que vivo es tranquilo.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. Para lugares usamos donde: el barrio donde vivo.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>«Le doy el contrato» → ¿cómo queda con pronombre?</h4><p>A) Le lo doy.<br>B) Se lo doy.<br>C) Lo le doy.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. Le + lo cambia a se: se lo doy.</p></div></details></div></div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Banco de palabras · 9</p>
+      <h4>Las palabras clave de la sesión</h4>
+      <div class="grid g3" style="margin-top:8px"><div class="phrase"><b>la visita</b><br>La visita al piso es a las cinco.</div><div class="phrase"><b>visitar</b><br>Visitamos el piso ayer por la tarde.</div><div class="phrase"><b>enseñar</b><br>El dueño nos enseñó el piso.</div><div class="phrase"><b>la cocina</b><br>La cocina es pequeña pero bonita.</div><div class="phrase"><b>el baño</b><br>El baño tiene ventana.</div><div class="phrase"><b>la habitación</b><br>La habitación da a la calle.</div><div class="phrase"><b>el ruido</b><br>Con la ventana abierta hay mucho ruido.</div><div class="phrase"><b>decidir</b><br>Decidimos el piso en una tarde.</div><div class="phrase"><b>firmar</b><br>Firmé el contrato el lunes.</div><div class="phrase"><b>el contrato</b><br>El contrato es de un año.</div></div>
+    </div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="stephead"><span class="num">05</span><h2>Conversación</h2><span class="mins">25 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> lee el diálogo con un compañero.</li>
+        <li>Cambiad los papeles.</li>
+        <li>Cuenta tu caso dos minutos.</li>
+        <li>Escucha a tu compañero y pregúntale.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">Diálogo modelo</p>
+      <h4>Hablamos</h4>
+      <p><b>Sara:</b> Este es el barrio donde yo crecí. Lo conozco muy bien.</p><p><b>Tamer:</b> ¡Qué suerte! Me gusta: es un barrio que tiene de todo.</p><p><b>Sara:</b> Mira, esa es la tienda que te dije. El dueño es muy amable.</p><p><b>Tamer:</b> ¿La tienda donde venden muebles de segunda mano?</p><p><b>Sara:</b> Esa misma. Y este es el edificio… El piso que vas a ver está en el tercer piso.</p><p><b>Tamer:</b> Perfecto. Lo que más me importa es la luz. Odio los pisos oscuros.</p><p><b>Sara:</b> Tranquilo. El dueño me dijo que tiene mucha luz.</p><p><b>Tamer:</b> Después de la visita: ¡Me encanta! La habitación es grande y la cocina tiene todo lo que necesito.</p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><p class="tag">Rol A</p><h4>Pregunta</h4><p>Pregunta a tu compañero por su caso: qué hacía antes / qué meta tiene, y por qué. Reacciona a lo que te cuenta.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Y antes qué hacías? ¿Desde cuándo? ¿Y qué harás si sale bien?</p></div></details></div>
+      <div class="card"><p class="tag">Rol B</p><h4>Cuenta</h4><p>Cuenta tu caso con las estructuras de la clase: tres ejemplos mínimo, con detalles reales.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Los relativos que, donde y lo que, y los dos pronombres juntos (me lo, te lo, se lo), en una visita al piso.</p></div></details></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Habla dos minutos</p>
+      <h4>Tu turno</h4>
+      <p>Prepara una tarea oral de dos minutos: describe tu casa y tu barrio en frases largas con que, donde y lo que, y usa me lo, te lo y se lo al menos una vez cada uno.</p>
+      <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    </div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="stephead"><span class="num">06</span><h2>Práctica</h2><span class="mins">10 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> completa las cuatro frases.</li>
+        <li>Escucha los tres dictados y escribe la frase.</li>
+        <li>Mira la pizarra de errores al final.</li>
+      </ol>
+    </div>
+    <div class="card practice">
+      <p class="tag">1 · Completa</p>
+      <h4>Las estructuras de la clase</h4>
+      <p>1. El piso <input type="text" data-a="que"> vi ayer es grande.</p><p>2. El barrio <input type="text" data-a="donde"> vivo es tranquilo.</p><p>3. No entiendo <input type="text" data-a="lo que"> dices.</p><p>4. Te <input type="text" data-a="lo"> doy mañana. (el libro)</p><p>5. Le doy el contrato. → <input type="text" data-a="Se lo"> doy.</p><p>6. La cocina tiene todo <input type="text" data-a="lo que"> necesito.</p>
+      <button class="primary" id="btnCheck">Comprobar</button>
+      <p id="checkOut" style="margin-top:10px"></p>
+      <details><summary>Ver respuesta esperada</summary><div class="body"><p><b>que</b> · <b>donde</b> · <b>lo que</b> · <b>lo</b> · <b>Se lo</b> · <b>lo que</b></p></div></details>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">2 · Dictados</p>
+      <h4>Escucha y escribe</h4>
+      <div class="card"><p class="tag">Dictado 1</p><div class="audio"><audio controls preload="metadata" src="assets/audio/dictados/dictado-1.mp3"></audio></div><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Este es el barrio donde yo crecí y lo conozco muy bien.</p><p dir="rtl" lang="ar">ده الحي اللي كبرت فيه وعرافاه كويس أوي.</p></div></details></div><div class="card"><p class="tag">Dictado 2</p><div class="audio"><audio controls preload="metadata" src="assets/audio/dictados/dictado-2.mp3"></audio></div><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Lo que más me importa es la luz, y la cocina tiene todo lo que necesito.</p><p dir="rtl" lang="ar">أكتر حاجة بتفرق معايا هي النور، والمطبخ فيه كل اللي محتاجه.</p></div></details></div><div class="card"><p class="tag">Dictado 3</p><div class="audio"><audio controls preload="metadata" src="assets/audio/dictados/dictado-3.mp3"></audio></div><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Te lo enseño cuando vengas a visitarme el sábado.</p><p dir="rtl" lang="ar">هوريهولك لما تيجي تعايني يوم السبت.</p></div></details></div>
+    </div>
+    <details style="margin-top:14px"><summary>Pizarra de errores</summary><div class="body">
+      <table><tr><th>Error</th><th>Corrección</th><th>Por qué</th></tr>
+      <tr><td>Antes vivo en un pueblo</td><td>Antes vivía en un pueblo</td><td>lo de antes va en imperfecto</td></tr>
+      <tr><td>Ya no fumo todavía</td><td>Ya no fumo / Todavía fumo</td><td>son opuestos: elige uno</td></tr>
+      <tr><td>Si ahorro, compro el billete</td><td>Si ahorro, compraré el billete</td><td>con si + presente, el resultado va en futuro</td></tr></table>
+    </div></details>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="stephead"><span class="num">07</span><h2>Cierre</h2><span class="mins">5 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> di la idea más útil de la clase.</li>
+        <li>Resume en dos frases lo que has aprendido.</li>
+        <li>Mira la tarea y el reto de la próxima sesión.</li>
+      </ol>
+    </div>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué tres cosas te llevas de la sesión?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Me llevo que, donde y lo que para unir frases, y los dos pronombres juntos: me lo, te lo, se lo.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>Une estas dos frases: «Vivo en un barrio». «El barrio es tranquilo».</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>El barrio donde vivo es tranquilo.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>Di una frase con «lo que» y otra con «se lo».</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Lo que más me gusta es el parque. Se lo dije ayer.</p></div></details></div></div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Tarea y próxima sesión</p>
+      <h4>Para la próxima clase</h4>
+      <p>Prepara una tarea oral de dos minutos: describe tu casa y tu barrio en frases largas con que, donde y lo que, y usa me lo, te lo y se lo al menos una vez cada uno.</p>
+      <p><b>Sesión 4 · Me dijo que… — el estilo indirecto, contar lo que dijo otra persona.</b></p>
+      <p><b>¿Cómo lo dirías…?</b> «إزاي تقول: الحي اللي عايش فيه هادي؟»</p>
+      <details><summary>Convertirlo a español</summary><div class="body"><p>El barrio donde vivo es tranquilo.</p></div></details>
+    </div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+  </section>
+</main>
+<footer>© 2026 Spanish with Mo · B1.2 · Sesión 03 · 120 min</footer>
+<script>
+(function(){
+  var SPLIT=[15,30,15,20,25,10,5], TOTAL=SPLIT.reduce(function(a,b){return a+b;},0);
+  var sec=0, left=SPLIT[0]*60, running=false, tick=null;
+  var clock=document.getElementById('timerClock'), label=document.getElementById('timerLabel');
+  var fill=document.getElementById('timerFill');
+  function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
+    return (h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+  function render(){
+    clock.textContent=fmt(left);
+    var rest=left; for(var k=sec+1;k<SPLIT.length;k++){rest+=SPLIT[k]*60;}
+    label.textContent='Paso '+String(sec+1).padStart(2,'0')+' · '+SPLIT[sec]+' min · quedan '+Math.ceil(rest/60)+' min de clase';
+    var total=SPLIT[sec]*60;
+    fill.style.width=Math.min(100,Math.max(0,(1-left/total)*100))+'%';
+    if(left<=0){clock.style.color='#ffd79a';}
+  }
+  function step(){ if(!running)return; left--; if(left===0){document.body.dataset.alerta='1';}
+    if(left<0){left=0;running=false;clearInterval(tick);} render(); }
+  document.getElementById('btnStart').onclick=function(){ if(!running){running=true;clearInterval(tick);tick=setInterval(step,1000);} };
+  document.getElementById('btnPause').onclick=function(){ running=false;clearInterval(tick); };
+  document.getElementById('btnReset').onclick=function(){ running=false;clearInterval(tick); left=SPLIT[sec]*60; render(); };
+  document.querySelectorAll('#steps a').forEach(function(a,i){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('#steps a').forEach(function(b){b.classList.remove('active');});
+      a.classList.add('active'); sec=i; left=SPLIT[i]*60; render();
+    });
+  });
+  render();
+  // contadores de habla y preguntas
+  var counts={talk:0,ask:0};
+  document.querySelectorAll('[data-inc]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.inc; counts[k]=(counts[k]||0)+1;
+      document.querySelectorAll('[data-count="'+k+'"]').forEach(function(e){e.textContent=counts[k];});
+    });
+  });
+  // modo Presentar
+  var pres=document.getElementById('btnPresent');
+  if(pres){pres.addEventListener('click',function(){
+    document.body.classList.toggle('presentar');
+    pres.textContent=document.body.classList.contains('presentar')?'Salir de Presentar':'Presentar';
+  });}
+  // práctica: comprobar
+  var btn=document.getElementById('btnCheck');
+  if(btn){btn.onclick=function(){
+    var ok=0,tot=0;
+    document.querySelectorAll('.practice input[type=text]').forEach(function(inp){
+      tot++;
+      var v=(inp.value||'').trim().toLowerCase().replace(/\s+/g,' ');
+      var good=(inp.dataset.a||'').toLowerCase();
+      var right = v===good;
+      inp.style.borderColor = right? '#1f6f5c':'#9b2c2c';
+      if(right) ok++;
+    });
+    document.getElementById('checkOut').innerHTML='<span class="'+(ok===tot?'ok':'no')+'">'+ok+' / '+tot+' correctas</span>';
+  };}
+})();
+</script>
+<div id="ttstext" hidden>Este es el barrio donde yo crecí. Lo conozco muy bien. Es un barrio que tiene de todo. Esa es la tienda que te dije, donde venden muebles de segunda mano. El piso que vas a ver está en el tercer piso. Lo que más me importa es la luz. El dueño me dijo que tiene mucha luz. La habitación es grande y la cocina tiene todo lo que necesito.</div>
+<script>
+document.querySelectorAll('.ttsbtn').forEach(function(b){
+  b.addEventListener('click', function(){
+    var el = document.querySelector(b.getAttribute('data-tts'));
+    if(!el || !window.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(el.textContent);
+    u.lang = 'es-ES'; u.rate = 0.95;
+    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+  });
+});
+</script>
+</body>
+</html>

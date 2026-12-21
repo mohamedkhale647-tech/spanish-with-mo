@@ -1,0 +1,17 @@
+@import url("fonts.css");
+@import url("fraunces.css");
+:root{--background:45 33% 98%;--foreground:212 48% 17%;--card:0 0% 100%;--popover:0 0% 100%;--primary:211 62% 24%;--primary-foreground:45 33% 98%;--secondary:42 20% 95%;--muted:42 20% 95%;--muted-foreground:215 16% 52%;--accent:33 78% 60%;--destructive:0 68% 48%;--border:40 18% 88%;--ring:200 56% 57%;--radius:.75rem;
+--font-heading:'Fraunces',Georgia,serif;--font-reading:'Literata',Georgia,serif;--font-body:'Inter',ui-sans-serif,system-ui,sans-serif;--font-arabic:'IBM Plex Sans Arabic','Inter',sans-serif}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{background-color:#FBFAF7!important;color:#0A2540;font-family:var(--font-body);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-heading);letter-spacing:-.01em}
+::selection{background:#f6e0c4;color:#0A2540}
+html[lang=ar] body,[dir=rtl]{font-family:var(--font-arabic)}
+input,select,textarea{color:#0A2540}
+input::placeholder{color:#718096}
+.prose-reading{font-family:var(--font-reading);font-size:1.075rem;line-height:1.9;color:#2B3D55}
+
+/* 10:24 — cuerpo de lectura en Literata, interfaz en Inter, títulos en Fraunces */
+body{font-family:'Literata',Georgia,'Times New Roman',serif;line-height:1.75;letter-spacing:.002em}
+h1,h2,h3,h4,h5{font-family:'Fraunces',Georgia,serif}
+nav,nav a,button,.btn,.chip,.tag,.kicker,.eyebrow,label,input,select,textarea,small,figcaption{font-family:'Inter',ui-sans-serif,system-ui,sans-serif}

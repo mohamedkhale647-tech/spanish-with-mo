@@ -1,0 +1,182 @@
+<!doctype html><html lang="es" translate="no"><head><meta name="google" content="notranslate"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gramática · Spanish with Mo</title>
+<link rel="stylesheet" href="../../interfaz/fonts.css">
+<style>
+:root{--paper:#F8F6EF;--ink:#3B2219;--navy:#0E3A6E;--amber:#B4741C;--line:#E8DFCD;--muted:#82706A;--okbg:#E7F1EC;--ok:#2F6E52;--sand:#F3EEE1;--tint:#E9EEF6}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:52rem;margin:0 auto;padding:0 18px 64px}
+.sitebar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+.brandline{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.mmark{width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1;display:grid;place-items:center}
+.brandtext b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16px;line-height:1.15}
+.brandtext span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.sitebar .back{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);padding:8px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.kicker{font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(28px,5.2vw,40px);line-height:1.08;margin:0 0 8px}
+.fact{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+.blk{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 18px}
+.blk h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;margin:0 0 2px;display:flex;align-items:baseline;gap:10px}
+.blk h2 .ar{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;color:var(--muted);font-weight:400;letter-spacing:0}
+.blk .sub{font-size:13px;color:var(--muted);margin:0 0 12px;display:block}
+.spine{position:relative;padding-left:22px}
+.spine::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.lvl{position:relative;border-radius:14px;margin:0 0 6px}
+.lvl.cur{background:var(--tint)}
+.node{position:absolute;left:-22px;top:14px;width:13px;height:13px;border-radius:50%;border:1px solid var(--line);background:#fff}
+.node.done{border-color:var(--ok);background:#fff;display:grid;place-items:center;font-size:9px;color:var(--ok);line-height:1}
+.node.cur{border-color:var(--navy);background:var(--navy);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line)}
+.lvl>details>summary{list-style:none;cursor:pointer;padding:11px 12px;min-height:44px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.lvl>details>summary::-webkit-details-marker{display:none}
+.lvname{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;color:var(--navy)}
+.lvcount{font-size:12px;color:var(--muted);grid-column:1}
+.ar{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;line-height:1.5;color:var(--muted);display:block;text-align:left;direction:rtl}
+.lvl>details>summary .ar{grid-column:1}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;grid-row:1;grid-column:2}
+.pill.listo{background:var(--okbg);color:var(--ok);border-color:var(--okbg)}
+.pill.camino{background:var(--sand);color:var(--ink)}
+.pill.pend{background:#fff;color:var(--muted)}
+.bar{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden;grid-column:1/-1;margin:4px 0 2px}
+.bar i{display:block;height:4px;background:var(--navy)}
+.pts{padding:0 0 10px;margin-left:-22px}
+.pt{display:block;padding:10px 0;border-top:1px dashed var(--line);text-decoration:none;color:inherit}
+.pt .n{font-family:Fraunces,Georgia,serif;font-size:13.5px;color:var(--muted);margin-right:6px}
+.pt .tt{font-size:14.5px;line-height:1.45}
+.pt .n{grid-column:1;grid-row:1}
+.pt .tt{display:block;font-size:14.5px;line-height:1.45}
+
+.pt .ar{display:block;margin-top:3px;text-align:left;direction:ltr}
+.pt .ar bdi{unicode-bidi:isolate}
+.pt .cnt{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted);margin-top:22px}
+.foot a{color:var(--navy)}
+</style>
+</head><body><div class="wrap">
+<div class="sitebar"><a class="brandline" href="https://spanishwithmo.surge.sh/es/"><span class="mmark">M</span><span class="brandtext"><b>Spanish with Mo</b><span>Escuela de español</span></span></a><a class="back" href="../index.html">Gramática &#8592;</a></div>
+<p class="kicker">Gramática · el curso entero</p>
+<h1>Los puntos, <em>por nivel</em></h1>
+<p class="fact">88 puntos, de A1.1 a B2.1, uno por sesión de gramática del libro · se contesta tocando</p>
+<section class="blk"><h2>A1 <span class="ar">مبتدئ</span></h2><span class="sub">Principiante</span><div class="spine">
+<div class="lvl"><span class="node done">&#10003;</span><details><summary><span class="lvname">A1.1</span><span class="pill listo">Listo</span><span class="lvcount">11 de 11 puntos</span><span class="bar"><i style="width:100%"></i></span></summary><div class="pts">
+<a class="pt" href="../p1-genero/index.html"><span class="tt"><span class="n">001</span> El género de la persona manda</span><span class="ar">الجنس: بيتبع الشخص</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../p2-terminaciones/index.html"><span class="tt"><span class="n">002</span> Cómo cambia la palabra al femenino</span><span class="ar">إزاي الكلمة بتتغير للمؤنث</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../p3-invariables/index.html"><span class="tt"><span class="n">003</span> Las palabras que no cambian</span><span class="ar">كلمات مبتتغيرش</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../p4-irregulares/index.html"><span class="tt"><span class="n">004</span> Los pares irregulares</span><span class="ar">الكلمات الشاذة</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../p6-pares-distintos/index.html"><span class="tt"><span class="n">005</span> Pares de palabras distintas</span><span class="ar">كلمتين مختلفتين</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../p7-acompanantes/index.html"><span class="tt"><span class="n">006</span> Todo lo que acompaña al nombre</span><span class="ar">كل اللي بيصاحب الاسم</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../plural/index.html"><span class="tt"><span class="n">007</span> El singular y el plural</span><span class="ar">المفرد والجمع</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../articulos/index.html"><span class="tt"><span class="n">008</span> El artículo: el, la, un, una</span><span class="ar">أداة التعريف والتنكير</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../ser/index.html"><span class="tt"><span class="n">009</span> El verbo ser</span><span class="ar">فعل الكينونة</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../estar/index.html"><span class="tt"><span class="n">010</span> El verbo estar</span><span class="ar">فعل الحال والمكان</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../hay/index.html"><span class="tt"><span class="n">011</span> Hay</span><span class="ar">فيه / موجود</span><span class="cnt">12 preguntas</span></a>
+</div></details></div>
+<div class="lvl"><span class="node done">&#10003;</span><details><summary><span class="lvname">A1.2</span><span class="pill listo">Listo</span><span class="lvcount">7 de 7 puntos</span><span class="bar"><i style="width:100%"></i></span></summary><div class="pts">
+<a class="pt" href="../presente-er-ir/index.html"><span class="tt"><span class="n">012</span> Verbos en -er, -ir y reflexivos</span><span class="ar"><bdi dir="ltr">أفعال er</bdi> و <bdi dir="ltr">ir والانعكاسية</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../irregulares-presente/index.html"><span class="tt"><span class="n">013</span> Irregulares: e → ie, o → ue, ir, hacer</span><span class="ar">الأفعال الشاذة في المضارع</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../gustar/index.html"><span class="tt"><span class="n">014</span> El verbo gustar</span><span class="ar">فعل الإعجاب</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../restaurante/index.html"><span class="tt"><span class="n">015</span> En el restaurante: pedir y cantidades</span><span class="ar">في المطعم: الطلب والكميات</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../ir-a-venir-de/index.html"><span class="tt"><span class="n">016</span> Lugares: ir a, venir de y direcciones</span><span class="ar"><bdi dir="ltr">الأماكن: ir a</bdi> و <bdi dir="ltr">venir de والاتجاهات</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../transporte/index.html"><span class="tt"><span class="n">017</span> Transporte y viajes</span><span class="ar">المواصلات والسفر</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../demostrativos-comparativos/index.html"><span class="tt"><span class="n">018</span> Demostrativos y comparativos</span><span class="ar">أسماء الإشارة والمقارنة</span><span class="cnt">12 preguntas</span></a>
+</div></details></div>
+<div class="lvl"><span class="node done">&#10003;</span><details><summary><span class="lvname">A1.3</span><span class="pill listo">Listo</span><span class="lvcount">6 de 6 puntos</span><span class="bar"><i style="width:100%"></i></span></summary><div class="pts">
+<a class="pt" href="../verbo-infinitivo/index.html"><span class="tt"><span class="n">019</span> Verbo conjugado + infinitivo</span><span class="ar">فعل مصرف + مصدر</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../invitar/index.html"><span class="tt"><span class="n">020</span> Invitar, aceptar y rechazar</span><span class="ar">العزومة: القبول والرفض</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../describir-personas/index.html"><span class="tt"><span class="n">021</span> Describir personas: ser, estar y tener</span><span class="ar"><bdi dir="ltr">وصف الأشخاص: ser</bdi> و <bdi dir="ltr">estar</bdi> و <bdi dir="ltr">tener</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../hay-esta-muy-mucho/index.html"><span class="tt"><span class="n">022</span> La casa: hay, está, muy y mucho</span><span class="ar"><bdi dir="ltr">البيت: hay</bdi> و <bdi dir="ltr">está</bdi> و <bdi dir="ltr">muy</bdi> و <bdi dir="ltr">mucho</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../el-tiempo/index.html"><span class="tt"><span class="n">023</span> El tiempo: hace, llueve y las estaciones</span><span class="ar"><bdi dir="ltr">الطقس والفصول: hace</bdi> و <bdi dir="ltr">llueve</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../doler/index.html"><span class="tt"><span class="n">024</span> doler y tener para la salud</span><span class="ar"><bdi dir="ltr">الصحة: doler</bdi> و <bdi dir="ltr">tener</bdi></span><span class="cnt">12 preguntas</span></a>
+</div></details></div>
+</div></section>
+<section class="blk"><h2>A2 <span class="ar">أساسي</span></h2><span class="sub">Elemental</span><div class="spine">
+<div class="lvl"><span class="node done">&#10003;</span><details><summary><span class="lvname">A2.1</span><span class="pill listo">Listo</span><span class="lvcount">7 de 7 puntos</span><span class="bar"><i style="width:100%"></i></span></summary><div class="pts">
+<a class="pt" href="../continuo/index.html"><span class="tt"><span class="n">025</span> El presente continuo</span><span class="ar">الحاضر المستمر</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../pronombres-od/index.html"><span class="tt"><span class="n">026</span> Los pronombres de objeto directo</span><span class="ar">ضمائر المفعول المباشر</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../indefinido/index.html"><span class="tt"><span class="n">027</span> El pretérito indefinido</span><span class="ar">الماضي المنتهي</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../indefinido-irregular/index.html"><span class="tt"><span class="n">028</span> El indefinido irregular</span><span class="ar">الماضي البسيط الشاذ</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../perfecto/index.html"><span class="tt"><span class="n">029</span> El pretérito perfecto</span><span class="ar">الماضي المركّب</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../perfecto-indefinido/index.html"><span class="tt"><span class="n">030</span> Perfecto o indefinido: hoy y ayer</span><span class="ar"><bdi dir="ltr">الفرق بين perfecto</bdi> و <bdi dir="ltr">indefinido</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../peticiones/index.html"><span class="tt"><span class="n">031</span> Las peticiones</span><span class="ar">الطلبات</span><span class="cnt">12 preguntas</span></a>
+</div></details></div>
+<div class="lvl"><span class="node done">&#10003;</span><details><summary><span class="lvname">A2.2</span><span class="pill listo">Listo</span><span class="lvcount">6 de 6 puntos</span><span class="bar"><i style="width:100%"></i></span></summary><div class="pts">
+<a class="pt" href="../imperfecto/index.html"><span class="tt"><span class="n">032</span> El pretérito imperfecto</span><span class="ar">الماضي الناقص</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../imperfecto-indefinido/index.html"><span class="tt"><span class="n">033</span> Imperfecto o indefinido</span><span class="ar">الماضي الناقص ولا الماضي المنتهي</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../conectores-narracion/index.html"><span class="tt"><span class="n">034</span> Los conectores de narración</span><span class="ar">روابط الحكي</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../pluscuamperfecto/index.html"><span class="tt"><span class="n">035</span> El pluscuamperfecto</span><span class="ar">الماضي الأسبق</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../repaso-pasados/index.html"><span class="tt"><span class="n">036</span> Repaso de pasados</span><span class="ar">مراجعة الماضي</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../evaluacion-a22/index.html"><span class="tt"><span class="n">037</span> La evaluación</span><span class="ar">امتحان المستوى</span><span class="cnt">12 preguntas</span></a>
+</div></details></div>
+<div class="lvl"><span class="node done">&#10003;</span><details><summary><span class="lvname">A2.3</span><span class="pill listo">Listo</span><span class="lvcount">6 de 6 puntos</span><span class="bar"><i style="width:100%"></i></span></summary><div class="pts">
+<a class="pt" href="../comparativos/index.html"><span class="tt"><span class="n">038</span> Comparativos: más, menos, tan</span><span class="ar">المقارنة: أكثر، أقل، زي</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../superlativos/index.html"><span class="tt"><span class="n">039</span> Superlativos: el mejor, el más</span><span class="ar">التفضيل: الأفضل، الأكبر</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../tener-que-deber/index.html"><span class="tt"><span class="n">040</span> tener que, deber y hay que</span><span class="ar"><bdi dir="ltr">الوجوب: tener que</bdi> و <bdi dir="ltr">deber</bdi> و <bdi dir="ltr">hay que</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../futuro-simple/index.html"><span class="tt"><span class="n">041</span> El futuro simple</span><span class="ar">المستقبل البسيط</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../condicional/index.html"><span class="tt"><span class="n">042</span> El condicional: me gustaría</span><span class="ar">الشرطي: أتمنى، أنصح، أفترض</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../trabajo-tiempos/index.html"><span class="tt"><span class="n">043</span> Presente y futuro en el trabajo</span><span class="ar">الحاضر والمستقبل في الشغل</span><span class="cnt">12 preguntas</span></a>
+</div></details></div>
+</div></section>
+<section class="blk"><h2>B1 <span class="ar">متوسط</span></h2><span class="sub">Intermedio</span><div class="spine">
+<div class="lvl"><span class="node done">&#10003;</span><details><summary><span class="lvname">B1.1</span><span class="pill listo">Listo</span><span class="lvcount">8 de 8 puntos</span><span class="bar"><i style="width:100%"></i></span></summary><div class="pts">
+<a class="pt" href="../pluscuamperfecto-historia/index.html"><span class="tt"><span class="n">044</span> El pluscuamperfecto en la historia</span><span class="ar">الماضي الأسبق في الحكاية</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../contar-anecdotas/index.html"><span class="tt"><span class="n">045</span> Contar anécdotas: resulta que, me di cuenta</span><span class="ar"><bdi dir="ltr">حكي الحكايات: resulta que</bdi> و <bdi dir="ltr">me di cuenta</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../antes-y-ahora/index.html"><span class="tt"><span class="n">046</span> Antes y ahora: soler, llevar y el contraste</span><span class="ar"><bdi dir="ltr">زمان ودلوقتي: soler</bdi> و <bdi dir="ltr">llevar</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../planes-y-suenos/index.html"><span class="tt"><span class="n">047</span> Planes y sueños: pensar, me gustaría, si</span><span class="ar"><bdi dir="ltr">الخطط والأحلام: pensar</bdi> و <bdi dir="ltr">me gustaría</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../que-harias-tu/index.html"><span class="tt"><span class="n">048</span> ¿Qué harías tú? El condicional y la hipótesis</span><span class="ar">كنت هتعمل إيه؟ الشرطي والافتراض</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../subjuntivo-deseos/index.html"><span class="tt"><span class="n">049</span> El subjuntivo: deseos</span><span class="ar">صيغة الشك: الأمنيات</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../quiero-que/index.html"><span class="tt"><span class="n">050</span> Quiero que… el subjuntivo con dos sujetos</span><span class="ar">عايز إنك…: فاعل واحد وفاعلين</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../recomendar-consejo/index.html"><span class="tt"><span class="n">051</span> Te recomiendo que… el consejo</span><span class="ar">بنصحك إنك…: النصيحة</span><span class="cnt">12 preguntas</span></a>
+</div></details></div>
+<div class="lvl"><span class="node done">&#10003;</span><details><summary><span class="lvname">B1.2</span><span class="pill listo">Listo</span><span class="lvcount">13 de 13 puntos</span><span class="bar"><i style="width:100%"></i></span></summary><div class="pts">
+<a class="pt" href="../estar-emociones/index.html"><span class="tt"><span class="n">052</span> Estar + emoción y sentirse</span><span class="ar"><bdi dir="ltr">الحالة والطبع: estar + إحساسك</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../alegrarse-subjuntivo/index.html"><span class="tt"><span class="n">053</span> Me alegro de que + subjuntivo</span><span class="ar">رد فعلك على خبر: فرحان إنك…</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../para-que-proposito/index.html"><span class="tt"><span class="n">054</span> Para + infinitivo y para que + subjuntivo</span><span class="ar">عشان أنا / عشان شخص تاني</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../conectores-finalidad/index.html"><span class="tt"><span class="n">055</span> Más conectores de finalidad</span><span class="ar"><bdi dir="ltr">بدائل para الرسمية: بهدف</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../creo-que-no-creo-que/index.html"><span class="tt"><span class="n">056</span> Creo que + indicativo / no creo que + subjuntivo</span><span class="ar">شايف إن… / مش شايف إن…</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../acuerdo-desacuerdo-respeto/index.html"><span class="tt"><span class="n">057</span> Expresar acuerdo y desacuerdo con respeto</span><span class="ar">معاك / فاهمك بس مش شايفها كده</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../quizas-puede-que/index.html"><span class="tt"><span class="n">058</span> Quizás, puede que, es posible que + subjuntivo</span><span class="ar"><bdi dir="ltr">ربما + subjuntivo / a lo mejor + indicativo</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../escala-seguro-imposible/index.html"><span class="tt"><span class="n">059</span> De seguro a imposible: la escala</span><span class="ar"><bdi dir="ltr">من المتأكد للمستحيل: امتى ييجي subjuntivo</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../cuando-subjuntivo-futuro/index.html"><span class="tt"><span class="n">060</span> Cuando + subjuntivo para el futuro</span><span class="ar"><bdi dir="ltr">لما + subjuntivo للمستقبل</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../aunque-indicativo-subjuntivo/index.html"><span class="tt"><span class="n">061</span> Aunque + indicativo o subjuntivo</span><span class="ar">أونكه: حقيقة ولا احتمال</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../apesar-sin-embargo-pero/index.html"><span class="tt"><span class="n">062</span> A pesar de, sin embargo, pero</span><span class="ar"><bdi dir="ltr">a pesar de</bdi> و <bdi dir="ltr">sin embargo</bdi> و <bdi dir="ltr">pero</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../pasiva-refleja-se/index.html"><span class="tt"><span class="n">063</span> La pasiva refleja: se + verbo</span><span class="ar"><bdi dir="ltr">se vende / se venden: الفعل بيتطابق مع الحاجة</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../se-para-generalizar/index.html"><span class="tt"><span class="n">064</span> Se para generalizar: se dice, se vive bien</span><span class="ar"><bdi dir="ltr">se للكلام العام: se dice que…</bdi></span><span class="cnt">12 preguntas</span></a>
+</div></details></div>
+<div class="lvl"><span class="node done">&#10003;</span><details><summary><span class="lvname">B1.3</span><span class="pill listo">Listo</span><span class="lvcount">11 de 11 puntos</span><span class="bar"><i style="width:100%"></i></span></summary><div class="pts">
+<a class="pt" href="../imperfecto-subjuntivo-ra/index.html"><span class="tt"><span class="n">065</span> Imperfecto de subjuntivo: formas -ra</span><span class="ar"><bdi dir="ltr">الماضي من subjuntivo: من hablaron ← hablara</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../irregulares-forma-se/index.html"><span class="tt"><span class="n">066</span> Irregulares y la forma -se</span><span class="ar"><bdi dir="ltr">ojalá + الماضي،</bdi> و <bdi dir="ltr">hablase = hablara</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../si-imperfecto-condicional/index.html"><span class="tt"><span class="n">067</span> Si + imperfecto de subjuntivo + condicional</span><span class="ar">لو كان معايا… كنت…</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../real-o-imaginario/index.html"><span class="tt"><span class="n">068</span> Real o imaginario: elige bien</span><span class="ar"><bdi dir="ltr">حقيقة ولا خيال؟ والـ condicional للتأدب</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../relativos-que-donde-lo-que/index.html"><span class="tt"><span class="n">069</span> Relativos: que, donde, lo que</span><span class="ar">اللي / المكان اللي / الكلام اللي</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../cuyo-y-cliticos/index.html"><span class="tt"><span class="n">070</span> Cuyo y los clíticos juntos</span><span class="ar"><bdi dir="ltr">cuyo = بتاع مين،</bdi> و <bdi dir="ltr">me lo / se lo</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../estilo-indirecto-decir-que/index.html"><span class="tt"><span class="n">071</span> Estilo indirecto: decir que</span><span class="ar">نقل الكلام: قال إنه كان…</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../preguntar-si-contar-prometer/index.html"><span class="tt"><span class="n">072</span> Preguntar si, contar, prometer</span><span class="ar">طلب، سؤال، وعد — كل واحد بصيغته</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../frases-de-telefono/index.html"><span class="tt"><span class="n">073</span> Frases de teléfono</span><span class="ar"><bdi dir="ltr">frases التليفون: ¿diga?</bdi> و <bdi dir="ltr">un momento</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../argumentar-y-debatir/index.html"><span class="tt"><span class="n">074</span> Argumentar y debatir con respeto</span><span class="ar">رأي + سبب + مثال + خاتمة</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../repaso-frase-larga/index.html"><span class="tt"><span class="n">075</span> Repaso: la frase larga</span><span class="ar">جملة طويلة: وصل الجمل بالروابط</span><span class="cnt">12 preguntas</span></a>
+</div></details></div>
+</div></section>
+<section class="blk"><h2>B2 <span class="ar">متوسط متقدم</span></h2><span class="sub">Intermedio alto</span><div class="spine">
+<div class="lvl cur"><span class="node cur"></span><details open><summary><span class="lvname">B2.1</span><span class="pill listo">Listo</span><span class="lvcount">13 de 13 puntos</span><span class="bar"><i style="width:100%"></i></span></summary><div class="pts">
+<a class="pt" href="../subjuntivo-perfecto/index.html"><span class="tt"><span class="n">076</span> El subjuntivo perfecto</span><span class="ar"><bdi dir="ltr">haya + participio: حاجة حصلت خلاص</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../subjuntivo-perfecto-usos/index.html"><span class="tt"><span class="n">077</span> El subjuntivo perfecto: cuándo se usa</span><span class="ar">ردّ فعل وشك في حاجة حصلت</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../pluscuamperfecto-subjuntivo/index.html"><span class="tt"><span class="n">078</span> El pluscuamperfecto de subjuntivo</span><span class="ar"><bdi dir="ltr">hubiera + participio: حاجة فاتت ومش ممكن تتغير</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../si-pluscuamperfecto-condicional-compuesto/index.html"><span class="tt"><span class="n">079</span> Si + pluscuamperfecto + condicional compuesto</span><span class="ar">لو كنت عرفت… كنت جيت…</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../voz-pasiva/index.html"><span class="tt"><span class="n">080</span> La voz pasiva</span><span class="ar"><bdi dir="ltr">ser + participio</bdi> و <bdi dir="ltr">se + الفعل</bdi> و <bdi dir="ltr">estar + participio</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../conectores-consecuencia/index.html"><span class="tt"><span class="n">081</span> Conectores de consecuencia y causa</span><span class="ar"><bdi dir="ltr">النتيجة والسبب: por lo tanto</bdi> و <bdi dir="ltr">ya que</bdi> و <bdi dir="ltr">debido a</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../contraste-adicion-ensayo/index.html"><span class="tt"><span class="n">082</span> Contraste y adición formales</span><span class="ar">التضاد والإضافة في النص الرسمي، وبناء المقال</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../carta-formal/index.html"><span class="tt"><span class="n">083</span> La carta formal</span><span class="ar">الترويسة والافتتاح والختام في الخطاب الرسمي</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../peticiones-formales-correo/index.html"><span class="tt"><span class="n">084</span> Peticiones formales y el correo</span><span class="ar"><bdi dir="ltr">الطلب الرسمي والإيميل: le agradecería</bdi> و <bdi dir="ltr">le ruego</bdi> و <bdi dir="ltr">adjunto</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../aunque-tres-matices/index.html"><span class="tt"><span class="n">085</span> Aunque: los tres matices</span><span class="ar"><bdi dir="ltr">أوجه aunque الثلاثة: حقيقة، افتراض، وماضٍ لا يتغير</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../por-mucho-que-concesivas/index.html"><span class="tt"><span class="n">086</span> Por mucho que y otras concesivas</span><span class="ar"><bdi dir="ltr">التنازل: por mucho que</bdi> و <bdi dir="ltr">a pesar de</bdi> و <bdi dir="ltr">si bien</bdi></span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../defender-una-postura/index.html"><span class="tt"><span class="n">087</span> Defender una postura</span><span class="ar">الدفاع عن موقف: تأكيد، شك، اعتراض، وبناء الحجة</span><span class="cnt">12 preguntas</span></a>
+<a class="pt" href="../rebatir-y-conceder/index.html"><span class="tt"><span class="n">088</span> Rebatir y conceder</span><span class="ar">الاعتراض بأدب: أعترف أولاً ثم أرد، وأرجع للموضوع</span><span class="cnt">12 preguntas</span></a>
+</div></details></div>
+<div class="lvl"><span class="node"></span><details><summary><span class="lvname">B2.2</span><span class="pill pend">sin datos</span><span class="lvcount">sin datos</span><span class="bar"><i style="width:0%"></i></span></summary><div class="pts">
+</div></details></div>
+<div class="lvl"><span class="node"></span><details><summary><span class="lvname">B2.3</span><span class="pill pend">sin datos</span><span class="lvcount">sin datos</span><span class="bar"><i style="width:0%"></i></span></summary><div class="pts">
+</div></details></div>
+</div></section>
+<p class="intro" style="margin:8px 0 0;font-size:14px">Si quieres ver los puntos de una unidad juntos, con la clase y los ejercicios seguidos, están en <a href="../u001/index.html" style="color:var(--navy);font-weight:600">la unidad 001</a>.</p>
+<div class="foot"><span>Gramática · 88 puntos de A1.1 a B2.1, uno por sesión del libro.</span><a href="../index.html">Volver a Gramática</a></div>
+</div></body></html>

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1.2 · Sesión 06 · 120 min · ¿Te apetece…? · Spanish with Mo</title>
+<style>
+:root{
+  --navy:#012547; --navy-2:#0E3A6E; --cream:#FAF7F0; --gold:#B4741C; --gold-2:#8A5A12;
+  --ink:#2C3A4A; --line:#E4DCCB; --card:#FFFFFF; --soft:#F2EDE1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 Gentium,Georgia,serif}
+h1,h2,h3,h4{color:var(--navy);margin:0 0 .4em;line-height:1.2}
+h2{font-size:clamp(22px,2.4vw,30px)}
+h3{font-size:clamp(18px,1.8vw,22px)}
+p{margin:0 0 .7em}
+a{color:var(--navy-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(1,37,71,.18)}
+.top .bar{display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);display:inline-block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps a{color:#dfe6ef;text-decoration:none;font-size:13.5px;padding:6px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.16)}
+.steps a b{color:var(--gold);margin-right:4px}
+.steps a.active,.steps a:hover{background:rgba(255,255,255,.12);color:#fff}
+.topbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 12px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:6px 10px}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;color:#fff}
+.timer .lbl{font-size:12px;color:#c9d4e2}
+.timerbar{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:2px}
+.timerbar i{display:block;height:100%;background:var(--gold);width:0%}
+.hero{padding:34px 0 8px}
+.hero .kicker{color:var(--gold-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:6px 0 6px}
+.hero .sub{color:#5B6675;max-width:62ch}
+.reto{margin:18px 0 6px;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px}
+.reto h3{color:var(--gold);margin-bottom:6px}
+.reto p{color:#e7edf4;margin:0}
+section.step{padding:30px 0 6px;border-top:1px solid var(--line);margin-top:26px}
+.stephead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.num{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+.mins{color:#6b7688;font-size:14px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.guide h4{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.guide ol{margin:0;padding-left:20px}
+.guide li{margin:.25em 0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(1,37,71,.04)}
+.card h4{margin:0 0 6px;color:var(--navy)}
+.card .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.phrase{background:var(--soft);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0}
+.phrase b{color:var(--navy)}
+.ar{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif}
+.ar b{color:var(--gold)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--gold-2)}
+details[open]>summary::before{content:"▾ "}
+details .body{padding:0 14px 12px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+.audio{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+audio{width:100%}
+.transcript{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.transcript p{margin:0 0 .55em}
+.transcript .gap{color:var(--gold-2);font-weight:700}
+.frames{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.frames figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;height:120px;object-fit:cover}
+.frames figcaption{font-size:13.5px;padding:7px 9px;color:var(--ink)}
+.vocab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.vocab .v{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vocab .v img{width:100%;height:110px;object-fit:cover;display:block}
+.vocab .v .t{padding:9px 11px}
+.vocab .v b{color:var(--navy);font-size:17px}
+.vocab .v .pron{color:#6b7688;font-size:13.5px}
+.vocab .v .ex{font-size:14.5px;margin-top:4px}
+.counter{display:inline-flex;gap:10px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--navy);font-weight:700}
+.pending{background:#FFF8EC;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;color:var(--gold-2);font-weight:700;font-size:14px}
+button.mini{font-size:12.5px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);margin-left:6px}
+body.presentar .guide{display:none}
+body.presentar .card{padding:22px 24px}
+body.presentar h2{font-size:clamp(26px,3vw,36px)}
+body.presentar .steps a{font-size:14px}
+.practice input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:170px}
+.practice .ok{color:#1f6f5c;font-weight:700}
+.practice .no{color:#9b2c2c;font-weight:700}
+footer{padding:34px 0 60px;color:#6b7688;font-size:14px;text-align:center}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .top .bar{padding:8px 12px;gap:6px}
+  .brand{font-size:15px}
+  .topbtns{gap:6px;flex:1 1 100%;order:2}
+  .timer{padding:4px 8px}
+  .timer .t{font-size:15px}
+  button,.btn{padding:6px 10px;font-size:14px}
+  .steps{order:3;width:100%;margin-left:0;gap:5px}
+  .steps a{font-size:12px;padding:5px 7px}
+  .hero{padding:22px 0 4px}
+  .card,.guide{padding:13px 14px}
+  .frames img{height:104px}
+}
+
+.pending{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff6e0;border:1px solid #f0d9a8;font-size:14px;color:#6b4e12;line-height:1.6}
+.ttsbtn{margin-top:4px;padding:9px 13px;border-radius:10px;border:1px solid #d8c9a6;background:#fff;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="dot"></span> Spanish with Mo</div>
+    <nav class="steps" id="steps">
+      <a href="index.html#s1"><b>01</b>Escucha · 15′</a>
+      <a href="index.html#s2"><b>02</b>Gramática · 30′</a>
+      <a href="index.html#s3"><b>03</b>Vídeo · 15′</a>
+      <a href="index.html#s4"><b>04</b>Vocabulario · 20′</a>
+      <a href="index.html#s5"><b>05</b>Conversación · 25′</a>
+      <a href="index.html#s6"><b>06</b>Práctica · 10′</a>
+      <a href="index.html#s7"><b>07</b>Cierre · 5′</a>
+    </nav>
+    <div class="topbtns">
+      <div class="timer"><div>
+        <div class="lbl" id="timerLabel">Clase · 120 min</div>
+        <div class="t" id="timerClock">2:00:00</div>
+        <div class="timerbar"><i id="timerFill"></i></div>
+      </div></div>
+      <button class="primary" id="btnStart">Iniciar la clase</button>
+      <button class="ghost" id="btnPresent">Presentar</button>
+      <button class="ghost" id="btnPause">Pausar</button>
+      <button class="ghost" id="btnReset">Reiniciar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">B1.2 · Sesión 06 · 120 min</p>
+    <h1>¿Te apetece…?</h1>
+    <p class="sub">Comparar, dar tu opinión y hacer o aceptar una invitación: más… que, tan… como, mejor, peor y ¿te apetece…?</p>
+  </div>
+
+  <div class="reto">
+    <h3>El reto abre la clase</h3>
+    <p>Antes de empezar: compara dos restaurantes que conozcas en una sola frase (más caro, más barato, mejor). Después escucha a Sara y Tamer elegir restaurante para el cumpleaños de Yasmin.</p>
+  </div>
+
+  <section class="step" id="s1">
+    <div class="stephead"><span class="num">01</span><h2>Escucha</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden — toca un bloque y vas a esa parte</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las seis viñetas y di qué crees que pasó.</li>
+        <li>Escucha el audio sin leer el texto.</li>
+        <li>Escucha otra vez y sigue la conversación en el paso 05.</li>
+        <li>Contesta las seis preguntas en voz alta.</li>
+      </ol>
+    </div>
+    <div class="frames"><div class="card"><p class="tag">Viñeta 1</p><p>Sara y Tamer tienen que decidir dónde cenar el cumpleaños de Yasmin.</p></div><div class="card"><p class="tag">Viñeta 2</p><p>Hay dos opciones: el restaurante italiano o el libanés.</p></div><div class="card"><p class="tag">Viñeta 3</p><p>Sara opina que el italiano es mejor: la comida es tan buena como la del libanés y el ambiente es más tranquilo.</p></div><div class="card"><p class="tag">Viñeta 4</p><p>Tamer no lo ve así: el italiano es mucho más caro, diez euros por persona de diferencia.</p></div><div class="card"><p class="tag">Viñeta 5</p><p>Sara acepta: es más caro, pero el libanés es peor para grupos.</p></div><div class="card"><p class="tag">Viñeta 6</p><p>Invitan a los demás con ¿te apetece…? y cierran la hora.</p></div></div>
+
+    <h3 style="margin-top:22px">1 · Escucha sin leer</h3><div class="audio"><span class="tag">Audio · la historia</span><audio controls preload="metadata" src="assets/audio/historia.mp3"></audio></div>
+    <p>Escucha una vez entera, sin leer. Después contesta las seis preguntas de abajo.</p>
+
+    <p class="pending">Esta sesión se escucha sin texto delante: primero el audio, después las preguntas.</p>
+    
+
+    <h3>2 · Habla: seis preguntas</h3>
+    <p>Contesta en voz alta, con frases completas. Primero hablas tú; después abres la respuesta esperada.</p>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué dos opciones hay para cenar?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>El restaurante italiano o el libanés.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>¿Qué opina Sara del italiano?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Que es mejor: la comida es tan buena como la del libanés y el ambiente es más tranquilo.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>¿En qué no está de acuerdo Tamer?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>En el precio: el italiano es mucho más caro, diez euros por persona.</p></div></details></div><div class="card"><p class="tag">Pregunta 4</p><h4>¿Qué problema tiene el libanés para grupos?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Está llenísimo y no se oye nada.</p></div></details></div><div class="card"><p class="tag">Pregunta 5</p><h4>¿Qué fórmula usan para invitar?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Te apetece…?</p></div></details></div><div class="card"><p class="tag">Pregunta 6</p><h4>¿Y tú? Compara dos restaurantes que conozcas.</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>El de la esquina es más barato que el del centro, pero la comida es tan buena como la del centro. Me parece que el de la esquina es mejor.</p></div></details></div></div>
+    <p style="margin-top:10px"><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <details><summary>بالعربي · شرح الخطوة</summary><div class="body"><p>اسمع الحكاية مرة من غير ما تقرا، وبعدين اقرا مع السماع، وبعد كده جاوب الست أسئلة بصوت عالي قبل ما تفتح الإجابة.</p></div></details>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="stephead"><span class="num">02</span><h2>Gramática</h2><span class="mins">30 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las dos parejas de frases y di qué cambia.</li>
+        <li>Mira la forma en la tabla.</li>
+        <li>Lee los tres usos con sus ejemplos.</li>
+        <li>Ahora habla tú: cuenta tu caso.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">El contraste</p>
+      <h4>Qué cambia entre las dos frases</h4>
+      <p><b>más caro que</b> el libanés (superioridad)</p><p><b>tan buena como</b> la del libanés (igualdad)</p>
+      <p><b>más de</b> veinte personas (con cifras)</p><p><b>mejor / peor</b> (nunca «más bueno»)</p>
+      <p>Para comparar: más / menos + adjetivo + que; tan + adjetivo + como (y tanto/tanta + nombre + como); con cifras, más de. El adjetivo concuerda con el nombre: más caros, tan buenas. Para la calidad: mejor, peor, el mejor / la mejor. La terminación -ísimo dice «muy»: llenísimo. Y para opinar: me parece que, creo que, para mí + indicativo; en negativo, no creo que + subjuntivo.</p>
+      <details><summary>بالعربي</summary><div class="body"><p>Para comparar: más / menos + adjetivo + que; tan + adjetivo + como (y tanto/tanta + nombre + como); con cifras, más de. El adjetivo concuerda con el nombre: más caros, tan buenas. Para la calidad: mejor, peor, el mejor / la mejor. La terminación -ísimo dice «muy»: llenísimo. Y para opinar: me parece que, creo que, para mí + indicativo; en negativo, no creo que + subjuntivo.</p></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <p class="tag">La forma</p>
+        <h4>Tabla resumen</h4>
+        <table><tr><th>Estructura</th><th>Forma</th><th>Ejemplo</th></tr><tr><td>más / menos + adj + que</td><td>superioridad e inferioridad</td><td>El italiano es más caro que el libanés.</td></tr><tr><td>tan + adj + como</td><td>igualdad</td><td>La comida es tan buena como la del libanés.</td></tr><tr><td>tanto/a + nombre + como</td><td>igualdad con nombre</td><td>Tanta gente como ayer.</td></tr><tr><td>más de + cifra</td><td>con números</td><td>Más de veinte personas.</td></tr><tr><td>mejor / peor / el mejor</td><td>calidad</td><td>El italiano es mejor.</td></tr><tr><td>-ísimo</td><td>muy</td><td>Está llenísimo.</td></tr></table>
+        <p class="pending">لسه مفيش صوت مسجل للجزء ده.</p><div class="card" style="margin-top:10px"><p class="tag">مؤقت · مش تسجيل الدرس</p><p>صوت المتصفح بيقرا النص المكتوب بس. ده بديل مؤقت لحد ما التسجيل الحقيقي يتسجل.</p><p><button type="button" class="ttsbtn" data-tts="#ttstext">🔊 اسمع صوت المتصفح (مؤقت)</button></p></div>
+      </div>
+      <div class="card">
+        <p class="tag">Los usos</p>
+        <h4>Cuándo lo usamos</h4>
+        <p><b>USO 1 · comparar</b></p><p>El metro es más rápido que el autobús.</p><p><i>más / menos + adjetivo + que, o tan + adjetivo + como.</i></p><p><b>USO 2 · dar tu opinión</b></p><p>Me parece que el italiano es más caro.</p><p><i>me parece que, creo que, para mí + indicativo.</i></p><p><b>USO 3 · invitar y aceptar</b></p><p>¿Te apetece cenar con nosotros?</p><p><i>invitar con apetece, aceptar con me encantaría, cerrar con quedamos a las…</i></p>
+        <p class="pending">لسه مفيش صوت مسجل للجزء ده.</p><div class="card" style="margin-top:10px"><p class="tag">مؤقت · مش تسجيل الدرس</p><p>صوت المتصفح بيقرا النص المكتوب بس. ده بديل مؤقت لحد ما التسجيل الحقيقي يتسجل.</p><p><button type="button" class="ttsbtn" data-tts="#ttstext">🔊 اسمع صوت المتصفح (مؤقت)</button></p></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Ahora habla tú</p>
+      <h4>Cuenta tu caso con estas estructuras</h4>
+      <details><summary>¿Cómo hablo y cómo respondo? (3 pasos)</summary><div class="body">
+        <ol><li><b>Imita:</b> usa la frase del ejemplo con tus palabras.</li><li><b>Di tu idea:</b> tu caso real, con detalles.</li><li><b>Responde y pregunta:</b> «¿Y tú?».</li></ol>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="stephead"><span class="num">03</span><h2>Vídeo</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira el clip y di de qué habla, sin leer nada.</li>
+        <li>Escucha cómo usa la estructura de la clase.</li>
+        <li>Contesta las dos preguntas del clip.</li>
+        <li>Habla un minuto imitando el uso.</li>
+      </ol>
+    </div>
+    <p>Cuatro entrevistas reales en español. Mira un clip, escucha cómo usa la estructura, y después imita su forma de hablar.</p>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Clip 1 · comparar · el ánimo</p><h4>El intestino es tu segundo cerebro: así controla tu ánimo</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Silvia Gómez, doctora</p>
+        <p><a href="https://www.youtube.com/watch?v=Wpz2-8wGQQk" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> las comparaciones con <b>más… que</b> y <b>tan… como</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 2 · la opinión · la racionalidad</p><h4>Racionalidad: qué es y cómo promoverla</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Steven Pinker, psicólogo y escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=sQJqIZrbxck" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> dar la opinión con <b>me parece que</b> y <b>para mí</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 3 · estar de acuerdo · el autismo</p><h4>Realidad, mitos y retos del autismo</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Melisa Tuya y Diana Bohórquez</p>
+        <p><a href="https://www.youtube.com/watch?v=0JcUmM63rPI" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> aceptar y matizar: <b>tienes razón</b>, <b>no lo veo así</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 4 · invitar · el amor</p><h4>¿Por qué nos equivocamos tanto en el amor?</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Walter Riso, doctor en Psicología y escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=u4duNKPm9cM" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> invitar con <b>¿te apetece…?</b> y responder con <b>me encantaría</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div></div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="stephead"><span class="num">04</span><h2>Vocabulario y lectura</h2><span class="mins">20 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las nueve palabras y su frase.</li>
+        <li>Lee el texto en voz alta.</li>
+        <li>Contesta las dos preguntas.</li>
+        <li>Repasa el banco de palabras del final.</li>
+      </ol>
+    </div>
+    <div class="vocab"><div class="v"><div class="t"><b>la opinión</b> <span class="pron">la o-pi-NIÓN</span><div class="ex">En mi opinión, este restaurante es el mejor.</div><details><summary>بالعربي</summary><div class="body"><p>في رأيي، المطعم ده هو الأحسن.</p></div></details></div></div><div class="v"><div class="t"><b>opinar</b> <span class="pron">o-pi-NAR</span><div class="ex">¿Qué opinas del restaurante libanés?</div><details><summary>بالعربي</summary><div class="body"><p>إيه رأيك في المطعم اللبناني؟</p></div></details></div></div><div class="v"><div class="t"><b>parecer</b> <span class="pron">pa-re-SER</span><div class="ex">Me parece muy caro para una cena normal.</div><details><summary>بالعربي</summary><div class="body"><p>شايفه غالي جداً لعشا عادي.</p></div></details></div></div><div class="v"><div class="t"><b>estar de acuerdo</b> <span class="pron">es-TAR de a-KUER-do</span><div class="ex">Estoy de acuerdo contigo en lo del precio.</div><details><summary>بالعربي</summary><div class="body"><p>موافقك في حكاية السعر.</p></div></details></div></div><div class="v"><div class="t"><b>tener razón</b> <span class="pron">te-NER ra-SÓN</span><div class="ex">Tienes razón, el libanés está demasiado lejos.</div><details><summary>بالعربي</summary><div class="body"><p>معاك حق، اللبناني بعيد أوي.</p></div></details></div></div><div class="v"><div class="t"><b>comparar</b> <span class="pron">kom-pa-RAR</span><div class="ex">Compara los dos menús antes de elegir.</div><details><summary>بالعربي</summary><div class="body"><p>قارن المنيوهين قبل ما تختار.</p></div></details></div></div><div class="v"><div class="t"><b>mejor</b> <span class="pron">me-JOR</span><div class="ex">Este plato es mejor que el otro.</div><details><summary>بالعربي</summary><div class="body"><p>الطبق ده أحسن من التاني.</p></div></details></div></div><div class="v"><div class="t"><b>peor</b> <span class="pron">pe-OR</span><div class="ex">El servicio es peor que antes.</div><details><summary>بالعربي</summary><div class="body"><p>الخدمة أسوأ من زمان.</p></div></details></div></div><div class="v"><div class="t"><b>igual</b> <span class="pron">i-GUAL</span><div class="ex">El italiano es igual de lejos que el libanés.</div><details><summary>بالعربي</summary><div class="body"><p>الإيطالي بعيد زي اللبناني بالظبط.</p></div></details></div></div></div>
+    <h3 style="margin-top:22px">Leo: «¿Dónde cenamos?»</h3>
+    <div class="card">
+      <p>El sábado es el cumpleaños de Yasmin y hay dos opciones: el restaurante italiano o el libanés. Para Sara, el italiano es mejor: la comida es tan buena como la del libanés, pero el ambiente es más tranquilo. Tamer no lo ve así: me parece que el italiano es mucho más caro, hay una diferencia de diez euros por persona. Sara acepta que es más caro, pero el libanés es peor para grupos: siempre está llenísimo y no se oye nada. El italiano es igual de lejos que el libanés, así que la distancia no importa.</p>
+      <details><summary>Glosario del texto</summary><div class="body"><table><tr><th>Palabra</th><th>Significado</th></tr><tr><td>la opinión</td><td>الرأي</td></tr><tr><td>estar de acuerdo</td><td>موافق</td></tr><tr><td>me parece que</td><td>شايف إن</td></tr></table></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Cuál es correcta?</h4><p>A) El metro es más rápido que el autobús.<br>B) El metro es más rápido de el autobús.<br>C) El metro es tan rápido que el autobús.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>A. Superioridad con adjetivo: más + adjetivo + que.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>Con cifras decimos…</h4><p>A) más que veinte personas<br>B) más de veinte personas<br>C) tan veinte personas</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. Con números: más de veinte personas.</p></div></details></div></div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Banco de palabras · 9</p>
+      <h4>Las palabras clave de la sesión</h4>
+      <div class="grid g3" style="margin-top:8px"><div class="phrase"><b>la opinión</b><br>En mi opinión, este restaurante es el mejor.</div><div class="phrase"><b>opinar</b><br>¿Qué opinas del restaurante libanés?</div><div class="phrase"><b>parecer</b><br>Me parece muy caro para una cena normal.</div><div class="phrase"><b>estar de acuerdo</b><br>Estoy de acuerdo contigo en lo del precio.</div><div class="phrase"><b>tener razón</b><br>Tienes razón, el libanés está demasiado lejos.</div><div class="phrase"><b>comparar</b><br>Compara los dos menús antes de elegir.</div><div class="phrase"><b>mejor</b><br>Este plato es mejor que el otro.</div><div class="phrase"><b>peor</b><br>El servicio es peor que antes.</div><div class="phrase"><b>igual</b><br>El italiano es igual de lejos que el libanés.</div></div>
+    </div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="stephead"><span class="num">05</span><h2>Conversación</h2><span class="mins">25 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> lee el diálogo con un compañero.</li>
+        <li>Cambiad los papeles.</li>
+        <li>Cuenta tu caso dos minutos.</li>
+        <li>Escucha a tu compañero y pregúntale.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">Diálogo modelo</p>
+      <h4>Hablamos</h4>
+      <p><b>Sara:</b> Tamer, el sábado es el cumpleaños de Yasmin. ¿Dónde cenamos?</p><p><b>Tamer:</b> Hay dos opciones: el restaurante italiano o el libanés. ¿Qué opinas?</p><p><b>Sara:</b> Para mí, el italiano es mejor. La comida es tan buena como la del libanés, pero el ambiente es más tranquilo.</p><p><b>Tamer:</b> No lo veo así. Me parece que el italiano es mucho más caro. Hay una diferencia de diez euros por persona.</p><p><b>Sara:</b> Tienes razón, es más caro. Pero el libanés es peor para grupos: siempre está llenísimo y no se oye nada.</p><p><b>Tamer:</b> Es verdad. Y el italiano es igual de lejos que el libanés, entonces la distancia no importa.</p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><p class="tag">Rol A</p><h4>Pregunta</h4><p>Pregunta a tu compañero por su caso: qué hacía antes / qué meta tiene, y por qué. Reacciona a lo que te cuenta.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Y antes qué hacías? ¿Desde cuándo? ¿Y qué harás si sale bien?</p></div></details></div>
+      <div class="card"><p class="tag">Rol B</p><h4>Cuenta</h4><p>Cuenta tu caso con las estructuras de la clase: tres ejemplos mínimo, con detalles reales.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Comparar, dar tu opinión y hacer o aceptar una invitación: más… que, tan… como, mejor, peor y ¿te apetece…?</p></div></details></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Habla dos minutos</p>
+      <h4>Tu turno</h4>
+      <p>Prepara una tarea oral de dos minutos: compara dos restaurantes o dos ciudades, da tu opinión con me parece que y para mí, e invita a alguien con ¿te apetece…? cerrando con quedamos a las…</p>
+      <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    </div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="stephead"><span class="num">06</span><h2>Práctica</h2><span class="mins">10 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> completa las cuatro frases.</li>
+        <li>Escucha los tres dictados y escribe la frase.</li>
+        <li>Mira la pizarra de errores al final.</li>
+      </ol>
+    </div>
+    <div class="card practice">
+      <p class="tag">1 · Completa</p>
+      <h4>Las estructuras de la clase</h4>
+      <p>1. El metro es <input type="text" data-a="más"> rápido que el autobús.</p><p>2. Mi casa es tan grande <input type="text" data-a="como"> la tuya.</p><p>3. Hay <input type="text" data-a="más"> de veinte personas en la fiesta.</p><p>4. El tráfico hoy está <input type="text" data-a="peor"> que ayer.</p><p>5. La sopa está <input type="text" data-a="riquísima">: ¡qué rica!</p><p>6. ¿Te apetece <input type="text" data-a="cenar"> con nosotros el sábado?</p>
+      <button class="primary" id="btnCheck">Comprobar</button>
+      <p id="checkOut" style="margin-top:10px"></p>
+      <details><summary>Ver respuesta esperada</summary><div class="body"><p><b>más</b> · <b>como</b> · <b>más</b> · <b>peor</b> · <b>riquísima</b> · <b>cenar</b></p></div></details>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">2 · Dictados</p>
+      <h4>Escucha y escribe</h4>
+      <div class="card"><p class="tag">Dictado 1</p><div class="audio"><audio controls preload="metadata" src="assets/audio/dictados/dictado-1.mp3"></audio></div><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Para mí, el restaurante italiano es mejor porque el ambiente es más tranquilo.</p><p dir="rtl" lang="ar">بالنسبالي المطعم الإيطالي أحسن لأن الجو أهدى.</p></div></details></div><div class="card"><p class="tag">Dictado 2</p><div class="audio"><audio controls preload="metadata" src="assets/audio/dictados/dictado-2.mp3"></audio></div><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Me parece que es más caro, pero la comida es tan buena como la del libanés.</p><p dir="rtl" lang="ar">شايف إنه أغلى، بس الأكل زي اللبناني بالظبط.</p></div></details></div><div class="card"><p class="tag">Dictado 3</p><div class="audio"><audio controls preload="metadata" src="assets/audio/dictados/dictado-3.mp3"></audio></div><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>¿Te apetece cenar con nosotros? Quedamos a las nueve y media en el italiano.</p><p dir="rtl" lang="ar">تحب تتعشى معانا؟ معادنا تسعة ونص في الإيطالي.</p></div></details></div>
+    </div>
+    <details style="margin-top:14px"><summary>Pizarra de errores</summary><div class="body">
+      <table><tr><th>Error</th><th>Corrección</th><th>Por qué</th></tr>
+      <tr><td>Antes vivo en un pueblo</td><td>Antes vivía en un pueblo</td><td>lo de antes va en imperfecto</td></tr>
+      <tr><td>Ya no fumo todavía</td><td>Ya no fumo / Todavía fumo</td><td>son opuestos: elige uno</td></tr>
+      <tr><td>Si ahorro, compro el billete</td><td>Si ahorro, compraré el billete</td><td>con si + presente, el resultado va en futuro</td></tr></table>
+    </div></details>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="stephead"><span class="num">07</span><h2>Cierre</h2><span class="mins">5 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> di la idea más útil de la clase.</li>
+        <li>Resume en dos frases lo que has aprendido.</li>
+        <li>Mira la tarea y el reto de la próxima sesión.</li>
+      </ol>
+    </div>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué tres cosas te llevas de la sesión?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Me llevo las comparaciones (más… que, tan… como, mejor, peor), la opinión con me parece que y para mí, y la invitación con ¿te apetece…?</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>Compara dos cosas que tengas en casa y da tu opinión.</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Mi móvil es más viejo que el tuyo, pero la cámara es tan buena como la del tuyo. Para mí, el mío es mejor.</p></div></details></div></div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Tarea y próxima sesión</p>
+      <h4>Para la próxima clase</h4>
+      <p>Prepara una tarea oral de dos minutos: compara dos restaurantes o dos ciudades, da tu opinión con me parece que y para mí, e invita a alguien con ¿te apetece…? cerrando con quedamos a las…</p>
+      <p><b>Sesión 7 · Todo junto — la última unidad del libro; el cierre del nivel viene después.</b></p>
+      <p><b>¿Cómo lo dirías…?</b> «إزاي تقول: نفسك تتعشى معانا السبت؟»</p>
+      <details><summary>Convertirlo a español</summary><div class="body"><p>¿Te apetece cenar con nosotros el sábado?</p></div></details>
+    </div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+  </section>
+</main>
+<footer>© 2026 Spanish with Mo · B1.2 · Sesión 06 · 120 min</footer>
+<script>
+(function(){
+  var SPLIT=[15,30,15,20,25,10,5], TOTAL=SPLIT.reduce(function(a,b){return a+b;},0);
+  var sec=0, left=SPLIT[0]*60, running=false, tick=null;
+  var clock=document.getElementById('timerClock'), label=document.getElementById('timerLabel');
+  var fill=document.getElementById('timerFill');
+  function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
+    return (h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+  function render(){
+    clock.textContent=fmt(left);
+    var rest=left; for(var k=sec+1;k<SPLIT.length;k++){rest+=SPLIT[k]*60;}
+    label.textContent='Paso '+String(sec+1).padStart(2,'0')+' · '+SPLIT[sec]+' min · quedan '+Math.ceil(rest/60)+' min de clase';
+    var total=SPLIT[sec]*60;
+    fill.style.width=Math.min(100,Math.max(0,(1-left/total)*100))+'%';
+    if(left<=0){clock.style.color='#ffd79a';}
+  }
+  function step(){ if(!running)return; left--; if(left===0){document.body.dataset.alerta='1';}
+    if(left<0){left=0;running=false;clearInterval(tick);} render(); }
+  document.getElementById('btnStart').onclick=function(){ if(!running){running=true;clearInterval(tick);tick=setInterval(step,1000);} };
+  document.getElementById('btnPause').onclick=function(){ running=false;clearInterval(tick); };
+  document.getElementById('btnReset').onclick=function(){ running=false;clearInterval(tick); left=SPLIT[sec]*60; render(); };
+  document.querySelectorAll('#steps a').forEach(function(a,i){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('#steps a').forEach(function(b){b.classList.remove('active');});
+      a.classList.add('active'); sec=i; left=SPLIT[i]*60; render();
+    });
+  });
+  render();
+  // contadores de habla y preguntas
+  var counts={talk:0,ask:0};
+  document.querySelectorAll('[data-inc]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.inc; counts[k]=(counts[k]||0)+1;
+      document.querySelectorAll('[data-count="'+k+'"]').forEach(function(e){e.textContent=counts[k];});
+    });
+  });
+  // modo Presentar
+  var pres=document.getElementById('btnPresent');
+  if(pres){pres.addEventListener('click',function(){
+    document.body.classList.toggle('presentar');
+    pres.textContent=document.body.classList.contains('presentar')?'Salir de Presentar':'Presentar';
+  });}
+  // práctica: comprobar
+  var btn=document.getElementById('btnCheck');
+  if(btn){btn.onclick=function(){
+    var ok=0,tot=0;
+    document.querySelectorAll('.practice input[type=text]').forEach(function(inp){
+      tot++;
+      var v=(inp.value||'').trim().toLowerCase().replace(/\s+/g,' ');
+      var good=(inp.dataset.a||'').toLowerCase();
+      var right = v===good;
+      inp.style.borderColor = right? '#1f6f5c':'#9b2c2c';
+      if(right) ok++;
+    });
+    document.getElementById('checkOut').innerHTML='<span class="'+(ok===tot?'ok':'no')+'">'+ok+' / '+tot+' correctas</span>';
+  };}
+})();
+</script>
+<div id="ttstext" hidden>El sábado es el cumpleaños de Yasmin. Hay dos opciones: el restaurante italiano o el libanés. Para mí, el italiano es mejor. La comida es tan buena como la del libanés, pero el ambiente es más tranquilo. Me parece que el italiano es mucho más caro. Hay una diferencia de diez euros por persona. El libanés es peor para grupos: siempre está llenísimo y no se oye nada. ¿Te apetece cenar con nosotros el sábado? Quedamos a las ocho.</div>
+<script>
+document.querySelectorAll('.ttsbtn').forEach(function(b){
+  b.addEventListener('click', function(){
+    var el = document.querySelector(b.getAttribute('data-tts'));
+    if(!el || !window.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(el.textContent);
+    u.lang = 'es-ES'; u.rate = 0.95;
+    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1165 @@
+<!DOCTYPE html><html lang="es" translate="no"><head><meta name="google" content="notranslate"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2.1 · Sesión 1 · ¿Qué estás haciendo? · Spanish with Mo</title>
+<style>:root{--paper:#F8F6EF;--card:#fff;--ink:#241A12;--body:#3B2219;--muted:#6B5A4E;--line:#E8DFCD;
+--navy:#0E3A6E;--petrol:#0E3A6E;--soft:#E9EEF6;--ok:#2F6E52;--okbg:#E7F1EC;--bad:#A3241C;--badbg:#FBEAE7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--body);
+font:16px/24px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 72px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.mm{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;
+font-family:Fraunces,Georgia,serif;font-size:18px}
+.bt b{display:block;font-size:14px;line-height:1.2}
+.bt span{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav a{font-size:13px;color:var(--navy);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:#fff}
+.crumb{font-size:12.5px;color:var(--muted);margin:18px 0 6px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:34px;line-height:1.06;margin:0 0 6px;color:var(--ink)}
+h1 em{font-style:italic}
+.h1ar{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:17px;line-height:1.9;color:var(--muted);
+direction:ltr;text-align:left;margin:0 0 20px}
+.spine{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
+background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:0 0 8px}
+.spine a{text-decoration:none;color:var(--muted);padding:4px 2px 7px;border-bottom:2px solid transparent;display:block}
+.spine .n{display:block;font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+.spine .l{display:block;font-size:12.5px;line-height:1.2;color:var(--body)}
+.spine a[aria-current="step"]{color:var(--navy);border-bottom-color:transparent}
+.spine a[aria-current="step"] .l{color:var(--navy);font-weight:600;display:inline-block;border-bottom:2px solid var(--navy);padding-bottom:2px}
+.step{padding:34px 0 10px;border-top:1px solid var(--line);scroll-margin-top:76px}
+#s1{border-top:0}
+.snum{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.sh{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:24px;line-height:1.25;margin:0 0 6px;color:var(--ink)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.block h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;line-height:1.25;margin:2px 0 6px;color:var(--ink)}
+.kick2{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.chip{display:inline-block;font-size:11px;color:var(--navy);background:var(--soft);border-radius:999px;padding:2px 9px;margin:2px 0 8px}
+.es{font-size:16px;line-height:24px;color:var(--body);margin:6px 0 0}
+.ar{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;line-height:1.95;color:var(--muted);
+direction:ltr;text-align:left;margin:4px 0 0}
+.clip{display:flex;gap:14px;align-items:center;background:#1E2429;border-radius:12px;padding:16px;margin:0 0 14px;color:#fff}
+.clipbox{flex:0 0 auto;width:96px;height:72px;border-radius:9px;background:#2B333A;display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:6px}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;
+font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.play:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ptime{font-size:11.5px;color:#C9CFD4;margin:8px 0 0}
+.pbar{height:3px;background:#3A424A;border-radius:2px;margin:6px 0 0;overflow:hidden}
+.pbar span{display:block;height:100%;width:0;background:#fff;transition:width .2s}
+.cliptag{font-size:9px;letter-spacing:.1em;color:#C9CFD4}
+.cl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#C9CFD4;margin:0 0 6px}
+.cliptxt{flex:1 1 auto;min-width:0}
+.cliptxt .es{color:#F2EEE6;margin:0}
+.cliptxt .ar{color:#B9C0C6}
+.note{font-size:12.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px;margin:0 0 16px}
+.tl{border-top:1px dashed var(--line);padding:10px 0 0;margin:0 0 10px;cursor:pointer;border-radius:6px}
+.tl.on{background:var(--soft);box-shadow:0 0 0 6px var(--soft)}
+.tl:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.tl:first-child{border-top:0;padding-top:0}
+.who{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#B4741C;margin:0 0 2px}
+.tl:nth-child(even) .who{color:var(--navy)}
+.disc{border-top:1px solid var(--line);padding:14px 0 0;margin:14px 0 0}
+.disc:first-child{border-top:0;padding-top:0;margin-top:0}
+.disc .q{font-family:Fraunces,Georgia,serif;font-size:17px;color:var(--ink);margin:0}
+.tag2{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:8px 0 2px}
+.frow{display:grid;grid-template-columns:6.5rem 5rem 1fr;gap:6px 10px;align-items:baseline;
+border-top:1px solid var(--line);padding:8px 0}
+.frow:first-of-type{border-top:0}
+.frow .pn{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.frow .fv{font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--navy)}
+.frow .fe{font-size:14px;color:var(--muted)}
+.frow .fa{grid-column:1/-1;margin:0;font-size:14px}
+.sub{border-top:1px solid var(--line);margin:18px 0 0;padding:14px 0 0}
+.rule{border-top:1px solid var(--line);margin:12px 0 0;padding:12px 0 0}
+.rule:first-of-type{border-top:0;padding-top:0}
+.rule2{font-size:14px;color:var(--muted);margin:8px 0 0}
+.ex{font-size:15px;color:var(--ink);margin:6px 0 0}
+.pair{margin:4px 0 0;font-size:15px;color:var(--ink)}
+.tag3{display:inline-block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#B4741C;width:44px}
+.why{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.bad{color:var(--bad);text-decoration:line-through;margin:0;font-size:15px}
+.good{color:var(--ok);font-weight:600;margin:2px 0 0;font-size:15px}
+.cl-line{font-size:15.5px;margin:6px 0 0;color:var(--ink)}
+.nextp{border-top:1px solid var(--line);margin:18px 0 0;padding:14px 0 0}
+.np{font-size:16px;margin:0 0 2px}
+.foot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin:40px 0 0}
+/* question component */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.qhead{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.qhead .dot{width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.qnum{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.35;color:var(--ink);margin:10px 0 2px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+border-radius:10px;padding:11px 12px;margin:8px 0;font:inherit;color:var(--body);cursor:pointer}
+.opt:hover{border-color:#CFC6B2}
+.opt:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.opt .lt{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+font-size:11.5px;color:var(--muted)}
+.opt .ol{display:block}
+.opt .ot{display:block;font-size:15.5px}
+.opt .ar2{display:block;font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:13.5px;line-height:1.85;
+color:var(--muted);direction:rtl;text-align:right;margin-top:2px}
+.opt[data-state="sel"]{border-color:var(--navy);background:var(--soft)}
+.opt[data-state="ok"]{border-color:var(--ok);background:var(--okbg)}
+.opt[data-state="ok"] .lt{border-color:var(--ok);color:var(--ok)}
+.opt[data-state="no"]{border-color:var(--bad);background:var(--badbg)}
+.opt[data-state="no"] .lt{border-color:var(--bad);color:var(--bad)}
+.inrow{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.gap{flex:1 1 200px;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit}
+.gap[data-state="ok"]{border-color:var(--ok);background:var(--okbg)}
+.gap[data-state="no"]{border-color:var(--bad);background:var(--badbg)}
+.check{margin:10px 0 0}
+.check:disabled{opacity:.45;cursor:default}
+.check,.next{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);
+color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.fb{margin:12px 0 0;padding:12px;border-radius:10px;font-size:14.5px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.no{background:var(--badbg);border:1px solid var(--bad)}
+.fb .fbt{font-weight:700;margin-right:4px}
+.fb .ar2{display:block;font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:13.5px;line-height:1.85;
+color:var(--muted);direction:rtl;text-align:right;margin-top:4px}
+.next{margin:12px 0 0}
+.qdone .qhead2{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.qsum{font-size:15px;color:var(--muted);margin:6px 0 0}
+@media (max-width:560px){
+  .clip{flex-direction:column;align-items:stretch;gap:10px}
+  .clipbox{width:auto;height:auto;flex-direction:row;justify-content:flex-start;gap:10px;background:transparent;padding:0}
+  .spine{grid-template-columns:repeat(3,1fr);row-gap:6px}
+  .wrap{padding:0 16px 64px}
+  h1{font-size:28px}
+  .frow{grid-template-columns:5.6rem 4.4rem 1fr}
+}
+
+.pt{border-top:1px solid var(--line);padding:14px 0 0;margin:14px 0 0}
+.pt:first-child{border-top:0;padding-top:0;margin-top:0}
+.ptag{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+.pline{font-size:16px;line-height:1.5;color:var(--ink);margin:0 0 4px}
+.pex{font-size:14.5px;color:var(--muted);margin:2px 0 0}
+.rev{appearance:none;font:inherit;font-size:11.5px;color:var(--muted);background:#FDFCF8;border:1px solid var(--line);
+border-radius:999px;min-height:44px;padding:2px 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:10px 0 0}
+.rev .rl{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;line-height:1}
+.rev .chev{font-size:9px;color:var(--muted);transition:transform .15s}
+.rev[aria-expanded="true"]{color:var(--navy);border-color:var(--navy)}
+.rev[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.rev:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.arwrap{margin:8px 0 0}
+.arwrap .ar2{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;line-height:1.95;color:var(--muted);
+direction:rtl;text-align:right;margin:0 0 4px}
+.chipwrap{margin:10px 0 0}
+.vwrap{margin:14px 0 0;border-radius:12px;overflow:hidden;background:#111}
+.vplay{display:block;position:relative;width:100%;border:0;padding:0;background:#111;cursor:pointer}
+.vplay img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.88}
+.vbtn{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.vframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+
+.pform{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.2;color:var(--navy);margin:0 0 2px}
+
+.vcards{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 0;max-width:100%}
+@media (min-width:900px){.vcards{grid-template-columns:1fr 1fr;align-items:start}}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+@media (min-width:900px){.vcard.vid{min-height:170px}}
+.vctr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.vcard .var{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:17px;line-height:1.9;color:var(--ink);margin:0;text-align:right}
+.rvl{appearance:none;font:inherit;font-size:12px;color:var(--navy);background:#FDFCF8;border:1px solid var(--line);
+border-radius:999px;min-height:40px;padding:4px 12px;cursor:pointer}
+.rvl:focus-visible,.say:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.rvd{margin:0}
+.vex{font-size:15.5px;line-height:1.5;color:var(--ink);margin:0 0 4px}
+.vex mark{background:#FBF0CF;color:inherit;padding:0 2px;border-radius:3px}
+.ves{font-size:13.5px;color:var(--muted);margin:0}
+.say{appearance:none;font:inherit;font-size:12px;color:var(--petrol);background:#fff;border:1px solid var(--petrol);
+border-radius:999px;min-height:40px;padding:4px 12px;cursor:pointer;margin:0}
+.vpl{display:block;width:100%;height:auto;border-radius:12px;margin:14px 0 0;background:#000}
+
+.say.on{background:var(--petrol);color:#fff}
+
+.gintro{font-size:15px;color:var(--muted);margin:6px 0 12px;line-height:1.6}
+.gunit{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;margin:0 0 12px}
+.gunit.locked{display:none}
+.guname{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;margin:2px 0 8px}
+.glock{display:none;font-size:13px;color:var(--muted)}
+.gunit .ghost{margin-top:12px}
+
+/* --- condicional --- */
+.aud{width:100%;max-width:520px;margin:10px 0 4px;display:block}
+.fbox{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;margin:0 0 16px}
+.ftab{border-collapse:collapse;margin:8px 0 10px;font-size:15px}
+.ftab td{border-bottom:1px solid var(--line);padding:4px 18px 4px 0}
+.bhead{font-size:12px;letter-spacing:.14em;color:var(--petrol);margin:22px 0 8px;font-weight:600}
+.gsrc{font-size:12px;color:var(--muted);margin:8px 0 0}
+.vgrid{display:grid;grid-template-columns:1fr;gap:14px;margin:12px 0 0}
+@media (min-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
+.vframe{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vtitle{font-weight:600;margin:8px 0 2px}
+.vnote{color:var(--muted);font-size:14px;margin:0}
+.inrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.inrow .gap{flex:1 1 180px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit}
+.fb2{margin:10px 0 0;font-size:15px}
+.fb2.ok{color:#0a6b3d}
+.fb2.no{color:#8a2b1d}
+.rvl2{appearance:none;font:inherit;font-size:13px;color:var(--petrol);background:#fff;border:1px solid var(--petrol);border-radius:999px;min-height:40px;padding:4px 14px;cursor:pointer;margin:8px 0 0}
+.dct{font-weight:600}
+
+.vdef{font-size:13px;color:var(--muted);margin:2px 0 0}
+.say.on{background:var(--petrol);color:#fff}
+
+
+.vcex{font-size:14.5px;line-height:1.55;color:var(--body);margin:8px 0 0}
+.vcol{font-size:12.5px;line-height:1.4;color:var(--muted);margin:4px 0 0;font-style:italic}
+.pair{border-top:1px solid var(--line);padding:10px 0 4px}
+.pair:first-of-type{border-top:0;padding-top:2px}
+.pair .pline{margin:2px 0 0}
+.spine a{cursor:pointer}
+.spine a:hover .l{color:var(--navy)}
+.spine a:hover{border-bottom-color:var(--line)}
+@media (max-width:640px){.spine a{min-height:42px;padding:6px 2px 8px}}
+
+.step{scroll-margin-top:96px}
+
+.audrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 2px}
+.audrow .aud{flex:1 1 320px}
+.adur{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.adur{display:none}}
+
+/* one step at a time */
+.step{display:none}
+.step.active{display:block}
+.stepnav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:28px 0 0;flex-wrap:wrap}
+.stepnav button{appearance:none;font:inherit;font-size:14px;min-height:46px;padding:0 18px;border-radius:999px;
+  border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.stepnav button.nx{background:var(--navy);color:#fff}
+.stepnav button:disabled{opacity:.35;cursor:default}
+.qdots{display:flex;gap:6px;margin:2px 0 10px}
+.qdot{width:9px;height:9px;border-radius:50%;background:#D8DFEA;display:inline-block}
+.qdot.done{background:#9FB2CC}
+.qdot.cur{background:var(--navy);transform:scale(1.25)}
+
+.rvl2.wide{display:block;width:100%;min-height:46px;margin:6px 0 0;font-size:14px}
+#storybox{margin:10px 0 0}
+
+.vq{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.vqq{font-size:15px;line-height:1.45;color:var(--ink);margin:2px 0 8px}
+.vo{display:block;width:100%;text-align:left;appearance:none;font:inherit;font-size:14px;line-height:1.4;
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 6px;cursor:pointer}
+.vo[data-state="ok"]{border-color:#2F6E52;background:#E7F1EC}
+.vo[data-state="no"]{border-color:#A3241C;background:#FBEAE7}
+.vfb{font-size:13.5px;line-height:1.5;color:var(--body);margin:6px 0 0}
+
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vfacade{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+.vfacade img{width:100%;height:100%;object-fit:cover;display:block}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:46px;
+  background:rgba(14,58,110,.92);border-radius:12px}
+.vfacade .vplay:after{content:"";position:absolute;left:26px;top:13px;border-style:solid;border-width:10px 0 10px 17px;
+  border-color:transparent transparent transparent #fff}
+.vplayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---- deck pager (one thing on screen at a time) ---- */
+.deck>.pane[hidden]{display:none!important}
+.deckbar{display:flex;align-items:center;gap:10px;justify-content:space-between;
+  margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.dcnt{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dprev,.dnext{appearance:none;font:inherit;font-size:12.5px;color:#fff;background:var(--navy);
+  border:1px solid var(--navy);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.dprev{background:#fff;color:var(--navy)}
+.dprev:disabled,.dnext:disabled{opacity:.35;cursor:default}
+.vcards,.vgrid{display:block}
+.vhead{font-size:22px;line-height:1.25;font-weight:600;color:var(--ink);margin:12px 0 0}
+.vpron{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.vcard.vprod .var{font-size:19px;line-height:2}
+.vopen{display:inline-block;margin:8px 0 0;font-size:12.5px;color:var(--navy)}
+@media (max-width:520px){.dprev,.dnext{padding:6px 11px;font-size:12px}.dcnt{font-size:10.5px}}
+/* video pane: picture left, question right, so one clip fits one screen */
+@media (min-width:900px){
+  .deck .vcard.vid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);column-gap:22px;align-items:start}
+  .deck .vcard.vid .vframe{grid-column:1;grid-row:1 / span 4;margin:0}
+  .deck .vcard.vid .vtitle,.deck .vcard.vid .vnote,.deck .vcard.vid .vq,.deck .vcard.vid .vopen{grid-column:2}
+}
+.vcard.vprod{min-height:230px;padding:20px}
+.vcard.vprod .var{font-size:21px}
+/* compact step header + two-column uso pane */
+.step h2{font-size:23px;line-height:1.25}
+.deck .pane .ptag{margin-top:0}
+@media (min-width:900px){
+  .pane[data-gkey]{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:26px;align-items:start}
+  .gright .gqtag{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:0 0 8px}
+  .gright .qcard{margin:0}
+}
+/* final trim: keep the point of every pane above the fold */
+.step h2{margin:0 0 6px}
+.step .block>.lead{font-size:15px;line-height:1.45;margin:4px 0 10px}
+.step .block>.chipwrap{margin:6px 0 10px}
+/* tighter question controls so a whole pane fits one screen */
+.opt,.vo{padding:9px 12px;font-size:13.5px}
+.qcard{padding:14px 16px}
+.qdots{margin:4px 0 8px}
+.vtitle{font-size:15.5px}
+.vnote{font-size:13px}
+.vqq{font-size:14.5px}
+.nextp .np{margin:4px 0 8px}
+/* card sizes to its sentence; the video columns size to each other */
+.vcard.vprod{min-height:0;padding:16px}
+@media (min-width:900px){
+  .deck .vcard.vid{align-items:stretch}
+  .deck .vcard.vid .vframe{aspect-ratio:auto;height:100%;min-height:210px}
+}
+/* the listen button keeps its pill even where a page resets buttons */
+.vcard .vctr .say{border:1px solid var(--petrol);color:var(--petrol);background:#fff;border-radius:999px;
+  padding:4px 12px;min-height:40px;font-size:12px;appearance:none;cursor:pointer}
+.vcard .vctr .say.on{background:var(--petrol);color:#fff}
+/* a closed card hugs its sentence and its buttons, on every page */
+.vcard:not(.vid){min-height:0}
+.deck .vcard{gap:6px;padding:14px}
+/* NOTHING inside a step is hidden behind a next button: the six-step bar is the only pager */
+.deck>.pane{display:block!important}
+.deckbar{display:none!important}
+/* the vocabulary flip is the one pager he asked for: its bar stays, at the top of the deck */
+.deck.flip>.deckbar{display:flex!important;position:sticky;top:52px;z-index:5;background:var(--cream,#faf6ef);padding:6px 0;margin:0 0 6px}
+.vcards{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:900px){.vcards{grid-template-columns:1fr 1fr;align-items:start}}
+.vcards>.pane:not(.vcard){grid-column:1/-1}
+.vgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:900px){.vgrid{grid-template-columns:1fr 1fr;align-items:start}}
+@media (min-width:900px){
+  .deck .vcard.vid{display:flex;flex-direction:column;min-height:0}
+  .deck .vcard.vid .vframe{aspect-ratio:16/9;height:auto;min-height:0;grid-row:auto}
+}
+.qlist{margin:10px 0 0}
+.qlist .qcard{margin:0 0 12px}
+.qtally,.gtally{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px}
+.gright .qcard{margin:0 0 12px}
+.gright .qcard:last-child{margin-bottom:0}
+/* the vocabulary flip is the only pager inside a step */
+.deck:not(.flip)>.pane{display:block!important}
+.deck.flip{display:block}
+.deck.flip>.pane[hidden]{display:none!important}
+/* a uso is one block: heading, explanation, examples and its three questions inside it */
+.pane[data-gkey]{display:block!important;border:1px solid var(--line);border-radius:14px;padding:16px;
+  margin:0 0 18px;background:#fff}
+.pane[data-gkey] .gleft{margin:0 0 14px}
+.pane[data-gkey] .gright .gqtag{margin:0 0 8px}
+@media (max-width:600px){.pane[data-gkey]{padding:12px;margin-bottom:14px}}
+
+.vsrc{font-size:11px;color:var(--muted);margin:2px 0 0}
+
+/* the clip and its player always sit inside the card, at every width */
+.vframe{position:relative;width:100%;aspect-ratio:16/9;height:auto;min-height:0;background:#000;border-radius:10px;overflow:hidden}
+.vframe iframe.vplayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vframe .vfacade img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* the picture on a vocabulary card: inside the card, same 16:9 box everywhere */
+.vcard .vimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 10px}
+
+/* the locked block shape, used by the form block at the top of the grammar step */
+.gblock{display:block!important;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px;background:#fff}
+.gblock .guname{font-size:17px;line-height:1.3;font-weight:600;color:var(--ink);margin:2px 0 8px}
+.irr{margin:7px 0;font-size:15px;line-height:1.5}
+.irstem{display:inline-block;min-width:104px;font-weight:600;color:var(--navy)}
+.irr mark{background:#ffe9a8;color:inherit;padding:0 2px;border-radius:3px;font-weight:600}
+.irsrc{font-size:11px;color:var(--muted)}
+@media (max-width:600px){.gblock{padding:12px}.irstem{min-width:92px}}
+
+/* 05 conversación: un turno por línea, quién habla a la izquierda */
+.conv{margin:12px 0 0}
+.turn{border-left:3px solid var(--line);padding:6px 0 6px 10px;margin:0 0 10px;text-transform:none}
+.turn-a{border-left-color:var(--navy)}
+.turn-b{border-left-color:var(--petrol)}
+.turn .ces{color:var(--ink);text-transform:none;letter-spacing:0}
+.cwho{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 2px}
+.ces{font-size:15.5px;line-height:1.5;margin:0}
+.role{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 0;background:#fff}
+.role .pline{margin:4px 0}
+
+/* 02 vídeo: un uso, un clip */
+.vuso .ukick{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#B4741C;margin:0}
+.vuso .utitle{font-size:18px;line-height:1.3;margin:2px 0 6px;color:var(--navy)}
+.vuso .vframe{margin:0 0 2px}
+@media (min-width:900px){.vuso{max-width:760px}}
+
+/* 03 vocabulario: la palabra árabe marcada dentro de su frase */
+.var .armk{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 3px;font-weight:700}
+
+/* tablas anchas: caben en 390 y, si no, se desplazan dentro de su caja, nunca la página */
+.tabwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ftab.tight th,.ftab.tight td{padding:5px 4px;font-size:12.5px;line-height:1.25}
+.ftab.tight th{font-size:11px;letter-spacing:.02em}
+
+/* la tabla de la forma, en líneas: cabe en 390 sin desplazar nada */
+.flist{margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line,#e6e0d4);border-radius:10px}
+.flist .fhead{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#7a6f5f;margin:0 0 6px}
+.flist .frow{margin:2px 0;font-size:14.5px;line-height:1.35}
+.flist .frow b{color:#2b2b2b;font-weight:600}
+.flist .frow{display:block}
+
+/* foto: crédito y licencia en cada tarjeta */
+.vcred{margin:.5rem 0 0;font-size:.78rem;line-height:1.35;color:#6b6257}
+.vcred a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.vbare{font-style:italic;opacity:.85}
+
+.qinstr{font-size:14px;line-height:1.4;color:var(--muted);margin:2px 0 10px}
+
+/* --- desktop: one centred column, the header and the step nav aligned to it --- */
+.top{max-width:900px;margin:0 auto;padding:18px 20px 14px}
+.blogo{width:32px;height:32px;border-radius:9px;object-fit:cover;display:block}
+.bname{font-size:14px;font-weight:600;color:var(--ink);line-height:1.2}
+.spine{max-width:900px;margin:0 auto;padding:8px 20px;box-sizing:border-box}
+.spine a{min-width:0;overflow-wrap:break-word}
+@media (min-width:900px){
+  .top{max-width:980px;padding:18px 24px 14px}
+  .spine{max-width:980px;padding:8px 24px}
+  .wrap{max-width:980px;padding:0 24px 72px}
+  .spine .l{font-size:13px}
+  .qcard{padding:16px 18px}
+  .block{padding:24px}
+}
+/* the uso card: same shape as the session page (Main 11:15) */
+.uso{border:1px solid var(--line);border-radius:12px;background:#FCFBF6;padding:12px 14px;margin:4px 0}
+.uso .gkick{margin:0 0 4px}
+.uso .usot{margin:0;font-weight:700;font-size:17px;line-height:1.3;color:var(--navy)}
+.uso .usota{margin:2px 0 0;font-size:14.5px;color:var(--muted);text-align:right}
+.uso .usoe{margin:8px 0 0;font-size:15px;line-height:1.55}
+.uso .usoa{margin:6px 0 0;font-size:14.5px;line-height:1.75;text-align:right}
+.uso .usoex{margin:8px 0 0}
+.uso .gex{font-size:14.5px;margin:4px 0 0;color:var(--body)}
+.uso .gqtag{margin:14px 0 8px}
+.uso .ghost .qcard{margin:0 0 12px}
+.lat{unicode-bidi:isolate;white-space:nowrap}
+/* full conjugation under each uso (Main 11:30: nothing removed, only added) */
+.conj{margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:#fff}
+.conj .gkick{margin:0 0 6px}
+.conj table.ftab{margin:0}
+.conj .ftab td{padding:3px 14px 3px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.conj .ftab tr:last-child td{border-bottom:0}
+.conj mark{background:#ffe9a8;color:inherit;padding:0 2px;border-radius:3px;font-weight:600}
+.conj .cnote{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.conj .cnote b{color:var(--navy)}
+
+/* a quoted Spanish example inside an Arabic paragraph gets its own LTR line (Main 11:32) */
+.esar{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;margin:3px 0;font-size:14px;line-height:1.5;color:var(--body)}
+
+/* the punto block: the whole rule, its table and what it is for, above the usos (Main 11:37) */
+.punto{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 14px 12px;margin:0 0 14px}
+.punto .puntot{margin:2px 0 8px;font-size:19px;line-height:1.25;color:var(--navy)}
+.punto .pline{margin:6px 0 0}
+.punto .ftab{margin:10px 0 0}
+.punto .cnote{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.punto .cnote b{color:var(--navy)}
+
+.pizarra{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.pizarra .bdwrap{margin:12px 0 0}
+.vsec{margin-top:26px}
+.vgh{font-size:20px;margin:0 0 6px;color:var(--navy)}
+.vgl{margin:0 0 14px;color:var(--mute);font-size:15px}
+.vcard .var2{margin:6px 0 0;font-size:16px;color:#2b3a4a}
+.vqg+.vqg{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.vqn{font-weight:700;color:var(--navy)}
+.pizarra .bdbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.pizarra .bd-btn{appearance:none;font:inherit;font-size:14px;line-height:1;padding:10px 14px;border-radius:10px;
+ border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.pizarra .bd-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pizarra .bd-btn:active{transform:translateY(1px)}
+.pizarra .bd-sep{flex:0 0 1px;align-self:stretch;background:var(--line);margin:0 2px}
+.pizarra .bdcanvas{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;touch-action:none}
+.pizarra canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+@media (max-width:560px){ .pizarra .bd-btn{font-size:13px;padding:9px 11px} }
+
+/* grammar table (punto) — never clips a cell */
+.gtab{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:13px;line-height:1.4}
+.gtab th,.gtab td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;overflow-wrap:break-word;word-break:normal;hyphens:auto}
+.gtab th:first-child,.gtab td:first-child{width:26%}
+.gtab th{font-size:10px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);background:#FBF8F1;white-space:normal;overflow-wrap:normal;word-break:keep-all;hyphens:manual}
+.gtab tbody tr:last-child td{border-bottom:0}
+.gtab td:first-child{font-weight:600;color:var(--ink)}
+.gtab th:first-child,.gtab td:first-child{hyphens:manual;overflow-wrap:normal;word-break:keep-all}
+@media(max-width:560px){.gtab{font-size:10px}.gtab th,.gtab td{padding:6px 3px}.gtab th:first-child,.gtab td:first-child{width:29%}.gtab th{font-size:9px;letter-spacing:0}}
+.lat{unicode-bidi:isolate}
+
+.tbl th.arwrap,.tbl td.arwrap{display:table-cell!important;margin:0}.tbl th.arwrap[hidden],.tbl td.arwrap[hidden]{display:none!important}</style><link rel="stylesheet" href="../../../assets/pizarra.css"><style id="arswitch">.artog{position:fixed;left:14px;bottom:14px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8d2c4;border-radius:22px;padding:9px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(15,42,68,.14);font:600 13px/1 Inter,system-ui,sans-serif;color:#0f2a44}.artog .dot{width:9px;height:9px;border-radius:50%;background:#c9c2b2;display:inline-block}.artog[aria-pressed="true"] .dot{background:#2b7a4b}html:not(.ar-on) .var,html:not(.ar-on) .var2,html:not(.ar-on) .ar2,html:not(.ar-on) .arx,html:not(.ar-on) .rar,html:not(.ar-on) .rvar2,html:not(.ar-on) .usoa{display:none !important}html:not(.ar-on) .arwrap[hidden]{display:none !important}html:not(.ar-on) .arwrap:not([hidden]) .var,html:not(.ar-on) .arwrap:not([hidden]) .var2,html:not(.ar-on) .arwrap:not([hidden]) .ar2,html:not(.ar-on) .arwrap:not([hidden]) .rar,html:not(.ar-on) .arwrap:not([hidden]) .rvar2,html:not(.ar-on) .arwrap:not([hidden]) .usoa{display:block !important}html:not(.ar-on) .arwrap:not([hidden]) .arx{display:inline !important}</style>
+</head><body>
+<header class="top"><a class="brand" href="../../index.html"><img src="../../../assets/logo-mo.png" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px"><span class="bt"><b>Spanish with Mo</b><span>A2.1</span></span></a></header>
+<nav class="spine">
+<a class="l" href="index.html#s1"><span class="n">01</span><span class="t">Escucha</span></a>
+<a class="l" href="index.html#s2"><span class="n">02</span><span class="t">Gramática</span></a>
+<a class="l" href="index.html#s3"><span class="n">03</span><span class="t">Vídeo</span></a>
+<a class="l" href="index.html#s4"><span class="n">04</span><span class="t">Vocabulario</span></a>
+<a class="l" href="index.html#s5"><span class="n">05</span><span class="t">Conversación</span></a>
+<a class="l" href="index.html#s6"><span class="n">06</span><span class="t">Práctica</span></a>
+<a class="l" href="index.html#s7"><span class="n">07</span><span class="t">Cierre</span></a>
+</nav><main class="wrap">
+<p class="crumb">A2.1 &middot; Sesión 1 &middot; ¿Qué estás haciendo?</p>
+<section class="step active" id="s1">
+<p class="snum">01 · ESCUCHA · PASO 01 DE 07</p>
+<div class="block"><h2>¿Qué estás haciendo?</h2>
+<p class="lead">Son las seis de la tarde en casa de Omar. Escucha y contesta: las preguntas son sobre cómo usa las palabras, no sobre la historia.</p>
+<div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar1"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar1" hidden><p class="ar2" dir="rtl" lang="ar">الساعة ستة العصر في بيت عمر. اسمع وجاوب: الأسئلة عن استخدام الكلمات، مش عن القصة.</p></div></div>
+<div class="deck" id="dk1">
+<div class="pane" data-label="Escuchar"><div class="audrow"><audio class="aud" controls preload="metadata" src="historia.mp3"></audio></div><p class="es">Escucha una vez sin leer. Después pasa a «Leer» y escucha otra vez con el texto delante.</p></div>
+<div class="pane" data-label="Leer">
+<p class="es">Son las seis de la tarde y en casa de Omar todos están ocupados.</p>
+<p class="es">Su madre está cocinando la cena en la cocina.</p>
+<p class="es">Su padre está leyendo el periódico en el salón.</p>
+<p class="es">Su hermano pequeño está jugando en su dormitorio.</p>
+<p class="es">Su hermana está hablando por teléfono con una amiga.</p>
+<p class="es">Omar está estudiando español en su cuarto.</p>
+<p class="es">Mañana tiene un examen y ahora mismo no puede salir.</p>
+<p class="es">Su amiga Lucía le llama a las seis y cuarto.</p>
+<p class="es">Omar dice: ahora no puedo, estoy estudiando, ¿me llamas luego?</p>
+<p class="es">Lucía dice: vale, te llamo a las nueve.</p>
+<p class="es">A las nueve Omar ya no estudia: está viendo la tele con su hermano.</p>
+<p class="es">Su madre está limpiando la cocina y su padre está escribiendo un correo.</p>
+</div>
+
+</div>
+<button class="rvl2" type="button" id="rstory" aria-expanded="false">Leer la historia completa</button>
+<div id="storybox" hidden><p class="es">Son las seis de la tarde y en casa de Omar todos están ocupados.</p><p class="es">Su madre está cocinando la cena en la cocina.</p><p class="es">Su padre está leyendo el periódico en el salón.</p><p class="es">Su hermano pequeño está jugando en su dormitorio.</p><p class="es">Su hermana está hablando por teléfono con una amiga.</p><p class="es">Omar está estudiando español en su cuarto.</p><p class="es">Mañana tiene un examen y ahora mismo no puede salir.</p><p class="es">Su amiga Lucía le llama a las seis y cuarto.</p><p class="es">Omar dice: ahora no puedo, estoy estudiando, ¿me llamas luego?</p><p class="es">Lucía dice: vale, te llamo a las nueve.</p><p class="es">A las nueve Omar ya no estudia: está viendo la tele con su hermano.</p><p class="es">Su madre está limpiando la cocina y su padre está escribiendo un correo.</p></div>
+</div>
+<div class="stepnav"><span></span><button type="button" class="next" data-go="s2">Paso 02 &#8594;</button></div>
+</section>
+<section class="step" id="s2">
+<p class="snum">02 · GRAMÁTICA · PASO 02 DE 07</p>
+<div class="block"><h2>Estar + gerundio: lo que pasa ahora</h2>
+<div class="punto"><p class="gkick">EL PUNTO DE HOY</p>
+<p class="usot">Estar + gerundio: lo que pasa ahora</p>
+<p class="es">El presente continuo dice lo que pasa en este momento: estoy cocinando. Se construye con estar conjugado y el gerundio del verbo: los verbos en -ar hacen -ando (cocinar → cocinando) y los verbos en -er y en -ir hacen -iendo (comer → comiendo, escribir → escribiendo). Sin estar no hay continuo: no se dice «yo cocinando». Hay gerundios irregulares que conviene aprender de memoria: leer → leyendo, dormir → durmiendo, ir → yendo, pedir → pidiendo, venir → viniendo. Para la costumbre se usa el presente normal: cocino todos los días, no «estoy cocinando todos los días».</p>
+<div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar2"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar2" hidden><p class="ar2" dir="rtl" lang="ar">المستمر بيقول اللي بيحصل في اللحظة دي<span class="lat" dir="ltr">: estoy cocinando.</span> وبيتبني من <span class="lat" dir="ltr">estar</span> مصرّفة + الـ<span class="lat" dir="ltr">gerundio:</span> الأفعال اللي بتخلص بـ<span class="lat" dir="ltr">-ar</span> بتعمل <span class="lat" dir="ltr">-ando (cocinar ← cocinando)</span>، واللي بتخلص بـ<span class="lat" dir="ltr">-er</span> و<span class="lat" dir="ltr">-ir</span> بتعمل <span class="lat" dir="ltr">-iendo (comer ← comiendo</span>، <span class="lat" dir="ltr">escribir ← escribiendo).</span> ومن غير <span class="lat" dir="ltr">estar</span> مفيش مستمر: مبنقولش <span class="lat" dir="ltr">«yo cocinando».</span> وفيه <span class="lat" dir="ltr">gerundios</span> شاذة تتحفظ<span class="lat" dir="ltr">: leer ← leyendo</span>، <span class="lat" dir="ltr">dormir ← durmiendo</span>، <span class="lat" dir="ltr">ir ← yendo</span>، <span class="lat" dir="ltr">pedir ← pidiendo</span>، <span class="lat" dir="ltr">venir ← viniendo.</span> وللعادي بنستخدم المضارع<span class="lat" dir="ltr">: cocino todos los días</span>، مش <span class="lat" dir="ltr">«estoy cocinando todos los días».</span></p></div></div>
+<div class="tabwrap"><table class="gtab"><thead><tr><th>Pronombre</th><th>estar</th><th>gerundio</th><th>Significado</th></tr></thead><tbody>
+<tr><td>yo</td><td>estoy</td><td>cocinando</td><td class="arwrap" hidden>بطبخ (دلوقتي)</td></tr>
+<tr><td>tú</td><td>estás</td><td>comiendo</td><td class="arwrap" hidden>بتاكل</td></tr>
+<tr><td>él / ella / usted</td><td>está</td><td>durmiendo</td><td class="arwrap" hidden>نايم</td></tr>
+<tr><td>nosotros</td><td>estamos</td><td>estudiando</td><td class="arwrap" hidden>بنذاكر</td></tr>
+<tr><td>vosotros</td><td>estáis</td><td>leyendo</td><td class="arwrap" hidden>بتقروا</td></tr>
+<tr><td>ellos / ustedes</td><td>están</td><td>viendo la tele</td><td class="arwrap" hidden>بيتفرجوا على التليفزيون</td></tr>
+</tbody></table></div>
+<p class="tag2"></p>
+<div class="tabwrap"><table class="gtab"><thead><tr><th>Infinitivo</th><th>Gerundio</th><th>Regla</th></tr></thead><tbody>
+<tr><td>cocinar</td><td>cocinando</td><td>-ar → -ando</td></tr>
+<tr><td>hablar</td><td>hablando</td><td>-ar → -ando</td></tr>
+<tr><td>comer</td><td>comiendo</td><td>-er → -iendo</td></tr>
+<tr><td>escribir</td><td>escribiendo</td><td>-ir → -iendo</td></tr>
+<tr><td>leer</td><td>leyendo</td><td>irregular</td></tr>
+<tr><td>dormir</td><td>durmiendo</td><td>irregular (o → u)</td></tr>
+<tr><td>ir</td><td>yendo</td><td>irregular</td></tr>
+<tr><td>pedir</td><td>pidiendo</td><td>irregular (e → i)</td></tr>
+</tbody></table></div>
+<p class="tag2"></p>
+<div class="tabwrap"><table class="gtab"><thead><tr><th>Marcador o frase</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>ahora</td><td>Ahora no puedo.</td></tr>
+<tr><td>ahora mismo</td><td>Ahora mismo estoy trabajando.</td></tr>
+<tr><td>en este momento</td><td>En este momento estoy en casa.</td></tr>
+<tr><td>un momento</td><td>Un momento, por favor.</td></tr>
+<tr><td>estoy ocupado / ocupada</td><td>Ahora no puedo, estoy ocupado.</td></tr>
+<tr><td>¿me llamas luego?</td><td>¿Me llamas luego, por favor?</td></tr>
+<tr><td>te llamo luego</td><td>Vale, te llamo luego.</td></tr>
+</tbody></table></div>
+<p class="es">Con estas piezas dices qué está pasando ahora, quién lo está haciendo, y respondes al teléfono con educación cuando no puedes atender.</p>
+</div>
+<p class="gintro">Cada uso trae su explicación, sus ejemplos y sus tres preguntas. Todo está en esta página: baja y contesta.</p></div>
+<div class="pane" data-gkey="u1" data-label="Uso 1 de 6"><div class="uso">
+<p class="gkick">USO 1 DE 6</p>
+<p class="usot">Estar + gerundio: lo que pasa ahora mismo</p>
+<p class="usoe">El presente continuo describe la acción que está pasando en este momento, no la costumbre. «Estoy cocinando» = ahora, en este rato. «Cocino todos los días» = la costumbre. El libro lo marca así: la acción que ocurre ahora, no la rutina.</p>
+<p class="usoa" dir="rtl" lang="ar">المستمر بيوصف اللي بيحصل في اللحظة دي، مش العادة<span class="lat" dir="ltr">. «estoy cocinando» =</span> دلوقتي. و<span class="lat" dir="ltr">«cocino todos los días» =</span> العادة. والكتاب بيحددها كده: اللي بيحصل دلوقتي، مش الروتين.</p>
+<div class="usoex"><p class="gex">Estoy cocinando la cena.</p><p class="gex">¿Qué estás haciendo?</p><p class="gex">Estamos viendo una película.</p><p class="gex">Está durmiendo en el salón.</p></div>
+
+<div class="ghost"></div></div></div>
+<div class="pane" data-gkey="u2" data-label="Uso 2 de 6"><div class="uso">
+<p class="gkick">USO 2 DE 6</p>
+<p class="usot">Cómo se construye: -ando para -ar, -iendo para -er e -ir</p>
+<p class="usoe">El gerundio se forma en el verbo, no en el pronombre: los verbos en -ar hacen -ando (cocinar → cocinando, hablar → hablando) y los verbos en -er y en -ir hacen -iendo (comer → comiendo, escribir → escribiendo). El pronombre cambia estar, y el gerundio se queda igual.</p>
+<p class="usoa" dir="rtl" lang="ar">الـ<span class="lat" dir="ltr">gerundio</span> بيتكوّن من الفعل نفسه، مش من الضمير: الأفعال اللي بـ<span class="lat" dir="ltr">-ar</span> بتعمل <span class="lat" dir="ltr">-ando (cocinar ← cocinando</span>، <span class="lat" dir="ltr">hablar ← hablando)</span>، واللي بـ<span class="lat" dir="ltr">-er</span> و<span class="lat" dir="ltr">-ir</span> بتعمل <span class="lat" dir="ltr">-iendo (comer ← comiendo</span>، <span class="lat" dir="ltr">escribir ← escribiendo).</span> الضمير بيغير <span class="lat" dir="ltr">estar</span>، والـ<span class="lat" dir="ltr">gerundio</span> بيفضل زي ما هو.</p>
+<div class="usoex"><p class="gex">cocinar → cocinando</p><p class="gex">hablar → hablando</p><p class="gex">comer → comiendo</p><p class="gex">escribir → escribiendo</p></div>
+
+<div class="ghost"></div></div></div>
+<div class="pane" data-gkey="u3" data-label="Uso 3 de 6"><div class="uso">
+<p class="gkick">USO 3 DE 6</p>
+<p class="usot">Los gerundios irregulares</p>
+<p class="usoe">Cinco gerundios no siguen la regla y el libro los da aparte: leer → leyendo, dormir → durmiendo, ir → yendo, pedir → pidiendo, venir → viniendo. Los errores típicos son «leiendo» y «dormiendo», que el libro corrige en su repaso.</p>
+<p class="usoa" dir="rtl" lang="ar">خمس <span class="lat" dir="ltr">gerundios</span> مش على القاعدة والكتاب بيجيبهم لوحدهم<span class="lat" dir="ltr">: leer ← leyendo</span>، <span class="lat" dir="ltr">dormir ← durmiendo</span>، <span class="lat" dir="ltr">ir ← yendo</span>، <span class="lat" dir="ltr">pedir ← pidiendo</span>، <span class="lat" dir="ltr">venir ← viniendo.</span> والغلط الشائع <span class="lat" dir="ltr">«leiendo»</span> و<span class="lat" dir="ltr">«dormiendo»</span>، والكتاب بيصححهم في المراجعة.</p>
+<div class="usoex"><p class="gex">Estoy leyendo un libro.</p><p class="gex">Está durmiendo en el salón.</p><p class="gex">¿Quién está viniendo?</p><p class="gex">Está pidiendo la cuenta.</p></div>
+
+<div class="ghost"></div></div></div>
+<div class="pane" data-gkey="u4" data-label="Uso 4 de 6"><div class="uso">
+<p class="gkick">USO 4 DE 6</p>
+<p class="usot">Estar no se puede saltar</p>
+<p class="usoe">El continuo necesita las dos piezas. «Yo cocinando» no es español: falta estar. Y estar va conjugado con la persona: yo estoy, tú estás, él está, nosotros estamos, vosotros estáis, ellos están.</p>
+<p class="usoa" dir="rtl" lang="ar">المستمر محتاج الجزئين<span class="lat" dir="ltr">. «yo cocinando»</span> مش إسباني: ناقصة <span class="lat" dir="ltr">estar.</span> و<span class="lat" dir="ltr">estar</span> بتتصرف مع الضمير<span class="lat" dir="ltr">: yo estoy</span>، <span class="lat" dir="ltr">tú estás</span>، <span class="lat" dir="ltr">él está</span>، <span class="lat" dir="ltr">nosotros estamos</span>، <span class="lat" dir="ltr">vosotros estáis</span>، <span class="lat" dir="ltr">ellos están.</span></p>
+<div class="usoex"><p class="gex">Yo estoy cocinando.</p><p class="gex">¿Qué estás haciendo tú?</p><p class="gex">Nosotros estamos preparando la cena.</p><p class="gex">Ellos están viendo la tele.</p></div>
+
+<div class="ghost"></div></div></div>
+<div class="pane" data-gkey="u5" data-label="Uso 5 de 6"><div class="uso">
+<p class="gkick">USO 5 DE 6</p>
+<p class="usot">Los marcadores: ahora, ahora mismo, en este momento</p>
+<p class="usoe">Estas tres expresiones dicen «en este rato» y acompañan al continuo: ahora no puedo, ahora mismo estoy trabajando, en este momento estoy en casa. «Ahora mismo» insiste más en el instante que «ahora».</p>
+<p class="usoa" dir="rtl" lang="ar">التلات تعبيرات دول معناهم «في اللحظة دي» وبييجوا مع المستمر<span class="lat" dir="ltr">: ahora no puedo</span>، <span class="lat" dir="ltr">ahora mismo estoy trabajando</span>، <span class="lat" dir="ltr">en este momento estoy en casa.</span> و<span class="lat" dir="ltr">«ahora mismo»</span> بتأكد على اللحظة أكتر من <span class="lat" dir="ltr">«ahora».</span></p>
+<div class="usoex"><p class="gex">Ahora no puedo.</p><p class="gex">Ahora mismo estoy trabajando.</p><p class="gex">En este momento estoy en casa.</p><p class="gex">Estoy estudiando ahora.</p></div>
+
+<div class="ghost"></div></div></div>
+<div class="pane" data-gkey="u6" data-label="Uso 6 de 6"><div class="uso">
+<p class="gkick">USO 6 DE 6</p>
+<p class="usot">El teléfono: un momento, no puedo, ¿me llamas luego?</p>
+<p class="usoe">Para no atender con educación el libro da estas frases: un momento, por favor; ahora no puedo, estoy ocupado; ¿me llamas luego?; te llamo luego; ¿puedo hablar con Omar? Se responde sin cortar la conversación de golpe.</p>
+<p class="usoa" dir="rtl" lang="ar">عشان ماتردش بجفا الكتاب بيدي الجمل دي<span class="lat" dir="ltr">: un momento, por favor</span>؛ <span class="lat" dir="ltr">ahora no puedo, estoy ocupado</span>؛ <span class="lat" dir="ltr">¿me llamas luego?</span>؛ <span class="lat" dir="ltr">te llamo luego</span>؛ <span class="lat" dir="ltr">¿puedo hablar con Omar?</span> والرد بيبقى من غير قطع الكلام فجأة.</p>
+<div class="usoex"><p class="gex">Un momento, por favor.</p><p class="gex">Ahora no puedo, estoy ocupado. ¿Me llamas luego?</p><p class="gex">Vale, te llamo luego.</p><p class="gex">¿Puedo hablar con Omar?</p></div>
+
+<div class="ghost"></div></div></div>
+<div class="stepnav"><button type="button" class="prev" data-go="s1">&#8592; Paso 01</button><button type="button" class="next" data-go="s3">Paso 03 &#8594;</button></div>
+</section>
+<section class="step" id="s3">
+<p class="snum">03 · VÍDEO · PASO 03 DE 07</p>
+<div class="block"><h2>Lo que vas a oír: lo que la gente está haciendo ahora</h2>
+<p class="lead">En este paso vas a oír a gente real contando qué están haciendo en este momento. Las preguntas van sobre la forma que usan, no sobre el tema. El clip de esta sesión se añadirá aquí.</p>
+</div>
+<div class="stepnav"><button type="button" class="prev" data-go="s2">&#8592; Paso 02</button><button type="button" class="next" data-go="s4">Paso 04 &#8594;</button></div>
+</section>
+<section class="step" id="s4">
+<p class="snum">04 · VOCABULARIO · PASO 04 DE 07</p>
+<div class="block"><h2>Cincuenta palabras</h2>
+<p class="lead">Dos grupos. Primero las palabras del libro de la sesión; después las palabras de la historia que acabas de oír. En cada tarjeta: la palabra, su árabe, y una frase entera con su árabe y de dónde sale.</p>
+<div class="vsec"><p class="vsec-t">Las palabras del libro</p><p class="vsec-s">Las palabras de la sesión 1 en el libro. La frase está escrita para la página, con la palabra trabajando.</p><div class="vcards flip">
+<article class="vcard vprod"><p class="vword">cocinar</p><p class="var" dir="rtl" lang="ar">يطبخ</p><div class="rvd" hidden><p class="vex">Estoy cocinando la cena.</p><p class="var2" dir="rtl" lang="ar">بطبخ العشا</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">limpiar</p><p class="var" dir="rtl" lang="ar">ينضّف</p><div class="rvd" hidden><p class="vex">Está limpiando el salón.</p><p class="var2" dir="rtl" lang="ar">بينضف الصالة</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">ver la tele</p><p class="var" dir="rtl" lang="ar">يتفرج على التليفزيون</p><div class="rvd" hidden><p class="vex">Estamos viendo la tele.</p><p class="var2" dir="rtl" lang="ar">بننتفرج على التليفزيون</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">escuchar música</p><p class="var" dir="rtl" lang="ar">يسمع موسيقى</p><div class="rvd" hidden><p class="vex">Estoy escuchando música en mi cuarto.</p><p class="var2" dir="rtl" lang="ar">بسمع مزيكا في أوضتي.</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">leer</p><p class="var" dir="rtl" lang="ar">يقرا</p><div class="rvd" hidden><p class="vex">Está leyendo un libro.</p><p class="var2" dir="rtl" lang="ar">بيقرا كتاب</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">estudiar</p><p class="var" dir="rtl" lang="ar">يذاكر</p><div class="rvd" hidden><p class="vex">Estoy estudiando español para el examen.</p><p class="var2" dir="rtl" lang="ar">بذاكر إسباني للامتحان.</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">hablar por teléfono</p><p class="var" dir="rtl" lang="ar">يتكلم في التليفون</p><div class="rvd" hidden><p class="vex">Está hablando por teléfono.</p><p class="var2" dir="rtl" lang="ar">بيتكلم في التليفون</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">escribir un correo</p><p class="var" dir="rtl" lang="ar">يكتب إيميل</p><div class="rvd" hidden><p class="vex">Estoy escribiendo un correo.</p><p class="var2" dir="rtl" lang="ar">بكتب إيميل</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">esperar</p><p class="var" dir="rtl" lang="ar">يستنى</p><div class="rvd" hidden><p class="vex">Estoy esperando el autobús.</p><p class="var2" dir="rtl" lang="ar">بستنى الأتوبيس</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">ahora</p><p class="var" dir="rtl" lang="ar">دلوقتي</p><div class="rvd" hidden><p class="vex">Ahora no puedo, estoy trabajando.</p><p class="var2" dir="rtl" lang="ar">دلوقتي مش هقدر، أنا بشتغل.</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">ahora mismo</p><p class="var" dir="rtl" lang="ar">حالًا</p><div class="rvd" hidden><p class="vex">Ahora mismo estoy trabajando.</p><p class="var2" dir="rtl" lang="ar">بشتغل حالًا</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">en este momento</p><p class="var" dir="rtl" lang="ar">في اللحظة دي</p><div class="rvd" hidden><p class="vex">En este momento estoy en casa.</p><p class="var2" dir="rtl" lang="ar">أنا في البيت في اللحظة دي</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">un momento</p><p class="var" dir="rtl" lang="ar">لحظة واحدة</p><div class="rvd" hidden><p class="vex">Un momento, por favor.</p><p class="var2" dir="rtl" lang="ar">لحظة من فضلك</p><p class="vsrc">libro U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">trabajar</p><p class="var" dir="rtl" lang="ar">يشتغل</p><div class="rvd" hidden><p class="vex">Estoy trabajando ahora, te llamo luego.</p><p class="var2" dir="rtl" lang="ar">بشتغل دلوقتي، هكلمك بعدين.</p><p class="vsrc">libro U11 p.12 anexo</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">comer</p><p class="var" dir="rtl" lang="ar">ياكل</p><div class="rvd" hidden><p class="vex">Estamos comiendo en casa de mi madre.</p><p class="var2" dir="rtl" lang="ar">بناكل في بيت أمي.</p><p class="vsrc">libro U11 p.12 anexo</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">beber</p><p class="var" dir="rtl" lang="ar">يشرب</p><div class="rvd" hidden><p class="vex">Está bebiendo agua después de jugar.</p><p class="var2" dir="rtl" lang="ar">بيشرب مية بعد اللعب.</p><p class="vsrc">libro U11 p.12 anexo</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">jugar</p><p class="var" dir="rtl" lang="ar">يلعب</p><div class="rvd" hidden><p class="vex">Los niños están jugando.</p><p class="var2" dir="rtl" lang="ar">الولاد بيلعبوا</p><p class="vsrc">libro U11 p.12 anexo</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">pedir</p><p class="var" dir="rtl" lang="ar">يطلب</p><div class="rvd" hidden><p class="vex">Está pidiendo la cuenta.</p><p class="var2" dir="rtl" lang="ar">بيطلب الحساب</p><p class="vsrc">libro U11 p.12 anexo</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">venir</p><p class="var" dir="rtl" lang="ar">يجي</p><div class="rvd" hidden><p class="vex">¿Quién está viniendo a la fiesta esta noche?</p><p class="var2" dir="rtl" lang="ar">مين جاي للحفلة الليلة؟</p><p class="vsrc">libro U11 p.12 anexo</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">ocupado</p><p class="var" dir="rtl" lang="ar">مشغول</p><div class="rvd" hidden><p class="vex">Ahora no puedo, estoy ocupado.</p><p class="var2" dir="rtl" lang="ar">مش هقدر دلوقتي، أنا مشغول</p><p class="vsrc">libro U11 p.12 anexo</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+</div></div>
+<div class="vsec"><p class="vsec-t">Las palabras de la historia</p><p class="vsec-s">Las palabras sin las que no se entiende el audio. La frase es la de la historia, entera.</p><div class="vcards flip">
+<article class="vcard vprod"><p class="vword">la tarde</p><p class="var" dir="rtl" lang="ar">بعد الضهر/العصر</p><div class="rvd" hidden><p class="vex">Son las seis de la tarde en casa de Omar.</p><p class="var2" dir="rtl" lang="ar">الساعة ستة العصر في بيت عمر</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">la cena</p><p class="var" dir="rtl" lang="ar">العشا</p><div class="rvd" hidden><p class="vex">Su madre prepara la cena a las siete.</p><p class="var2" dir="rtl" lang="ar">أمه بتحضّر العشا الساعة سبعة</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el periódico</p><p class="var" dir="rtl" lang="ar">الجرنال</p><div class="rvd" hidden><p class="vex">Su padre lee el periódico en el salón.</p><p class="var2" dir="rtl" lang="ar">أبوه بيقرا الجرنال في الصالة</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el salón</p><p class="var" dir="rtl" lang="ar">الصالة</p><div class="rvd" hidden><p class="vex">El salón de su casa es grande y claro.</p><p class="var2" dir="rtl" lang="ar">صالة بيته كبيرة ومضية</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el dormitorio</p><p class="var" dir="rtl" lang="ar">أوضة النوم</p><div class="rvd" hidden><p class="vex">Su hermano juega en el dormitorio.</p><p class="var2" dir="rtl" lang="ar">أخوه بيلعب في أوضة النوم</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el cuarto</p><p class="var" dir="rtl" lang="ar">الأوضة</p><div class="rvd" hidden><p class="vex">Omar estudia en su cuarto por la tarde.</p><p class="var2" dir="rtl" lang="ar">عمر بيذاكر في أوضته بعد الضهر</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el examen</p><p class="var" dir="rtl" lang="ar">الامتحان</p><div class="rvd" hidden><p class="vex">Mañana tiene un examen de español.</p><p class="var2" dir="rtl" lang="ar">بكرة عنده امتحان إسباني</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">la amiga</p><p class="var" dir="rtl" lang="ar">الصاحبة</p><div class="rvd" hidden><p class="vex">Su hermana habla con una amiga por teléfono.</p><p class="var2" dir="rtl" lang="ar">أخته بتتكلم مع صاحبتها في التليفون</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el hermano</p><p class="var" dir="rtl" lang="ar">الأخ</p><div class="rvd" hidden><p class="vex">Su hermano pequeño está jugando ahora.</p><p class="var2" dir="rtl" lang="ar">أخوه الصغير بيلعب دلوقتي</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">la hermana</p><p class="var" dir="rtl" lang="ar">الأخت</p><div class="rvd" hidden><p class="vex">Su hermana estudia en la misma escuela.</p><p class="var2" dir="rtl" lang="ar">أخته بتدرس في نفس المدرسة</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el padre</p><p class="var" dir="rtl" lang="ar">الأب</p><div class="rvd" hidden><p class="vex">Su padre está leyendo el periódico.</p><p class="var2" dir="rtl" lang="ar">أبوه بيقرا الجرنال</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">la madre</p><p class="var" dir="rtl" lang="ar">الأم</p><div class="rvd" hidden><p class="vex">Su madre está cocinando la cena.</p><p class="var2" dir="rtl" lang="ar">أمه بتطبخ العشا</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">todos</p><p class="var" dir="rtl" lang="ar">كلهم</p><div class="rvd" hidden><p class="vex">En casa todos están ocupados esta tarde.</p><p class="var2" dir="rtl" lang="ar">في البيت كلهم مشغولين العصر ده</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">salir</p><p class="var" dir="rtl" lang="ar">يخرج</p><div class="rvd" hidden><p class="vex">Omar no puede salir porque estudia.</p><p class="var2" dir="rtl" lang="ar">عمر مش قادر يخرج عشان بيذاكر</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">llama (llamar)</p><p class="var" dir="rtl" lang="ar">يتصل</p><div class="rvd" hidden><p class="vex">Lucía le llama a las seis y cuarto.</p><p class="var2" dir="rtl" lang="ar">لوسيا بتتصل بيه الساعة ستة وربع</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">contesta (contestar)</p><p class="var" dir="rtl" lang="ar">يرد</p><div class="rvd" hidden><p class="vex">Omar contesta al teléfono con educación.</p><p class="var2" dir="rtl" lang="ar">عمر بيرد على التليفون بأدب</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">la cocina</p><p class="var" dir="rtl" lang="ar">المطبخ</p><div class="rvd" hidden><p class="vex">Su madre está en la cocina ahora.</p><p class="var2" dir="rtl" lang="ar">أمه في المطبخ دلوقتي</p><p class="vsrc">historia U11 p.8</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">los deberes</p><p class="var" dir="rtl" lang="ar">الواجب</p><div class="rvd" hidden><p class="vex">El hijo está haciendo los deberes en su cuarto.</p><p class="var2" dir="rtl" lang="ar">الابن بيعمل الواجب</p><p class="vsrc">historia U11 p.5</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el hijo</p><p class="var" dir="rtl" lang="ar">الابن</p><div class="rvd" hidden><p class="vex">El hijo de Sara está haciendo los deberes.</p><p class="var2" dir="rtl" lang="ar">ابن سارة بيعمل الواجب</p><p class="vsrc">historia U11 p.5</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">la película</p><p class="var" dir="rtl" lang="ar">الفيلم</p><div class="rvd" hidden><p class="vex">Estamos viendo una película esta noche.</p><p class="var2" dir="rtl" lang="ar">بننتفرج على فيلم الليلة</p><p class="vsrc">historia U11 p.6</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el cine</p><p class="var" dir="rtl" lang="ar">السينما</p><div class="rvd" hidden><p class="vex">Omar quiere ir al cine esta noche.</p><p class="var2" dir="rtl" lang="ar">عمر عايز يروح السينما الليلة</p><p class="vsrc">historia U11 p.5</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">la noche</p><p class="var" dir="rtl" lang="ar">الليل</p><div class="rvd" hidden><p class="vex">Esta noche estoy en casa con mi familia.</p><p class="var2" dir="rtl" lang="ar">الليلة أنا في البيت مع عيلتي</p><p class="vsrc">historia U11 p.5</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el parque</p><p class="var" dir="rtl" lang="ar">الحديقة</p><div class="rvd" hidden><p class="vex">Los niños están jugando en el parque.</p><p class="var2" dir="rtl" lang="ar">الولاد بيلعبوا في الحديقة</p><p class="vsrc">historia U11 p.12</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">la cuenta</p><p class="var" dir="rtl" lang="ar">الحساب</p><div class="rvd" hidden><p class="vex">Está pidiendo la cuenta en el café.</p><p class="var2" dir="rtl" lang="ar">بيطلب الحساب في القهوة</p><p class="vsrc">historia U11 p.12</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el agua</p><p class="var" dir="rtl" lang="ar">المية</p><div class="rvd" hidden><p class="vex">Está bebiendo agua después de correr.</p><p class="var2" dir="rtl" lang="ar">بيشرب مية بعد الجري</p><p class="vsrc">historia U11 p.12</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el correo</p><p class="var" dir="rtl" lang="ar">الإيميل</p><div class="rvd" hidden><p class="vex">Estoy escribiendo un correo a mi jefe.</p><p class="var2" dir="rtl" lang="ar">بكتب إيميل لمديري</p><p class="vsrc">historia U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el autobús</p><p class="var" dir="rtl" lang="ar">الأتوبيس</p><div class="rvd" hidden><p class="vex">Estoy esperando el autobús en la parada.</p><p class="var2" dir="rtl" lang="ar">بستنى الأتوبيس في المحطة</p><p class="vsrc">historia U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el libro</p><p class="var" dir="rtl" lang="ar">الكتاب</p><div class="rvd" hidden><p class="vex">Estoy leyendo un libro muy interesante.</p><p class="var2" dir="rtl" lang="ar">بقرا كتاب مشوق جدًا</p><p class="vsrc">historia U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">la música</p><p class="var" dir="rtl" lang="ar">المزيكا</p><div class="rvd" hidden><p class="vex">Está escuchando música en su cuarto.</p><p class="var2" dir="rtl" lang="ar">بيسمع مزيكا في أوضته</p><p class="vsrc">historia U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+<article class="vcard vprod"><p class="vword">el teléfono</p><p class="var" dir="rtl" lang="ar">التليفون</p><div class="rvd" hidden><p class="vex">Está hablando por teléfono con su madre.</p><p class="var2" dir="rtl" lang="ar">بيتكلم في التليفون مع أمه</p><p class="vsrc">historia U11 p.4</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article>
+</div></div>
+</div>
+<div class="stepnav"><button type="button" class="prev" data-go="s3">&#8592; Paso 03</button><button type="button" class="next" data-go="s5">Paso 05 &#8594;</button></div>
+</section>
+<section class="step" id="s5">
+<p class="snum">05 · CONVERSACIÓN · PASO 05 DE 07</p>
+<div class="block"><h2>La conversación</h2><p class="lead">Una llamada de teléfono. Lucía llama a Omar por la tarde, pero Omar está ocupado: estudia y además hace otra cosa a la vez.</p>
+<div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar3"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar3" hidden><p class="ar2" dir="rtl" lang="ar">مكالمة تليفون. لوسيا بتتصل بعمر بعد الضهر، بس عمر مشغول: بيذاكر وبيعمل حاجة تانية في نفس الوقت.</p></div></div>
+<div class="block conv"><p class="tag2">LA CONVERSACIÓN</p>
+<div class="turn turn-a"><p class="cwho">LUCÍA</p><p class="ces">¿Puedo hablar con Omar, por favor?</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar4"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar4" hidden><p class="ar2" dir="rtl" lang="ar">ممكن أكلم عمر، لو سمحت؟</p></div></div></div>
+<div class="turn turn-b silent"><p class="cwho">OMAR</p><p class="ces">Un momento… Sí, soy yo. Hola, Lucía.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar5"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar5" hidden><p class="ar2" dir="rtl" lang="ar">لحظة… أيوه، أنا. أهلاً يا لوسيا.</p></div></div></div>
+<div class="turn turn-a"><p class="cwho">LUCÍA</p><p class="ces">¿Qué estás haciendo ahora?</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar6"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar6" hidden><p class="ar2" dir="rtl" lang="ar">بتعمل إيه دلوقتي؟</p></div></div></div>
+<div class="turn turn-b silent"><p class="cwho">OMAR</p><p class="ces">Estoy estudiando español y escuchando música.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar7"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar7" hidden><p class="ar2" dir="rtl" lang="ar">بذاكر إسباني وبسمع مزيكا.</p></div></div></div>
+<div class="turn turn-a"><p class="cwho">LUCÍA</p><p class="ces">¿Vienes al cine esta noche?</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar8"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar8" hidden><p class="ar2" dir="rtl" lang="ar">تيجي السينما الليلة؟</p></div></div></div>
+<div class="turn turn-b silent"><p class="cwho">OMAR</p><p class="ces">Ahora no puedo, estoy ocupado: mañana tengo un examen.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar9"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar9" hidden><p class="ar2" dir="rtl" lang="ar">دلوقتي مش هقدر، أنا مشغول: بكرة عندي امتحان.</p></div></div></div>
+<div class="turn turn-a"><p class="cwho">LUCÍA</p><p class="ces">¿Y tu hermana? ¿Qué está haciendo?</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar10"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar10" hidden><p class="ar2" dir="rtl" lang="ar">وأختك؟ بتعمل إيه؟</p></div></div></div>
+<div class="turn turn-b silent"><p class="cwho">OMAR</p><p class="ces">Está hablando por teléfono con una amiga.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar11"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar11" hidden><p class="ar2" dir="rtl" lang="ar">بتتكلم في التليفون مع صاحبتها.</p></div></div></div>
+<div class="turn turn-a"><p class="cwho">LUCÍA</p><p class="ces">¿Y tus padres?</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar12"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar12" hidden><p class="ar2" dir="rtl" lang="ar">وأهلك؟</p></div></div></div>
+<div class="turn turn-b silent"><p class="cwho">OMAR</p><p class="ces">Mi madre está cocinando la cena y mi padre está leyendo el periódico.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar13"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar13" hidden><p class="ar2" dir="rtl" lang="ar">أمي بتطبخ العشا وأبوي بيقرا الجرنال.</p></div></div></div>
+<div class="turn turn-a"><p class="cwho">LUCÍA</p><p class="ces">Entonces te llamo luego, ¿vale?</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar14"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar14" hidden><p class="ar2" dir="rtl" lang="ar">يبقى هكلمك بعدين، تمام؟</p></div></div></div>
+<div class="turn turn-b silent"><p class="cwho">OMAR</p><p class="ces">Sí, llámame a las nueve. Gracias.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar15"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar15" hidden><p class="ar2" dir="rtl" lang="ar">أيوه، كلميني الساعة تسعة. شكرًا.</p></div></div></div>
+<div class="turn turn-a"><p class="cwho">LUCÍA</p><p class="ces">Vale. ¿Y qué haces a las nueve?</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar16"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar16" hidden><p class="ar2" dir="rtl" lang="ar">تمام. وبتعمل إيه الساعة تسعة؟</p></div></div></div>
+<div class="turn turn-b silent"><p class="cwho">OMAR</p><p class="ces">A las nueve ya no estudio: estoy viendo la tele con mi hermano.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar17"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar17" hidden><p class="ar2" dir="rtl" lang="ar">الساعة تسعة ببقى خلصت مذاكرة: بكون بتفرج على التليفزيون مع أخويا.</p></div></div></div>
+<div class="turn turn-a"><p class="cwho">LUCÍA</p><p class="ces">Perfecto. Hasta luego.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar18"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar18" hidden><p class="ar2" dir="rtl" lang="ar">تمام. أشوفك بعدين.</p></div></div></div>
+</div>
+
+<div class="block"><p class="tag2">AHORA LO HACÉIS VOSOTROS</p>
+<p class="lead">Dos papeles. El botón dice quién habla: las líneas del que escucha quedan a la vista y las del otro se leen en voz alta. Después se cambian los papeles.</p>
+<div class="role"><p class="ptag">HABLO YO: OMAR</p><p class="pline">Lees tus líneas en voz alta y contestas a la otra persona. Tus frases son las que llevan tu nombre en la conversación.</p></div>
+<div class="role"><p class="ptag">HABLO YO: LUCÍA</p><p class="pline">Lees las otras líneas y esperas la respuesta. Después se cambian los papeles y repites con las frases del otro.</p></div>
+</div>
+<div class="stepnav"><button type="button" class="prev" data-go="s4">&#8592; Paso 04</button><button type="button" class="next" data-go="s6">Paso 06 &#8594;</button></div>
+</section>
+<section class="step" id="s6">
+<p class="snum">06 · PRÁCTICA · PASO 06 DE 07</p>
+<div class="block"><h2>Seis frases y tres dictados</h2><p class="lead">Escribe la palabra que falta y comprueba. Después los tres dictados: escucha, escribe y mira la frase.</p>
+<div class="deck" id="dk6">
+<div class="pt pane" data-label="Frase 1 de 6"><p class="ptq">Yo ______ ______ (leer) un libro.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar19"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar19" hidden><p class="ar2" dir="rtl" lang="ar">بقرا كتاب.</p><p class="ar2" dir="rtl" lang="ar">⁦leer⁩ شاذ:⁦ leyendo⁩، مع ⁦estoy.⁩</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe la palabra" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="estoy leyendo">Comprobar</button></div><p class="fb2" hidden></p></div>
+<div class="pt pane" data-label="Frase 2 de 6"><p class="ptq">¿Qué ______ ______ tú? (hacer)</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar20"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar20" hidden><p class="ar2" dir="rtl" lang="ar">بتعمل إيه؟</p><p class="ar2" dir="rtl" lang="ar">⁦tú⁩ → ⁦estás⁩، و⁦hacer⁩ → ⁦haciendo.⁩</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe la palabra" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="estás haciendo">Comprobar</button></div><p class="fb2" hidden></p></div>
+<div class="pt pane" data-label="Frase 3 de 6"><p class="ptq">Ellos ______ ______ (ver) la tele.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar21"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar21" hidden><p class="ar2" dir="rtl" lang="ar">بيتفرجوا على التليفزيون.</p><p class="ar2" dir="rtl" lang="ar">⁦ellos⁩ → ⁦están⁩، و⁦ver⁩ → ⁦viendo.⁩</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe la palabra" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="están viendo">Comprobar</button></div><p class="fb2" hidden></p></div>
+<div class="pt pane" data-label="Frase 4 de 6"><p class="ptq">Mi madre ______ ______ (cocinar).</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar22"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar22" hidden><p class="ar2" dir="rtl" lang="ar">أمي بتطبخ.</p><p class="ar2" dir="rtl" lang="ar">⁦ella⁩ → ⁦está⁩، و⁦cocinar⁩ → ⁦cocinando.⁩</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe la palabra" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="está cocinando">Comprobar</button></div><p class="fb2" hidden></p></div>
+<div class="pt pane" data-label="Frase 5 de 6"><p class="ptq">«Yo cocinando la cena» → ___</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar23"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar23" hidden><p class="ar2" dir="rtl" lang="ar"><span class="lat" dir="ltr">«yo cocinando la cena» ← yo estoy cocinando la cena.</span></p><p class="ar2" dir="rtl" lang="ar">الـ -⁦ndo⁩ لوحده مش فعل: لازم ⁦estar⁩ قبله.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe la palabra" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="Yo estoy cocinando la cena.">Comprobar</button></div><p class="fb2" hidden></p></div>
+<div class="pt pane" data-label="Frase 6 de 6"><p class="ptq">«Sara es estudiando» → ___</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="ar24"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="ar24" hidden><p class="ar2" dir="rtl" lang="ar"><span class="lat" dir="ltr">«sara es estudiando» ← sara está estudiando.</span></p><p class="ar2" dir="rtl" lang="ar">الـ ⁦continuo⁩ بيبقى مع ⁦estar⁩، مش مع ⁦ser.⁩</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe la palabra" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="Sara está estudiando.">Comprobar</button></div><p class="fb2" hidden></p></div>
+<div class="pt pane" data-label="Dictado 1 de 3"><p class="ptq">Dictado 1</p><div class="audrow"><p class="pend">El audio de esta sesión todavía no está grabado. Se escuchará aquí en cuanto esté.</p></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe lo que oyes" autocapitalize="off" autocomplete="off"></div><div class="dct" hidden><p class="es">Ahora mismo estoy estudiando español.</p><p class="ar" dir="rtl" lang="ar"><span class="arwrap" hidden>دلوقتي بذاكر إسباني.</span></p></div><button class="rvl2" type="button">Ver la frase</button></div>
+<div class="pt pane" data-label="Dictado 2 de 3"><p class="ptq">Dictado 2</p><div class="inrow"><input class="gap" type="text" placeholder="Escribe lo que oyes" autocapitalize="off" autocomplete="off"></div><div class="dct" hidden><p class="es">Mi padre está leyendo el periódico.</p><p class="ar" dir="rtl" lang="ar"><span class="arwrap" hidden>أبوي بيقرا الجرنال.</span></p></div><button class="rvl2" type="button">Ver la frase</button></div>
+<div class="pt pane" data-label="Dictado 3 de 3"><p class="ptq">Dictado 3</p><div class="inrow"><input class="gap" type="text" placeholder="Escribe lo que oyes" autocapitalize="off" autocomplete="off"></div><div class="dct" hidden><p class="es">Ahora no puedo, estoy ocupada. ¿Me llamas luego?</p><p class="ar" dir="rtl" lang="ar"><span class="arwrap" hidden>دلوقتي مش هقدر، أنا مشغولة. تكلمني بعدين؟</span></p></div><button class="rvl2" type="button">Ver la frase</button></div>
+</div></div>
+<div class="block pizarra"><h2>Pizarra</h2><p class="lead">Dibuja con el dedo o con el ratón. Lápiz para escribir, goma para borrar, mover para llevar el dibujo a otro sitio, y deshacer y rehacer para los errores.</p>
+<div class="bdwrap" data-pizarra="1"><div class="bdbar" role="toolbar" aria-label="Herramientas de la pizarra"><button class="bd-btn on" type="button" data-tool="pen" aria-pressed="true" title="Lápiz (P)">Lápiz</button>
+<button class="bd-btn" type="button" data-tool="marker" aria-pressed="false" title="Resaltador (M)">Resaltador</button>
+<button class="bd-btn" type="button" data-tool="eraser" aria-pressed="false" title="Goma (E)">Goma</button>
+<button class="bd-btn" type="button" data-tool="text" aria-pressed="false" title="Texto (T)">Texto</button>
+<button class="bd-btn" type="button" data-tool="select" aria-pressed="false" title="Seleccionar y mover (V)">Seleccionar</button>
+<button class="bd-btn" type="button" data-tool="pan" aria-pressed="false" title="Mover el lienzo (H)">Mover</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="undo" title="Deshacer (Ctrl+Z)">Deshacer</button>
+<button class="bd-btn" type="button" data-act="redo" title="Rehacer (Ctrl+Mayús+Z)">Rehacer</button>
+<button class="bd-btn" type="button" data-act="clear" title="Borrar todo">Borrar todo</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-colors" role="group" aria-label="Color">
+<button class="bd-sw on" type="button" data-color="#0E3A6E" aria-label="Azul" title="Azul" style="background:#0E3A6E"></button>
+<button class="bd-sw" type="button" data-color="#111111" aria-label="Negro" title="Negro" style="background:#111111"></button>
+<button class="bd-sw" type="button" data-color="#C0392B" aria-label="Rojo" title="Rojo" style="background:#C0392B"></button>
+<button class="bd-sw" type="button" data-color="#1E8449" aria-label="Verde" title="Verde" style="background:#1E8449"></button>
+<button class="bd-sw" type="button" data-color="#B9770E" aria-label="Naranja" title="Naranja" style="background:#B9770E"></button>
+<button class="bd-sw" type="button" data-color="#7D3C98" aria-label="Morado" title="Morado" style="background:#7D3C98"></button>
+<span class="bd-colorwrap" title="Otro color"><input type="color" value="#0e3a6e" aria-label="Otro color"></span>
+</span>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-widths" role="group" aria-label="Grosor">
+<button class="bd-width" type="button" data-width="2" aria-label="Grosor fino" title="Fino"><i style="width:5px;height:5px"></i></button>
+<button class="bd-width on" type="button" data-width="3.4" aria-label="Grosor medio" title="Medio"><i style="width:9px;height:9px"></i></button>
+<button class="bd-width" type="button" data-width="6.5" aria-label="Grosor grueso" title="Grueso"><i style="width:14px;height:14px"></i></button>
+</span>
+<span class="bd-break" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="zoomout" title="Alejar">-</button>
+<button class="bd-btn bd-zoom" type="button" data-act="zoomreset" title="Volver al 100 %">100 %</button>
+<button class="bd-btn" type="button" data-act="zoomin" title="Acercar">+</button>
+<button class="bd-btn" type="button" data-act="fit" title="Ajustar el dibujo a la pantalla">Ajustar</button>
+<button class="bd-btn" type="button" data-act="save" title="Guardar la pizarra como imagen PNG">Guardar imagen</button></div><div class="bdcanvas"><canvas id="pzcanvas" aria-label="Pizarra para dibujar" tabindex="0"></canvas></div></div></div>
+<div class="stepnav"><button type="button" class="prev" data-go="s5">&#8592; Paso 05</button><button type="button" class="next" data-go="s7">Paso 07 &#8594;</button></div>
+</section>
+<section class="step" id="s7">
+<p class="snum">07 · CIERRE</p>
+<div class="block"><h2>Lo que te llevas</h2><div class="deck" id="dk7">
+<div class="pane" data-label="Lo que te llevas">
+<div class="pt"><p class="ptq">Estoy cocinando · ¿Qué estás haciendo?</p><p class="ar" dir="rtl" lang="ar"><span class="lat" dir="ltr">estar</span><span class="arwrap" hidden> مصرّفة</span> <span class="lat" dir="ltr">+ gerundio</span><span class="arwrap" hidden>، للحاجة اللي بتحصل دلوقتي.</span></p></div>
+<div class="pt"><p class="ptq">cocinar → cocinando · comer → comiendo · leer → leyendo</p><p class="ar" dir="rtl" lang="ar"><span class="lat" dir="ltr">-ar ← -ando</span><span class="arwrap" hidden>، و</span><span class="lat" dir="ltr">-er/-ir ← -iendo</span><span class="arwrap" hidden>، وفيه شواذ بتتحفظ.</span></p></div>
+<div class="pt"><p class="ptq">Ahora no puedo, estoy ocupado. ¿Me llamas luego?</p><p class="ar" dir="rtl" lang="ar"><span class="arwrap" hidden>الرد بأدب في التليفون</span><span class="lat" dir="ltr">: un momento</span><span class="arwrap" hidden>،</span> <span class="lat" dir="ltr">ahora no puedo</span><span class="arwrap" hidden>،</span> <span class="lat" dir="ltr">¿me llamas luego?</span></p></div>
+</div>
+<div class="pane" data-label="Siguiente"><div class="nextp"><p class="ptag">SIGUIENTE</p><p class="es">Sesión 2 · Unidad 12 · Mis vacaciones pasadas — El pretérito indefinido.</p><p class="ar" dir="rtl" lang="ar"><span class="arwrap" hidden>الحصة ٢ · الوحدة ١٢ · أجازتي اللي فاتت — الماضي البسيط.</span></p></div></div>
+</div></div>
+<div class="stepnav"><button type="button" class="prev" data-go="s6">&#8592; Paso 06</button><span></span></div>
+</section></main>
+<script>(function(){
+  var uid=0;
+  function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;}
+  function norm(s){return (s||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function chip(parts){
+    var id='qc-'+(++uid);
+    var wrap=el('div','chipwrap');
+    var b=el('button','rev'); b.type='button'; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls',id);
+    b.innerHTML='<span class="rl">\u0628\u0627\u0644\u0639\u0631\u0628\u064a</span><span class="chev" aria-hidden="true">&#9662;</span>';
+    var w=el('div','arwrap'); w.id=id; w.hidden=true;
+    parts.forEach(function(p){ if(p){ var pp=el('p','ar2'); pp.innerHTML=p; w.appendChild(pp); } });
+    wrap.appendChild(b); wrap.appendChild(w);
+    return wrap;
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest?e.target.closest('button.rev'):null;
+    if(!b) return;
+    var t=document.getElementById(b.getAttribute('aria-controls'));
+    if(!t) return;
+    var open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded', open?'false':'true');
+    t.hidden=open;
+  });
+
+  /* every question on the screen at once; each keeps its own state */
+  function one(it, idx, total, onAnswer){
+    var card=el('div','qcard');
+    var head=el('div','qhead');
+    head.appendChild(el('span','dot'));
+    head.appendChild(el('span',null,'Pregunta '+(it.n!=null?it.n:(idx+1))+' de '+(it.total!=null?it.total:total)+(it.use?(' \u00b7 '+it.use):'')));
+    card.appendChild(head);
+    var stem = el('p','qnum', it.q);
+    if(/[\u0600-\u06ff]/.test(String(it.q||''))){ stem.setAttribute('dir','rtl'); stem.setAttribute('lang','ar'); }
+    card.appendChild(stem);
+    if(it.instr) card.appendChild(el('p','qinstr', it.instr));
+    var fb=el('div','fb'); fb.hidden=true; fb.setAttribute('role','status');
+    var arabic=[]; if(it.qar) arabic.push(it.qar);
+    var answered=false, picked=null, opts=[], inp=null;
+    function reveal(ok){
+      fb.hidden=false; fb.className='fb '+(ok?'ok':'no');
+      fb.appendChild(el('span','fbt', ok?'Correcto. ':'Casi. '));
+      fb.appendChild(el('span','fbs', it.why||''));
+      if(it.whyar) fb.appendChild(chip([it.whyar]));
+    }
+    var check=el('button','check','Comprobar'); check.type='button';
+    if(it.opts){
+      it.opts.forEach(function(o,k){
+        var b=el('button','opt'); b.type='button';
+        b.appendChild(el('span','lt', String.fromCharCode(65+k)));
+        b.appendChild(el('span','ot', o.t));
+        if(o.ar) arabic.push(String.fromCharCode(65+k)+'. '+o.ar);
+        opts.push(b);
+        b.onclick=function(){
+          if(answered) return;
+          picked=k;
+          opts.forEach(function(x){ x.dataset.state=''; });
+          b.dataset.state='sel';
+          check.disabled=false;
+        };
+        card.appendChild(b);
+      });
+      check.disabled=true;
+      check.onclick=function(){
+        if(answered||picked===null) return;
+        answered=true; check.hidden=true;
+        opts.forEach(function(x){ x.disabled=true; });
+        var ok = picked===it.a;
+        if(ok){ opts[picked].dataset.state='ok'; }
+        else { opts[picked].dataset.state='no'; if(opts[it.a]) opts[it.a].dataset.state='ok'; }
+        reveal(ok);
+        if(onAnswer) onAnswer(ok);
+      };
+    } else {
+      var row=el('div','inrow');
+      inp=el('input','gap'); inp.type='text'; inp.placeholder='Escribe aqu\u00ed';
+      inp.autocapitalize='off'; inp.autocomplete='off';
+      row.appendChild(inp); card.appendChild(row);
+      check.onclick=function(){
+        if(answered) return;
+        var acc=(it.type instanceof Array)?it.type:[it.type];
+        var ok=acc.some(function(x){ return norm(inp.value)===norm(x); });
+        answered=true;
+        inp.dataset.state = ok ? 'ok' : 'no';
+        inp.disabled=true; check.disabled=true;
+        check.textContent = ok ? 'Correcto' : 'Mira la respuesta: '+(acc[0]||'');
+        reveal(ok);
+        if(onAnswer) onAnswer(ok);
+      };
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); check.click(); } });
+    }
+    if(arabic.length) card.appendChild(chip(arabic));
+    card.appendChild(check); card.appendChild(fb);
+    return card;
+  }
+
+  function mount(host, items, onDone){
+    if(!host) return;
+    host.innerHTML='';
+    var list=el('div','qlist');
+    var right=0, done=0;
+    var tally=el('p','qtally','0 de '+items.length+' contestadas');
+    function bump(ok){ done++; if(ok) right++; tally.textContent=done+' de '+items.length+' contestadas \u00b7 '+right+(right===1?' correcta':' correctas'); if(done===items.length && onDone) onDone(right, items.length); }
+    list.appendChild(tally);
+    items.forEach(function(it, i){ list.appendChild(one(it, i, items.length, bump)); });
+    host.appendChild(list);
+  }
+
+  /* a uso's three questions, all on the screen, beside the uso */
+  function mountGate(host, items, onPass){
+    if(!host) return;
+    host.innerHTML='';
+    var right=0, done=0;
+    var tally=el('p','gtally','0 de '+items.length+' correctas');
+    host.appendChild(tally);
+    items.forEach(function(it, i){
+      var c=one(it, i, items.length, function(ok){
+        done++; if(ok) right++;
+        tally.textContent=right+' de '+items.length+' correctas';
+        if(done===items.length && onPass) onPass(right===items.length);
+      });
+      host.appendChild(c);
+    });
+  }
+  /* one honest tally across several containers (the video step: 2 questions per clip, 16 in all) */
+  function mountSplit(groups, tallyHost, total, onDone){
+    var right=0, done=0, n=0;
+    var tally=el('p','qtally','0 de '+total+' contestadas');
+    if(tallyHost){ tallyHost.innerHTML=''; tallyHost.appendChild(tally); }
+    groups.forEach(function(g){
+      if(!g.host) return;
+      g.host.innerHTML='';
+      g.items.forEach(function(it){
+        n++; it.n=n; it.total=total;
+        g.host.appendChild(one(it, n-1, total, function(ok){
+          done++; if(ok) right++;
+          tally.textContent=done+' de '+total+' contestadas \u00b7 '+right+(right===1?' correcta':' correctas');
+          if(done===total && onDone) onDone(right, total);
+        }));
+      });
+    });
+  }
+  window.QC={mount:mount, mountGate:mountGate, mountSplit:mountSplit};
+})();</script>
+<script>
+var C=[{"q": "«Su madre está cocinando la cena». ¿Por qué «está cocinando» y no «cocina»?", "qar": "ليه <span class=\"lat\" dir=\"ltr\">«está cocinando»</span> مش <span class=\"lat\" dir=\"ltr\">«cocina»</span>؟", "opts": [{"t": "Porque la acción pasa ahora mismo, en este momento."}, {"t": "Porque cocina todos los días."}, {"t": "Porque la madre es una persona."}], "a": 0, "why": "El continuo es para el momento: está cocinando ahora. Para la costumbre se usa el presente: cocina todos los días.", "whyar": "المستمر للحظة دي<span class=\"lat\" dir=\"ltr\">: está cocinando</span> دلوقتي. وللعادي بنقول <span class=\"lat\" dir=\"ltr\">cocina todos los días.</span>"}, {"q": "«Su padre está leyendo el periódico». ¿Cuál es el gerundio del verbo?", "opts": [{"t": "leyendo"}, {"t": "leiendo"}, {"t": "leído"}], "a": 0, "why": "Leer es irregular: leer → leyendo.", "whyar": "<span class=\"lat\" dir=\"ltr\">leer</span> شاذة<span class=\"lat\" dir=\"ltr\">: leer ← leyendo.</span>"}, {"q": "«Su hermano pequeño está jugando». ¿Por qué «está» y no «es»?", "qar": "ليه <span class=\"lat\" dir=\"ltr\">«está»</span> مش <span class=\"lat\" dir=\"ltr\">«es»</span>؟", "opts": [{"t": "Porque dice qué está haciendo ahora, no cómo es."}, {"t": "Porque el hermano es pequeño."}, {"t": "Porque juega todos los días."}], "a": 0, "why": "El continuo se construye con estar, nunca con ser.", "whyar": "المستمر بـ<span class=\"lat\" dir=\"ltr\">estar</span>، وعمره ما يبقى بـ<span class=\"lat\" dir=\"ltr\">ser.</span>"}, {"q": "«Su hermana está hablando por teléfono». ¿Qué dos piezas forman la frase verbal?", "opts": [{"t": "Estar y el gerundio: está + hablando."}, {"t": "Dos verbos en presente."}, {"t": "Ser y un adjetivo."}], "a": 0, "why": "Estar conjugado + gerundio del verbo principal.", "whyar": "<span class=\"lat\" dir=\"ltr\">estar</span> مصرّفة + اسم الفاعل."}, {"q": "«ahora mismo no puede salir». ¿Qué hace «ahora mismo»?", "opts": [{"t": "Marca que es en este momento exacto."}, {"t": "Marca que es todos los días."}, {"t": "Marca que es mañana."}], "a": 0, "why": "Ahora mismo insiste en el momento presente.", "whyar": "<span class=\"lat\" dir=\"ltr\">ahora mismo</span> بتأكد على اللحظة دي."}, {"q": "«¿me llamas luego?». ¿Qué pide Omar?", "opts": [{"t": "Que le llame más tarde."}, {"t": "Que le llame ahora mismo."}, {"t": "Que no le llame."}], "a": 0, "why": "Luego es más tarde; ahora mismo sería el momento.", "whyar": "<span class=\"lat\" dir=\"ltr\">luego =</span> بعدين؛ و<span class=\"lat\" dir=\"ltr\">ahora mismo =</span> دلوقتي."}, {"q": "«te llamo a las nueve». ¿Qué hora es en la frase?", "opts": [{"t": "Las nueve de la noche."}, {"t": "Las nueve de la mañana."}, {"t": "Las seis."}], "a": 0, "why": "Por el contexto (seis de la tarde, cena) son las nueve de la noche.", "whyar": "من السياق (ستة العصر والعشا) تبقى تسعة بالليل."}, {"q": "«ya no estudia: está viendo la tele». ¿Qué dice «ya no»?", "opts": [{"t": "Que antes estudiaba y ahora no."}, {"t": "Que nunca estudia."}, {"t": "Que estudia más tarde."}], "a": 0, "why": "«Ya no» dice que la acción terminó.", "whyar": "<span class=\"lat\" dir=\"ltr\">«ya no»</span> بتقول إن الفعل خلص."}, {"q": "«Su madre está limpiando la cocina». ¿Cuál es el infinitivo?", "opts": [{"t": "limpiar"}, {"t": "limpiando"}, {"t": "limpio"}], "a": 0, "why": "Limpiando viene de limpiar.", "whyar": "<span class=\"lat\" dir=\"ltr\">limpiando</span> أصلها <span class=\"lat\" dir=\"ltr\">limpiar.</span>"}, {"q": "«está escribiendo un correo». ¿Por qué «-iendo» y no «-ando»?", "opts": [{"t": "Porque escribir acaba en -ir."}, {"t": "Porque el correo es largo."}, {"t": "Porque es una pregunta."}], "a": 0, "why": "-ar hace -ando; -er e -ir hacen -iendo.", "whyar": "<span class=\"lat\" dir=\"ltr\">-ar</span> بتعمل <span class=\"lat\" dir=\"ltr\">-ando</span>؛ و<span class=\"lat\" dir=\"ltr\">-er</span> و<span class=\"lat\" dir=\"ltr\">-ir</span> بيعملوا <span class=\"lat\" dir=\"ltr\">-iendo.</span>"}, {"q": "«todos están ocupados». ¿Qué significa «ocupado» aquí?", "opts": [{"t": "Que están haciendo algo y no pueden atender."}, {"t": "Que la casa está llena."}, {"t": "Que están cansados."}], "a": 0, "why": "Ocupado dice que alguien está en medio de una tarea.", "whyar": "<span class=\"lat\" dir=\"ltr\">ocupado</span> يعني مشغول في حاجة."}, {"q": "En «estoy estudiando», ¿qué palabra lleva la información de quién?", "opts": [{"t": "«estoy», porque estar va conjugado."}, {"t": "«estudiando», porque es el verbo principal."}, {"t": "Ninguna de las dos."}], "a": 0, "why": "El gerundio no cambia; quien cambia es estar: estoy, estás, está…", "whyar": "الـ<span class=\"lat\" dir=\"ltr\">gerundio</span> مابيتغيرش؛ اللي بيتغير <span class=\"lat\" dir=\"ltr\">estar: estoy, estás, está…</span>"}];
+var GD={"u1": [{"q": "Quieres decir que ahora, en este momento, estudias.", "opts": [{"t": "Estoy estudiando."}, {"t": "Estudio."}, {"t": "Soy estudiando."}], "a": 0, "why": "Para el momento se usa estar + gerundio.", "whyar": "للحظة دي <span class=\"lat\" dir=\"ltr\">estar + gerundio.</span>"}, {"q": "«Cocino todos los días»: ¿qué dice la frase?", "opts": [{"t": "Una costumbre."}, {"t": "Lo que pasa ahora."}, {"t": "Lo que pasó ayer."}], "a": 0, "why": "El presente simple dice la costumbre.", "whyar": "المضارع البسيط للعادة."}, {"q": "«Soy estudiando»: ¿qué pasa?", "opts": [{"t": "Mal: el continuo va con estar."}, {"t": "Bien."}, {"t": "Mal solo en plural."}], "a": 0, "why": "Nunca ser + gerundio.", "whyar": "عمرها <span class=\"lat\" dir=\"ltr\">ser + gerundio.</span>"}], "u2": [{"q": "hablar → ___", "opts": [{"t": "hablando"}, {"t": "habliendo"}, {"t": "hablado"}], "a": 0, "why": "-ar hace -ando.", "whyar": "<span class=\"lat\" dir=\"ltr\">-ar</span> بتعمل <span class=\"lat\" dir=\"ltr\">-ando.</span>"}, {"q": "escribir → ___", "opts": [{"t": "escribiendo"}, {"t": "escribando"}, {"t": "escribido"}], "a": 0, "why": "-ir hace -iendo.", "whyar": "<span class=\"lat\" dir=\"ltr\">-ir</span> بتعمل <span class=\"lat\" dir=\"ltr\">-iendo.</span>"}, {"q": "«Ellos ___ comiendo»: ¿qué cambia con ellos?", "opts": [{"t": "estar: están"}, {"t": "el gerundio: comiendon"}, {"t": "nada"}], "a": 0, "why": "Solo cambia estar; el gerundio no cambia.", "whyar": "بس <span class=\"lat\" dir=\"ltr\">estar</span> اللي بتتغير؛ والـ<span class=\"lat\" dir=\"ltr\">gerundio</span> مابتتغيرش."}], "u3": [{"q": "leer → ___", "opts": [{"t": "leyendo"}, {"t": "leiendo"}, {"t": "leendo"}], "a": 0, "why": "Leer es irregular: leyendo.", "whyar": "<span class=\"lat\" dir=\"ltr\">leer</span> شاذة<span class=\"lat\" dir=\"ltr\">: leyendo.</span>"}, {"q": "dormir → ___", "opts": [{"t": "durmiendo"}, {"t": "dormiendo"}, {"t": "dormando"}], "a": 0, "why": "Dormir cambia o → u: durmiendo.", "whyar": "<span class=\"lat\" dir=\"ltr\">dormir</span> بتبدل <span class=\"lat\" dir=\"ltr\">o ← u: durmiendo.</span>"}, {"q": "ir → ___", "opts": [{"t": "yendo"}, {"t": "iendo"}, {"t": "iendo se"}], "a": 0, "why": "Ir hace yendo.", "whyar": "<span class=\"lat\" dir=\"ltr\">ir</span> بتعمل <span class=\"lat\" dir=\"ltr\">yendo.</span>"}], "u4": [{"q": "«Yo cocinando la cena»: ¿qué falta?", "opts": [{"t": "El verbo estar: yo estoy cocinando."}, {"t": "El artículo."}, {"t": "Nada."}], "a": 0, "why": "Sin estar no hay continuo.", "whyar": "من غير <span class=\"lat\" dir=\"ltr\">estar</span> مفيش مستمر."}, {"q": "«Nosotros ___ preparando la cena».", "opts": [{"t": "estamos"}, {"t": "estáis"}, {"t": "están"}], "a": 0, "why": "Nosotros → estamos.", "whyar": "<span class=\"lat\" dir=\"ltr\">nosotros ← estamos.</span>"}, {"q": "«¿Qué ___ haciendo tú?»", "opts": [{"t": "estás"}, {"t": "está"}, {"t": "estoy"}], "a": 0, "why": "Tú → estás.", "whyar": "<span class=\"lat\" dir=\"ltr\">tú ← estás.</span>"}], "u5": [{"q": "«___ no puedo, estoy ocupado».", "opts": [{"t": "Ahora"}, {"t": "Mañana"}, {"t": "Ayer"}], "a": 0, "why": "El momento presente: ahora.", "whyar": "اللحظة الحالية<span class=\"lat\" dir=\"ltr\">: ahora.</span>"}, {"q": "Quieres insistir en este instante exacto.", "opts": [{"t": "Ahora mismo"}, {"t": "Luego"}, {"t": "Todos los días"}], "a": 0, "why": "Ahora mismo insiste en el instante.", "whyar": "<span class=\"lat\" dir=\"ltr\">ahora mismo</span> بتأكد على اللحظة."}, {"q": "«En este momento estoy en casa»: ¿qué dice «en este momento»?", "opts": [{"t": "Lo que pasa ahora."}, {"t": "Lo que pasa siempre."}, {"t": "Lo que pasó antes."}], "a": 0, "why": "Marca el presente.", "whyar": "بتحدد الحاضر."}], "u6": [{"q": "Alguien te llama y estás ocupado. ¿Qué dices?", "opts": [{"t": "Ahora no puedo, estoy ocupado. ¿Me llamas luego?"}, {"t": "No."}, {"t": "¿Qué hora es?"}], "a": 0, "why": "Es la fórmula cortés del libro.", "whyar": "دي الصيغة المؤدبة في الكتاب."}, {"q": "«¿Me llamas luego?»: ¿qué pide?", "opts": [{"t": "Una llamada más tarde."}, {"t": "Una llamada ahora."}, {"t": "Que no le llames."}], "a": 0, "why": "Luego = más tarde.", "whyar": "<span class=\"lat\" dir=\"ltr\">luego =</span> بعدين."}, {"q": "Quieres hablar con Omar en el teléfono.", "opts": [{"t": "¿Puedo hablar con Omar?"}, {"t": "¿Me llamas luego?"}, {"t": "Estoy ocupado."}], "a": 0, "why": "Así se pide hablar con alguien.", "whyar": "كده بنطلب نكلم حد."}]};
+var CQ=[{"q": "«¿Puedo hablar con Omar?». ¿Para qué sirve la frase?", "opts": [{"t": "Para pedir hablar con alguien por teléfono."}, {"t": "Para preguntar qué hace Omar."}, {"t": "Para despedirse."}], "a": 0, "why": "Es la fórmula del libro para pedir a alguien al teléfono.", "whyar": "دي صيغة الكتاب لطلب حد في التليفون."}, {"q": "«Estoy estudiando español y escuchando música». ¿Qué dice la frase?", "opts": [{"t": "Dos acciones que pasan a la vez, ahora."}, {"t": "Dos costumbres."}, {"t": "Dos acciones de ayer."}], "a": 0, "why": "Dos gerundios con un solo estar: las dos pasan ahora.", "whyar": "اتنين <span class=\"lat\" dir=\"ltr\">gerundio</span> مع <span class=\"lat\" dir=\"ltr\">estar</span> واحدة: الاتنين بيحصلوا دلوقتي."}, {"q": "«Ahora no puedo, estoy ocupado». ¿Por qué «estoy» y no «soy»?", "opts": [{"t": "Porque dice cómo está en este momento."}, {"t": "Porque es un hombre."}, {"t": "Porque estudia español."}], "a": 0, "why": "El estado de ahora va con estar.", "whyar": "حالة دلوقتي بـ<span class=\"lat\" dir=\"ltr\">estar.</span>"}, {"q": "«mañana tengo un examen». ¿Qué palabra dice el día siguiente?", "opts": [{"t": "«mañana»."}, {"t": "«tengo»."}, {"t": "«examen»."}], "a": 0, "why": "Mañana = el día siguiente.", "whyar": "<span class=\"lat\" dir=\"ltr\">mañana =</span> اليوم اللي بعده."}, {"q": "«te llamo luego». ¿Qué ofrece Omar?", "opts": [{"t": "Llamarla más tarde, a las nueve."}, {"t": "Llamarla ahora mismo."}, {"t": "Ir al cine."}], "a": 0, "why": "Luego, y concreta la hora después.", "whyar": "<span class=\"lat\" dir=\"ltr\">luego</span>، وبعدها بيحدد الساعة."}, {"q": "«A las nueve ya no estudio: estoy viendo la tele». ¿Qué dice «ya no»?", "opts": [{"t": "Que a esa hora la acción de estudiar ha terminado."}, {"t": "Que nunca estudia."}, {"t": "Que estudia por la mañana."}], "a": 0, "why": "«Ya no» marca el final de la acción.", "whyar": "<span class=\"lat\" dir=\"ltr\">«ya no»</span> بتقول إن الفعل خلص."}, {"q": "En «mi madre está cocinando», ¿quién cocina?", "opts": [{"t": "La madre de Omar."}, {"t": "Omar."}, {"t": "La hermana."}], "a": 0, "why": "El sujeto va delante: mi madre.", "whyar": "الفاعل قبل الفعل<span class=\"lat\" dir=\"ltr\">: mi madre.</span>"}, {"q": "«¿Y qué haces a las nueve?». ¿Por qué el presente «haces» y no el continuo?", "opts": [{"t": "Porque pregunta por un plan a una hora, no por lo que pasa ahora."}, {"t": "Porque las nueve es plural."}, {"t": "Porque Omar es un hombre."}], "a": 0, "why": "Para un plan se usa el presente; el continuo es para el momento.", "whyar": "للخطة بنستخدم المضارع؛ والمستمر للحظة."}];
+</script>
+<script>
+(function(){
+  QC.mount(document.getElementById('qc'), C);
+  if(document.getElementById('cq')) QC.mount(document.getElementById('cq'), CQ);
+  var passed={};
+  document.querySelectorAll('.pane[data-gkey]').forEach(function(p){
+    var k=p.getAttribute('data-gkey'), g=p.querySelector('.ghost');
+    if(g && GD[k]) QC.mountGate(g, GD[k], function(all){ passed[k]=all; });
+  });
+  /* decks */
+  function makeDeck(id){
+    var host=document.getElementById(id); if(!host) return null;
+    var panes=[].slice.call(host.children).filter(function(x){return x.classList.contains('pane');});
+    if(!panes.length) return null;
+    var i=0;
+    var bar=document.createElement('div'); bar.className='deckbar';
+    var prev=document.createElement('button'); prev.type='button'; prev.className='dprev';
+    prev.innerHTML='&#8592; <span class="dlab">Anterior</span>';
+    var cnt=document.createElement('span'); cnt.className='dcnt';
+    var next=document.createElement('button'); next.type='button'; next.className='dnext'; next.textContent='Siguiente';
+    bar.appendChild(prev); bar.appendChild(cnt); bar.appendChild(next);
+    host.insertBefore(bar, host.firstChild);
+    function paint(){
+      panes.forEach(function(p,k){ p.hidden = k!==i; });
+      cnt.textContent = panes[i].getAttribute('data-label') || ((i+1)+' de '+panes.length);
+      prev.disabled = (i===0);
+      var last = (i===panes.length-1);
+      next.disabled = last;
+      next.textContent = last ? 'Fin del paso' : 'Siguiente';
+    }
+    prev.onclick=function(){ if(i>0){ i--; paint(); } };
+    next.onclick=function(){ if(i<panes.length-1){ i++; paint(); } };
+    paint();
+    return {go:function(n){ i=n; paint(); }};
+  }
+  var dk1=makeDeck('dk1'), dk6=makeDeck('dk6'), dk7=makeDeck('dk7');
+  /* steps */
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  function showStep(id){
+    steps.forEach(function(x){ x.classList.toggle('active', x.id===id); });
+    document.querySelectorAll('.spine a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','step'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.spine a').forEach(function(a){
+    a.addEventListener('click', function(ev){ ev.preventDefault(); showStep(a.getAttribute('href').slice(1)); });
+  });
+  document.querySelectorAll('.stepnav button[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ showStep(b.getAttribute('data-go')); });
+  });
+  showStep('s1');
+  /* story reveal */
+  var rs=document.getElementById('rstory'), sb=document.getElementById('storybox');
+  if(rs&&sb){ rs.addEventListener('click', function(){ sb.hidden=!sb.hidden; rs.setAttribute('aria-expanded', sb.hidden?'false':'true'); rs.textContent = sb.hidden ? 'Leer la historia completa' : 'Ocultar la historia'; }); }
+  /* vocabulary reveal */
+  document.querySelectorAll('.vcards .vcard .rvl').forEach(function(rv){
+    var c=rv.closest('.vcard'), d=c.querySelector('.rvd');
+    rv.addEventListener('click', function(){
+      var open=rv.getAttribute('aria-expanded')==='true';
+      rv.setAttribute('aria-expanded', open?'false':'true'); d.hidden=open;
+      rv.textContent = open ? 'Ver la frase' : 'Ocultar';
+    });
+  });
+  /* dictation reveal */
+  document.querySelectorAll('.rvl2').forEach(function(b){
+    if(b.id==='rstory') return;
+    b.addEventListener('click', function(){ var p=b.parentNode.querySelector('.dct'); if(!p) return;
+      p.hidden=!p.hidden; b.textContent = p.hidden ? 'Ver la frase' : 'Ocultar'; });
+  });
+  /* practice gaps */
+  document.querySelectorAll('.chk').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pt=b.closest('.pt'), fb=pt.querySelector('.fb2'), inp=pt.querySelector('input.gap');
+      var norm=function(s){ return (s||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,''); };
+      var ok = inp && norm(inp.value)===norm(b.dataset.a);
+      fb.hidden=false; fb.className='fb2 '+(ok?'ok':'no');
+      fb.textContent = ok ? 'Correcto.' : 'Mira la respuesta: '+b.dataset.a+'.';
+    });
+  });
+  /* video facades */
+  function vReset(fr){
+    var ifr=fr.querySelector('iframe.vplayer'); if(ifr) ifr.remove();
+    var op=fr.parentNode.querySelector('.vopen'); if(op) op.remove();
+    var fa=fr.querySelector('.vfacade'); if(fa) fa.style.display='';
+  }
+  document.querySelectorAll('.vfacade').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id=b.getAttribute('data-id'), st=b.getAttribute('data-start'), fr=b.parentNode;
+      document.querySelectorAll('.vframe').forEach(function(o){ if(o!==fr) vReset(o); });
+      vReset(fr);
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube.com/embed/'+id+'?start='+st+'&autoplay=1&enablejsapi=1&rel=0&playsinline=1';
+      f.title=b.getAttribute('aria-label')||''; f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.setAttribute('allowfullscreen',''); f.setAttribute('referrerpolicy','strict-origin-when-cross-origin'); f.className='vplayer';
+      fr.appendChild(f); b.style.display='none';
+      var a=document.createElement('a'); a.className='vopen'; a.href='https://www.youtube.com/watch?v='+id+'&t='+st+'s';
+      a.target='_blank'; a.rel='noopener'; a.textContent='Abrir en YouTube ↗';
+      fr.parentNode.insertBefore(a, fr.nextSibling);
+    });
+  });
+  window.addEventListener('message', function(e){
+    if(!/youtube\.com$/.test((e.origin||'').replace(/^https?:\/\//,''))) return;
+    var d; try{ d=JSON.parse(e.data); }catch(err){ return; }
+    if(!d || d.event!=='onStateChange') return;
+    if(d.info===0 || d.info===2){
+      document.querySelectorAll('.vframe').forEach(function(fr){
+        if(fr.querySelector('iframe.vplayer') && !fr.querySelector('.vfacade').offsetParent) vReset(fr);
+      });
+    }
+  });
+  /* video questions */
+  document.querySelectorAll('.vqg').forEach(function(g){
+    var key=parseInt(g.getAttribute('data-key'),10), fb=g.querySelector('.vfb');
+    g.querySelectorAll('.vo').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i=parseInt(b.getAttribute('data-i'),10);
+        g.querySelectorAll('.vo').forEach(function(x){ x.removeAttribute('data-state'); });
+        b.setAttribute('data-state', i===key?'ok':'no');
+        if(i!==key){ var k=g.querySelector('.vo[data-i="'+key+'"]'); if(k) k.setAttribute('data-state','ok'); }
+        if(fb) fb.hidden=false;
+      });
+    });
+  });
+})();
+</script>
+<script>(function(){
+  var cv=document.getElementById('pzc'); if(!cv) return;
+  var box=cv.parentNode, ctx=cv.getContext('2d');
+  var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,3);
+  var tool='pen', strokes=[], redo=[], cur=null, off={x:0,y:0}, panning=false, panFrom=null;
+  var INK='#0E3A6E', ERASE=26, PEN=3.2;
+  function size(){
+    var r=box.getBoundingClientRect();
+    W=Math.max(200,Math.round(r.width)); H=Math.round(Math.min(420,Math.max(260,W*0.62)));
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    cv.style.width=W+'px'; cv.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    paint();
+  }
+  function paint(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,W,H);
+    strokes.forEach(function(st){
+      ctx.save();
+      ctx.lineJoin='round'; ctx.lineCap='round';
+      ctx.lineWidth = st.t==='eraser' ? ERASE : PEN;
+      if(st.t==='eraser'){ ctx.globalCompositeOperation='destination-out'; }
+      else { ctx.strokeStyle=INK; }
+      ctx.beginPath();
+      st.pts.forEach(function(p,i){
+        var x=p[0]+off.x, y=p[1]+off.y;
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      });
+      if(st.pts.length===1){ ctx.lineTo(st.pts[0][0]+off.x+0.1, st.pts[0][1]+off.y+0.1); }
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+  function pos(e){
+    var r=cv.getBoundingClientRect();
+    return [Math.round((e.clientX-r.left)), Math.round((e.clientY-r.top))];
+  }
+  cv.addEventListener('pointerdown',function(e){
+    cv.setPointerCapture(e.pointerId);
+    if(tool==='pan'){ panning=true; panFrom=[e.clientX,e.clientY]; return; }
+    cur={t:tool, pts:[pos(e)]}; strokes.push(cur); redo.length=0; paint();
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(panning && panFrom){
+      off.x += e.clientX-panFrom[0]; off.y += e.clientY-panFrom[1];
+      panFrom=[e.clientX,e.clientY]; paint(); return;
+    }
+    if(!cur) return;
+    cur.pts.push(pos(e)); paint();
+  });
+  function end(e){
+    if(panning){ panning=false; panFrom=null; return; }
+    if(cur){ if(cur.pts.length===1) cur.pts.push([cur.pts[0][0]+0.1,cur.pts[0][1]+0.1]); cur=null; }
+  }
+  cv.addEventListener('pointerup',end);
+  cv.addEventListener('pointercancel',end);
+  cv.addEventListener('pointerleave',end);
+  document.querySelectorAll('.pizarra .bd-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-tool'), a=b.getAttribute('data-act');
+      if(t){
+        tool=t;
+        document.querySelectorAll('.pizarra .bd-btn[data-tool]').forEach(function(x){
+          var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false');
+        });
+        cv.style.cursor = t==='pan' ? 'grab' : 'crosshair';
+        return;
+      }
+      if(a==='undo'){ if(strokes.length){ redo.push(strokes.pop()); paint(); } }
+      if(a==='redo'){ if(redo.length){ strokes.push(redo.pop()); paint(); } }
+      if(a==='clear'){ strokes.length=0; redo.length=0; off={x:0,y:0}; paint(); }
+    });
+  });
+  window.addEventListener('resize',size);
+  size();
+})();</script>
+<script src="../../../assets/pizarra.js" defer></script><div class="bd bd--dark" id="board" data-pizarra="1" aria-hidden="true" style="display:none">
+  <div class="bd-bar"><div class="bd-grp"><button class="bd-btn on" type="button" data-tool="pen" aria-pressed="true" title="Lápiz (P)">Lápiz</button>
+<button class="bd-btn" type="button" data-tool="marker" aria-pressed="false" title="Resaltador (M)">Resaltador</button>
+<button class="bd-btn" type="button" data-tool="eraser" aria-pressed="false" title="Goma (E)">Goma</button>
+<button class="bd-btn" type="button" data-tool="text" aria-pressed="false" title="Texto (T)">Texto</button>
+<button class="bd-btn" type="button" data-tool="select" aria-pressed="false" title="Seleccionar y mover (V)">Seleccionar</button>
+<button class="bd-btn" type="button" data-tool="pan" aria-pressed="false" title="Mover el lienzo (H)">Mover</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="undo" title="Deshacer (Ctrl+Z)">Deshacer</button>
+<button class="bd-btn" type="button" data-act="redo" title="Rehacer (Ctrl+Mayús+Z)">Rehacer</button>
+<button class="bd-btn" type="button" data-act="clear" title="Borrar todo">Borrar todo</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-colors" role="group" aria-label="Color">
+<button class="bd-sw on" type="button" data-color="#0E3A6E" aria-label="Azul" title="Azul" style="background:#0E3A6E"></button>
+<button class="bd-sw" type="button" data-color="#111111" aria-label="Negro" title="Negro" style="background:#111111"></button>
+<button class="bd-sw" type="button" data-color="#C0392B" aria-label="Rojo" title="Rojo" style="background:#C0392B"></button>
+<button class="bd-sw" type="button" data-color="#1E8449" aria-label="Verde" title="Verde" style="background:#1E8449"></button>
+<button class="bd-sw" type="button" data-color="#B9770E" aria-label="Naranja" title="Naranja" style="background:#B9770E"></button>
+<button class="bd-sw" type="button" data-color="#7D3C98" aria-label="Morado" title="Morado" style="background:#7D3C98"></button>
+<span class="bd-colorwrap" title="Otro color"><input type="color" value="#0e3a6e" aria-label="Otro color"></span>
+</span>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-widths" role="group" aria-label="Grosor">
+<button class="bd-width" type="button" data-width="2" aria-label="Grosor fino" title="Fino"><i style="width:5px;height:5px"></i></button>
+<button class="bd-width on" type="button" data-width="3.4" aria-label="Grosor medio" title="Medio"><i style="width:9px;height:9px"></i></button>
+<button class="bd-width" type="button" data-width="6.5" aria-label="Grosor grueso" title="Grueso"><i style="width:14px;height:14px"></i></button>
+</span>
+<span class="bd-break" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="zoomout" title="Alejar">-</button>
+<button class="bd-btn bd-zoom" type="button" data-act="zoomreset" title="Volver al 100 %">100 %</button>
+<button class="bd-btn" type="button" data-act="zoomin" title="Acercar">+</button>
+<button class="bd-btn" type="button" data-act="fit" title="Ajustar el dibujo a la pantalla">Ajustar</button>
+<button class="bd-btn" type="button" data-act="save" title="Guardar la pizarra como imagen PNG">Guardar imagen</button></div><button class="bd-close" type="button" aria-label="Cerrar la pizarra">&#10005; Cerrar</button></div>
+  <div class="bdcanvas bdcanvas--fill"><canvas id="pzcanvas-board" aria-label="Pizarra para dibujar" tabindex="0"></canvas></div>
+</div>
+<button class="bfab" type="button" aria-label="Abrir la pizarra" title="Pizarra"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+<script src="../../../assets/zoom-buttons.js" defer></script><button class="artog" id="artog" type="button" aria-pressed="false" aria-label="Mostrar u ocultar el árabe"><span class="dot" aria-hidden="true"></span><span class="rl">بالعربي</span></button>
+<script id="arswitchjs">
+(function(){
+  var b=document.getElementById('artog'); if(!b) return;
+  function set(on){
+    document.documentElement.classList.toggle('ar-on', on);
+    b.setAttribute('aria-pressed', on?'true':'false');
+    var w=document.querySelectorAll('.arwrap');
+    for(var i=0;i<w.length;i++){ if(on){w[i].removeAttribute('hidden');} else {w[i].setAttribute('hidden','');} }
+  }
+  b.addEventListener('click', function(){ set(!document.documentElement.classList.contains('ar-on')); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1.1 · Sesión 01 · Anécdotas · Spanish with Mo</title>
+<style>
+:root{
+  --navy:#012547; --navy-2:#0E3A6E; --cream:#FAF7F0; --gold:#B4741C; --gold-2:#8A5A12;
+  --ink:#2C3A4A; --line:#E4DCCB; --card:#FFFFFF; --soft:#F2EDE1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 Gentium,Georgia,serif}
+h1,h2,h3,h4{color:var(--navy);margin:0 0 .4em;line-height:1.2}
+h2{font-size:clamp(22px,2.4vw,30px)}
+h3{font-size:clamp(18px,1.8vw,22px)}
+p{margin:0 0 .7em}
+a{color:var(--navy-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(1,37,71,.18)}
+.top .bar{display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);display:inline-block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps a{color:#dfe6ef;text-decoration:none;font-size:13.5px;padding:6px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.16)}
+.steps a b{color:var(--gold);margin-right:4px}
+.steps a.active,.steps a:hover{background:rgba(255,255,255,.12);color:#fff}
+.topbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 12px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:6px 10px}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;color:#fff}
+.timer .lbl{font-size:12px;color:#c9d4e2}
+.timerbar{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:2px}
+.timerbar i{display:block;height:100%;background:var(--gold);width:0%}
+.hero{padding:34px 0 8px}
+.hero .kicker{color:var(--gold-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:6px 0 6px}
+.hero .sub{color:#5B6675;max-width:62ch}
+.reto{margin:18px 0 6px;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px}
+.reto h3{color:var(--gold);margin-bottom:6px}
+.reto p{color:#e7edf4;margin:0}
+section.step{padding:30px 0 6px;border-top:1px solid var(--line);margin-top:26px}
+.stephead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.num{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+.mins{color:#6b7688;font-size:14px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.guide h4{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.guide ol{margin:0;padding-left:20px}
+.guide li{margin:.25em 0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(1,37,71,.04)}
+.card h4{margin:0 0 6px;color:var(--navy)}
+.card .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.phrase{background:var(--soft);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0}
+.phrase b{color:var(--navy)}
+.ar{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif}
+.ar b{color:var(--gold)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--gold-2)}
+details[open]>summary::before{content:"▾ "}
+details .body{padding:0 14px 12px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+.audio{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+audio{width:100%}
+.transcript{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.transcript p{margin:0 0 .55em}
+.transcript .gap{color:var(--gold-2);font-weight:700}
+.frames{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.frames figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;height:120px;object-fit:cover}
+.frames figcaption{font-size:13.5px;padding:7px 9px;color:var(--ink)}
+.vocab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.vocab .v{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vocab .v img{width:100%;height:110px;object-fit:cover;display:block}
+.vocab .v .t{padding:9px 11px}
+.vocab .v b{color:var(--navy);font-size:17px}
+.vocab .v .pron{color:#6b7688;font-size:13.5px}
+.vocab .v .ex{font-size:14.5px;margin-top:4px}
+.counter{display:inline-flex;gap:10px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--navy);font-weight:700}
+.pending{background:#FFF8EC;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;color:var(--gold-2);font-weight:700;font-size:14px}
+button.mini{font-size:12.5px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);margin-left:6px}
+body.presentar .guide{display:none}
+body.presentar .card{padding:22px 24px}
+body.presentar h2{font-size:clamp(26px,3vw,36px)}
+body.presentar .steps a{font-size:14px}
+.practice input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:170px}
+.practice .ok{color:#1f6f5c;font-weight:700}
+.practice .no{color:#9b2c2c;font-weight:700}
+footer{padding:34px 0 60px;color:#6b7688;font-size:14px;text-align:center}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .top .bar{padding:8px 12px;gap:6px}
+  .brand{font-size:15px}
+  .topbtns{gap:6px;flex:1 1 100%;order:2}
+  .timer{padding:4px 8px}
+  .timer .t{font-size:15px}
+  button,.btn{padding:6px 10px;font-size:14px}
+  .steps{order:3;width:100%;margin-left:0;gap:5px}
+  .steps a{font-size:12px;padding:5px 7px}
+  .hero{padding:22px 0 4px}
+  .card,.guide{padding:13px 14px}
+  .frames img{height:104px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="dot"></span> Spanish with Mo</div>
+    <nav class="steps" id="steps">
+      <a href="index.html#s1"><b>01</b>Escucha · 15′</a>
+      <a href="index.html#s2"><b>02</b>Gramática · 30′</a>
+      <a href="index.html#s3"><b>03</b>Vídeo · 15′</a>
+      <a href="index.html#s4"><b>04</b>Vocabulario · 20′</a>
+      <a href="index.html#s5"><b>05</b>Conversación · 25′</a>
+      <a href="index.html#s6"><b>06</b>Práctica · 10′</a>
+      <a href="index.html#s7"><b>07</b>Cierre · 5′</a>
+    </nav>
+    <div class="topbtns">
+      <div class="timer">
+        <div>
+          <div class="lbl" id="timerLabel">Clase · 120 min</div>
+          <div class="t" id="timerClock">2:00:00</div>
+          <div class="timerbar"><i id="timerFill"></i></div>
+        </div>
+      </div>
+      <button class="primary" id="btnStart">Iniciar la clase</button>
+      <button class="ghost" id="btnPresent">Presentar</button>
+      <button class="ghost" id="btnPause">Pausar</button>
+      <button class="ghost" id="btnReset">Reiniciar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <p class="kicker">B1.1 · Sesión 01 · 120 min</p>
+    <h1>Anécdotas: ¡qué me pasó!</h1>
+    <p class="sub">Contar lo que te pasó, el pluscuamperfecto y las expresiones para reaccionar. Siete pasos, una historia real y tu propia anécdota al final.</p>
+  </div>
+
+  <div class="reto">
+    <h3>El reto abre la clase</h3>
+    <p>Antes de empezar: cuenta en dos frases algo que <b>habías hecho</b> antes de llegar hoy a clase. Después escucha la historia de Karim y fíjate en el orden de los pasados.</p>
+  </div>
+
+  <!-- 01 ESCUCHA -->
+  <section class="step" id="s1">
+    <div class="stephead"><span class="num">01</span><h2>Escucha</h2><span class="mins">15 min</span></div>
+
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden — toca un bloque y vas a esa parte</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las seis viñetas y di qué crees que pasó.</li>
+        <li>Escucha el audio sin leer el texto.</li>
+        <li>Lee y escucha otra vez, con los huecos de los verbos.</li>
+        <li>Contesta las seis preguntas en voz alta.</li>
+      </ol>
+    </div>
+
+    <div class="frames">
+      <figure><img src="assets/img/panel-1.jpg" alt="Viñeta 1: Karim llega a la fiesta"><figcaption>1. Karim llega tarde a la fiesta.</figcaption></figure>
+      <figure><img src="assets/img/panel-2.jpg" alt="Viñeta 2: Karim habla con sus amigos"><figcaption>2. Había perdido el autobús.</figcaption></figure>
+      <figure><img src="assets/img/panel-3.jpg" alt="Viñeta 3: Karim cuenta lo del móvil"><figcaption>3. El móvil se le había caído al agua.</figcaption></figure>
+      <figure><img src="assets/img/panel-4.jpg" alt="Viñeta 4: los amigos se sorprenden"><figcaption>4. Sus amigos se sorprenden.</figcaption></figure>
+      <figure><img src="assets/img/panel-5.jpg" alt="Viñeta 5: todos se ríen"><figcaption>5. Todos se ríen juntos.</figcaption></figure>
+      <figure><img src="assets/img/panel-6.jpg" alt="Viñeta 6: se hacen un selfi"><figcaption>6. Se hacen un selfi en la fiesta.</figcaption></figure>
+    </div>
+
+    <h3 style="margin-top:22px">1 · Escucha sin leer</h3>
+    <div class="audio"><span class="tag">Audio</span><audio controls preload="metadata" src="assets/audio/historia.mp3"></audio></div>
+    <p>Escucha una vez sin leer. Después pasa al texto y escucha otra vez con el texto delante.</p>
+
+    <h3>2 · Lee y escucha: los verbos en hueco</h3>
+    <details>
+      <summary>Mostrar el texto con huecos</summary>
+      <div class="body transcript">
+        <p>Os cuento algo que me pasó el martes. Resulta que salí de casa tarde y cuando llegué al metro me di cuenta de que <span class="gap">______</span> olvidado la cartera.</p>
+        <p>No tenía dinero para el billete. Un señor, que <span class="gap">______</span> visto mi problema, me ofreció el suyo. No me lo podía creer.</p>
+        <p>Más tarde, en la oficina, descubrí que mi compañera <span class="gap">______</span> guardado mi cartera en su bolso. <span class="gap">______</span> salido corriendo detrás de mí, pero no me <span class="gap">______</span> encontrado.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Ver respuesta esperada (solo después de hablar)</summary>
+      <div class="body">
+        <p><b>había</b> olvidado · <b>había</b> visto · <b>había</b> guardado · <b>Había</b> salido · <b>había</b> encontrado.</p>
+        <p><b>Por qué:</b> cada hueco es el hecho anterior; va con había + participio.</p>
+        <details><summary>بالعربي</summary><div class="body"><p>كل فراغ هو الفعل اللي حصل الأول، وبياخد había + اسم المفعول.</p></div></details>
+      </div>
+    </details>
+
+    <h3>3 · Habla: seis preguntas</h3>
+    <p>Contesta en voz alta, con frases completas. Primero hablas tú; después abres la respuesta esperada.</p>
+    <div class="grid g2">
+      <div class="card">
+        <p class="tag">Pregunta 1</p>
+        <h4>¿Qué día pasó la anécdota y qué había pasado antes?</h4>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Pasó un martes. Antes de salir de casa había olvidado la cartera, así que no tenía dinero para el billete.</p><p><b>Por qué:</b> primero el hecho anterior (había olvidado), después el pasado normal (no tenía).</p></div></details>
+      </div>
+      <div class="card">
+        <p class="tag">Pregunta 2</p>
+        <h4>¿Quién le ayudó y qué había visto esa persona?</h4>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Le ayudó un señor que había visto su problema y le ofreció su billete.</p><p><b>Por qué:</b> «había visto» explica qué sabía el señor antes de ayudar.</p></div></details>
+      </div>
+      <div class="card">
+        <p class="tag">Pregunta 3</p>
+        <h4>¿Dónde estaba la cartera al final?</h4>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Estaba en el bolso de su compañera, que había salido corriendo detrás de él.</p></div></details>
+      </div>
+      <div class="card">
+        <p class="tag">Pregunta 4</p>
+        <h4>¿Te ha pasado algo parecido? Cuéntalo en dos frases.</h4>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Una vez llegué tarde a una boda porque había perdido el autobús. Cuando llegué, todos ya habían empezado a comer.</p></div></details>
+      </div>
+      <div class="card">
+        <p class="tag">Pregunta 5</p>
+        <h4>¿Cómo reaccionarías si un amigo te cuenta esto?</h4>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Le diría: «¡No me digas! ¿Y luego?» y le preguntaría cómo lo arregló.</p></div></details>
+      </div>
+      <div class="card">
+        <p class="tag">Pregunta 6</p>
+        <h4>¿Qué es lo primero que haces tú cuando pierdes algo?</h4>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Primero pienso dónde lo había puesto la última vez y después llamo a casa para preguntar.</p></div></details>
+      </div>
+    </div>
+    <p style="margin-top:10px"><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+
+    <details><summary>بالعربي · شرح الخطوة</summary><div class="body"><p>اسمع الحكاية مرة من غير ما تقرا، وبعدين اقرا مع السماع. الفراغات كلها أفعال حصلت قبل الحدث الأساسي، وبتاخد <b>había + participio</b>. بعد كده جاوب الست أسئلة بصوت عالي قبل ما تفتح الإجابة.</p></div></details>
+  </section>
+
+  <!-- 02 GRAMÁTICA -->
+  <section class="step" id="s2">
+    <div class="stephead"><span class="num">02</span><h2>Gramática</h2><span class="mins">30 min</span></div>
+
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las dos parejas de frases y di cuál pasó antes.</li>
+        <li>Mira la forma: había + participio.</li>
+        <li>Lee los tres usos con sus ejemplos.</li>
+        <li>Ahora habla tú: cuenta tu anécdota con tres «había».</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <p class="tag">El contraste</p>
+      <h4>El pasado del pasado</h4>
+      <p>«Karim <b>llegó</b> tarde a la fiesta.» · «<b>Había perdido</b> el autobús.»</p>
+      <p>«Sus amigos <b>se sorprenden</b>.» · «El móvil se le <b>había caído</b> al agua.»</p>
+      <p>La frase con <b>había + participio</b> cuenta lo que pasó <b>primero</b>. La otra cuenta lo que pasó después.</p>
+      <details><summary>بالعربي</summary><div class="body"><p>الجملة اللي فيها <b>había + participio</b> بتحكي اللي حصل الأول، والتانية بتحكي اللي حصل بعده.</p></div></details>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <p class="tag">La forma</p>
+        <h4>haber en imperfecto + participio</h4>
+        <table>
+          <tr><th>Persona</th><th>haber</th><th>Ejemplo</th></tr>
+          <tr><td>yo</td><td>había</td><td>Ya había comido.</td></tr>
+          <tr><td>tú</td><td>habías</td><td>¿Ya habías visto la película?</td></tr>
+          <tr><td>él / ella / usted</td><td>había</td><td>El tren ya había salido.</td></tr>
+          <tr><td>nosotros</td><td>habíamos</td><td>Ya habíamos hecho la tarea.</td></tr>
+          <tr><td>vosotros</td><td>habíais</td><td>Ya lo habíais dicho.</td></tr>
+          <tr><td>ellos / ustedes</td><td>habían</td><td>Ya habían llegado.</td></tr>
+        </table>
+        <p><b>Participios irregulares:</b> hecho · dicho · visto · escrito · puesto · abierto · vuelto · roto.</p>
+        <p><b>Ojo:</b> el participio no cambia con la persona ni con el género: <b>había comido</b> para todos.</p>
+      </div>
+      <div class="card">
+        <p class="tag">Los tres usos</p>
+        <h4>Cuándo lo usamos</h4>
+        <p><b>1 · Dos hechos en el pasado:</b> el primero va en pluscuamperfecto.</p>
+        <p>Cuando llegué, la película ya había empezado.</p>
+        <p><b>2 · Experiencia antes de un momento del pasado.</b></p>
+        <p>Nunca había visto el mar antes de ese viaje.</p>
+        <p><b>3 · Con ya, todavía no y nunca,</b> para marcar el orden.</p>
+        <p>Todavía no había salido de casa cuando llamó.</p>
+        <div class="audio"><span class="tag">Audio</span><audio controls preload="metadata" src="assets/audio/pluscuamperfecto.mp3"></audio></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Contar y reaccionar</p>
+      <h4>«Resulta que» y «me di cuenta de que»</h4>
+      <div class="grid g2">
+        <div>
+          <p><b>Resulta que</b> presenta la sorpresa de la historia.</p>
+          <p>Resulta que la tienda estaba cerrada.</p>
+          <p><b>Me di cuenta de que</b> presenta el descubrimiento.</p>
+          <p>Me di cuenta de que no tenía dinero.</p>
+        </div>
+        <div>
+          <p><b>Para reaccionar:</b> ¡No me digas! · ¿Y luego? · ¡Qué suerte!</p>
+          <p>—Perdí el tren. —¡No me digas!</p>
+          <div class="audio"><span class="tag">Audio</span><audio controls preload="metadata" src="assets/audio/resulta-que.mp3"></audio></div>
+        </div>
+      </div>
+      <details><summary>Errores comunes</summary><div class="body">
+        <table>
+          <tr><th>Mal</th><th>Bien</th><th>Por qué</th></tr>
+          <tr><td>me di cuenta de que vi</td><td>me di cuenta de que había visto</td><td>el descubrimiento es de un hecho anterior</td></tr>
+          <tr><td>resulta de que</td><td>resulta que</td><td>sin «de»</td></tr>
+          <tr><td>yo di cuenta</td><td>me di cuenta</td><td>el pronombre es obligatorio</td></tr>
+        </table>
+      </div></details>
+      <details><summary>بالعربي</summary><div class="body"><p><b>resulta que</b> بتقدّم المفاجأة، و<b>me di cuenta de que</b> بتقدّم الاكتشاف. وللرد على صاحبك: ¡No me digas! / ¿Y luego? / ¡Qué suerte!</p></div></details>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Ahora habla tú</p>
+      <h4>Cuenta tu anécdota con tres «había»</h4>
+      <details><summary>¿Cómo hablo y cómo respondo? (3 pasos)</summary><div class="body">
+        <ol><li><b>Imita:</b> «Cuando llegué, ya había…».</li><li><b>Di tu idea:</b> qué había pasado antes, cómo te diste cuenta.</li><li><b>Responde y pregunta:</b> «¿Y a ti te ha pasado?».</li></ol>
+      </div></details>
+    </div>
+  </section>
+
+  <!-- 03 VÍDEO -->
+  <section class="step" id="s3">
+    <div class="stephead"><span class="num">03</span><h2>Vídeo</h2><span class="mins">15 min</span></div>
+
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira el clip y di de qué habla, sin leer nada.</li>
+        <li>Escucha cómo cuenta lo que había pasado antes y copia una frase.</li>
+        <li>Contesta: ¿qué pide? ¿qué le respondes?</li>
+        <li>Habla un minuto imitando el uso.</li>
+      </ol>
+    </div>
+
+    <p>Cuatro entrevistas reales en español. Mira un clip, escucha cómo cuenta la persona lo que había pasado antes, y después imita su forma de contar.</p>
+
+    <div class="grid g2" style="margin-top:14px">
+
+      <div class="card">
+        <p class="tag">Clip 1 · pluscuamperfecto</p>
+        <h4>Cómo vivir cuando la vida te cambia todo</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Albert Espinosa, escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=IoKhaljIXxc" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> cómo cuenta lo que <b>había pasado antes</b> de la enfermedad: «había…», «ya había…». Fíjate en el orden de los dos pasados, no en los detalles.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué había pasado antes de que cambiara su vida?</p><p>2. ¿Qué le respondes tú a alguien que cuenta esto?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p>
+      </div>
+
+      <div class="card">
+        <p class="tag">Clip 2 · resulta que</p>
+        <h4>«Intento que cada día sea una pequeña vida en 24 horas»</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Jordi Sierra i Fabra, escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=eZPcCyFSN-Y" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> las veces que abre una sorpresa con <b>resulta que</b> y cómo reacciona el entrevistador.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué sorpresa cuenta con «resulta que»?</p><p>2. ¿Qué dices tú para que siga contando?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p>
+      </div>
+
+      <div class="card">
+        <p class="tag">Clip 3 · me di cuenta de que</p>
+        <h4>Más fuerte que la adversidad</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Walter Riso, psicólogo y escritor</p>
+        <p><a href="https://www.youtube.com/watch?v=VKMjSmbJUcc" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> los momentos en los que dice <b>me di cuenta de que</b> para contar un descubrimiento del pasado.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿De qué se dio cuenta y cuándo?</p><p>2. ¿Qué habías pensado tú antes de una situación parecida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p>
+      </div>
+
+      <div class="card">
+        <p class="tag">Clip 4 · expresiones para reaccionar</p>
+        <h4>La motivación no basta para cambiar tu vida</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Mago More, conferenciante y humorista</p>
+        <p><a href="https://www.youtube.com/watch?v=CsGbnenVlvA" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> cómo reacciona el entrevistador cuando la historia da un giro: <b>¡No me digas!</b> · <b>¿Y luego?</b> · <b>¡Qué suerte!</b></p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué reacción usarías tú en ese momento?</p><p>2. Cuenta en dos frases una anécdota tuya con la misma estructura.</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p>
+      </div>
+
+    </div>
+
+    <details><summary>بالعربي</summary><div class="body"><p>الأربع كليبات لسه مش موثّقين (لينك + دقيقة + الجملة). مفيش لينكات مخترعة، وأول ما يتأكدوا بيتفعّلوا هنا.</p></div></details>
+  </section>
+
+  <!-- 04 VOCABULARIO Y LECTURA -->
+  <section class="step" id="s4">
+    <div class="stephead"><span class="num">04</span><h2>Vocabulario y lectura</h2><span class="mins">20 min</span></div>
+
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las nueve palabras y su frase.</li>
+        <li>Lee el texto en voz alta.</li>
+        <li>Contesta las dos preguntas.</li>
+        <li>Repasa el banco de palabras del final.</li>
+      </ol>
+    </div>
+
+    <div class="vocab">
+      <div class="v"><img src="assets/img/01-anecdota.jpg" alt="la anécdota"><div class="t"><b>la anécdota</b> <span class="pron">la a-NÉC-do-ta</span><div class="ex">Te cuento una anécdota graciosa.</div><details><summary>بالعربي</summary><div class="body"><p>بحكيلك موقف طريف.</p></div></details></div></div>
+      <div class="v"><img src="assets/img/02-nome-digas.jpg" alt="¡No me digas!"><div class="t"><b>¡No me digas!</b> <span class="pron">¡no me DÍ-gas!</span><div class="ex">¡No me digas! ¿En serio?</div><details><summary>بالعربي</summary><div class="body"><p>بجد؟! مستحيل!</p></div></details></div></div>
+      <div class="v"><img src="assets/img/03-fiesta.jpg" alt="la fiesta"><div class="t"><b>la fiesta</b> <span class="pron">la FIES-ta</span><div class="ex">La fiesta fue anoche.</div><details><summary>بالعربي</summary><div class="body"><p>الحفلة كانت إمبارح.</p></div></details></div></div>
+      <div class="v"><img src="assets/img/04-caerse.jpg" alt="caerse"><div class="t"><b>caerse</b> <span class="pron">ca-ÉR-se</span><div class="ex">Me caí de la bici.</div><details><summary>بالعربي</summary><div class="body"><p>وقعت من على العجلة.</p></div></details></div></div>
+      <div class="v"><img src="assets/img/05-perder-tren.jpg" alt="perder el tren"><div class="t"><b>perder el tren</b> <span class="pron">per-DÉR el tren</span><div class="ex">Perdí el tren por cinco minutos.</div><details><summary>بالعربي</summary><div class="body"><p>فاتني القطر بخمس دقايق.</p></div></details></div></div>
+      <div class="v"><img src="assets/img/06-boda.jpg" alt="la boda"><div class="t"><b>la boda</b> <span class="pron">la BÓ-da</span><div class="ex">La boda fue muy bonita.</div><details><summary>بالعربي</summary><div class="body"><p>الفرح كان جميل جدًا.</p></div></details></div></div>
+      <div class="v"><img src="assets/img/07-contar.jpg" alt="contar"><div class="t"><b>contar</b> <span class="pron">con-TÁR</span><div class="ex">Cuenta la historia con las manos.</div><details><summary>بالعربي</summary><div class="body"><p>بيحكي القصة بإيده.</p></div></details></div></div>
+      <div class="v"><img src="assets/img/08-romperse.jpg" alt="romperse"><div class="t"><b>romperse</b> <span class="pron">rom-PÉR-se</span><div class="ex">Se me rompió el móvil.</div><details><summary>بالعربي</summary><div class="body"><p>الموبايل اتكسر مني.</p></div></details></div></div>
+      <div class="v"><img src="assets/img/09-reirse.jpg" alt="reírse"><div class="t"><b>reírse</b> <span class="pron">re-ÍR-se</span><div class="ex">Nos reímos mucho.</div><details><summary>بالعربي</summary><div class="body"><p>ضحكنا جامد.</p></div></details></div></div>
+    </div>
+
+    <h3 style="margin-top:22px">Leo: «Un día de mala suerte»</h3>
+    <div class="card">
+      <p>El lunes pasado fue un día terrible para mí. Me desperté tarde porque no <b>había oído</b> la alarma. Corrí a la estación, pero el tren ya <b>se había ido</b>. Me di cuenta de que no tenía mi cartera: la <b>había dejado</b> en casa. Volví corriendo y, por el camino, se me rompió el móvil. Cuando llegué al trabajo, mi jefe ya <b>había empezado</b> la reunión. Todos me miraron. Por la noche, conté la historia a mis amigos. Nos reímos mucho. A veces un mal día se convierte en una buena anécdota.</p>
+      <details><summary>Glosario del texto</summary><div class="body">
+        <table><tr><th>Palabra</th><th>Significado</th></tr>
+        <tr><td>alarma</td><td>el reloj que suena por la mañana.</td></tr>
+        <tr><td>cartera</td><td>donde llevas el dinero y las tarjetas.</td></tr>
+        <tr><td>camino</td><td>el recorrido de un sitio a otro.</td></tr>
+        <tr><td>reunión</td><td>cuando el equipo habla de trabajo.</td></tr>
+        <tr><td>mal día</td><td>un día con muchos problemas.</td></tr></table>
+      </div></details>
+      <details><summary>بالعربي</summary><div class="body"><p>اقرا النص بصوت عالي. الأفعال المظللة كلها حصلت قبل الحدث الأساسي، وكلها <b>había + participio</b>.</p></div></details>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <p class="tag">Pregunta 1</p>
+        <h4>¿Por qué llegó tarde a la estación?</h4>
+        <p>A) Porque el tren salió antes.<br>B) Porque no había oído la alarma.<br>C) Porque perdió el móvil.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p><b>B.</b> No había oído la alarma, así que se despertó tarde.</p><p><b>Por qué:</b> el hecho anterior va en pluscuamperfecto.</p></div></details>
+      </div>
+      <div class="card">
+        <p class="tag">Pregunta 2</p>
+        <h4>¿Qué había pasado cuando llegó al trabajo?</h4>
+        <p>A) Su jefe había empezado la reunión.<br>B) Todos habían salido a comer.<br>C) La oficina estaba cerrada.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p><b>A.</b> Cuando llegó, su jefe ya había empezado la reunión.</p></div></details>
+      </div>
+    </div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Banco de palabras · 9</p>
+      <h4>Las palabras clave de la sesión</h4>
+      <div class="grid g3" style="margin-top:8px">
+        <div class="phrase"><b>la anécdota</b><br>una historia corta y curiosa</div>
+        <div class="phrase"><b>¡No me digas!</b><br>para reaccionar con sorpresa</div>
+        <div class="phrase"><b>la fiesta</b><br>una celebración con amigos</div>
+        <div class="phrase"><b>caerse</b><br>ir al suelo sin querer</div>
+        <div class="phrase"><b>perder el tren</b><br>llegar tarde y el tren se va</div>
+        <div class="phrase"><b>la boda</b><br>la celebración de una pareja</div>
+        <div class="phrase"><b>contar</b><br>decir lo que pasó</div>
+        <div class="phrase"><b>romperse</b><br>dejar de funcionar de golpe</div>
+        <div class="phrase"><b>reírse</b><br>hacer sonidos porque algo es gracioso</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 CONVERSACIÓN -->
+  <section class="step" id="s5">
+    <div class="stephead"><span class="num">05</span><h2>Conversación</h2><span class="mins">25 min</span></div>
+
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> lee el diálogo con un compañero, uno pregunta y el otro cuenta.</li>
+        <li>Cambiad los papeles.</li>
+        <li>Cuenta tu propia anécdota dos minutos.</li>
+        <li>Escucha la anécdota de tu compañero y reacciona.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <p class="tag">El diálogo</p>
+      <h4>¿Qué te pasó?</h4>
+      <p><b>A:</b> ¡Karim! ¿Por qué llegaste tan tarde?</p>
+      <p><b>B:</b> No me digas nada… Había perdido el autobús.</p>
+      <p><b>A:</b> ¡No me digas! ¿Y luego?</p>
+      <p><b>B:</b> Resulta que el móvil se me había caído al agua.</p>
+      <p><b>A:</b> ¡Qué suerte! ¿Y cómo llegaste?</p>
+      <p><b>B:</b> En taxi. Me di cuenta de que no tenía dinero y pedí prestado.</p>
+      <details><summary>بالعربي</summary><div class="body"><p>اقرا الحوار بصوت عالي مع زميلك: واحد يسأل والتاني بيحكي، وبعدين بدّلوا الأدوار.</p></div></details>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <p class="tag">Rol A</p>
+        <h4>Pregunta y reacciona</h4>
+        <p>Tu compañero te cuenta una anécdota. Pregunta: ¿qué pasó?, ¿y luego?, ¿cómo te diste cuenta? Reacciona con ¡No me digas! o ¡Qué suerte!</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>—¿Qué te pasó? —¡No me digas! ¿Y luego? —¿Y cómo lo arreglaste?</p></div></details>
+      </div>
+      <div class="card">
+        <p class="tag">Rol B</p>
+        <h4>Cuenta tu anécdota</h4>
+        <p>Cuenta algo que te pasó: qué día fue, qué habías hecho antes, cómo te diste cuenta y cómo reaccionaron los demás. Usa tres «había» y dos expresiones de reacción.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>El sábado llegué tarde a una boda porque había perdido el autobús. Cuando llegué, todos ya habían empezado a comer. Me di cuenta de que había dejado el regalo en casa. Mi amiga me dijo: «¡No me digas!».</p></div></details>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Habla dos minutos</p>
+      <h4>Tu anécdota, en voz alta</h4>
+      <p>Cuenta una anécdota real: qué día fue, qué había pasado antes, cómo te diste cuenta y cómo reaccionaron los demás. Mínimo tres «había + participio» y dos reacciones.</p>
+      <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    </div>
+  </section>
+
+  <!-- 06 PRÁCTICA -->
+  <section class="step" id="s6">
+    <div class="stephead"><span class="num">06</span><h2>Práctica</h2><span class="mins">10 min</span></div>
+
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> completa las cuatro frases.</li>
+        <li>Escucha los tres dictados y escribe la frase.</li>
+        <li>Mira la pizarra de errores al final.</li>
+      </ol>
+    </div>
+
+    <div class="card practice">
+      <p class="tag">1 · Completa</p>
+      <h4>había + participio</h4>
+      <p>1. Cuando llegué, la película ya <input type="text" data-a="había empezado"> . (empezar)</p>
+      <p>2. Ella nunca <input type="text" data-a="había visto"> el mar antes. (ver)</p>
+      <p>3. Nosotros ya <input type="text" data-a="habíamos comido"> en casa. (comer)</p>
+      <p>4. ¿Tú <input type="text" data-a="habías oído"> la noticia? (oír)</p>
+      <button class="primary" id="btnCheck">Comprobar</button>
+      <p id="checkOut" style="margin-top:10px"></p>
+      <details><summary>Ver respuesta esperada</summary><div class="body"><p>había empezado · había visto · habíamos comido · habías oído.</p><p><b>Por qué:</b> siempre había + participio; el participio no cambia con la persona.</p></div></details>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <p class="tag">2 · Dictados</p>
+      <h4>Escucha y escribe</h4>
+      <div class="audio"><span class="tag">Dictado 1</span><audio controls preload="metadata" src="assets/audio/dictado-1.mp3"></audio></div>
+      <details><summary>Ver la frase</summary><div class="body"><p>Cuando llegué, la película ya había empezado.</p></div></details>
+      <div class="audio"><span class="tag">Dictado 2</span><audio controls preload="metadata" src="assets/audio/dictado-2.mp3"></audio></div>
+      <details><summary>Ver la frase</summary><div class="body"><p>Karim llegó tarde porque había perdido el autobús.</p></div></details>
+      <div class="audio"><span class="tag">Dictado 3</span><audio controls preload="metadata" src="assets/audio/dictado-3.mp3"></audio></div>
+      <details><summary>Ver la frase</summary><div class="body"><p>Resulta que el móvil se me había caído al agua.</p></div></details>
+    </div>
+
+    <details style="margin-top:14px"><summary>Pizarra de errores</summary><div class="body">
+      <table><tr><th>Error</th><th>Corrección</th><th>Por qué</th></tr>
+      <tr><td>habían comido él</td><td>había comido</td><td>el participio no cambia con la persona</td></tr>
+      <tr><td>había comidas</td><td>había comido</td><td>tampoco cambia con el género</td></tr>
+      <tr><td>me di cuenta que</td><td>me di cuenta de que</td><td>por escrito, con «de»</td></tr></table>
+    </div></details>
+  </section>
+
+  <!-- 07 CIERRE -->
+  <section class="step" id="s7">
+    <div class="stephead"><span class="num">07</span><h2>Cierre</h2><span class="mins">5 min</span></div>
+
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> di la idea más útil de la clase.</li>
+        <li>Resume en dos frases lo que has aprendido.</li>
+        <li>Mira la tarea y el reto de la próxima sesión.</li>
+      </ol>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <p class="tag">Pregunta 1</p>
+        <h4>¿Qué idea te llevas de la clase?</h4>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Me llevo el pluscuamperfecto: había + participio para lo que pasó antes de otra cosa en el pasado.</p></div></details>
+      </div>
+      <div class="card">
+        <p class="tag">Pregunta 2</p>
+        <h4>Resume tu anécdota en dos frases.</h4>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>Llegué tarde porque había perdido el autobús. Cuando llegué, todos ya habían empezado.</p></div></details>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Tarea y próxima sesión</p>
+      <h4>Para la próxima clase</h4>
+      <p>Escribe tu anécdota (6–8 frases) con tres «había + participio» y prepárate para contarla en un minuto.</p>
+      <p><b>Reto de la próxima sesión:</b> llega con una anécdota que empiece por «Resulta que…».</p>
+      <p><b>¿Cómo lo dirías…?</b> «إزاي تقول: كنت نسيت المحفظة قبل ما أخرج؟»</p>
+      <details><summary>Convertirlo a español</summary><div class="body"><p>Había olvidado la cartera antes de salir.</p></div></details>
+    </div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+  </section>
+
+</main>
+
+<footer>© 2026 Spanish with Mo · B1.1 · Sesión 01</footer>
+
+<script>
+(function(){
+  var SPLIT=[15,30,15,20,25,10,5], TOTAL=SPLIT.reduce(function(a,b){return a+b;},0);
+  var sec=0, left=SPLIT[0]*60, running=false, tick=null;
+  var clock=document.getElementById('timerClock'), label=document.getElementById('timerLabel');
+  var fill=document.getElementById('timerFill');
+  function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
+    return (h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+  function render(){
+    clock.textContent=fmt(left);
+    var rest=left; for(var k=sec+1;k<SPLIT.length;k++){rest+=SPLIT[k]*60;}
+    label.textContent='Paso '+String(sec+1).padStart(2,'0')+' · '+SPLIT[sec]+' min · quedan '+Math.ceil(rest/60)+' min de clase';
+    var total=SPLIT[sec]*60;
+    fill.style.width=Math.min(100,Math.max(0,(1-left/total)*100))+'%';
+    if(left<=0){clock.style.color='#ffd79a';}
+  }
+  function step(){ if(!running)return; left--; if(left===0){document.body.dataset.alerta='1';}
+    if(left<0){left=0;running=false;clearInterval(tick);} render(); }
+  document.getElementById('btnStart').onclick=function(){ if(!running){running=true;clearInterval(tick);tick=setInterval(step,1000);} };
+  document.getElementById('btnPause').onclick=function(){ running=false;clearInterval(tick); };
+  document.getElementById('btnReset').onclick=function(){ running=false;clearInterval(tick); left=SPLIT[sec]*60; render(); };
+  document.querySelectorAll('#steps a').forEach(function(a,i){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('#steps a').forEach(function(b){b.classList.remove('active');});
+      a.classList.add('active'); sec=i; left=SPLIT[i]*60; render();
+    });
+  });
+  render();
+  // contadores de habla y preguntas
+  var counts={talk:0,ask:0};
+  document.querySelectorAll('[data-inc]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.inc; counts[k]=(counts[k]||0)+1;
+      document.querySelectorAll('[data-count="'+k+'"]').forEach(function(e){e.textContent=counts[k];});
+    });
+  });
+  // modo Presentar
+  var pres=document.getElementById('btnPresent');
+  if(pres){pres.addEventListener('click',function(){
+    document.body.classList.toggle('presentar');
+    pres.textContent=document.body.classList.contains('presentar')?'Salir de Presentar':'Presentar';
+  });}
+  // práctica: comprobar
+  var btn=document.getElementById('btnCheck');
+  if(btn){btn.onclick=function(){
+    var ok=0,tot=0;
+    document.querySelectorAll('.practice input[type=text]').forEach(function(inp){
+      tot++;
+      var v=(inp.value||'').trim().toLowerCase().replace(/\s+/g,' ');
+      var good=(inp.dataset.a||'').toLowerCase();
+      var right = v===good;
+      inp.style.borderColor = right? '#1f6f5c':'#9b2c2c';
+      if(right) ok++;
+    });
+    document.getElementById('checkOut').innerHTML='<span class="'+(ok===tot?'ok':'no')+'">'+ok+' / '+tot+' correctas</span>';
+  };}
+})();
+</script>
+</body>
+</html>

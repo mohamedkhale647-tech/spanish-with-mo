@@ -1,0 +1,1008 @@
+<!doctype html><html lang="es" translate="no"><head><meta name="google" content="notranslate"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A1.1 · 6 · ¿Dónde está el gato? · Spanish with Mo</title><style>:root{--paper:#F8F6EF;--card:#fff;--ink:#241A12;--body:#3B2219;--muted:#6B5A4E;--line:#E8DFCD;
+--navy:#0E3A6E;--petrol:#0E3A6E;--soft:#E9EEF6;--ok:#2F6E52;--okbg:#E7F1EC;--bad:#A3241C;--badbg:#FBEAE7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--body);
+font:16px/24px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 72px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.mm{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;
+font-family:Fraunces,Georgia,serif;font-size:18px}
+.bt b{display:block;font-size:14px;line-height:1.2}
+.bt span{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav a{font-size:13px;color:var(--navy);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:#fff}
+.crumb{font-size:12.5px;color:var(--muted);margin:18px 0 6px}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:34px;line-height:1.06;margin:0 0 6px;color:var(--ink)}
+h1 em{font-style:italic}
+.h1ar{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:17px;line-height:1.9;color:var(--muted);
+direction:ltr;text-align:left;margin:0 0 20px}
+.spine{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
+background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:0 0 8px}
+.spine a{text-decoration:none;color:var(--muted);padding:4px 2px 7px;border-bottom:2px solid transparent;display:block}
+.spine .n{display:block;font-size:9.5px;letter-spacing:.1em;color:var(--muted)}
+.spine .l{display:block;font-size:12.5px;line-height:1.2;color:var(--body)}
+.spine a[aria-current="step"]{color:var(--navy);border-bottom-color:transparent}
+.spine a[aria-current="step"] .l{color:var(--navy);font-weight:600;display:inline-block;border-bottom:2px solid var(--navy);padding-bottom:2px}
+.step{padding:34px 0 10px;border-top:1px solid var(--line);scroll-margin-top:76px}
+#s1{border-top:0}
+.snum{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.sh{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:24px;line-height:1.25;margin:0 0 6px;color:var(--ink)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.block h2{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;line-height:1.25;margin:2px 0 6px;color:var(--ink)}
+.kick2{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.chip{display:inline-block;font-size:11px;color:var(--navy);background:var(--soft);border-radius:999px;padding:2px 9px;margin:2px 0 8px}
+.es{font-size:16px;line-height:24px;color:var(--body);margin:6px 0 0}
+.ar{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;line-height:1.95;color:var(--muted);
+direction:ltr;text-align:left;margin:4px 0 0}
+.clip{display:flex;gap:14px;align-items:center;background:#1E2429;border-radius:12px;padding:16px;margin:0 0 14px;color:#fff}
+.clipbox{flex:0 0 auto;width:96px;height:72px;border-radius:9px;background:#2B333A;display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:6px}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;
+font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.play:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ptime{font-size:11.5px;color:#C9CFD4;margin:8px 0 0}
+.pbar{height:3px;background:#3A424A;border-radius:2px;margin:6px 0 0;overflow:hidden}
+.pbar span{display:block;height:100%;width:0;background:#fff;transition:width .2s}
+.cliptag{font-size:9px;letter-spacing:.1em;color:#C9CFD4}
+.cl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#C9CFD4;margin:0 0 6px}
+.cliptxt{flex:1 1 auto;min-width:0}
+.cliptxt .es{color:#F2EEE6;margin:0}
+.cliptxt .ar{color:#B9C0C6}
+.note{font-size:12.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px;margin:0 0 16px}
+.tl{border-top:1px dashed var(--line);padding:10px 0 0;margin:0 0 10px;cursor:pointer;border-radius:6px}
+.tl.on{background:var(--soft);box-shadow:0 0 0 6px var(--soft)}
+.tl:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.tl:first-child{border-top:0;padding-top:0}
+.who{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#B4741C;margin:0 0 2px}
+.tl:nth-child(even) .who{color:var(--navy)}
+.disc{border-top:1px solid var(--line);padding:14px 0 0;margin:14px 0 0}
+.disc:first-child{border-top:0;padding-top:0;margin-top:0}
+.disc .q{font-family:Fraunces,Georgia,serif;font-size:17px;color:var(--ink);margin:0}
+.tag2{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:8px 0 2px}
+.frow{display:grid;grid-template-columns:6.5rem 5rem 1fr;gap:6px 10px;align-items:baseline;
+border-top:1px solid var(--line);padding:8px 0}
+.frow:first-of-type{border-top:0}
+.frow .pn{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.frow .fv{font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--navy)}
+.frow .fe{font-size:14px;color:var(--muted)}
+.frow .fa{grid-column:1/-1;margin:0;font-size:14px}
+.sub{border-top:1px solid var(--line);margin:18px 0 0;padding:14px 0 0}
+.rule{border-top:1px solid var(--line);margin:12px 0 0;padding:12px 0 0}
+.rule:first-of-type{border-top:0;padding-top:0}
+.rule2{font-size:14px;color:var(--muted);margin:8px 0 0}
+.ex{font-size:15px;color:var(--ink);margin:6px 0 0}
+.pair{margin:4px 0 0;font-size:15px;color:var(--ink)}
+.tag3{display:inline-block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#B4741C;width:44px}
+.why{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.bad{color:var(--bad);text-decoration:line-through;margin:0;font-size:15px}
+.good{color:var(--ok);font-weight:600;margin:2px 0 0;font-size:15px}
+.cl-line{font-size:15.5px;margin:6px 0 0;color:var(--ink)}
+.nextp{border-top:1px solid var(--line);margin:18px 0 0;padding:14px 0 0}
+.np{font-size:16px;margin:0 0 2px}
+.foot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin:40px 0 0}
+/* question component */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.qhead{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.qhead .dot{width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.qnum{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.35;color:var(--ink);margin:10px 0 2px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+border-radius:10px;padding:11px 12px;margin:8px 0;font:inherit;color:var(--body);cursor:pointer}
+.opt:hover{border-color:#CFC6B2}
+.opt:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.opt .lt{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+font-size:11.5px;color:var(--muted)}
+.opt .ol{display:block}
+.opt .ot{display:block;font-size:15.5px}
+.opt .ar2{display:block;font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:13.5px;line-height:1.85;
+color:var(--muted);direction:rtl;text-align:right;margin-top:2px}
+.opt[data-state="sel"]{border-color:var(--navy);background:var(--soft)}
+.opt[data-state="ok"]{border-color:var(--ok);background:var(--okbg)}
+.opt[data-state="ok"] .lt{border-color:var(--ok);color:var(--ok)}
+.opt[data-state="no"]{border-color:var(--bad);background:var(--badbg)}
+.opt[data-state="no"] .lt{border-color:var(--bad);color:var(--bad)}
+.inrow{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.gap{flex:1 1 200px;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit}
+.gap[data-state="ok"]{border-color:var(--ok);background:var(--okbg)}
+.gap[data-state="no"]{border-color:var(--bad);background:var(--badbg)}
+.check{margin:10px 0 0}
+.check:disabled{opacity:.45;cursor:default}
+.check,.next{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--navy);background:var(--navy);
+color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.fb{margin:12px 0 0;padding:12px;border-radius:10px;font-size:14.5px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.no{background:var(--badbg);border:1px solid var(--bad)}
+.fb .fbt{font-weight:700;margin-right:4px}
+.fb .ar2{display:block;font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:13.5px;line-height:1.85;
+color:var(--muted);direction:rtl;text-align:right;margin-top:4px}
+.next{margin:12px 0 0}
+.qdone .qhead2{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.qsum{font-size:15px;color:var(--muted);margin:6px 0 0}
+@media (max-width:560px){
+  .clip{flex-direction:column;align-items:stretch;gap:10px}
+  .clipbox{width:auto;height:auto;flex-direction:row;justify-content:flex-start;gap:10px;background:transparent;padding:0}
+  .spine{grid-template-columns:repeat(3,1fr);row-gap:6px}
+  .wrap{padding:0 16px 64px}
+  h1{font-size:28px}
+  .frow{grid-template-columns:5.6rem 4.4rem 1fr}
+}
+
+.pt{border-top:1px solid var(--line);padding:14px 0 0;margin:14px 0 0}
+.pt:first-child{border-top:0;padding-top:0;margin-top:0}
+.ptag{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+.pline{font-size:16px;line-height:1.5;color:var(--ink);margin:0 0 4px}
+.pex{font-size:14.5px;color:var(--muted);margin:2px 0 0}
+.rev{appearance:none;font:inherit;font-size:11.5px;color:var(--muted);background:#FDFCF8;border:1px solid var(--line);
+border-radius:999px;min-height:44px;padding:2px 12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:10px 0 0}
+.rev .rl{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;line-height:1}
+.rev .chev{font-size:9px;color:var(--muted);transition:transform .15s}
+.rev[aria-expanded="true"]{color:var(--navy);border-color:var(--navy)}
+.rev[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.rev:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.arwrap{margin:8px 0 0}
+.arwrap .ar2{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:15px;line-height:1.95;color:var(--muted);
+direction:rtl;text-align:right;margin:0 0 4px}
+.chipwrap{margin:10px 0 0}
+.vwrap{margin:14px 0 0;border-radius:12px;overflow:hidden;background:#111}
+.vplay{display:block;position:relative;width:100%;border:0;padding:0;background:#111;cursor:pointer}
+.vplay img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.88}
+.vbtn{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.vframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+
+.pform{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.2;color:var(--navy);margin:0 0 2px}
+
+.vcards{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 0;max-width:100%}
+@media (min-width:900px){.vcards{grid-template-columns:1fr 1fr;align-items:start}}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+@media (min-width:900px){.vcard.vid{min-height:170px}}
+.vctr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+.vcard .var{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:17px;line-height:1.9;color:var(--ink);margin:0;text-align:right}
+.rvl{appearance:none;font:inherit;font-size:12px;color:var(--navy);background:#FDFCF8;border:1px solid var(--line);
+border-radius:999px;min-height:40px;padding:4px 12px;cursor:pointer}
+.rvl:focus-visible,.say:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.rvd{margin:0}
+.vex{font-size:15.5px;line-height:1.5;color:var(--ink);margin:0 0 4px}
+.vex mark{background:#FBF0CF;color:inherit;padding:0 2px;border-radius:3px}
+.ves{font-size:13.5px;color:var(--muted);margin:0}
+.say{appearance:none;font:inherit;font-size:12px;color:var(--petrol);background:#fff;border:1px solid var(--petrol);
+border-radius:999px;min-height:40px;padding:4px 12px;cursor:pointer;margin:0}
+.vpl{display:block;width:100%;height:auto;border-radius:12px;margin:14px 0 0;background:#000}
+
+.say.on{background:var(--petrol);color:#fff}
+
+.gintro{font-size:15px;color:var(--muted);margin:6px 0 12px;line-height:1.6}
+.gunit{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;margin:0 0 12px}
+.gunit.locked{display:none}
+.guname{font-family:"IBM Plex Serif",Georgia,serif;font-size:20px;margin:2px 0 8px}
+.glock{display:none;font-size:13px;color:var(--muted)}
+.gunit .ghost{margin-top:12px}
+
+/* --- condicional --- */
+.aud{width:100%;max-width:520px;margin:10px 0 4px;display:block}
+.fbox{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;margin:0 0 16px}
+.ftab{border-collapse:collapse;margin:8px 0 10px;font-size:15px}
+.ftab td{border-bottom:1px solid var(--line);padding:4px 18px 4px 0}
+.bhead{font-size:12px;letter-spacing:.14em;color:var(--petrol);margin:22px 0 8px;font-weight:600}
+.gsrc{font-size:12px;color:var(--muted);margin:8px 0 0}
+.vgrid{display:grid;grid-template-columns:1fr;gap:14px;margin:12px 0 0}
+@media (min-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
+.vframe{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vtitle{font-weight:600;margin:8px 0 2px}
+.vnote{color:var(--muted);font-size:14px;margin:0}
+.inrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.inrow .gap{flex:1 1 180px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit}
+.fb2{margin:10px 0 0;font-size:15px}
+.fb2.ok{color:#0a6b3d}
+.fb2.no{color:#8a2b1d}
+.rvl2{appearance:none;font:inherit;font-size:13px;color:var(--petrol);background:#fff;border:1px solid var(--petrol);border-radius:999px;min-height:40px;padding:4px 14px;cursor:pointer;margin:8px 0 0}
+.dct{font-weight:600}
+
+.vdef{font-size:13px;color:var(--muted);margin:2px 0 0}
+.say.on{background:var(--petrol);color:#fff}
+
+
+.vcex{font-size:14.5px;line-height:1.55;color:var(--body);margin:8px 0 0}
+.vcol{font-size:12.5px;line-height:1.4;color:var(--muted);margin:4px 0 0;font-style:italic}
+.pair{border-top:1px solid var(--line);padding:10px 0 4px}
+.pair:first-of-type{border-top:0;padding-top:2px}
+.pair .pline{margin:2px 0 0}
+.spine a{cursor:pointer}
+.spine a:hover .l{color:var(--navy)}
+.spine a:hover{border-bottom-color:var(--line)}
+@media (max-width:640px){.spine a{min-height:42px;padding:6px 2px 8px}}
+
+.step{scroll-margin-top:96px}
+
+.audrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 2px}
+.audrow .aud{flex:1 1 320px}
+.adur{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.adur{display:none}}
+
+/* one step at a time */
+.step{display:none}
+.step.active{display:block}
+.stepnav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:28px 0 0;flex-wrap:wrap}
+.stepnav button{appearance:none;font:inherit;font-size:14px;min-height:46px;padding:0 18px;border-radius:999px;
+  border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.stepnav button.nx{background:var(--navy);color:#fff}
+.stepnav button:disabled{opacity:.35;cursor:default}
+.qdots{display:flex;gap:6px;margin:2px 0 10px}
+.qdot{width:9px;height:9px;border-radius:50%;background:#D8DFEA;display:inline-block}
+.qdot.done{background:#9FB2CC}
+.qdot.cur{background:var(--navy);transform:scale(1.25)}
+
+.rvl2.wide{display:block;width:100%;min-height:46px;margin:6px 0 0;font-size:14px}
+#storybox{margin:10px 0 0}
+
+.vq{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.vqq{font-size:15px;line-height:1.45;color:var(--ink);margin:2px 0 8px}
+.vo{display:block;width:100%;text-align:left;appearance:none;font:inherit;font-size:14px;line-height:1.4;
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 6px;cursor:pointer}
+.vo[data-state="ok"]{border-color:#2F6E52;background:#E7F1EC}
+.vo[data-state="no"]{border-color:#A3241C;background:#FBEAE7}
+.vfb{font-size:13.5px;line-height:1.5;color:var(--body);margin:6px 0 0}
+
+.vframe{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vfacade{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+.vfacade img{width:100%;height:100%;object-fit:cover;display:block}
+.vfacade .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:46px;
+  background:rgba(14,58,110,.92);border-radius:12px}
+.vfacade .vplay:after{content:"";position:absolute;left:26px;top:13px;border-style:solid;border-width:10px 0 10px 17px;
+  border-color:transparent transparent transparent #fff}
+.vplayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---- deck pager (one thing on screen at a time) ---- */
+.deck>.pane[hidden]{display:none!important}
+.deckbar{display:flex;align-items:center;gap:10px;justify-content:space-between;
+  margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.dcnt{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dprev,.dnext{appearance:none;font:inherit;font-size:12.5px;color:#fff;background:var(--navy);
+  border:1px solid var(--navy);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.dprev{background:#fff;color:var(--navy)}
+.dprev:disabled,.dnext:disabled{opacity:.35;cursor:default}
+.vcards,.vgrid{display:block}
+.vhead{font-size:22px;line-height:1.25;font-weight:600;color:var(--ink);margin:12px 0 0}
+.vpron{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.vcard.vprod .var{font-size:19px;line-height:2}
+.vopen{display:inline-block;margin:8px 0 0;font-size:12.5px;color:var(--navy)}
+@media (max-width:520px){.dprev,.dnext{padding:6px 11px;font-size:12px}.dcnt{font-size:10.5px}}
+/* video pane: picture left, question right, so one clip fits one screen */
+@media (min-width:900px){
+  .deck .vcard.vid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);column-gap:22px;align-items:start}
+  .deck .vcard.vid .vframe{grid-column:1;grid-row:1 / span 4;margin:0}
+  .deck .vcard.vid .vtitle,.deck .vcard.vid .vnote,.deck .vcard.vid .vq,.deck .vcard.vid .vopen{grid-column:2}
+}
+.vcard.vprod{min-height:230px;padding:20px}
+.vcard.vprod .var{font-size:21px}
+/* compact step header + two-column uso pane */
+.step h2{font-size:23px;line-height:1.25}
+.deck .pane .ptag{margin-top:0}
+@media (min-width:900px){
+  .pane[data-gkey]{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:26px;align-items:start}
+  .gright .gqtag{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:0 0 8px}
+  .gright .qcard{margin:0}
+}
+/* final trim: keep the point of every pane above the fold */
+.step h2{margin:0 0 6px}
+.step .block>.lead{font-size:15px;line-height:1.45;margin:4px 0 10px}
+.step .block>.chipwrap{margin:6px 0 10px}
+/* tighter question controls so a whole pane fits one screen */
+.opt,.vo{padding:9px 12px;font-size:13.5px}
+.qcard{padding:14px 16px}
+.qdots{margin:4px 0 8px}
+.vtitle{font-size:15.5px}
+.vnote{font-size:13px}
+.vqq{font-size:14.5px}
+.nextp .np{margin:4px 0 8px}
+/* card sizes to its sentence; the video columns size to each other */
+.vcard.vprod{min-height:0;padding:16px}
+@media (min-width:900px){
+  .deck .vcard.vid{align-items:stretch}
+  .deck .vcard.vid .vframe{aspect-ratio:auto;height:100%;min-height:210px}
+}
+/* the listen button keeps its pill even where a page resets buttons */
+.vcard .vctr .say{border:1px solid var(--petrol);color:var(--petrol);background:#fff;border-radius:999px;
+  padding:4px 12px;min-height:40px;font-size:12px;appearance:none;cursor:pointer}
+.vcard .vctr .say.on{background:var(--petrol);color:#fff}
+/* a closed card hugs its sentence and its buttons, on every page */
+.vcard:not(.vid){min-height:0}
+.deck .vcard{gap:6px;padding:14px}
+/* NOTHING inside a step is hidden behind a next button: the six-step bar is the only pager */
+.deck>.pane{display:block!important}
+.deckbar{display:none!important}
+/* the vocabulary flip is the one pager he asked for: its bar stays, at the top of the deck */
+.deck.flip>.deckbar{display:flex!important;position:sticky;top:52px;z-index:5;background:var(--cream,#faf6ef);padding:6px 0;margin:0 0 6px}
+.vcards{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:900px){.vcards{grid-template-columns:1fr 1fr;align-items:start}}
+.vcards>.pane:not(.vcard){grid-column:1/-1}
+.vgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:900px){.vgrid{grid-template-columns:1fr 1fr;align-items:start}}
+@media (min-width:900px){
+  .deck .vcard.vid{display:flex;flex-direction:column;min-height:0}
+  .deck .vcard.vid .vframe{aspect-ratio:16/9;height:auto;min-height:0;grid-row:auto}
+}
+.qlist{margin:10px 0 0}
+.qlist .qcard{margin:0 0 12px}
+.qtally,.gtally{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px}
+.gright .qcard{margin:0 0 12px}
+.gright .qcard:last-child{margin-bottom:0}
+/* the vocabulary flip is the only pager inside a step */
+.deck:not(.flip)>.pane{display:block!important}
+.deck.flip{display:block}
+.deck.flip>.pane[hidden]{display:none!important}
+/* a uso is one block: heading, explanation, examples and its three questions inside it */
+.pane[data-gkey]{display:block!important;border:1px solid var(--line);border-radius:14px;padding:16px;
+  margin:0 0 18px;background:#fff}
+.pane[data-gkey] .gleft{margin:0 0 14px}
+.pane[data-gkey] .gright .gqtag{margin:0 0 8px}
+@media (max-width:600px){.pane[data-gkey]{padding:12px;margin-bottom:14px}}
+
+.vsrc{font-size:11px;color:var(--muted);margin:2px 0 0}
+
+/* the clip and its player always sit inside the card, at every width */
+.vframe{position:relative;width:100%;aspect-ratio:16/9;height:auto;min-height:0;background:#000;border-radius:10px;overflow:hidden}
+.vframe iframe.vplayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vframe .vfacade img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* the picture on a vocabulary card: inside the card, same 16:9 box everywhere */
+.vcard .vimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 10px}
+
+/* the locked block shape, used by the form block at the top of the grammar step */
+.gblock{display:block!important;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px;background:#fff}
+.gblock .guname{font-size:17px;line-height:1.3;font-weight:600;color:var(--ink);margin:2px 0 8px}
+.irr{margin:7px 0;font-size:15px;line-height:1.5}
+.irstem{display:inline-block;min-width:104px;font-weight:600;color:var(--navy)}
+.irr mark{background:#ffe9a8;color:inherit;padding:0 2px;border-radius:3px;font-weight:600}
+.irsrc{font-size:11px;color:var(--muted)}
+@media (max-width:600px){.gblock{padding:12px}.irstem{min-width:92px}}
+
+/* 05 conversación: un turno por línea, quién habla a la izquierda */
+.conv{margin:12px 0 0}
+.turn{border-left:3px solid var(--line);padding:6px 0 6px 10px;margin:0 0 10px;text-transform:none}
+.turn-a{border-left-color:var(--navy)}
+.turn-b{border-left-color:var(--petrol)}
+.turn .ces{color:var(--ink);text-transform:none;letter-spacing:0}
+.cwho{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 2px}
+.ces{font-size:15.5px;line-height:1.5;margin:0}
+.role{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 0;background:#fff}
+.role .pline{margin:4px 0}
+
+/* 02 vídeo: un uso, un clip */
+.vuso .ukick{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#B4741C;margin:0}
+.vuso .utitle{font-size:18px;line-height:1.3;margin:2px 0 6px;color:var(--navy)}
+.vuso .vframe{margin:0 0 2px}
+@media (min-width:900px){.vuso{max-width:760px}}
+
+/* 03 vocabulario: la palabra árabe marcada dentro de su frase */
+.var .armk{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 3px;font-weight:700}
+
+/* tablas anchas: caben en 390 y, si no, se desplazan dentro de su caja, nunca la página */
+.tabwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ftab.tight th,.ftab.tight td{padding:5px 4px;font-size:12.5px;line-height:1.25}
+.ftab.tight th{font-size:11px;letter-spacing:.02em}
+
+/* la tabla de la forma, en líneas: cabe en 390 sin desplazar nada */
+.flist{margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line,#e6e0d4);border-radius:10px}
+.flist .fhead{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#7a6f5f;margin:0 0 6px}
+.flist .frow{margin:2px 0;font-size:14.5px;line-height:1.35}
+.flist .frow b{color:#2b2b2b;font-weight:600}
+.flist .frow{display:block}
+
+/* foto: crédito y licencia en cada tarjeta */
+.vcred{margin:.5rem 0 0;font-size:.78rem;line-height:1.35;color:#6b6257}
+.vcred a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.vbare{font-style:italic;opacity:.85}
+
+.qinstr{font-size:14px;line-height:1.4;color:var(--muted);margin:2px 0 10px}
+
+/* --- desktop: one centred column, the header and the step nav aligned to it --- */
+.top{max-width:900px;margin:0 auto;padding:18px 20px 14px}
+.blogo{width:32px;height:32px;border-radius:9px;object-fit:cover;display:block}
+.bname{font-size:14px;font-weight:600;color:var(--ink);line-height:1.2}
+.spine{max-width:900px;margin:0 auto;padding:8px 20px;box-sizing:border-box}
+.spine a{min-width:0;overflow-wrap:break-word}
+@media (min-width:900px){
+  .top{max-width:980px;padding:18px 24px 14px}
+  .spine{max-width:980px;padding:8px 24px}
+  .wrap{max-width:980px;padding:0 24px 72px}
+  .spine .l{font-size:13px}
+  .qcard{padding:16px 18px}
+  .block{padding:24px}
+}
+/* the uso card: same shape as the session page (Main 11:15) */
+.uso{border:1px solid var(--line);border-radius:12px;background:#FCFBF6;padding:12px 14px;margin:4px 0}
+.uso .gkick{margin:0 0 4px}
+.uso .usot{margin:0;font-weight:700;font-size:17px;line-height:1.3;color:var(--navy)}
+.uso .usota{margin:2px 0 0;font-size:14.5px;color:var(--muted);text-align:right}
+.uso .usoe{margin:8px 0 0;font-size:15px;line-height:1.55}
+.uso .usoa{margin:6px 0 0;font-size:14.5px;line-height:1.75;text-align:right}
+.uso .usoex{margin:8px 0 0}
+.uso .gex{font-size:14.5px;margin:4px 0 0;color:var(--body)}
+.uso .gqtag{margin:14px 0 8px}
+.uso .ghost .qcard{margin:0 0 12px}
+.lat{unicode-bidi:isolate;white-space:nowrap}
+/* full conjugation under each uso (Main 11:30: nothing removed, only added) */
+.conj{margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:#fff}
+.conj .gkick{margin:0 0 6px}
+.conj table.ftab{margin:0}
+.conj .ftab td{padding:3px 14px 3px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.conj .ftab tr:last-child td{border-bottom:0}
+.conj mark{background:#ffe9a8;color:inherit;padding:0 2px;border-radius:3px;font-weight:600}
+.conj .cnote{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.conj .cnote b{color:var(--navy)}
+
+/* a quoted Spanish example inside an Arabic paragraph gets its own LTR line (Main 11:32) */
+.esar{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;margin:3px 0;font-size:14px;line-height:1.5;color:var(--body)}
+
+/* the punto block: the whole rule, its table and what it is for, above the usos (Main 11:37) */
+.punto{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 14px 12px;margin:0 0 14px}
+.punto .puntot{margin:2px 0 8px;font-size:19px;line-height:1.25;color:var(--navy)}
+.punto .pline{margin:6px 0 0}
+.punto .ftab{margin:10px 0 0}
+.punto .cnote{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.punto .cnote b{color:var(--navy)}
+
+.pizarra{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.pizarra .bdwrap{margin:12px 0 0}
+.vsec{margin-top:26px}
+.vgh{font-size:20px;margin:0 0 6px;color:var(--navy)}
+.vgl{margin:0 0 14px;color:var(--mute);font-size:15px}
+.vcard .var2{margin:6px 0 0;font-size:16px;color:#2b3a4a}
+.vqg+.vqg{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.vqn{font-weight:700;color:var(--navy)}
+.pizarra .bdbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.pizarra .bd-btn{appearance:none;font:inherit;font-size:14px;line-height:1;padding:10px 14px;border-radius:10px;
+ border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.pizarra .bd-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pizarra .bd-btn:active{transform:translateY(1px)}
+.pizarra .bd-sep{flex:0 0 1px;align-self:stretch;background:var(--line);margin:0 2px}
+.pizarra .bdcanvas{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;touch-action:none}
+.pizarra canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+@media (max-width:560px){ .pizarra .bd-btn{font-size:13px;padding:9px 11px} }
+
+/* the punto's tables: the paradigm and the markers. Wide tables scroll inside their own box
+   instead of pushing the page sideways on a phone. */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff;margin:12px 0 0;max-width:100%}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.tbl th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--soft)}
+.tbl tr:last-child td{border-bottom:0}
+
+
+/* the recorder, as it looked on the pre-rebuild session pages */
+.rec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.rec button{background:#fff;border:1px solid #C24A0B;color:#C24A0B;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.rec button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.rec #rectimer{font-variant-numeric:tabular-nums;color:var(--navy);font-weight:600}
+.rec .pend{flex:1 1 240px;margin:0;font-size:12px;color:#8a877d}
+.twx{position:relative}.twx::after{content:"";position:absolute;top:0;right:0;bottom:0;width:18px;pointer-events:none;background:linear-gradient(to left,rgba(15,42,68,.20),rgba(15,42,68,0));border-radius:0 12px 12px 0}.bw{font:inherit;color:inherit;display:inline;cursor:pointer;border-radius:6px;padding:0 1px;text-decoration:underline dotted rgba(138,106,31,.5);text-underline-offset:3px}
+.bw.on{text-decoration:none;background:#FFF8E6;box-shadow:0 0 0 3px #FFF8E6}
+.bw .arx{display:none;font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:13.5px;line-height:1.7;color:var(--muted);margin:0 4px;direction:rtl;unicode-bidi:isolate}
+.bw .arx mark{background:none;color:#8A6A1F;font-weight:700}
+.bw.on .arx{display:inline}
+.bw:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.bw .bsay{display:none;font:inherit;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:#FDFCF8;border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin:0 0 0 4px;cursor:pointer}
+.bw.on .bsay{display:inline}
+.bctl .bsay{font:inherit;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:#FDFCF8;border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin:0 0 0 6px;cursor:pointer}
+.bw .bsay:hover,.bctl .bsay:hover{color:var(--navy);border-color:var(--navy)}
+.bctl{white-space:nowrap}
+.revtag{display:none;font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:#8A6A1F;background:#FFF8E6;border:1px solid #E8D08A;border-radius:999px;padding:1px 6px;margin:0 0 0 6px;vertical-align:middle}
+.hasrev .revtag{display:inline-block}
+</style><link rel="stylesheet" href="../../../assets/pizarra.css"><style id="arswitch">.artog{position:fixed;left:14px;bottom:14px;z-index:70;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #d8d2c4;border-radius:22px;padding:9px 14px;cursor:pointer;box-shadow:0 2px 10px rgba(15,42,68,.14);font:600 13px/1 Inter,system-ui,sans-serif;color:#0f2a44}.artog .dot{width:9px;height:9px;border-radius:50%;background:#c9c2b2;display:inline-block}.artog[aria-pressed="true"] .dot{background:#2b7a4b}html:not(.ar-on) .var,html:not(.ar-on) .var2,html:not(.ar-on) .ar2,html:not(.ar-on) .arx,html:not(.ar-on) .rar,html:not(.ar-on) .rvar2,html:not(.ar-on) .usoa{display:none !important}html:not(.ar-on) .arwrap[hidden]{display:none !important}html:not(.ar-on) .arwrap:not([hidden]) .var,html:not(.ar-on) .arwrap:not([hidden]) .var2,html:not(.ar-on) .arwrap:not([hidden]) .ar2,html:not(.ar-on) .arwrap:not([hidden]) .rar,html:not(.ar-on) .arwrap:not([hidden]) .rvar2,html:not(.ar-on) .arwrap:not([hidden]) .usoa{display:block !important}html:not(.ar-on) .arwrap:not([hidden]) .arx{display:inline !important}</style>
+</head><body><header class="top"><a class="brand" href="../../index.html"><img class="blogo" src="../../../assets/logo-mo.png" alt="" width="32" height="32"><span class="bname">Spanish with Mo</span></a></header><nav class="spine"><a class="l" href="index.html#s1"><span class="n">01</span><span class="t">Escucha</span></a><a class="l" href="index.html#s2"><span class="n">02</span><span class="t">Gramática</span></a><a class="l" href="index.html#s4"><span class="n">03</span><span class="t">Vocabulario</span></a><a class="l" href="index.html#s5"><span class="n">04</span><span class="t">Conversación</span></a><a class="l" href="index.html#s6"><span class="n">05</span><span class="t">Práctica</span></a><a class="l" href="index.html#s7"><span class="n">06</span><span class="t">Cierre</span></a></nav><main class="wrap"><p class="crumb">A1.1 &middot; 6 &middot; ¿Dónde está el gato?</p><section class="step active" id="s1"><p class="snum">01 · ESCUCHA · PASO 01 DE 06</p><div class="block"><p class="kick2">ANOTACIÓN</p><p class="es">Karim escribe al grupo dónde vive y qué hay cerca. Escucha y contesta: las preguntas son sobre cómo usa las palabras, no sobre la historia.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-1"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-1" hidden><p class="ar2" dir="rtl" lang="ar">كريم بيكتب للجروب هو ساكن فين وفيه إيه قريب. اسمع وجاوب: الأسئلة عن استخدام الكلمات، مش عن القصة.</p></div></div><p class="kick2">ENTRENAMIENTO · ESCUCHAR</p><h2>¿Dónde está el gato?</h2><p class="lead">Escucha una vez sin leer. Después lee y escucha otra vez.</p><div class="block"><p class="tag2">ESCUCHAR</p><div class="audrow"><audio class="aud" controls preload="metadata" src="historia.mp3"></audio></div></div><div class="block"><button class="rvl2 wide" type="button" id="rstory">Leer la historia completa</button><div id="storybox" hidden><p class="tag2">LA HISTORIA COMPLETA</p><p class="pline">Vivo en un barrio pequeño y <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">tranquilo<span class="arx" dir="rtl" lang="ar"><mark>هادي</mark></span><button type="button" class="bsay" data-say="tranquilo" aria-label="Oír la palabra">oír</button></span>.<span class="bctl"><button type="button" class="bsay" data-say="Vivo en un barrio pequeño y tranquilo." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">Mi casa <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> <span class="bw" role="button" tabindex="0" aria-expanded="false">cerca<span class="arx" dir="rtl" lang="ar"><mark>قريب</mark></span><button type="button" class="bsay" data-say="cerca" aria-label="Oír la palabra">oír</button></span> del parque.<span class="bctl"><button type="button" class="bsay" data-say="Mi casa está cerca del parque." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">Al lado de mi casa hay un banco.<span class="bctl"><button type="button" class="bsay" data-say="Al lado de mi casa hay un banco." aria-label="Oír la frase">oír</button></span></p><p class="pline">La farmacia <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> enfrente del supermercado.<span class="bctl"><button type="button" class="bsay" data-say="La farmacia está enfrente del supermercado." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">El café <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> <span class="bw" role="button" tabindex="0" aria-expanded="false">entre<span class="arx" dir="rtl" lang="ar"><mark>بين</mark></span><button type="button" class="bsay" data-say="entre" aria-label="Oír la palabra">oír</button></span> la farmacia y el banco.<span class="bctl"><button type="button" class="bsay" data-say="El café está entre la farmacia y el banco." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">Voy al supermercado a pie, porque <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> muy <span class="bw" role="button" tabindex="0" aria-expanded="false">cerca<span class="arx" dir="rtl" lang="ar"><mark>قريب</mark></span><button type="button" class="bsay" data-say="cerca" aria-label="Oír la palabra">oír</button></span>.<span class="bctl"><button type="button" class="bsay" data-say="Voy al supermercado a pie, porque está muy cerca." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">Mi vecino es profesor de música.<span class="bctl"><button type="button" class="bsay" data-say="Mi vecino es profesor de música." aria-label="Oír la frase">oír</button></span></p><p class="pline">Su casa <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> detrás de la mía.<span class="bctl"><button type="button" class="bsay" data-say="Su casa está detrás de la mía." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">Él <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> en casa por la mañana y trabaja por la tarde.<span class="bctl"><button type="button" class="bsay" data-say="Él está en casa por la mañana y trabaja por la tarde." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">Hay un gato encima del tejado del banco.<span class="bctl"><button type="button" class="bsay" data-say="Hay un gato encima del tejado del banco." aria-label="Oír la frase">oír</button></span></p><p class="pline">El gato <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">allí<span class="arx" dir="rtl" lang="ar"><mark>هناك</mark></span><button type="button" class="bsay" data-say="allí" aria-label="Oír la palabra">oír</button></span> todos los días.<span class="bctl"><button type="button" class="bsay" data-say="El gato está allí todos los días." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><p class="pline">Yo voy al parque con mi hija los domingos.<span class="bctl"><button type="button" class="bsay" data-say="Yo voy al parque con mi hija los domingos." aria-label="Oír la frase">oír</button></span></p></div></div></div><div class="stepnav"><span></span><button type="button" class="nx" data-go="s2">Gramática &#8594;</button></div></section><section class="step" id="s2"><p class="snum">02 · GRAMÁTICA · PASO 02 DE 06</p><div class="block"><p class="kick2">EL PUNTO, ENTERO</p><h2>estar, las preposiciones y las contracciones</h2><p class="es">Para decir dónde está una cosa se usa estar: estoy, estás, está, estamos, estáis, están. Detrás del verbo va la preposición de lugar: en, sobre, debajo de, delante de, detrás de, al lado de, entre, cerca de, lejos de. Cuando «a» o «de» se encuentran con «el», se juntan: al banco, del parque; con «la» no se juntan: a la farmacia, de la escuela. Los demostrativos dicen la distancia: este (cerca), ese (media), aquel (lejos).</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-26"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-26" hidden><p class="ar2" dir="rtl" lang="ar">عشان نقول حاجة فين بنستخدم ⁦estar: estoy, estás, está, estamos, estáis, están.⁩ وبعد الفعل بنحط حرف المكان:⁦ en, sobre, debajo de, delante de, detrás de, al lado de, entre, cerca de, lejos de.⁩ ولما ⁦«a»⁩ أو ⁦«de»⁩ يقابلوا ⁦«el»⁩ بيلزقوا:⁦ al banco, del parque⁩؛ ومع ⁦«la»⁩ مابيلزقوش:⁦ a la farmacia, de la escuela.⁩ وأسماء الإشارة بتقول المسافة:⁦ este ⁩(قريب)، ⁦ese ⁩(متوسط)، ⁦aquel ⁩(بعيد).</p></div></div><div class="tw twx"><table class="tbl"><thead><tr><th>Persona</th><th>estar</th><th>Ejemplo</th></tr></thead><tbody><tr><td>yo</td><td>estoy</td><td>Estoy en casa.</td></tr><tr><td>tú</td><td>estás</td><td>¿Dónde estás?</td></tr><tr><td>él / ella / usted</td><td>está</td><td>Está en el banco.</td></tr><tr><td>nosotros</td><td>estamos</td><td>Estamos bien.</td></tr><tr><td>vosotros</td><td>estáis</td><td>¿Estáis cansados?</td></tr><tr><td>ellos / ustedes</td><td>están</td><td>Están en la escuela.</td></tr></tbody></table></div><p class="kick2">PARA QUÉ SIRVE</p><p class="es">Con estar dices dónde está una cosa y cómo está ahora; con ser dices quién es y cómo es. Las preposiciones de lugar van detrás de estar, y al y del son «a + el» y «de + el» juntos.</p></div><div class="block uso" data-gkey="uso-1"><p class="ukick">USO 1</p><h3 class="utitle">Estar para el lugar</h3><p class="es">Para decir dónde está una persona o una cosa se usa estar, no ser. Las seis formas son estoy, estás, está, estamos, estáis, están. Solo «estoy» es irregular; las demás llevan tilde donde va el acento.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-2"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-2" hidden><p class="ar2" dir="rtl" lang="ar">عشان نقول شخص أو حاجة فين بنستخدم ⁦estar⁩ مش ⁦ser.⁩ الصيغ:⁦ estoy, estás, está, estamos, estáis, están.⁩ و⁦«estoy»⁩ لوحدها شاذة، والباقي عليه شدة في مكان النبر.</p></div></div><p class="gex">Estoy en casa.</p><p class="gex">¿Dónde estás?</p><p class="gex">Mi casa está cerca del parque.</p><p class="gex">Estamos en el banco.</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«___ en casa». La persona es yo.</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Estoy</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Está</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Soy</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Yo → estoy, y es lugar.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-3"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-3" hidden><p class="ar2" dir="rtl" lang="ar">أنا ← ⁦estoy⁩، والمكان.</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«Mis padres ___ en el parque».</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">están</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">está</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">estáis</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Ellos → están.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-4"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-4" hidden><p class="ar2" dir="rtl" lang="ar">هم ← ⁦están.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">«Soy en casa»: ¿qué está mal?</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">El verbo: el lugar va con estar.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">La preposición «en».</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Nada, está bien.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Ser no dice lugar.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-5"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-5" hidden><p class="ar2" dir="rtl" lang="ar">⁦ser⁩ مابتقولش مكان.</p></div></div></div></div></div><div class="block uso" data-gkey="uso-2"><p class="ukick">USO 2</p><h3 class="utitle">Ser para quién es y cómo es</h3><p class="es">Ser dice la identidad, la profesión, el origen y el carácter: soy profesor, es de Egipto, Ana es nerviosa de carácter. Estar dice cómo está hoy: Ana está nerviosa hoy.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-6"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-6" hidden><p class="ar2" dir="rtl" lang="ar">⁦ser⁩ بتقول الهوية والمهنة والأصل والطبع:⁦ soy profesor⁩، ⁦es de Egipto⁩، ⁦Ana es nerviosa de carácter.⁩ و⁦estar⁩ بتقول حالتها النهاردة:⁦ Ana está nerviosa hoy.⁩</p></div></div><p class="gex">Soy profesor.</p><p class="gex">Mi vecino es profesor de música.</p><p class="gex">Ana es nerviosa de carácter.</p><p class="gex">Ana está nerviosa hoy.</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«Mi vecino ___ profesor de música».</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">es</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">está</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">hay</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">La profesión va con ser.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-7"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-7" hidden><p class="ar2" dir="rtl" lang="ar">المهنة بـ⁦ser.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«Ana ___ nerviosa hoy»: hoy, ahora.</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">está</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">es</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">hay</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">El estado de hoy va con estar.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-8"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-8" hidden><p class="ar2" dir="rtl" lang="ar">حالة النهاردة بـ⁦estar.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">«Mis padres ___ de Egipto».</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">son</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">están</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">está</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">El origen va con ser, y «mis padres» es plural: son.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-9"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-9" hidden><p class="ar2" dir="rtl" lang="ar">الأصل بـ⁦ser⁩، و⁦«mis padres»⁩ جمع:⁦ son.⁩</p></div></div></div></div></div><div class="block uso" data-gkey="uso-3"><p class="ukick">USO 3</p><h3 class="utitle">Las preposiciones de lugar con estar</h3><p class="es">Detrás de estar va la preposición que dice dónde: en, sobre, debajo de, delante de, detrás de, al lado de, entre, cerca de, lejos de. «Entre» pide dos cosas, una a cada lado.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-10"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-10" hidden><p class="ar2" dir="rtl" lang="ar">بعد ⁦estar⁩ بيجي حرف المكان:⁦ en, sobre, debajo de, delante de, detrás de, al lado de, entre, cerca de, lejos de.⁩ و⁦«entre»⁩ عايزة حاجتين، واحدة على كل جنب.</p></div></div><p class="gex">El gato está debajo de la cama.</p><p class="gex">El banco está al lado de la farmacia.</p><p class="gex">El café está entre la farmacia y el banco.</p><p class="gex">Mi casa está cerca del parque.</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«El gato está ___ de la mesa»: abajo.</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">debajo</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">sobre</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">entre</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Debajo de = abajo.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-11"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-11" hidden><p class="ar2" dir="rtl" lang="ar">⁦debajo de ⁩= تحت.</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«La farmacia está ___ el banco y el café».</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">entre</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">sobre</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">detrás</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Dos cosas a los lados → entre.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-12"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-12" hidden><p class="ar2" dir="rtl" lang="ar">حاجتين على الجناب ← ⁦entre.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">«El libro está ___ la mesa»: encima, tocando la mesa.</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">sobre</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">debajo de</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">entre</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Sobre = encima.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-13"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-13" hidden><p class="ar2" dir="rtl" lang="ar">⁦sobre ⁩= فوق.</p></div></div></div></div></div><div class="block uso" data-gkey="uso-4"><p class="ukick">USO 4</p><h3 class="utitle">Las contracciones al y del</h3><p class="es">Cuando «a» o «de» se encuentran con «el», se juntan en una palabra: voy al banco, vengo del parque. Con «la» no hay contracción: voy a la farmacia, vengo de la escuela. Nunca se escribe «a el» ni «de el».</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-14"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-14" hidden><p class="ar2" dir="rtl" lang="ar">لما ⁦«a»⁩ أو ⁦«de»⁩ يقابلوا ⁦«el»⁩ بيلزقوا في كلمة واحدة:⁦ voy al banco⁩، ⁦vengo del parque.⁩ ومع ⁦«la»⁩ مفيش دمج:⁦ voy a la farmacia⁩، ⁦vengo de la escuela.⁩ وعمرها ما تتكتب ⁦«a el»⁩ ولا ⁦«de el».⁩</p></div></div><p class="gex">Voy al supermercado.</p><p class="gex">Vengo del parque.</p><p class="gex">Voy a la farmacia.</p><p class="gex">Vengo de la escuela.</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">Voy a + el banco →</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Voy al banco.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Voy a el banco.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Voy del banco.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">a + el = al.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-15"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-15" hidden><p class="ar2" dir="rtl" lang="ar">⁦a + el = al⁩، بيتلزقوا في كلمة واحدة.</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">Vengo de + la farmacia →</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Vengo de la farmacia.</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Vengo dela farmacia.</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Vengo del farmacia.</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Con «la» no hay contracción y se escribe separado.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-16"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-16" hidden><p class="ar2" dir="rtl" lang="ar">مع ⁦«la»⁩ مفيش دمج وبتتكتب منفصلة.</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">«La farmacia está enfrente ___ supermercado».</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">del</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">de el</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">al</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">de + el = del.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-17"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-17" hidden><p class="ar2" dir="rtl" lang="ar">⁦de + el = del⁩، برضه في كلمة واحدة.</p></div></div></div></div></div><div class="block uso" data-gkey="uso-5"><p class="ukick">USO 5</p><h3 class="utitle">Los demostrativos dicen la distancia</h3><p class="es">Este / esta / estos / estas señalan lo que está cerca; ese / esa / esos / esas, lo que está a media distancia; aquel / aquella / aquellos / aquellas, lo que está lejos. El demostrativo concuerda con el nombre en género y número.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-18"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-18" hidden><p class="ar2" dir="rtl" lang="ar">⁦este / esta / estos / estas⁩ للقريب؛ ⁦ese / esa / esos / esas⁩ للمتوسط؛ ⁦aquel / aquella / aquellos / aquellas⁩ للبعيد. والإشارة بتتفق مع الاسم في النوع والعدد.</p></div></div><p class="gex">Esta casa es muy grande.</p><p class="gex">Ese banco está cerca.</p><p class="gex">Aquel parque está lejos.</p><p class="gex">Estos libros son nuevos.</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«___ casa es muy grande»: la casa está aquí, cerca.</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Esta</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Este</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Estos</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">«Casa» es femenino singular: esta.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-19"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-19" hidden><p class="ar2" dir="rtl" lang="ar">⁦«casa»⁩ مؤنث مفرد:⁦ esta.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«___ parque está lejos»: señalas algo muy lejos.</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Aquel</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Este</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Esa</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Lejos y masculino singular: aquel.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-20"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-20" hidden><p class="ar2" dir="rtl" lang="ar">بعيد ومذكر مفرد:⁦ aquel.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">«___ libros son nuevos»: los libros están cerca.</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Estos</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Estas</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Esta</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Masculino plural cerca: estos.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-21"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-21" hidden><p class="ar2" dir="rtl" lang="ar">مذكر جمع قريب:⁦ estos.⁩</p></div></div></div></div></div><div class="block uso" data-gkey="uso-6"><p class="ukick">USO 6</p><h3 class="utitle">Hay frente a está</h3><p class="es">«Hay» presenta lo que existe y no cambia con el número: hay un banco, hay dos bancos. «Está / están» dicen dónde está algo que ya conocemos. Por eso: al lado de mi casa hay un banco, y el banco está al lado de mi casa.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-22"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-22" hidden><p class="ar2" dir="rtl" lang="ar">⁦«hay»⁩ بتقدّم الموجود ومابتتغيرش مع العدد:⁦ hay un banco⁩، ⁦hay dos bancos.⁩ و⁦«está / están»⁩ بتقول حاجة معروفة فين. عشان كده:⁦ al lado de mi casa hay un banco⁩، و ⁦el banco está al lado de mi casa.⁩</p></div></div><p class="gex">Al lado de mi casa hay un banco.</p><p class="gex">El banco está al lado de mi casa.</p><p class="gex">¿Qué hay cerca de tu casa?</p><p class="gex">La farmacia está enfrente del supermercado.</p><p class="gqtag">TRES PREGUNTAS</p><p class="gtally">0 de 3 correctas</p><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 1 de 3</span></div><p class="qnum">«___ un gato en el tejado»: aparece por primera vez.</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">Hay</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">Está</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">Es</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Lo nuevo entra con hay.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-23"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-23" hidden><p class="ar2" dir="rtl" lang="ar">الجديد بـ⁦hay.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 2 de 3</span></div><p class="qnum">«¿Dónde ___ la farmacia?»</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">está</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">hay</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">es</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">Se pregunta el lugar de algo conocido: está.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-24"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-24" hidden><p class="ar2" dir="rtl" lang="ar">بنسأل عن مكان حاجة معروفة:⁦ está.⁩</p></div></div></div></div><div class="qcard" data-a="0"><div class="qhead"><span class="dot"></span><span>Pregunta 3 de 3</span></div><p class="qnum">«Hay dos ___ cerca».</p><button class="opt" type="button" data-i="0"><span class="lt">A</span><span class="ot">bancos</span></button><button class="opt" type="button" data-i="1"><span class="lt">B</span><span class="ot">banco</span></button><button class="opt" type="button" data-i="2"><span class="lt">C</span><span class="ot">banco está</span></button><button class="check" type="button" disabled>Comprobar</button><div class="fb" hidden role="status"><span class="fbt"></span><span class="fbs">«Hay» no cambia, pero el nombre va en plural.</span><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-25"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-25" hidden><p class="ar2" dir="rtl" lang="ar">⁦«hay»⁩ مابتتغيرش، بس الاسم بيبقى جمع.</p></div></div></div></div></div><div class="stepnav"><button type="button" class="pv" data-go="s1">&#8592; Escucha</button><button type="button" class="nx" data-go="s4">Vocabulario &#8594;</button></div></section><section class="step" id="s4"><p class="snum">03 · VOCABULARIO · PASO 03 DE 06</p><div class="block"><h2>50 palabras, en dos grupos</h2><p class="lead">Primero las palabras que pide el libro, después las que necesitas para seguir la historia. Cada tarjeta trae su frase entera y de dónde sale.</p><div class="vsec"><h3 class="vgh">Las palabras del libro</h3><p class="vgl">20 palabras. </p><div class="vcards flip"><article class="vcard vprod"><p class="vword">el barrio</p><p class="var" dir="rtl" lang="ar">الحي</p><div class="rvd" hidden><p class="vex">Mi barrio es pequeño y tranquilo.</p><p class="var2" dir="rtl" lang="ar">حيّي صغير وهادي.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la calle</p><p class="var" dir="rtl" lang="ar">الشارع</p><div class="rvd" hidden><p class="vex">En mi calle hay una panadería.</p><p class="var2" dir="rtl" lang="ar">في شارعي فيه فرن.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el parque</p><p class="var" dir="rtl" lang="ar">الحديقة العامة</p><div class="rvd" hidden><p class="vex">Mi casa está cerca del parque.</p><p class="var2" dir="rtl" lang="ar">بيتي قريب من الحديقة.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el banco</p><p class="var" dir="rtl" lang="ar">البنك</p><div class="rvd" hidden><p class="vex">Al lado de mi casa hay un banco.</p><p class="var2" dir="rtl" lang="ar">جنب بيتي فيه بنك.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la farmacia</p><p class="var" dir="rtl" lang="ar">الصيدلية</p><div class="rvd" hidden><p class="vex">La farmacia está enfrente del supermercado.</p><p class="var2" dir="rtl" lang="ar">الصيدلية قدام السوبرماركت.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el supermercado</p><p class="var" dir="rtl" lang="ar">السوبرماركت</p><div class="rvd" hidden><p class="vex">Voy al supermercado a pie.</p><p class="var2" dir="rtl" lang="ar">بروح السوبرماركت على رجلي.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el café</p><p class="var" dir="rtl" lang="ar">القهوة (المقهى)</p><div class="rvd" hidden><p class="vex">El café está entre la farmacia y el banco.</p><p class="var2" dir="rtl" lang="ar">المقهى بين الصيدلية والبنك.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la escuela</p><p class="var" dir="rtl" lang="ar">المدرسة</p><div class="rvd" hidden><p class="vex">Mi casa está detrás de la escuela.</p><p class="var2" dir="rtl" lang="ar">بيتي ورا المدرسة.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la panadería</p><p class="var" dir="rtl" lang="ar">الفرن</p><div class="rvd" hidden><p class="vex">Delante de mi casa hay una panadería pequeña.</p><p class="var2" dir="rtl" lang="ar">قدام بيتي فيه فرن صغير.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el vecino</p><p class="var" dir="rtl" lang="ar">الجار</p><div class="rvd" hidden><p class="vex">Mi vecino es profesor de música.</p><p class="var2" dir="rtl" lang="ar">جاري مدرّس موسيقى.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el tejado</p><p class="var" dir="rtl" lang="ar">السطح</p><div class="rvd" hidden><p class="vex">Hay un gato encima del tejado.</p><p class="var2" dir="rtl" lang="ar">فيه قطة فوق السطح.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">cerca</p><p class="var" dir="rtl" lang="ar">قريب</p><div class="rvd" hidden><p class="vex">El banco está cerca de la escuela.</p><p class="var2" dir="rtl" lang="ar">البنك قريب من المدرسة.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">lejos</p><p class="var" dir="rtl" lang="ar">بعيد</p><div class="rvd" hidden><p class="vex">La farmacia está lejos, pero el banco está cerca.</p><p class="var2" dir="rtl" lang="ar">الصيدلية بعيدة، بس البنك قريب.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">enfrente de</p><p class="var" dir="rtl" lang="ar">قدام</p><div class="rvd" hidden><p class="vex">La panadería está enfrente de la escuela.</p><p class="var2" dir="rtl" lang="ar">الفرن قدام المدرسة.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">al lado de</p><p class="var" dir="rtl" lang="ar">جنب</p><div class="rvd" hidden><p class="vex">El banco está al lado de la farmacia.</p><p class="var2" dir="rtl" lang="ar">البنك جنب الصيدلية.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">detrás de</p><p class="var" dir="rtl" lang="ar">ورا</p><div class="rvd" hidden><p class="vex">El parque está detrás de mi casa.</p><p class="var2" dir="rtl" lang="ar">الحديقة ورا بيتي.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">delante de</p><p class="var" dir="rtl" lang="ar">قدام (في وش)</p><div class="rvd" hidden><p class="vex">Delante de la escuela hay un café.</p><p class="var2" dir="rtl" lang="ar">قدام المدرسة فيه مقهى.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">entre</p><p class="var" dir="rtl" lang="ar">بين</p><div class="rvd" hidden><p class="vex">El gato está entre la cama y la mesa.</p><p class="var2" dir="rtl" lang="ar">القطة بين السرير والترابيزة.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">a pie</p><p class="var" dir="rtl" lang="ar">على رجلي</p><div class="rvd" hidden><p class="vex">Voy a la escuela a pie: cinco minutos.</p><p class="var2" dir="rtl" lang="ar">بروح المدرسة على رجلي: خمس دقايق.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la distancia</p><p class="var" dir="rtl" lang="ar">المسافة</p><div class="rvd" hidden><p class="vex">La distancia de mi casa a la escuela es corta.</p><p class="var2" dir="rtl" lang="ar">المسافة من بيتي للمدرسة قصيرة.</p><p class="vsrc">libro</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article></div></div><div class="vsec"><h3 class="vgh">Las palabras de la historia</h3><p class="vgl">30 palabras sin las que no se entiende el audio.</p><div class="vcards flip"><article class="vcard vprod"><p class="vword">estoy</p><p class="var" dir="rtl" lang="ar">أنا (موجود/في حالة)</p><div class="rvd" hidden><p class="vex">Estoy en casa con mi hija.</p><p class="var2" dir="rtl" lang="ar">أنا في البيت مع بنتي.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">estás</p><p class="var" dir="rtl" lang="ar">إنت (موجود/في حالة)</p><div class="rvd" hidden><p class="vex">¿Dónde estás ahora, en tu casa?</p><p class="var2" dir="rtl" lang="ar">إنت فين دلوقتي؟</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">está</p><p class="var" dir="rtl" lang="ar">هو/هي (موجود/في حالة)</p><div class="rvd" hidden><p class="vex">Karim está en el banco por la mañana.</p><p class="var2" dir="rtl" lang="ar">كريم في البنك الصبح.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">estamos</p><p class="var" dir="rtl" lang="ar">إحنا (موجودين/في حالة)</p><div class="rvd" hidden><p class="vex">Estamos en el café del barrio.</p><p class="var2" dir="rtl" lang="ar">إحنا في مقهى الحي.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">estáis</p><p class="var" dir="rtl" lang="ar">إنتوا (موجودين/في حالة)</p><div class="rvd" hidden><p class="vex">¿Estáis cansados hoy después de la clase?</p><p class="var2" dir="rtl" lang="ar">إنتوا تعبانين النهاردة؟</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">están</p><p class="var" dir="rtl" lang="ar">هم (موجودين/في حالة)</p><div class="rvd" hidden><p class="vex">Los gatos están sobre el tejado.</p><p class="var2" dir="rtl" lang="ar">القطط فوق السطح.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">sobre</p><p class="var" dir="rtl" lang="ar">فوق (ملامس)</p><div class="rvd" hidden><p class="vex">El libro está sobre la mesa.</p><p class="var2" dir="rtl" lang="ar">الكتاب فوق الترابيزة.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">debajo de</p><p class="var" dir="rtl" lang="ar">تحت</p><div class="rvd" hidden><p class="vex">El gato está debajo de la cama.</p><p class="var2" dir="rtl" lang="ar">القطة تحت السرير.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">encima de</p><p class="var" dir="rtl" lang="ar">فوق</p><div class="rvd" hidden><p class="vex">Hay un gato encima del tejado del banco.</p><p class="var2" dir="rtl" lang="ar">فيه قطة فوق سطح البنك.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">aquí</p><p class="var" dir="rtl" lang="ar">هنا</p><div class="rvd" hidden><p class="vex">Aquí hay dos bancos y una farmacia.</p><p class="var2" dir="rtl" lang="ar">هنا فيه بنكين وصيدلية.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">allí</p><p class="var" dir="rtl" lang="ar">هناك</p><div class="rvd" hidden><p class="vex">El gato está allí todos los días.</p><p class="var2" dir="rtl" lang="ar">القطة هناك كل يوم.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">dónde</p><p class="var" dir="rtl" lang="ar">فين؟</p><div class="rvd" hidden><p class="vex">¿Dónde está la farmacia más cercana?</p><p class="var2" dir="rtl" lang="ar">الصيدلية الأقرب فين؟</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">vivo (vivir)</p><p class="var" dir="rtl" lang="ar">يسكن</p><div class="rvd" hidden><p class="vex">Yo vivo en un barrio pequeño.</p><p class="var2" dir="rtl" lang="ar">أنا ساكن في حي صغير.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">voy (ir)</p><p class="var" dir="rtl" lang="ar">يروح</p><div class="rvd" hidden><p class="vex">Voy al parque con mi hija los domingos.</p><p class="var2" dir="rtl" lang="ar">بروح الحديقة مع بنتي يوم الحد.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">vengo (venir)</p><p class="var" dir="rtl" lang="ar">يجي</p><div class="rvd" hidden><p class="vex">Vengo del parque ahora mismo.</p><p class="var2" dir="rtl" lang="ar">أنا جاي من الحديقة دلوقتي.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el trabajo</p><p class="var" dir="rtl" lang="ar">الشغل</p><div class="rvd" hidden><p class="vex">Voy al trabajo en autobús.</p><p class="var2" dir="rtl" lang="ar">بروح الشغل بالأتوبيس.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">tranquilo</p><p class="var" dir="rtl" lang="ar">هادي</p><div class="rvd" hidden><p class="vex">Mi barrio es tranquilo por la noche.</p><p class="var2" dir="rtl" lang="ar">حيّي هادي بالليل.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el gato</p><p class="var" dir="rtl" lang="ar">القطة</p><div class="rvd" hidden><p class="vex">El gato duerme en el tejado.</p><p class="var2" dir="rtl" lang="ar">القطة بتنم على السطح.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la mesa</p><p class="var" dir="rtl" lang="ar">الترابيزة</p><div class="rvd" hidden><p class="vex">La mesa de la cocina es blanca.</p><p class="var2" dir="rtl" lang="ar">ترابيزة المطبخ بيضة.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la puerta</p><p class="var" dir="rtl" lang="ar">الباب</p><div class="rvd" hidden><p class="vex">La puerta de mi casa está abierta.</p><p class="var2" dir="rtl" lang="ar">باب بيتي مفتوح.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la cama</p><p class="var" dir="rtl" lang="ar">السرير</p><div class="rvd" hidden><p class="vex">Mi cama está debajo de la ventana.</p><p class="var2" dir="rtl" lang="ar">سريري تحت الشباك.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el plano</p><p class="var" dir="rtl" lang="ar">الخريطة/الرسم</p><div class="rvd" hidden><p class="vex">Dibujo un plano de mi barrio con cuatro lugares.</p><p class="var2" dir="rtl" lang="ar">برسم خريطة لحيّي فيها أربع أماكن.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">este</p><p class="var" dir="rtl" lang="ar">ده (قريب، مذكر)</p><div class="rvd" hidden><p class="vex">Este banco está muy cerca de mi casa.</p><p class="var2" dir="rtl" lang="ar">البنك ده قريب جدًا من بيتي.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">esta</p><p class="var" dir="rtl" lang="ar">دي (قريب، مؤنث)</p><div class="rvd" hidden><p class="vex">Esta farmacia está abierta por la noche.</p><p class="var2" dir="rtl" lang="ar">الصيدلية دي مفتوحة بالليل.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">ese</p><p class="var" dir="rtl" lang="ar">ده/داك (متوسط، مذكر)</p><div class="rvd" hidden><p class="vex">Ese parque tiene muchos árboles.</p><p class="var2" dir="rtl" lang="ar">الحديقة دي فيها شجر كتير.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">aquel</p><p class="var" dir="rtl" lang="ar">ذاك (بعيد، مذكر)</p><div class="rvd" hidden><p class="vex">Aquel barrio está lejos del centro.</p><p class="var2" dir="rtl" lang="ar">الحي داك بعيد عن الوسط.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la gente</p><p class="var" dir="rtl" lang="ar">الناس</p><div class="rvd" hidden><p class="vex">En mi barrio siempre hay gente en la calle.</p><p class="var2" dir="rtl" lang="ar">في حييّ دايمًا فيه ناس في الشارع.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el autobús</p><p class="var" dir="rtl" lang="ar">الأتوبيس</p><div class="rvd" hidden><p class="vex">Voy al centro en autobús.</p><p class="var2" dir="rtl" lang="ar">بروح الوسط بالأتوبيس.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">la cocina</p><p class="var" dir="rtl" lang="ar">المطبخ</p><div class="rvd" hidden><p class="vex">La cocina está al lado del baño.</p><p class="var2" dir="rtl" lang="ar">المطبخ جنب الحمام.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article><article class="vcard vprod"><p class="vword">el domingo</p><p class="var" dir="rtl" lang="ar">يوم الحد</p><div class="rvd" hidden><p class="vex">Los domingos voy al parque con mi hija.</p><p class="var2" dir="rtl" lang="ar">أيام الحد بروح الحديقة مع بنتي.</p><p class="vsrc">historia</p></div><div class="vctr"><button class="rvl" type="button" aria-expanded="false">Ver la frase</button></div></article></div></div></div><div class="stepnav"><button type="button" class="pv" data-go="s2">&#8592; Gramática</button><button type="button" class="nx" data-go="s5">Conversación &#8594;</button></div></section><section class="step" id="s5"><p class="snum">04 · CONVERSACIÓN · PASO 04 DE 06</p><div class="block"><h2></h2><p class="lead"></p><div class="block conv"><p class="tag2">LA CONVERSACIÓN</p><div class="cline"><span class="cwho">Karim</span><p class="ces">Buenos días. ¿Vives <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">aquí<span class="arx" dir="rtl" lang="ar"><mark>هنا</mark></span><button type="button" class="bsay" data-say="aquí" aria-label="Oír la palabra">oír</button></span>, en <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">este<span class="arx" dir="rtl" lang="ar"><mark>ده (قريب، مذكر)</mark></span><button type="button" class="bsay" data-say="este" aria-label="Oír la palabra">oír</button></span> edificio?<span class="bctl"><button type="button" class="bsay" data-say="Buenos días. ¿Vives aquí, en este edificio?" aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-27"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-27" hidden><p class="ar2" dir="rtl" lang="ar">صباح الخير. إنت ساكن هنا، في العمارة دي؟</p></div></div></div><div class="cline silent"><span class="cwho">Sara</span><p class="ces">Sí, vivo en el tercero desde enero.<span class="bctl"><button type="button" class="bsay" data-say="Sí, vivo en el tercero desde enero." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-28"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-28" hidden><p class="ar2" dir="rtl" lang="ar">أيوه، ساكنة في التالت من يناير.</p></div></div></div><div class="cline"><span class="cwho">Karim</span><p class="ces">Yo acabo de llegar. ¿<span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">Dónde<span class="arx" dir="rtl" lang="ar"><mark>فين؟</mark></span><button type="button" class="bsay" data-say="Dónde" aria-label="Oír la palabra">oír</button></span> <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> la panadería?<span class="bctl"><button type="button" class="bsay" data-say="Yo acabo de llegar. ¿Dónde está la panadería?" aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-29"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-29" hidden><p class="ar2" dir="rtl" lang="ar">أنا لسه واصل. الفرن فين؟</p></div></div></div><div class="cline silent"><span class="cwho">Sara</span><p class="ces"><span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">Está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="Está" aria-label="Oír la palabra">oír</button></span> al lado del banco, enfrente del parque.<span class="bctl"><button type="button" class="bsay" data-say="Está al lado del banco, enfrente del parque." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-30"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-30" hidden><p class="ar2" dir="rtl" lang="ar">جنب البنك، قدام الحديقة.</p></div></div></div><div class="cline"><span class="cwho">Karim</span><p class="ces">¿Y hay una farmacia <span class="bw" role="button" tabindex="0" aria-expanded="false">cerca<span class="arx" dir="rtl" lang="ar"><mark>قريب</mark></span><button type="button" class="bsay" data-say="cerca" aria-label="Oír la palabra">oír</button></span>?<span class="bctl"><button type="button" class="bsay" data-say="¿Y hay una farmacia cerca?" aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-31"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-31" hidden><p class="ar2" dir="rtl" lang="ar">وفيه صيدلية قريبة؟</p></div></div></div><div class="cline silent"><span class="cwho">Sara</span><p class="ces">Hay dos. La más cercana <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> detrás de la escuela.<span class="bctl"><button type="button" class="bsay" data-say="Hay dos. La más cercana está detrás de la escuela." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-32"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-32" hidden><p class="ar2" dir="rtl" lang="ar">فيه اتنين. الأقرب ورا المدرسة.</p></div></div></div><div class="cline"><span class="cwho">Karim</span><p class="ces">Mi casa <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> en el segundo. ¿Y el supermercado?<span class="bctl"><button type="button" class="bsay" data-say="Mi casa está en el segundo. ¿Y el supermercado?" aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-33"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-33" hidden><p class="ar2" dir="rtl" lang="ar">بيتي في التاني. والسوبرماركت؟</p></div></div></div><div class="cline silent"><span class="cwho">Sara</span><p class="ces">El supermercado <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> <span class="bw" role="button" tabindex="0" aria-expanded="false">entre<span class="arx" dir="rtl" lang="ar"><mark>بين</mark></span><button type="button" class="bsay" data-say="entre" aria-label="Oír la palabra">oír</button></span> la farmacia y el café.<span class="bctl"><button type="button" class="bsay" data-say="El supermercado está entre la farmacia y el café." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-34"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-34" hidden><p class="ar2" dir="rtl" lang="ar">السوبرماركت بين الصيدلية والمقهى.</p></div></div></div><div class="cline"><span class="cwho">Karim</span><p class="ces">¿Cómo vas al centro?<span class="bctl"><button type="button" class="bsay" data-say="¿Cómo vas al centro?" aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-35"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-35" hidden><p class="ar2" dir="rtl" lang="ar">بتروح الوسط إزاي؟</p></div></div></div><div class="cline silent"><span class="cwho">Sara</span><p class="ces">Voy al centro en autobús, pero al mercado voy a pie.<span class="bctl"><button type="button" class="bsay" data-say="Voy al centro en autobús, pero al mercado voy a pie." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-36"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-36" hidden><p class="ar2" dir="rtl" lang="ar">بروح الوسط بالأتوبيس، بس السوق بروحه على رجلي.</p></div></div></div><div class="cline"><span class="cwho">Karim</span><p class="ces">El barrio es <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">tranquilo<span class="arx" dir="rtl" lang="ar"><mark>هادي</mark></span><button type="button" class="bsay" data-say="tranquilo" aria-label="Oír la palabra">oír</button></span>, ¿verdad?<span class="bctl"><button type="button" class="bsay" data-say="El barrio es tranquilo, ¿verdad?" aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-37"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-37" hidden><p class="ar2" dir="rtl" lang="ar">الحي هادي، صح؟</p></div></div></div><div class="cline silent"><span class="cwho">Sara</span><p class="ces">Es muy <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">tranquilo<span class="arx" dir="rtl" lang="ar"><mark>هادي</mark></span><button type="button" class="bsay" data-say="tranquilo" aria-label="Oír la palabra">oír</button></span> por la noche.<span class="bctl"><button type="button" class="bsay" data-say="Es muy tranquilo por la noche." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-38"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-38" hidden><p class="ar2" dir="rtl" lang="ar">هادي جدًا بالليل.</p></div></div></div><div class="cline"><span class="cwho">Karim</span><p class="ces">Perfecto. ¿Y <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">aquel<span class="arx" dir="rtl" lang="ar"><mark>ذاك (بعيد، مذكر)</mark></span><button type="button" class="bsay" data-say="aquel" aria-label="Oír la palabra">oír</button></span> edificio alto?<span class="bctl"><button type="button" class="bsay" data-say="Perfecto. ¿Y aquel edificio alto?" aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-39"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-39" hidden><p class="ar2" dir="rtl" lang="ar">تمام. والعمارة العالية داك؟</p></div></div></div><div class="cline silent"><span class="cwho">Sara</span><p class="ces"><span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">Aquel<span class="arx" dir="rtl" lang="ar"><mark>ذاك (بعيد، مذكر)</mark></span><button type="button" class="bsay" data-say="Aquel" aria-label="Oír la palabra">oír</button></span> es el hospital del barrio.<span class="bctl"><button type="button" class="bsay" data-say="Aquel es el hospital del barrio." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-40"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-40" hidden><p class="ar2" dir="rtl" lang="ar">داك مستشفى الحي.</p></div></div></div><div class="cline"><span class="cwho">Karim</span><p class="ces">Gracias, Sara. Ahora ya sé <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">dónde<span class="arx" dir="rtl" lang="ar"><mark>فين؟</mark></span><button type="button" class="bsay" data-say="dónde" aria-label="Oír la palabra">oír</button></span> <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> todo.<span class="bctl"><button type="button" class="bsay" data-say="Gracias, Sara. Ahora ya sé dónde está todo." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-41"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-41" hidden><p class="ar2" dir="rtl" lang="ar">شكرًا يا سارة. دلوقتي عرفت كل حاجة فين.</p></div></div></div></div><div class="block"><p class="tag2">AHORA LO HACÉIS VOSOTROS</p><p class="lead">Dos papeles, con estas frases de apoyo. Después se cambian.</p><p class="pline">Karim<span class="bctl"><button type="button" class="bsay" data-say="Karim" aria-label="Oír la frase">oír</button></span></p><p class="pline">Sara<span class="bctl"><button type="button" class="bsay" data-say="Sara" aria-label="Oír la frase">oír</button></span></p><div class="rec"><button type="button" id="recbtn">Grabar mi turno</button><span id="rectimer">00:00</span><p id="recnote" class="pend">El micrófono solo funciona con permiso del navegador; la grabación no se guarda.</p></div></div></div><div class="stepnav"><button type="button" class="pv" data-go="s4">&#8592; Vocabulario</button><button type="button" class="nx" data-go="s6">Práctica &#8594;</button></div></section><section class="step" id="s6"><p class="snum">05 · PRÁCTICA · PASO 05 DE 06</p><div class="block"><h2>Seis frases y tres dictados</h2><p class="lead">Escribe la forma, comprueba, y mira por qué. Después, el oído: tres dictados cortos.</p><div class="pt"><p class="ptag">FRASE 1</p><p class="pline">Mi casa ___ <span class="bw" role="button" tabindex="0" aria-expanded="false">cerca<span class="arx" dir="rtl" lang="ar"><mark>قريب</mark></span><button type="button" class="bsay" data-say="cerca" aria-label="Oír la palabra">oír</button></span> del parque.<span class="bctl"><button type="button" class="bsay" data-say="Mi casa ___ cerca del parque." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-42"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-42" hidden><p class="ar2" dir="rtl" lang="ar">بيتي قريب من الحديقة.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="está">Comprobar</button></div><p class="fb2" hidden>El lugar va con estar.</p></div><div class="pt"><p class="ptag">FRASE 2</p><p class="pline">Voy ___ supermercado.<span class="bctl"><button type="button" class="bsay" data-say="Voy ___ supermercado." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-43"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-43" hidden><p class="ar2" dir="rtl" lang="ar">بروح السوبرماركت.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="al">Comprobar</button></div><p class="fb2" hidden>a + el = al.</p></div><div class="pt"><p class="ptag">FRASE 3</p><p class="pline">La farmacia <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> ___ el banco y el café.<span class="bctl"><button type="button" class="bsay" data-say="La farmacia está ___ el banco y el café." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-44"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-44" hidden><p class="ar2" dir="rtl" lang="ar">الصيدلية بين البنك والمقهى.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="entre">Comprobar</button></div><p class="fb2" hidden>Dos cosas a los lados: entre.</p></div><div class="pt"><p class="ptag">FRASE 4</p><p class="pline">___ casa es muy grande.<span class="bctl"><button type="button" class="bsay" data-say="___ casa es muy grande." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-45"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-45" hidden><p class="ar2" dir="rtl" lang="ar">البيت ده كبير جدًا.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="Esta">Comprobar</button></div><p class="fb2" hidden>«Casa» es femenino singular y está cerca: esta.</p></div><div class="pt"><p class="ptag">FRASE 5</p><p class="pline">El gato <span class="bw" data-rev="1" role="button" tabindex="0" aria-expanded="false">está<span class="arx" dir="rtl" lang="ar"><mark>هو/هي (موجود/في حالة)</mark></span><button type="button" class="bsay" data-say="está" aria-label="Oír la palabra">oír</button></span> ___ de la mesa.<span class="bctl"><button type="button" class="bsay" data-say="El gato está ___ de la mesa." aria-label="Oír la frase">oír</button><span class="revtag">En revisión</span></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-46"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-46" hidden><p class="ar2" dir="rtl" lang="ar">القطة تحت الترابيزة.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="debajo">Comprobar</button></div><p class="fb2" hidden>Debajo de = abajo.</p></div><div class="pt"><p class="ptag">FRASE 6</p><p class="pline">Ana ___ profesora.<span class="bctl"><button type="button" class="bsay" data-say="Ana ___ profesora." aria-label="Oír la frase">oír</button></span></p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-47"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-47" hidden><p class="ar2" dir="rtl" lang="ar">آنا مدرّسة.</p></div></div><div class="inrow"><input class="gap" type="text" placeholder="Escribe aquí" autocapitalize="off" autocomplete="off"><button class="chk" type="button" data-a="es">Comprobar</button></div><p class="fb2" hidden>La profesión va con ser.</p></div><p class="tag2">DICTADOS</p><div class="pt"><p class="ptag">DICTADO 1</p><div class="audrow"><audio class="aud" controls preload="metadata" src="dictados/dictado-1.mp3"></audio></div><button class="rvl2" type="button">Ver la frase</button><p class="pline dct" hidden>Mi casa está cerca del parque.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-48"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-48" hidden><p class="ar2" dir="rtl" lang="ar">بيتي قريب من الحديقة.</p></div></div></div><div class="pt"><p class="ptag">DICTADO 2</p><div class="audrow"><audio class="aud" controls preload="metadata" src="dictados/dictado-2.mp3"></audio></div><button class="rvl2" type="button">Ver la frase</button><p class="pline dct" hidden>Voy al supermercado a pie.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-49"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-49" hidden><p class="ar2" dir="rtl" lang="ar">بروح السوبرماركت على رجلي.</p></div></div></div><div class="pt"><p class="ptag">DICTADO 3</p><div class="audrow"><audio class="aud" controls preload="metadata" src="dictados/dictado-3.mp3"></audio></div><button class="rvl2" type="button">Ver la frase</button><p class="pline dct" hidden>El gato está entre la cama y la mesa.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-50"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-50" hidden><p class="ar2" dir="rtl" lang="ar">القطة بين السرير والترابيزة.</p></div></div></div></div><div class="block pizarra"><h2>Pizarra</h2><p class="lead">Dibuja con el dedo o con el ratón. Lápiz para escribir, goma para borrar, mover para llevar el dibujo a otro sitio, y deshacer y rehacer para los errores.</p>
+<div class="bdwrap" data-pizarra="1"><div class="bdbar" role="toolbar" aria-label="Herramientas de la pizarra"><button class="bd-btn on" type="button" data-tool="pen" aria-pressed="true" title="Lápiz (P)">Lápiz</button>
+<button class="bd-btn" type="button" data-tool="marker" aria-pressed="false" title="Resaltador (M)">Resaltador</button>
+<button class="bd-btn" type="button" data-tool="eraser" aria-pressed="false" title="Goma (E)">Goma</button>
+<button class="bd-btn" type="button" data-tool="text" aria-pressed="false" title="Texto (T)">Texto</button>
+<button class="bd-btn" type="button" data-tool="select" aria-pressed="false" title="Seleccionar y mover (V)">Seleccionar</button>
+<button class="bd-btn" type="button" data-tool="pan" aria-pressed="false" title="Mover el lienzo (H)">Mover</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="undo" title="Deshacer (Ctrl+Z)">Deshacer</button>
+<button class="bd-btn" type="button" data-act="redo" title="Rehacer (Ctrl+Mayús+Z)">Rehacer</button>
+<button class="bd-btn" type="button" data-act="clear" title="Borrar todo">Borrar todo</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-colors" role="group" aria-label="Color">
+<button class="bd-sw on" type="button" data-color="#0E3A6E" aria-label="Azul" title="Azul" style="background:#0E3A6E"></button>
+<button class="bd-sw" type="button" data-color="#111111" aria-label="Negro" title="Negro" style="background:#111111"></button>
+<button class="bd-sw" type="button" data-color="#C0392B" aria-label="Rojo" title="Rojo" style="background:#C0392B"></button>
+<button class="bd-sw" type="button" data-color="#1E8449" aria-label="Verde" title="Verde" style="background:#1E8449"></button>
+<button class="bd-sw" type="button" data-color="#B9770E" aria-label="Naranja" title="Naranja" style="background:#B9770E"></button>
+<button class="bd-sw" type="button" data-color="#7D3C98" aria-label="Morado" title="Morado" style="background:#7D3C98"></button>
+<span class="bd-colorwrap" title="Otro color"><input type="color" value="#0e3a6e" aria-label="Otro color"></span>
+</span>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-widths" role="group" aria-label="Grosor">
+<button class="bd-width" type="button" data-width="2" aria-label="Grosor fino" title="Fino"><i style="width:5px;height:5px"></i></button>
+<button class="bd-width on" type="button" data-width="3.4" aria-label="Grosor medio" title="Medio"><i style="width:9px;height:9px"></i></button>
+<button class="bd-width" type="button" data-width="6.5" aria-label="Grosor grueso" title="Grueso"><i style="width:14px;height:14px"></i></button>
+</span>
+<span class="bd-break" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="zoomout" title="Alejar">-</button>
+<button class="bd-btn bd-zoom" type="button" data-act="zoomreset" title="Volver al 100 %">100 %</button>
+<button class="bd-btn" type="button" data-act="zoomin" title="Acercar">+</button>
+<button class="bd-btn" type="button" data-act="fit" title="Ajustar el dibujo a la pantalla">Ajustar</button>
+<button class="bd-btn" type="button" data-act="save" title="Guardar la pizarra como imagen PNG">Guardar imagen</button></div><div class="bdcanvas"><canvas id="pzcanvas" aria-label="Pizarra para dibujar" tabindex="0"></canvas></div></div></div><div class="stepnav"><button type="button" class="pv" data-go="s5">&#8592; Conversación</button><button type="button" class="nx" data-go="s7">Cierre &#8594;</button></div></section><section class="step" id="s7"><p class="snum">06 · CIERRE</p><div class="block"><h2>Lo que te llevas de esta sesión</h2><p class="lead">Tres cosas que ya puedes decir en voz alta.</p><div class="pt"><p class="pline">Mi casa está cerca del parque.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-51"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-51" hidden><p class="ar2" dir="rtl" lang="ar">بيتي قريب من الحديقة: المكان بـ⁦estar.⁩</p></div></div></div><div class="pt"><p class="pline">Voy al banco, vengo del parque.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-52"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-52" hidden><p class="ar2" dir="rtl" lang="ar">بروح البنك، وجاي من الحديقة:⁦ al = a + el⁩، ⁦del = de + el.⁩</p></div></div></div><div class="pt"><p class="pline">Esta casa · ese banco · aquel parque</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-53"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-53" hidden><p class="ar2" dir="rtl" lang="ar">البيت ده · البنك دا · الحديقة داك: الإشارة حسب المسافة.</p></div></div></div><div class="nextp"><p class="kick2">SIGUIENTE</p><p class="np">Sesión 7 · En el mercado: los números, los precios y pedir en la tienda.</p><div class="chipwrap"><button class="rev" type="button" aria-expanded="false" aria-controls="sg-54"><span class="rl">بالعربي</span><span class="chev" aria-hidden="true">&#9662;</span></button><div class="arwrap" id="sg-54" hidden><p class="ar2" dir="rtl" lang="ar">الحصة ٧ · في السوق: الأرقام والأسعار والشراء.</p></div></div></div></div><div class="stepnav"><button type="button" class="pv" data-go="s6">&#8592; Práctica</button><span></span></div></section></main><script>
+(function(){
+  var uid=0;
+  function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;}
+  function norm(s){return (s||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function chip(parts){
+    var id='qc-'+(++uid);
+    var wrap=el('div','chipwrap');
+    var b=el('button','rev'); b.type='button'; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls',id);
+    b.innerHTML='<span class="rl">\u0628\u0627\u0644\u0639\u0631\u0628\u064a</span><span class="chev" aria-hidden="true">&#9662;</span>';
+    var w=el('div','arwrap'); w.id=id; w.hidden=true;
+    parts.forEach(function(p){ if(p) w.appendChild(el('p','ar2',p)); });
+    wrap.appendChild(b); wrap.appendChild(w);
+    return wrap;
+  }
+  document.addEventListener('click', function(e){
+    var b=e.target.closest?e.target.closest('button.rev'):null;
+    if(!b) return;
+    var t=document.getElementById(b.getAttribute('aria-controls'));
+    if(!t) return;
+    var open=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded', open?'false':'true');
+    t.hidden=open;
+  });
+
+  /* every question on the screen at once; each keeps its own state */
+  function one(it, idx, total, onAnswer){
+    var card=el('div','qcard');
+    var head=el('div','qhead');
+    head.appendChild(el('span','dot'));
+    head.appendChild(el('span',null,'Pregunta '+(it.n!=null?it.n:(idx+1))+' de '+(it.total!=null?it.total:total)+(it.use?(' \u00b7 '+it.use):'')));
+    card.appendChild(head);
+    var stem = el('p','qnum', it.q);
+    if(/[\u0600-\u06ff]/.test(String(it.q||''))){ stem.setAttribute('dir','rtl'); stem.setAttribute('lang','ar'); }
+    card.appendChild(stem);
+    if(it.instr) card.appendChild(el('p','qinstr', it.instr));
+    var fb=el('div','fb'); fb.hidden=true; fb.setAttribute('role','status');
+    var arabic=[]; if(it.qar) arabic.push(it.qar);
+    var answered=false, picked=null, opts=[], inp=null;
+    function reveal(ok){
+      fb.hidden=false; fb.className='fb '+(ok?'ok':'no');
+      fb.appendChild(el('span','fbt', ok?'Correcto. ':'Casi. '));
+      fb.appendChild(el('span','fbs', it.why||''));
+      if(it.whyar) fb.appendChild(chip([it.whyar]));
+    }
+    var check=el('button','check','Comprobar'); check.type='button';
+    if(it.opts){
+      it.opts.forEach(function(o,k){
+        var b=el('button','opt'); b.type='button';
+        b.appendChild(el('span','lt', String.fromCharCode(65+k)));
+        b.appendChild(el('span','ot', o.t));
+        if(o.ar) arabic.push(String.fromCharCode(65+k)+'. '+o.ar);
+        opts.push(b);
+        b.onclick=function(){
+          if(answered) return;
+          picked=k;
+          opts.forEach(function(x){ x.dataset.state=''; });
+          b.dataset.state='sel';
+          check.disabled=false;
+        };
+        card.appendChild(b);
+      });
+      check.disabled=true;
+      check.onclick=function(){
+        if(answered||picked===null) return;
+        answered=true; check.hidden=true;
+        opts.forEach(function(x){ x.disabled=true; });
+        var ok = picked===it.a;
+        if(ok){ opts[picked].dataset.state='ok'; }
+        else { opts[picked].dataset.state='no'; if(opts[it.a]) opts[it.a].dataset.state='ok'; }
+        reveal(ok);
+        if(onAnswer) onAnswer(ok);
+      };
+    } else {
+      var row=el('div','inrow');
+      inp=el('input','gap'); inp.type='text'; inp.placeholder='Escribe aqu\u00ed';
+      inp.autocapitalize='off'; inp.autocomplete='off';
+      row.appendChild(inp); card.appendChild(row);
+      check.onclick=function(){
+        if(answered) return;
+        var acc=(it.type instanceof Array)?it.type:[it.type];
+        var ok=acc.some(function(x){ return norm(inp.value)===norm(x); });
+        answered=true;
+        inp.dataset.state = ok ? 'ok' : 'no';
+        inp.disabled=true; check.disabled=true;
+        check.textContent = ok ? 'Correcto' : 'Mira la respuesta: '+(acc[0]||'');
+        reveal(ok);
+        if(onAnswer) onAnswer(ok);
+      };
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); check.click(); } });
+    }
+    if(arabic.length) card.appendChild(chip(arabic));
+    card.appendChild(check); card.appendChild(fb);
+    return card;
+  }
+
+  function mount(host, items, onDone){
+    if(!host) return;
+    host.innerHTML='';
+    var list=el('div','qlist');
+    var right=0, done=0;
+    var tally=el('p','qtally','0 de '+items.length+' contestadas');
+    function bump(ok){ done++; if(ok) right++; tally.textContent=done+' de '+items.length+' contestadas \u00b7 '+right+(right===1?' correcta':' correctas'); if(done===items.length && onDone) onDone(right, items.length); }
+    list.appendChild(tally);
+    items.forEach(function(it, i){ list.appendChild(one(it, i, items.length, bump)); });
+    host.appendChild(list);
+  }
+
+  /* a uso's three questions, all on the screen, beside the uso */
+  function mountGate(host, items, onPass){
+    if(!host) return;
+    host.innerHTML='';
+    var right=0, done=0;
+    var tally=el('p','gtally','0 de '+items.length+' correctas');
+    host.appendChild(tally);
+    items.forEach(function(it, i){
+      var c=one(it, i, items.length, function(ok){
+        done++; if(ok) right++;
+        tally.textContent=right+' de '+items.length+' correctas';
+        if(done===items.length && onPass) onPass(right===items.length);
+      });
+      host.appendChild(c);
+    });
+  }
+  /* one honest tally across several containers (the video step: 2 questions per clip, 16 in all) */
+  function mountSplit(groups, tallyHost, total, onDone){
+    var right=0, done=0, n=0;
+    var tally=el('p','qtally','0 de '+total+' contestadas');
+    if(tallyHost){ tallyHost.innerHTML=''; tallyHost.appendChild(tally); }
+    groups.forEach(function(g){
+      if(!g.host) return;
+      g.host.innerHTML='';
+      g.items.forEach(function(it){
+        n++; it.n=n; it.total=total;
+        g.host.appendChild(one(it, n-1, total, function(ok){
+          done++; if(ok) right++;
+          tally.textContent=done+' de '+total+' contestadas \u00b7 '+right+(right===1?' correcta':' correctas');
+          if(done===total && onDone) onDone(right, total);
+        }));
+      });
+    });
+  }
+  window.QC={mount:mount, mountGate:mountGate, mountSplit:mountSplit};
+})();
+</script><script>
+(function(){
+  var C=[{"q": "«Mi casa está cerca del parque». ¿Por qué «está» y no «es»?", "qar": "", "opts": [{"t": {"t": "Porque dice dónde está la casa."}}, {"t": {"t": "Porque la casa es pequeña."}}, {"t": {"t": "Porque la frase es negativa."}}], "a": 0, "why": "El lugar va con estar: la casa está cerca.", "whyar": "المكان بـestar: البيت قريب.", "instr": ""}, {"q": "«Al lado de mi casa hay un banco». ¿Qué hace «hay» aquí?", "qar": "", "opts": [{"t": {"t": "Dice que el banco existe, sin decir dónde está exactamente."}}, {"t": {"t": "Dice dónde está el banco dentro de la calle."}}, {"t": {"t": "Dice que el banco es nuevo."}}], "a": 0, "why": "«Hay» presenta lo que existe; el lugar exacto lo daría «está».", "whyar": "«hay» بتقدّم الموجود؛ والمكان بالتحديد بـ«está».", "instr": ""}, {"q": "«La farmacia está enfrente del supermercado». ¿De dónde sale «del»?", "qar": "", "opts": [{"t": {"t": "De «de» + «el»."}}, {"t": {"t": "De «de» + «la»."}}, {"t": {"t": "De «a» + «el»."}}], "a": 0, "why": "de + el = del; con la no hay contracción.", "whyar": "de + el = del؛ ومع la مفيش دمج.", "instr": ""}, {"q": "«El café está entre la farmacia y el banco». ¿Qué dice «entre»?", "qar": "", "opts": [{"t": {"t": "Que hay una cosa a cada lado del café."}}, {"t": {"t": "Que el café está delante de la farmacia."}}, {"t": {"t": "Que el café está dentro del banco."}}], "a": 0, "why": "«Entre» pide dos cosas, una a cada lado.", "whyar": "«entre» عايزة حاجتين، واحدة على كل جنب.", "instr": ""}, {"q": "«Voy al supermercado». ¿Qué es «al»?", "qar": "", "opts": [{"t": {"t": "a + el, juntos."}}, {"t": {"t": "Un artículo."}}, {"t": {"t": "Una preposición de lugar con estar."}}], "a": 0, "why": "a + el = al. Con «la»: voy a la farmacia.", "whyar": "a + el = al. ومع «la»: voy a la farmacia.", "instr": ""}, {"q": "«Mi vecino es profesor». ¿Por qué «es»?", "qar": "", "opts": [{"t": {"t": "Porque dice qué es: la profesión."}}, {"t": {"t": "Porque dice dónde está."}}, {"t": {"t": "Porque habla de una sola persona."}}], "a": 0, "why": "La profesión va con ser.", "whyar": "المهنة بـser.", "instr": ""}, {"q": "«Él está en casa por la mañana». ¿Qué verbo esperabas y por qué?", "qar": "", "opts": [{"t": {"t": "«está», porque dice dónde está."}}, {"t": {"t": "«es», porque habla de él."}}, {"t": {"t": "«hay», porque hay una casa."}}], "a": 0, "why": "El lugar va con estar.", "whyar": "المكان بـestar.", "instr": ""}, {"q": "«Hay un gato encima del tejado». ¿Por qué «hay» y no «está»?", "qar": "", "opts": [{"t": {"t": "Porque el gato aparece por primera vez en el mensaje."}}, {"t": {"t": "Porque el gato está vivo."}}, {"t": {"t": "Porque el tejado es alto."}}], "a": 0, "why": "Lo nuevo entra con «hay»; después, ya conocido, se dice «está».", "whyar": "الجديد بـ«hay»؛ وبعد كده لما يبقى معروف بنقول «está».", "instr": ""}, {"q": "«El gato está allí todos los días». ¿Qué palabra señala el lugar sin nombrarlo?", "qar": "", "opts": [{"t": {"t": "«allí»."}}, {"t": {"t": "«todos»."}}, {"t": {"t": "«días»."}}], "a": 0, "why": "«Allí» señala un lugar lejos de quien habla.", "whyar": "«allí» بتشاور على مكان بعيد عن اللي بيتكلم.", "instr": ""}, {"q": "«Su casa está detrás de la mía». ¿De quién es la casa?", "qar": "", "opts": [{"t": {"t": "Del vecino, porque «su» es de él."}}, {"t": {"t": "De Karim."}}, {"t": {"t": "De la hija de Karim."}}], "a": 0, "why": "«Su» remite al vecino; «la mía» es la de Karim.", "whyar": "«su» للجار؛ و«la mía» بتاعة كريم.", "instr": ""}, {"q": "«cerca del parque», «enfrente del supermercado», «detrás de la mía». ¿Qué comparten las tres?", "qar": "", "opts": [{"t": {"t": "Son preposiciones de lugar con estar."}}, {"t": {"t": "Llevan todas «hay»."}}, {"t": {"t": "Hablan de transporte."}}], "a": 0, "why": "Las tres dicen dónde está algo, y van con estar.", "whyar": "التلاتة بيقولوا حاجة فين، وبياخدوا estar.", "instr": ""}, {"q": "«Voy al supermercado a pie». ¿Qué palabra dice cómo va?", "qar": "", "opts": [{"t": {"t": "«a pie»."}}, {"t": {"t": "«al»."}}, {"t": {"t": "«supermercado»."}}], "a": 0, "why": "El medio va con «en» o con «a pie»: en autobús, a pie.", "whyar": "المواصلة بـ«en» أو «a pie»: en autobús، a pie.", "instr": ""}], GD={"uso-1": [{"q": "«___ en casa». La persona es yo.", "qar": "", "opts": [{"t": {"t": "Estoy"}}, {"t": {"t": "Está"}}, {"t": {"t": "Soy"}}], "a": 0, "why": "Yo → estoy, y es lugar.", "whyar": "أنا ← estoy، والمكان.", "instr": ""}, {"q": "«Mis padres ___ en el parque».", "qar": "", "opts": [{"t": {"t": "están"}}, {"t": {"t": "está"}}, {"t": {"t": "estáis"}}], "a": 0, "why": "Ellos → están.", "whyar": "هم ← están.", "instr": ""}, {"q": "«Soy en casa»: ¿qué está mal?", "qar": "", "opts": [{"t": {"t": "El verbo: el lugar va con estar."}}, {"t": {"t": "La preposición «en»."}}, {"t": {"t": "Nada, está bien."}}], "a": 0, "why": "Ser no dice lugar.", "whyar": "ser مابتقولش مكان.", "instr": ""}], "uso-2": [{"q": "«Mi vecino ___ profesor de música».", "qar": "", "opts": [{"t": {"t": "es"}}, {"t": {"t": "está"}}, {"t": {"t": "hay"}}], "a": 0, "why": "La profesión va con ser.", "whyar": "المهنة بـser.", "instr": ""}, {"q": "«Ana ___ nerviosa hoy»: hoy, ahora.", "qar": "", "opts": [{"t": {"t": "está"}}, {"t": {"t": "es"}}, {"t": {"t": "hay"}}], "a": 0, "why": "El estado de hoy va con estar.", "whyar": "حالة النهاردة بـestar.", "instr": ""}, {"q": "«Mis padres ___ de Egipto».", "qar": "", "opts": [{"t": {"t": "son"}}, {"t": {"t": "están"}}, {"t": {"t": "está"}}], "a": 0, "why": "El origen va con ser, y «mis padres» es plural: son.", "whyar": "الأصل بـser، و«mis padres» جمع: son.", "instr": ""}], "uso-3": [{"q": "«El gato está ___ de la mesa»: abajo.", "qar": "", "opts": [{"t": {"t": "debajo"}}, {"t": {"t": "sobre"}}, {"t": {"t": "entre"}}], "a": 0, "why": "Debajo de = abajo.", "whyar": "debajo de = تحت.", "instr": ""}, {"q": "«La farmacia está ___ el banco y el café».", "qar": "", "opts": [{"t": {"t": "entre"}}, {"t": {"t": "sobre"}}, {"t": {"t": "detrás"}}], "a": 0, "why": "Dos cosas a los lados → entre.", "whyar": "حاجتين على الجناب ← entre.", "instr": ""}, {"q": "«El libro está ___ la mesa»: encima, tocando la mesa.", "qar": "", "opts": [{"t": {"t": "sobre"}}, {"t": {"t": "debajo de"}}, {"t": {"t": "entre"}}], "a": 0, "why": "Sobre = encima.", "whyar": "sobre = فوق.", "instr": ""}], "uso-4": [{"q": "Voy a + el banco →", "qar": "", "opts": [{"t": {"t": "Voy al banco."}}, {"t": {"t": "Voy a el banco."}}, {"t": {"t": "Voy del banco."}}], "a": 0, "why": "a + el = al.", "whyar": "a + el = al.", "instr": ""}, {"q": "Vengo de + la farmacia →", "qar": "", "opts": [{"t": {"t": "Vengo de la farmacia."}}, {"t": {"t": "Vengo dela farmacia."}}, {"t": {"t": "Vengo del farmacia."}}], "a": 0, "why": "Con «la» no hay contracción y se escribe separado.", "whyar": "مع «la» مفيش دمج وبتتكتب منفصلة.", "instr": ""}, {"q": "«La farmacia está enfrente ___ supermercado».", "qar": "", "opts": [{"t": {"t": "del"}}, {"t": {"t": "de el"}}, {"t": {"t": "al"}}], "a": 0, "why": "de + el = del.", "whyar": "de + el = del.", "instr": ""}], "uso-5": [{"q": "«___ casa es muy grande»: la casa está aquí, cerca.", "qar": "", "opts": [{"t": {"t": "Esta"}}, {"t": {"t": "Este"}}, {"t": {"t": "Estos"}}], "a": 0, "why": "«Casa» es femenino singular: esta.", "whyar": "«casa» مؤنث مفرد: esta.", "instr": ""}, {"q": "«___ parque está lejos»: señalas algo muy lejos.", "qar": "", "opts": [{"t": {"t": "Aquel"}}, {"t": {"t": "Este"}}, {"t": {"t": "Esa"}}], "a": 0, "why": "Lejos y masculino singular: aquel.", "whyar": "بعيد ومذكر مفرد: aquel.", "instr": ""}, {"q": "«___ libros son nuevos»: los libros están cerca.", "qar": "", "opts": [{"t": {"t": "Estos"}}, {"t": {"t": "Estas"}}, {"t": {"t": "Esta"}}], "a": 0, "why": "Masculino plural cerca: estos.", "whyar": "مذكر جمع قريب: estos.", "instr": ""}], "uso-6": [{"q": "«___ un gato en el tejado»: aparece por primera vez.", "qar": "", "opts": [{"t": {"t": "Hay"}}, {"t": {"t": "Está"}}, {"t": {"t": "Es"}}], "a": 0, "why": "Lo nuevo entra con hay.", "whyar": "الجديد بـhay.", "instr": ""}, {"q": "«¿Dónde ___ la farmacia?»", "qar": "", "opts": [{"t": {"t": "está"}}, {"t": {"t": "hay"}}, {"t": {"t": "es"}}], "a": 0, "why": "Se pregunta el lugar de algo conocido: está.", "whyar": "بنسأل عن مكان حاجة معروفة: está.", "instr": ""}, {"q": "«Hay dos ___ cerca».", "qar": "", "opts": [{"t": {"t": "bancos"}}, {"t": {"t": "banco"}}, {"t": {"t": "banco está"}}], "a": 0, "why": "«Hay» no cambia, pero el nombre va en plural.", "whyar": "«hay» مابتتغيرش، بس الاسم بيبقى جمع.", "instr": ""}]}, V=[], CQ=[{"q": "Karim pregunta «¿Dónde está la panadería?». ¿Por qué «está» y no «hay»?", "qar": "", "opts": [{"t": {"t": "Porque pregunta por el lugar de un sitio concreto del barrio."}}, {"t": {"t": "Porque la panadería es nueva."}}, {"t": {"t": "Porque es una pregunta."}}], "a": 0, "why": "«Está» pregunta el lugar de algo concreto; «¿hay una panadería?» preguntaría si existe.", "whyar": "«está» بتسأل عن مكان حاجة معيّنة؛ و«¿hay una panadería?» بتسأل لو موجودة.", "instr": ""}, {"q": "Sara contesta «Hay dos». ¿Qué acaba de decir?", "qar": "", "opts": [{"t": {"t": "Que existen dos farmacias, sin decir dónde."}}, {"t": {"t": "Que las dos están enfrente."}}, {"t": {"t": "Que hay dos escuelas."}}], "a": 0, "why": "«Hay» cuenta lo que existe.", "whyar": "«hay» بتعدّ الموجود.", "instr": ""}, {"q": "«La más cercana está detrás de la escuela». ¿Qué palabra dice dónde?", "qar": "", "opts": [{"t": {"t": "«detrás de»."}}, {"t": {"t": "«cercana»."}}, {"t": {"t": "«más»."}}], "a": 0, "why": "«Detrás de» es la preposición de lugar.", "whyar": "«detrás de» هي حرف المكان.", "instr": ""}, {"q": "«Voy al centro en autobús». ¿Qué dos cosas dice la frase?", "qar": "", "opts": [{"t": {"t": "A dónde va y cómo va."}}, {"t": {"t": "Dónde vive y qué hay."}}, {"t": {"t": "Cómo es el barrio."}}], "a": 0, "why": "«al centro» dice el destino y «en autobús» el medio.", "whyar": "«al centro» الوجهة و«en autobús» المواصلة.", "instr": ""}, {"q": "«pero al mercado voy a pie». ¿Por qué «al»?", "qar": "", "opts": [{"t": {"t": "Porque es «a + el mercado»."}}, {"t": {"t": "Porque el mercado es masculino."}}, {"t": {"t": "Porque es una contracción de «de»."}}], "a": 0, "why": "a + el = al.", "whyar": "a + el = al.", "instr": ""}, {"q": "«Aquel es el hospital del barrio». ¿Qué señala «aquel»?", "qar": "", "opts": [{"t": {"t": "Un edificio que está lejos de los dos."}}, {"t": {"t": "El edificio donde vive Sara."}}, {"t": {"t": "Un edificio cerca de Karim."}}], "a": 0, "why": "«Aquel» señala lo que está lejos.", "whyar": "«aquel» بتشاور على البعيد.", "instr": ""}, {"q": "«El barrio es tranquilo». ¿Por qué «es» y no «está»?", "qar": "", "opts": [{"t": {"t": "Porque dice cómo es el barrio, su carácter."}}, {"t": {"t": "Porque el barrio está lejos."}}, {"t": {"t": "Porque es de noche."}}], "a": 0, "why": "El carácter va con ser; «está tranquilo esta noche» sería el estado de hoy.", "whyar": "الطبع بـser؛ و«está tranquilo esta noche» حالة النهاردة.", "instr": ""}, {"q": "«Ahora ya sé dónde está todo». ¿Qué verbo usa Karim para el lugar?", "qar": "", "opts": [{"t": {"t": "«está», dentro de la pregunta indirecta."}}, {"t": {"t": "«sé»."}}, {"t": {"t": "«hay»."}}], "a": 0, "why": "La pregunta indirecta conserva estar para el lugar.", "whyar": "السؤال غير المباشر بيفضل فيه estar للمكان.", "instr": ""}];
+  QC.mount(document.getElementById('qc'), C);
+  if(document.getElementById('vuse')) QC.mount(document.getElementById('vuse'), V);
+  if(document.getElementById('cq')) QC.mount(document.getElementById('cq'), CQ);
+  document.querySelectorAll('.chk').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pt=b.closest('.pt'), fb=pt.querySelector('.fb2');
+      var inp=pt.querySelector('input.gap');
+      var ok=inp && inp.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')===b.dataset.a.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      fb.hidden=false; fb.className='fb2 '+(ok?'ok':'no');
+      b.textContent = ok ? 'Correcto' : 'Mira la respuesta: '+b.dataset.a;
+    });
+  });
+  var au=new Audio(); au.id='vau'; au.preload='none'; au.style.display='none'; document.body.appendChild(au);
+  var nowBtn=null;
+  function clearNow(){ if(nowBtn){ nowBtn.classList.remove('on'); nowBtn=null; } }
+  au.addEventListener('ended', clearNow);
+  document.querySelectorAll('.vcards .vcard').forEach(function(c){
+    var rv=c.querySelector('.rvl'), d=c.querySelector('.rvd'), say=c.querySelector('.say');
+    rv.addEventListener('click', function(){
+      var open=rv.getAttribute('aria-expanded')==='true';
+      rv.setAttribute('aria-expanded', open?'false':'true'); d.hidden=open;
+      rv.textContent = open ? 'Ver en español' : 'Ocultar';
+    });
+    if(say) say.addEventListener('click', function(){
+      au.pause(); clearNow();
+      au.src=say.getAttribute('data-audio');
+      say.classList.add('on'); nowBtn=say;
+      var pr=au.play(); if(pr&&pr.catch) pr.catch(clearNow);
+    });
+  });
+  var rs=document.getElementById('rstory'), sb=document.getElementById('storybox');
+  if(rs&&sb){ rs.addEventListener('click', function(){ sb.hidden=!sb.hidden; rs.textContent = sb.hidden ? 'Leer la historia completa' : 'Ocultar la historia'; }); }
+  function vReset(fr){
+    var ifr=fr.querySelector('iframe.vplayer'); if(ifr) ifr.remove();
+    var op=fr.parentNode.querySelector('.vopen'); if(op) op.remove();
+    var fa=fr.querySelector('.vfacade'); if(fa) fa.style.display='';
+  }
+  document.querySelectorAll('.vfacade').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id=b.getAttribute('data-id'), st=b.getAttribute('data-start');
+      var fr=b.parentNode;
+      /* only one clip at a time: any other player goes back to its poster */
+      document.querySelectorAll('.vframe').forEach(function(o){ if(o!==fr) vReset(o); });
+      vReset(fr);
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube.com/embed/'+id+'?start='+st+'&autoplay=1&enablejsapi=1&rel=0&playsinline=1';
+      f.title=b.getAttribute('aria-label')||'';
+      f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.setAttribute('allowfullscreen','');
+      f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      f.className='vplayer';
+      fr.appendChild(f);
+      b.style.display='none';
+      var a=document.createElement('a');
+      a.className='vopen'; a.href='https://www.youtube.com/watch?v='+id+'&t='+st+'s';
+      a.target='_blank'; a.rel='noopener'; a.textContent='Abrir en YouTube ↗';
+      fr.parentNode.insertBefore(a, fr.nextSibling);
+    });
+  });
+  /* the poster comes back when the clip pauses or ends */
+  window.addEventListener('message', function(e){
+    if(!/youtube\.com$/.test((e.origin||'').replace(/^https?:\/\//,''))) return;
+    var d; try{ d=JSON.parse(e.data); }catch(err){ return; }
+    if(!d || d.event!=='onStateChange') return;
+    if(d.info===0 || d.info===2){
+      document.querySelectorAll('.vframe').forEach(function(fr){
+        if(fr.querySelector('iframe.vplayer') && !fr.querySelector('.vfacade').offsetParent) vReset(fr);
+      });
+    }
+  });
+  document.querySelectorAll('.vcard.vid .vqg').forEach(function(g){
+    var key=parseInt(g.getAttribute('data-key'),10), fb=g.querySelector('.vfb');
+    g.querySelectorAll('.vo').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i=parseInt(b.getAttribute('data-i'),10);
+        g.querySelectorAll('.vo').forEach(function(x){ x.removeAttribute('data-state'); });
+        b.setAttribute('data-state', i===key?'ok':'no');
+        if(i!==key){ var k=g.querySelector('.vo[data-i="'+key+'"]'); if(k) k.setAttribute('data-state','ok'); }
+        if(fb) fb.hidden=false;
+      });
+    });
+  });
+  document.querySelectorAll('.rvl2').forEach(function(b){
+    if(b.id==='rstory') return;
+    b.addEventListener('click', function(){ var p=b.parentNode.querySelector('.dct'); if(!p) return;
+      p.hidden=!p.hidden;
+      b.textContent = p.hidden ? 'Ver la frase' : 'Ocultar'; });
+  });
+  var passed={};
+  function makeDeck(id){
+    var host=document.getElementById(id); if(!host) return null;
+    var panes=[].slice.call(host.children).filter(function(x){return x.classList.contains('pane');});
+    if(!panes.length) return null;
+    var i=0;
+    var bar=document.createElement('div'); bar.className='deckbar';
+    var prev=document.createElement('button'); prev.type='button'; prev.className='dprev';
+    prev.innerHTML='&#8592; <span class="dlab">Anterior</span>';
+    var cnt=document.createElement('span'); cnt.className='dcnt';
+    var next=document.createElement('button'); next.type='button'; next.className='dnext'; next.textContent='Siguiente';
+    bar.appendChild(prev); bar.appendChild(cnt); bar.appendChild(next);
+    host.insertBefore(bar, host.firstChild);
+    function deckTop(){
+      var y = host.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo(0, Math.max(0, y));
+    }
+    function paint(){
+      panes.forEach(function(p,k){ p.hidden = k!==i; });
+      var p=panes[i];
+      cnt.textContent = p.getAttribute('data-label') || ((i+1)+' de '+panes.length);
+      prev.disabled = (i===0);
+      var last = (i===panes.length-1);
+      next.disabled = last;
+      next.textContent = last ? 'Fin del paso' : 'Siguiente';
+    }
+    prev.onclick=function(){ if(i>0){ i--; paint(); deckTop(); } };
+    next.onclick=function(){ if(i<panes.length-1){ i++; paint(); deckTop(); } };
+    paint();
+    return {go:function(n){ i=n; paint(); }};
+  }
+  var dk3=makeDeck('dk3');
+  if(false) [].forEach.call(document.querySelectorAll('#s2 .pane[data-gkey]'), function(p){
+    var k=p.getAttribute('data-gkey'), g=p.querySelector('.ghost');
+    if(g && g.getAttribute('data-mounted')!=='1'){
+      g.setAttribute('data-mounted','1');
+      QC.mountGate(g, GD[k], function(allRight){ passed[k]=allRight; });
+    }
+  });
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  function showStep(id, focusTop){
+    steps.forEach(function(x){ x.classList.toggle('active', x.id===id); });
+    document.querySelectorAll('.spine a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','step'); else a.removeAttribute('aria-current');
+    });
+    if(id==='s4' && dk3) dk3.go(0);
+    if(focusTop!==false) window.scrollTo({top:0,behavior:'instant' in window ? 'instant' : 'auto'});
+  }
+  document.querySelectorAll('.spine a').forEach(function(a){
+    a.addEventListener('click', function(ev){ ev.preventDefault(); showStep(a.getAttribute('href').slice(1)); });
+  });
+  document.querySelectorAll('.stepnav button[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ showStep(b.getAttribute('data-go')); });
+  });
+  showStep('s1', false);
+})();
+</script><script>
+(function(){
+  var cv=document.getElementById('pzc'); if(!cv) return;
+  var box=cv.parentNode, ctx=cv.getContext('2d');
+  var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,3);
+  var tool='pen', strokes=[], redo=[], cur=null, off={x:0,y:0}, panning=false, panFrom=null;
+  var INK='#0E3A6E', ERASE=26, PEN=3.2;
+  function size(){
+    var r=box.getBoundingClientRect();
+    W=Math.max(200,Math.round(r.width)); H=Math.round(Math.min(420,Math.max(260,W*0.62)));
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    cv.style.width=W+'px'; cv.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    paint();
+  }
+  function paint(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,W,H);
+    strokes.forEach(function(st){
+      ctx.save();
+      ctx.lineJoin='round'; ctx.lineCap='round';
+      ctx.lineWidth = st.t==='eraser' ? ERASE : PEN;
+      if(st.t==='eraser'){ ctx.globalCompositeOperation='destination-out'; }
+      else { ctx.strokeStyle=INK; }
+      ctx.beginPath();
+      st.pts.forEach(function(p,i){
+        var x=p[0]+off.x, y=p[1]+off.y;
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      });
+      if(st.pts.length===1){ ctx.lineTo(st.pts[0][0]+off.x+0.1, st.pts[0][1]+off.y+0.1); }
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+  function pos(e){
+    var r=cv.getBoundingClientRect();
+    return [Math.round((e.clientX-r.left)), Math.round((e.clientY-r.top))];
+  }
+  cv.addEventListener('pointerdown',function(e){
+    cv.setPointerCapture(e.pointerId);
+    if(tool==='pan'){ panning=true; panFrom=[e.clientX,e.clientY]; return; }
+    cur={t:tool, pts:[pos(e)]}; strokes.push(cur); redo.length=0; paint();
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(panning && panFrom){
+      off.x += e.clientX-panFrom[0]; off.y += e.clientY-panFrom[1];
+      panFrom=[e.clientX,e.clientY]; paint(); return;
+    }
+    if(!cur) return;
+    cur.pts.push(pos(e)); paint();
+  });
+  function end(e){
+    if(panning){ panning=false; panFrom=null; return; }
+    if(cur){ if(cur.pts.length===1) cur.pts.push([cur.pts[0][0]+0.1,cur.pts[0][1]+0.1]); cur=null; }
+  }
+  cv.addEventListener('pointerup',end);
+  cv.addEventListener('pointercancel',end);
+  cv.addEventListener('pointerleave',end);
+  document.querySelectorAll('.pizarra .bd-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-tool'), a=b.getAttribute('data-act');
+      if(t){
+        tool=t;
+        document.querySelectorAll('.pizarra .bd-btn[data-tool]').forEach(function(x){
+          var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false');
+        });
+        cv.style.cursor = t==='pan' ? 'grab' : 'crosshair';
+        return;
+      }
+      if(a==='undo'){ if(strokes.length){ redo.push(strokes.pop()); paint(); } }
+      if(a==='redo'){ if(redo.length){ strokes.push(redo.pop()); paint(); } }
+      if(a==='clear'){ strokes.length=0; redo.length=0; off={x:0,y:0}; paint(); }
+    });
+  });
+  window.addEventListener('resize',size);
+  size();
+})();
+</script><script>
+/* wires the grammar questions that are already in the HTML; it builds nothing */
+(function(){
+  function norm(s){return (s||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  document.querySelectorAll('.gtally').forEach(function(tally){
+    var host=tally.parentNode, cards=[].slice.call(host.querySelectorAll('.qcard')), right=0, done=0;
+    cards.forEach(function(card){
+      var key=parseInt(card.getAttribute('data-a'),10);
+      var opts=[].slice.call(card.querySelectorAll('button.opt'));
+      var check=card.querySelector('button.check'), fb=card.querySelector('.fb'), fbt=card.querySelector('.fbt');
+      var picked=null, answered=false;
+      opts.forEach(function(b){
+        b.addEventListener('click',function(){
+          if(answered) return;
+          picked=parseInt(b.getAttribute('data-i'),10);
+          opts.forEach(function(x){ x.removeAttribute('data-state'); });
+          b.setAttribute('data-state','sel');
+          check.disabled=false;
+        });
+      });
+      check.addEventListener('click',function(){
+        if(answered||picked===null) return;
+        answered=true; check.hidden=true;
+        opts.forEach(function(x){ x.disabled=true; });
+        var ok = picked===key;
+        if(ok){ opts[picked].setAttribute('data-state','ok'); }
+        else { opts[picked].setAttribute('data-state','no'); if(opts[key]) opts[key].setAttribute('data-state','ok'); }
+        fb.hidden=false; fb.className='fb '+(ok?'ok':'no');
+        if(fbt) fbt.textContent = ok ? 'Correcto. ' : 'Casi. ';
+        done++; if(ok) right++;
+        tally.textContent = right+' de '+cards.length+' correctas';
+      });
+    });
+  });
+})();
+</script><script>
+var rec=document.getElementById('recbtn'), timer=document.getElementById('rectimer'), note=document.getElementById('recnote');
+var t0=null,tick=null,r1=null;
+function stop(){ if(r1&&r1.state==='recording') r1.stop(); clearInterval(tick); t0=null; rec.textContent='Grabar mi turno'; }
+rec.addEventListener('click',function(){
+  if(t0){stop();return;}
+  if(!navigator.mediaDevices||!window.MediaRecorder){note.textContent='Este navegador no permite grabar aquí.';return;}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+    r1=new MediaRecorder(s); r1.start(); rec.textContent='Parar'; t0=Date.now();
+    tick=setInterval(function(){var x=Math.floor((Date.now()-t0)/1000);
+      timer.textContent=String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');},250);
+    r1.onstop=function(){s.getTracks().forEach(function(t){t.stop();});};
+  }).catch(function(){note.textContent='No hay micrófono disponible en este navegador.';});
+});
+</script><script src="../../../assets/pizarra.js" defer></script><div class="bd bd--dark" id="board" data-pizarra="1" aria-hidden="true" style="display:none">
+  <div class="bd-bar"><div class="bd-grp"><button class="bd-btn on" type="button" data-tool="pen" aria-pressed="true" title="Lápiz (P)">Lápiz</button>
+<button class="bd-btn" type="button" data-tool="marker" aria-pressed="false" title="Resaltador (M)">Resaltador</button>
+<button class="bd-btn" type="button" data-tool="eraser" aria-pressed="false" title="Goma (E)">Goma</button>
+<button class="bd-btn" type="button" data-tool="text" aria-pressed="false" title="Texto (T)">Texto</button>
+<button class="bd-btn" type="button" data-tool="select" aria-pressed="false" title="Seleccionar y mover (V)">Seleccionar</button>
+<button class="bd-btn" type="button" data-tool="pan" aria-pressed="false" title="Mover el lienzo (H)">Mover</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="undo" title="Deshacer (Ctrl+Z)">Deshacer</button>
+<button class="bd-btn" type="button" data-act="redo" title="Rehacer (Ctrl+Mayús+Z)">Rehacer</button>
+<button class="bd-btn" type="button" data-act="clear" title="Borrar todo">Borrar todo</button>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-colors" role="group" aria-label="Color">
+<button class="bd-sw on" type="button" data-color="#0E3A6E" aria-label="Azul" title="Azul" style="background:#0E3A6E"></button>
+<button class="bd-sw" type="button" data-color="#111111" aria-label="Negro" title="Negro" style="background:#111111"></button>
+<button class="bd-sw" type="button" data-color="#C0392B" aria-label="Rojo" title="Rojo" style="background:#C0392B"></button>
+<button class="bd-sw" type="button" data-color="#1E8449" aria-label="Verde" title="Verde" style="background:#1E8449"></button>
+<button class="bd-sw" type="button" data-color="#B9770E" aria-label="Naranja" title="Naranja" style="background:#B9770E"></button>
+<button class="bd-sw" type="button" data-color="#7D3C98" aria-label="Morado" title="Morado" style="background:#7D3C98"></button>
+<span class="bd-colorwrap" title="Otro color"><input type="color" value="#0e3a6e" aria-label="Otro color"></span>
+</span>
+<span class="bd-sep" aria-hidden="true"></span>
+<span class="bd-widths" role="group" aria-label="Grosor">
+<button class="bd-width" type="button" data-width="2" aria-label="Grosor fino" title="Fino"><i style="width:5px;height:5px"></i></button>
+<button class="bd-width on" type="button" data-width="3.4" aria-label="Grosor medio" title="Medio"><i style="width:9px;height:9px"></i></button>
+<button class="bd-width" type="button" data-width="6.5" aria-label="Grosor grueso" title="Grueso"><i style="width:14px;height:14px"></i></button>
+</span>
+<span class="bd-break" aria-hidden="true"></span>
+<button class="bd-btn" type="button" data-act="zoomout" title="Alejar">-</button>
+<button class="bd-btn bd-zoom" type="button" data-act="zoomreset" title="Volver al 100 %">100 %</button>
+<button class="bd-btn" type="button" data-act="zoomin" title="Acercar">+</button>
+<button class="bd-btn" type="button" data-act="fit" title="Ajustar el dibujo a la pantalla">Ajustar</button>
+<button class="bd-btn" type="button" data-act="save" title="Guardar la pizarra como imagen PNG">Guardar imagen</button></div><button class="bd-close" type="button" aria-label="Cerrar la pizarra">&#10005; Cerrar</button></div>
+  <div class="bdcanvas bdcanvas--fill"><canvas id="pzcanvas-board" aria-label="Pizarra para dibujar" tabindex="0"></canvas></div>
+</div>
+<button class="bfab" type="button" aria-label="Abrir la pizarra" title="Pizarra"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+<script>
+(function(){
+  function speak(t){ if(!t||!window.speechSynthesis) return; var u=new SpeechSynthesisUtterance(t); u.lang='es-ES'; u.rate=0.92; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+  function upd(p){ if(p) p.classList.toggle('hasrev', !!p.querySelector('.bw.on[data-rev]')); }
+  function toggle(w){ var on=w.classList.toggle('on'); w.setAttribute('aria-expanded',on?'true':'false'); upd(w.closest('p,li,div')); }
+  document.addEventListener('click',function(e){
+    var say=e.target.closest('.bsay');
+    if(say){ e.stopPropagation(); speak(say.getAttribute('data-say')||''); return; }
+    var w=e.target.closest('.bw');
+    if(w){ toggle(w); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var w=e.target.closest('.bw'); if(!w) return; e.preventDefault(); toggle(w);
+  });
+})();
+</script>
+<script src="../../../assets/zoom-buttons.js" defer></script><button class="artog" id="artog" type="button" aria-pressed="false" aria-label="Mostrar u ocultar el árabe"><span class="dot" aria-hidden="true"></span><span class="rl">بالعربي</span></button>
+<script id="arswitchjs">
+(function(){
+  var b=document.getElementById('artog'); if(!b) return;
+  function set(on){
+    document.documentElement.classList.toggle('ar-on', on);
+    b.setAttribute('aria-pressed', on?'true':'false');
+    var w=document.querySelectorAll('.arwrap');
+    for(var i=0;i<w.length;i++){ if(on){w[i].removeAttribute('hidden');} else {w[i].setAttribute('hidden','');} }
+  }
+  b.addEventListener('click', function(){ set(!document.documentElement.classList.contains('ar-on')); });
+})();
+</script>
+</body></html>

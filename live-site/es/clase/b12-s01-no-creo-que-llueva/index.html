@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1.2 · Sesión 01 · 120 min · No creo que llueva · Spanish with Mo</title>
+<style>
+:root{
+  --navy:#012547; --navy-2:#0E3A6E; --cream:#FAF7F0; --gold:#B4741C; --gold-2:#8A5A12;
+  --ink:#2C3A4A; --line:#E4DCCB; --card:#FFFFFF; --soft:#F2EDE1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 Gentium,Georgia,serif}
+h1,h2,h3,h4{color:var(--navy);margin:0 0 .4em;line-height:1.2}
+h2{font-size:clamp(22px,2.4vw,30px)}
+h3{font-size:clamp(18px,1.8vw,22px)}
+p{margin:0 0 .7em}
+a{color:var(--navy-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(1,37,71,.18)}
+.top .bar{display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--gold);display:inline-block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.steps a{color:#dfe6ef;text-decoration:none;font-size:13.5px;padding:6px 9px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.16)}
+.steps a b{color:var(--gold);margin-right:4px}
+.steps a.active,.steps a:hover{background:rgba(255,255,255,.12);color:#fff}
+.topbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 12px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:6px 10px}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px;color:#fff}
+.timer .lbl{font-size:12px;color:#c9d4e2}
+.timerbar{height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:2px}
+.timerbar i{display:block;height:100%;background:var(--gold);width:0%}
+.hero{padding:34px 0 8px}
+.hero .kicker{color:var(--gold-2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.hero h1{font-size:clamp(28px,4vw,46px);margin:6px 0 6px}
+.hero .sub{color:#5B6675;max-width:62ch}
+.reto{margin:18px 0 6px;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px}
+.reto h3{color:var(--gold);margin-bottom:6px}
+.reto p{color:#e7edf4;margin:0}
+section.step{padding:30px 0 6px;border-top:1px solid var(--line);margin-top:26px}
+.stephead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.num{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-size:18px;flex:0 0 auto}
+.mins{color:#6b7688;font-size:14px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 18px}
+.guide h4{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy)}
+.guide ol{margin:0;padding-left:20px}
+.guide li{margin:.25em 0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(1,37,71,.04)}
+.card h4{margin:0 0 6px;color:var(--navy)}
+.card .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.phrase{background:var(--soft);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0}
+.phrase b{color:var(--navy)}
+.ar{background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif}
+.ar b{color:var(--gold)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";color:var(--gold-2)}
+details[open]>summary::before{content:"▾ "}
+details .body{padding:0 14px 12px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--navy)}
+.audio{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+audio{width:100%}
+.transcript{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.transcript p{margin:0 0 .55em}
+.transcript .gap{color:var(--gold-2);font-weight:700}
+.frames{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.frames figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frames img{display:block;width:100%;height:120px;object-fit:cover}
+.frames figcaption{font-size:13.5px;padding:7px 9px;color:var(--ink)}
+.vocab{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.vocab .v{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.vocab .v img{width:100%;height:110px;object-fit:cover;display:block}
+.vocab .v .t{padding:9px 11px}
+.vocab .v b{color:var(--navy);font-size:17px}
+.vocab .v .pron{color:#6b7688;font-size:13.5px}
+.vocab .v .ex{font-size:14.5px;margin-top:4px}
+.counter{display:inline-flex;gap:10px;background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--navy);font-weight:700}
+.pending{background:#FFF8EC;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;color:var(--gold-2);font-weight:700;font-size:14px}
+button.mini{font-size:12.5px;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);margin-left:6px}
+body.presentar .guide{display:none}
+body.presentar .card{padding:22px 24px}
+body.presentar h2{font-size:clamp(26px,3vw,36px)}
+body.presentar .steps a{font-size:14px}
+.practice input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 9px;width:170px}
+.practice .ok{color:#1f6f5c;font-weight:700}
+.practice .no{color:#9b2c2c;font-weight:700}
+footer{padding:34px 0 60px;color:#6b7688;font-size:14px;text-align:center}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .top .bar{padding:8px 12px;gap:6px}
+  .brand{font-size:15px}
+  .topbtns{gap:6px;flex:1 1 100%;order:2}
+  .timer{padding:4px 8px}
+  .timer .t{font-size:15px}
+  button,.btn{padding:6px 10px;font-size:14px}
+  .steps{order:3;width:100%;margin-left:0;gap:5px}
+  .steps a{font-size:12px;padding:5px 7px}
+  .hero{padding:22px 0 4px}
+  .card,.guide{padding:13px 14px}
+  .frames img{height:104px}
+}
+
+.pending{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff6e0;border:1px solid #f0d9a8;font-size:14px;color:#6b4e12;line-height:1.6}
+.ttsbtn{margin-top:4px;padding:9px 13px;border-radius:10px;border:1px solid #d8c9a6;background:#fff;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><span class="dot"></span> Spanish with Mo</div>
+    <nav class="steps" id="steps">
+      <a href="index.html#s1"><b>01</b>Escucha · 15′</a>
+      <a href="index.html#s2"><b>02</b>Gramática · 30′</a>
+      <a href="index.html#s3"><b>03</b>Vídeo · 15′</a>
+      <a href="index.html#s4"><b>04</b>Vocabulario · 20′</a>
+      <a href="index.html#s5"><b>05</b>Conversación · 25′</a>
+      <a href="index.html#s6"><b>06</b>Práctica · 10′</a>
+      <a href="index.html#s7"><b>07</b>Cierre · 5′</a>
+    </nav>
+    <div class="topbtns">
+      <div class="timer"><div>
+        <div class="lbl" id="timerLabel">Clase · 120 min</div>
+        <div class="t" id="timerClock">2:00:00</div>
+        <div class="timerbar"><i id="timerFill"></i></div>
+      </div></div>
+      <button class="primary" id="btnStart">Iniciar la clase</button>
+      <button class="ghost" id="btnPresent">Presentar</button>
+      <button class="ghost" id="btnPause">Pausar</button>
+      <button class="ghost" id="btnReset">Reiniciar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">B1.2 · Sesión 01 · 120 min</p>
+    <h1>No creo que llueva</h1>
+    <p class="sub">La duda y la probabilidad: no creo que, dudo que, quizás, puede que y cuando + subjuntivo, en una conversación sobre la playa.</p>
+  </div>
+
+  <div class="reto">
+    <h3>El reto abre la clase</h3>
+    <p>Antes de empezar: di en dos frases qué tiempo hará este fin de semana donde vives y si vas a salir. Después escucha a Sara y Tamer decidir si van a la playa.</p>
+  </div>
+
+  <section class="step" id="s1">
+    <div class="stephead"><span class="num">01</span><h2>Escucha</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden — toca un bloque y vas a esa parte</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las seis viñetas y di qué crees que pasó.</li>
+        <li>Escucha el audio sin leer el texto.</li>
+        <li>Escucha otra vez y sigue la conversación en el paso 05.</li>
+        <li>Contesta las seis preguntas en voz alta.</li>
+      </ol>
+    </div>
+    <div class="frames"><div class="card"><p class="tag">Viñeta 1</p><p>Sara y Tamer tienen que decidir hoy: playa el fin de semana o no.</p></div><div class="card"><p class="tag">Viñeta 2</p><p>El pronóstico dice que puede que llueva el sábado.</p></div><div class="card"><p class="tag">Viñeta 3</p><p>Sara no cree que llueva: mira el cielo y no hay ni una nube.</p></div><div class="card"><p class="tag">Viñeta 4</p><p>Tamer duda que lleguen a tiempo el sábado: hay mucho tráfico.</p></div><div class="card"><p class="tag">Viñeta 5</p><p>Deciden salir el viernes por la noche, si el trabajo lo permite.</p></div><div class="card"><p class="tag">Viñeta 6</p><p>Si llueve, cancelan la playa y van al cine.</p></div></div>
+
+    <h3 style="margin-top:22px">1 · Escucha sin leer</h3>
+    <div class="audio"><span class="tag">Audio · la historia</span><audio controls preload="metadata" src="assets/audio/historia.mp3"></audio></div>
+    <p>Escucha una vez entera, sin leer. Después contesta las seis preguntas de abajo.</p>
+
+    <p class="pending">Esta sesión se escucha sin texto delante: primero el audio, después las preguntas.</p>
+    
+
+    <h3>2 · Habla: seis preguntas</h3>
+    <p>Contesta en voz alta, con frases completas. Primero hablas tú; después abres la respuesta esperada.</p>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué tiempo dice el pronóstico para el sábado?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Dice que puede que llueva el sábado, sobre todo por la mañana y en el norte.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>¿Por qué Sara no cree que llueva?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Porque mira el cielo y no hay ni una nube.</p></div></details></div><div class="card"><p class="tag">Pregunta 3</p><h4>¿Por qué duda Tamer que lleguen a tiempo el sábado?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Porque hay mucho tráfico si salen el sábado por la mañana.</p></div></details></div><div class="card"><p class="tag">Pregunta 4</p><h4>¿Qué plan proponen para el viernes?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Salir el viernes por la noche, pero Tamer tiene que confirmar su trabajo.</p></div></details></div><div class="card"><p class="tag">Pregunta 5</p><h4>¿Qué hacen si llueve?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Cancelan la playa y van al cine.</p></div></details></div><div class="card"><p class="tag">Pregunta 6</p><h4>¿Y tú? ¿Qué harás este fin de semana si llueve?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Si llueve, me quedo en casa y veo una serie. Si no llueve, salgo a caminar.</p></div></details></div></div>
+    <p style="margin-top:10px"><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <details><summary>بالعربي · شرح الخطوة</summary><div class="body"><p>اسمع الحكاية مرة من غير ما تقرا، وبعدين اقرا مع السماع، وبعد كده جاوب الست أسئلة بصوت عالي قبل ما تفتح الإجابة.</p></div></details>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="stephead"><span class="num">02</span><h2>Gramática</h2><span class="mins">30 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las dos parejas de frases y di qué cambia.</li>
+        <li>Mira la forma en la tabla.</li>
+        <li>Lee los tres usos con sus ejemplos.</li>
+        <li>Ahora habla tú: cuenta tu caso.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">El contraste</p>
+      <h4>Qué cambia entre las dos frases</h4>
+      <p><b>Creo que</b> viene mañana. (indicativo)</p><p><b>No creo que</b> <b>venga</b> mañana. (subjuntivo)</p>
+      <p><b>Cuando termines</b> el trabajo, llámame. (futuro)</p><p><b>Estoy seguro de que</b> <b>vuelve</b>. (indicativo)</p>
+      <p>La negación y la duda cambian el modo: creo que, pienso que y estoy seguro de que van con indicativo; no creo que, no pienso que y dudo que van con subjuntivo. Quizás, tal vez y puede que piden subjuntivo. Y cuando habla de un futuro que todavía no ha pasado, cuando va con subjuntivo: cuando termines, llámame; nunca «cuando llegarás».</p>
+      <details><summary>بالعربي</summary><div class="body"><p>La negación y la duda cambian el modo: creo que, pienso que y estoy seguro de que van con indicativo; no creo que, no pienso que y dudo que van con subjuntivo. Quizás, tal vez y puede que piden subjuntivo. Y cuando habla de un futuro que todavía no ha pasado, cuando va con subjuntivo: cuando termines, llámame; nunca «cuando llegarás».</p></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <p class="tag">La forma</p>
+        <h4>Tabla resumen</h4>
+        <table><tr><th>Estructura</th><th>Forma</th><th>Ejemplo</th></tr><tr><td>creo que / pienso que</td><td>indicativo</td><td>Creo que llueve mañana.</td></tr><tr><td>no creo que / no pienso que</td><td>subjuntivo</td><td>No creo que llueva mañana.</td></tr><tr><td>dudo que</td><td>subjuntivo</td><td>Dudo que lleguemos a tiempo.</td></tr><tr><td>estoy seguro de que</td><td>indicativo</td><td>Estoy seguro de que vuelve.</td></tr><tr><td>quizás / tal vez / puede que</td><td>subjuntivo</td><td>Quizás vayamos a la playa.</td></tr><tr><td>cuando + futuro</td><td>subjuntivo</td><td>Cuando termines, llámame.</td></tr></table>
+        <p class="pending">لسه مفيش صوت مسجل للجزء ده.</p>
+      </div>
+      <div class="card">
+        <p class="tag">Los usos</p>
+        <h4>Cuándo lo usamos</h4>
+        <p><b>USO 1 · no creo que + subjuntivo</b></p><p>No creo que llueva.</p><p><i>la negación de creer cambia el modo: es duda, no afirmación.</i></p><p><b>USO 2 · quizás, tal vez, puede que</b></p><p>Puede que trabaje hasta tarde.</p><p><i>la probabilidad, sin afirmar nada.</i></p><p><b>USO 3 · cuando + futuro</b></p><p>Cuando sepamos el pronóstico, elegimos.</p><p><i>algo futuro que todavía no ha pasado.</i></p>
+        <p class="pending">لسه مفيش صوت مسجل للجزء ده.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Ahora habla tú</p>
+      <h4>Cuenta tu caso con estas estructuras</h4>
+      <details><summary>¿Cómo hablo y cómo respondo? (3 pasos)</summary><div class="body">
+        <ol><li><b>Imita:</b> usa la frase del ejemplo con tus palabras.</li><li><b>Di tu idea:</b> tu caso real, con detalles.</li><li><b>Responde y pregunta:</b> «¿Y tú?».</li></ol>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="stephead"><span class="num">03</span><h2>Vídeo</h2><span class="mins">15 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira el clip y di de qué habla, sin leer nada.</li>
+        <li>Escucha cómo usa la estructura de la clase.</li>
+        <li>Contesta las dos preguntas del clip.</li>
+        <li>Habla un minuto imitando el uso.</li>
+      </ol>
+    </div>
+    <p>Cuatro entrevistas reales en español. Mira un clip, escucha cómo usa la estructura, y después imita su forma de hablar.</p>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Clip 1 · la duda · lo que piensas</p><h4>Lo que piensas no siempre es real</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · David del Rosario, investigador en neurociencia</p>
+        <p><a href="https://www.youtube.com/watch?v=nJMwKB5JAuU" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> cómo separa lo que piensa de lo que pasa, con <b>no creo que</b> y <b>dudo que</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 2 · la duda · superar el trauma</p><h4>Por qué algunas personas superan el trauma y otras no</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Boris Cyrulnik, psiquiatra</p>
+        <p><a href="https://www.youtube.com/watch?v=_IugzPwpsyY" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> la duda y la probabilidad al hablar de lo que puede pasar.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 3 · la probabilidad · el sentido</p><h4>¿Qué da sentido a tu vida?</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Pilar Sordo, psicóloga y escritora</p>
+        <p><a href="https://www.youtube.com/watch?v=AdB4O9Ssci8" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> las frases con <b>quizás</b>, <b>tal vez</b> y <b>puede que</b>.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div><div class="card"><p class="tag">Clip 4 · cuando + futuro · los prejuicios</p><h4>¿Por qué juzgamos a los demás por su apariencia?</h4>
+        <p><b>Canal:</b> AprendemosJuntos (BBVA) · Wendy Ramos</p>
+        <p><a href="https://www.youtube.com/watch?v=M09j8rnWsFY" target="_blank" rel="noopener">Ver en YouTube</a></p>
+        <p><b>Qué escuchar:</b> condiciones con <b>cuando</b> y futuro: cuando termines, llámame.</p>
+        <details><summary>Preguntas del clip</summary><div class="body"><p>1. ¿Qué dice y en qué tiempo lo dice?</p><p>2. ¿Cómo lo dirías tú en tu propia vida?</p></div></details>
+        <p class="pending" style="margin-top:8px">Clip desde el inicio: el vídeo no tiene minuto documentado en su descripción.</p></div></div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="stephead"><span class="num">04</span><h2>Vocabulario y lectura</h2><span class="mins">20 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> mira las nueve palabras y su frase.</li>
+        <li>Lee el texto en voz alta.</li>
+        <li>Contesta las dos preguntas.</li>
+        <li>Repasa el banco de palabras del final.</li>
+      </ol>
+    </div>
+    <div class="vocab"><div class="v"><div class="t"><b>creer</b> <span class="pron">cre-ER</span><div class="ex">No creo que llueva mañana.</div><details><summary>بالعربي</summary><div class="body"><p>مش فاكر إنها هتمطر بكرة.</p></div></details></div></div><div class="v"><div class="t"><b>dudar</b> <span class="pron">du-DAR</span><div class="ex">Dudo que venga hoy.</div><details><summary>بالعربي</summary><div class="body"><p>شاكك إنه يجي النهارده.</p></div></details></div></div><div class="v"><div class="t"><b>la duda</b> <span class="pron">la DU-da</span><div class="ex">Tengo una duda sobre el plan.</div><details><summary>بالعربي</summary><div class="body"><p>عندي شك في الخطة.</p></div></details></div></div><div class="v"><div class="t"><b>quizás</b> <span class="pron">ki-ZÁS</span><div class="ex">Quizás vayamos a la playa.</div><details><summary>بالعربي</summary><div class="body"><p>يمكن نروح البحر.</p></div></details></div></div><div class="v"><div class="t"><b>tal vez</b> <span class="pron">tal VEZ</span><div class="ex">Tal vez llegue tarde a la cita.</div><details><summary>بالعربي</summary><div class="body"><p>يمكن أوصل متأخر للميعاد.</p></div></details></div></div><div class="v"><div class="t"><b>puede que</b> <span class="pron">PUE-de ke</span><div class="ex">Puede que cancelemos el viaje.</div><details><summary>بالعربي</summary><div class="body"><p>يمكن نلغي الرحلة.</p></div></details></div></div><div class="v"><div class="t"><b>probable</b> <span class="pron">pro-BA-ble</span><div class="ex">Es probable que llueva el sábado.</div><details><summary>بالعربي</summary><div class="body"><p>محتمل تمطر يوم السبت.</p></div></details></div></div><div class="v"><div class="t"><b>el pronóstico</b> <span class="pron">el pro-NÓS-ti-ko</span><div class="ex">El pronóstico dice que hay lluvia.</div><details><summary>بالعربي</summary><div class="body"><p>توقع الطقس بيقول فيه مطر.</p></div></details></div></div><div class="v"><div class="t"><b>la lluvia</b> <span class="pron">la LLU-via</span><div class="ex">La lluvia empezó a las cinco.</div><details><summary>بالعربي</summary><div class="body"><p>المطر بدأ الساعة خمسة.</p></div></details></div></div><div class="v"><div class="t"><b>el paraguas</b> <span class="pron">el pa-RA-guas</span><div class="ex">Lleva el paraguas por si acaso.</div><details><summary>بالعربي</summary><div class="body"><p>خد الشمسية تحسباً لأي حاجة.</p></div></details></div></div></div>
+    <h3 style="margin-top:22px">Leo: «El pronóstico del fin de semana»</h3>
+    <div class="card">
+      <p>El viernes, es probable que haya sol en toda la costa. El sábado puede que llueva por la mañana, sobre todo en el norte. El domingo, quizás haya viento. Por eso Sara y Tamer no cierran el plan: esperan el pronóstico final. Si el sábado llueve, cancelan la playa y van al cine; si hay sol, salen el viernes por la noche.</p>
+      <details><summary>Glosario del texto</summary><div class="body"><table><tr><th>Palabra</th><th>Significado</th></tr><tr><td>el pronóstico</td><td>توقع الطقس</td></tr><tr><td>la lluvia</td><td>المطر</td></tr><tr><td>el paraguas</td><td>الشمسية</td></tr></table></div></details>
+    </div>
+    <div class="grid g2" style="margin-top:14px"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué modo va después de «dudo que»?</h4><p>A) Indicativo.<br>B) Subjuntivo.<br>C) Imperativo.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. La duda pide subjuntivo: dudo que lleguemos a tiempo.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>¿Cuál es correcta?</h4><p>A) Cuando llegarás, llámame.<br>B) Cuando llegues, llámame.<br>C) Cuando llegas mañana, llámame.</p><details><summary>Ver respuesta esperada</summary><div class="body"><p>B. El cuando de futuro va con subjuntivo: cuando llegues.</p></div></details></div></div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Banco de palabras · 9</p>
+      <h4>Las palabras clave de la sesión</h4>
+      <div class="grid g3" style="margin-top:8px"><div class="phrase"><b>creer</b><br>No creo que llueva mañana.</div><div class="phrase"><b>dudar</b><br>Dudo que venga hoy.</div><div class="phrase"><b>la duda</b><br>Tengo una duda sobre el plan.</div><div class="phrase"><b>quizás</b><br>Quizás vayamos a la playa.</div><div class="phrase"><b>tal vez</b><br>Tal vez llegue tarde a la cita.</div><div class="phrase"><b>puede que</b><br>Puede que cancelemos el viaje.</div><div class="phrase"><b>probable</b><br>Es probable que llueva el sábado.</div><div class="phrase"><b>el pronóstico</b><br>El pronóstico dice que hay lluvia.</div><div class="phrase"><b>la lluvia</b><br>La lluvia empezó a las cinco.</div><div class="phrase"><b>el paraguas</b><br>Lleva el paraguas por si acaso.</div></div>
+    </div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="stephead"><span class="num">05</span><h2>Conversación</h2><span class="mins">25 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> lee el diálogo con un compañero.</li>
+        <li>Cambiad los papeles.</li>
+        <li>Cuenta tu caso dos minutos.</li>
+        <li>Escucha a tu compañero y pregúntale.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <p class="tag">Diálogo modelo</p>
+      <h4>Hablamos</h4>
+      <p><b>Sara:</b> ¿Vamos a la playa este fin de semana o no? Tenemos que decidir hoy.</p><p><b>Tamer:</b> No sé… El pronóstico dice que puede que llueva el sábado.</p><p><b>Sara:</b> No creo que llueva. Mira el cielo: ¡no hay ni una nube!</p><p><b>Tamer:</b> Hoy no, pero el sábado sí. Además, dudo que lleguemos a tiempo si salimos el sábado por la mañana: hay mucho tráfico.</p><p><b>Sara:</b> Entonces salgamos el viernes por la noche. ¿Qué te parece?</p><p><b>Tamer:</b> Tal vez… pero tengo que confirmar mi trabajo primero. Puede que trabaje hasta tarde el viernes.</p><p><b>Sara:</b> Vale. Cuando termines el trabajo el viernes, llámame y decidimos.</p><p><b>Tamer:</b> Perfecto. Y si llueve, ¿qué hacemos?</p><p><b>Sara:</b> Si llueve, cancelamos la playa y vamos al cine. Cuando sepamos el pronóstico final, elegimos.</p>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><p class="tag">Rol A</p><h4>Pregunta</h4><p>Pregunta a tu compañero por su caso: qué hacía antes / qué meta tiene, y por qué. Reacciona a lo que te cuenta.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>¿Y antes qué hacías? ¿Desde cuándo? ¿Y qué harás si sale bien?</p></div></details></div>
+      <div class="card"><p class="tag">Rol B</p><h4>Cuenta</h4><p>Cuenta tu caso con las estructuras de la clase: tres ejemplos mínimo, con detalles reales.</p>
+        <details><summary>Ver respuesta esperada</summary><div class="body"><p>La duda y la probabilidad: no creo que, dudo que, quizás, puede que y cuando + subjuntivo, en una conversación sobre la playa.</p></div></details></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Habla dos minutos</p>
+      <h4>Tu turno</h4>
+      <p>Prepara una tarea oral de dos minutos: un plan para el fin de semana con una duda (no creo que…), una probabilidad (quizás / puede que…) y una condición con cuando + subjuntivo.</p>
+      <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+    </div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="stephead"><span class="num">06</span><h2>Práctica</h2><span class="mins">10 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> completa las cuatro frases.</li>
+        <li>Escucha los tres dictados y escribe la frase.</li>
+        <li>Mira la pizarra de errores al final.</li>
+      </ol>
+    </div>
+    <div class="card practice">
+      <p class="tag">1 · Completa</p>
+      <h4>Las estructuras de la clase</h4>
+      <p>1. Creo que <input type="text" data-a="llueve"> mañana. (llover)</p><p>2. No creo que <input type="text" data-a="llueva"> mañana. (llover)</p><p>3. Cuando <input type="text" data-a="termines"> el trabajo, llámame. (terminar, tú)</p><p>4. Dudo que <input type="text" data-a="lleguemos"> a tiempo. (llegar, nosotros)</p><p>5. Puede que <input type="text" data-a="cancelen"> el viaje. (cancelar, ellos)</p><p>6. Estoy seguro de que <input type="text" data-a="gana">. (ganar, él)</p>
+      <button class="primary" id="btnCheck">Comprobar</button>
+      <p id="checkOut" style="margin-top:10px"></p>
+      <details><summary>Ver respuesta esperada</summary><div class="body"><p><b>llueve</b> · <b>llueva</b> · <b>termines</b> · <b>lleguemos</b> · <b>cancelen</b> · <b>gana</b></p></div></details>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">2 · Dictados</p>
+      <h4>Escucha y escribe</h4>
+      <div class="card"><p class="tag">Dictado 1</p><div class="audio"><audio controls preload="metadata" src="assets/audio/dictados/dictado-1.mp3"></audio></div><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>No creo que llueva el sábado, pero dudo que lleguemos a tiempo.</p><p dir="rtl" lang="ar">مش فاكر إنها هتمطر السبت، بس شاكك إننا نوصل في المعاد.</p></div></details></div><div class="card"><p class="tag">Dictado 2</p><div class="audio"><audio controls preload="metadata" src="assets/audio/dictados/dictado-2.mp3"></audio></div><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Puede que trabaje hasta tarde el viernes, así que te llamo yo.</p><p dir="rtl" lang="ar">يمكن أشتغل لحد متأخر يوم الجمعة، فأنت هكلمك أنا.</p></div></details></div><div class="card"><p class="tag">Dictado 3</p><div class="audio"><audio controls preload="metadata" src="assets/audio/dictados/dictado-3.mp3"></audio></div><p>Escucha y escribe la frase.</p><details><summary>Ver la frase</summary><div class="body"><p>Cuando sepamos el pronóstico final, elegimos: playa o cine.</p><p dir="rtl" lang="ar">لما نعرف توقع الطقس النهائي، نختار: بحر ولا سينما.</p></div></details></div>
+    </div>
+    <details style="margin-top:14px"><summary>Pizarra de errores</summary><div class="body">
+      <table><tr><th>Error</th><th>Corrección</th><th>Por qué</th></tr>
+      <tr><td>Antes vivo en un pueblo</td><td>Antes vivía en un pueblo</td><td>lo de antes va en imperfecto</td></tr>
+      <tr><td>Ya no fumo todavía</td><td>Ya no fumo / Todavía fumo</td><td>son opuestos: elige uno</td></tr>
+      <tr><td>Si ahorro, compro el billete</td><td>Si ahorro, compraré el billete</td><td>con si + presente, el resultado va en futuro</td></tr></table>
+    </div></details>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="stephead"><span class="num">07</span><h2>Cierre</h2><span class="mins">5 min</span></div>
+    <div class="guide">
+      <h4>Qué hacemos aquí, en orden</h4>
+      <ol>
+        <li><b>Empieza aquí:</b> di la idea más útil de la clase.</li>
+        <li>Resume en dos frases lo que has aprendido.</li>
+        <li>Mira la tarea y el reto de la próxima sesión.</li>
+      </ol>
+    </div>
+    <div class="grid g2"><div class="card"><p class="tag">Pregunta 1</p><h4>¿Qué tres cosas te llevas de la sesión?</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Me llevo no creo que + subjuntivo, las palabras de probabilidad (quizás, tal vez, puede que) y cuando + subjuntivo para el futuro.</p></div></details></div><div class="card"><p class="tag">Pregunta 2</p><h4>Di una frase con «cuando» y otra con «dudo que».</h4><details><summary>Ver respuesta esperada</summary><div class="body"><p>Cuando termine la clase, te llamo. Dudo que salgamos esta noche.</p></div></details></div></div>
+    <div class="card" style="margin-top:14px">
+      <p class="tag">Tarea y próxima sesión</p>
+      <h4>Para la próxima clase</h4>
+      <p>Prepara una tarea oral de dos minutos: un plan para el fin de semana con una duda (no creo que…), una probabilidad (quizás / puede que…) y una condición con cuando + subjuntivo.</p>
+      <p><b>Sesión 2 · Se venden pisos — la pasiva refleja, los anuncios de pisos y el vocabulario de la vivienda.</b></p>
+      <p><b>¿Cómo lo dirías…?</b> «إزاي تقول: مش فاكر إنها هتمطر؟»</p>
+      <details><summary>Convertirlo a español</summary><div class="body"><p>No creo que llueva.</p></div></details>
+    </div>
+    <p><span class="counter">Tu habla: <b data-count="talk">0</b>/2 · Preguntas: <b data-count="ask">0</b>/2 <button class="mini" data-inc="talk">+ hablé</button> <button class="mini" data-inc="ask">+ pregunté</button></span></p>
+  </section>
+</main>
+<footer>© 2026 Spanish with Mo · B1.2 · Sesión 01 · 120 min</footer>
+<script>
+(function(){
+  var SPLIT=[15,30,15,20,25,10,5], TOTAL=SPLIT.reduce(function(a,b){return a+b;},0);
+  var sec=0, left=SPLIT[0]*60, running=false, tick=null;
+  var clock=document.getElementById('timerClock'), label=document.getElementById('timerLabel');
+  var fill=document.getElementById('timerFill');
+  function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;
+    return (h>0?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+  function render(){
+    clock.textContent=fmt(left);
+    var rest=left; for(var k=sec+1;k<SPLIT.length;k++){rest+=SPLIT[k]*60;}
+    label.textContent='Paso '+String(sec+1).padStart(2,'0')+' · '+SPLIT[sec]+' min · quedan '+Math.ceil(rest/60)+' min de clase';
+    var total=SPLIT[sec]*60;
+    fill.style.width=Math.min(100,Math.max(0,(1-left/total)*100))+'%';
+    if(left<=0){clock.style.color='#ffd79a';}
+  }
+  function step(){ if(!running)return; left--; if(left===0){document.body.dataset.alerta='1';}
+    if(left<0){left=0;running=false;clearInterval(tick);} render(); }
+  document.getElementById('btnStart').onclick=function(){ if(!running){running=true;clearInterval(tick);tick=setInterval(step,1000);} };
+  document.getElementById('btnPause').onclick=function(){ running=false;clearInterval(tick); };
+  document.getElementById('btnReset').onclick=function(){ running=false;clearInterval(tick); left=SPLIT[sec]*60; render(); };
+  document.querySelectorAll('#steps a').forEach(function(a,i){
+    a.addEventListener('click',function(){
+      document.querySelectorAll('#steps a').forEach(function(b){b.classList.remove('active');});
+      a.classList.add('active'); sec=i; left=SPLIT[i]*60; render();
+    });
+  });
+  render();
+  // contadores de habla y preguntas
+  var counts={talk:0,ask:0};
+  document.querySelectorAll('[data-inc]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.inc; counts[k]=(counts[k]||0)+1;
+      document.querySelectorAll('[data-count="'+k+'"]').forEach(function(e){e.textContent=counts[k];});
+    });
+  });
+  // modo Presentar
+  var pres=document.getElementById('btnPresent');
+  if(pres){pres.addEventListener('click',function(){
+    document.body.classList.toggle('presentar');
+    pres.textContent=document.body.classList.contains('presentar')?'Salir de Presentar':'Presentar';
+  });}
+  // práctica: comprobar
+  var btn=document.getElementById('btnCheck');
+  if(btn){btn.onclick=function(){
+    var ok=0,tot=0;
+    document.querySelectorAll('.practice input[type=text]').forEach(function(inp){
+      tot++;
+      var v=(inp.value||'').trim().toLowerCase().replace(/\s+/g,' ');
+      var good=(inp.dataset.a||'').toLowerCase();
+      var right = v===good;
+      inp.style.borderColor = right? '#1f6f5c':'#9b2c2c';
+      if(right) ok++;
+    });
+    document.getElementById('checkOut').innerHTML='<span class="'+(ok===tot?'ok':'no')+'">'+ok+' / '+tot+' correctas</span>';
+  };}
+})();
+</script>
+<script>
+document.querySelectorAll('.ttsbtn').forEach(function(b){
+  b.addEventListener('click', function(){
+    var el = document.querySelector(b.getAttribute('data-tts'));
+    if(!el || !window.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(el.textContent);
+    u.lang = 'es-ES'; u.rate = 0.95;
+    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+  });
+});
+</script>
+</body>
+</html>
