@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head><meta name="google" content="notranslate">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invitar, aceptar y rechazar · Vídeos A1.2 · Spanish with Mo</title>
+<link rel="stylesheet" href="../../interfaz/fonts.css">
+<style>
+:root{--paper:#F8F6EF;--ink:#14202E;--muted:#5B6675;--petrol:#0E3A6E;--accent:#B4741C;--line:#E4DDCC;--ok:#2F6B4F}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:52rem;margin:0 auto;padding:0 18px 64px}
+.sitebar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+.brandline{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.mmark{width:36px;height:36px;border-radius:10px;background:var(--petrol);color:#fff;font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1;display:grid;place-items:center}
+.brandtext b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16px;line-height:1.15}
+.brandtext span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.sitebar .back{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);padding:8px 13px;border-radius:999px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(26px,4.8vw,38px);line-height:1.12;margin:0 0 8px}
+h1 em{font-style:italic}
+.fact{font-size:12.5px;letter-spacing:.04em;color:var(--muted);margin:0 0 16px}
+.intro{max-width:56ch;font-size:15.5px;line-height:1.65;margin:0 0 22px}
+.player{background:#0B2C4E;border-radius:16px;overflow:hidden;margin:0 0 12px;position:relative}
+.player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+button.vload{appearance:none;display:block;position:relative;width:100%;border:0;padding:0;margin:0;cursor:pointer;font:inherit;color:#fff;background:linear-gradient(160deg,#123A63,#0B2C4E)}
+.vframe{position:relative;display:block;line-height:0}
+.vposter{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.vplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--accent);color:#0B2C4E;display:grid;place-items:center;font-size:26px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.vdur{position:absolute;top:8px;right:8px;background:rgba(11,44,78,.88);color:#fff;font-size:12px;font-weight:600;padding:3px 7px;border-radius:6px;line-height:1.4}
+.vmeta{display:block;padding:10px 12px 12px;background:#0B2C4E;text-align:center}
+.vmeta b{display:block;font:700 16px/1.3 Inter,system-ui,sans-serif}
+.vmeta .vsub{display:block;margin:3px auto 0;font-size:12.5px;line-height:1.4;color:#DCE6F0;max-width:36ch}
+@media(max-width:520px){.vplay{width:56px;height:56px;font-size:22px}.vmeta b{font-size:15px}.vmeta .vsub{font-size:12px}}
+.attrblock{margin:0 0 24px}
+.attr{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0 0 24px}
+.attr2{margin:-18px 0 0}
+.attr a{color:var(--petrol)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 20px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;margin:0 0 4px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 16px}
+.trpair{margin:0 0 20px}
+.tr-es{display:block;margin:0;font-size:16.5px;line-height:1.62}
+.tr-ar .lat{direction:ltr;unicode-bidi:isolate;display:inline-block;width:100%;box-sizing:border-box;text-align:left;padding-left:10px;color:#54637A}
+.tr-ar{display:block;margin:4px 0 0;direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic",Inter,sans-serif;font-size:16.5px;line-height:1.95;color:#4A5A6E}
+.vlist{list-style:none;margin:0;padding:0}
+.vrow{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 12px;text-decoration:none;color:var(--ink)}
+.vrow .vn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.vrow .vt{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;line-height:1.25;margin:0 0 6px}
+.vrow .vm{font-size:12.5px;color:var(--muted);margin:0}
+.vrow .vl{font-size:11.5px;color:var(--petrol);margin:8px 0 0;font-weight:600}
+.foot{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--petrol);text-decoration:none;font-weight:600}
+@media(max-width:520px){.tr-es{font-size:16px}.tr-ar{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="sitebar">
+  <a class="brandline" href="https://spanishwithmo.surge.sh/es/"><span class="mmark">M</span><span class="brandtext"><b>Spanish with Mo</b><span>Gramática · Vídeos</span></span></a>
+  <a class="back" href="https://spanishwithmo.surge.sh/es/videos/">Vídeos</a>
+</div>
+
+<p class="kicker">Vídeos A1.2 · Punto 12</p>
+<h1>Proponer o declinar una invitación - Frases para conversar en español</h1>
+<p class="fact">Hablamos español (Alberto Saiz) · 4:51 · Español de América</p>
+<p class="intro">Vídeo del canal original, y debajo la transcripción: cada línea en español con su línea en árabe. Mira el vídeo, y después lee y escucha otra vez.</p>
+<div class="player" id="player"><button class="vload" id="vload" type="button" aria-label="Ver el vídeo: Proponer o declinar una invitación - Frases para conversar en español"><span class="vframe"><img class="vposter" src="https://i.ytimg.com/vi/Gr8sBoOilws/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="vplay" aria-hidden="true">&#9654;</span><span class="vdur">4:51</span></span><span class="vmeta"><b>Ver el vídeo</b><span class="vsub">Se reproduce desde el canal original de Hablamos español (Alberto Saiz).</span></span></button></div>
+<div class="attrblock">
+<p class="attr">«Proponer o declinar una invitación - Frases para conversar en español» de <b>Hablamos español (Alberto Saiz)</b>. Licencia estándar de YouTube: no se puede alojar ni volver a publicar, así que se muestra incrustado desde el canal original: <a href="https://www.youtube.com/watch?v=Gr8sBoOilws" target="_blank" rel="noopener">verlo en YouTube</a>.</p>
+<p class="attr attr2">Si el reproductor no carga, por ejemplo por un bloqueo de red, el vídeo sigue en su canal: <a href="https://www.youtube.com/watch?v=Gr8sBoOilws" target="_blank" rel="noopener">abrir el vídeo en YouTube</a>.</p>
+</div>
+<div class="card"><h2>Transcripción</h2><p class="sub">Sobre los subtítulos automáticos del vídeo, que vienen sin puntuar y con alguna palabra mal oída. Reescritos en líneas cortas; nada añadido que no se diga.</p>
+<div class="trpair"><p class="tr-es">Hola, ¿qué tal, amigos? Soy Alberto Saiz y bienvenidos, como siempre, a Hablamos español.</p><p class="tr-ar">أهلاً، إزيكم يا أصحاب. أنا ألبرتو سايز، وأهلاً بيكم زي كل مرة في <span class="lat" dir="ltr">«Hablamos español».</span></p></div>
+<div class="trpair"><p class="tr-es">Hoy en este vídeo quiero darles algunas frases que les van a servir para proponer una invitación a alguna persona, a un amigo, a un compañero de clase, a un colega de trabajo.</p><p class="tr-ar">النهارده في الفيديو ده عايز أديكم شوية جمل تفيدكم عشان تعزم حد، صاحبك، أو زميلك في الفصل، أو زميلك في الشغل.</p></div>
+<div class="trpair"><p class="tr-es">Estas frases las vamos a dividir en tres momentos: primero ver la disponibilidad de la persona, después proponer ya la invitación en concreto, y también voy a dar dos frases que van a servir para declinar o excusarse de una invitación.</p><p class="tr-ar">الجمل دي هنقسمها لتلات مراحل: الأول نشوف الشخص فاضي ولا لأ، وبعدين نعزمه على حاجة محددة، وكمان هديكم جملتين تستخدموهم عشان تعتذروا أو ترفضوا عزومة.</p></div>
+<div class="trpair"><p class="tr-es">Veamos las tres primeras, que son frases que dicen lo mismo, que expresan lo mismo pero en tres maneras diferentes. Esto es para ver la disponibilidad de la persona.</p><p class="tr-ar">تعالوا نشوف التلاتة الأولانيين، وهما جمل بيقولوا نفس الحاجة، بس بتلات طرق مختلفة. ودول عشان تعرف الشخص فاضي ولا لأ.</p></div>
+<div class="trpair"><p class="tr-es">Las frases son, por ejemplo: ¿qué plan tienes para esta tarde? ¿Qué vas a hacer esta tarde? ¿Estás libre esta tarde?</p><p class="tr-ar">الجمل هي، مثلا<span class="lat" dir="ltr">ً: ¿qué plan tienes para esta tarde? ¿Qué vas a hacer esta tarde? ¿Estás libre esta tarde?</span></p></div>
+<div class="trpair"><p class="tr-es">Como ven, esas tres frases sirven para proponer algo, para ver la disponibilidad de la persona, para después invitarle a una actividad o a que realice algo con nosotros.</p><p class="tr-ar">زي ما إنتوا شايفين، التلات جمل دول بيستخدموا عشان تقترح حاجة، وتشوف الشخص فاضي ولا لأ، وبعدها تعزمه على نشاط أو تعملوا حاجة مع بعض.</p></div>
+<div class="trpair"><p class="tr-es">Y ya de manera concreta podemos decirle: te invito a tomar helados, ¿te apetece tomar helados?, o también esta otra forma, ¿quisieras ir a tomar helados conmigo?</p><p class="tr-ar">وبعد كده بشكل محدد نقدر نقول<span class="lat" dir="ltr">: te invito a tomar helados, ¿te apetece tomar helados?,</span> أو كمان الشكل ده،<span class="lat" dir="ltr"> ¿quisieras ir a tomar helados conmigo?</span></p></div>
+<div class="trpair"><p class="tr-es">Como ven, hay tres maneras también de poder decir, hay muchas más. Estas les pueden servir para hacer una invitación.</p><p class="tr-ar">زي ما شايفين، فيه تلات طرق كمان، وفيه أكتر من كده. ودول ينفعوا تعزم بيهم.</p></div>
+<div class="trpair"><p class="tr-es">Como ven, podemos cambiar el tema: te invito a tomar un café, te invito a comer en un restaurante, ¿te apetece tomar un café?, ¿quisieras ir a tomar un café conmigo?</p><p class="tr-ar">زي ما شايفين، نقدر نغير الموضوع<span class="lat" dir="ltr">: te invito a tomar un café, te invito a comer en un restaurante, ¿te apetece tomar un café?, ¿quisieras ir a tomar un café conmigo?</span></p></div>
+<div class="trpair"><p class="tr-es">Una vez que ya tenemos la fórmula, podemos introducir diferentes proposiciones de invitación.</p><p class="tr-ar">ولما يبقى عندنا القالب، نقدر نحط فيه اقتراحات عزومة مختلفة.</p></div>
+<div class="trpair"><p class="tr-es">Ahora bien, si la persona o nosotros declinamos una invitación, podemos utilizar este tipo de frases: eres muy amable, pero no puedo; o si no, me gustaría, pero me es imposible.</p><p class="tr-ar">وطبعًا، لو الشخص أو إحنا رفضنا عزومة، نقدر نستخدم الجمل دي<span class="lat" dir="ltr">: eres muy amable, pero no puedo;</span> أو <span class="lat" dir="ltr">me gustaría, pero me es imposible.</span></p></div>
+<div class="trpair"><p class="tr-es">Y ahí también podemos añadir el motivo por el cual declinamos la invitación. Por ejemplo: eres muy amable, pero no puedo, tengo una cita con el médico.</p><p class="tr-ar">وهناك كمان نقدر نضيف السبب اللي خلانا نرفض العزومة. مثلا<span class="lat" dir="ltr">ً: eres muy amable, pero no puedo, tengo una cita con el médico.</span></p></div>
+<div class="trpair"><p class="tr-es">O: me gustaría, pero me es imposible, tengo una cita con el médico.</p><p class="tr-ar">أو<span class="lat" dir="ltr">: me gustaría, pero me es imposible, tengo una cita con el médico.</span></p></div>
+<div class="trpair"><p class="tr-es">Con todas estas frases tenemos los elementos y los recursos que nos permiten entrar en contacto con los demás, con nuestros amigos, acrecentar nuestra comunicación con ellos y eventualmente hacer actividades con ellos.</p><p class="tr-ar">بكل الجمل دي عندنا العناصر والأدوات اللي تخليك تتواصل مع الناس، مع أصحابك، وتكبّر كلامك معاهم، وفي الآخر تعملوا حاجات مع بعض.</p></div>
+<div class="trpair"><p class="tr-es">Entonces, para hacer una síntesis, vamos a repetir las frases. Primero, para ver si la persona está disponible: ¿qué plan tienes para esta tarde? ¿Qué vas a hacer esta tarde? ¿Estás libre esta tarde?</p><p class="tr-ar">فخلينا نلخص ونعيد الجمل. الأول، عشان تشوف الشخص فاضي ولا لأ<span class="lat" dir="ltr">: ¿qué plan tienes para esta tarde? ¿Qué vas a hacer esta tarde? ¿Estás libre esta tarde?</span></p></div>
+<div class="trpair"><p class="tr-es">Ahora, para la invitación: te invito a tomar helados, ¿te apetece tomar helados?, ¿quisieras ir a tomar helados conmigo?</p><p class="tr-ar">ودلوقتي للعزومة<span class="lat" dir="ltr">: te invito a tomar helados, ¿te apetece tomar helados?, ¿quisieras ir a tomar helados conmigo?</span></p></div>
+<div class="trpair"><p class="tr-es">Y por último, para declinar una invitación: eres muy amable, pero no puedo; me gustaría, pero me es imposible.</p><p class="tr-ar">وأخيرًا، لرفض العزومة<span class="lat" dir="ltr">: eres muy amable, pero no puedo; me gustaría, pero me es imposible.</span></p></div>
+<div class="trpair"><p class="tr-es">Bueno, amigos, así terminamos un vídeo más en estas nuestras lecciones de conversación.</p><p class="tr-ar">طيب يا أصحاب، كده خلصنا فيديو كمان من دروس المحادثة بتاعتنا.</p></div>
+<div class="trpair"><p class="tr-es">Les agradezco como siempre por permanecer en la audiencia del canal, también les agradezco por compartir el vídeo con sus amigos.</p><p class="tr-ar">بشكركم زي كل مرة إنكم معانا في القناة، وبشكركم كمان إنكم بتشاركوا الفيديو مع أصحابكم.</p></div>
+<div class="trpair"><p class="tr-es">Y a las personas que me ven por primera vez, si les gustó el vídeo, si les gustó esta lección de comunicación de español, les invito a suscribirse al canal. Adiós y hasta la próxima.</p><p class="tr-ar">والناس اللي بتشوفني أول مرة، لو عجبكم الفيديو، لو عجبكم درس المحادثة ده، أهلاً بيكم تعملوا <span class="lat" dir="ltr">subscribe</span> للقناة. سلام، ونشوفكم المرة الجاية.</p></div>
+</div>
+<script>
+(function(){var b=document.getElementById("vload");if(!b)return;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/Gr8sBoOilws?autoplay=1&rel=0";f.title="Proponer o declinar una invitaci\u00f3n - Frases para conversar en espa\u00f1ol";f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";f.setAttribute("allowfullscreen","");var p=document.getElementById("player");p.innerHTML="";p.appendChild(f);});})();
+</script>
+<div class="foot"><span>Spanish with Mo · Mohammed Khaled Sultan</span><span><a href="https://spanishwithmo.surge.sh/es/videos/">Todos los vídeos</a></span></div>
+</div>
+</body>
+</html>
