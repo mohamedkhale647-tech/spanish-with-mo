@@ -8,7 +8,7 @@ var CFG=null; // se lee del script swm-recuperar ya presente en la página
 try{var m=document.documentElement.innerHTML.match(/apiKey:`([^`]+)`,authDomain:`([^`]+)`,projectId:`([^`]+)`/);
  if(m)CFG={apiKey:m[1],authDomain:m[2],projectId:m[3],authDomain:m[2]};}catch(e){}
 if(!CFG)return;
-var DAY=864e5, KEEP=40, fb=null, user=null, rec=null, chunks=[], recSec=0, recTimer=null, audioBlob=null;
+var DAY=864e5, KEEP=40, fb=null, user=null, rec=null, chunks=[], recSec=0, recTimer=null, audioBlob=null, recog=null, transcript="", recogConf=[];
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmtDate(iso){try{return new Date(iso).toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",year:"numeric"})}catch(e){return""}}
 async function initFb(){
@@ -33,7 +33,7 @@ var STRUCTS=[
  {re:/\b(antes|ahora|cuando era|de niño|de niña)\b/i,label:"antes y ahora"},
  {re:/\b(ya había|nunca había|había pasado)\b/i,label:"«ya había / nunca había» + participio"}
 ];
-function autoFeedback(text,seconds){
+function autoFeedback(text,seconds,trans,conf){
  var t=(text||"").trim(), words=t?t.split(/\s+/).length:0, hits=[], miss=[];
  STRUCTS.forEach(function(s){(s.re.test(t)?hits:miss).push(s.label)});
  var score=0, notes=[];
@@ -45,7 +45,36 @@ function autoFeedback(text,seconds){
  if(hits.length)notes.push("Bien usado: "+hits.slice(0,3).join(" · ")+".");
  if(miss.length&&words>0)notes.push("Prueba a añadir: "+miss[0]+".");
  if(!t&&seconds>0)notes.push("Escribe también lo que dijiste: así el feedback revisa tus frases.");
- return{score:Math.min(10,score),max:10,text:notes.join(" "),structures:hits};
+ var mistakes=[];
+ function mk(cat,tag,example,advice){mistakes.push({category:cat,tag:tag,example:String(example||"").slice(0,160),advice:advice})}
+ var low=t.toLowerCase();
+ if(words>0&&words<15)mk("escritura","respuesta muy corta",t,"Escribe 3 frases: idea + porque + ejemplo.");
+ if(words>=15&&!/\bporque\b/i.test(t))mk("escritura","sin razón con «porque»",t.slice(0,120),"Añade «porque…» para explicar tu idea.");
+ if(words>0&&miss.length)mk("gramática","estructura por practicar: "+miss[0],"","Prueba a usar: "+miss[0]+".");
+ var bad=[[/\byo es\b/i,"yo es → yo soy"],[/\btú tiene\b/i,"tú tiene → tú tienes"],[/\bquiero que (descansas|vienes|haces|tienes|estudias)\b/i,"quiero que + indicativo → subjuntivo (descanses/vengas/hagas)"],[/\brecomiendo que (descansas|vienes|haces|tienes|estudias)\b/i,"recomiendo que + indicativo → subjuntivo"],[/\bsi (ganaría|podría|sería|haría)\b/i,"si + condicional → si + imperfecto de subjuntivo (si ganara…)"],[/\bme gustaría que (descansas|vienes)\b/i,"me gustaría que + subjuntivo"],[/\byo ha\b/i,"yo ha → yo he"],[/\bnosotros es\b/i,"nosotros es → nosotros somos"]];
+ bad.forEach(function(b){var mm=t.match(b[0]);if(mm)mk("gramática",b[1],mm[0],"Corrige: "+b[1]+".")});
+ if(t&&!/^[¿¡A-ZÁÉÍÓÚÑ]/.test(t))mk("escritura","empieza sin mayúscula",t.slice(0,80),"Empieza la frase con mayúscula.");
+ if(words>=8&&!/[.!?]$/.test(t))mk("escritura","sin punto final",t.slice(-80),"Termina con punto.");
+ if(seconds>0&&seconds<25)mk("oral","audio corto ("+seconds+" s)","","Habla 30 segundos: idea + razón + ejemplo.");
+ if(seconds>0&&!t)mk("oral","sin texto de lo que dijiste","","Escribe lo que dijiste para revisar tus frases.");
+ var pron={available:false,confidence:null,match:null};
+ if(seconds>0){
+  if(trans){
+   pron.available=true;pron.confidence=conf!=null?Math.round(conf*100):null;
+   var tw=function(x){return x.toLowerCase().replace(/[^a-záéíóúñü ]/gi," ").split(/\s+/).filter(function(w){return w.length>2})};
+   var spoken=tw(trans),written=tw(t);
+   if(written.length&&spoken.length){var set={};spoken.forEach(function(w){set[w]=1});
+    var hit=written.filter(function(w){return set[w]}).length;pron.match=Math.round(hit/written.length*100);
+    var lost=written.filter(function(w){return !set[w]}).slice(0,6);
+    if(pron.match<60)mk("pronunciación","palabras no reconocidas al hablar",lost.join(", "),"Repite despacio estas palabras y vuelve a grabar.");}
+   if(conf!=null&&conf<0.7)mk("pronunciación","pronunciación poco clara para el reconocimiento",trans.slice(0,120),"Habla más despacio y cerca del micrófono.");
+   notes.push("Transcripción automática: «"+trans.slice(0,140)+"»"+(pron.confidence!=null?" · claridad "+pron.confidence+"%":"")+(pron.match!=null?" · coincide "+pron.match+"% con tu texto":"")+".");
+  }else{
+   mk("pronunciación","sin reconocimiento de voz en este navegador","","Solo se midió la duración; usa Chrome para revisar pronunciación.");
+   notes.push("Pronunciación: este navegador no reconoce voz; solo se midió la duración.");
+  }
+ }
+ return{score:Math.min(10,score),max:10,text:notes.join(" "),structures:hits,mistakes:mistakes,pronunciation:pron,transcript:trans||""};
 }
 /* ---------- limpieza 40 días ---------- */
 async function cleanupExpired(onlyMine){
@@ -98,10 +127,16 @@ function studentPanel(){
    chunks=[];recSec=0;audioBlob=null;
    rec=new MediaRecorder(stream,{audioBitsPerSecond:32000});
    rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
-   rec.onstop=function(){stream.getTracks().forEach(function(t){t.stop()});clearInterval(recTimer);
+   rec.onstop=function(){try{recog&&recog.stop()}catch(e){} stream.getTracks().forEach(function(t){t.stop()});clearInterval(recTimer);
     audioBlob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
     var a=box.querySelector("#swm-t-audio");a.src=URL.createObjectURL(audioBlob);a.style.display="block";
     btn.textContent="● Grabar otra vez";info.textContent="Grabado: "+recSec+" s";};
+   transcript="";recogConf=[];
+   try{var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(SR){recog=new SR();recog.lang="es-ES";recog.interimResults=false;recog.continuous=true;
+     recog.onresult=function(ev){for(var i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal){transcript+=(transcript?" ":"")+ev.results[i][0].transcript;if(ev.results[i][0].confidence)recogConf.push(ev.results[i][0].confidence)}}};
+     recog.onerror=function(){};recog.start();}
+   }catch(e){recog=null}
    rec.start();btn.textContent="■ Parar";
    recTimer=setInterval(function(){recSec++;info.textContent="Grabando… "+recSec+" s / 90 s";if(recSec>=90)rec.stop()},1000);
   }catch(e){say("No pude usar el micrófono. Permite el micrófono en el navegador o escribe tu respuesta.",false)}
@@ -123,15 +158,35 @@ function studentPanel(){
      seconds:recSec,data:dataUri,expires_at:exp});
     fileUri="clip:"+clip.id;
    }
-   var fbk=autoFeedback(text,audioBlob?recSec:0);
+   var confAvg=recogConf.length?recogConf.reduce(function(a,b){return a+b},0)/recogConf.length:null;
+   var fbk=autoFeedback(text,audioBlob?recSec:0,audioBlob?transcript:"",confAvg);
    await fs.addDoc(fs.collection(fb.db,"ent_Submission"),{
     session_slug:"tareas",section_key:"tareas",activity_id:"tarea_"+now.getTime(),
     kind:audioBlob?"speech":"text",skill:audioBlob?"speaking":"writing",
     prompt:prompt.slice(0,600),response:text.slice(0,4000),file_uri:fileUri,seconds:audioBlob?recSec:0,
     student_email:String(user.email||"").toLowerCase(),student_name:user.displayName||user.email,
     created_by_id:user.uid,created_date:now.toISOString(),expires_at:exp,reviewed:false,
-    auto_feedback:fbk.text,auto_score:fbk.score,auto_max:fbk.max,auto_structures:fbk.structures});
-   say("¡Enviada! Feedback automático: "+fbk.score+"/"+fbk.max+". "+fbk.text+" Se borra el "+fmtDate(exp)+".",true);
+    auto_feedback:fbk.text,auto_score:fbk.score,auto_max:fbk.max,auto_structures:fbk.structures,
+    auto_mistakes:fbk.mistakes,transcript:fbk.transcript,pronunciation:fbk.pronunciation,score:fbk.score,max_score:fbk.max});
+   /* resumen permanente del estudiante: etiquetas de error (sin audio) para evaluación */
+   try{
+    for(var mi=0;mi<fbk.mistakes.length;mi++){var mm=fbk.mistakes[mi];
+     await fs.addDoc(fs.collection(fb.db,"ent_Mistake"),{student_email:String(user.email||"").toLowerCase(),
+      student_name:user.displayName||user.email,created_by_id:user.uid,created_date:now.toISOString(),
+      category:mm.category,skill:mm.category,tag:mm.tag,example:mm.example,advice:mm.advice,
+      prompt:prompt.slice(0,300),score:fbk.score,max_score:fbk.max,source:"auto-tareas"});}
+    var emailLc=String(user.email||"").toLowerCase(),pref=fs.doc(fb.db,"allowed_students",emailLc);
+    var psnap=await fs.getDoc(pref).catch(function(){return null});
+    var prev=(psnap&&psnap.exists()&&psnap.data().auto_summary)||{};
+    var counts=Object.assign({},prev.mistake_counts||{});
+    fbk.mistakes.forEach(function(mm){counts[mm.category]=(counts[mm.category]||0)+1});
+    var nSub=(prev.submissions||0)+1;
+    await fs.setDoc(pref,{email:emailLc,auto_summary:{submissions:nSub,
+     avg_score:Math.round((((prev.avg_score||0)*(nSub-1))+fbk.score)/nSub*10)/10,
+     last_score:fbk.score,last_at:now.toISOString(),mistake_counts:counts,
+     top_mistakes:fbk.mistakes.slice(0,5)}},{merge:true});
+   }catch(e){}
+   say("¡Enviada! Tu nota: "+fbk.score+"/"+fbk.max+". "+fbk.text+(fbk.mistakes.length?" A practicar: "+fbk.mistakes.map(function(m){return m.category+": "+m.tag}).join(" · ")+".":" Sin errores detectados.")+" El audio/texto se borra el "+fmtDate(exp)+"; tu nota y resumen de errores quedan en tu perfil.",true);
    audioBlob=null;box.querySelector("#swm-t-text").value="";
    cleanupExpired(true);
   }catch(e){
@@ -141,6 +196,41 @@ function studentPanel(){
   }
   btn.disabled=false;btn.textContent="Enviar a Mo";
  };
+}
+
+/* ---------- resumen de errores (histórico + nuevo) ---------- */
+function deriveMistakes(x){
+ if(Array.isArray(x.auto_mistakes)&&x.auto_mistakes.length)return x.auto_mistakes;
+ try{return autoFeedback(x.response||"",x.seconds||0,x.transcript||"",x.pronunciation&&x.pronunciation.confidence!=null?x.pronunciation.confidence/100:null).mistakes}catch(e){return[]}
+}
+function summarize(subs,mistakeDocs){
+ var cats={},tags={},examples={},scores=[];
+ (subs||[]).forEach(function(x){
+  var sc=x.auto_score!=null?x.auto_score:(x.max_score?Math.round(x.score/x.max_score*10):null);
+  if(sc!=null&&!isNaN(sc))scores.push(sc);
+  deriveMistakes(x).forEach(function(m){cats[m.category]=(cats[m.category]||0)+1;
+   tags[m.tag]=(tags[m.tag]||0)+1;if(m.example&&!examples[m.tag])examples[m.tag]=m.example;});
+ });
+ (mistakeDocs||[]).forEach(function(m){/* ya contados vía envíos si existen; si no hay envío, cuentan igual */
+  if(!(subs||[]).length){cats[m.category||m.skill||"otro"]=(cats[m.category||m.skill||"otro"]||0)+1;
+   tags[m.tag||"error"]=(tags[m.tag||"error"]||0)+1;if(m.example&&!examples[m.tag])examples[m.tag]=m.example;}
+ });
+ var avg=scores.length?Math.round(scores.reduce(function(a,b){return a+b},0)/scores.length*10)/10:null;
+ return{cats:cats,tags:tags,examples:examples,avg:avg,scored:scores.length,
+  top:Object.keys(tags).sort(function(a,b){return tags[b]-tags[a]}).slice(0,6)};
+}
+function summaryHTML(sum,title){
+ var maxCat=Math.max.apply(null,Object.values(sum.cats).concat([1]));
+ var bars=Object.keys(sum.cats).sort(function(a,b){return sum.cats[b]-sum.cats[a]}).map(function(c){
+  return '<div style="margin:6px 0"><b style="color:#0E3A6E">'+esc(c)+'</b> · '+sum.cats[c]
+  +'<div style="height:10px;background:#E6DFD6;border-radius:99px"><div style="height:10px;width:'+Math.round(sum.cats[c]/maxCat*100)+'%;background:#C9A227;border-radius:99px"></div></div></div>'}).join("");
+ var tops=sum.top.map(function(t){return '<li><b>'+esc(t)+'</b> ×'+sum.tags[t]+(sum.examples[t]?' — <i>«'+esc(sum.examples[t])+'»</i>':'')+'</li>'}).join("");
+ return '<div style="background:#fff;border:2px solid #0E3A6E;border-radius:16px;padding:16px;margin:12px 0">'
+ +'<h3 style="color:#0E3A6E;margin:0 0 6px">'+esc(title)+'</h3>'
+ +'<p style="margin:0 0 8px">Nota media automática: <b style="font-size:22px;color:#0E3A6E">'+(sum.avg!=null?sum.avg+"/10":"—")+'</b>'
+ +' · '+sum.scored+' envíos con nota</p>'+(bars||'<p>Sin errores detectados todavía.</p>')
+ +(tops?'<p style="margin:10px 0 4px"><b>Errores que más se repiten (para trabajar en clase):</b></p><ul style="margin:0;padding-left:20px">'+tops+'</ul>':'')
+ +'<p style="color:#667;font-size:12px">Pronunciación: solo si el navegador del estudiante reconoce voz (Chrome); si no, se mide la duración.</p></div>';
 }
 /* ---------- vista del profesor: cuadrados grupo -> estudiante -> envíos ---------- */
 async function teacherPanel(){
@@ -159,14 +249,19 @@ async function teacherPanel(){
   var fs=fb.fs;
   var allowSnap=await fs.getDocs(fs.collection(fb.db,"allowed_students")).catch(function(){return{docs:[]}});
   var subSnap=await fs.getDocs(fs.collection(fb.db,"ent_Submission")).catch(function(){return{docs:[]}});
+  var misSnap=await fs.getDocs(fs.collection(fb.db,"ent_Mistake")).catch(function(){return{docs:[]}});
   var students={},groups={};
   allowSnap.docs.forEach(function(d){var x=d.data(),email=String(x.email||d.id).toLowerCase();
-   students[email]={email:email,name:x.name||email,group:x.group||"Sin grupo",subs:[]}});
+   students[email]={email:email,name:x.name||email,group:x.group||"Sin grupo",subs:[],mistakes:[],summary:x.auto_summary||null}});
   subSnap.docs.forEach(function(d){var x=Object.assign({id:d.id},d.data()),email=String(x.student_email||"").toLowerCase();
    if(!email||/example\.com$/.test(email))return;
-   if(!students[email])students[email]={email:email,name:x.student_name||email,group:x.group||"Sin grupo",subs:[]};
+   if(!students[email])students[email]={email:email,name:x.student_name||email,group:x.group||"Sin grupo",subs:[],mistakes:[]};
    students[email].subs.push(x)});
-  Object.values(students).forEach(function(s){(groups[s.group]=groups[s.group]||[]).push(s);
+  misSnap.docs.forEach(function(d){var x=d.data(),email=String(x.student_email||"").toLowerCase();
+   if(!email||/example\.com$/.test(email))return;
+   if(!students[email])students[email]={email:email,name:x.student_name||email,group:"Sin grupo",subs:[],mistakes:[]};
+   students[email].mistakes.push(x)});
+  Object.values(students).forEach(function(s){s.sum=summarize(s.subs,s.mistakes);(groups[s.group]=groups[s.group]||[]).push(s);
    s.subs.sort(function(a,b){return String(b.created_date||"").localeCompare(String(a.created_date||""))})});
   function square(title,sub,onclick){
    var b=document.createElement("button");b.type="button";
@@ -175,7 +270,11 @@ async function teacherPanel(){
    b.onclick=onclick;return b;
   }
   function showGroups(){
-   body.innerHTML="";var wrap=document.createElement("div");
+   body.innerHTML="";
+   var allSubs=[],allMis=[];Object.values(students).forEach(function(st){allSubs=allSubs.concat(st.subs);allMis=allMis.concat(st.mistakes)});
+   var ov=document.createElement("div");ov.innerHTML=summaryHTML(summarize(allSubs,allMis),"Evaluación general · errores de todos los estudiantes");
+   body.appendChild(ov);
+   var wrap=document.createElement("div");
    wrap.style.cssText="display:flex;gap:12px;flex-wrap:wrap";
    Object.keys(groups).sort().forEach(function(g){
     var list=groups[g],total=list.reduce(function(a,s){return a+s.subs.length},0);
@@ -192,7 +291,7 @@ async function teacherPanel(){
    var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:12px;flex-wrap:wrap";
    groups[g].sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(s){
     var last=s.subs[0];
-    wrap.appendChild(square("◉ "+s.name,s.subs.length+" envíos"+(last?" · último "+fmtDate(last.created_date):" · sin envíos"),
+    wrap.appendChild(square("◉ "+s.name,s.subs.length+" envíos"+(s.sum&&s.sum.avg!=null?" · nota "+s.sum.avg+"/10":"")+(s.sum&&s.sum.top.length?" · falla en: "+s.sum.top[0]:"")+(last?" · último "+fmtDate(last.created_date):" · sin envíos"),
      function(){showSubs(s,g)}));
    });
    body.appendChild(wrap);
@@ -200,6 +299,7 @@ async function teacherPanel(){
   function showSubs(s,g){
    body.innerHTML="";body.appendChild(back("Grupo "+g,function(){showStudents(g)}));
    var h=document.createElement("h3");h.style.color="#0E3A6E";h.textContent=s.name+" · "+s.email;body.appendChild(h);
+   var sd=document.createElement("div");sd.innerHTML=summaryHTML(s.sum||summarize(s.subs,s.mistakes),"Resumen de "+s.name+" · en qué falla y qué trabajar");body.appendChild(sd);
    if(!s.subs.length){body.appendChild(document.createTextNode("Todavía no envió nada."));return}
    s.subs.slice(0,30).forEach(function(x){
     var card=document.createElement("div");
@@ -208,6 +308,7 @@ async function teacherPanel(){
     card.innerHTML='<b style="color:#0E3A6E">'+esc(x.prompt||x.session_slug||"Tarea")+'</b>'
      +'<div style="color:#667">'+fmtDate(x.created_date)+(x.seconds?" · audio "+x.seconds+" s":"")+(x.expires_at?" · se borra el "+fmtDate(x.expires_at):"")+'</div>'
      +(x.response?'<p>'+esc(x.response)+'</p>':"")+fbk
+     +(deriveMistakes(x).length?'<p style="margin:6px 0"><b>Errores detectados:</b> '+deriveMistakes(x).map(function(m){return esc(m.category)+": "+esc(m.tag)}).join(" · ")+'</p>':"")
      +(x.file_uri?'<button type="button" data-clip="'+esc(x.file_uri)+'" style="background:#0E3A6E;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer">▶ Escuchar</button> <span></span>':"");
     var btn=card.querySelector("[data-clip]");
     if(btn)btn.onclick=async function(){
@@ -225,10 +326,31 @@ async function teacherPanel(){
   showGroups();
  }catch(e){body.textContent="No se pudieron cargar los grupos. Revisa las reglas de Firestore."}
 }
+
+/* ---------- mi progreso (estudiante) ---------- */
+async function studentProgress(){
+ if(document.getElementById("swm-mi-progreso"))return;
+ var main=document.querySelector("main")||document.body;
+ var box=document.createElement("section");box.id="swm-mi-progreso";
+ box.style.cssText="margin:22px auto;max-width:980px;background:#F8F6EF;border:2px solid #C9A227;border-radius:20px;padding:20px;color:#33404F";
+ box.innerHTML='<h2 style="color:#0E3A6E;margin:0">Mi nota y mis errores</h2><div id="swm-mp-body">Cargando…</div>';
+ main.appendChild(box);
+ try{await initFb();if(!user){box.querySelector("#swm-mp-body").textContent="Entra con tu cuenta.";return}
+  var fs=fb.fs,email=String(user.email||"").toLowerCase();
+  var subSnap=await fs.getDocs(fs.query(fs.collection(fb.db,"ent_Submission"),fs.where("student_email","==",email))).catch(function(){return{docs:[]}});
+  var misSnap=await fs.getDocs(fs.query(fs.collection(fb.db,"ent_Mistake"),fs.where("student_email","==",email))).catch(function(){return{docs:[]}});
+  var subs=subSnap.docs.map(function(d){return Object.assign({id:d.id},d.data())});
+  var mis=misSnap.docs.map(function(d){return d.data()});
+  box.querySelector("#swm-mp-body").innerHTML=subs.length||mis.length
+   ?summaryHTML(summarize(subs,mis),"Tu resumen desde que empezaste")
+   :"<p>Todavía no enviaste tareas. Cuando envíes, aquí verás tu nota y en qué fallas.</p>";
+ }catch(e){box.querySelector("#swm-mp-body").textContent="No se pudo cargar tu progreso."}
+}
 /* ---------- arranque según ruta ---------- */
 function tick(){
  var h=location.hash||"";
- if(/#\/(tasks|tareas)/.test(h))studentPanel();
+ if(/#\/(tasks|tareas)/.test(h)){studentPanel();studentProgress()}
+ if(/#\/(progress|progreso|dashboard|resumen)/.test(h)&&!/#\/teacher/.test(h))studentProgress();
  if(/#\/teacher/.test(h))teacherPanel();
 }
 addEventListener("hashchange",function(){setTimeout(tick,600)});
