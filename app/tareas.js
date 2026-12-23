@@ -10,6 +10,13 @@ try{var m=document.documentElement.innerHTML.match(/apiKey:`([^`]+)`,authDomain:
 if(!CFG)return;
 var DAY=864e5, KEEP=40, fb=null, user=null, rec=null, chunks=[], recSec=0, recTimer=null, audioBlob=null, recog=null, transcript="", recogConf=[];
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function cleanText(x){var t=String(x==null?"":x).trim();if(!t)return"";
+ if(t[0]==="{"||t[0]==="["){try{var o=JSON.parse(t),vals=[];
+  (function walk(v){if(typeof v==="string"){if(v.trim()&&!/^[a-z_]+$/i.test(v.trim()))vals.push(v.trim())}
+   else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==="object")Object.values(v).forEach(walk)})(o);
+  if(vals.length)t=vals.join(" · ")}catch(e){
+  t=t.replace(/"[^"]*"\s*:/g,"").replace(/[{}\[\]"]/g," ").replace(/\s+/g," ").trim()}}
+ return t.replace(/\s+/g," ").slice(0,160)}
 function fmtDate(iso){try{return new Date(iso).toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",year:"numeric"})}catch(e){return""}}
 async function initFb(){
  if(fb)return fb;
@@ -211,7 +218,7 @@ function studentPanel(){
 /* ---------- resumen de errores (histórico + nuevo) ---------- */
 function deriveMistakes(x){
  if(Array.isArray(x.auto_mistakes)&&x.auto_mistakes.length)return x.auto_mistakes;
- try{return autoFeedback(x.response||"",x.seconds||0,x.transcript||"",x.pronunciation&&x.pronunciation.confidence!=null?x.pronunciation.confidence/100:null).mistakes}catch(e){return[]}
+ try{return autoFeedback(cleanText(x.response||""),x.seconds||0,x.transcript||"",x.pronunciation&&x.pronunciation.confidence!=null?x.pronunciation.confidence/100:null).mistakes}catch(e){return[]}
 }
 function summarize(subs,mistakeDocs){
  var cats={},tags={},examples={},scores=[];
@@ -219,11 +226,11 @@ function summarize(subs,mistakeDocs){
   var sc=x.auto_score!=null?x.auto_score:(x.max_score?Math.round(x.score/x.max_score*10):null);
   if(sc!=null&&!isNaN(sc))scores.push(sc);
   deriveMistakes(x).forEach(function(m){cats[m.category]=(cats[m.category]||0)+1;
-   tags[m.tag]=(tags[m.tag]||0)+1;if(m.example&&!examples[m.tag])examples[m.tag]=m.example;});
+   tags[m.tag]=(tags[m.tag]||0)+1;if(m.example&&!examples[m.tag])examples[m.tag]=cleanText(m.example);});
  });
  (mistakeDocs||[]).forEach(function(m){/* ya contados vía envíos si existen; si no hay envío, cuentan igual */
   if(!(subs||[]).length){cats[m.category||m.skill||"otro"]=(cats[m.category||m.skill||"otro"]||0)+1;
-   tags[m.tag||"error"]=(tags[m.tag||"error"]||0)+1;if(m.example&&!examples[m.tag])examples[m.tag]=m.example;}
+   tags[m.tag||"error"]=(tags[m.tag||"error"]||0)+1;if(m.example&&!examples[m.tag])examples[m.tag]=cleanText(m.example);}
  });
  var avg=scores.length?Math.round(scores.reduce(function(a,b){return a+b},0)/scores.length*10)/10:null;
  return{cats:cats,tags:tags,examples:examples,avg:avg,scored:scores.length,
@@ -243,15 +250,15 @@ function summaryHTML(sum,title){
  +'<p style="color:#667;font-size:12px">Pronunciación: solo si el navegador del estudiante reconoce voz (Chrome); si no, se mide la duración.</p></div>';
 }
 /* ---------- vista del profesor: cuadrados grupo -> estudiante -> envíos ---------- */
-async function teacherPanel(){
+async function teacherPanel(anchor){
  if(document.getElementById("swm-cuadrados"))return;
  var main=document.querySelector("main")||document.body;
  var box=document.createElement("section");box.id="swm-cuadrados";
  box.style.cssText="margin:22px auto;max-width:1100px;background:#F8F6EF;border:2px solid #0E3A6E;border-radius:20px;padding:20px;color:#33404F";
- box.innerHTML='<h2 style="color:#0E3A6E;margin:0 0 4px">Tareas por grupo</h2>'
+ box.innerHTML='<p style="margin:0;color:#8A6A1F;font-weight:700;letter-spacing:.18em;font-size:11px">4 · EVALUACIÓN Y GRUPOS</p><h2 style="color:#0E3A6E;margin:4px 0">Evaluación, errores y grupos</h2>'
  +'<p style="margin:0 0 14px">Toca un grupo, después un estudiante y ves lo que envió. Todo se borra solo a los <b>40 días</b>.</p>'
  +'<div id="swm-c-body">Cargando…</div>';
- main.appendChild(box);
+ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(box,anchor.nextSibling);else main.appendChild(box);
  var body=box.querySelector("#swm-c-body");
  try{
   await initFb();if(!user){body.textContent="Entra con tu cuenta de profesor.";return}
@@ -317,7 +324,7 @@ async function teacherPanel(){
     var fbk=x.auto_feedback?('<p style="background:#F8F6EF;border-radius:10px;padding:9px"><b>Feedback automático '+(x.auto_score!=null?x.auto_score+"/"+(x.auto_max||10):"")+'</b> '+esc(x.auto_feedback)+'</p>'):"";
     card.innerHTML='<b style="color:#0E3A6E">'+esc(x.prompt||x.session_slug||"Tarea")+'</b>'
      +'<div style="color:#667">'+fmtDate(x.created_date)+(x.seconds?" · audio "+x.seconds+" s":"")+(x.expires_at?" · se borra el "+fmtDate(x.expires_at):"")+'</div>'
-     +(x.response?'<p>'+esc(x.response)+'</p>':"")+fbk
+     +(x.response?'<p>'+esc(cleanText(x.response))+'</p>':"")+fbk
      +(deriveMistakes(x).length?'<p style="margin:6px 0"><b>Errores detectados:</b> '+deriveMistakes(x).map(function(m){return esc(m.category)+": "+esc(m.tag)}).join(" · ")+'</p>':"")
      +(x.file_uri?'<button type="button" data-clip="'+esc(x.file_uri)+'" style="background:#0E3A6E;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer">▶ Escuchar</button> <span></span>':"");
     var btn=card.querySelector("[data-clip]");
@@ -362,9 +369,16 @@ function tick(){
  var h=location.hash||"";
  var showProgress=/#\/(tasks|tareas|progress|progreso)([/?]|$)/.test(h)&&!/#\/teacher/.test(h);
  if(!showProgress){var stale=document.getElementById("swm-mi-progreso");if(stale)stale.remove()}
+ if(!/#\/(tasks|tareas)/.test(h)){var st2=document.getElementById("swm-tareas");if(st2)st2.remove()}
+ var isDash=/#\/dashboard/.test(h),isTeacher=/#\/teacher/.test(h);
+ if(!isDash&&!isTeacher){var st3=document.getElementById("swm-cuadrados");if(st3)st3.remove()}
  if(/#\/(tasks|tareas)/.test(h)){studentPanel();studentProgress()}
  else if(showProgress)studentProgress();
- if(/#\/teacher/.test(h))teacherPanel();
+ if(isTeacher)teacherPanel();
+ else if(isDash){var kpi=document.querySelector('[data-testid="teacher-kpi-notifications"]');
+  var box=document.getElementById("swm-cuadrados");
+  if(kpi&&!box)teacherPanel(kpi);
+  else if(kpi&&box&&box.previousElementSibling!==kpi)kpi.parentNode.insertBefore(box,kpi.nextSibling);}
 }
 addEventListener("hashchange",function(){setTimeout(tick,600)});
 setInterval(tick,2500);setTimeout(tick,800);
