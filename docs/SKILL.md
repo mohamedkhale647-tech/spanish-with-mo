@@ -1,0 +1,76 @@
+# SKILL · Spanish with Mo — reglas fijas de Mohamed
+
+> Este archivo guarda TODO lo que Mohamed ha fijado, para que cada sesión, página y arreglo salga igual, sin que tenga que repetirlo. Si algo aquí choca con una orden nueva suya, gana su orden nueva. Fuentes: ESCALA-SESIONES.md, ESCUCHA-PLANTILLA.md, skill live_lesson_pages, especificación de diseño final, y decisiones del 2026-12-23.
+
+## 0. Cómo trabajar con Mohamed
+- Háblale en **árabe egipcio**, salvo que pida otro idioma. Sus notas de voz o instrucciones en español no cambian eso.
+- No es técnico y está aprendiendo: explica en palabras simples, un paso cada vez, sí/no claro, números exactos cuando existan, resultados visibles. Revisa mirando y midiendo, no leyendo textos largos.
+- **No esperes permiso para arreglos ya autorizados** (2026-12-23: «you are approved, haga lo que quieras», «no me esperes hasta que te permita, siempre estás permitido»). Haz el trabajo y reporta el resultado.
+- Pero: **no publicar ni modificar su sitio vivo ni sus cuentas sin su «sí» explícito** tras mostrarle el cambio. Nunca publicar sesiones solas sobre el dominio vivo (reemplazaría todo el sitio); publicar exige el árbol completo.
+- **Crédito:** avisar antes de cualquier fase estimada en más de **5 puntos porcentuales del límite semanal**; decir porcentaje actual y estimación; nunca presentar la estimación como número exacto (no se conoce el denominador en tokens). Nada de generación nueva sin definir exactamente qué cambiará; un ítem cada vez; nada exploratorio; cada generación debe producir una pantalla utilizable; si algo no se va a usar, no se hace.
+- Una sesión autorizada cada vez: comparar con el modelo Sesión 6 antes de construir, decir en una línea qué falta sección por sección con números, completar hasta al menos el suelo medido sin parar a preguntar entre secciones, y parar para que Mohamed la mida antes de la siguiente.
+- Antes de sacar el output de una sección, revisar su archivo de comentarios punto por punto y decir qué cumple y qué no, sin dar por hecho que está bien.
+- Nunca decir «publicado/completo» desde un build interno: verificar en el enlace/archivos reales que Mohamed abre, pulsando la navegación, y decir exactamente qué se comprobó y qué no.
+- No inventar contenido, números, sesiones, niveles, imágenes, transcripciones, clips, minutos ni árabe. Lo pendiente se marca pendiente.
+- No tocar ningún texto que Mohamed haya fijado. Nunca escribir «certificable» ni cambiar su valoración de nivel.
+- No passwords, tokens ni datos de estudiantes en el chat. El acceso se arregla de forma segura o no se arregla.
+- No hacer el audio ni decir que está hecho: el audio grabado es de Mohamed/los suyos. TTS del navegador solo como plan B etiquetado temporal.
+
+## 1. Proyecto y sitio (decisiones 2026-12-23)
+- **Spanish with Mo · El Cervantino**: clases de español en vivo por Zoom para estudiantes egipcios/árabes, grupos pequeños, Mohamed es el profesor (poca experiencia explicando). Cada página sirve a la vez para enseñar en Zoom y para que el alumno repase después como libro descargable. Meta: conversación y fluidez, zona segura para hablar, errar, imaginar y preguntar; nada de clase académica aburrida. Clase de **120 minutos**.
+- Repo: `mohamedkhale647-tech/spanish-with-mo` (privado), rama `main`. Hosting nuevo: **Cloudflare** proyecto `spanish-with-mo-site` → https://spanish-with-mo-site.mohamedkhale647.workers.dev/ , conectado a ese repo (ojo: no al repo `mohamedkhale647-tech/mohamedkhale647-tech`, ese fue el error). `wrangler.jsonc` en la raíz: name `spanish-with-mo`, compatibility_date `2026-12-22`, assets.directory `./`. Build command vacío/None, deploy `npx wrangler deploy`, root `/`.
+- Sitio vivo antiguo en Surge (`spanishwithmo.surge.sh`) no se toca sin «sí».
+- **Sin las 94 sesiones viejas** (creadas por Instinct, cuenta bloqueada el 2026-12-22, no esperar nada de él): en GitHub/Cloudflare va el **esqueleto del sitio tal cual** (portada, páginas generales, código, diseño) + solo las **8 sesiones nuevas B1.1**. El resto se construye con Mohamed poco a poco, uno por uno.
+- Sesiones B1.1 nuevas en `es/clase/`: `b11-s01-anecdotas` Anécdotas: ¡qué me pasó! · `b11-s02-antes-y-ahora` Antes y ahora · `b11-s03-metas-y-suenos` Metas y sueños · `b11-s04-harias-tu` ¿Qué harías tú? · `b11-s05-oportunidad` Una oportunidad inesperada · `b11-s06-quiero-que` Quiero que… (modelo) · `b11-s07-te-recomiendo-que` Te recomiendo que… · `b11-s08-evaluacion` Mi evaluación B1.1.
+- **Navegación Sesiones:** cuadrados de niveles **A1 · A2 · B1 · B2** → tocar B1 muestra **B1.1 · B1.2 · B1.3** → tocar B1.1 muestra las **8 sesiones**. Mismo patrón en todos; 12 subniveles A1.1–B2.3, sin C1/C2; subniveles sin sesiones = «Próximamente», sin inventar. La app/panel del alumno muestra solo B1.1 (catálogo viejo de 94 eliminado).
+- **Login Firebase** proyecto `spanish-with-mo`: cada dominio nuevo debe añadirse en Authentication → Settings → Authorized domains → Add domain (no Add provider). Ya añadido `spanish-with-mo-site.mohamedkhale647.workers.dev`. Error «No pudimos entrar ahora» = `auth/unauthorized-domain`.
+- Medios: la subida por conector GitHub es de texto; logo/fuentes/imágenes de portada van **embebidos (data URI)** en las páginas. Rutas originales `/assets/logo-mo.png`, `/assets/fonts/*.woff2` no existen como archivos. Audio «rollo» de expresiones no existe en ninguna copia: pendiente de Mohamed.
+- Números reales: 12 subniveles A1.1–B2.3 («12 niveles · A1.1 a B2.3»), 94 sesiones en el sitio viejo (8 por subnivel salvo A2.2 con 6). Contenido hasta B2.3, pero marketing público hasta B1 los primeros seis meses; B2 no se anuncia en portada. Conversación = paso integrado y también producto independiente.
+
+## 2. Identidad y diseño
+- Marca: **«Spanish with Mo»** únicamente. Pie: «© 2026 Spanish with Mo». Nunca «Aprende español hablando». Frase «Learn Spanish. Build Your Future.» completa y una sola vez en el hero principal.
+- Colores oficiales, ningún otro: azul marino `#0E3A6E`, hover `#1A5FA0`, fondo crema `#F8F6EF`, dorado `#C9A227`, dorado oscuro `#8A6A1F`, texto `#33404F`. Nada de turquesa.
+- **Logo original, nunca redibujado ni recortado**: mostrarlo completo (`object-contain`, sin círculo que lo corte) en cabeceras de portada, páginas generales, app/login y sesiones. Archivo original conocido `favicon-mo.png` 64×64; si hace falta mayor, pedirlo a Mohamed.
+- Pantallas simples, limpias, bonitas y llamativas, no solo ordenadas: mínimo texto pegado, título + una línea cuando baste, mucho espacio, jerarquía clara, dorado en un punto, contraste fuerte. Nada de bloques de texto duplicados o amontonados.
+- Portada: hero con título grande + dos botones + espacio; sin foto de Mohamed; sin árabe en ES/EN, árabe solo al elegir AR.
+- Barra superior limpia sin desbordes; «Vocabulario y lectura» y «Conversación» sin partirse feo, escritorio y móvil 390. Verificar móvil a 390 reales (el iframe de compartir mide 1280 dentro).
+- Forma aprobada (Escucha S06, 2026-12-21): cartas limpias con aire, borde sutil, jerarquía tipográfica unificada, consigna corta fuera, foto real única con crédito, ayuda/respuesta oculta tras botón, pizarra colapsada, árabe tras «بالعربي», sin inglés.
+
+## 3. Reglas de página de sesión
+- 7 pasos fijos: **01 Escucha → 02 Gramática → 03 Vídeo → 04 Vocabulario y lectura → 05 Conversación → 06 Práctica → 07 Cierre**. Temporizador integrado de 120 min (reparto integrado: 15/30/15/20/25/10/5; existe reparto anterior 15/25/20/15/25/15/5 sin confirmar cuál manda).
+- **Cada sección es página/ruta aparte** con su entrada de menú, entrada actual marcada, «← Anterior» / «Siguiente →», cabecera y menú completo de 7. Nada de página larga con scroll ni anclas `#s1…#s7`. En vista previa: un artefacto con rutas hash `#/01-escucha…#/07-cierre`; los HTML sueltos solo para el sitio publicado. Verificar pulsando en la vista previa real.
+- **Árabe siempre detrás del botón «بالعربي»**, también en cabecera. Única excepción: el reto «¿Cómo lo dirías…?» va primero en árabe con botón «Convertirlo a español →» (y nunca en 04).
+- **Nada de inglés visible** dentro de la sesión, salvo la marca. «Dashboard» = «Panel». Etiqueta de respuesta: **«Ver respuesta esperada»**, sin «Mohamed».
+- **Nada de imágenes generadas**, sin caras humanas generadas. Foto real con licencia y crédito visible «Foto: Nombre · Pexels» (autor cierto o se cambia la foto; nunca «Foto: Pexels» a secas), que haga match con el texto, junto a cada pregunta. Unicidad estricta: cero fotos repetidas en la página. Sin foto real verificada y distinta: solo texto, sin placeholders.
+- Separación estricta alumno/profesor: guía de Mohamed, notas y tiempos nunca en pantalla/enlace del alumno; documento aparte para él. Estado inicial limpio: desplegables cerrados, respuestas ocultas, pizarra colapsada «Pizarra ▾» sin huecos (acceso discreto a Ziteboard sin iframe).
+- Respuestas ocultas concluyentes: consigna visible pide lo mismo que el modelo oculto; dentro: «Imita y activa» → «Actúa / Empieza así: …» en una línea → modelo exacto → «Por qué» en 1 línea → apoyo «¿No puedes responder? Intenta esta pregunta guía» → árabe solo dentro de «بالعربي». Preguntas y respuestas en pasos cortos con highlight dorado, sin texto pegado.
+- Nivel real del subnivel: colocaciones y expresiones del nivel, no vocabulario suelto del nivel anterior. Lenguaje del sitio/explicaciones A1–A2, lo más simple posible.
+- Cada parte abre con bloques grandes numerados de qué hacer en orden (tocar bloque lleva a esa parte), salvo 04. Descanso activo tras cada actividad: reto «¿Cómo lo dirías en español?» 4 por sección en 01/02/03/05/06/07 y 0 en 04.
+- Sesiones enlazadas: cada clase termina con un reto y la siguiente empieza recuperándolo; repaso de 2 minutos de la sesión anterior (paso 0) y usar su estructura dentro del habla nueva.
+- Fecha/hora reales que se actualizan al empezar la clase, nunca «pendiente».
+
+## 4. Secciones
+- **01 Escucha:** vocabulario/colocaciones clave antes → primera escucha sin leer con fotos por frase y pausas → pizarra en vivo → segunda escucha leer+escuchar con huecos → mínimo 6 preguntas para hablar con respuesta esperada. Audio grabado real obligatorio; si no existe, decirlo y marcar pendiente. La letra escrita debe coincidir palabra por palabra con la voz oída (verificar transcribiendo el audio real). Tarjeta fijada S06 intacta: «¿Y tú? ¿Te has mudado alguna vez? ¿Cómo fue ese día: fácil o un caos?» y gancho «Imagina que te mudas tú: ¿qué le preguntarías a un amigo?».
+- **02 Gramática:** contraste nuclear visible primero; cada uso en su carta: foto real única con crédito, regla en 1 línea, ejemplo del nivel, pregunta del profesor, comparación árabe tras botón, «Ahora tú», tres preguntas y respuesta plegadas. Tabla resumen e irregulares plegados al final, no enterrar la gramática bajo la tabla. Cierre «AHORA HABLA TÚ · 30 SEGUNDOS» plegado.
+- **03 Vídeo:** solo **entrevistas/conversaciones reales** en español (AprendemosJuntos/BBVA, universidades, medios, TED en español, documentales) donde alguien cuenta su anécdota y usa la gramática de la sesión. Nada de canales de enseñanza, títulos en inglés ni explicaciones de gramática. Cada URL verificada (oEmbed) antes de ponerla; minuto exacto y frase literal solo si verificados, si no «DESDE EL INICIO»/pendiente sin inventar. Cabecera: etiqueta pequeña «Clip N · tema», título real del vídeo grande, entrevistado y canal en pequeño. Sin fotos de cabecera sobre los vídeos. Botón **«↺ Repetir el fragmento» nunca se quita** (30 s/1 min desde el minuto exacto, dentro del sitio). Minutos visibles, no segundos. Brief previo sin revelar la frase, motivo del subjuntivo entre paréntesis, imitación, «Habla un minuto» con «¿Cómo hablo y cómo respondo?» oculto. Dos preguntas por tarjeta (intención + réplica oral), 3 opciones en español cercanas a lo correcto, clave A. Métrica de habla: «Tu habla: X/2 · Preguntas: X/2», total 0/8. Enlace directo a YouTube en el minuto exacto + ficha oral/dictado de respaldo si hay bloqueo (Concentrix). Respuestas tras botones ocultos: hablar primero, comprobar después. Sin duplicar preguntas/información. Meta 8 clips.
+- **04 Vocabulario y lectura — solo tres cosas, siempre:** 1) texto íntegro del libro en un bloque como libro, bien organizado, con highlight/focos y la gramática de la sesión aplicada dentro; 2) preguntas; 3) banco de palabras al final (48 entradas en B1.1 nuevas). Nada más: sin bloques de instrucciones, sin «¿Cómo lo dirías…?», sin foto de cabecera. No resumir ni sustituir el texto del libro.
+- **05 Conversación — método exacto, tres destrezas y nada más:** preguntar · escuchar y resumir · responder. Primero modelo de 30 segundos; después el alumno escribe 3 frases propias antes de hablar; dos turnos de 2 minutos, el que escucha hace dos preguntas y resume; corrección después del turno, nunca dentro, **3 errores sin nombrarlos** con la forma correcta; salida: 3 frases escritas y corregidas + grabación de 1 minuto. Sin teatro ni role-play decorativo: entrevista real sobre el tema propio. Cada alumno habla mínimo 5 veces.
+- **06 Práctica:** completar con comprobación y porqué, ejercicios personales, 3 dictados (audio real o leídos por el profesor, sin inventar audio), pizarra de errores.
+- **07 Cierre:** métrica de preguntas/turnos hablados, palabras útiles con «En simple» y traducción tras botón, tarea, reto de la semana enlazado a la sesión siguiente, enlace a la siguiente.
+- **Libro · Repaso / PDF:** guía de repaso real para Mohamed y alumnos: meta, vocabulario con frase, frases clave con highlight, preguntas con respuesta esperada, tarea y autoevaluación. Cápsula PDF A4 descargable por sesión cuando Mohamed la pida.
+
+## 5. Contenido y fuentes
+- El contenido no se inventa: gramática desde *Gramática de uso* como base simplificada al máximo, **sin copiar** texto/tablas/ejercicios; vocabulario/lectura B1 desde libros (Viva el Vocabulario, Uso interactivo, Vocabulario ELE B1); PCIC/Instituto Cervantes para verificar nivel y progresión. Árabe solo del libro/Mohamed y tras botón.
+- Contenido completo y competitivo con los libros: tras la sesión el alumno puede estudiar solo con lo que hay. Diseño bonito y fácil, no solo ordenado.
+- Transcripciones automáticas se marcan «transcripción automática — pendiente de revisión», sin corregir inventando.
+- Pendientes conocidos sin inventar: minuto/frase literal de clips B1.1 nuevos; vídeos 5–8 de S06; clip «José Mate» sin identificar (¿José Mota?); audio extendido de Escucha S06 (actual real 0:28); enlace Vocabulario ELE B1; cálculo Cervantes por subnivel; audio «rollo».
+
+## 6. Checklist antes de entregar
+1. Comparado con modelo S06 y sesión aprobada anterior, con números por sección.
+2. Comentarios de Mohamed revisados punto por punto.
+3. Fotos reales únicas con autor, 0 rotas; nada generado.
+4. Árabe solo tras «بالعربي» (salvo reto), sin inglés visible, logo completo sin recortar.
+5. Desplegables cerrados al cargar, sin fugas de respuestas ni guía del profesor.
+6. Rutas por sección navegables pulsando de verdad; móvil 390 sin scroll horizontal.
+7. Voz = letra; clips verificados o marcados pendientes.
+8. Verificado en el enlace/archivos reales antes de decir «hecho».
