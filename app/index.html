@@ -196,4 +196,60 @@ function build(){
   document.body.style.overflow='hidden';
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build)}else{build()}
-})();</script><script>(function(){document.addEventListener('click',function(e){try{if(e.defaultPrevented)return;if(e.target.closest('a[href]'))return;var el=e.target;for(var i=0;i<5&&el&&el!==document.body;i++,el=el.parentElement){var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(t.length>0&&t.length<160){var m=t.match(/Sesi[oó]n\s*0?(\d{1,2})\b/);if(m){location.hash='#/sesion/B1.1/'+parseInt(m[1],10);return;}}}}catch(err){}},true);})();</script></body></html>
+})();</script><script>(function(){document.addEventListener('click',function(e){try{if(e.defaultPrevented)return;if(e.target.closest('a[href]'))return;var el=e.target;for(var i=0;i<5&&el&&el!==document.body;i++,el=el.parentElement){var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(t.length>0&&t.length<160){var m=t.match(/Sesi[oó]n\s*0?(\d{1,2})\b/);if(m){location.hash='#/sesion/B1.1/'+parseInt(m[1],10);return;}}}}catch(err){}},true);})();</script>
+<script id="swm-recuperar">
+(function(){
+var CFG={apiKey:`AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8`,authDomain:`spanish-with-mo.firebaseapp.com`,projectId:`spanish-with-mo`,storageBucket:`spanish-with-mo.firebasestorage.app`,messagingSenderId:`85190649792`,appId:`1:85190649792:web:e94c558f052ca5ef8bca25`};
+function openReset(prefill){
+ if(document.getElementById('swm-reset'))return;
+ var logo=document.querySelector('.boot-logo');
+ var wrap=document.createElement('div');wrap.id='swm-reset';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');
+ wrap.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#F8F6EF;overflow:auto;font-family:Inter,system-ui,sans-serif;color:#33404F';
+ wrap.innerHTML='<div style="max-width:560px;margin:0 auto;padding:72px 20px 48px;text-align:center">'
+ +'<div style="display:flex;align-items:center;justify-content:center;gap:14px">'
+ +(logo?'<img alt="" style="height:54px;width:auto;object-fit:contain" src="'+logo.src+'">':'')
+ +'<span style="font-family:Fraunces,Georgia,serif;font-size:28px;color:#0E3A6E">Spanish with Mo</span></div>'
+ +'<div style="width:44px;height:2px;background:#C9A227;margin:28px auto"></div>'
+ +'<h1 style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;line-height:1.15;color:#0E3A6E;margin:0">Recuperar contraseña</h1>'
+ +'<p style="margin:12px 0 34px;font-size:17px">Te enviamos un enlace para cambiarla</p>'
+ +'<form id="swm-reset-form" style="background:#fff;border:1px solid #EDE9DF;border-radius:24px;box-shadow:0 18px 45px rgba(14,58,110,.08);padding:34px;text-align:left">'
+ +'<label for="swm-reset-email" style="display:block;font-weight:600;margin-bottom:10px;color:#0E3A6E">Correo</label>'
+ +'<input id="swm-reset-email" type="email" required autocomplete="email" placeholder="tu@correo.com" style="box-sizing:border-box;width:100%;padding:15px 16px;border:1px solid #D9DEE7;border-radius:12px;font-size:16px;color:#33404F;background:#fff">'
+ +'<p id="swm-reset-msg" role="status" style="display:none;margin:16px 0 0;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5"></p>'
+ +'<button id="swm-reset-btn" type="submit" style="width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;background:#0E3A6E;color:#fff;font-size:17px;font-weight:700;cursor:pointer">Enviar enlace</button>'
+ +'<button id="swm-reset-back" type="button" style="display:block;margin:22px auto 0;border:0;background:none;color:#0E3A6E;font-size:16px;font-weight:600;cursor:pointer">← Volver a entrar</button>'
+ +'</form></div>';
+ document.body.appendChild(wrap);document.documentElement.style.overflow='hidden';
+ var input=wrap.querySelector('#swm-reset-email'),msg=wrap.querySelector('#swm-reset-msg'),btn=wrap.querySelector('#swm-reset-btn');
+ if(prefill)input.value=prefill;setTimeout(function(){input.focus()},50);
+ function close(){wrap.remove();document.documentElement.style.overflow='';if(location.hash==='#/recuperar')history.replaceState(null,'','#/login')}
+ wrap.querySelector('#swm-reset-back').onclick=close;
+ wrap.querySelector('#swm-reset-form').onsubmit=async function(e){
+  e.preventDefault();var email=input.value.trim().toLowerCase();msg.style.display='block';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.style.background='#FDECEA';msg.style.color='#8A1F1F';msg.textContent='Escribe un correo válido.';return}
+  btn.disabled=true;btn.textContent='Enviando…';msg.style.background='#EAF1F8';msg.style.color='#0E3A6E';msg.textContent='Enviando el enlace…';
+  try{
+   var appMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+   var authMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+   var app;try{app=appMod.initializeApp(CFG,'swm-reset')}catch(_){app=appMod.getApp('swm-reset')}
+   await authMod.sendPasswordResetEmail(authMod.getAuth(app),email);
+   msg.style.background='#EAF6EC';msg.style.color='#14532D';msg.textContent='Listo. Si ese correo tiene cuenta, te enviamos un enlace para cambiar tu contraseña. Revisa también spam.';
+  }catch(err){
+   var code=(err&&err.code)||'';
+   if(code==='auth/user-not-found'){msg.style.background='#EAF6EC';msg.style.color='#14532D';msg.textContent='Listo. Si ese correo tiene cuenta, te enviamos un enlace para cambiar tu contraseña. Revisa también spam.'}
+   else{msg.style.background='#FDECEA';msg.style.color='#8A1F1F';msg.textContent=code==='auth/too-many-requests'?'Demasiados intentos. Espera unos minutos e inténtalo otra vez.':code==='auth/invalid-email'?'Escribe un correo válido.':'No pudimos enviar el enlace ahora. Revisa tu conexión e inténtalo otra vez.'}
+  }
+  btn.disabled=false;btn.textContent='Enviar enlace';
+ };
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-testid="email-forgot"],[data-testid="email-change"],[data-testid="teacher-reset"]');
+ if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ var em=document.querySelector('[data-testid="email-input"],[data-testid="teacher-email"]');
+ openReset(em?em.value.trim():'');
+},true);
+function checkHash(){if(location.hash==='#/recuperar')openReset('')}
+addEventListener('hashchange',checkHash);checkHash();
+})();
+</script>
+</body></html>
