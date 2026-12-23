@@ -98,10 +98,20 @@ function taskPrompts(){
  });
  return out.slice(0,12);
 }
+var SWM_SESSION_TASKS={
+1:["Sesión 1 · Graba 60 s: cuenta una anécdota. Usa «ya había…», «nunca había…» y palabras: de repente, al final, me di cuenta.","Sesión 1 · Graba 45 s: ¿qué había pasado antes? Usa «cuando llegué, ya…» y dos palabras de la sesión."],
+2:["Sesión 2 · Graba 60 s: antes y ahora. Usa «antes… ahora…», «cuando era…» y palabras: costumbre, barrio, en cambio.","Sesión 2 · Graba 45 s: compara tu vida antes y ahora con «solía…» y «ya no…»."],
+3:["Sesión 3 · Graba 60 s: tu meta. Usa «me gustaría…», «voy a…», «mi objetivo es…» y palabras: lograr, paso a paso, plazo.","Sesión 3 · Graba 45 s: tu sueño y tu primer paso esta semana. Usa «quiero… porque…»."],
+4:["Sesión 4 · Graba 60 s: ¿qué harías si ganaras la lotería? Usa «si ganara…, haría…» y palabras: en tu lugar, deberías, decisión.","Sesión 4 · Graba 45 s: da un consejo: «yo que tú…» y «si pudieras…, ¿qué harías?»."],
+5:["Sesión 5 · Graba 60 s: una oportunidad inesperada. Usa «de repente…», «decidí… porque…» y palabras: oportunidad, aprovechar, riesgo.","Sesión 5 · Graba 45 s: ¿qué harías con una oportunidad nueva? Usa «aceptaría… si…»."],
+6:["Sesión 6 · Graba 60 s: pide tres cosas. Usa «quiero que vengas…», «necesito que…», «es importante que…» + subjuntivo.","Sesión 6 · Graba 45 s: organiza una mudanza: «quiero que…» y palabras: cajas, llave, echar una mano."],
+7:["Sesión 7 · Graba 60 s: recomienda a un amigo. Usa «te recomiendo que descanses…», «es mejor que…» + subjuntivo.","Sesión 7 · Graba 45 s: dos recomendaciones de salud/estudio con «te recomiendo que… porque…»."],
+8:["Sesión 8 · Graba 90 s: tu evaluación B1.1. Cuenta una anécdota, tu meta y una recomendación con «te recomiendo que…».","Sesión 8 · Graba 60 s: ¿qué harías si…? y ¿qué quieres que…? Usa las dos estructuras."]};
+function sessionTaskPrompts(){var m=(location.hash||"").match(/[?&]sesion=(\d)/);if(!m)return[];var list=SWM_SESSION_TASKS[m[1]]||[];var q=(location.hash||"").match(/[?&]tarea=(\d)/);if(q&&list[q[1]-1])return[list[q[1]-1]].concat(list.filter(function(x){return x!==list[q[1]-1]}));return list}
 function studentPanel(){
  if(document.getElementById("swm-tareas"))return;
  var main=document.querySelector("main")||document.body;
- var prompts=taskPrompts();
+ var prompts=sessionTaskPrompts().concat(taskPrompts());
  var box=document.createElement("section");box.id="swm-tareas";
  box.style.cssText="margin:22px auto;max-width:980px;background:#fff;border:2px solid #0E3A6E;border-radius:20px;padding:20px;color:#33404F;font-family:inherit";
  box.innerHTML='<h2 style="color:#0E3A6E;margin:0 0 4px">Enviar mi tarea</h2>'
