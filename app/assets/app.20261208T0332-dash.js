@@ -110,9 +110,9 @@ let dayKey=ms=>{try{return new Intl.DateTimeFormat(`en-CA`,{timeZone:`Africa/Cai
 let ev=[];let push=(cat,kind,x,title)=>ev.push({cat,kind,email:mail(x),name:x.student_name||x.name||mail(x)||`Estudiante`,title,at:when(x),count:1});
 sub.forEach(x=>push(`Envíos`,x.reviewed?`Envío revisado`:`Envío nuevo`,x,(x.session_slug||`Tarea / respuesta`)+(x.score!=null?` · nota `+x.score+(x.max_score?`/`+x.max_score:``):``)));
 sig.forEach(x=>push(`Envíos`,x.kind===`hand`?`Mano levantada`:`Pregunta`,x,x.text||`Señal en clase`));
-mis.forEach(x=>push(`Errores`,x,`Error registrado · `+(x.session_slug||``)));
-abs.forEach(x=>push(`Asistencia`,x,`Ausencia · `+(x.date||``)));
-att.forEach(x=>push(`Asistencia`,x,`Asistencia: `+(x.status===`present`?`presente`:x.status===`late`?`tarde`:x.status||``)+` · `+(x.date||``)));
+mis.forEach(x=>push(`Errores`,`Error registrado`,x,(x.category?x.category+` · `:``)+(x.tag||x.session_slug||`Error`)));
+abs.forEach(x=>push(`Asistencia`,`Ausencia`,x,`Ausencia · `+(x.date||``)));
+att.forEach(x=>push(`Asistencia`,`Asistencia`,x,`Asistencia: `+(x.status===`present`?`presente`:x.status===`late`?`tarde`:x.status||``)+` · `+(x.date||``)));
 let logGroups={};log.forEach(x=>{let at=when(x),key=mail(x)+`|`+(x.ok?1:0)+`|`+(x.device||``)+`|`+dayKey(at);if(!logGroups[key])logGroups[key]={x,at,count:0};logGroups[key].count++;if(at>logGroups[key].at)logGroups[key].at=at});
 Object.values(logGroups).forEach(g=>{let x=g.x;ev.push({cat:`Inicios`,kind:`Inicio de sesión`,email:mail(x),name:x.student_name||x.name||mail(x),title:(x.ok?`Entró`:`Intento de entrada`)+` · `+(x.device||``)+(g.count>1?` · `+g.count+` veces ese día`:``),at:g.at,count:g.count})});
 let seen=new Set();ev=ev.filter(x=>{let k=x.cat+x.email+x.title+Math.floor(x.at/60000);if(seen.has(k))return!1;seen.add(k);return!0}).sort((a,b)=>b.at-a.at);

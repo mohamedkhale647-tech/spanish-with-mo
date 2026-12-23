@@ -339,8 +339,9 @@ async function teacherPanel(){
 
 /* ---------- mi progreso (estudiante) ---------- */
 async function studentProgress(){
+ if(!/#\/(tasks|tareas|progress|progreso)([/?]|$)/.test(location.hash||""))return;
  if(document.getElementById("swm-mi-progreso"))return;
- var main=document.querySelector("main")||document.body;
+ var main=document.querySelector("main");if(!main)return;
  var box=document.createElement("section");box.id="swm-mi-progreso";
  box.style.cssText="margin:22px auto;max-width:980px;background:#F8F6EF;border:2px solid #C9A227;border-radius:20px;padding:20px;color:#33404F";
  box.innerHTML='<h2 style="color:#0E3A6E;margin:0">Mi nota y mis errores</h2><div id="swm-mp-body">Cargando…</div>';
@@ -359,8 +360,10 @@ async function studentProgress(){
 /* ---------- arranque según ruta ---------- */
 function tick(){
  var h=location.hash||"";
+ var showProgress=/#\/(tasks|tareas|progress|progreso)([/?]|$)/.test(h)&&!/#\/teacher/.test(h);
+ if(!showProgress){var stale=document.getElementById("swm-mi-progreso");if(stale)stale.remove()}
  if(/#\/(tasks|tareas)/.test(h)){studentPanel();studentProgress()}
- if(/#\/(progress|progreso|dashboard|resumen)/.test(h)&&!/#\/teacher/.test(h))studentProgress();
+ else if(showProgress)studentProgress();
  if(/#\/teacher/.test(h))teacherPanel();
 }
 addEventListener("hashchange",function(){setTimeout(tick,600)});
