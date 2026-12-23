@@ -1,0 +1,68 @@
+/* Spanish with Mo — academy design layer
+   Implements the Manus Design Director package (SWM_ACADEMY_DESIGN_SYSTEM_V2) on the
+   live site's own palette and type: petroleum navy #0E3A6E, paper #FBFAF7, amber #E8A04A.
+   Layout, hierarchy, accessibility and print only. No identity change. */
+
+:root{
+  --swm-paper:#FBFAF7;
+  --swm-navy:#0E3A6E;
+  --swm-amber:#E8A04A;
+  --swm-ink:#0A2540;
+  --swm-muted:#718096;
+  --swm-line:#E1DDCB;
+  --swm-space-1:4px; --swm-space-2:8px; --swm-space-3:12px; --swm-space-4:16px;
+  --swm-space-5:24px; --swm-space-6:32px; --swm-space-7:48px; --swm-space-8:64px;
+}
+
+/* Level discovery: four reusable templates (A1, A2, B1, B2 en preparación) */
+.lev-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:var(--swm-space-5)!important}
+.lev-card.soon{background:#F3F4F0;border-style:dashed;border-color:#B9C3CE;box-shadow:none}
+.lev-card.soon .lev-code{background:#B9C3CE;color:#fff}
+.lev-card.soon h3{color:#5B6B7C}
+.lev-card.soon p{color:#718096}
+.lev-card.soon .lev-link{color:#5B6B7C;border-color:#B9C3CE}
+@media(max-width:1100px){
+  .lev-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+  .lev-grid{grid-template-columns:1fr!important}
+}
+
+/* Accessibility: visible keyboard focus on every interactive control */
+a:focus-visible,button:focus-visible,summary:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{
+  outline:3px solid var(--swm-amber);
+  outline-offset:3px;
+  border-radius:6px;
+}
+
+/* Touch targets: 44px minimum on the components this layer owns.
+   Deliberately not applied to the site's generic .chip/.topic classes: they carry
+   other pages' layout, and forcing min-height on them shifts the expression grid. */
+.lev-link,.swm-jumpchip{min-height:44px;display:inline-flex;align-items:center}
+.hero-chips span{min-height:36px}
+
+/* Reading measure for editorial blocks */
+.nlead,.nsec>p,.lev-card p{max-width:66ch}
+
+/* Print: remove live chrome, keep the reading sequence */
+@media print{
+  header,.demoband,.dnav,.ncta,.nfoot,.ncal,.nfaq,.ncm,.hero-chips,.ctas,
+  [class*="watermark"],[class*="floating"],.ecard .eac,.ebtn{display:none!important}
+  body{background:#fff!important;color:#000!important;font-size:11.5pt;line-height:1.55}
+  .nsec{padding:14px 0!important;break-inside:avoid}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555}
+  .lev-card{border:1px solid #999!important;box-shadow:none!important;break-inside:avoid}
+}
+
+/* Course discovery: jump to a level (used on /es/clase/) */
+.swm-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 6px}
+.swm-jumplabel{font:600 .78rem Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#718096;margin-right:4px}
+.swm-jumpchip{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:56px;padding:0 14px;
+  border:2px solid #0E3A6E;border-radius:999px;color:#0E3A6E;background:#fff;font:700 .9rem Inter,system-ui,sans-serif;text-decoration:none}
+.swm-jumpchip:hover{background:#0E3A6E;color:#fff}
+h2[id^="nivel-"]{scroll-margin-top:24px}
+@media print{.swm-jump{display:none}}
+/* tap target: the breadcrumb back-link was text-only (16px tall) */
+a[href="/es/gramatica/"]{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}

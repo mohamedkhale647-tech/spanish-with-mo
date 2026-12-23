@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expresiones · Spanish with Mo</title>
+<style>
+:root{--paper:#F8F6EF;--card:#fff;--ink:#241A12;--body:#3B2219;--muted:#6B5A4E;--line:#E8DFCD;
+--navy:#0E3A6E;--soft:#E9EEF6;--ok:#2F6E52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--body);
+font:16px/26px "Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.top img{width:30px;height:30px;border-radius:8px}
+.top .bname{font-weight:700;color:var(--navy)}
+.wrap{max-width:880px;margin:0 auto;padding:18px 14px 60px}
+.crumb{color:var(--muted);font-size:13px;margin:14px 0 6px}
+h1{font-size:30px;line-height:1.2;margin:6px 0 4px;color:var(--ink)}
+.lead{color:var(--muted);margin:0 0 4px}
+.pair{font-size:18px;color:var(--navy);font-weight:700;margin:10px 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;margin:0 0 18px;
+box-shadow:0 1px 0 rgba(36,26,18,.03)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cleft{display:flex;align-items:center;gap:8px;min-width:0}
+.num{background:var(--navy);color:#fff;font-weight:700;font-size:12px;border-radius:6px;padding:2px 7px}
+.gname{color:var(--navy);font-weight:700;font-size:12px;letter-spacing:.12em;white-space:nowrap}
+.gar{margin:0;font-size:24px;color:var(--ink);font-weight:800;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.src{color:var(--muted);font-size:12px;margin:8px 0 2px}
+.rows{display:grid;gap:6px;margin:6px 0 4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.lab{margin:0 0 4px;font-size:12px;letter-spacing:normal;color:var(--muted);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.expr{margin:0;font-size:23px;font-weight:800;color:var(--ink);line-height:1.6;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.eq{margin:0;font-size:21px;font-weight:800;color:var(--navy);line-height:1.35}
+.badge{display:block;width:fit-content;margin:6px 0 0;font-size:10.5px;font-weight:700;letter-spacing:normal;
+padding:2px 8px;border-radius:999px;border:1px solid;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.b-es{background:#FBEAE7;color:#A3241C;border-color:#F1CFC9}
+.b-both{background:#E7F1EC;color:var(--ok);border-color:#CFE4D9}
+.alt{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.dlg{margin:8px 0 0;font-size:15px;color:var(--body);font-style:italic}
+.tr{margin:4px 0 0;font-size:15px;line-height:1.9;color:var(--body);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.note{margin:10px 0 0;background:var(--soft);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--navy)}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:var(--muted)}
+.swipe{color:var(--navy);font-weight:700}
+@media (max-width:640px){
+  .row{grid-template-columns:1fr;gap:8px}
+  .expr{font-size:21px} .eq{font-size:20px}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff} .card{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .swipe{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><img src="/assets/logo-mo.png" alt=""><span class="bname">Spanish with Mo</span></header>
+<main class="wrap">
+  <p class="crumb">ES · Expresiones</p>
+  <h1>Expresiones</h1>
+  <p class="lead">Lo que decimos en egipcio y lo que dicen en España, tarjeta por tarjeta.</p>
+  <p class="pair" dir="rtl" lang="ar-EG">بنقول بالمصري · الإسبان بيقولوا</p>
+  <section style="margin:24px 0 32px;padding:16px;border:1px solid #E6E1D6;border-radius:12px;background:#FFFFFF">
+    <p style="margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8A6A1F">Biblioteca</p>
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#33404F">تعبيرات من الريلز: ثلاث تعبيرات بكلمة «rollo» وشرحها بالعربي مع الصوت.</p>
+    <a href="/expresiones/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid #0E3A6E;background:#FFFFFF;color:#0E3A6E;font:700 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none">افتح مكتبة التعبيرات →</a>
+  </section>
+  
+  <article class="card" id="c01">
+    <div class="chead">
+      <div class="cleft"><span class="num">01</span><span class="gname">SÍ, CLARO</span></div>
+      <h2 class="gar" dir="rtl" lang="ar-EG">الموافقة</h2>
+    </div>
+    <p class="src">من جلسة <bdi>A1.1 · Sesión 2 · Karim y Lucía</bdi></p>
+    <div class="rows">
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">أيوه، ماشي</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Vale.<span class="badge b-es">إسبانيا</span></p>
+          <p class="alt">أو: De acuerdo. · Listo.</p>
+          <p class="dlg">—¿Nos vemos a las ocho? —Vale, a las ocho.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">نتقابل الساعة ٨؟ — ماشي، الساعة ٨.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">أكيد</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Claro.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Claro que sí. · Por supuesto.</p>
+          <p class="dlg">—¿Puedo entrar? —Claro, pasa.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">أقدر أدخل؟ — أكيد، اتفضل.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">تمام كده</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Perfecto.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Estupendo. · Fenomenal.</p>
+          <p class="dlg">—Te lo mando hoy. —Perfecto, gracias.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">هبعتهولك النهاردة. — تمام، شكرًا.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">خلاص، اتفقنا</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Hecho.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Trato hecho.</p>
+          <p class="dlg">—¿Veinte euros? —Hecho.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">بعشرين يورو؟ — خلاص، اتفقنا.</p>
+        </div>
+      </div></div>
+    <p class="note">«Vale» es de España. En Latinoamérica se dice «dale», «ok» o «listo».</p>
+    <div class="cfoot"><span dir="ltr">1 / 8</span><span class="swipe" dir="rtl" lang="ar-EG">اسحب للمزيد ←</span></div>
+  </article>
+  <article class="card" id="c02">
+    <div class="chead">
+      <div class="cleft"><span class="num">02</span><span class="gname">QUÉ BIEN</span></div>
+      <h2 class="gar" dir="rtl" lang="ar-EG">الإعجاب</h2>
+    </div>
+    <p class="src">من جلسة <bdi>A1.1 · Sesión 5 · ¿Qué hay en la clase?</bdi></p>
+    <div class="rows">
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">جامد!</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¡Qué guay!<span class="badge b-es">إسبانيا</span></p>
+          <p class="alt">أو: ¡Qué chulo! · ¡Qué padre! (México)</p>
+          <p class="dlg">—He aprobado el examen. —¡Qué guay!</p>
+          <p class="tr" dir="rtl" lang="ar-EG">نجحت في الامتحان. — جامد!</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">تحفة!</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¡Qué bonito!<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: ¡Qué lindo! (Latinoamérica)</p>
+          <p class="dlg">—Mira mi vestido nuevo. —¡Qué bonito!</p>
+          <p class="tr" dir="rtl" lang="ar-EG">بص على الفستان الجديد. — تحفة!</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">عظيم!</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¡Genial!<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: ¡Estupendo! · ¡Bárbaro! (España)</p>
+          <p class="dlg">—Salimos a las siete. —¡Genial!</p>
+          <p class="tr" dir="rtl" lang="ar-EG">هنخرج الساعة ٧. — عظيم!</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">بجد حلو</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¡Me encanta!<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Me gusta mucho.</p>
+          <p class="dlg">—Es comida egipcia. —¡Me encanta!</p>
+          <p class="tr" dir="rtl" lang="ar-EG">ده أكل مصري. — بجد حلو أوي.</p>
+        </div>
+      </div></div>
+    <p class="note">«Guay» y «chulo» son de España; en México se dice «padre» y en el Río de la Plata «lindo».</p>
+    <div class="cfoot"><span dir="ltr">2 / 8</span><span class="swipe" dir="rtl" lang="ar-EG">اسحب للمزيد ←</span></div>
+  </article>
+  <article class="card" id="c03">
+    <div class="chead">
+      <div class="cleft"><span class="num">03</span><span class="gname">NO PASA NADA</span></div>
+      <h2 class="gar" dir="rtl" lang="ar-EG">التطييب</h2>
+    </div>
+    <p class="src">من جلسة <bdi>A2.2 · Sesión 3 · Una factura equivocada</bdi></p>
+    <div class="rows">
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">معلش</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">No pasa nada.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Tranquilo. · No te preocupes.</p>
+          <p class="dlg">—Perdona, llego tarde. —No pasa nada.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">آسف، اتأخرت. — معلش، ولا يهمك.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">مش مهم</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Da igual.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: No importa.</p>
+          <p class="dlg">—¿Café o té? —Da igual, lo que tú tomes.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">قهوة ولا شاي؟ — مش مهم، اللي هتشربه.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">حصل خير</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Ya está.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Ya pasó. · Olvídalo.</p>
+          <p class="dlg">—Se me cayó el vaso. —Ya está, no pasa nada.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">الكوباية وقعت مني. — حصل خير.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">معلش، غلطتي</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Es culpa mía.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Perdona, fue mi error.</p>
+          <p class="dlg">—La dirección está mal. —Es culpa mía, perdona.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">العنوان غلط. — معلش، غلطتي.</p>
+        </div>
+      </div></div>
+    <p class="note">Las cuatro se usan en España y en Latinoamérica. «Perdona» es de España; en Latinoamérica, «perdón» o «disculpe».</p>
+    <div class="cfoot"><span dir="ltr">3 / 8</span><span class="swipe" dir="rtl" lang="ar-EG">اسحب للمزيد ←</span></div>
+  </article>
+  <article class="card" id="c04">
+    <div class="chead">
+      <div class="cleft"><span class="num">04</span><span class="gname">¿EN SERIO?</span></div>
+      <h2 class="gar" dir="rtl" lang="ar-EG">التعجب</h2>
+    </div>
+    <p class="src">من جلسة <bdi>B1.1 · Sesión 1 · ¡Qué me pasó!</bdi></p>
+    <div class="rows">
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">بجد؟</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¿En serio?<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: ¿De verdad?</p>
+          <p class="dlg">—Me caso en junio. —¿En serio?</p>
+          <p class="tr" dir="rtl" lang="ar-EG">هتجوز في يونيو. — بجد؟</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">بتتكلم جد؟</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¿Lo dices en serio?<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: ¿Hablas en serio?</p>
+          <p class="dlg">—Dejo el trabajo. —¿Lo dices en serio?</p>
+          <p class="tr" dir="rtl" lang="ar-EG">هسيب الشغل. — بتتكلم جد؟</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">ما تقوليش!</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¡No me digas!<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: ¡No puede ser!</p>
+          <p class="dlg">—Ganamos el partido. —¡No me digas!</p>
+          <p class="tr" dir="rtl" lang="ar-EG">كسبنا الماتش. — ما تقوليش!</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">إيه ده؟!</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¡Qué dices!<span class="badge b-es">إسبانيا</span></p>
+          <p class="alt">أو: ¡No me lo creo!</p>
+          <p class="dlg">—El examen es mañana. —¡Qué dices!</p>
+          <p class="tr" dir="rtl" lang="ar-EG">الامتحان بكرة. — إيه ده؟!</p>
+        </div>
+      </div></div>
+    <p class="note">Las cuatro se entienden en todo el mundo hispano. «¿Qué dices?» en España suena a incredulidad; en México, a enfado.</p>
+    <div class="cfoot"><span dir="ltr">4 / 8</span><span class="swipe" dir="rtl" lang="ar-EG">اسحب للمزيد ←</span></div>
+  </article>
+  <article class="card" id="c05">
+    <div class="chead">
+      <div class="cleft"><span class="num">05</span><span class="gname">VAMOS</span></div>
+      <h2 class="gar" dir="rtl" lang="ar-EG">الدعوة</h2>
+    </div>
+    <p class="src">من جلسة <bdi>A1.3 · Sesión 2 · Invitar, aceptar y rechazar</bdi></p>
+    <div class="rows">
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">يلا بينا</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Vamos.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Vámonos. · Vamos ya.</p>
+          <p class="dlg">—Es tarde. —Vamos, que cierran.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">اتأخرنا. — يلا بينا، هما بيقفلوا.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">يلا نمشي</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Nos vamos.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Ya nos vamos.</p>
+          <p class="dlg">—¿Os vais ya? —Sí, nos vamos.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">ماشيين خلاص؟ — أيوه، يلا نمشي.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">تعالَ معايا</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Ven conmigo.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Acompáñame.</p>
+          <p class="dlg">—Voy al mercado. —Ven conmigo.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">أنا رايح السوق. — تعالَ معايا.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">تحب تيجي؟</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¿Te apetece?<span class="badge b-es">إسبانيا</span></p>
+          <p class="alt">أو: ¿Quieres venir?</p>
+          <p class="dlg">—Hay una fiesta el sábado. —¿Te apetece?</p>
+          <p class="tr" dir="rtl" lang="ar-EG">في حفلة السبت. — تحب تيجي؟</p>
+        </div>
+      </div></div>
+    <p class="note">«¿Te apetece?» es de España. En Latinoamérica se dice «¿quieres?» o «¿te gustaría?».</p>
+    <div class="cfoot"><span dir="ltr">5 / 8</span><span class="swipe" dir="rtl" lang="ar-EG">اسحب للمزيد ←</span></div>
+  </article>
+  <article class="card" id="c06">
+    <div class="chead">
+      <div class="cleft"><span class="num">06</span><span class="gname">HASTA LUEGO</span></div>
+      <h2 class="gar" dir="rtl" lang="ar-EG">الوداع</h2>
+    </div>
+    <p class="src">من جلسة <bdi>A1.1 · Sesión 1 · Ana llega a clase</bdi></p>
+    <div class="rows">
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">سلام</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Hasta luego.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Nos vemos. · Hasta pronto.</p>
+          <p class="dlg">—Me voy, hasta luego. —Hasta luego.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">أنا ماشي، سلام. — سلام.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">خلي بالك من نفسك</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Cuídate.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Cuídate mucho.</p>
+          <p class="dlg">—Me voy a Madrid. —Cuídate.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">أنا مسافر مدريد. — خلي بالك من نفسك.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">تصبح على خير</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Que descanses.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Buenas noches.</p>
+          <p class="dlg">—Me voy a dormir. —Que descanses.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">أنا رايح أنام. — تصبح على خير.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">نهارك سعيد</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Que tengas un buen día.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Buen día. (Latinoamérica)</p>
+          <p class="dlg">—Adiós, gracias por todo. —Que tengas un buen día.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">سلام، شكرًا على كل حاجة. — نهارك سعيد.</p>
+        </div>
+      </div></div>
+    <p class="note">«Hasta luego» no significa que os vais a ver pronto: se dice también al salir de una tienda.</p>
+    <div class="cfoot"><span dir="ltr">6 / 8</span><span class="swipe" dir="rtl" lang="ar-EG">اسحب للمزيد ←</span></div>
+  </article>
+  <article class="card" id="c07">
+    <div class="chead">
+      <div class="cleft"><span class="num">07</span><span class="gname">¿QUÉ TAL?</span></div>
+      <h2 class="gar" dir="rtl" lang="ar-EG">السؤال عن الحال</h2>
+    </div>
+    <p class="src">من جلسة <bdi>A1.1 · Sesión 3 · Un día de Pedro</bdi></p>
+    <div class="rows">
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">إزيك؟</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¿Cómo estás?<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: ¿Qué tal?</p>
+          <p class="dlg">—Hola, ¿cómo estás? —Bien, gracias.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">أهلًا، إزيك؟ — كويس، شكرًا.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">أخبارك إيه؟</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¿Qué hay?<span class="badge b-es">إسبانيا</span></p>
+          <p class="alt">أو: ¿Qué tal todo?</p>
+          <p class="dlg">—¡Hombre! ¿Qué hay?</p>
+          <p class="tr" dir="rtl" lang="ar-EG">يا راجل! أخبارك إيه؟</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">عامل إيه؟</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¿Cómo andas?<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: ¿Cómo va todo?</p>
+          <p class="dlg">—¿Cómo andas? —Bien, con mucho trabajo.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">عامل إيه؟ — كويس، بس شغل كتير.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">كل حاجة تمام؟</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">¿Todo bien?<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: ¿Todo en orden?</p>
+          <p class="dlg">—¿Todo bien? —Sí, todo bien.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">كل حاجة تمام؟ — أيوه، تمام.</p>
+        </div>
+      </div></div>
+    <p class="note">«¿Qué hay?» es de España y muy informal. En Latinoamérica suena raro; allí se dice «¿qué tal?» o «¿cómo va?».</p>
+    <div class="cfoot"><span dir="ltr">7 / 8</span><span class="swipe" dir="rtl" lang="ar-EG">اسحب للمزيد ←</span></div>
+  </article>
+  <article class="card" id="c08">
+    <div class="chead">
+      <div class="cleft"><span class="num">08</span><span class="gname">YA ESTÁ</span></div>
+      <h2 class="gar" dir="rtl" lang="ar-EG">الإغلاق</h2>
+    </div>
+    <p class="src">من جلسة <bdi>A2.3 · Sesión 6 · No abras la ventana</bdi></p>
+    <div class="rows">
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">خلاص</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Ya está.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Ya terminó. · Listo.</p>
+          <p class="dlg">—¿Falta mucho? —No, ya está.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">فاضل كتير؟ — لا، خلاص.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">سيبك من ده</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Déjalo.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Olvídalo.</p>
+          <p class="dlg">—¿Hablo con él? —Déjalo, no vale la pena.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">أكلمه؟ — سيبك من ده، مش مستاهل.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">بلاش</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Mejor no.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: No, gracias.</p>
+          <p class="dlg">—¿Otra copa? —Mejor no, gracias.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">كوباية تانية؟ — بلاش، شكرًا.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col ar" dir="rtl" lang="ar-EG">
+          <p class="lab">بنقول بالمصري</p>
+          <p class="expr">كفاية كده</p>
+        </div>
+        <div class="col es" dir="ltr" lang="es">
+          <p class="lab">الإسبان بيقولوا</p>
+          <p class="eq">Es suficiente.<span class="badge b-both">إسبانيا وأمريكا اللاتينية</span></p>
+          <p class="alt">أو: Ya basta.</p>
+          <p class="dlg">—¿Pongo más arroz? —Es suficiente, gracias.</p>
+          <p class="tr" dir="rtl" lang="ar-EG">أحط رز تاني؟ — كفاية كده، شكرًا.</p>
+        </div>
+      </div></div>
+    <p class="note">«Ya está» cierra el tema y también sirve para decir que algo terminó. «Mejor no» es un rechazo suave.</p>
+    <div class="cfoot"><span dir="ltr">8 / 8</span><span class="swipe" dir="rtl" lang="ar-EG">اسحب للمزيد ←</span></div>
+  </article>
+</main>
+</body>
+</html>

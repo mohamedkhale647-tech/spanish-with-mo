@@ -1,0 +1,90 @@
+<!doctype html><html lang="es" translate="no"><head><meta name="google" content="notranslate"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vídeos · Spanish with Mo</title>
+<link rel="stylesheet" href="/es/interfaz/fonts.css"><style>:root{--paper:#F8F6EF;--ink:#14202E;--muted:#5B6675;--petrol:#0E3A6E;--accent:#B4741C;--line:#E4DDCC}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:52rem;margin:0 auto;padding:0 18px 64px}
+.sitebar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+.brandline{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.mmark{width:36px;height:36px;border-radius:10px;background:var(--petrol);color:#fff;font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1;display:grid;place-items:center}
+.brandtext b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16px;line-height:1.15}
+.brandtext span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sitebar .back{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);padding:8px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(26px,5.2vw,40px);line-height:1.1;margin:0 0 8px}
+.fact{font-size:12px;letter-spacing:.06em;color:var(--muted);margin:0 0 14px}
+.intro{max-width:56ch;font-size:15.5px;line-height:1.65;margin:0 0 20px}
+.player{background:#0B2C4E;border-radius:16px;overflow:hidden;margin:0 0 12px;position:relative}
+.player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.vload{display:block;width:100%;padding:0;border:0;background:#0B2C4E;color:#fff;text-align:left;cursor:pointer;font:inherit}
+.vframe{position:relative;display:block;aspect-ratio:16/9}
+.vposter{width:100%;height:100%;object-fit:cover;display:block;opacity:.82}
+.vplay{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.vdur{position:absolute;right:10px;bottom:10px;background:rgba(11,44,78,.85);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}
+.vmeta{display:block;padding:12px 14px 14px}
+.vmeta b{font-size:15px}
+.vmeta .vsub{display:block;font-size:12.5px;color:#C9D6E4;margin-top:3px}
+.attrblock{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 20px;background:#fff}
+.attr{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0}
+.attr a{color:var(--petrol)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 20px}
+.card h2{font-family:Fraunces,Georgia,serif;font-size:19px;margin:0 0 4px}
+.card .sub{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.ln{padding:7px 10px;border-radius:10px;margin:0 0 2px;transition:background .15s}
+.ln .es{font-size:16px;line-height:1.55;margin:0}
+.ln .ar{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;direction:rtl;text-align:right;font-size:15.5px;line-height:1.85;color:var(--muted);margin:4px 0 0}
+.ln.on{background:#FDF3DF}
+.ln.on .es{color:var(--petrol);font-weight:600}
+.ln.on .ar{color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--petrol)}
+.guion{margin:0 0 20px}
+.guion>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;font-size:15px}
+.guion>summary::-webkit-details-marker{display:none}
+.guion>summary .gt{font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:600;color:var(--ink)}
+.guion>summary .gn{flex:1;font-size:12.5px;color:var(--muted);line-height:1.4}
+.guion>summary .gch{color:var(--accent);font-size:16px;transition:transform .18s}
+.guion[open]>summary .gch{transform:rotate(180deg)}
+.guion[open]>summary{border-radius:16px 16px 0 0;border-bottom:0}
+.guion>.card{border-radius:0 0 18px 18px;border-top:0;margin:0}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 20px}
+.quiz h2{font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 4px}
+.quiz .sub{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.q{border-top:1px dashed var(--line);padding:14px 0 4px}
+.q:first-of-type{border-top:0}
+.qn{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.qp{font-size:16px;line-height:1.5;margin:0 0 6px}
+.qa{font-family:"IBM Plex Sans Arabic",Inter,sans-serif;direction:rtl;text-align:right;font-size:15px;line-height:1.8;color:var(--muted);margin:0 0 10px}
+.qo{display:flex;flex-direction:column;gap:8px}
+.qopt{font:inherit;font-size:15px;text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#FBF9F3;color:var(--ink);cursor:pointer}
+.qopt:disabled{cursor:default;opacity:1}
+.qopt.ok{border-color:#2F6B4F;background:#EAF3EE}
+.qopt.no{border-color:#A3241C;background:#FBEDEB}
+.qw{font-size:14px;line-height:1.55;margin:10px 0 0}
+.qw.ok{color:#2F6B4F}.qw.no{color:#A3241C}
+.qw .fix{display:block;color:var(--ink);margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:420px){.grid{grid-template-columns:1fr 1fr}}
+.vcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0B2C4E}
+.vcard .vb{padding:11px 13px 13px}
+.vcard .vk{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+.vcard b{font-family:Fraunces,Georgia,serif;font-size:16.5px;line-height:1.25;display:block;margin:0 0 4px}
+.vcard .vd{font-size:12.5px;color:var(--muted);margin:0}</style></head><body><div class="wrap">
+<div class="sitebar"><a class="brandline" href="/es/"><span class="mmark">M</span><span class="brandtext"><b>Spanish with Mo</b><span>Vídeos</span></span></a><a class="back" href="/es/">Inicio &#8592;</a></div>
+<p class="kicker">Vídeos</p>
+<h1>Español en la calle</h1>
+<p class="intro">Gente real hablando, sin guion. Cada vídeo abre una página con el reproductor y debajo el guion, para ver, escuchar y leer a la vez.</p>
+<div class="grid">
+<a class="vcard" href="/es/videos/16-gustar-calle/"><img src="https://i.ytimg.com/vi/CoIL9IsJXiA/hqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="vb"><span class="vk">A1.2 · el verbo gustar</span><b>What Locals Like and Dislike About Madrid (Easy Spanish 289)</b><span class="vd">Easy Spanish · 9:23</span></span></a>
+<a class="vcard" href="/es/videos/17-describir-calle/"><img src="https://i.ytimg.com/vi/bQp-7WrU9ow/hqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="vb"><span class="vk">A1.2 · describir personas: ser, estar y tener</span><b>We Asked People to Describe Themselves in 3 Words (Easy Spanish 351)</b><span class="vd">Easy Spanish · 10:06</span></span></a>
+<a class="vcard" href="/es/videos/18-reflexivos-vlog/"><img src="https://i.ytimg.com/vi/_F-6gxFsCtg/hqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="vb"><span class="vk">A1.2 · los verbos reflexivos</span><b>Mi rutina diaria · Español A1 (Beginners)</b><span class="vd">Mili Spanish Vlogs · 3:55</span></span></a>
+<a class="vcard" href="/es/videos/19-presente-calle/"><img src="https://i.ytimg.com/vi/2WGnDrVPG8A/hqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="vb"><span class="vk">A1.2 · el presente de los verbos regulares (-er / -ir)</span><b>How Do Barcelona Locals Spend their Free Time? (Easy Spanish 375)</b><span class="vd">Easy Spanish · 10:50</span></span></a>
+<a class="vcard" href="/es/videos/20-hay-estar-vlog/"><img src="https://i.ytimg.com/vi/X0vBgA76qGY/hqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="vb"><span class="vk">A1.2 · la casa y el barrio: hay, está</span><b>vlog para aprender español: un paseo por Cádiz</b><span class="vd">Español con Guada · 10:33</span></span></a>
+<a class="vcard" href="/es/videos/21-transporte-playa/"><img src="https://i.ytimg.com/vi/tEU1bxbxpYQ/hqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="vb"><span class="vk">A1.2 · transporte y viajes</span><b>A Day at the Beach in Simple Spanish</b><span class="vd">Easy Spanish · 7:34</span></span></a>
+<a class="vcard" href="/es/videos/22-ir-a-compras/"><img src="https://i.ytimg.com/vi/XGvdnpPCceQ/hqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="vb"><span class="vk">A1.2 · lugares: ir a</span><b>vlog en español: un sábado de compras y playa en Cádiz</b><span class="vd">Español con Guada · 13:49</span></span></a>
+<a class="vcard" href="/es/videos/23-comparar-ciudades/"><img src="https://i.ytimg.com/vi/ArKVIJcAawM/hqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="vb"><span class="vk">A1.2 · demostrativos y comparativos</span><b>Which Spanish City is Better? (Easy Spanish 326)</b><span class="vd">Easy Spanish · 14:27</span></span></a>
+</div>
+<div class="foot"><span>Spanish with Mo · Mohammed Khaled Sultan</span><span>Vídeos de sus canales originales, solo incrustados.</span></div>
+</div></body></html>

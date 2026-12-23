@@ -1,9 +1,510 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · B1.1</title><style>body{margin:0;background:#F8F6EF;color:#33404F;font-family:system-ui,sans-serif}main{max-width:760px;margin:auto;padding:48px 20px}h1{color:#0E3A6E}h1 span{color:#C9A227}ul{list-style:none;padding:0;display:grid;gap:12px}a{display:block;background:#fff;border:1px solid #e3ddcf;border-left:5px solid #C9A227;border-radius:14px;padding:18px 20px;color:#0E3A6E;text-decoration:none;font-weight:700}a:hover{color:#1A5FA0}footer{margin-top:32px;color:#8A6A1F}</style></head><body><main><h1>Spanish with Mo <span>· B1.1</span></h1><ul><li><a href="es/clase/b11-s01-anecdotas/">Sesión 1 · ¡Qué me pasó!</a></li>
-<li><a href="es/clase/b11-s02-antes-y-ahora/">Sesión 2 · Antes y ahora</a></li>
-<li><a href="es/clase/b11-s03-metas-y-suenos/">Sesión 3 · Metas y sueños</a></li>
-<li><a href="es/clase/b11-s04-harias-tu/">Sesión 4 · ¿Qué harías tú?</a></li>
-<li><a href="es/clase/b11-s05-oportunidad/">Sesión 5 · Una oportunidad inesperada</a></li>
-<li><a href="es/clase/b11-s06-quiero-que/">Sesión 6 · Quiero que…</a></li>
-<li><a href="es/clase/b11-s07-te-recomiendo-que/">Sesión 7 · Te recomiendo que…</a></li>
-<li><a href="es/clase/b11-s08-evaluacion/">Sesión 8 · Mi evaluación B1.1</a></li>
-</ul><footer>© 2026 Spanish with Mo</footer></main></body></html>
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Spanish with Mo · Habla español en vivo</title>
+<meta name="description" content="Clases de español en vivo por Zoom con Mo. Niveles hasta B1, 94 sesiones publicadas. Test de nivel gratis.">
+<link rel="icon" href="/favicon-mo.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/fraunces.css">
+<style>
+:root{
+  --ink:#012547; --ink-deep:#011A31; --bg:#F8F4E9; --card:#FCFAEE; --line:#E6DFD6;
+  --gold:#A58957; --gold-soft:#F3EBD8; --gold-line:#D9C89A; --body:#38403E; --muted:#6B736E;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+a{color:var(--ink)}
+h1,h2,h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;padding:13px 22px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s,color .15s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink-deep)}
+.btn.ghost{border-color:#CFC7B2;color:var(--ink);background:transparent}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7}
+
+/* header */
+header.top{position:sticky;top:0;z-index:60;background:rgba(248,244,233,.94);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:26px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+.brand img{width:34px;height:34px;display:block}
+.brand b{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+nav.links{display:flex;gap:25px;margin-inline-start:auto}
+nav.links a{font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:none;opacity:.86;white-space:nowrap}
+nav.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.top-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.langs{display:flex;gap:4px}
+.langs button{background:none;border:1px solid transparent;border-radius:6px;font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.04em;color:var(--ink);opacity:.55;padding:4px 5px;cursor:pointer}
+.langs button[aria-pressed=true]{opacity:1;border-color:var(--gold-line);background:var(--gold-soft)}
+.panel-langs{display:none;justify-content:center;gap:6px;padding:8px 0 2px;margin-top:6px;border-top:1px solid var(--line)}
+.btn.entrar{padding:9px 18px;font-size:14px;border-radius:9px;background:var(--ink);color:#fff}
+.btn.entrar:hover{background:var(--ink-deep)}
+/* mobile menu */
+details.mob{display:none;position:relative}
+details.mob summary{list-style:none;cursor:pointer;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+details.mob summary::-webkit-details-marker{display:none}
+details.mob summary::before{content:"";width:16px;height:11px;border-top:1.6px solid currentColor;border-bottom:1.6px solid currentColor;box-shadow:0 4.5px 0 -.2px currentColor}
+details.mob .panel{position:absolute;inset-inline-end:0;top:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:210px;box-shadow:0 22px 44px -30px rgba(1,37,71,.6);display:grid;gap:2px}
+details.mob .panel a{padding:9px 12px;border-radius:8px;font-size:14.5px;text-decoration:none;color:var(--ink)}
+details.mob .panel a:hover{background:var(--gold-soft)}
+
+/* hero */
+.hero{padding:60px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:52px;align-items:center}
+.eyebrow{display:inline-block;background:var(--gold-soft);color:#7A6234;font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+h1{font-size:45px;line-height:1.08;margin:20px 0 18px;letter-spacing:-.015em}
+.lead{font-size:17.5px;line-height:1.65;color:#3C4644;max-width:50ch;margin:0 0 18px}
+.pill{display:inline-flex;align-items:center;gap:9px;background:#F4EBD7;color:#6F5A2C;font-size:13.5px;line-height:1.35;padding:8px 15px;border-radius:999px;margin:0 0 26px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+/* hero art */
+.hero-art{position:relative}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:120px 120px;gap:10px}
+.collage .t{border-radius:12px;overflow:hidden;background:#E7DFC9}
+.collage .t1{grid-row:span 2}
+.collage img{width:100%;height:100%;object-fit:cover;display:block}
+.facts{margin-block-start:-46px;margin-inline-start:26%;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:11px;box-shadow:0 24px 50px -34px rgba(1,37,71,.65)}
+.facts div{display:flex;align-items:center;gap:11px;font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.facts svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.6;flex:0 0 auto}
+
+/* sections */
+section.band{border-top:1px solid var(--line);padding:54px 0}
+.band h2{font-size:21px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 26px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 8px;background:var(--gold-soft);color:#8A6A2F;border-radius:6px;font-family:Fraunces,Georgia,serif;font-size:15px;font-weight:600;margin-bottom:14px}
+.card h3{font-size:14.5px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
+.card p{font-size:13.5px;line-height:1.55;color:#5C645F;margin:0}
+.preview{grid-column:span 1;border-radius:14px;overflow:hidden;border:1px solid var(--line);position:relative;background:#E7DFC9;min-height:190px}
+.preview img{width:100%;height:100%;object-fit:cover;display:block}
+.preview span{position:absolute;inset-inline-start:12px;bottom:12px;background:rgba(252,250,238,.94);color:var(--ink);font:600 11px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.recv{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.recv .card{display:flex;gap:14px;padding:20px 22px}
+.recv svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5;flex:0 0 auto;margin-top:2px}
+.recv h3{font-family:Inter,system-ui,sans-serif;font-size:14.5px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);margin:0 0 5px}
+.recv p{font-size:13.5px;line-height:1.55;color:#5C645F;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative}
+.steps::before{content:"";position:absolute;inset-inline:7%;top:15px;height:1px;background:var(--gold-line)}
+.step{position:relative}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;font-family:Fraunces,Georgia,serif;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;z-index:1}
+.step h3{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.step p{font-size:13.5px;line-height:1.55;color:#5C645F;margin:0}
+.note-line{margin:26px 0 0;font-size:13px;color:var(--muted)}
+
+/* form */
+.formcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 32px;max-width:760px;box-shadow:0 30px 60px -46px rgba(1,37,71,.6)}
+.formcard h3{font-size:26px;margin:0 0 6px}
+.formcard .sub{font-size:14px;color:#5C645F;margin:0 0 22px}
+.ef-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ef-f{display:flex;flex-direction:column;gap:8px;font:600 13px Inter,system-ui,sans-serif;color:var(--ink)}
+.ef-f input{height:46px;padding:0 12px;border:1px solid #CFC7B2;border-radius:9px;font:400 15.5px Inter,system-ui,sans-serif;color:var(--ink);background:#FFFDF6}
+.ef-f input:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+fieldset.ef-set{border:0;padding:0;margin:22px 0 0}
+fieldset.ef-set legend{font:600 13px Inter,system-ui,sans-serif;color:var(--ink);padding:0;margin-bottom:10px}
+fieldset.ef-set legend a{color:var(--ink)!important;text-decoration:underline;font-weight:600}
+.ef-row{display:flex;flex-wrap:wrap;gap:9px}
+.ef-chip{position:relative;display:inline-flex}
+.ef-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.ef-chip span{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;font:600 15px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer;background:transparent;transition:background .12s}
+.ef-chip input:checked+span{background:var(--gold-soft)}
+.ef-chip input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.ef-btn{margin-top:22px;width:100%;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:15px 22px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.ef-btn:hover{background:var(--ink-deep)}
+.ef-msg{margin:14px 0 0;font-size:14px;min-height:1px}
+.ef-msg.ok{color:#2C6E49}
+.ef-msg.err{color:#A23B3B}
+
+/* faq */
+details.faq{border-bottom:1px solid var(--line);padding:16px 0}
+details.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 15.5px Inter,system-ui,sans-serif;color:var(--ink)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--gold);font-weight:400}
+details.faq[open] summary::after{content:"–"}
+details.faq p{margin:11px 0 2px;font-size:14.5px;line-height:1.65;color:#4E5754;max-width:78ch}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0 40px;margin-top:8px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between}
+footer .fl{display:flex;flex-wrap:wrap;gap:22px}
+footer a{font-size:13px;color:var(--ink);text-decoration:none;opacity:.85}
+footer a:hover{opacity:1;text-decoration:underline}
+footer .cp{font-size:13px;color:var(--muted)}
+
+@media (max-width:980px){
+  nav.links{display:none}
+  details.mob{display:block}
+  .hdr-langs{display:none}
+  .panel-langs{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  h1{font-size:36px}
+  .cards{grid-template-columns:1fr 1fr}
+  .preview{min-height:170px}
+  .steps{grid-template-columns:1fr;gap:22px}
+  .steps::before{display:none}
+  .facts{margin-inline-start:0;margin-block-start:16px;width:100%}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .brand b{font-size:18px}
+  .top .wrap{gap:14px;height:66px}
+  .btn.entrar{padding:8px 14px;font-size:13.5px}
+  h1{font-size:31px}
+  .hero{padding:38px 0 40px}
+  section.band{padding:40px 0}
+  .cards,.recv{grid-template-columns:1fr}
+  .collage{grid-template-rows:104px 104px}
+  .cta-row .btn{flex:1 1 100%}
+  .formcard{padding:24px 20px}
+  .ef-grid{grid-template-columns:1fr}
+  .band h2{font-size:18px}
+  .formcard h3{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo-mo.png" alt="Spanish with Mo"><b>Spanish with Mo</b></a>
+    <nav class="links">
+      <a href="/es/clase/" data-i18n="n1">Niveles</a>
+      <a href="#como" data-i18n="n2">Cómo funciona</a>
+      <a href="/es/test-nivel.html" data-i18n="n3">Test de nivel</a>
+      <a href="/es/expresiones/" data-i18n="n4">Expresiones</a>
+      <a href="#faq" data-i18n="n5">Preguntas</a>
+    </nav>
+    <div class="top-right">
+      <div class="langs hdr-langs" role="group" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+      </div>
+      <a class="btn entrar" href="/app/" data-i18n="login">Entrar</a>
+      <details class="mob">
+        <summary aria-label="Menú"></summary>
+        <div class="panel">
+          <a href="/es/clase/" data-i18n="n1">Niveles</a>
+          <a href="#como" data-i18n="n2">Cómo funciona</a>
+          <a href="/es/test-nivel.html" data-i18n="n3">Test de nivel</a>
+          <a href="/es/expresiones/" data-i18n="n4">Expresiones</a>
+          <a href="#faq" data-i18n="n5">Preguntas</a>
+          <div class="langs panel-langs" role="group" aria-label="Idioma">
+            <button type="button" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="eb">Curso de español en vivo · Zoom</span>
+      <h1 data-i18n="h1">Habla español en vivo, con corrección en el momento</h1>
+      <p class="lead" data-i18n="lead">Para estudiantes árabes que quieren hablar, no solo estudiar. Niveles A1, A2 y B1, 94 sesiones publicadas y pizarra interactiva en cada clase.</p>
+      <span class="pill"><i></i><span data-i18n="pill">94 sesiones publicadas, paso a paso con tarjetas y audio</span></span>
+      <div class="cta-row">
+        <a class="btn primary" href="/es/test-nivel.html" data-i18n="c1">Hacer el test de nivel</a>
+        <a class="btn ghost" href="#form" data-i18n="c2">Inscríbeme</a>
+        <a class="btn ghost" href="https://wa.me/201093486391" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2.5 21.5l4.3-1.1A11 11 0 1 0 20.5 3.5Z"/><path d="M8.4 8.1c.3-.6 1.5-.5 1.7.1l.6 1.4c.1.3 0 .6-.2.8l-.5.5c.5 1 1.4 1.9 2.4 2.4l.5-.5c.2-.2.5-.3.8-.2l1.4.6c.6.2.7 1.4.1 1.7-1.4.8-3 .2-4.4-1.1-1.3-1.4-1.9-3-1.1-4.4"/></svg>
+          <span data-i18n="c3">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="collage">
+        <div class="t t1"><img src="/es/clase/a11-s01-ana-llega-a-clase/pics/sesion.jpg" alt="Clase de español en vivo por Zoom"></div>
+        <div class="t"><img src="/es/clase/a13-s01-planes-y-tiempo-libre/pics/sesion.jpg" alt="Estudiantes practicando español"></div>
+        <div class="t"><img src="/es/clase/a11-s02-karim-y-lucia/pics/sesion.jpg" alt="Dos estudiantes conversando"></div>
+      </div>
+      <div class="facts">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-6M22 19H2"/></svg><span data-i18n="f1">Niveles A1 → B1</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span data-i18n="f2">04 sesiones en vivo</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span data-i18n="f3">Zoom con Mo</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l8 16 2-6 6-2-16-8Z"/></svg><span data-i18n="f4">Pizarra digital &amp; feedback</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="wrap">
+    <h2 data-i18n="s1">Cómo es una sesión (7 pasos)</h2>
+    <div class="cards">
+      <div class="card"><span class="num">01</span><h3 data-i18n="c01t">Escucha</h3><p data-i18n="c01p">Historia corta en audio, con léxico nuevo y pronunciación.</p></div>
+      <div class="card"><span class="num">02</span><h3 data-i18n="c02t">Gramática</h3><p data-i18n="c02p">Explicación práctica con ejemplos y trucos del idioma.</p></div>
+      <div class="card"><span class="num">03</span><h3 data-i18n="c03t">Vídeo</h3><p data-i18n="c03p">Situaciones reales en vídeo con preguntas de comprensión.</p></div>
+      <div class="card"><span class="num">04</span><h3 data-i18n="c04t">Vocabulario</h3><p data-i18n="c04p">Tarjetas interactivas con imagen, audio y pronunciación.</p></div>
+      <div class="card"><span class="num">05</span><h3 data-i18n="c05t">Conversación</h3><p data-i18n="c05p">Preguntas abiertas para responder en voz alta.</p></div>
+      <div class="card"><span class="num">06</span><h3 data-i18n="c06t">Práctica</h3><p data-i18n="c06p">Ejercicios interactivos, dictados y corrección al momento.</p></div>
+      <div class="card"><span class="num">07</span><h3 data-i18n="c07t">Cierre</h3><p data-i18n="c07p">Resumen de lo aprendido y repaso rápido del tema.</p></div>
+      <div class="preview"><img src="/es/clase/a13-s03-como-es/pics/sesion.jpg" alt=""><span data-i18n="pv">Pizarra + audio</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="recibes">
+  <div class="wrap">
+    <h2 data-i18n="s2">Qué recibes al inscribirte</h2>
+    <div class="recv">
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg><div><h3 data-i18n="r1t">Tu aula digital</h3><p data-i18n="r1p">Acceso con tu cuenta a sesiones, material y tareas.</p></div></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div><h3 data-i18n="r2t">Feedback de errores</h3><p data-i18n="r2p">El panel «tus giros y fallos» con correcciones por sesión y fecha.</p></div></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M7 21l5-4 5 4"/></svg><div><h3 data-i18n="r3t">Pizarra en vivo</h3><p data-i18n="r3p">Tu pizarra digital guardada detrás de un botón.</p></div></div>
+      <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><div><h3 data-i18n="r4t">Calendario unificado</h3><p data-i18n="r4p">Fechas y horarios de clase en Zoom integrados.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cuesta">
+  <div class="wrap">
+    <h2 data-i18n="s3">Qué cuesta empezar (paso a paso)</h2>
+    <div class="steps">
+      <div class="step"><span class="dot">01</span><h3 data-i18n="st1t">Test de nivel</h3><p data-i18n="st1p">Gratis, ~15 min. Te indica tu sesión recomendada.</p></div>
+      <div class="step"><span class="dot">02</span><h3 data-i18n="st2t">Solicitud</h3><p data-i18n="st2p">Dejas tus datos en un minuto.</p></div>
+      <div class="step"><span class="dot">03</span><h3 data-i18n="st3t">Horario y grupo</h3><p data-i18n="st3p">Mo te escribe por WhatsApp o correo para acordar horarios.</p></div>
+    </div>
+    <p class="note-line" data-i18n="note">Sin pagos en esta página.</p>
+  </div>
+</section>
+
+<section class="band" id="form">
+  <div class="wrap">
+    <h2 data-i18n="s4">Quiero empezar (formulario)</h2>
+    <div class="formcard">
+      <h3 data-i18n="s4t">Quiero empezar — Reserva tu plaza</h3>
+      <p class="sub" data-i18n="s4l">Mo te contactará para confirmar tu nivel y grupo por el medio que elijas.</p>
+      <form class="ef" id="ef" novalidate autocomplete="on"><div class="ef-grid">
+<label class="ef-f">Nombre<input name="name" type="text" required minlength="2" maxlength="80" autocomplete="name"></label>
+<label class="ef-f">WhatsApp<input name="whatsapp" type="tel" required inputmode="tel" maxlength="20" placeholder="+20 ..." autocomplete="tel"></label>
+<label class="ef-f">Correo electrónico<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+<label class="ef-f">Edad<input name="age" type="number" required min="5" max="99" inputmode="numeric"></label>
+</div>
+<fieldset class="ef-set"><legend>¿Qué programa te interesa?</legend><div class="ef-row"><label class="ef-chip"><input type="radio" name="program" value="A1" required><span>A1 Principiante</span></label><label class="ef-chip"><input type="radio" name="program" value="A2" required><span>A2 Básico</span></label><label class="ef-chip"><input type="radio" name="program" value="B1" required><span>B1 Intermedio</span></label><label class="ef-chip"><input type="radio" name="program" value="Conv" required><span>Conversación</span></label></div></fieldset>
+
+<fieldset class="ef-set"><legend>¿Cómo quieres que te contactemos?</legend><div class="ef-row"><label class="ef-chip"><input type="radio" name="contact" value="WhatsApp" required><span>Mensaje por WhatsApp</span></label><label class="ef-chip"><input type="radio" name="contact" value="Correo" required><span>Correo electrónico</span></label></div></fieldset>
+<fieldset class="ef-set"><legend>¿Cuál es tu nivel de español ahora? <a href="/es/test-nivel.html" style="font-weight:700;font-size:13px;color:#0E3A6E;text-decoration:underline">No estoy seguro: hacer el test de nivel</a></legend><div class="ef-row"><label class="ef-chip"><input type="radio" name="lvl" value="cero" required><span>Empiezo desde cero</span></label><label class="ef-chip"><input type="radio" name="lvl" value="frases" required><span>Sé algunas frases</span></label><label class="ef-chip"><input type="radio" name="lvl" value="conversar" required><span>Puedo conversar</span></label><label class="ef-chip"><input type="radio" name="lvl" value="noseguro" required><span>No estoy seguro</span></label></div></fieldset>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0">
+<button class="nbtn gold ef-btn" type="submit">Enviar mi solicitud</button><p class="ef-msg" id="efm" role="status" aria-live="polite"></p></form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2 data-i18n="s5">Preguntas frecuentes (FAQ)</h2>
+    <details class="faq"><summary data-i18n="q1">¿Cómo empiezo?</summary><p data-i18n="a1">Haz el test de nivel (gratis, 15 min) y deja tus datos en el formulario. Mo te escribe por WhatsApp o correo para confirmar tu nivel y tu grupo.</p></details>
+    <details class="faq"><summary data-i18n="q2">¿Cómo son las clases en Zoom?</summary><p data-i18n="a2">Sesiones en vivo en grupos pequeños, con pizarra digital y corrección al momento. Cada sesión sigue 7 pasos: escucha, gramática, vídeo, vocabulario, conversación, práctica y cierre.</p></details>
+    <details class="faq"><summary data-i18n="q3">¿Qué niveles hay disponibles?</summary><p data-i18n="a3">Hay sesiones publicadas de A1.1 a B1.3, 94 en total. Si tu nivel es más alto, escríbenos y lo vemos contigo.</p></details>
+    <details class="faq"><summary data-i18n="q4">¿Cuánto cuesta y cómo se paga?</summary><p data-i18n="a4">En esta página no hay pagos. Primero hablamos de tu nivel y tus horarios, y Mo te dice el precio antes de que decidas. Sin compromiso.</p></details>
+    <details class="faq"><summary data-i18n="q5">¿Cómo accedo a mis sesiones?</summary><p data-i18n="a5">Con el botón «Entrar» de arriba entras a tu área de alumno, donde están tus sesiones, tu cuaderno y tu progreso.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="/es/clase/" data-i18n="fo1">Las 94 sesiones</a>
+      <a href="/es/expresiones/" data-i18n="fo2">Expresiones y vocabulario</a>
+      <a href="/es/creditos/" data-i18n="fo3">Créditos de libros</a>
+      <a href="https://wa.me/201093486391" target="_blank" rel="noopener" data-i18n="fo4">WhatsApp de Mo</a>
+    </div>
+    <span class="cp" data-i18n="copy">© Spanish with Mo · Clases de español en vivo para estudiantes árabes</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var T={
+    es:{'n1':'Niveles','n2':'Cómo funciona','n3':'Test de nivel','n4':'Expresiones','n5':'Preguntas','login':'Entrar',
+      'eb':'Curso de español en vivo · Zoom',
+      'h1':'Habla español en vivo, con corrección en el momento',
+      'lead':'Para estudiantes árabes que quieren hablar, no solo estudiar. Niveles A1, A2 y B1, 94 sesiones publicadas y pizarra interactiva en cada clase.',
+      'pill':'94 sesiones publicadas, paso a paso con tarjetas y audio',
+      'c1':'Hacer el test de nivel','c2':'Inscríbeme','c3':'WhatsApp',
+      'f1':'Niveles A1 → B1','f2':'04 sesiones en vivo','f3':'Zoom con Mo','f4':'Pizarra digital & feedback',
+      's1':'Cómo es una sesión (7 pasos)',
+      'c01t':'Escucha','c01p':'Historia corta en audio, con léxico nuevo y pronunciación.',
+      'c02t':'Gramática','c02p':'Explicación práctica con ejemplos y trucos del idioma.',
+      'c03t':'Vídeo','c03p':'Situaciones reales en vídeo con preguntas de comprensión.',
+      'c04t':'Vocabulario','c04p':'Tarjetas interactivas con imagen, audio y pronunciación.',
+      'c05t':'Conversación','c05p':'Preguntas abiertas para responder en voz alta.',
+      'c06t':'Práctica','c06p':'Ejercicios interactivos, dictados y corrección al momento.',
+      'c07t':'Cierre','c07p':'Resumen de lo aprendido y repaso rápido del tema.','pv':'Pizarra + audio',
+      's2':'Qué recibes al inscribirte',
+      'r1t':'Tu aula digital','r1p':'Acceso con tu cuenta a sesiones, material y tareas.',
+      'r2t':'Feedback de errores','r2p':'El panel «tus giros y fallos» con correcciones por sesión y fecha.',
+      'r3t':'Pizarra en vivo','r3p':'Tu pizarra digital guardada detrás de un botón.',
+      'r4t':'Calendario unificado','r4p':'Fechas y horarios de clase en Zoom integrados.',
+      's3':'Qué cuesta empezar (paso a paso)',
+      'st1t':'Test de nivel','st1p':'Gratis, ~15 min. Te indica tu sesión recomendada.',
+      'st2t':'Solicitud','st2p':'Dejas tus datos en un minuto.',
+      'st3t':'Horario y grupo','st3p':'Mo te escribe por WhatsApp o correo para acordar horarios.',
+      'note':'Sin pagos en esta página.',
+      's4':'Quiero empezar (formulario)','s4t':'Quiero empezar — Reserva tu plaza',
+      's4l':'Mo te contactará para confirmar tu nivel y grupo por el medio que elijas.',
+      's5':'Preguntas frecuentes (FAQ)',
+      'q1':'¿Cómo empiezo?','a1':'Haz el test de nivel (gratis, 15 min) y deja tus datos en el formulario. Mo te escribe por WhatsApp o correo para confirmar tu nivel y tu grupo.',
+      'q2':'¿Cómo son las clases en Zoom?','a2':'Sesiones en vivo en grupos pequeños, con pizarra digital y corrección al momento. Cada sesión sigue 7 pasos: escucha, gramática, vídeo, vocabulario, conversación, práctica y cierre.',
+      'q3':'¿Qué niveles hay disponibles?','a3':'Hay sesiones publicadas de A1.1 a B1.3, 94 en total. Si tu nivel es más alto, escríbenos y lo vemos contigo.',
+      'q4':'¿Cuánto cuesta y cómo se paga?','a4':'En esta página no hay pagos. Primero hablamos de tu nivel y tus horarios, y Mo te dice el precio antes de que decidas. Sin compromiso.',
+      'q5':'¿Cómo accedo a mis sesiones?','a5':'Con el botón «Entrar» de arriba entras a tu área de alumno, donde están tus sesiones, tu cuaderno y tu progreso.',
+      'fo1':'Las 94 sesiones','fo2':'Expresiones y vocabulario','fo3':'Créditos de libros','fo4':'WhatsApp de Mo',
+      'copy':'© Spanish with Mo · Clases de español en vivo para estudiantes árabes'},
+    en:{'n1':'Levels','n2':'How it works','n3':'Level test','n4':'Expressions','n5':'FAQ','login':'Log in',
+      'eb':'Live Spanish course · Zoom',
+      'h1':'Speak Spanish live, corrected on the spot',
+      'lead':'For Arabic-speaking students who want to talk, not only study. Levels A1, A2 and B1, 94 published sessions and an interactive board in every class.',
+      'pill':'94 sessions published, step by step with cards and audio',
+      'c1':'Take the level test','c2':'Sign me up','c3':'WhatsApp',
+      'f1':'Levels A1 → B1','f2':'04 live sessions','f3':'Zoom with Mo','f4':'Digital board & feedback',
+      's1':'What a session looks like (7 steps)',
+      'c01t':'Listening','c01p':'A short story in audio, with new words and pronunciation.',
+      'c02t':'Grammar','c02p':'A practical explanation with examples and language tricks.',
+      'c03t':'Video','c03p':'Real situations on video with comprehension questions.',
+      'c04t':'Vocabulary','c04p':'Interactive cards with image, audio and pronunciation.',
+      'c05t':'Conversation','c05p':'Open questions to answer out loud.',
+      'c06t':'Practice','c06p':'Interactive exercises, dictation and corrections on the spot.',
+      'c07t':'Wrap-up','c07p':'A summary of what you learned and a quick review.','pv':'Board + audio',
+      's2':'What you get when you enrol',
+      'r1t':'Your digital classroom','r1p':'Your account gives you sessions, material and homework.',
+      'r2t':'Error feedback','r2p':'The "your turns and slips" panel with corrections per session and date.',
+      'r3t':'Live board','r3p':'Your digital board saved behind one button.',
+      'r4t':'One calendar','r4p':'Class dates and times on Zoom, all in one place.',
+      's3':'What it costs to start (step by step)',
+      'st1t':'Level test','st1p':'Free, about 15 min. It points you to your recommended session.',
+      'st2t':'Request','st2p':'You leave your details in a minute.',
+      'st3t':'Time and group','st3p':'Mo writes to you on WhatsApp or email to agree times.',
+      'note':'No payments on this page.',
+      's4':'I want to start (form)','s4t':'I want to start — Save your place',
+      's4l':'Mo will contact you to confirm your level and group the way you prefer.',
+      's5':'Frequently asked questions',
+      'q1':'How do I start?','a1':'Take the level test (free, 15 min) and leave your details in the form. Mo writes to you on WhatsApp or email to confirm your level and group.',
+      'q2':'What are the Zoom classes like?','a2':'Live sessions in small groups, with a digital board and corrections on the spot. Every session follows 7 steps: listening, grammar, video, vocabulary, conversation, practice and wrap-up.',
+      'q3':'Which levels are available?','a3':'Published sessions run from A1.1 to B1.3, 94 in total. If your level is higher, write to us and we will look at it with you.',
+      'q4':'How much does it cost and how do I pay?','a4':'There are no payments on this page. First we talk about your level and your times, and Mo tells you the price before you decide. No commitment.',
+      'q5':'How do I get to my sessions?','a5':'The "Log in" button at the top takes you to your student area, with your sessions, your notebook and your progress.',
+      'fo1':'All 94 sessions','fo2':'Expressions and vocabulary','fo3':'Book credits','fo4':"Mo's WhatsApp",
+      'copy':'© Spanish with Mo · Live Spanish classes for Arabic-speaking students'},
+    ar:{'n1':'المستويات','n2':'إزاي الحصة بتمشي','n3':'اختبار المستوى','n4':'التعبيرات','n5':'أسئلة','login':'دخول',
+      'eb':'كورس إسباني مباشر · Zoom',
+      'h1':'اتكلم إسباني مباشر، بتصحيح في نفس اللحظة',
+      'lead':'لطلاب عايزين يتكلموا إسباني مش بس يذاكروا. مستويات A1 وA2 وB1، و94 جلسة منشورة، وسبورة تفاعلية في كل حصة.',
+      'pill':'94 جلسة منشورة، خطوة بخطوة بكروت وصوت',
+      'c1':'اعمل اختبار المستوى','c2':'سجّلني','c3':'واتساب',
+      'f1':'المستويات A1 → B1','f2':'٤ حصص مباشرة','f3':'Zoom مع محمد','f4':'سبورة رقمية وتصحيح',
+      's1':'إزاي الحصة بتمشي (٧ خطوات)',
+      'c01t':'استماع','c01p':'قصة قصيرة بالصوت، بكلمات جديدة ونطق.',
+      'c02t':'قواعد','c02p':'شرح عملي بأمثلة وحيل اللغة.',
+      'c03t':'فيديو','c03p':'مواقف حقيقية بفيديو وأسئلة فهم.',
+      'c04t':'مفردات','c04p':'كروت تفاعلية بصورة وصوت ونطق.',
+      'c05t':'محادثة','c05p':'أسئلة مفتوحة تجاوب عليها بصوت عالي.',
+      'c06t':'تدريب','c06p':'تمارين تفاعلية وإملاء وتصحيح في اللحظة.',
+      'c07t':'ختام','c07p':'ملخص اللي اتعلمته ومراجعة سريعة.','pv':'سبورة + صوت',
+      's2':'بتاخد إيه لما تسجّل',
+      'r1t':'فصلك الرقمي','r1p':'حسابك بيفتح لك الحصص والمواد والواجبات.',
+      'r2t':'تصحيح الأخطاء','r2p':'لوحة «كلماتك وأخطاؤك» بتصحيحات لكل حصة بتاريخها.',
+      'r3t':'سبورة مباشرة','r3p':'سبورتك الرقمية محفوظة ورا زرار.',
+      'r4t':'تقويم موحّد','r4p':'تواريخ ومواعيد الحصص على Zoom في مكان واحد.',
+      's3':'البداية بتتكلف إيه (خطوة بخطوة)',
+      'st1t':'اختبار المستوى','st1p':'مجاني، حوالي ١٥ دقيقة، بيقولك الجلسة المناسبة ليك.',
+      'st2t':'الطلب','st2p':'بتحط بياناتك في دقيقة.',
+      'st3t':'المواعيد والمجموعة','st3p':'محمد بيكلمك واتساب أو إيميل عشان نظبط المواعيد.',
+      'note':'مفيش دفع على الصفحة دي.',
+      's4':'عايز أبدأ (استمارة)','s4t':'عايز أبدأ — احجز مكانك',
+      's4l':'محمد هيتواصل معاك يأكد مستواك ومجموعتك بالطريقة اللي تختارها.',
+      's5':'أسئلة شائعة',
+      'q1':'إزاي أبدأ؟','a1':'اعمل اختبار المستوى (مجاني، ١٥ دقيقة) وسيب بياناتك في الاستمارة. محمد بيكلمك واتساب أو إيميل يأكد مستواك ومجموعتك.',
+      'q2':'الحصص على Zoom بتبقى إزاي؟','a2':'حصص مباشرة في مجموعات صغيرة، بسبورة رقمية وتصحيح في اللحظة. كل حصة بتمشي على ٧ خطوات: استماع، قواعد، فيديو، مفردات، محادثة، تدريب، وختام.',
+      'q3':'المستويات المتاحة إيه؟','a3':'منشور من A1.1 لحد B1.3، ٩٤ جلسة. لو مستواك أعلى من كده، اكتب لنا ونشوفه معاك.',
+      'q4':'بتتكلف كام وبتتدفع إزاي؟','a4':'مفيش دفع على الموقع. الأول بنتكلم في مستواك ومواعيدك، ومحمد بيقولك السعر قبل ما تقرر، من غير أي التزام.',
+      'q5':'أوصل لحصصي إزاي؟','a5':'من زرار «دخول» اللي فوق تدخل على صفحة الطالب، وفيها كل حصصك وكراستك وتقدمك.',
+      'fo1':'الـ٩٤ جلسة','fo2':'التعبيرات والمفردات','fo3':'حقوق الكتب','fo4':'واتساب محمد',
+      'copy':'© Spanish with Mo · حصص إسباني مباشرة لطلاب العرب'}
+  };
+  var LBL={es:{name:'Nombre',whatsapp:'WhatsApp',email:'Correo electrónico',age:'Edad',
+      q1:'¿Qué programa te interesa?',q1o:['A1 Principiante','A2 Básico','B1 Intermedio','Conversación'],
+      q2:'¿Cómo quieres que te contactemos?',q2o:['Mensaje por WhatsApp','Correo electrónico'],
+      q3:'¿Cuál es tu nivel de español ahora?',q3link:'No estoy seguro: hacer el test de nivel',
+      q3o:['Empiezo desde cero','Sé algunas frases','Puedo conversar','No estoy seguro'],submit:'Enviar mi solicitud'},
+    en:{name:'Nombre',whatsapp:'WhatsApp',email:'Correo electrónico',age:'Edad',
+      q1:'¿Qué programa te interesa?',q1o:['A1 Principiante','A2 Básico','B1 Intermedio','Conversación'],
+      q2:'¿Cómo quieres que te contactemos?',q2o:['Mensaje por WhatsApp','Correo electrónico'],
+      q3:'¿Cuál es tu nivel de español ahora?',q3link:'No estoy seguro: hacer el test de nivel',
+      q3o:['Empiezo desde cero','Sé algunas frases','Puedo conversar','No estoy seguro'],submit:'Enviar mi solicitud'},
+    ar:{name:'الاسم',whatsapp:'واتساب',email:'الإيميل',age:'السن',
+      q1:'أنهي برنامج يهمك؟',q1o:['A1 مبتدئ','A2 أساسيات','B1 متوسط','محادثة'],
+      q2:'تحب نتواصل معاك إزاي؟',q2o:['رسالة واتساب','إيميل'],
+      q3:'مستواك في الإسباني دلوقتي إيه؟',q3link:'مش متأكد: اعمل اختبار المستوى',
+      q3o:['أبدأ من الصفر','أعرف شوية جمل','أقدر أتكلم','مش متأكد'],submit:'ابعت طلبي'}
+  };
+  function apply(lang){
+    var t=T[lang]||T.es, L=LBL[lang]||LBL.es;
+    document.documentElement.lang=lang==='ar'?'ar':'es';
+    document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+    [].forEach.call(document.querySelectorAll('[data-i18n]'),function(el){
+      var k=el.getAttribute('data-i18n'); if(t[k]!=null)el.textContent=t[k];
+    });
+    var f=document.getElementById('ef');
+    if(f){
+      var labs=f.querySelectorAll('.ef-f');
+      if(labs[0])labs[0].firstChild.nodeValue=L.name;
+      if(labs[1])labs[1].firstChild.nodeValue=L.whatsapp;
+      if(labs[2])labs[2].firstChild.nodeValue=L.email;
+      if(labs[3])labs[3].firstChild.nodeValue=L.age;
+      var legs=f.querySelectorAll('fieldset.ef-set');
+      if(legs[0]){legs[0].querySelector('legend').firstChild.nodeValue=L.q1;
+        [].forEach.call(legs[0].querySelectorAll('.ef-chip span'),function(s,i){if(L.q1o[i])s.textContent=L.q1o[i]});}
+      if(legs[1]){legs[1].querySelector('legend').firstChild.nodeValue=L.q2;
+        [].forEach.call(legs[1].querySelectorAll('.ef-chip span'),function(s,i){if(L.q2o[i])s.textContent=L.q2o[i]});}
+      if(legs[2]){var lg=legs[2].querySelector('legend'), a=lg.querySelector('a');
+        if(lg.firstChild)lg.firstChild.nodeValue=L.q3+' ';
+        if(a)a.textContent=L.q3link;
+        [].forEach.call(legs[2].querySelectorAll('.ef-chip span'),function(s,i){if(L.q3o[i])s.textContent=L.q3o[i]});}
+      var b=f.querySelector('button[type=submit]'); if(b)b.textContent=L.submit;
+    }
+    [].forEach.call(document.querySelectorAll('.langs button'),function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-lang')===lang))});
+    try{localStorage.setItem('swm_lang',lang)}catch(e){}
+  }
+  [].forEach.call(document.querySelectorAll('.langs button'),function(b){
+    b.addEventListener('click',function(){apply(b.getAttribute('data-lang'))});
+  });
+  var start='es'; try{start=localStorage.getItem('swm_lang')||'es'}catch(e){}
+  apply(start);
+})();
+</script>
+<script>(function(){var f=document.getElementById("ef");if(!f)return;
+var K="AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8",P="spanish-with-mo",m=document.getElementById("efm"),b=f.querySelector("button[type=submit]");
+function say(t,c){m.textContent=t;m.className="ef-msg "+(c||"");try{m.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}}
+function mark(el,bad){if(!el)return;if(bad){el.setAttribute("aria-invalid","true")}else{el.removeAttribute("aria-invalid")}}
+try{if(localStorage.getItem("swm_enr")){say("Ya enviamos tu solicitud antes. Si necesitas corregir algo, puedes enviarla otra vez.","ok")}}catch(e){}
+f.addEventListener("submit",function(e){e.preventDefault();
+if(f.elements.website&&f.elements.website.value)return;
+var d=new FormData(f),name=String(d.get("name")||"").trim(),w=String(d.get("whatsapp")||"").replace(/[^\d+]/g,""),em=String(d.get("email")||"").trim().toLowerCase(),age=parseInt(d.get("age"),10);
+var okName=name.length>=2,okWa=(w.replace(/\D/g,"").length>=7&&w.length<=20),okEm=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em),okAge=(age>=5&&age<=99),bad=[];
+mark(f.elements.name,!okName);if(!okName)bad.push("el nombre");
+mark(f.elements.whatsapp,!okWa);if(!okWa)bad.push("el WhatsApp con código de país");
+mark(f.elements.email,!okEm);if(!okEm)bad.push("el correo electrónico");
+mark(f.elements.age,!okAge);if(!okAge)bad.push("la edad (5 a 99)");
+if(!d.get("program"))bad.push("el programa que te interesa");
+if(!d.get("lvl"))bad.push("tu nivel de español actual");
+if(!d.get("contact"))bad.push("cómo quieres que te contactemos");
+if(bad.length){say("Revisa estos datos: "+bad.join(", ")+".","err");var fi=f.querySelector('[aria-invalid="true"]');if(fi){try{fi.focus({preventScroll:true});fi.scrollIntoView({block:"center",behavior:"smooth"})}catch(e2){}}return}
+b.disabled=true;say("Enviando...");
+var plan=d.get("program")+" · "+d.get("contact"),viaMail=d.get("contact")==="Correo";
+fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+K,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({returnSecureToken:true})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
+var doc={fields:{name:{stringValue:name.slice(0,80)},email:{stringValue:em.slice(0,120)},whatsapp:{stringValue:w},age:{integerValue:String(age)},level:{stringValue:String(d.get("lvl"))},score:{nullValue:null},plan:{stringValue:plan.slice(0,20)},status:{stringValue:"pending"},createdAt:{timestampValue:new Date().toISOString()}}};
+return fetch("https://firestore.googleapis.com/v1/projects/"+P+"/databases/(default)/documents/signup_requests?documentId="+a.localId,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+a.idToken},body:JSON.stringify(doc)})}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem("swm_enr","1")}catch(e){}
+try{fetch("https://formsubmit.co/ajax/spanishwithmo.egy@gmail.com",{method:"POST",headers:{"content-type":"application/json",accept:"application/json"},body:JSON.stringify({_subject:"Nueva solicitud en Spanish with Mo · طلب جديد",_captcha:"false",_template:"basic",message:"Hay una nueva solicitud ("+plan+"). Ábrela en la lista de pendientes: https://spanishwithmo.surge.sh/app/#/teacher/pending · في طلب تسجيل جديد، افتح قائمة الطلبات المعلقة."})}).catch(function(){})}catch(e){}
+f.reset();["name","whatsapp","email","age"].forEach(function(k){if(f.elements[k])f.elements[k].removeAttribute("aria-invalid")});
+say("¡Listo! Recibimos tu solicitud. Mo te escribe por "+(viaMail?"correo":"WhatsApp")+".","ok")}).catch(function(){say("No se pudo enviar. Inténtalo otra vez, o escríbenos por WhatsApp: wa.me/201093486391","err")}).then(function(){b.disabled=false})})})();</script>
+</body>
+</html>
