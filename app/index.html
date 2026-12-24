@@ -301,4 +301,4 @@ b.textContent=a.classList.contains('swm-collapsed')?'›':'‹';
 b.onclick=function(){var c=a.classList.toggle('swm-collapsed');b.textContent=c?'›':'‹';try{localStorage.setItem('swm_sidebar_collapsed',c?'1':'0')}catch(e){}};
 host.insertBefore(b,host.firstChild)}
 new MutationObserver(mount).observe(document.documentElement,{childList:true,subtree:true});mount()})();
-</script></body></html>
+</script><script>(function(){function add(){if(location.hash.indexOf("#/dashboard")!==0)return;if(document.getElementById("swm-bi-link"))return;var a=document.createElement("a");a.id="swm-bi-link";a.href="/app/bi/";a.textContent="Power BI ↗";a.style.cssText="position:fixed;bottom:18px;inset-inline-end:18px;z-index:9999;background:#0F2744;color:#fff;padding:10px 16px;border-radius:999px;font:700 13px system-ui;text-decoration:none;box-shadow:0 4px 16px #0003";document.body.appendChild(a)}addEventListener("hashchange",add);setInterval(add,1500);add()})();</script></body></html>
