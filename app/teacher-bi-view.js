@@ -12,7 +12,7 @@ function openModal(t,h){$("modalTitle").textContent=t;$("modalBody").innerHTML=h
 function closeModal(){$("modal").classList.remove("open")}
 let students=[],subs=[],att=[],abs=[],studentCol="students";
 let selGroup=localStorage.getItem("swm_alumnos_group")||"";let extraGroups=[];try{extraGroups=JSON.parse(localStorage.getItem("swm_alumnos_extra_groups")||"[]")}catch(e){}
-const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/herramientas/"]];
+const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===2?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
 $("waBtn").href="https://wa.me/201093486391?text="+encodeURIComponent("Hola grupo B1.1, ");
 async function load(){
@@ -78,7 +78,7 @@ function render(){
  $("kpis").innerHTML=`
  <div class="swm-kpi-card kpi"><div class="t"><span>◉ Clase en vivo · ${esc(gLabel)}</span><button class="btn sm" data-act="zoom">Conectar Zoom</button></div><div class="v">${esc(gLabel)}</div><div class="s ok-t">● En directo</div></div>
  <div class="swm-kpi-card kpi"><div class="t"><span>Asistencia ${esc(gLabel)}</span><button class="btn sm" id="kAtt">Pasar lista</button></div><div class="v">${pres} / ${scoped.length} Presentes</div><div class="s ${attPct>=75?"ok-t":"warn-t"}">${attPct}% asistencia (registro real de hoy)</div></div>
- <div class="swm-kpi-card kpi"><div class="t"><span>Entregas ${esc(gLabel)}</span><a class="btn sm" href="/app/#/tasks">Revisar todo</a></div><div class="v">${allSubs.length} Entregados | ${pending} Pendiente${pending===1?"":"s"}</div><div class="s">de revisar por el profesor</div></div>
+ <div class="swm-kpi-card kpi"><div class="t"><span>Entregas ${esc(gLabel)}</span><a class="btn sm" href="/app/tareas/">Revisar todo</a></div><div class="v">${allSubs.length} Entregados | ${pending} Pendiente${pending===1?"":"s"}</div><div class="s">de revisar por el profesor</div></div>
  <div class="swm-kpi-card kpi"><div class="t"><span>Nota Media ${esc(gLabel)}</span><a class="btn sm" href="/app/bi/">Ver informe BI</a></div><div class="v">${avg===null?"—":avg.toFixed(1)+" / 10"}</div><div class="s">${scores.length?scores.length+" envío(s) con nota":"sin notas todavía"}</div></div>`;
  $("kAtt").onclick=()=>$("attAll").click();
  $("swm-students-grid").innerHTML=rows.length?rows.map(s=>{
@@ -102,7 +102,7 @@ function render(){
     <button class="btn sm act" data-a="absence">✕ Registrar Ausencia</button>
    </div>
    <div class="stats"><span>Asistencia: <b>${attTxt}</b></span><span>Nota media: <b>${myAvg}</b></span><span>Última entrega: <b>${ago(lastT)}</b></span></div>
-   <div class="task"><span><b>Tarea:</b> ${esc(taskName)} <span class="sub">(${taskState})</span></span><a class="btn sm" href="/app/#/tasks">${last?"Corregir Tarea":"Reclamar Tarea"}</a></div>
+   <div class="task"><span><b>Tarea:</b> ${esc(taskName)} <span class="sub">(${taskState})</span></span><a class="btn sm" href="/app/tareas/">${last?"Corregir Tarea":"Reclamar Tarea"}</a></div>
    <div class="ctl"><label class="sub">Grupo: <select class="grp"><option value="">Sin grupo</option>${allGroups.map(g=>`<option value="${esc(g)}" ${g===groupKey(s)?"selected":""}>Grupo ${esc(g)}</option>`).join("")}</select></label><label class="sub">Nivel: <select class="lvl">${["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"].map(l=>`<option ${l===levelOf(s)?"selected":""}>${l}</option>`).join("")}</select></label>
     <button class="btn sm act" data-a="mic">🎙 Permitir micrófono</button>
     <button class="btn sm act" data-a="turn">✋ Dar turno</button>
@@ -149,7 +149,7 @@ $("taskGroup").onclick=()=>{
  openModal("Enviar Tarea Grupal",`<textarea id="taskTxt" placeholder="Tarea para todo el grupo…"></textarea><div class="row"><button class="btn navy" id="taskSend">Enviar a ${scopedNow().length} estudiante(s) del grupo</button></div>`);
  $("taskSend").onclick=async()=>{const txt=$("taskTxt").value.trim();if(!txt){toast("Escribe la tarea primero.");return}let ok=0,fail=0;for(const s of scopedNow()){try{await signal(s,"tarea_grupal",txt);ok++}catch(e){fail++}}closeModal();toast("Tarea enviada: "+ok+" · Falló: "+fail)};
 };
-$("bellBtn").onclick=()=>{const pend=students.flatMap(s=>subsOf(s).filter(x=>!(x.reviewed||x.feedback)).map(x=>nameOf(s)));openModal("Avisos",pend.length?`<p>${pend.length} envío(s) pendiente(s) de corregir.</p><div class="row"><a class="btn navy" href="/app/#/tasks">Revisar envíos</a></div>`:"<p>Sin avisos: no hay envíos pendientes.</p>")};
+$("bellBtn").onclick=()=>{const pend=students.flatMap(s=>subsOf(s).filter(x=>!(x.reviewed||x.feedback)).map(x=>nameOf(s)));openModal("Avisos",pend.length?`<p>${pend.length} envío(s) pendiente(s) de corregir.</p><div class="row"><a class="btn navy" href="/app/tareas/">Revisar envíos</a></div>`:"<p>Sin avisos: no hay envíos pendientes.</p>")};
 $("startClassBtn").onclick=async()=>{try{await addDoc(collection(db,"ent_Signal"),{type:"iniciar_clase",group:activeGroup,created_at:serverTimestamp()});toast("Clase iniciada: aviso enviado al grupo")}catch(e){toast("No se pudo enviar el aviso (reglas Firestore)")} $("zoomBtn").click()};
 $("zoomBtn").onclick=async()=>{let st={};try{const r=await fetch("/assets/class-settings.json",{cache:"no-store"});if(r.ok)st=await r.json()}catch(e){}
  const u1=String(st.zoom_url1||st.zoom_url||"").trim(),u2=String(st.zoom_url2||"").trim();

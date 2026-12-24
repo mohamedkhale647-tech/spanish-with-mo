@@ -1,0 +1,153 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Acceso y Zoom</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-acceso"><style>
+.card{background:#fff;border:1px solid #E5DFD3;border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.card h2{margin:0 0 4px;font-size:16px;color:#0F2744}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.frow label{font-size:12px;font-weight:700;color:#475569}
+input,select{border:1px solid #E5DFD3;border-radius:8px;padding:9px;font-size:13px;font-weight:700;color:#0F2744;background:#fff;min-width:0}
+input[type=url],input[type=email]{flex:1 1 220px}
+.rowline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:11px 0;border-bottom:1px solid #F1EDE4;font-size:13px;color:#0F2744}
+.rowline:last-child{border-bottom:0}.rowline small{display:block;color:#64748b;font-size:11px;margin-top:2px}
+.badge{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:800}
+.on{background:#dcfce7;color:#166534}.off{background:#fee2e2;color:#991b1b}
+.ava2{width:38px;height:38px;border-radius:50%;background:#0F2744;color:#C99A2E;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"></head><body>
+<div class="shell" id="shell"><aside class="side"><div class="side-top">
+<div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
+<nav class="nav" id="nav"></nav></div>
+<div class="foot"><span class="foot-t">Spanish with Mo · BI Suite v2.5</span><button class="icon-btn" id="collapse" aria-label="Abrir o cerrar menú">⇄</button></div></aside>
+<div class="main"><header class="top">
+<button class="icon-btn" id="burger" aria-label="Menú">☰</button>
+<div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiante, correo, grupo..."></div>
+<a class="btn" href="/app/calendario/">📅 Sesión de hoy</a><a class="btn" href="/app/bi/">🔔 Avisos</a>
+<a class="btn navy" href="/app/herramientas/">▶ Iniciar clase</a>
+<div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+</header>
+<main class="content"><section style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;overflow-x:clip">
+<div class="crumb">Panel del Profesor › Acceso y Zoom</div>
+<div class="head"><div><h1>Acceso de estudiantes 🔑</h1><p class="sub">Da acceso, cambia grupo y nivel, suspende o reactiva, y modifica los enlaces de Zoom. Todo real, sin datos de ejemplo.</p></div>
+<div class="row" style="flex:0 1 auto"><a class="btn" href="/app/alumnos/">Gestión de Alumnos</a><a class="btn navy" href="/app/bi/">Panel BI</a></div></div>
+<div class="msg" id="msg">Cargando acceso real…</div>
+<section class="kpis" id="kpis"></section>
+<div class="grid">
+<section class="card"><h2>➕ Dar acceso a un estudiante</h2><p class="sub">Se guarda en la lista de acceso. El estudiante entra con su correo en la página de inicio de sesión.</p>
+<div class="frow"><label>Nombre <input id="nName" placeholder="Nombre del estudiante"></label>
+<label>Correo <input id="nEmail" type="email" placeholder="correo@ejemplo.com"></label></div>
+<div class="frow"><label>WhatsApp <input id="nPhone" placeholder="2010..."></label>
+<label>Grupo <select id="nGroup"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+<label>Nivel <select id="nLevel"><option>B1.1</option><option>A1.1</option><option>A1.2</option><option>A1.3</option><option>A2.1</option><option>A2.2</option><option>A2.3</option><option>B1.2</option><option>B1.3</option><option>B2.1</option><option>B2.2</option><option>B2.3</option></select></label></div>
+<div class="frow"><button class="btn gold" id="addBtn">✓ Dar acceso</button><span class="sub" id="addSt"></span></div>
+<div class="focus">Invitación lista para enviar: después de dar acceso, usa «Invitar» en su tarjeta (WhatsApp o copiar mensaje).</div>
+</section>
+<section class="card"><h2>🎥 Enlaces de Zoom</h2><p class="sub">Parte 1 y Parte 2. Al guardar, los estudiantes y el calendario usan estos enlaces.</p>
+<div class="frow"><label>Enlace 1</label><input type="url" id="z1" placeholder="https://zoom.us/j/..."></div>
+<div class="frow"><label>Enlace 2</label><input type="url" id="z2" placeholder="https://zoom.us/j/... (Parte 2)"></div>
+<div class="frow"><button class="btn navy" id="saveZoom">Guardar enlaces</button>
+<button class="btn" id="testZoom">Probar Enlace 1 ↗</button><span class="sub" id="zoomSt"></span></div>
+<div class="focus" id="zoomNow">Cargando enlaces actuales…</div>
+</section>
+</div>
+<section class="card"><h2>👥 Estudiantes con acceso</h2><p class="sub">Activa o suspende, cambia grupo/nivel al instante, invita por WhatsApp o borra el acceso.</p>
+<div class="frow"><label>Grupo <select id="fGroup"><option value="">Todos</option></select></label>
+<label>Estado <select id="fState"><option value="">Todos</option><option value="on">Con acceso</option><option value="off">Suspendidos</option></select></label>
+<span class="sub" id="countSt"></span></div>
+<div id="list" style="margin-top:8px"></div></section>
+<p class="foot-note" id="footNote"></p>
+</section></main></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,getDocs,doc,updateDoc,addDoc,getDoc,setDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{esc as _esc,clean,nameOf,emailOf,levelOf,groupKey,isTest}from"../teacher-bi-state.js";
+const esc=v=>_esc(clean(v));
+const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"]];
+$("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===7?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
+$("collapse").onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
+let students=[],settings={};
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),3200)};
+const activeOf=s=>!(s.active===false||s.access===false||s.suspended===true||String(s.status||"").toLowerCase()==="suspendido");
+const phoneOf=s=>String(s.phone||s.whatsapp||s.telefono||"").replace(/[^0-9]/g,"");
+async function grab(col){try{const snap=await getDocs(collection(db,col));return snap.docs.map(d=>({id:d.id,_col:col,...d.data()}))}catch(e){return[]}}
+async function load(){
+ const [a,b]=await Promise.all([grab("students"),grab("allowed_students")]);
+ const byEmail=new Map();
+ [...b,...a].forEach(s=>{const k=(emailOf(s)||s.id||"").toLowerCase();if(k)byEmail.set(k,{...(byEmail.get(k)||{}),...s})});
+ students=[...byEmail.values()].filter(s=>!isTest(s));
+ try{const d=await getDoc(doc(db,"class_settings","main"));if(d.exists())settings=d.data()}catch(e){}
+ if(!settings.zoom_url1){try{settings={...settings,...JSON.parse(localStorage.getItem("swm_class_settings")||"{}")}}catch(e){}}
+ $("z1").value=settings.zoom_url1||settings.zoom_url||"";$("z2").value=settings.zoom_url2||"";
+ $("zoomNow").textContent=settings.zoom_url1?"Enlace 1 activo para la clase. Parte 2: "+(settings.zoom_url2?"lista.":"pendiente de añadir."):"Todavía no hay enlace de Zoom guardado.";
+ const groups=[...new Set(["A","B","C","D",...students.map(groupKey).filter(Boolean)])];
+ $("fGroup").innerHTML='<option value="">Todos</option>'+groups.map(g=>`<option value="${esc(g)}">Grupo ${esc(g)}</option>`).join("");
+ render();
+ $("msg").textContent="Acceso real cargado · "+students.length+" estudiante(s) · hora de El Cairo "+new Date().toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
+ $("footNote").textContent="Si Firestore rechaza un cambio, la página lo dice: hacen falta reglas que permitan al profesor escribir en students / allowed_students / class_settings.";
+}
+function render(){
+ const q=$("q").value.trim().toLowerCase(),fg=$("fGroup").value,fs=$("fState").value;
+ const on=students.filter(activeOf).length;
+ $("kpis").innerHTML=[["Estudiantes",students.length,"en la lista de acceso"],["Con acceso",on,"pueden entrar"],["Suspendidos",students.length-on,"sin acceso ahora"],["Zoom",settings.zoom_url1?"Listo":"Pendiente",settings.zoom_url2?"Parte 1 y 2":"solo Parte 1 o ninguno"]].map(k=>`<div class="swm-kpi-card kpi"><div class="t"><span>${k[0]}</span></div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("");
+ const rows=students.filter(s=>(!fg||groupKey(s)===fg)&&(!fs||(fs==="on")===activeOf(s))&&(!q||(nameOf(s)+" "+emailOf(s)+" "+groupKey(s)).toLowerCase().includes(q)));
+ $("countSt").textContent=rows.length+" de "+students.length+" mostrado(s)";
+ $("list").innerHTML=rows.length?rows.map(s=>{
+  const i=students.indexOf(s),act=activeOf(s),ini=(nameOf(s)||"?").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+  return `<div class="rowline"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="ava2">${esc(ini)}</div><div><b>${esc(nameOf(s)||"Sin nombre")}</b> <span class="badge ${act?"on":"off"}">${act?"Con acceso":"Suspendido"}</span><small>${esc(emailOf(s)||"sin correo")} · Grupo ${esc(groupKey(s)||"—")} · ${esc(levelOf(s)||"B1.1")}${phoneOf(s)?" · WhatsApp "+esc(phoneOf(s)):""}</small></div></div>
+  <div class="frow" style="margin:0"><label>Grupo <select data-g="${i}">${["A","B","C","D"].map(g=>`<option ${groupKey(s)===g?"selected":""}>${g}</option>`).join("")}</select></label>
+  <label>Nivel <select data-l="${i}">${["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"].map(g=>`<option ${levelOf(s)===g?"selected":""}>${g}</option>`).join("")}</select></label>
+  <button class="btn sm" data-invite="${i}">💬 Invitar</button>
+  <button class="btn sm ${act?"":"gold"}" data-toggle="${i}">${act?"Suspender":"Reactivar"}</button>
+  <button class="btn sm" data-del="${i}">Borrar</button></div></div>`}).join("")
+  :'<p class="sub">Ningún estudiante con ese filtro. Da acceso arriba con nombre y correo.</p>';
+ document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggle(students[+b.dataset.toggle]));
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>del(students[+b.dataset.del]));
+ document.querySelectorAll("[data-invite]").forEach(b=>b.onclick=()=>invite(students[+b.dataset.invite]));
+ document.querySelectorAll("[data-g]").forEach(sel=>sel.onchange=()=>patch(students[+sel.dataset.g],{group:sel.value,grupo:sel.value},"Grupo cambiado a "+sel.value));
+ document.querySelectorAll("[data-l]").forEach(sel=>sel.onchange=()=>patch(students[+sel.dataset.l],{level:sel.value,nivel:sel.value},"Nivel cambiado a "+sel.value));
+}
+async function writeBoth(s,data){
+ let ok=0,fail=0;
+ for(const col of["students","allowed_students"]){
+  try{await setDoc(doc(db,col,s.id||emailOf(s)),data,{merge:true});ok++}catch(e){fail++}
+ }
+ return{ok,fail};
+}
+async function patch(s,data,msg){
+ const r=await writeBoth(s,data);
+ if(r.ok){Object.assign(s,data);render();toast("✓ "+msg)}else toast("No se pudo guardar (reglas de Firestore)");
+}
+async function toggle(s){
+ const next=!activeOf(s);
+ await patch(s,{active:next,access:next,suspended:!next,status:next?"activo":"suspendido"},next?"Acceso reactivado para "+nameOf(s):"Acceso suspendido para "+nameOf(s));
+}
+async function del(s){
+ if(!confirm("¿Borrar el acceso de "+(nameOf(s)||emailOf(s))+"?"))return;
+ let ok=0;for(const col of["students","allowed_students"]){try{await deleteDoc(doc(db,col,s.id));ok++}catch(e){}}
+ if(ok){students=students.filter(x=>x!==s);render();toast("✓ Acceso borrado")}else toast("No se pudo borrar (reglas de Firestore)");
+}
+function invite(s){
+ const msg="Hola "+(nameOf(s)||"")+" 👋 Ya tienes acceso a Spanish with Mo. Entra aquí con tu correo "+emailOf(s)+": "+location.origin+"/app/#/login — Grupo "+(groupKey(s)||"A")+" · "+(levelOf(s)||"B1.1")+". ¡Nos vemos en clase!";
+ const ph=phoneOf(s);
+ if(ph)window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(msg),"_blank");
+ else{navigator.clipboard&&navigator.clipboard.writeText(msg);toast("Sin WhatsApp registrado: mensaje copiado para pegarlo")}
+}
+$("addBtn").onclick=async()=>{
+ const name=$("nName").value.trim(),email=$("nEmail").value.trim().toLowerCase();
+ if(!name||!email||!email.includes("@")){$("addSt").textContent="Escribe nombre y un correo válido.";return}
+ const data={name,nombre:name,email,correo:email,phone:$("nPhone").value.trim(),whatsapp:$("nPhone").value.trim(),group:$("nGroup").value,grupo:$("nGroup").value,level:$("nLevel").value,nivel:$("nLevel").value,active:true,access:true,suspended:false,status:"activo",created_at:new Date().toISOString()};
+ const r=await writeBoth({id:email},data);
+ if(r.ok){$("addSt").textContent="✓ Acceso dado a "+name+" ("+email+")";toast("✓ Acceso dado a "+name);$("nName").value="";$("nEmail").value="";$("nPhone").value="";load()}
+ else $("addSt").textContent="No se pudo guardar (reglas de Firestore). Revisa docs/SEGURIDAD-FIRESTORE.md";
+};
+$("saveZoom").onclick=async()=>{
+ settings={zoom_url1:$("z1").value.trim(),zoom_url2:$("z2").value.trim()};
+ localStorage.setItem("swm_class_settings",JSON.stringify(settings));
+ try{await setDoc(doc(db,"class_settings","main"),{...settings,updated_at:new Date().toISOString()},{merge:true});
+  $("zoomSt").textContent="✓ Guardado para todos";toast("Enlaces de Zoom guardados");render()}
+ catch(e){$("zoomSt").textContent="Guardado en este navegador; Firestore lo rechazó (reglas).";toast("Zoom guardado solo en este navegador")}
+};
+$("testZoom").onclick=()=>{const u=$("z1").value.trim();if(u)window.open(u,"_blank");else toast("Primero escribe el Enlace 1")};
+$("q").oninput=render;$("fGroup").onchange=render;$("fState").onchange=render;
+onAuthStateChanged(auth,u=>{if(!u){$("msg").innerHTML='Inicia sesión como profesor para gestionar el acceso. <a href="/app/#/login">Ir a iniciar sesión</a>';return}load()});
+</script></body></html>
