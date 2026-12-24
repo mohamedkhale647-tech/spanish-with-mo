@@ -22,3 +22,10 @@ match /visitas_pagina/{doc} {
 Sin esta regla, Firestore rechaza las visitas y el KPI seguirá en 0.
 El KPI «Visitantes de la página» cuenta visitantes únicos (es_prueba=0, 7 días)
 y «Tasa de conversión» = registros / visitantes.
+
+## Quién entró (sin IP)
+El panel BI muestra las últimas 30 visitas: visitante (ID corto), página,
+origen, fecha de El Cairo y si se registró. El visitante es anónimo hasta
+que entra con su cuenta: al iniciar sesión se guarda su `visitante_id` en
+`login_logs`, y solo entonces la visita se enlaza con su nombre/correo en
+el panel. Sin registro no se puede saber quién es (sin IP ni huella).
