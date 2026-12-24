@@ -327,4 +327,4 @@ var teacher=side&&(side.innerText.indexOf('Dashboard BI')>=0||side.innerText.ind
 document.documentElement.classList.toggle('swm-bi-uni',!!(on&&teacher))}
 addEventListener('hashchange',function(){setTimeout(upd,50);setTimeout(upd,400)});
 new MutationObserver(upd).observe(document.documentElement,{childList:true,subtree:true});upd()})();
-</script></body></html>
+</script><script>/* swm rendimiento profesor */(function(){function fix(){var side=document.querySelector('[data-testid="left-sidebar"]');if(!side)return;var teacher=side.textContent.indexOf('Dashboard BI')>=0||side.textContent.indexOf('Gestión de Alumnos')>=0;if(!teacher)return;side.querySelectorAll('a').forEach(function(a){if(a.textContent.indexOf('Rendimiento')>=0&&a.getAttribute('href')!=='/app/rendimiento/')a.setAttribute('href','/app/rendimiento/')})}new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});fix()})();</script></body></html>
