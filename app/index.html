@@ -303,13 +303,15 @@ function build(){
     }else{
       var box2=el('div','swm-ov-box');
       box2.appendChild(el('h2','','Esta sesión todavía no está publicada'));
-      box2.appendChild(el('p','','Ya puedes abrir la sesión 01 y la sesión 04 de B1.1. Las demás se publican en cuanto estén verificadas.'));
-      box2.appendChild(el('p','','<a href="/es/clase/b11-s01-anecdotas/">Abrir sesión 01</a> &middot; <a href="/es/clase/b11-s04-harias-tu/">Abrir sesión 04</a>'));
+      box2.appendChild(el('p','','Esta sesión todavía no está disponible en el catálogo publicado. Vuelve al nivel para elegir otra sesión.'));
+      box2.appendChild(el('p','','<a href="/app/#/sessions">Volver a sesiones</a>'));
       root.appendChild(box2);
     }
   }
-  var css=el('style','','.swm-ov{position:fixed;inset:0;z-index:2147483000;background:#F8F6EF;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif}'
-   +'.swm-ov-bar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#0E3A6E;color:#F8F6EF}''.swm-ov-logo{height:34px;width:auto;object-fit:contain;background:#F8F6EF;border-radius:8px;padding:2px 6px}''.swm-ov-brand{font:800 15px Inter,system-ui,sans-serif;color:#F8F6EF;white-space:nowrap}'
+   var css=el('style','','.swm-ov{position:fixed;inset:0;z-index:2147483000;background:#F8F6EF;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif}'
+    +'.swm-ov-bar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#0E3A6E;color:#F8F6EF}'
+    +'.swm-ov-logo{height:34px;width:auto;object-fit:contain;background:#F8F6EF;border-radius:8px;padding:2px 6px}'
+    +'.swm-ov-brand{font:800 15px Inter,system-ui,sans-serif;color:#F8F6EF;white-space:nowrap}'
    +'.swm-ov-back{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:10px;padding:7px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}'
    +'.swm-ov-back:hover{background:rgba(255,255,255,.12)}'
    +'.swm-ov-ttl{font:700 15px Inter,system-ui,sans-serif;color:#C9A227}'

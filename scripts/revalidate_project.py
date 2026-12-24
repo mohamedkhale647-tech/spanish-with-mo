@@ -102,9 +102,37 @@ def check_git() -> None:
     print("BRANCH:", run("git", "branch", "--show-current") or "unknown")
 
 
+def check_javascript() -> None:
+    """Parse inline scripts and standalone JS when Node is available."""
+    if subprocess.call(["bash", "-lc", "command -v node >/dev/null 2>&1"], cwd=ROOT) != 0:
+        warn("Node.js is unavailable; JavaScript syntax was not checked")
+        return
+    checked = 0
+    for page in sorted(ROOT.rglob("*.html")):
+        text = page.read_text(encoding="utf-8", errors="replace")
+        for index, code in enumerate(re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", text, re.I | re.S), 1):
+            if not code.strip():
+                continue
+            checked += 1
+            temp = Path("/tmp") / f"swm-revalidate-{checked}.js"
+            temp.write_text(code, encoding="utf-8")
+            result = subprocess.run(["node", "--check", str(temp)], text=True, capture_output=True)
+            if result.returncode:
+                error(f"JavaScript syntax error: {page.relative_to(ROOT)} script {index}: {result.stderr.strip()}")
+    for script in sorted(ROOT.rglob("*.js")):
+        if "node_modules" in script.parts:
+            continue
+        checked += 1
+        result = subprocess.run(["node", "--check", str(script)], text=True, capture_output=True)
+        if result.returncode:
+            error(f"JavaScript syntax error: {script.relative_to(ROOT)}: {result.stderr.strip()}")
+    print(f"JAVASCRIPT CHECKED: {checked}")
+
+
 def main() -> int:
     check_required_files()
     check_html()
+    check_javascript()
     check_git()
     print("\nREVALIDATION RESULTS")
     for item in ERRORS:
