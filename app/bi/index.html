@@ -1,0 +1,125 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Power BI</title><link rel="icon" href="/favicon.svg"><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FAF8F3;color:#142233}
+.shell{display:flex;min-height:100vh}.side{width:245px;background:#0F2744;color:#fff;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;transition:width .2s}
+.shell.closed .side{width:72px}.shell.closed .lbl,.shell.closed .brand-t,.shell.closed .foot-t{display:none}
+.side-top{padding:18px 14px}.brand{display:flex;gap:10px;align-items:center;margin-bottom:18px}.brand img{width:38px;height:38px;object-fit:contain;border-radius:10px;background:#fff}
+.nav{display:flex;flex-direction:column;gap:4px}.nav a{display:flex;gap:10px;padding:10px 12px;border-radius:9px;color:#dce6f2;text-decoration:none;font-size:13px;font-weight:500}
+.nav a.on,.nav a:hover{background:#16365d;color:#fff}.nav a.on{border-inline-start:3px solid #C99A2E}
+.foot{padding:12px 14px;border-top:1px solid #ffffff22;font-size:11px;color:#cbd5e1;display:flex;justify-content:space-between;align-items:center}
+.main{flex:1;min-width:0}.top{background:#fff;border-bottom:1px solid #E5DFD3;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.icon-btn{border:1px solid #E5DFD3;background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer;font-weight:700;color:#0F2744}
+.search{flex:1;min-width:180px;max-width:420px;position:relative}.search span{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:#64748b}
+.search input{width:100%;border:1px solid #E5DFD3;border-radius:999px;padding:9px 14px 9px 36px;background:#FAF8F3;font-size:13px}
+[dir=rtl] .search input{padding:9px 36px 9px 14px}
+.pill{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.btn{border:1px solid #E5DFD3;background:#fff;color:#0F2744;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.gold{background:#C99A2E;border-color:#C99A2E;color:#fff}.btn.navy{background:#0F2744;border-color:#0F2744;color:#fff}
+.user{display:flex;gap:8px;align-items:center;font-size:12px}.ava{width:34px;height:34px;border-radius:50%;background:#C99A2E;color:#0F2744;display:grid;place-items:center;font-weight:800}
+.content{padding:20px;max-width:1400px;margin:0 auto}.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{margin:0;font-size:22px;color:#0F2744}.sub{margin:3px 0 0;font-size:13px;color:#64748b}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lang{display:inline-flex;border:1px solid #E5DFD3;border-radius:8px;overflow:hidden;background:#fff}
+.lang button{border:0;background:transparent;padding:7px 10px;font-size:12px;font-weight:700;color:#0F2744;cursor:pointer}.lang button.on{background:#0F2744;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #E5DFD3;border-radius:12px;padding:14px;min-width:0}
+.kpi .t{font-size:12px;font-weight:700;color:#0F2744;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.kpi .v{font-size:26px;font-weight:800;color:#0F2744;margin:6px 0 2px}.kpi .s{font-size:11px;color:#64748b;margin-bottom:8px}
+.bar{height:5px;background:#efeae0;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#C99A2E}
+.card{background:#fff;border:1px solid #E5DFD3;border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin:0;font-size:16px;color:#0F2744}.card-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+th,td{padding:10px 12px;border-bottom:1px solid #f1ede4;text-align:start;white-space:nowrap}th{font-size:11px;text-transform:uppercase;color:#64748b}
+.badge{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}.ok{background:#dcfce7;color:#166534}.test{background:#fef3c7;color:#92400e}
+.del{background:#fff5f5;border:1px solid #fecaca;color:#b91c1c;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.msg{padding:12px;border-radius:12px;background:#fff;border:1px solid #E5DFD3;margin-bottom:16px;font-size:13px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.side{display:none}.shell.closed .side{display:flex;position:fixed;z-index:20;height:100vh;width:245px}.shell.closed .lbl,.shell.closed .brand-t,.shell.closed .foot-t{display:block}.content{padding:12px}.kpis{grid-template-columns:1fr}.top{padding:10px 12px}.search{max-width:none;order:3;flex-basis:100%}}
+</style></head><body>
+<div class="shell" id="shell"><aside class="side"><div class="side-top">
+<div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
+<nav class="nav" id="nav"></nav></div>
+<div class="foot"><span class="foot-t">Spanish with Mo · BI Suite</span><button class="icon-btn" id="collapse">⇄</button></div></aside>
+<div class="main"><header class="top">
+<button class="icon-btn" id="burger">☰</button>
+<div class="search"><span>⌕</span><input id="q" type="search"></div>
+<a class="btn" href="/app/#/calendar" id="todayBtn"></a>
+<a class="btn" href="/app/#/dashboard" aria-label="Avisos">🔔</a>
+<button class="btn navy" id="zoomBtn"></button>
+<span class="pill" id="live"></span>
+<div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b" id="role"></div></div></div>
+</header>
+<main class="content">
+<div class="head"><div><h1 id="title"></h1><p class="sub" id="subtitle"></p></div>
+<div class="toolbar"><div class="lang"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="ar">AR</button></div>
+<button class="btn" id="refresh"></button><button class="btn gold" id="clean"></button><button class="btn navy" id="export"></button></div></div>
+<div class="msg" id="msg"></div>
+<section class="kpis" id="kpis"></section>
+<section class="card"><div class="card-head"><h2 id="chartTitle"></h2><span class="sub" id="legend"></span></div>
+<svg id="chart" viewBox="0 0 900 240" style="width:100%;min-height:220px;display:block;overflow:visible"></svg></section>
+<section class="card"><div class="card-head"><div><h2 id="tableTitle"></h2><span class="sub" id="rowCount"></span></div></div>
+<div class="tw"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div></section>
+</main></div></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,getDocs,doc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const I={
+es:{nav:["Inicio","Dashboard BI","Gestión de Alumnos","Rendimiento y Notas","Tareas y Entregas","Calendario y Clases","Contenido Multimedia","Configuración"],search:"Buscar estudiantes, métricas, logs...",today:"Sesión de hoy",zoom:"Zoom (En vivo)",live:"● En línea · B1.1",role:"Profesor · B1.1",title:"Panel del Profesor — Inteligencia Educativa",sub:"Hora de El Cairo · Datos reales",refresh:"Actualizar datos",clean:"Limpiar datos de prueba",exp:"Exportar CSV",k:["Estudiantes","Visitantes de la página","Inicios de sesión hoy","Tasa de conversión","Nota media"],ks:["registrados","últimos 7 días","hoy · El Cairo","registros / visitantes","promedio real"],chart:"Tráfico y entradas a la página (Últimos 7 días)",legend:"● Visitantes únicos · ■ Inicios de sesión",table:"Estudiantes y registros (Gestión y limpieza)",cols:["Estudiante","Email","Nivel","Último acceso","Estado","Acciones"],del:"Borrar",active:"Activo",test:"Prueba / Inactivo",records:"registros",loading:"Cargando datos reales…",login:"Entra primero con tu cuenta de profesor para ver los datos.",loginBtn:"Entrar",empty:"Sin datos todavía.",confirm:"¿Borrar este registro?",days:["lun","mar","mié","jue","vie","sáb","dom"]},
+en:{nav:["Home","BI Dashboard","Students","Performance & Grades","Assignments","Calendar & Classes","Media","Settings"],search:"Search students, metrics, logs...",today:"Today's session",zoom:"Zoom (Live)",live:"● Online · B1.1",role:"Teacher · B1.1",title:"Teacher Panel — Educational Intelligence",sub:"Cairo time · Real data",refresh:"Refresh data",clean:"Clean test data",exp:"Export CSV",k:["Students","Page visitors","Logins today","Conversion rate","Average grade"],ks:["registered","last 7 days","today · Cairo","registrations / visitors","real average"],chart:"Page traffic and logins (last 7 days)",legend:"● Unique visitors · ■ Logins",table:"Students & records (Management & cleanup)",cols:["Student","Email","Level","Last login","Status","Actions"],del:"Delete",active:"Active",test:"Test / Inactive",records:"records",loading:"Loading real data…",login:"Sign in first with your teacher account to see the data.",loginBtn:"Sign in",empty:"No data yet.",confirm:"Delete this record?",days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]},
+ar:{nav:["الرئيسية","لوحة BI","الطلاب","الأداء والدرجات","المهام والتسليمات","الجدول والحصص","الوسائط","الإعدادات"],search:"ابحث عن طلاب أو مقاييس...",today:"حصة اليوم",zoom:"Zoom (مباشر)",live:"● متصل · B1.1",role:"معلم · B1.1",title:"لوحة المعلم — ذكاء الأعمال التعليمي",sub:"توقيت القاهرة · بيانات حقيقية",refresh:"تحديث البيانات",clean:"حذف بيانات الاختبار",exp:"تصدير CSV",k:["الطلاب","زوار الصفحة","دخول اليوم","معدل التحويل","المتوسط"],ks:["مسجلون","آخر 7 أيام","اليوم · القاهرة","تسجيلات / زوار","متوسط حقيقي"],chart:"زيارات الصفحة وتسجيلات الدخول (آخر 7 أيام)",legend:"● زوار فريدون · ■ تسجيلات الدخول",table:"الطلاب والسجلات (إدارة وتنظيف)",cols:["الطالب","البريد","المستوى","آخر دخول","الحالة","إجراء"],del:"حذف",active:"نشط",test:"اختبار / غير نشط",records:"سجلات",loading:"جارٍ تحميل البيانات الحقيقية…",login:"ادخل أولًا بحساب المعلم لرؤية البيانات.",loginBtn:"دخول",empty:"لا توجد بيانات بعد.",confirm:"حذف هذا السجل؟",days:["الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]}};
+const hrefs=["/app/#/dashboard","/app/bi/","/app/#/students","/app/#/dashboard","/app/#/tasks","/app/#/calendar","/app/#/dashboard","/app/#/dashboard"];
+let lang=localStorage.getItem("swm-bi-lang")||"es",students=[],visits=[],logins=[],subs=[];
+const $=id=>document.getElementById(id);
+const isTest=s=>/test|prueba|example/i.test((s.name||"")+" "+(s.email||""));
+const ts=v=>{try{if(!v)return 0;if(v.toMillis)return v.toMillis();if(v.seconds)return v.seconds*1000;const n=Date.parse(v);return isNaN(n)?0:n}catch(e){return 0}};
+const dayKey=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+function last7(){const out=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5);out.push({key:dayKey(d),dow:(new Date(d.toLocaleString("en-US",{timeZone:"Africa/Cairo"})).getDay()+6)%7,vis:0,log:0})}return out}
+async function load(){
+ $("msg").textContent=I[lang].loading;
+ const grab=async n=>{try{const s=await getDocs(collection(db,n));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}};
+ [students,visits,logins,subs]=await Promise.all([grab("students"),grab("visitas_pagina"),grab("login_logs"),grab("ent_Submission")]);
+ if(!students.length)students=await grab("allowed_students");
+ render();
+}
+function render(){
+ const t=I[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+ $("nav").innerHTML=t.nav.map((n,i)=>`<a href="${hrefs[i]}" class="${i===1?"on":""}"><span>▦</span><span class="lbl">${n}</span></a>`).join("");
+ $("q").placeholder=t.search;$("todayBtn").textContent="📅 "+t.today;$("zoomBtn").textContent=t.zoom;$("live").textContent=t.live;$("role").textContent=t.role;
+ $("title").textContent=t.title;$("subtitle").textContent=t.sub+" · "+new Date().toLocaleString(lang==="ar"?"ar-EG":lang,{timeZone:"Africa/Cairo"});
+ $("refresh").textContent=t.refresh;$("clean").textContent=t.clean;$("export").textContent=t.exp;
+ $("chartTitle").textContent=t.chart;$("legend").textContent=t.legend;$("tableTitle").textContent=t.table;
+ const days=last7(),keys=new Set(days.map(d=>d.key));
+ const v7=visits.filter(v=>keys.has(dayKey(ts(v.creado_en||v.created_at||v.timestamp))));
+ const uniq=new Set(v7.map(v=>v.visitante_id||v.id)).size;
+ const today=dayKey(Date.now());
+ const logToday=logins.filter(l=>dayKey(ts(l.timestamp||l.created_at||l.creado_en))===today).length;
+ const conv=uniq?Math.round(students.length/uniq*100):0;
+ const scores=subs.map(s=>Number(s.score)).filter(n=>!isNaN(n));
+ const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length*10)+"%":"0%";
+ const vals=[students.length,uniq,logToday,conv+"%",avg];
+ $("kpis").innerHTML=vals.map((v,i)=>`<div class="kpi"><div class="t"><span>${t.k[i]}</span></div><div class="v">${v}</div><div class="s">${t.ks[i]}</div><div class="bar"><i style="width:${Math.min(100,Number(String(v).replace("%",""))||0)}%"></i></div></div>`).join("");
+ days.forEach(d=>{d.vis=new Set(v7.filter(v=>dayKey(ts(v.creado_en||v.created_at))===d.key).map(v=>v.visitante_id||v.id)).size;d.log=logins.filter(l=>dayKey(ts(l.timestamp||l.created_at))===d.key).length});
+ const max=Math.max(1,...days.map(d=>Math.max(d.vis,d.log))),step=780/7;let bars="",pts=[];
+ days.forEach((d,i)=>{const x=75+i*step,bh=d.log/max*140,yl=195-d.vis/max*160;
+  bars+=`<rect x="${x-24}" y="${195-bh}" width="48" height="${bh}" rx="6" fill="#0F2744"/><text x="${x}" y="216" text-anchor="middle" fill="#64748b" font-size="12">${t.days[d.dow]}</text><text x="${x}" y="${yl-10}" text-anchor="middle" fill="#8A6A1F" font-size="11" font-weight="700">${d.vis}</text>`;
+  pts.push(x+","+yl)});
+ $("chart").innerHTML=`<line x1="40" y1="195" x2="870" y2="195" stroke="#E5DFD3"/>${bars}<polyline fill="none" stroke="#C99A2E" stroke-width="3.5" points="${pts.join(" ")}"/>${pts.map(p=>{const[a,b]=p.split(",");return`<circle cx="${a}" cy="${b}" r="5" fill="#C99A2E" stroke="#fff" stroke-width="2"/>`}).join("")}`;
+ const q=$("q").value.trim().toLowerCase();
+ const rows=students.filter(s=>!q||JSON.stringify(s).toLowerCase().includes(q));
+ $("rowCount").textContent=rows.length+" "+t.records;
+ $("thead").innerHTML=t.cols.map(c=>`<th>${c}</th>`).join("");
+ $("tbody").innerHTML=rows.length?rows.map(s=>{const last=ts(s.last_login||s.ultimo_acceso||s.updated_at);
+  return`<tr><td><b>${s.name||s.nombre||s.email||s.id}</b></td><td>${s.email||"—"}</td><td>${s.level||s.nivel||"B1.1"}</td><td>${last?new Date(last).toLocaleString(lang==="ar"?"ar-EG":lang,{timeZone:"Africa/Cairo"}):"—"}</td><td><span class="badge ${isTest(s)?"test":"ok"}">${isTest(s)?t.test:t.active}</span></td><td><button class="del" data-id="${s.id}">${t.del}</button></td></tr>`}).join(""):`<tr><td colspan="6">${t.empty}</td></tr>`;
+ document.querySelectorAll(".del").forEach(b=>b.onclick=async()=>{if(!confirm(t.confirm))return;try{await deleteDoc(doc(db,"students",b.dataset.id))}catch(e){}students=students.filter(s=>s.id!==b.dataset.id);render()});
+ $("msg").style.display=auth.currentUser?"none":"block";
+ if(!auth.currentUser)$("msg").innerHTML=t.login+` <a class="btn navy" href="/app/#/login">${t.loginBtn}</a>`;
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem("swm-bi-lang",lang);render()});
+$("q").oninput=render;$("refresh").onclick=load;
+$("clean").onclick=async()=>{const bad=students.filter(isTest);for(const s of bad){try{await deleteDoc(doc(db,"students",s.id))}catch(e){}}students=students.filter(s=>!isTest(s));render()};
+$("export").onclick=()=>{const csv=["Estudiante,Email,Nivel",...students.map(s=>`"${s.name||""}","${s.email||""}",${s.level||s.nivel||""}`)].join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="spanish-with-mo-bi.csv";a.click()};
+$("collapse").onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
+$("zoomBtn").onclick=()=>location.href="/app/#/dashboard";
+onAuthStateChanged(auth,u=>{if(u)load();else render()});render();
+</script></body></html>
