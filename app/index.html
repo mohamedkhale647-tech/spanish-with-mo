@@ -2,8 +2,8 @@
 // (+99 B on 14 lesson routes) and changed the h1 element (+224 B on a11-s1/s2/s3).
 // Cause and full row list: SWM-PUBLISH/REGISTER-NOTE-manifest-bytes-307.md
 window.__SWM_CONTENT={"B1.1":{"1":{"slug":"b11-s01-anecdotas","blocks":12,"media":6,"bytes":53430,"ok":true},"2":{"slug":"b11-s02-antes-y-ahora","blocks":12,"media":6,"bytes":56313,"ok":true},"3":{"slug":"b11-s03-metas-y-suenos","blocks":12,"media":6,"bytes":55932,"ok":true},"4":{"slug":"b11-s04-harias-tu","blocks":12,"media":7,"bytes":64227,"ok":true},"5":{"slug":"b11-s05-oportunidad","blocks":12,"media":6,"bytes":50483,"ok":true},"6":{"slug":"b11-s06-quiero-que","blocks":12,"media":7,"bytes":73966,"ok":true},"7":{"slug":"b11-s07-te-recomiendo-que","blocks":12,"media":9,"bytes":62038,"ok":true},"8":{"slug":"b11-s08-evaluacion","blocks":12,"media":3,"bytes":42125,"ok":true}}};</script>
-  <script type="module" crossorigin src="/app/assets/app.20261208T0332-dash.js?v=20261224-sessions-redesign"></script>
-  <link rel="stylesheet" crossorigin href="/app/assets/style.20261202T203000Z-foot57.css?v=20261224-sessions-redesign">
+  <script type="module" crossorigin src="/app/assets/app.20261208T0332-dash.js?v=20261224-inicio-bi"></script>
+  <link rel="stylesheet" crossorigin href="/app/assets/style.20261202T203000Z-foot57.css?v=20261224-inicio-bi">
 <style id="app-m">@media(max-width:700px){
 html body .s04b{padding-right:0!important}
 html body .s04b [data-testid=book-nav]>div>div:first-child{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:stretch!important}
@@ -398,7 +398,22 @@ b.textContent=a.classList.contains('swm-collapsed')?'›':'‹';
 b.onclick=function(){var c=a.classList.toggle('swm-collapsed');b.textContent=c?'›':'‹';try{localStorage.setItem('swm_sidebar_collapsed',c?'1':'0')}catch(e){}};
 host.insertBefore(b,host.firstChild)}
 new MutationObserver(mount).observe(document.documentElement,{childList:true,subtree:true});mount()})();
-</script><script>(function(){function go(){if(location.hash.indexOf("#/dashboard")!==0)return;var t=document.body?document.body.innerText:"";var teacher=(t.indexOf("Dashboard BI")>=0||t.indexOf("Panel BI")>=0)&&(t.indexOf("Profesor")>=0||t.indexOf("Muhammad")>=0);if(teacher)location.replace("/app/bi/")}addEventListener("hashchange",function(){setTimeout(go,300)});setInterval(go,800);setTimeout(go,300)})();</script><style id="swm-bi-unify">
+</script><script>/* swm Inicio fix 2026-12-24: teacher Inicio -> /app/bi/ (never old dashboard), student Inicio stays #/dashboard.
+   Bug was innerText: collapsed sidebar hides labels (display:none) so "Dashboard BI" never matched. Use textContent. */
+(function(){if(window.__swmInicioFix)return;window.__swmInicioFix=1;
+function isTeacher(){var side=document.querySelector('[data-testid="left-sidebar"]');
+ var t=(side?side.textContent:"")+" "+(document.body?document.body.textContent:"");
+ return /Dashboard BI|Gestión de Alumnos|Panel del Profesor|Panel BI/.test(t)}
+function fixLinks(){if(!isTeacher())return;
+ document.querySelectorAll('a[href="#/dashboard"],a[href="/app/#/dashboard"]').forEach(function(a){a.setAttribute("href","/app/bi/")})}
+function go(){fixLinks();
+ if(location.hash.indexOf("#/dashboard")===0&&isTeacher())location.replace("/app/bi/")}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;
+ var h=a.getAttribute("href")||"";
+ if((h==="#/dashboard"||h==="/app/#/dashboard")&&isTeacher()){e.preventDefault();e.stopPropagation();location.replace("/app/bi/")}},true);
+addEventListener("hashchange",function(){setTimeout(go,50);setTimeout(go,400)});
+new MutationObserver(function(){fixLinks()}).observe(document.documentElement,{childList:true,subtree:true});
+setInterval(go,800);setTimeout(go,300);go()})();</script><style id="swm-bi-unify">
 /* Unify teacher sections with app/bi design: same font, colors, sidebar, header */
 html.swm-bi-uni body,html.swm-bi-uni body *{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:normal!important}
 html.swm-bi-uni body{background:#FAF8F3!important;color:#142233!important}
@@ -420,7 +435,7 @@ html.swm-bi-uni main th{font-size:11px!important;text-transform:uppercase;color:
 (function(){var routes=['#/teacher','#/progress','#/tasks','#/calendar','#/cinema','#/dashboard','#/students','#/alumnos','#/estudiantes'];
 function upd(){var h=location.hash||'';var on=routes.some(function(r){return h.indexOf(r)===0});
 var side=document.querySelector('[data-testid="left-sidebar"]');
-var teacher=side&&(side.innerText.indexOf('Dashboard BI')>=0||side.innerText.indexOf('Gestión de Alumnos')>=0||side.innerText.indexOf('Panel del Profesor')>=0);
+var teacher=side&&(side.textContent.indexOf('Dashboard BI')>=0||side.textContent.indexOf('Gestión de Alumnos')>=0||side.textContent.indexOf('Panel del Profesor')>=0);
 document.documentElement.classList.toggle('swm-bi-uni',!!(on&&teacher))}
 addEventListener('hashchange',function(){setTimeout(upd,50);setTimeout(upd,400)});
 new MutationObserver(upd).observe(document.documentElement,{childList:true,subtree:true});upd()})();

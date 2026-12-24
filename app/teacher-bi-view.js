@@ -12,7 +12,7 @@ function openModal(t,h){$("modalTitle").textContent=t;$("modalBody").innerHTML=h
 function closeModal(){$("modal").classList.remove("open")}
 let students=[],subs=[],att=[],abs=[],studentCol="students";
 let selGroup=localStorage.getItem("swm_alumnos_group")||"";let extraGroups=[];try{extraGroups=JSON.parse(localStorage.getItem("swm_alumnos_extra_groups")||"[]")}catch(e){}
-const NAV=[["Inicio","/app/#/sessions"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/herramientas/"]];
+const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/herramientas/"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===2?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
 $("waBtn").href="https://wa.me/201093486391?text="+encodeURIComponent("Hola grupo B1.1, ");
 async function load(){
