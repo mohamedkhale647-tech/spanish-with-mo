@@ -301,4 +301,30 @@ b.textContent=a.classList.contains('swm-collapsed')?'›':'‹';
 b.onclick=function(){var c=a.classList.toggle('swm-collapsed');b.textContent=c?'›':'‹';try{localStorage.setItem('swm_sidebar_collapsed',c?'1':'0')}catch(e){}};
 host.insertBefore(b,host.firstChild)}
 new MutationObserver(mount).observe(document.documentElement,{childList:true,subtree:true});mount()})();
-</script><script>(function(){function go(){if(location.hash.indexOf("#/dashboard")!==0)return;var t=document.body?document.body.innerText:"";var teacher=(t.indexOf("Dashboard BI")>=0||t.indexOf("Panel BI")>=0)&&(t.indexOf("Profesor")>=0||t.indexOf("Muhammad")>=0);if(teacher)location.replace("/app/bi/")}addEventListener("hashchange",function(){setTimeout(go,300)});setInterval(go,800);setTimeout(go,300)})();</script></body></html>
+</script><script>(function(){function go(){if(location.hash.indexOf("#/dashboard")!==0)return;var t=document.body?document.body.innerText:"";var teacher=(t.indexOf("Dashboard BI")>=0||t.indexOf("Panel BI")>=0)&&(t.indexOf("Profesor")>=0||t.indexOf("Muhammad")>=0);if(teacher)location.replace("/app/bi/")}addEventListener("hashchange",function(){setTimeout(go,300)});setInterval(go,800);setTimeout(go,300)})();</script><style id="swm-bi-unify">
+/* Unify teacher sections with app/bi design: same font, colors, sidebar, header */
+html.swm-bi-uni body,html.swm-bi-uni body *{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:normal!important}
+html.swm-bi-uni body{background:#FAF8F3!important;color:#142233!important}
+html.swm-bi-uni main{background:#FAF8F3!important}
+html.swm-bi-uni main h1{font-size:22px!important;font-weight:700!important;color:#0F2744!important;line-height:1.25!important}
+html.swm-bi-uni main h2{font-size:16px!important;font-weight:700!important;color:#0F2744!important}
+html.swm-bi-uni main h3{font-size:14px!important;font-weight:700!important;color:#0F2744!important}
+html.swm-bi-uni main section,html.swm-bi-uni main article{border:1px solid #E5DFD3!important;border-radius:12px!important;box-shadow:none!important}
+html.swm-bi-uni main button{border-radius:8px!important;font-weight:700}
+html.swm-bi-uni [data-testid="left-sidebar"]{background:#0F2744!important;color:#fff!important}
+html.swm-bi-uni [data-testid="left-sidebar"] a,html.swm-bi-uni [data-testid="left-sidebar"] button{border-radius:9px!important;font-size:13px!important;font-weight:500!important;color:#dce6f2!important}
+html.swm-bi-uni [data-testid="compact-header"]{background:#fff!important;border-bottom:1px solid #E5DFD3!important}
+html.swm-bi-uni [data-testid="header-brand-name"]{color:#0F2744!important;font-size:14px!important;font-weight:800!important}
+html.swm-bi-uni [data-testid="global-search"] input,html.swm-bi-uni input[type="search"]{border:1px solid #E5DFD3!important;border-radius:999px!important;background:#FAF8F3!important;font-size:13px!important}
+html.swm-bi-uni main table{font-size:13px!important}
+html.swm-bi-uni main th{font-size:11px!important;text-transform:uppercase;color:#64748b!important}
+</style>
+<script>/* swm teacher sections = BI design */
+(function(){var routes=['#/teacher','#/progress','#/tasks','#/calendar','#/cinema','#/dashboard','#/students','#/alumnos','#/estudiantes'];
+function upd(){var h=location.hash||'';var on=routes.some(function(r){return h.indexOf(r)===0});
+var side=document.querySelector('[data-testid="left-sidebar"]');
+var teacher=side&&(side.innerText.indexOf('Dashboard BI')>=0||side.innerText.indexOf('Gestión de Alumnos')>=0||side.innerText.indexOf('Panel del Profesor')>=0);
+document.documentElement.classList.toggle('swm-bi-uni',!!(on&&teacher))}
+addEventListener('hashchange',function(){setTimeout(upd,50);setTimeout(upd,400)});
+new MutationObserver(upd).observe(document.documentElement,{childList:true,subtree:true});upd()})();
+</script></body></html>
