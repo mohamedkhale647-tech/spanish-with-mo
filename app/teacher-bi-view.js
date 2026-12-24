@@ -12,7 +12,7 @@ function openModal(t,h){$("modalTitle").textContent=t;$("modalBody").innerHTML=h
 function closeModal(){$("modal").classList.remove("open")}
 let students=[],subs=[],att=[],abs=[],studentCol="students";
 let selGroup=localStorage.getItem("swm_alumnos_group")||"";let extraGroups=[];try{extraGroups=JSON.parse(localStorage.getItem("swm_alumnos_extra_groups")||"[]")}catch(e){}
-const NAV=[["Inicio","/app/#/sessions"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/#/tasks"],["Calendario y Clases","/app/#/calendar"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/?herramientas=1#/teacher"]];
+const NAV=[["Inicio","/app/#/sessions"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/herramientas/"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===2?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
 $("waBtn").href="https://wa.me/201093486391?text="+encodeURIComponent("Hola grupo B1.1, ");
 async function load(){
@@ -154,7 +154,7 @@ $("startClassBtn").onclick=async()=>{try{await addDoc(collection(db,"ent_Signal"
 $("zoomBtn").onclick=async()=>{let st={};try{const r=await fetch("/assets/class-settings.json",{cache:"no-store"});if(r.ok)st=await r.json()}catch(e){}
  const u1=String(st.zoom_url1||st.zoom_url||"").trim(),u2=String(st.zoom_url2||"").trim();
  const link=(u,l)=>/^https:\/\//.test(u)?`<a class="btn navy" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`:"";
- openModal("Clase en directo (Zoom)",(u1||u2)?`<div class="row">${link(u1,"Zoom · Parte 1")}${link(u2,"Zoom · Parte 2")}</div>`:`<p>Sin enlace de Zoom configurado. Añádelo en el panel del profesor o inicia la clase desde ahí.</p><div class="row"><a class="btn navy" href="/app/?herramientas=1#/teacher">Herramientas del profesor</a></div>`)};
+ openModal("Clase en directo (Zoom)",(u1||u2)?`<div class="row">${link(u1,"Zoom · Parte 1")}${link(u2,"Zoom · Parte 2")}</div>`:`<p>Sin enlace de Zoom configurado. Añádelo en el panel del profesor o inicia la clase desde ahí.</p><div class="row"><a class="btn navy" href="/app/herramientas/">Herramientas del profesor</a></div>`)};
 $("collapse").onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
 $("modalClose").onclick=closeModal;$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 onAuthStateChanged(auth,u=>{if(u)load();else render()});render();

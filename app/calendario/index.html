@@ -1,0 +1,190 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Calendario y Clases</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-calendario"><style>
+.cal-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.cal-card{background:#fff;border:1px solid #E5DFD3;border-radius:12px;padding:16px;min-width:0}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.cal-head h2{margin:0;font-size:20px;color:#0F2744}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow div{text-align:center;font-size:11px;font-weight:800;letter-spacing:.06em;color:#64748b;padding:6px 0}
+.day{min-height:86px;border:1px solid #EFE9DC;border-radius:10px;padding:6px;background:#FFFDF8;min-width:0}
+.day.out{opacity:.35}.day.today{outline:2px solid #C99A2E;background:#FFF8E6}
+.day b{font-size:12px;color:#0F2744}.hoy{font-size:9px;background:#C99A2E;color:#fff;border-radius:99px;padding:1px 6px;font-weight:800;margin-inline-start:4px}
+.ev{display:block;width:100%;text-align:start;border:0;border-radius:6px;padding:3px 6px;margin-top:4px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.done{background:#E9D9A6;color:#5c4a12}.ev.next{background:#0F2744;color:#fff}.ev.slot{background:#C99A2E;color:#fff}.ev.cancel{background:#fee2e2;color:#b91c1c;text-decoration:line-through}
+.side-card{background:#fff;border:1px solid #E5DFD3;border-radius:12px;padding:16px;margin-bottom:14px}
+.next-card{background:#FBF3DC;border-color:#E9D9A6}
+.prog-row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #F1EDE4;font-size:13px;color:#0F2744;text-decoration:none}
+.prog-row:last-child{border-bottom:0}.prog-row small{display:block;color:#64748b;font-size:11px;letter-spacing:.05em}
+.tag{font-size:10px;font-weight:800;letter-spacing:.06em;color:#64748b;white-space:nowrap}.tag.next{color:#8A6A1F}
+.bar{height:6px;background:#efeae0;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#C99A2E}
+input[type=date],input[type=time],select{border:1px solid #E5DFD3;border-radius:8px;padding:8px;font-size:12px;font-weight:700;color:#0F2744;background:#fff}
+@media(max-width:1100px){.cal-layout{grid-template-columns:1fr}}
+@media(max-width:760px){.day{min-height:64px;padding:4px}.ev{font-size:9px;padding:2px 4px}.cal-card{padding:10px}}
+</style></head><body>
+<div class="shell" id="shell"><aside class="side"><div class="side-top">
+<div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
+<nav class="nav" id="nav"></nav></div>
+<div class="foot"><span class="foot-t">Spanish with Mo · BI Suite v2.5</span><button class="icon-btn" id="collapse" aria-label="Abrir o cerrar menú">⇄</button></div></aside>
+<div class="main"><header class="top">
+<button class="icon-btn" id="burger" aria-label="Menú">☰</button>
+<div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar sesión, grupo, palabra..."></div>
+<a class="btn" href="/app/calendario/">📅 Sesión de hoy</a><a class="btn" href="/app/bi/">🔔 Avisos</a>
+<a class="btn navy" href="/app/herramientas/">▶ Iniciar clase</a>
+<div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+</header>
+<main class="content"><section style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;overflow-x:clip">
+<div class="crumb">Panel del Profesor › Calendario y Clases</div>
+<div class="head"><div><h1>Calendario y Clases 📅</h1><p class="sub">Una sesión por semana, dos horas en vivo por Zoom · hora de El Cairo · <span id="todayLbl"></span></p></div>
+<div class="row" style="flex:0 1 auto"><button class="btn" id="prevBtn">‹ Mes anterior</button><button class="btn gold" id="todayBtn">Hoy</button><button class="btn" id="nextBtn">Mes siguiente ›</button></div></div>
+<section class="selbar"><div class="selrow"><b style="font-size:12px">📁 Grupo:</b><span id="tabs" class="selrow" style="display:contents"></span><span style="flex:1"></span>
+<a class="btn navy" href="/app/herramientas/">+ Programar clase</a></div></section>
+<div class="msg" id="msg">Cargando calendario real…</div>
+<section class="kpis" id="kpis"></section>
+<div class="cal-layout">
+<section class="cal-card"><div class="cal-head"><h2 id="monthLbl">—</h2><span class="tag" id="progLbl"></span></div>
+<div class="dow"><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div><div>DOM</div></div>
+<div class="days" id="days"></div>
+<p class="foot-note">Toca una sesión para verla, posponerla o cancelarla y avisar al grupo. Las sesiones hechas vuelven al contenido.</p></section>
+<aside><section class="side-card next-card" id="nextCard"></section>
+<section class="side-card"><p class="sec">Sesiones programadas · B1.1</p><div id="progList"></div></section></aside>
+</div>
+<p class="foot-note" id="footNote"></p>
+</section></main></div></div>
+<div class="modal" id="modal"><div class="modal-box"><h2 id="modalTitle"></h2><div id="modalBody"></div>
+<div class="row"><button class="btn" id="modalClose">Volver</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,getDocs,doc,updateDoc,addDoc,getDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{esc as _esc,clean,ts,nameOf,emailOf,groupKey,isTest,dayKey}from"../teacher-bi-state.js";
+const esc=v=>_esc(clean(v));
+const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const NAV=[["Inicio","/app/#/sessions"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/herramientas/"]];
+$("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===5?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
+$("collapse").onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
+const SESSIONS=[
+{n:1,t:"Anécdotas: ¡qué me pasó!",d:"2026-11-11",slug:"b11-s01-anecdotas"},
+{n:2,t:"Antes y ahora",d:"2026-11-18",slug:"b11-s02-antes-y-ahora"},
+{n:3,t:"Metas y sueños",d:"2026-11-25",slug:"b11-s03-metas-y-suenos"},
+{n:4,t:"¿Qué harías tú?",d:"2026-12-02",slug:"b11-s04-harias-tu"},
+{n:5,t:"Una oportunidad inesperada",d:"2026-12-09",slug:"b11-s05-oportunidad"},
+{n:6,t:"Quiero que…",d:"2026-12-16",slug:"b11-s06-quiero-que"},
+{n:7,t:"Te recomiendo que…",d:"2026-12-23",slug:"b11-s07-te-recomiendo-que"},
+{n:8,t:"Mi evaluación B1.1",d:"2026-12-30",slug:"b11-s08-evaluacion"}];
+let students=[],slots=[],settings={},sel=localStorage.getItem("swm_alumnos_group")||"",isStudent=false;
+const cairoToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+let view=cairoToday().slice(0,7);
+const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3800)};
+const slotDate=x=>String(x.date||x.fecha||x.day||"").slice(0,10)||(ts(x.start_at||x.starts_at||x.datetime)?dayKey(ts(x.start_at||x.starts_at||x.datetime)):"");
+const slotTime=x=>String(x.time||x.hora||"").slice(0,5);
+const slotGroup=x=>String(x.group||x.grupo||"").replace(/^grupo\s+/i,"").toUpperCase();
+const slotTitle=x=>clean(x.title||x.titulo||(x.session||x.sesion?"Sesión "+String(x.session||x.sesion).padStart(2,"0"):"Clase programada"));
+const cancelled=x=>/cancel/i.test(String(x.status||x.estado||""));
+const doneSess=()=>SESSIONS.filter(s=>s.d<cairoToday()).length;
+const nextSess=()=>SESSIONS.find(s=>s.d>=cairoToday())||null;
+const zoom1=()=>String(settings.zoom_url1||settings.zoom_url||"").trim();
+const zoom2=()=>String(settings.zoom_url2||"").trim();
+function scopedSlots(){return slots.filter(x=>!sel||slotGroup(x)===sel||!slotGroup(x))}
+function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.add("open")}
+$("modalClose").onclick=()=>$("modal").classList.remove("open");
+$("modal").onclick=e=>{if(e.target.id==="modal")$("modal").classList.remove("open")};
+addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("open")});
+async function signal(type,text,extra={}){await addDoc(collection(db,"ent_Signal"),{type,group:sel||"A",text,from:"profesor",created_at:new Date().toISOString(),...extra})}
+function sessModal(s){
+ const past=s.d<cairoToday();
+ openModal("Sesión "+String(s.n).padStart(2,"0")+" · "+s.t,`
+ <p style="font-size:13px;color:#475569">${s.d.split("-").reverse().join("/")} · Grupo ${esc(sel||"A")} · B1.1 · ${past?"✓ Hecha":"Próxima"}</p>
+ <div class="row"><a class="btn navy" href="/es/clase/${s.slug}/">Abrir contenido</a>
+ ${zoom1()?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(zoom1())}">Zoom · Parte 1</a>`:""}
+ ${zoom2()?`<a class="btn" target="_blank" rel="noopener" href="${esc(zoom2())}">Zoom · Parte 2</a>`:""}</div>
+ ${isStudent?"":`<div class="focus"><b>Aviso antes de la clase</b><br>Hoy intentaremos saber: «${esc(s.t)}». Repasa 2 minutos la sesión anterior y trae 3 frases tuyas.
+ <div class="row" style="margin-top:8px"><button class="btn sm gold" id="preBtn">Enviar aviso pre-sesión al grupo</button></div></div>`}`);
+ const b=$("preBtn");if(b)b.onclick=async()=>{b.disabled=true;try{await signal("pre_sesion","Hoy intentaremos saber: «"+s.t+"» (Sesión "+s.n+", "+s.d+"). Repasa 2 minutos la sesión anterior y trae 3 frases tuyas.",{session:s.n});toast("Aviso pre-sesión enviado al grupo")}catch(e){toast("No se pudo enviar (reglas de Firestore)")}b.disabled=false};
+}
+function slotModal(x){
+ openModal(slotTitle(x),`
+ <p style="font-size:13px;color:#475569">${esc(slotDate(x).split("-").reverse().join("/"))}${slotTime(x)?" · "+esc(slotTime(x)):""}${slotGroup(x)?" · Grupo "+esc(slotGroup(x)):""} · ${cancelled(x)?"Cancelada":"Programada"}</p>
+ <div class="row">${(x.zoom_url1||zoom1())?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(x.zoom_url1||zoom1())}">Zoom · Parte 1</a>`:""}
+ ${(x.zoom_url2||zoom2())?`<a class="btn" target="_blank" rel="noopener" href="${esc(x.zoom_url2||zoom2())}">Zoom · Parte 2</a>`:""}</div>
+ ${isStudent?"":`<div class="focus"><b>Posponer y avisar</b>
+ <div class="row" style="margin-top:8px"><input type="date" id="newDate" value="${esc(slotDate(x))}"><input type="time" id="newTime" value="${esc(slotTime(x))}">
+ <button class="btn sm navy" id="postBtn">Posponer</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn sm" id="cancelBtn" style="color:#b91c1c">Cancelar clase y avisar</button></div>
+ <div class="em" id="slotSt" style="font-size:11px;color:#64748b;margin-top:6px"></div></div>`}`);
+ if(isStudent)return;
+ $("postBtn").onclick=async()=>{const d=$("newDate").value,t=$("newTime").value;if(!d)return;
+  try{await updateDoc(doc(db,"ent_ClassSlot",x.id),{date:d,time:t,status:"programada"});
+   Object.assign(x,{date:d,time:t,status:"programada"});
+   await signal("posponer","Clase pospuesta: "+slotTitle(x)+" → "+d+(t?" "+t:""),{slot_id:x.id}).catch(()=>{});
+   $("modal").classList.remove("open");toast("Clase pospuesta y grupo avisado");render()}
+  catch(e){$("slotSt").textContent="No se pudo guardar (reglas de Firestore): "+e.message}};
+ $("cancelBtn").onclick=async()=>{
+  try{await updateDoc(doc(db,"ent_ClassSlot",x.id),{status:"cancelada"});x.status="cancelada";
+   await signal("cancelar","Clase cancelada: "+slotTitle(x)+" ("+slotDate(x)+")",{slot_id:x.id}).catch(()=>{});
+   $("modal").classList.remove("open");toast("Clase cancelada y grupo avisado");render()}
+  catch(e){$("slotSt").textContent="No se pudo cancelar (reglas de Firestore): "+e.message}};
+}
+function render(){
+ const groups=[...new Set(["A","B","C","D",...students.map(groupKey),...slots.map(slotGroup)].filter(Boolean))].sort();
+ if(sel&&!groups.includes(sel))sel="";
+ const cnt=g=>students.filter(s=>groupKey(s)===g).length;
+ $("tabs").innerHTML=`<button class="chip ${!sel?"on":""}" data-g="">Todos</button>`+groups.map(g=>`<button class="chip ${sel===g?"on":""}" data-g="${esc(g)}">Grupo ${esc(g)} (${cnt(g)})</button>`).join("");
+ document.querySelectorAll("#tabs .chip").forEach(c=>c.onclick=()=>{sel=c.dataset.g;localStorage.setItem("swm_alumnos_group",sel);render()});
+ const today=cairoToday(),nx=nextSess(),done=doneSess();
+ $("todayLbl").textContent="hoy "+today.split("-").reverse().join("/");
+ $("msg").style.display="none";
+ $("kpis").innerHTML=`
+ <div class="kpi"><div class="t"><span>Sesiones hechas · B1.1</span></div><div class="v">${done} de 8</div><div class="s">según el calendario</div><div class="bar"><i style="width:${done/8*100}%"></i></div></div>
+ <div class="kpi"><div class="t"><span>Próxima clase</span></div><div class="v">${nx?"Sesión "+String(nx.n).padStart(2,"0"):"—"}</div><div class="s">${nx?esc(nx.t)+" · "+nx.d.slice(8)+"/"+nx.d.slice(5,7):"nivel terminado"}</div></div>
+ <div class="kpi"><div class="t"><span>Grupo</span></div><div class="v">${sel?"Grupo "+esc(sel):"Todos"}</div><div class="s">${sel?cnt(sel)+" alumno(s)":"todos los grupos"}</div></div>
+ <div class="kpi"><div class="t"><span>Zoom</span><a class="btn sm" href="/app/herramientas/">Configurar</a></div><div class="v">${zoom1()?"Parte 1 ✓":"Sin enlace"}</div><div class="s">${zoom2()?"Parte 2 ✓ lista":"Parte 2 pendiente"}</div></div>`;
+ const[y,m]=view.split("-").map(Number);
+ $("monthLbl").textContent=new Date(Date.UTC(y,m-1,1)).toLocaleDateString("es-ES",{month:"long",year:"numeric",timeZone:"UTC"}).replace(/^./,c=>c.toUpperCase());
+ $("progLbl").textContent="B1.1: "+done+" de 8 sesiones hechas";
+ const first=new Date(Date.UTC(y,m-1,1)),start=(first.getUTCDay()+6)%7,dim=new Date(Date.UTC(y,m,0)).getUTCDate(),prevDim=new Date(Date.UTC(y,m-1,0)).getUTCDate();
+ let cells="";
+ for(let i=0;i<42;i++){
+  const dn=i-start+1;let dstr,dayNum,out=false;
+  if(dn<1){dayNum=prevDim+dn;const pm=m===1?12:m-1,py=m===1?y-1:y;dstr=py+"-"+String(pm).padStart(2,"0")+"-"+String(dayNum).padStart(2,"0");out=true}
+  else if(dn>dim){dayNum=dn-dim;const nm=m===12?1:m+1,ny=m===12?y+1:y;dstr=ny+"-"+String(nm).padStart(2,"0")+"-"+String(dayNum).padStart(2,"0");out=true}
+  else{dayNum=dn;dstr=view+"-"+String(dn).padStart(2,"0")}
+  const evs=SESSIONS.filter(s=>s.d===dstr).map(s=>`<button class="ev ${s.d<today?"done":"next"}" data-sess="${s.n}" title="${esc(s.t)}">${s.d<today?"✓ ":""}Sesión ${String(s.n).padStart(2,"0")}${s.d<today?" hecha":""}</button>`).join("")
+   +scopedSlots().filter(x=>slotDate(x)===dstr).map(x=>`<button class="ev ${cancelled(x)?"cancel":"slot"}" data-slot="${esc(x.id)}" title="${esc(slotTitle(x))}">${esc(slotTime(x)||"Clase")}${slotGroup(x)?" · "+esc(slotGroup(x)):""}${cancelled(x)?" ✕":""}</button>`).join("");
+  cells+=`<div class="day ${out?"out":""} ${dstr===today?"today":""}"><b>${dayNum}</b>${dstr===today?'<span class="hoy">HOY</span>':""}${evs}</div>`;
+  if(i>=35&&dn>=dim)break;
+ }
+ $("days").innerHTML=cells;
+ document.querySelectorAll("[data-sess]").forEach(b=>b.onclick=()=>sessModal(SESSIONS.find(s=>s.n==b.dataset.sess)));
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>slotModal(slots.find(x=>x.id===b.dataset.slot)));
+ $("nextCard").innerHTML=nx?`<p class="sec">▶ Próxima clase</p>
+ <div style="font-size:17px;font-weight:800;color:#0F2744">Sesión ${String(nx.n).padStart(2,"0")} · ${esc(nx.t)}</div>
+ <p class="sub">${nx.d.slice(8)}/${nx.d.slice(5,7)} · hora por confirmar · Grupo ${esc(sel||"A")} · B1.1</p>
+ <div class="row" style="margin-top:10px"><a class="btn navy" href="/es/clase/${nx.slug}/">Abrir contenido</a>
+ ${zoom1()?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(zoom1())}">Ir a Zoom · Parte 1</a>`:`<a class="btn gold" href="/app/herramientas/">Añadir enlace Zoom</a>`}</div>
+ ${zoom1()?"":'<p class="foot-note">El enlace de Zoom lo publica Mo antes de la clase.</p>'}`
+ :`<p class="sec">▶ Próxima clase</p><p class="sub">Nivel B1.1 terminado. Programa la siguiente clase en Herramientas.</p>`;
+ const q=$("q").value.trim().toLowerCase();
+ $("progList").innerHTML=SESSIONS.filter(s=>!q||s.t.toLowerCase().includes(q)).map(s=>`
+ <a class="prog-row" href="/es/clase/${s.slug}/"><span>${esc(s.t)}<small>SESIÓN ${String(s.n).padStart(2,"0")} · ${s.d.slice(8)}/${s.d.slice(5,7)}</small></span>
+ <span class="tag ${s.d>=today?"next":""}">${s.d<today?"VISTA ✓":s.d===today?"HOY":"PRÓXIMA"}</span></a>`).join("")||'<p class="sub">Sin sesiones con esa búsqueda.</p>';
+ $("footNote").textContent="Calendario B1.1 real (8 sesiones) + "+scopedSlots().length+" clase(s) programada(s)"+(sel?" del Grupo "+sel:"")+" · hora de El Cairo";
+}
+const shift=n=>{let[y,m]=view.split("-").map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}view=y+"-"+String(m).padStart(2,"0");render()};
+$("prevBtn").onclick=()=>shift(-1);$("nextBtn").onclick=()=>shift(1);
+$("todayBtn").onclick=()=>{view=cairoToday().slice(0,7);render()};
+$("q").oninput=render;
+async function load(user){
+ const grab=async n=>{try{const s=await getDocs(collection(db,n));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}};
+ [students,slots]=await Promise.all([grab("students"),grab("ent_ClassSlot")]);
+ if(!students.length)students=await grab("allowed_students");
+ students=students.filter(s=>!isTest(s));
+ isStudent=students.some(s=>emailOf(s)===(user.email||"").toLowerCase());
+ try{const d=await getDoc(doc(db,"class_settings","main"));if(d.exists())settings=d.data()}catch(e){}
+ if(!zoom1()){try{const r=await fetch("/assets/class-settings.json",{cache:"no-store"});if(r.ok)settings={...settings,...await r.json()}}catch(e){}}
+ if(!zoom1()){try{settings={...settings,...JSON.parse(localStorage.getItem("swm_class_settings")||"{}")}}catch(e){}}
+ render();
+}
+onAuthStateChanged(auth,u=>{if(!u){$("msg").innerHTML=`Entra primero con tu cuenta. <a class="btn navy" href="/app/#/login">Entrar</a>`;render();return}load(u)});
+render();
+</script></body></html>
