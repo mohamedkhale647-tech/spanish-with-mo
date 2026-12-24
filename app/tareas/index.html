@@ -33,7 +33,7 @@ audio{width:100%;margin:6px 0}.resp{background:#FAF8F3;border:1px solid #E5E1D8;
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,getDocs,doc,updateDoc,addDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,getDocs,doc,getDoc,updateDoc,addDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import{esc as _esc,clean,ts,nameOf,emailOf,levelOf,groupOf,groupKey,isTest}from"../teacher-bi-state.js";
 const esc=v=>_esc(clean(v));
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
@@ -77,7 +77,7 @@ function render(){
   return`<article class="stu" data-id="${esc(x.id)}"><div class="stu-h"><div class="stu-ava">${esc(ini)}</div><div><b>${esc(nameOf(s))}</b><div class="em">${esc(x.student_email||emailOf(s))} · ${esc(levelOf(s))}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""} · ${ago(when(x))}</div></div>
   <span class="badge ${done(x)?"ok":"late"}">${done(x)?"Corregida ✓":"Pendiente"}</span></div>
   <div class="task"><span>${isOral(x)?"🎙 Oral":"✍ Escrita"}${x.session?" · Sesión "+esc(x.session):""} — <b>${esc(titleOf(x))}</b>${x.score!=null?" · Nota: <b>"+esc(x.score)+" / 10</b>":""}</span></div>
-  ${audio?`<audio controls src="${esc(audio)}"></audio>`:""}
+  ${audio?(audio.startsWith("clip:")?`<button class="btn sm navy" data-clip="${esc(audio.slice(5))}">▶ Escuchar grabación del estudiante</button><span id="clip-${esc(x.id)}"></span>`:`<audio controls src="${esc(audio)}"></audio>`):""}
   ${x.response?`<div class="resp">${esc(x.response)}</div>`:""}
   ${x.auto_feedback?`<div class="focus">Automático: ${esc(x.auto_feedback)}</div>`:""}
   ${x.teacher_feedback?`<div class="focus">Tu feedback: ${esc(x.teacher_feedback)}</div>`:""}
@@ -91,18 +91,30 @@ function render(){
   :`<div class="msg">Sin entregas con este grupo/filtro. Los conteos son reales.</div>`;
  $("footNote").textContent="Viendo "+gLabel+" · "+rows.length+" de "+all.length+" entrega(s) · feedback guardado en la entrega y aviso al estudiante";
  document.querySelectorAll("#grid .stu").forEach(card=>{const id=card.dataset.id,x=subs.find(s=>s.id===id);
-  card.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act,x,card,b))});
+  card.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act,x,card,b));
+  const cb=card.querySelector("[data-clip]");if(cb)cb.onclick=async()=>{cb.disabled=true;cb.textContent="Cargando audio…";
+   try{const d=await getDoc(doc(db,"voice_clips",cb.dataset.clip));if(!d.exists())throw new Error("borrado");
+    const a=document.createElement("audio");a.controls=true;a.src=d.data().data;cb.replaceWith(a);a.play().catch(()=>{})}
+   catch(e){cb.disabled=false;cb.textContent="▶ Audio no disponible (borrado a los 40 días o sin permiso)"}}});
 }
 async function act(kind,x,card,btn){
  const st=$("st-"+x.id),txt=($("fb-"+x.id)||{}).value.trim(),s=stuOf(x);
  if(kind==="rec"){
   if(recs[x.id]){recs[x.id].stop();return}
   try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-   const mr=new MediaRecorder(stream),ch=[];recs[x.id]=mr;
-   mr.ondataavailable=e=>ch.push(e.data);
-   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());delete recs[x.id];btn.textContent="🎙 Grabar feedback";btn.classList.remove("rec");
-    const r=new FileReader();r.onload=()=>{x._fbAudio=r.result;st.textContent="Audio listo ✓ Pulsa «Enviar al estudiante»."};r.readAsDataURL(new Blob(ch,{type:mr.mimeType}))};
-   mr.start();btn.textContent="⏹ Detener";btn.classList.add("rec");st.textContent="Grabando…";
+   if(typeof MediaRecorder==="undefined")throw new Error("este navegador no graba audio; escribe el feedback o usa Chrome");
+   const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+   let mr;try{mr=new MediaRecorder(stream,{audioBitsPerSecond:32000,...(mime?{mimeType:mime}:{})})}catch(e){mr=new MediaRecorder(stream)}
+   const ch=[];recs[x.id]=mr;let sec=0;
+   mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+   mr.onstop=()=>{clearInterval(mr._timer);stream.getTracks().forEach(t=>t.stop());delete recs[x.id];btn.textContent="🎙 Grabar feedback";btn.classList.remove("rec");
+    const blob=new Blob(ch,{type:mr.mimeType||mime||"audio/webm"});
+    const r=new FileReader();r.onload=()=>{x._fbAudio=r.result;
+     st.innerHTML="Audio listo ✓ ("+sec+" s) Escúchalo y pulsa «Enviar al estudiante». ";
+     const a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(blob);st.appendChild(a)};
+    r.readAsDataURL(blob)};
+   mr.start(250);btn.textContent="⏹ Detener";btn.classList.add("rec");st.textContent="Grabando… 0 s / 90 s";
+   mr._timer=setInterval(()=>{sec++;st.textContent="Grabando… "+sec+" s / 90 s";if(sec>=90&&mr.state==="recording")mr.stop()},1000);
   }catch(e){st.textContent="No se pudo usar el micrófono: "+e.message}
   return}
  if(kind==="wa"){

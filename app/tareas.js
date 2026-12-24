@@ -140,9 +140,13 @@ function studentPanel(){
   var btn=this,info=box.querySelector("#swm-t-recinfo");
   if(rec&&rec.state==="recording"){rec.stop();return}
   try{
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("sin-microfono");
    var stream=await navigator.mediaDevices.getUserMedia({audio:true});
    chunks=[];recSec=0;audioBlob=null;
-   rec=new MediaRecorder(stream,{audioBitsPerSecond:32000});
+   if(typeof MediaRecorder==="undefined"){stream.getTracks().forEach(function(x){x.stop()});throw new Error("sin-grabadora")}
+   var mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(function(m){try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+   try{rec=new MediaRecorder(stream,Object.assign({audioBitsPerSecond:32000},mime?{mimeType:mime}:{}))}
+   catch(e){rec=new MediaRecorder(stream)}
    rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
    rec.onstop=function(){try{recog&&recog.stop()}catch(e){} stream.getTracks().forEach(function(t){t.stop()});clearInterval(recTimer);
     audioBlob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
@@ -156,7 +160,7 @@ function studentPanel(){
    }catch(e){recog=null}
    rec.start();btn.textContent="■ Parar";
    recTimer=setInterval(function(){recSec++;info.textContent="Grabando… "+recSec+" s / 90 s";if(recSec>=90)rec.stop()},1000);
-  }catch(e){say("No pude usar el micrófono. Permite el micrófono en el navegador o escribe tu respuesta.",false)}
+  }catch(e){say(e&&e.message==="sin-grabadora"?"Este navegador no puede grabar audio aquí. Abre la página en Chrome o escribe tu respuesta.":"No pude usar el micrófono. Permite el micrófono en el navegador (candado 🔒 junto a la dirección) o escribe tu respuesta.",false)}
  };
  box.querySelector("#swm-t-send").onclick=async function(){
   var btn=this,text=box.querySelector("#swm-t-text").value.trim();
@@ -165,15 +169,15 @@ function studentPanel(){
   btn.disabled=true;btn.textContent="Enviando…";
   try{
    await initFb();if(!user)throw new Error("sin-sesion");
-   var fs=fb.fs,now=new Date(),exp=new Date(now.getTime()+KEEP*DAY).toISOString(),fileUri="";
+   var fs=fb.fs,now=new Date(),exp=new Date(now.getTime()+KEEP*DAY).toISOString(),fileUri="",audioLost=false;
    if(audioBlob){
     var dataUri=await new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result))};r.onerror=rej;r.readAsDataURL(audioBlob)});
     if(dataUri.length>800000)throw new Error("audio-largo");
-    var clip=await fs.addDoc(fs.collection(fb.db,"voice_clips"),{
+    try{var clip=await fs.addDoc(fs.collection(fb.db,"voice_clips"),{
      created_by_id:user.uid,student_email:String(user.email||"").toLowerCase(),
      student_name:user.displayName||user.email,created_date:now.toISOString(),
      seconds:recSec,data:dataUri,expires_at:exp});
-    fileUri="clip:"+clip.id;
+    fileUri="clip:"+clip.id;}catch(e){fileUri="";audioLost=true}
    }
    var confAvg=recogConf.length?recogConf.reduce(function(a,b){return a+b},0)/recogConf.length:null;
    var fbk=autoFeedback(text,audioBlob?recSec:0,audioBlob?transcript:"",confAvg);
@@ -203,7 +207,7 @@ function studentPanel(){
      last_score:fbk.score,last_at:now.toISOString(),mistake_counts:counts,
      top_mistakes:fbk.mistakes.slice(0,5)}},{merge:true});
    }catch(e){}
-   say("¡Enviada! Tu nota: "+fbk.score+"/"+fbk.max+". "+fbk.text+(fbk.mistakes.length?" A practicar: "+fbk.mistakes.map(function(m){return m.category+": "+m.tag}).join(" · ")+".":" Sin errores detectados.")+" El audio/texto se borra el "+fmtDate(exp)+"; tu nota y resumen de errores quedan en tu perfil.",true);
+   say((audioLost?"Tu texto llegó, pero el audio no se pudo guardar (permiso de la base de datos). Avísale a Mo. ":"")+"¡Enviada! Tu nota: "+fbk.score+"/"+fbk.max+". "+fbk.text+(fbk.mistakes.length?" A practicar: "+fbk.mistakes.map(function(m){return m.category+": "+m.tag}).join(" · ")+".":" Sin errores detectados.")+" El audio/texto se borra el "+fmtDate(exp)+"; tu nota y resumen de errores quedan en tu perfil.",true);
    audioBlob=null;box.querySelector("#swm-t-text").value="";
    cleanupExpired(true);
   }catch(e){
@@ -359,8 +363,17 @@ async function studentProgress(){
   var misSnap=await fs.getDocs(fs.query(fs.collection(fb.db,"ent_Mistake"),fs.where("student_email","==",email))).catch(function(){return{docs:[]}});
   var subs=subSnap.docs.map(function(d){return Object.assign({id:d.id},d.data())});
   var mis=misSnap.docs.map(function(d){return d.data()});
+  subs.sort(function(a,b){return String(b.created_date||"").localeCompare(String(a.created_date||""))});
+  var fbHtml=subs.slice(0,10).map(function(x){
+   var hasFb=x.teacher_feedback||x.teacher_feedback_audio;
+   return '<div style="background:#fff;border:1px solid #E5DFD3;border-radius:14px;padding:12px;margin:10px 0">'
+   +'<b style="color:#0E3A6E">'+esc(cleanText(x.prompt||"Mi tarea"))+'</b>'
+   +'<div style="color:#667;font-size:12px">'+fmtDate(x.created_date)+(x.auto_score!=null?" · nota automática "+x.auto_score+"/10":"")+(hasFb?" · ✓ corregida por Mo":" · esperando corrección")+'</div>'
+   +(x.teacher_feedback?'<p style="background:#FFF8E6;border:1px solid #C9A227;border-radius:10px;padding:9px;margin:8px 0"><b>Feedback de Mo:</b> '+esc(x.teacher_feedback)+'</p>':"")
+   +(x.teacher_feedback_audio?'<audio controls src="'+esc(x.teacher_feedback_audio)+'" style="width:100%"></audio>':"")
+   +'</div>'}).join("");
   box.querySelector("#swm-mp-body").innerHTML=subs.length||mis.length
-   ?summaryHTML(summarize(subs,mis),"Tu resumen desde que empezaste")
+   ?summaryHTML(summarize(subs,mis),"Tu resumen desde que empezaste")+(fbHtml?'<h3 style="color:#0E3A6E;margin:16px 0 4px">Mis entregas y el feedback de Mo</h3>'+fbHtml:"")
    :"<p>Todavía no enviaste tareas. Cuando envíes, aquí verás tu nota y en qué fallas.</p>";
  }catch(e){box.querySelector("#swm-mp-body").textContent="No se pudo cargar tu progreso."}
 }
