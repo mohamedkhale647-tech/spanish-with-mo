@@ -7,7 +7,7 @@
 <button class="icon-btn" id="burger">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiante, grupo, error..."></div>
 <a class="btn" href="/app/#/calendar">📅 Sesión de hoy</a>
-<a class="btn" href="/app/#/tasks">🔔 Pendientes</a>
+<a class="btn" href="/app/tareas/">🔔 Pendientes</a>
 <a class="btn navy" href="/app/alumnos/">Gestión de Alumnos</a>
 <div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
@@ -31,7 +31,7 @@ import{esc as _esc,clean,ts,nameOf,emailOf,levelOf,groupOf,groupKey,isTest}from"
 const esc=v=>_esc(clean(v));
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const NAV=[["Inicio","/app/#/sessions"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/#/tasks"],["Calendario y Clases","/app/#/calendar"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/?herramientas=1#/teacher"]];
+const NAV=[["Inicio","/app/#/sessions"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/#/calendar"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/?herramientas=1#/teacher"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===3?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
 $("collapse").onclick=()=>$("shell").classList.toggle("collapsed");
 $("burger").onclick=()=>$("shell").classList.toggle("open");
@@ -75,7 +75,7 @@ function render(){
  $("msg").style.display="none";
  $("kpis").innerHTML=`
  <div class="kpi"><div class="t"><span>Nota media · ${esc(gLabel)}</span><a class="btn sm" href="/app/bi/">Informe BI</a></div><div class="v">${avg===null?"—":avg.toFixed(1)+" / 10"}</div><div class="s">${sc.length?sc.length+" envío(s) con nota":"sin notas todavía"}</div></div>
- <div class="kpi"><div class="t"><span>Entregas</span><a class="btn sm" href="/app/#/tasks">Revisar</a></div><div class="v">${all.length}</div><div class="s">${pend} pendiente(s) de corregir</div></div>
+ <div class="kpi"><div class="t"><span>Entregas</span><a class="btn sm" href="/app/tareas/">Revisar</a></div><div class="v">${all.length}</div><div class="s">${pend} pendiente(s) de corregir</div></div>
  <div class="kpi"><div class="t"><span>Estudiantes con nota</span></div><div class="v">${scoped.filter(s=>subsOf(s).some(x=>!isNaN(Number(x.score)))).length} / ${scoped.length}</div><div class="s">del grupo seleccionado</div></div>
  <div class="kpi"><div class="t"><span>Error más frecuente</span></div><div class="v" style="font-size:18px">${top?esc(top[0]):"—"}</div><div class="s">${top?top[1]+" vez/veces registrado":"sin errores registrados"}</div></div>`;
  $("grid").innerHTML=rows.length?rows.map(r=>{const s=r.s,ini=nameOf(s).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
@@ -83,7 +83,7 @@ function render(){
   return`<article class="stu"><div class="stu-h"><div class="stu-ava">${esc(ini)}</div><div><b>${esc(nameOf(s))}</b><div class="em">${esc(emailOf(s)||"sin email")} · ${esc(levelOf(s))}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""}</div></div><span class="badge ${r.pend?"late":"ok"}">${r.pend?r.pend+" pendiente(s)":"Al día"}</span></div>
   <div class="stats"><span>Nota media: <b>${r.avg===null?"—":r.avg.toFixed(1)+" / 10"}</b></span><span>Entregas: <b>${r.my.length}</b></span><span>Última: <b>${ago(r.last)}</b></span></div>
   <div class="bar"><i style="width:${r.avg===null?0:Math.min(100,r.avg*10)}%"></i></div>
-  <div class="task"><span><b>Errores frecuentes:</b> ${r.errs.length?r.errs.slice(0,5).map(([t,n])=>`<span class="tag">${esc(t)} · ${n}</span>`).join(""):'<span class="sub">sin errores registrados</span>'}</span><a class="btn sm" href="/app/#/tasks">Ver entregas</a></div>
+  <div class="task"><span><b>Errores frecuentes:</b> ${r.errs.length?r.errs.slice(0,5).map(([t,n])=>`<span class="tag">${esc(t)} · ${n}</span>`).join(""):'<span class="sub">sin errores registrados</span>'}</span><a class="btn sm" href="/app/tareas/">Ver entregas</a></div>
   ${focus?`<div class="focus">Foco: ${esc(typeof focus==="string"?focus:JSON.stringify(focus))}</div>`:""}
   </article>`}).join(""):`<div class="msg">Sin estudiantes con este grupo/búsqueda. Los conteos son reales.</div>`;
  $("footNote").textContent="Viendo "+gLabel+" · "+rows.length+" de "+scoped.length+" estudiante(s) · datos reales de Firebase";

@@ -1,0 +1,137 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Tareas y Entregas</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-tareas"><style>
+.tabs{display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid #E5E1D8;margin:14px 0}.tabs button{background:none;border:0;padding:8px 2px;font-weight:600;color:#64748b;cursor:pointer}.tabs button.on{color:#0F2744;border-bottom:3px solid #C99A2E}
+.bar{height:6px;background:#efeae0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#C99A2E}
+textarea{width:100%;box-sizing:border-box;border:1px solid #E5E1D8;border-radius:8px;padding:8px;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rec{background:#b91c1c!important;color:#fff!important}.wa{background:#128C4A!important;color:#fff!important;border-color:#128C4A!important}
+audio{width:100%;margin:6px 0}.resp{background:#FAF8F3;border:1px solid #E5E1D8;border-radius:8px;padding:8px;white-space:pre-wrap}
+</style></head><body>
+<div class="shell" id="shell"><aside class="side"><div class="side-top">
+<div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
+<nav class="nav" id="nav"></nav></div>
+<div class="foot"><span class="foot-t">Spanish with Mo · BI Suite v2.5</span><button class="icon-btn" id="collapse">⇄</button></div></aside>
+<div class="main"><header class="top">
+<button class="icon-btn" id="burger">☰</button>
+<div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiante, tarea, sesión..."></div>
+<a class="btn" href="/app/#/calendar">📅 Sesión de hoy</a><a class="btn" href="/app/bi/">🔔 Pendientes</a>
+<a class="btn navy" href="/app/alumnos/">Gestión de Alumnos</a>
+<div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+</header>
+<main class="content"><section style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;padding:20px;overflow-x:clip">
+<div class="crumb">Panel del Profesor › Tareas y Entregas › <span id="crumbGroup">Todos</span></div>
+<div class="head"><div><h1>Tareas y Entregas 📝</h1><p class="sub" id="subtitle">Entregas reales · envía feedback en audio o texto al estudiante y por WhatsApp</p></div>
+<div class="row"><button class="btn" id="exportBtn">⬇ Exportar Reporte</button><a class="btn" href="/app/alumnos/">⚙ Ajustes de tareas</a></div></div>
+<section class="selbar"><div class="selrow"><b style="font-size:12px">📁 Grupo:</b><span id="tabs" class="selrow" style="display:contents"></span><span style="flex:1"></span>
+<label>Tipo: <select id="ftype"><option value="">Todos</option><option value="oral">Orales</option><option value="escrita">Escritas</option></select></label>
+<label>Ordenar: <select id="sort"><option value="pend">Pendientes primero</option><option value="new">Más recientes</option><option value="old">Más antiguas</option><option value="nombre">Nombre</option></select></label></div></section>
+<div class="msg" id="msg">Cargando entregas reales…</div>
+<section class="kpis" id="kpis"></section>
+<div class="tabs" id="ftabs"></div>
+<section class="grid" id="grid"></section>
+<p class="foot-note" id="footNote"></p>
+</section></main></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,getDocs,doc,updateDoc,addDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{esc as _esc,clean,ts,nameOf,emailOf,levelOf,groupOf,groupKey,isTest}from"../teacher-bi-state.js";
+const esc=v=>_esc(clean(v));
+const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const NAV=[["Inicio","/app/#/sessions"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/#/calendar"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/?herramientas=1#/teacher"]];
+$("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===4?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
+$("collapse").onclick=()=>$("shell").classList.toggle("collapsed");$("burger").onclick=()=>$("shell").classList.toggle("open");
+let students=[],subs=[],sel=localStorage.getItem("swm_alumnos_group")||"",ftab="",recs={};
+const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3500)};
+const stuOf=x=>students.find(s=>emailOf(s)===(x.student_email||x.email||"").toLowerCase()||s.id===x.student_id)||{};
+const when=x=>ts(x.created_at||x.creado_en||x.timestamp||x.submitted_at);
+const isOral=x=>!!(x.file_uri||x.audio||x.audio_url)||/oral|audio|graba/i.test(JSON.stringify([x.type,x.tipo,x.task,x.title]));
+const done=x=>!!(x.reviewed||x.revisado||x.teacher_feedback||x.feedback);
+const titleOf=x=>clean(x.task_title||x.title||x.task||x.tarea||x.prompt||"Tarea sin título");
+function ago(t){if(!t)return"—";const d=Math.floor((Date.now()-t)/864e5);return d<=0?"hoy":d===1?"hace 1 día":"hace "+d+" días"}
+function scoped(){return subs.filter(x=>{const s=stuOf(x);return !sel||(sel==="__none"?!groupKey(s):groupKey(s)===sel)})}
+function render(){
+ const groups=[...new Set(students.map(groupKey).filter(Boolean))].sort();
+ if(sel&&sel!=="__none"&&!groups.includes(sel))sel="";
+ const cnt=g=>students.filter(s=>groupKey(s)===g).length;
+ $("tabs").innerHTML=`<button class="chip ${!sel?"on":""}" data-g="">Todos (${students.length})</button>`+groups.map(g=>`<button class="chip ${sel===g?"on":""}" data-g="${esc(g)}">Grupo ${esc(g)} (${cnt(g)})</button>`).join("")+(students.some(s=>!groupKey(s))?`<button class="chip ${sel==="__none"?"on":""}" data-g="__none">Sin grupo</button>`:"");
+ document.querySelectorAll("#tabs .chip").forEach(c=>c.onclick=()=>{sel=c.dataset.g;localStorage.setItem("swm_alumnos_group",sel);render()});
+ const all=scoped(),pend=all.filter(x=>!done(x)),sent=all.filter(done);
+ const gLabel=sel==="__none"?"Sin grupo":sel?"Grupo "+sel:"Todos los grupos";
+ $("crumbGroup").textContent=gLabel;$("msg").style.display="none";
+ const pct=all.length?Math.round(sent.length/all.length*100):0;
+ $("kpis").innerHTML=`
+ <div class="kpi"><div class="t"><span>Pendientes · ${esc(gLabel)}</span></div><div class="v">${pend.length}</div><div class="s">entregas por corregir</div><div class="bar"><i style="width:${all.length?pend.length/all.length*100:0}%"></i></div></div>
+ <div class="kpi"><div class="t"><span>Corregidas</span></div><div class="v">${sent.length}</div><div class="s">con feedback enviado</div><div class="bar"><i style="width:${pct}%"></i></div></div>
+ <div class="kpi"><div class="t"><span>Progreso</span></div><div class="v">${pct}%</div><div class="s">${sent.length} / ${all.length} entregas corregidas</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+ const T=[["","Todas",all.length],["oral","Orales",all.filter(isOral).length],["escrita","Escritas",all.filter(x=>!isOral(x)).length],["pend","Pendientes",pend.length],["sent","Corregidas",sent.length]];
+ $("ftabs").innerHTML=T.map(t=>`<button data-t="${t[0]}" class="${ftab===t[0]?"on":""}">${t[1]} (${t[2]})</button>`).join("");
+ document.querySelectorAll("#ftabs button").forEach(b=>b.onclick=()=>{ftab=b.dataset.t;render()});
+ const q=$("q").value.trim().toLowerCase(),ft=$("ftype").value;
+ let rows=all.filter(x=>(!ftab||(ftab==="oral"?isOral(x):ftab==="escrita"?!isOral(x):ftab==="pend"?!done(x):done(x)))&&(!ft||(ft==="oral"?isOral(x):!isOral(x))));
+ if(q)rows=rows.filter(x=>JSON.stringify([nameOf(stuOf(x)),x.student_email,titleOf(x),x.session]).toLowerCase().includes(q));
+ const so=$("sort").value;
+ rows.sort((a,b)=>so==="new"?when(b)-when(a):so==="old"?when(a)-when(b):so==="nombre"?nameOf(stuOf(a)).localeCompare(nameOf(stuOf(b))):(done(a)-done(b))||when(b)-when(a));
+ $("grid").innerHTML=rows.length?rows.map(x=>{const s=stuOf(x),ini=nameOf(s).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"?";
+  const audio=x.file_uri||x.audio||x.audio_url||"",phone=String(s.phone||s.telefono||s.whatsapp||"").replace(/\D/g,"");
+  return`<article class="stu" data-id="${esc(x.id)}"><div class="stu-h"><div class="stu-ava">${esc(ini)}</div><div><b>${esc(nameOf(s))}</b><div class="em">${esc(x.student_email||emailOf(s))} · ${esc(levelOf(s))}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""} · ${ago(when(x))}</div></div>
+  <span class="badge ${done(x)?"ok":"late"}">${done(x)?"Corregida ✓":"Pendiente"}</span></div>
+  <div class="task"><span>${isOral(x)?"🎙 Oral":"✍ Escrita"}${x.session?" · Sesión "+esc(x.session):""} — <b>${esc(titleOf(x))}</b>${x.score!=null?" · Nota: <b>"+esc(x.score)+" / 10</b>":""}</span></div>
+  ${audio?`<audio controls src="${esc(audio)}"></audio>`:""}
+  ${x.response?`<div class="resp">${esc(x.response)}</div>`:""}
+  ${x.auto_feedback?`<div class="focus">Automático: ${esc(x.auto_feedback)}</div>`:""}
+  ${x.teacher_feedback?`<div class="focus">Tu feedback: ${esc(x.teacher_feedback)}</div>`:""}
+  ${x.teacher_feedback_audio?`<audio controls src="${esc(x.teacher_feedback_audio)}"></audio>`:""}
+  <textarea rows="2" placeholder="Escribe tu feedback para el estudiante…" id="fb-${esc(x.id)}">${esc(x.teacher_feedback||"")}</textarea>
+  <div class="row">
+   <button class="btn sm" data-act="rec">🎙 Grabar feedback</button>
+   <button class="btn sm navy" data-act="send">Enviar al estudiante</button>
+   <button class="btn sm wa" data-act="wa">${phone?"💬 WhatsApp":"💬 WhatsApp (sin número)"}</button>
+  </div><div class="em" id="st-${esc(x.id)}"></div></article>`}).join("")
+  :`<div class="msg">Sin entregas con este grupo/filtro. Los conteos son reales.</div>`;
+ $("footNote").textContent="Viendo "+gLabel+" · "+rows.length+" de "+all.length+" entrega(s) · feedback guardado en la entrega y aviso al estudiante";
+ document.querySelectorAll("#grid .stu").forEach(card=>{const id=card.dataset.id,x=subs.find(s=>s.id===id);
+  card.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act,x,card,b))});
+}
+async function act(kind,x,card,btn){
+ const st=$("st-"+x.id),txt=($("fb-"+x.id)||{}).value.trim(),s=stuOf(x);
+ if(kind==="rec"){
+  if(recs[x.id]){recs[x.id].stop();return}
+  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const mr=new MediaRecorder(stream),ch=[];recs[x.id]=mr;
+   mr.ondataavailable=e=>ch.push(e.data);
+   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());delete recs[x.id];btn.textContent="🎙 Grabar feedback";btn.classList.remove("rec");
+    const r=new FileReader();r.onload=()=>{x._fbAudio=r.result;st.textContent="Audio listo ✓ Pulsa «Enviar al estudiante»."};r.readAsDataURL(new Blob(ch,{type:mr.mimeType}))};
+   mr.start();btn.textContent="⏹ Detener";btn.classList.add("rec");st.textContent="Grabando…";
+  }catch(e){st.textContent="No se pudo usar el micrófono: "+e.message}
+  return}
+ if(kind==="wa"){
+  const phone=String(s.phone||s.telefono||s.whatsapp||"").replace(/\D/g,"");
+  const msg="Hola "+nameOf(s)+", soy Mo. Feedback de tu tarea «"+titleOf(x)+"»: "+(txt||x.teacher_feedback||"míralo en tu panel de Spanish with Mo.");
+  if(phone)window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+  else{navigator.clipboard&&navigator.clipboard.writeText(msg);st.textContent="Sin teléfono registrado: mensaje copiado para pegarlo en WhatsApp."}
+  return}
+ if(kind==="send"){
+  if(!txt&&!x._fbAudio){st.textContent="Escribe o graba el feedback primero.";return}
+  btn.disabled=true;st.textContent="Enviando…";
+  try{
+   const upd={teacher_feedback:txt,reviewed:true,feedback_at:new Date().toISOString()};
+   if(x._fbAudio){if(x._fbAudio.length>800000)throw new Error("audio demasiado largo, graba uno más corto");upd.teacher_feedback_audio=x._fbAudio}
+   await updateDoc(doc(db,"ent_Submission",x.id),upd);
+   await addDoc(collection(db,"ent_Signal"),{type:"feedback",student_email:x.student_email||emailOf(s),submission_id:x.id,text:txt,created_at:new Date().toISOString()}).catch(()=>{});
+   Object.assign(x,upd);toast("Feedback enviado a "+nameOf(s));render();
+  }catch(e){btn.disabled=false;st.textContent="No se pudo enviar (reglas de Firestore?): "+e.message}
+ }
+}
+$("exportBtn").onclick=()=>{const rows=scoped().map(x=>[nameOf(stuOf(x)),x.student_email||"",titleOf(x),x.session||"",x.score??"",done(x)?"corregida":"pendiente",x.teacher_feedback||""]);
+ const csv="\ufeffEstudiante,Email,Tarea,Sesión,Nota,Estado,Feedback\n"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="tareas-entregas.csv";a.click()};
+async function load(){
+ const grab=async n=>{try{const s=await getDocs(collection(db,n));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}};
+ [students,subs]=await Promise.all([grab("students"),grab("ent_Submission")]);
+ if(!students.length)students=await grab("allowed_students");
+ students=students.filter(s=>!isTest(s));render();
+}
+$("q").oninput=render;$("sort").onchange=render;$("ftype").onchange=render;
+onAuthStateChanged(auth,u=>{if(!u){$("msg").innerHTML=`Entra primero con tu cuenta de profesor. <a class="btn navy" href="/app/#/login">Entrar</a>`;return}load()});
+</script></body></html>
