@@ -1,8 +1,8 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-modular"><link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-modular"><link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="../teacher-shell.css?v=20261224-shell"></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
-<nav class="nav" id="nav"></nav></div>
-<div class="foot"><span class="foot-t">Spanish with Mo · BI Suite v2.5</span><button class="icon-btn" id="collapse">⇄</button></div></aside>
+<nav class="nav" id="nav"><a href="/app/bi/" class=""><span>▦</span><span class="lbl">Inicio</span></a><a href="/app/bi/" class=""><span>▦</span><span class="lbl">Dashboard BI</span></a><a href="/app/alumnos/" class="on"><span>▦</span><span class="lbl">Gestión de Alumnos</span></a><a href="/app/rendimiento/" class=""><span>▦</span><span class="lbl">Rendimiento y Notas</span></a><a href="/app/tareas/" class=""><span>▦</span><span class="lbl">Tareas y Entregas</span></a><a href="/app/calendario/" class=""><span>▦</span><span class="lbl">Calendario y Clases</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Contenido Multimedia</span></a><a href="/app/acceso/" class=""><span>▦</span><span class="lbl">Acceso y Zoom</span></a><a href="/app/herramientas/" class=""><span>▦</span><span class="lbl">Configuración</span></a></nav></div>
+<div class="foot"><button class="logout-btn" type="button">⏻ Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · BI Suite v2.5</span></div></aside>
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiantes, tareas, notas, nivel, asistencia..."></div>
@@ -10,7 +10,7 @@
 <button class="btn" id="bellBtn" aria-label="Avisos">🔔</button>
 <button class="btn navy" id="zoomBtn">Ir a Zoom (En vivo)</button>
 <a class="btn" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
-<div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+<button class="logout-top" type="button">⏻ Salir</button><div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
 <main class="content"><section class="swm-group-ctrl" style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;padding:20px;overflow-x:clip">
 <div class="crumb">Panel del Profesor › Gestión de Alumnos › <span id="crumbGroup">B1.1</span></div>
@@ -38,4 +38,4 @@
 </section></main></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row"><button class="btn" id="modalClose">Cerrar</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script type="module" src="../teacher-bi-view.js?v=20261224-inicio-bi"></script></body></html>
+<script type="module" src="../teacher-bi-view.js?v=20261224-inicio-bi"></script><script type="module" src="../teacher-shell.js?v=20261224-shell"></script></body></html>
