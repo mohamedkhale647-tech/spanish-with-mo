@@ -10,10 +10,10 @@ input[type=url],input[type=email]{flex:1 1 220px}
 .badge{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:800}
 .on{background:#dcfce7;color:#166534}.off{background:#fee2e2;color:#991b1b}
 .ava2{width:38px;height:38px;border-radius:50%;background:#0F2744;color:#C99A2E;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="../teacher-shell.css?v=20261224-shell"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="../teacher-shell.css?v=20261224-sesiones-avisos"></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
-<nav class="nav" id="nav"><a href="/app/bi/" class=""><span>▦</span><span class="lbl">Inicio</span></a><a href="/app/bi/" class=""><span>▦</span><span class="lbl">Dashboard BI</span></a><a href="/app/alumnos/" class=""><span>▦</span><span class="lbl">Gestión de Alumnos</span></a><a href="/app/rendimiento/" class=""><span>▦</span><span class="lbl">Rendimiento y Notas</span></a><a href="/app/tareas/" class=""><span>▦</span><span class="lbl">Tareas y Entregas</span></a><a href="/app/calendario/" class=""><span>▦</span><span class="lbl">Calendario y Clases</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Contenido Multimedia</span></a><a href="/app/acceso/" class="on"><span>▦</span><span class="lbl">Acceso y Zoom</span></a><a href="/app/herramientas/" class=""><span>▦</span><span class="lbl">Configuración</span></a></nav></div>
+<nav class="nav" id="nav"><a href="/app/bi/" class=""><span>▦</span><span class="lbl">Inicio</span></a><a href="/app/bi/" class=""><span>▦</span><span class="lbl">Dashboard BI</span></a><a href="/app/alumnos/" class=""><span>▦</span><span class="lbl">Gestión de Alumnos</span></a><a href="/app/rendimiento/" class=""><span>▦</span><span class="lbl">Rendimiento y Notas</span></a><a href="/app/tareas/" class=""><span>▦</span><span class="lbl">Tareas y Entregas</span></a><a href="/app/calendario/" class=""><span>▦</span><span class="lbl">Calendario y Clases</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Sesiones</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Contenido Multimedia</span></a><a href="/app/acceso/" class="on"><span>▦</span><span class="lbl">Acceso y Zoom</span></a><a href="/app/herramientas/" class=""><span>▦</span><span class="lbl">Configuración</span></a></nav></div>
 <div class="foot"><button class="logout-btn" type="button">⏻ Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · BI Suite v2.5</span></div></aside>
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger" aria-label="Menú">☰</button>
@@ -62,9 +62,9 @@ import{esc as _esc,clean,nameOf,emailOf,levelOf,groupKey,isTest}from"../teacher-
 const esc=v=>_esc(clean(v));
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"]];
-$("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===7?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
-$("collapse").onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
+const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Sesiones","/app/#/sessions"],["Contenido Multimedia","/app/#/sessions"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"]];
+$("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===8?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
+const _cb=$("collapse");if(_cb)_cb.onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
 let students=[],settings={};
 const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),3200)};
 const activeOf=s=>!(s.active===false||s.access===false||s.suspended===true||String(s.status||"").toLowerCase()==="suspendido");
@@ -150,4 +150,4 @@ $("saveZoom").onclick=async()=>{
 $("testZoom").onclick=()=>{const u=$("z1").value.trim();if(u)window.open(u,"_blank");else toast("Primero escribe el Enlace 1")};
 $("q").oninput=render;$("fGroup").onchange=render;$("fState").onchange=render;
 onAuthStateChanged(auth,u=>{if(!u){$("msg").innerHTML='Inicia sesión como profesor para gestionar el acceso. <a href="/app/#/login">Ir a iniciar sesión</a>';return}load()});
-</script><script type="module" src="../teacher-shell.js?v=20261224-shell"></script></body></html>
+</script><script type="module" src="../teacher-shell.js?v=20261224-sesiones-avisos"></script></body></html>
