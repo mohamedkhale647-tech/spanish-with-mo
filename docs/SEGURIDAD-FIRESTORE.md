@@ -84,3 +84,14 @@ service cloud.firestore {
 Nota: algunas colecciones `ent_*` guardan el correo en otro campo o no
 lo guardan; si una creación del estudiante falla con esta regla, hay que
 mirar ese campo concreto en vez de abrir la colección entera.
+
+
+## Control de contenido por grupo (`group_content`)
+El profesor asigna/oculta/bloquea sesiones por grupo desde Calendario. Regla necesaria:
+```
+match /group_content/{group} {
+  allow read: if request.auth != null;
+  allow write: if request.auth != null && request.auth.token.email == 'CORREO_DEL_PROFESOR';
+}
+```
+Sin esta regla, el control avisa que no pudo guardar y el alumno sigue viendo todo (por defecto abierto).
