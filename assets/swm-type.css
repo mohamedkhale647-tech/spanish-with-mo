@@ -37,4 +37,12 @@ html[data-swm-theme="dark"] body :where(.side,aside.side,.sidebar){background:va
 html[data-swm-theme="dark"] .swm-theme-btn{background:var(--swm-marine);color:var(--swm-white);border-color:rgba(255,255,255,.35)}
 html[data-swm-theme="dark"] .swm-theme-btn:hover{background:var(--swm-deep)}
 @media(max-width:640px){.swm-theme-btn{padding:8px 11px;font-size:12px}}
-@media (prefers-color-scheme:dark){html:not([data-swm-theme="light"]) body{background:#082F55!important;color:#FFFFFF!important}html:not([data-swm-theme="light"]) body :where(section,article,details,.card,.kpi,.panel,.box,.tile,table,header,.top){background:#0B3D6E!important;border-color:rgba(255,255,255,.20)!important;color:#FFFFFF!important}html:not([data-swm-theme="light"]) body :where(h1,h2,h3,h4,h5,h6,strong,b){color:#FFFFFF!important}html:not([data-swm-theme="light"]) body :where(p,span,div,li,td,th,label,small){color:#EAF1F8}html:not([data-swm-theme="light"]) body a{color:#FFFFFF}}
+
+/* screenshot calm: white cards, marine sidebar, serif display, line icons */
+html body .num,html body .kpi .num{font-family:'Fraunces',Georgia,serif!important;color:#0B3D6E}
+html body .content :where(section,article,.card,.kpi,.panel,.box,.tile){background:#fff!important;color:#243447!important}
+html body .content :where(p,span,li,td,th,label,small){color:#43536A}
+html body .content :where(h1,h2,h3){color:#0B3D6E!important}
+html body :where(input,select,textarea){background:#fff!important;color:#243447!important;border:1px solid #D9E1EA!important;border-radius:12px}
+html body .nav a svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .content{max-width:1380px}

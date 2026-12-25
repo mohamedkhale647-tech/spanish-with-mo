@@ -22,7 +22,7 @@ export function init(page,title,sub){
  <div class="main"><header class="top"><button class="btn" id="burger">☰</button><a class="btn" href="/app/#/sessions">Sesiones</a><a class="btn" href="/calendario/">📅 Calendario</a><span class="sp"></span><span id="nextLbl" class="tag"></span><div class="ava" id="ava">?</div><div><b id="uName">…</b><div style="color:#64748b;font-size:12px" id="uMeta">Estudiante</div></div></header>
  <main class="content"><div class="crumb">Panel del estudiante › ${esc(title)}</div><div class="head"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div id="body"><div class="msg">Cargando tus datos reales…</div></div></main></div></div>`;
  $("burger").onclick=()=>$("shell").classList.toggle("open");
- $("logout").onclick=async()=>{await signOut(auth);location.href="/app/#/login"};
+ $("logout").onclick=async()=>{await signOut(auth);location.href="/"};
  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
  const nx=SESSIONS.find(s=>s.d>=today);$("nextLbl").textContent=nx?`🔔 Próxima: Sesión 0${nx.n} · ${nx.t} · ${nx.d.slice(8)}/${nx.d.slice(5,7)}`:"";
  onAuthStateChanged(auth,async u=>{

@@ -7,13 +7,13 @@
 html[data-swm-theme="dark"]{color-scheme:dark}
 html[data-swm-theme="dark"] body{background:var(--swm-deep)!important;color:var(--swm-white)!important}
 html[data-swm-theme="dark"] body :where(main,.main,.content,.shell,.wrap,.container){background:var(--swm-deep)!important;color:var(--swm-white)!important}
-html[data-swm-theme="dark"] body :where(section,article,details,.card,.kpi,.panel,.box,.tile,.modal,.dialog,.top,header,table,.student-card,.session-card){background:var(--swm-marine)!important;border-color:rgba(255,255,255,.20)!important;color:var(--swm-white)!important;box-shadow:none!important}
-html[data-swm-theme="dark"] body :where(h1,h2,h3,h4,h5,h6,strong,b){color:var(--swm-white)!important}
-html[data-swm-theme="dark"] body :where(p,span,div,li,td,th,label,small,figcaption){color:var(--swm-soft)}
-html[data-swm-theme="dark"] body a{color:var(--swm-white)}
-html[data-swm-theme="dark"] body :where(input,select,textarea){background:var(--swm-deep)!important;color:var(--swm-white)!important;border-color:rgba(255,255,255,.35)!important}
+html[data-swm-theme="dark"] body :where(section,article,details,.card,.kpi,.panel,.box,.tile,.modal,.dialog,.top,header,table,.student-card,.session-card){background:var(--swm-white)!important;border-color:var(--swm-line)!important;color:var(--swm-ink)!important;box-shadow:none!important}
+html[data-swm-theme="dark"] body :where(h1,h2,h3,h4,h5,h6,strong,b){color:var(--swm-marine)!important}html[data-swm-theme="dark"] body .hero :where(h1,h2,p){color:var(--swm-white)!important}
+html[data-swm-theme="dark"] body :where(p,span,div,li,td,th,label,small,figcaption){color:var(--swm-ink)}html[data-swm-theme="dark"] body .side :where(span,div){color:var(--swm-soft)}
+html[data-swm-theme="dark"] body a{color:var(--swm-marine)}html[data-swm-theme="dark"] body .side a{color:var(--swm-soft)}
+html[data-swm-theme="dark"] body :where(input,select,textarea){background:var(--swm-white)!important;color:var(--swm-ink)!important;border-color:var(--swm-line)!important}
 html[data-swm-theme="dark"] body :where(input,textarea)::placeholder{color:var(--swm-soft);opacity:.75}
-html[data-swm-theme="dark"] body button:not(.swm-theme-btn){background:var(--swm-white)!important;color:var(--swm-marine)!important;border-color:var(--swm-white)!important}
+html[data-swm-theme="dark"] body button:not(.swm-theme-btn){background:var(--swm-marine)!important;color:var(--swm-white)!important;border-color:var(--swm-marine)!important}
 html[data-swm-theme="dark"] body :where(.side,aside.side,.sidebar){background:var(--swm-deep)!important;color:var(--swm-white)!important}
 html[data-swm-theme="dark"] .swm-theme-btn{background:var(--swm-marine);color:var(--swm-white);border-color:rgba(255,255,255,.35)}
 html[data-swm-theme="dark"] .swm-theme-btn:hover{background:var(--swm-deep)}

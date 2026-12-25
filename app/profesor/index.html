@@ -7,7 +7,7 @@ h1,h2,.num{font-family:Cairo,Inter,sans-serif}.shell{display:flex;min-height:100
 .side{width:280px;flex:0 0 280px;background:#0F2744;color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:sticky;top:0;height:100vh;z-index:30}
 .side-top{padding:26px 18px}.brand{display:flex;gap:12px;align-items:center;margin-bottom:30px;color:#fff;text-decoration:none;font-family:Cairo,Inter,sans-serif;font-size:19px;font-weight:700}
 .brand img{width:38px;height:38px;object-fit:contain}
-.nav{display:flex;flex-direction:column;gap:6px}.nav a{display:flex;gap:14px;align-items:center;padding:13px 16px;border-radius:12px;color:#dce6f2;text-decoration:none;font-size:15px}
+.nav{display:flex;flex-direction:column;gap:6px}.nav a svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav a{display:flex;gap:14px;align-items:center;padding:13px 16px;border-radius:12px;color:#dce6f2;text-decoration:none;font-size:15px}
 .nav a:hover{background:#16365d;color:#fff}.nav a.on{background:#1d4470;color:#fff}
 .foot{padding:18px;border-top:1px solid #ffffff22;color:#cbd5e1;font-size:14px}
 .logout{display:flex;gap:12px;align-items:center;background:none;border:0;color:#fff;font-size:15px;cursor:pointer;padding:10px 0 0;font-family:inherit}
@@ -49,20 +49,20 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <aside class="side"><div class="side-top">
 <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo">Spanish with Mo</a>
 <nav class="nav">
-<a class="on" href="/app/profesor/">🎓 Resumen</a>
-<a href="/app/#/sessions">📅 Sesiones</a>
-<a href="/app/tareas/">📋 Tareas</a>
-<a href="/app/alumnos/">👥 Estudiantes</a>
-<a href="#solicitudes">📩 Solicitudes</a>
-<a href="#inicios">↪ Inicios</a>
-<a href="/app/bi/">🏠 Mi panel</a>
-<a href="/app/calendario/">🗓 Calendario y Clases</a>
-<a href="/app/rendimiento/">📈 Rendimiento y Notas</a>
-<a href="/app/acceso/">🔑 Acceso y Zoom</a>
-<a href="/app/herramientas/">🛠 Herramientas</a>
-<a href="#vista-alumno">👁 Vista del alumno</a>
+<a class="on" href="/app/profesor/"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>Resumen</a>
+<a href="/app/#/sessions"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Sesiones</a>
+<a href="/app/tareas/"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 11h6M9 15h4"/></svg>Tareas</a>
+<a href="/app/alumnos/"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/></svg>Estudiantes</a>
+<a href="#solicitudes"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Solicitudes</a>
+<a href="#inicios"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Inicios</a>
+<a href="/app/bi/"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Mi panel</a>
+<a href="/app/calendario/"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg>Calendario y Clases</a>
+<a href="/app/rendimiento/"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-6 4 3 5-8"/></svg>Rendimiento y Notas</a>
+<a href="/app/acceso/"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3"/></svg>Acceso y Zoom</a>
+<a href="/app/herramientas/"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg>Herramientas</a>
+<a href="#vista-alumno"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>Vista del alumno</a>
 </nav></div>
-<div class="foot"><div id="uName">Profesor</div><button class="logout" id="logout">↪ Salir</button></div>
+<div class="foot"><div id="uName">Profesor</div><button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Salir</button></div>
 </aside>
 <div class="main">
 <button id="burger">☰ Menú</button>
@@ -77,7 +77,7 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <span class="legend"><i style="background:#0F2744"></i>Inicios de sesión<i style="background:#b9c6d6"></i>Alumnos nuevos</span>
 <h2>Actividad de los últimos 7 días</h2>
 <div style="display:flex;gap:34px;align-items:baseline"><span><span class="num" style="font-size:30px" id="totInicios">0</span> <span class="eyebrow">Inicios</span></span>
-<span><span class="num" style="font-size:30px" id="totNuevos">0</span> <span class="eyebrow">Alumnos nuevos</span></span></div>
+<span><span class="num" style="font-size:30px" id="totNuevos">0</span> <span class="eyebrow">Alumnos nuevos</span></span><span><span class="num" style="font-size:30px" id="totVisitas">0</span> <span class="eyebrow">Visitas · tráfico real</span></span></div>
 <div id="chart"></div></section>
 
 <div class="grid"><div>
@@ -118,6 +118,7 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <p class="small">El alumno entra con su correo y solo ve las sesiones asignadas a su grupo. Elige un grupo para previsualizar:</p>
 <label>Grupo</label><select id="pvGrupo"><option>Grupo A</option><option>Grupo B</option><option>Grupo C</option><option>Grupo D</option></select>
 <div id="preview" style="margin-top:14px"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0"><button class="edit" type="button" id="modeAlumno">Modo alumno</button><button class="edit" type="button" id="modeVisitante">Modo visitante · homepage pública</button></div><div id="visitorPreview" hidden><p class="small">Lo que ve quien entra desde fuera, sin cuenta: la homepage con el curso B1.1 bloqueado.</p><iframe src="/" title="Homepage pública" style="width:100%;height:520px;border:1px solid #D9E1EA;border-radius:16px;background:#fff"></iframe><p class="small"><a href="/" target="_blank" rel="noopener">Abrir homepage como visitante ↗</a></p></div>
 <p class="small"><a href="/perfil/">Perfil del alumno</a> · <a href="/mis-tareas/">Mis tareas</a> · <a href="/calendario/">Calendario del alumno</a> · <a href="/asistencia/">Asistencia</a> · <a href="/comunidad/">Comunidad</a></p></section>
 </div></div>
 </div></div></div>
@@ -133,8 +134,9 @@ const esc=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 const SESSIONS=["01 Anécdotas: ¡qué me pasó!","02 Antes y ahora","03 Metas y sueños","04 ¿Qué harías tú?","05 Una oportunidad inesperada","06 Quiero que…","07 Te recomiendo que…","08 Mi evaluación B1.1"];
 $("cSesion").innerHTML=$("tSesion").innerHTML=SESSIONS.map((s,i)=>`<option value="${i+1}">${esc(s)}</option>`).join("");
 $("today").textContent=new Date().toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long"});
+$("modeVisitante").onclick=()=>{$("visitorPreview").hidden=false;$("preview").hidden=true};$("modeAlumno").onclick=()=>{$("visitorPreview").hidden=true;$("preview").hidden=false};
 $("burger").onclick=()=>$("shell").classList.toggle("open");
-$("logout").onclick=async()=>{await signOut(auth);location.href="/app/#/login"};
+$("logout").onclick=async()=>{await signOut(auth);location.href="/"};
 const ts=v=>{if(!v)return null;if(v.toDate)return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
 const fmt=v=>{const d=ts(v);return d?d.toLocaleString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—"};
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
@@ -143,12 +145,14 @@ const empty=(t,s)=>`<div class="empty"><b>${t}</b><span>${s}</span></div>`;
 onAuthStateChanged(auth,async u=>{
  if(!u){$("gate").innerHTML='Entra primero con tu cuenta de profesor. <a href="/app/#/login"><b>Entrar</b></a>';return}
  $("uName").textContent=u.displayName||u.email||"Profesor";
- const [students,allowed,logins,subs,mistakes,att,slots,sols1,sols2,gcDocs]=await Promise.all(
+ const [students,allowed,logins,subs,mistakes,att,slots,sols1,sols2,gcDocs,visits]=await Promise.all(
   ["students","allowed_students","login_logs","ent_Submission","ent_Mistake","ent_Attendance","ent_ClassSlot","solicitudes","inscripciones","group_content"].map(all));
  const byMail=new Map();[...allowed,...students].forEach(s=>{const e=String(s.email||s.student_email||"").toLowerCase();if(e)byMail.set(e,{...byMail.get(e),...s})});
  const stu=[...byMail.values()].filter(s=>!/example|test|prueba/i.test(String(s.email||"")));
  const now=Date.now(),d7=now-7*864e5;
  const active=new Set(logins.filter(l=>ts(l.created_at||l.at||l.timestamp)?.getTime()>d7).map(l=>String(l.email||"").toLowerCase())).size;
+ const visitas7=visits.filter(v=>!v.es_prueba&&ts(v.creado_en||v.created_at||v.at)?.getTime()>d7).length;
+ $("totVisitas").textContent=visitas7;
  const scores=subs.map(s=>Number(s.score??s.auto_score)).filter(n=>isFinite(n));
  const nota=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):"—";
  const attToday=att.filter(a=>ts(a.created_at||a.date||a.at)?.toDateString()===new Date().toDateString()).length;
