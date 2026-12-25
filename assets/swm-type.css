@@ -1,48 +1,17 @@
-/* Spanish with Mo — white + marine, calm spacing (2026-12-25, Mohamed reference) */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Cairo:wght@500;600;700&display=swap');
-:root{--marine:#0B3D6E;--marine-deep:#082F55;--marine-soft:#EAF1F8;--paper:#F8F7F3;--card:#FFFFFF;--line:#E3E7EC;--ink:#243447;--muted:#64748B;--font-display:'Fraunces',Georgia,serif;--serif:'Fraunces',Georgia,serif;--sans:'Inter','Cairo',system-ui,sans-serif;--font-reading:'Inter','Cairo',system-ui,sans-serif;--font-arabic:'Cairo','Inter',system-ui,sans-serif}
-html body{background:#F8F7F3!important;color:#243447;font-family:'Inter','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif!important;font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;line-height:1.55}
-html body *:not(code):not(pre):not(kbd){font-family:'Inter','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif}
-html body h1,html body h2,html body h3{font-family:'Fraunces',Georgia,serif!important;font-weight:600;letter-spacing:0;color:#0B3D6E;line-height:1.15}
-html body h4,html body h5,html body h6{font-family:'Inter','Cairo',system-ui,sans-serif!important;font-weight:700;color:#0B3D6E}
-html body [dir=rtl],html body [lang=ar]{font-family:'Cairo','Inter',system-ui,sans-serif!important}
-html body p{line-height:1.65}
-html body a{color:#0B3D6E}
-/* calm white-marine shell everywhere */
+/* Spanish with Mo — Base44 reference: white + marine, Newsreader serif + Archivo */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap');
+:root{--marine:#0B3D6E;--marine-deep:#082F55;--marine-soft:#EAF1F8;--paper:#F8F7F3;--card:#fff;--line:#E3E7EC;--ink:#243447;--muted:#64748B;--serif:'Newsreader',Georgia,serif;--font-display:'Newsreader',Georgia,serif;--sans:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif;--font-reading:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif;--font-arabic:'IBM Plex Sans Arabic','Archivo',system-ui,sans-serif}
+html body{font-family:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.55}
+html body *:not(code):not(pre):not(kbd){font-family:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif!important}
+html body :where(h1,h2,h3,.title,.heading,.head h1,.hero h1,.num,.kpi b,.kpi strong,.kpi .num,[class*="title"],[class*="Title"]){font-family:'Newsreader',Georgia,serif!important;font-weight:600;letter-spacing:0;line-height:1.15}
+html body [dir=rtl],html body [lang=ar],html body [dir=rtl] *,html body [lang=ar] *{font-family:'IBM Plex Sans Arabic','Archivo',system-ui,sans-serif!important}
+html:not([data-swm-theme="dark"]) body{background:#F8F7F3!important;color:#243447}
+html:not([data-swm-theme="dark"]) body :where(h1,h2,h3){color:#0B3D6E}
+html:not([data-swm-theme="dark"]) body .content :where(section,article,.card,.kpi,.panel,.box,.tile){background:#fff!important;color:#243447!important}
 html body .side,html body aside.side,html body .sidebar{background:linear-gradient(180deg,#0B3D6E,#082F55)!important;color:#fff}
-html body .nav a{color:#D7E4F2}
+html body .nav a{color:#D7E4F2;display:flex;align-items:center;gap:10px}
 html body .nav a:hover{background:rgba(255,255,255,.10)!important;color:#fff}
-html body .nav a.on,html body .nav a.active{background:rgba(255,255,255,.16)!important;color:#fff!important;border-inline-start:none!important}
-html body .logout,html body .logout-btn{background:#fff!important;border-color:#fff!important;color:#0B3D6E!important}
-html body .btn.gold,html body button.gold{background:#0B3D6E!important;border-color:#0B3D6E!important;color:#fff!important}
-html body .kpi,html body .card{border-color:#E3E7EC!important;border-radius:18px;box-shadow:0 1px 3px rgba(11,61,110,.05)}
-html body .kpi b,html body .kpi strong{font-family:'Fraunces',Georgia,serif}
-/* Spanish with Mo — day/night, only white + marine (Mohamed reference) */
-:root{--swm-marine:#0B3D6E;--swm-deep:#082F55;--swm-soft:#EAF1F8;--swm-paper:#F8F7F3;--swm-white:#FFFFFF;--swm-line:#E3E7EC;--swm-ink:#243447}
-.swm-theme-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--swm-line);background:var(--swm-white);color:var(--swm-marine);border-radius:999px;padding:8px 14px;font:600 13px 'Inter','Cairo',system-ui,sans-serif;cursor:pointer;white-space:nowrap;min-height:38px}
-.swm-theme-btn:hover{background:var(--swm-soft)}
-.swm-theme-btn:focus-visible{outline:3px solid var(--swm-marine);outline-offset:2px}
-.swm-theme-float{position:fixed;inset-inline-end:16px;bottom:16px;z-index:9999;box-shadow:0 8px 24px rgba(8,47,85,.22)}
-html[data-swm-theme="dark"]{color-scheme:dark}
-html[data-swm-theme="dark"] body{background:var(--swm-deep)!important;color:var(--swm-white)!important}
-html[data-swm-theme="dark"] body :where(main,.main,.content,.shell,.wrap,.container){background:var(--swm-deep)!important;color:var(--swm-white)!important}
-html[data-swm-theme="dark"] body :where(section,article,details,.card,.kpi,.panel,.box,.tile,.modal,.dialog,.top,header,table,.student-card,.session-card){background:var(--swm-marine)!important;border-color:rgba(255,255,255,.20)!important;color:var(--swm-white)!important;box-shadow:none!important}
-html[data-swm-theme="dark"] body :where(h1,h2,h3,h4,h5,h6,strong,b){color:var(--swm-white)!important}
-html[data-swm-theme="dark"] body :where(p,span,div,li,td,th,label,small,figcaption){color:var(--swm-soft)}
-html[data-swm-theme="dark"] body a{color:var(--swm-white)}
-html[data-swm-theme="dark"] body :where(input,select,textarea){background:var(--swm-deep)!important;color:var(--swm-white)!important;border-color:rgba(255,255,255,.35)!important}
-html[data-swm-theme="dark"] body :where(input,textarea)::placeholder{color:var(--swm-soft);opacity:.75}
-html[data-swm-theme="dark"] body button:not(.swm-theme-btn){background:var(--swm-white)!important;color:var(--swm-marine)!important;border-color:var(--swm-white)!important}
-html[data-swm-theme="dark"] body :where(.side,aside.side,.sidebar){background:var(--swm-deep)!important;color:var(--swm-white)!important}
-html[data-swm-theme="dark"] .swm-theme-btn{background:var(--swm-marine);color:var(--swm-white);border-color:rgba(255,255,255,.35)}
-html[data-swm-theme="dark"] .swm-theme-btn:hover{background:var(--swm-deep)}
-@media(max-width:640px){.swm-theme-btn{padding:8px 11px;font-size:12px}}
-
-/* screenshot calm: white cards, marine sidebar, serif display, line icons */
-html body .num,html body .kpi .num{font-family:'Fraunces',Georgia,serif!important;color:#0B3D6E}
-html body .content :where(section,article,.card,.kpi,.panel,.box,.tile){background:#fff!important;color:#243447!important}
-html body .content :where(p,span,li,td,th,label,small){color:#43536A}
-html body .content :where(h1,h2,h3){color:#0B3D6E!important}
-html body :where(input,select,textarea){background:#fff!important;color:#243447!important;border:1px solid #D9E1EA!important;border-radius:12px}
+html body .nav a.on,html body .nav a.active{background:rgba(255,255,255,.16)!important;color:#fff!important}
 html body .nav a svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-html body .content{max-width:1380px}
+html body .kpi,html body .card{border-color:#E3E7EC;border-radius:18px;box-shadow:0 1px 3px rgba(11,61,110,.05)}
+html body p{line-height:1.65}
