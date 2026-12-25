@@ -7,7 +7,7 @@
 .dow div{text-align:center;font-size:11px;font-weight:800;letter-spacing:.06em;color:#64748b;padding:6px 0}
 .day{min-height:86px;border:1px solid #EFE9DC;border-radius:10px;padding:6px;background:#FFFDF8;min-width:0}
 .day.out{opacity:.35}.day.today{outline:2px solid #C99A2E;background:#FFF8E6}
-.day b{font-size:12px;color:#0F2744}.day-add{float:right;width:22px;height:22px;border-radius:6px;border:1px solid #C99A2E;background:#FFF8E6;color:#8A6A1F;font-weight:900;cursor:pointer;line-height:1;padding:0}.day-add:hover{background:#C99A2E;color:#0F2744}.hoy{font-size:9px;background:#C99A2E;color:#fff;border-radius:99px;padding:1px 6px;font-weight:800;margin-inline-start:4px}
+.day b{font-size:12px;color:#0F2744}.hoy{font-size:9px;background:#C99A2E;color:#fff;border-radius:99px;padding:1px 6px;font-weight:800;margin-inline-start:4px}
 .ev{display:block;width:100%;text-align:start;border:0;border-radius:6px;padding:3px 6px;margin-top:4px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev.done{background:#E9D9A6;color:#5c4a12}.ev.next{background:#0F2744;color:#fff}.ev.slot{background:#C99A2E;color:#fff}.ev.cancel{background:#fee2e2;color:#b91c1c;text-decoration:line-through}
 .side-card{background:#fff;border:1px solid #E5DFD3;border-radius:12px;padding:16px;margin-bottom:14px}
@@ -19,17 +19,17 @@
 input[type=date],input[type=time],select{border:1px solid #E5DFD3;border-radius:8px;padding:8px;font-size:12px;font-weight:700;color:#0F2744;background:#fff}
 @media(max-width:1100px){.cal-layout{grid-template-columns:1fr}}
 @media(max-width:760px){.day{min-height:64px;padding:4px}.ev{font-size:9px;padding:2px 4px}.cal-card{padding:10px}}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="../teacher-shell.css?v=20261224-sesiones-avisos"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
-<nav class="nav" id="nav"><a href="/app/bi/" class=""><span>▦</span><span class="lbl">Inicio</span></a><a href="/app/bi/" class=""><span>▦</span><span class="lbl">Dashboard BI</span></a><a href="/app/alumnos/" class=""><span>▦</span><span class="lbl">Gestión de Alumnos</span></a><a href="/app/rendimiento/" class=""><span>▦</span><span class="lbl">Rendimiento y Notas</span></a><a href="/app/tareas/" class=""><span>▦</span><span class="lbl">Tareas y Entregas</span></a><a href="/app/calendario/" class="on"><span>▦</span><span class="lbl">Calendario y Clases</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Sesiones</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Contenido Multimedia</span></a><a href="/app/acceso/" class=""><span>▦</span><span class="lbl">Acceso y Zoom</span></a><a href="/app/herramientas/" class=""><span>▦</span><span class="lbl">Configuración</span></a></nav></div>
-<div class="foot"><button class="logout-btn" type="button">⏻ Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · BI Suite v2.5</span></div></aside>
+<nav class="nav" id="nav"></nav></div>
+<div class="foot"><span class="foot-t">Spanish with Mo · BI Suite v2.5</span><button class="icon-btn" id="collapse" aria-label="Abrir o cerrar menú">⇄</button></div></aside>
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger" aria-label="Menú">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar sesión, grupo, palabra..."></div>
 <a class="btn" href="/app/calendario/">📅 Sesión de hoy</a><a class="btn" href="/app/bi/">🔔 Avisos</a>
 <a class="btn navy" href="/app/herramientas/">▶ Iniciar clase</a>
-<button class="logout-top" type="button">⏻ Salir</button><div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+<div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
 <main class="content"><section style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;overflow-x:clip">
 <div class="crumb">Panel del Profesor › Calendario y Clases</div>
@@ -40,7 +40,7 @@ input[type=date],input[type=time],select{border:1px solid #E5DFD3;border-radius:
 <div class="msg" id="msg">Cargando calendario real…</div>
 <section class="kpis" id="kpis"></section><section class="cal-card" id="groupCtrl" style="margin-bottom:14px"></section>
 <div class="cal-layout">
-<section class="cal-card"><div class="cal-head"><h2 id="monthLbl">—</h2><span style="display:flex;gap:8px;align-items:center"><span class="tag" id="progLbl"></span><button class="btn sm gold" id="addSessBtn" title="Añadir sesión / clase" aria-label="Añadir sesión">+ Añadir sesión</button></span></div>
+<section class="cal-card"><div class="cal-head"><h2 id="monthLbl">—</h2><span class="tag" id="progLbl"></span></div>
 <div class="dow"><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div><div>DOM</div></div>
 <div class="days" id="days"></div>
 <p class="foot-note">Toca una sesión para verla, posponerla o cancelarla y avisar al grupo. Las sesiones hechas vuelven al contenido.</p></section>
@@ -60,9 +60,9 @@ import{esc as _esc,clean,ts,nameOf,emailOf,groupKey,isTest,dayKey}from"../teache
 const esc=v=>_esc(clean(v));
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Sesiones","/app/#/sessions"],["Contenido Multimedia","/app/#/sessions"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"]];
+const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/herramientas/"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===5?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
-const _cb=$("collapse");if(_cb)_cb.onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
+$("collapse").onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
 const SESSIONS=[
 {n:1,t:"Anécdotas: ¡qué me pasó!",d:"2026-11-11",slug:"b11-s01-anecdotas"},
 {n:2,t:"Antes y ahora",d:"2026-11-18",slug:"b11-s02-antes-y-ahora"},
@@ -183,27 +183,6 @@ function slotModal(x){
    $("modal").classList.remove("open");toast("Clase cancelada y grupo avisado");render()}
   catch(e){$("slotSt").textContent="No se pudo cancelar (reglas de Firestore): "+e.message}};
 }
-function addSessModal(date){
- const d0=date||cairoToday(),nx=nextSess();
- openModal("+ Añadir sesión / clase",`
- <p style="font-size:13px;color:#475569">Elige sesión, fecha, hora y grupo. Se guarda en el calendario y se avisa al grupo.</p>
- <div class="row" style="flex-wrap:wrap;margin-top:10px">
- <select id="addSess">${SESSIONS.map(x=>`<option value="${x.n}" ${nx&&x.n===nx.n?"selected":""}>Sesión ${String(x.n).padStart(2,"0")} · ${esc(x.t)}</option>`).join("")}</select>
- <input type="date" id="addDate" value="${esc(d0)}"><input type="time" id="addTime" value="18:30">
- <select id="addGrp">${["A","B","C","D"].map(g=>`<option ${(sel||"A")===g?"selected":""}>${g}</option>`).join("")}</select></div>
- <div class="row" style="margin-top:12px"><button class="btn navy" id="addSave">Guardar y avisar al grupo</button></div>
- <div id="addSt" style="font-size:12px;color:#64748b;margin-top:8px"></div>`);
- $("addSave").onclick=async()=>{
-  const d=$("addDate").value;if(!d){$("addSt").textContent="Elige la fecha";return}
-  const sess=SESSIONS.find(x=>x.n==$("addSess").value);
-  const slot={date:d,time:$("addTime").value,group:$("addGrp").value,level:"B1.1",session:sess.n,title:"Sesión "+String(sess.n).padStart(2,"0")+" · "+sess.t,zoom_url1:zoom1(),zoom_url2:zoom2(),status:"programada",created_at:new Date().toISOString()};
-  $("addSave").disabled=true;
-  try{const r=await addDoc(collection(db,"ent_ClassSlot"),slot);slots.push({id:r.id,...slot});
-   await signal("programar","Clase programada: "+slot.title+" · "+d+(slot.time?" "+slot.time:"")+" · Grupo "+slot.group,{slot_id:r.id,group:slot.group}).catch(()=>{});
-   view=d.slice(0,7);$("modal").classList.remove("open");toast("Sesión añadida y grupo avisado");render()}
-  catch(e){$("addSt").textContent="No se pudo guardar (reglas de Firestore): "+e.message;$("addSave").disabled=false}
- };
-}
 function render(){
  const groups=[...new Set(["A","B","C","D",...students.map(groupKey),...slots.map(slotGroup)].filter(Boolean))].sort();
  if(sel&&!groups.includes(sel))sel="";
@@ -230,14 +209,12 @@ function render(){
   else{dayNum=dn;dstr=view+"-"+String(dn).padStart(2,"0")}
   const evs=SESSIONS.filter(s=>s.d===dstr).map(s=>`<button class="ev ${s.d<today?"done":"next"}" data-sess="${s.n}" title="${esc(s.t)}">${s.d<today?"✓ ":""}Sesión ${String(s.n).padStart(2,"0")}${s.d<today?" hecha":""}</button>`).join("")
    +scopedSlots().filter(x=>slotDate(x)===dstr).map(x=>`<button class="ev ${cancelled(x)?"cancel":"slot"}" data-slot="${esc(x.id)}" title="${esc(slotTitle(x))}">${esc(slotTime(x)||"Clase")}${slotGroup(x)?" · "+esc(slotGroup(x)):""}${cancelled(x)?" ✕":""}</button>`).join("");
-  cells+=`<div class="day ${out?"out":""} ${dstr===today?"today":""}"><b>${dayNum}</b>${dstr===today?'<span class="hoy">HOY</span>':""}<button class="day-add" data-add="${dstr}" title="Añadir sesión este día" aria-label="Añadir sesión">+</button>${evs}</div>`;
+  cells+=`<div class="day ${out?"out":""} ${dstr===today?"today":""}"><b>${dayNum}</b>${dstr===today?'<span class="hoy">HOY</span>':""}${evs}</div>`;
   if(i>=35&&dn>=dim)break;
  }
  $("days").innerHTML=cells;
  document.querySelectorAll("[data-sess]").forEach(b=>b.onclick=()=>sessModal(SESSIONS.find(s=>s.n==b.dataset.sess)));
  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>slotModal(slots.find(x=>x.id===b.dataset.slot)));
- document.querySelectorAll("[data-add]").forEach(b=>{b.style.display=isStudent?"none":"";b.onclick=()=>addSessModal(b.dataset.add)});
- const ab=$("addSessBtn");if(ab){ab.style.display=isStudent?"none":"";ab.onclick=()=>addSessModal(cairoToday())}
  $("nextCard").innerHTML=nx?`<p class="sec">▶ Próxima clase</p>
  <div style="font-size:17px;font-weight:800;color:#0F2744">Sesión ${String(nx.n).padStart(2,"0")} · ${esc(nx.t)}</div>
  <p class="sub">${nx.d.slice(8)}/${nx.d.slice(5,7)} · hora por confirmar · Grupo ${esc(sel||"A")} · B1.1</p>
@@ -268,4 +245,4 @@ async function load(user){
 }
 onAuthStateChanged(auth,u=>{if(!u){$("msg").innerHTML=`Entra primero con tu cuenta. <a class="btn navy" href="/app/#/login">Entrar</a>`;render();return}load(u)});
 render();
-</script><script type="module" src="../teacher-shell.js?v=20261224-sesiones-avisos"></script></body></html>
+</script></body></html>
