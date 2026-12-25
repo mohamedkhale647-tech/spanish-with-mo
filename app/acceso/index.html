@@ -13,19 +13,19 @@ input[type=url],input[type=email]{flex:1 1 220px}
 </style><link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="../teacher-shell.css?v=20261224-sesiones-avisos"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
-<nav class="nav" id="nav"><a href="/app/bi/" class=""><span>▦</span><span class="lbl">Inicio</span></a><a href="/app/bi/" class=""><span>▦</span><span class="lbl">Dashboard BI</span></a><a href="/app/alumnos/" class=""><span>▦</span><span class="lbl">Gestión de Alumnos</span></a><a href="/app/rendimiento/" class=""><span>▦</span><span class="lbl">Rendimiento y Notas</span></a><a href="/app/tareas/" class=""><span>▦</span><span class="lbl">Tareas y Entregas</span></a><a href="/app/calendario/" class=""><span>▦</span><span class="lbl">Calendario y Clases</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Sesiones</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Contenido Multimedia</span></a><a href="/app/acceso/" class="on"><span>▦</span><span class="lbl">Acceso y Zoom</span></a><a href="/app/herramientas/" class=""><span>▦</span><span class="lbl">Configuración</span></a></nav></div>
+<nav class="nav" id="nav"><a href="/app/profesor/" class=""><span>▦</span><span class="lbl">Inicio</span></a><a href="/app/profesor/" class=""><span>▦</span><span class="lbl">Panel del profesor</span></a><a href="/app/alumnos/" class=""><span>▦</span><span class="lbl">Gestión de Alumnos</span></a><a href="/app/rendimiento/" class=""><span>▦</span><span class="lbl">Rendimiento y Notas</span></a><a href="/app/tareas/" class=""><span>▦</span><span class="lbl">Tareas y Entregas</span></a><a href="/app/calendario/" class=""><span>▦</span><span class="lbl">Calendario y Clases</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Sesiones</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Contenido Multimedia</span></a><a href="/app/acceso/" class="on"><span>▦</span><span class="lbl">Acceso y Zoom</span></a><a href="/app/herramientas/" class=""><span>▦</span><span class="lbl">Configuración</span></a></nav></div>
 <div class="foot"><button class="logout-btn" type="button">⏻ Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · BI Suite v2.5</span></div></aside>
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger" aria-label="Menú">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiante, correo, grupo..."></div>
-<a class="btn" href="/app/calendario/">📅 Sesión de hoy</a><a class="btn" href="/app/bi/">🔔 Avisos</a>
+<a class="btn" href="/app/calendario/">📅 Sesión de hoy</a><a class="btn" href="/app/profesor/">🔔 Avisos</a>
 <a class="btn navy" href="/app/herramientas/">▶ Iniciar clase</a>
 <button class="logout-top" type="button">⏻ Salir</button><div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
 <main class="content"><section style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;overflow-x:clip">
 <div class="crumb">Panel del Profesor › Acceso y Zoom</div>
 <div class="head"><div><h1>Acceso de estudiantes 🔑</h1><p class="sub">Da acceso, cambia grupo y nivel, suspende o reactiva, y modifica los enlaces de Zoom. Todo real, sin datos de ejemplo.</p></div>
-<div class="row" style="flex:0 1 auto"><a class="btn" href="/app/alumnos/">Gestión de Alumnos</a><a class="btn navy" href="/app/bi/">Panel BI</a></div></div>
+<div class="row" style="flex:0 1 auto"><a class="btn" href="/app/alumnos/">Gestión de Alumnos</a><a class="btn navy" href="/app/profesor/">Panel BI</a></div></div>
 <div class="msg" id="msg">Cargando acceso real…</div>
 <section class="kpis" id="kpis"></section>
 <div class="grid">
@@ -62,7 +62,7 @@ import{esc as _esc,clean,nameOf,emailOf,levelOf,groupKey,isTest}from"../teacher-
 const esc=v=>_esc(clean(v));
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Sesiones","/app/#/sessions"],["Contenido Multimedia","/app/#/sessions"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"]];
+const NAV=[["Inicio","/app/profesor/"],["Panel del profesor","/app/profesor/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Sesiones","/app/#/sessions"],["Contenido Multimedia","/app/#/sessions"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===8?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
 const _cb=$("collapse");if(_cb)_cb.onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
 let students=[],settings={};

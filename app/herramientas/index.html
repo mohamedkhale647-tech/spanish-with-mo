@@ -16,14 +16,14 @@ input[type=url]{flex:1 1 220px}
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger" aria-label="Menú">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar alumnos, tareas, sesiones, palabras..."></div>
-<a class="btn" href="/app/calendario/">📅 Sesión de hoy</a><a class="btn" href="/app/bi/">🔔 Avisos</a>
+<a class="btn" href="/app/calendario/">📅 Sesión de hoy</a><a class="btn" href="/app/profesor/">🔔 Avisos</a>
 <a class="btn navy" href="/app/calendario/">Ir a Zoom ↗</a>
 <div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
 <main class="content"><section style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;overflow-x:clip">
 <div class="crumb">Panel del Profesor › Herramientas</div>
 <div class="head"><div><h1>Herramientas del profesor 🛠</h1><p class="sub" id="subtitle">Iniciar clase, Zoom, programar, ausencias y avisos · hora de El Cairo</p></div>
-<div class="row" style="flex:0 1 auto"><a class="btn" href="/app/alumnos/">Perfiles</a><a class="btn" href="/app/bi/">Panel BI</a><a class="btn navy" href="/app/tareas/">Revisar envíos</a></div></div>
+<div class="row" style="flex:0 1 auto"><a class="btn" href="/app/alumnos/">Perfiles</a><a class="btn" href="/app/profesor/">Panel BI</a><a class="btn navy" href="/app/tareas/">Revisar envíos</a></div></div>
 <div class="msg" id="msg">Cargando herramientas reales…</div>
 <section class="kpis" id="kpis"></section>
 <div class="grid">
@@ -70,7 +70,7 @@ import{esc as _esc,clean,ts,nameOf,emailOf,levelOf,groupKey,isTest,dayKey}from".
 const esc=v=>_esc(clean(v));
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/herramientas/"]];
+const NAV=[["Inicio","/app/profesor/"],["Panel del profesor","/app/profesor/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/herramientas/"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===7?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
 $("collapse").onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
 const SESSIONS=[

@@ -31,7 +31,7 @@ import{esc as _esc,clean,ts,nameOf,emailOf,levelOf,groupOf,groupKey,isTest}from"
 const esc=v=>_esc(clean(v));
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const NAV=[["Inicio","/app/bi/"],["Dashboard BI","/app/bi/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/herramientas/"]];
+const NAV=[["Inicio","/app/profesor/"],["Panel del profesor","/app/profesor/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/app/#/sessions"],["Configuración","/app/herramientas/"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===3?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
 $("collapse").onclick=()=>$("shell").classList.toggle("collapsed");
 $("burger").onclick=()=>$("shell").classList.toggle("open");
@@ -74,7 +74,7 @@ function render(){
  $("subtitle").textContent=gLabel+" · "+scoped.length+" estudiante(s) reales · notas y errores de sus entregas";
  $("msg").style.display="none";
  $("kpis").innerHTML=`
- <div class="kpi"><div class="t"><span>Nota media · ${esc(gLabel)}</span><a class="btn sm" href="/app/bi/">Informe BI</a></div><div class="v">${avg===null?"—":avg.toFixed(1)+" / 10"}</div><div class="s">${sc.length?sc.length+" envío(s) con nota":"sin notas todavía"}</div></div>
+ <div class="kpi"><div class="t"><span>Nota media · ${esc(gLabel)}</span><a class="btn sm" href="/app/profesor/">Informe BI</a></div><div class="v">${avg===null?"—":avg.toFixed(1)+" / 10"}</div><div class="s">${sc.length?sc.length+" envío(s) con nota":"sin notas todavía"}</div></div>
  <div class="kpi"><div class="t"><span>Entregas</span><a class="btn sm" href="/app/tareas/">Revisar</a></div><div class="v">${all.length}</div><div class="s">${pend} pendiente(s) de corregir</div></div>
  <div class="kpi"><div class="t"><span>Estudiantes con nota</span></div><div class="v">${scoped.filter(s=>subsOf(s).some(x=>!isNaN(Number(x.score)))).length} / ${scoped.length}</div><div class="s">del grupo seleccionado</div></div>
  <div class="kpi"><div class="t"><span>Error más frecuente</span></div><div class="v" style="font-size:18px">${top?esc(top[0]):"—"}</div><div class="s">${top?top[1]+" vez/veces registrado":"sin errores registrados"}</div></div>`;
