@@ -146,7 +146,7 @@ onAuthStateChanged(auth,async u=>{
  if(!u){$("gate").innerHTML='Entra primero con tu cuenta de profesor. <a href="/app/#/login"><b>Entrar</b></a>';return}
  $("uName").textContent=u.displayName||u.email||"Profesor";
  const [students,allowed,logins,subs,mistakes,att,slots,sols1,sols2,gcDocs,visits]=await Promise.all(
-  ["students","allowed_students","login_logs","ent_Submission","ent_Mistake","ent_Attendance","ent_ClassSlot","solicitudes","inscripciones","group_content"].map(all));
+  ["students","allowed_students","login_logs","ent_Submission","ent_Mistake","ent_Attendance","ent_ClassSlot","solicitudes","inscripciones","group_content","visitas_pagina"].map(all));
  const byMail=new Map();[...allowed,...students].forEach(s=>{const e=String(s.email||s.student_email||"").toLowerCase();if(e)byMail.set(e,{...byMail.get(e),...s})});
  const stu=[...byMail.values()].filter(s=>!/example|test|prueba/i.test(String(s.email||"")));
  const now=Date.now(),d7=now-7*864e5;
