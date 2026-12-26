@@ -71,8 +71,8 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <section class="hero"><div><div class="eyebrow">Profesor</div><h1>Panel del profesor</h1>
 <p>Todo lo que pasa en la escuela, con datos reales.</p></div><div class="date" id="today"></div></section>
 
+<section class="card" style="margin:18px 0 0;padding:16px 20px;border-inline-start:6px solid #0B3D6E"><div class="eyebrow">Base de datos</div><p id="fuenteDatos" role="status" style="margin:4px 0 0;font-size:17px;font-weight:700">D1 · spanish-dp · comprobando conexión…</p></section>
 <section class="kpis" id="kpis"></section>
-<p class="small" id="fuenteDatos" role="status">Fuente de datos: comprobando D1…</p>
 
 <section class="card"><div class="eyebrow">Inteligencia educativa</div>
 <span class="legend"><i style="background:#0F2744"></i>Inicios de sesión<i style="background:#b9c6d6"></i>Alumnos nuevos</span>
@@ -171,8 +171,8 @@ onAuthStateChanged(auth,async u=>{
   stu.length=0;stu.push(...[...byMail.values()].filter(s=>s.fuente==="D1"||!/example|test|prueba/i.test(String(s.email||""))));
  }
  $("fuenteDatos").textContent=d1.ok
-  ?"Fuente de datos: D1 (spanish-dp) · "+d1.students.length+" alumnos · "+d1.sessions.length+" sesiones · "+d1.tasks.length+" tareas, fusionado con Firebase (login y actividad)."
-  :("Fuente de datos: Firebase. "+d1.msg);
+  ?D1 · spanish-dp · conectado · "+d1.students.length+" alumnos · "+d1.sessions.length+" sesiones · "+d1.tasks.length+" tareas, fusionado con Firebase (login y actividad)."
+  :("D1 · spanish-dp · sin conexión, usando Firebase. "+d1.msg);
  const now=Date.now(),d7=now-7*864e5;
  const active=new Set(logins.filter(l=>ts(l.created_at||l.at||l.timestamp)?.getTime()>d7).map(l=>String(l.email||"").toLowerCase())).size;
  const visitas7=visits.filter(v=>!v.es_prueba&&ts(v.creado_en||v.created_at||v.at)?.getTime()>d7).length;
