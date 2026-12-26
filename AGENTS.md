@@ -89,6 +89,19 @@ informe en vez de seguir ambas.
     palabras con foto, gramática, lectura con highlight, ejercicios, frases de
     conversación y repaso final con fotos/highlight). Las dos versiones salen
     del mismo contenido; nunca divergen ni se duplica el contenido a mano.
+    **Estándar e-book vivo (orden de Mohamed, 2026-12-26, modelo S1 v2):**
+    portada visual con foto real acreditada, título grande, foco en una frase
+    y «al final puedo…» (3 capacidades); bloques grandes numerados con aire,
+    tarjetas e iconos lineales tipo Lucide, highlight amarillo solo en la
+    forma clave, fotos reales de la sesión que coinciden con el texto y su
+    crédito (si no coincide, tarjeta de texto); caja «بالعربي · افهمها بسرعة»
+    en árabe egipcio tras cada bloque clave (foco, gramática, lectura,
+    conversación) para repasar después de la sesión, breve y sin traducir
+    todo; Paso 0, palabras con foto/ejemplo, gramática usos uno a uno con
+    «Ahora tú», lectura destacada con preguntas, conversación con meta y
+    frases para hablar, práctica, repaso final de 1 página y respuestas al
+    final separadas. Nada de páginas aburridas de solo texto ni texto pegado.
+    Este estándar se aplica al construir o rehacer cualquier sesión.
 18. Diseño: blanco y azul marino, limpio y con aire, título + una línea cuando
     baste, nada de bloques de texto pegados ni colores alternos sin sentido.
     **Noche negra con escritura blanca legible**; día por defecto. Logo
