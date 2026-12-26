@@ -76,6 +76,41 @@ async function api(request, env, url) {
       estado: s === "B1.1" ? "activo" : "proximamente",
     })) });
   }
+  if (url.pathname === "/api/access-request" && request.method === "POST") {
+    // Solicitud de acceso del alumno: nombre, correo, teléfono, nivel.
+    // Se guarda en D1 con estado pending; Mohamed aprueba desde el panel.
+    const b = await request.json().catch(() => ({}));
+    const full_name = String(b.full_name || b.name || "").trim().slice(0, 120);
+    const email = String(b.email || "").trim().toLowerCase().slice(0, 160);
+    const phone = String(b.phone || b.telefono || "").replace(/[^0-9+]/g, "").slice(0, 20);
+    const level = String(b.level || "B1.1").trim().toUpperCase().slice(0, 10);
+    const LEVELS = ["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
+    if (!full_name) return json({ ok: false, error: "Falta tu nombre" }, 400);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return json({ ok: false, error: "Correo no válido" }, 400);
+    if (phone.replace(/\D/g, "").length < 8)
+      return json({ ok: false, error: "Teléfono no válido (mínimo 8 números)" }, 400);
+    if (!LEVELS.includes(level))
+      return json({ ok: false, error: "Nivel no válido (A1.1–B2.3)" }, 400);
+    const cols = await env.DB.prepare("PRAGMA table_info(students)").all();
+    const hasPhone = (cols.results || []).some((c) => c.name === "phone");
+    const prev = await env.DB.prepare(
+      "SELECT id,status FROM students WHERE lower(email)=lower(?)").bind(email).first();
+    if (prev) return json({ ok: true, already: true, status: prev.status,
+      message: "Ya hay una solicitud con este correo (" + prev.status + ")." });
+    if (hasPhone) {
+      await env.DB.prepare(
+        "INSERT INTO students(full_name,email,phone,level,status) VALUES(?,?,?,?,'pending')")
+        .bind(full_name, email, phone, level).run();
+    } else {
+      // TODO: falta columna phone en D1; Mohamed ejecuta el ALTER TABLE dado.
+      await env.DB.prepare(
+        "INSERT INTO students(full_name,email,level,status) VALUES(?,?,?,'pending')")
+        .bind(full_name, email, level).run();
+    }
+    return json({ ok: true, status: "pending", phone_saved: hasPhone,
+      message: "Solicitud guardada. Mo revisa tu acceso y te activa el grupo." }, 201);
+  }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
   if (url.pathname === "/api/me") {
@@ -185,7 +220,8 @@ async function api(request, env, url) {
         if (v) { where.push(col + "=?"); binds.push(v); }
       }
       const { results } = await env.DB.prepare(
-        "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,s.registered_at,g.name AS grupo " +
+        "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,s.registered_at,g.name AS grupo" +
+        ((await env.DB.prepare("PRAGMA table_info(students)").all()).results.some(c=>c.name==="phone")?",s.phone":"")+" " +
         "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE " + where.join(" AND ") +
         " ORDER BY s.id DESC LIMIT 200").bind(...binds).all();
       return json({ ok: true, items: results });

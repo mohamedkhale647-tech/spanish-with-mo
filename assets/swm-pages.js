@@ -47,13 +47,13 @@ export async function authPage(kind){
   forgot:["Recuperar contraseña","Escribe tu correo y te enviamos un enlace para crear una contraseña nueva."],
   reset:["Contraseña nueva","Escribe tu contraseña nueva."],
   mfa:["Verificación en dos pasos","Protege tu cuenta con un segundo paso al entrar."]}[kind];
- const fields=kind==="register"?`<label>Nombre</label><input id="name" autocomplete="name" placeholder="Tu nombre">`:"";
+ const fields=kind==="register"?`<label>Nombre</label><input id="name" autocomplete="name" placeholder="Tu nombre"><label>Teléfono / WhatsApp</label><input id="phone" type="tel" autocomplete="tel" placeholder="+20 1xx xxx xxxx"><label>Nivel</label><select id="level">${["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"].map(l=>`<option ${l==="B1.1"?"selected":""}>${l}</option>`).join("")}</select>`:"";
  const mail=kind!=="reset"&&kind!=="mfa"?`<label>Correo</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com">`:"";
  const pass=kind==="login"||kind==="register"||kind==="reset"?`<label>${kind==="reset"?"Contraseña nueva":"Contraseña"}</label><input id="pass" type="password" autocomplete="${kind==="login"?"current-password":"new-password"}" placeholder="••••••••">`:"";
  const btn={login:"Entrar",register:"Crear mi cuenta",forgot:"Enviar enlace",reset:"Guardar contraseña",mfa:"Activar verificación"}[kind];
  shell(T[0],T[1],`<section class="card auth">${fields}${mail}${pass}
   <p style="margin-top:20px"><button class="btn navy" id="go">${btn}</button></p>
-  ${kind==="login"?`<div class="row"><button class="btn" id="google">Entrar con Google</button></div>`:""}
+  ${kind==="login"||kind==="register"?`<div class="row"><button class="btn" id="google">Entrar con Google</button></div>`:""}
   <p class="msg" id="m"></p>
   <div class="links">${kind!=="login"?`<a href="/login/">Ya tengo cuenta · Entrar</a>`:`<a href="/forgot-password/">¿Olvidaste tu contraseña?</a>`}
   ${kind!=="register"?`<a href="/register/">Crear cuenta</a>`:""}</div></section>`,"");
@@ -74,7 +74,8 @@ export async function authPage(kind){
      const c=await A.createUserWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value);
      await A.updateProfile(c.user,{displayName:$("name").value.trim()}).catch(()=>{});
      try{await fs.setDoc(fs.doc(db,"students",c.user.uid),{name:$("name").value.trim(),email:c.user.email,uid:c.user.uid,level:"B1.1",status:"pendiente",created_at:fs.serverTimestamp()},{merge:true})}catch(e){}
-     msg("Cuenta creada ✓ Mo activa tu nivel y tu grupo.",1);setTimeout(()=>location.href="/panel/",900);
+     try{const r=await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:$("name").value.trim(),email:c.user.email,phone:$("phone").value.trim(),level:$("level").value})});const j=await r.json().catch(()=>({}));msg(r.ok?"Cuenta creada ✓ Solicitud guardada en D1: Mo activa tu nivel y tu grupo.":"Cuenta creada ✓ Mo activa tu nivel y tu grupo. ("+(j.error||"solicitud no guardada")+")",1)}catch(e){msg("Cuenta creada ✓ Mo activa tu nivel y tu grupo.",1)}
+     setTimeout(()=>location.href="/panel/",1400);
    }
    else if(kind==="forgot"){await A.sendPasswordResetEmail(auth,$("email").value.trim(),{url:location.origin+"/login/"});msg("Enlace enviado ✓ Revisa tu correo.",1)}
    else if(kind==="reset"){
@@ -95,5 +96,7 @@ export async function authPage(kind){
   }catch(e){msg("No se pudo: "+(e.code||e.message))}
   finally{$("go").disabled=false}
  };
- const g=$("google");if(g)g.onclick=async()=>{try{await A.signInWithPopup(auth,new A.GoogleAuthProvider());location.href=next()}catch(e){msg("No se pudo entrar con Google: "+(e.code||e.message))}};
+ const g=$("google");if(g)g.onclick=async()=>{try{const c=await A.signInWithPopup(auth,new A.GoogleAuthProvider());
+     if(kind==="register"){try{await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:$("name").value.trim()||c.user.displayName||"",email:c.user.email,phone:$("phone").value.trim(),level:$("level").value})})}catch(e){}}
+     location.href=next()}catch(e){msg("No se pudo entrar con Google: "+(e.code||e.message))}};
 }

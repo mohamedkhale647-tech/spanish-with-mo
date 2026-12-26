@@ -67,6 +67,7 @@
 <a class="btn sm" href="/app/profesor/?v=20261226-botones">Exportar BI</a></div>
 </section>
 <div class="msg" id="msg">Cargando datos reales…</div>
+<section id="pendingBox"></section>
 <section class="kpis" id="kpis"></section>
 <p class="sec">Tarjetas flexibles por estudiante · datos reales</p>
 <section class="grid" id="swm-students-grid"></section>
@@ -124,7 +125,7 @@ function mergeStudents(d1List,fbList){
  d1List.forEach(s=>{const e=String(s.email||"").toLowerCase();if(!e)return;
   const prev=byMail.get(e)||{};
   byMail.set(e,{...prev,name:s.full_name,email:e,level:s.level||"",groupName:s.grupo||"",
-   groupId:s.group_id,status:s.status||"pending",phone:prev.phone||"",d1_id:s.id,fuente:"D1"})});
+   groupId:s.group_id,status:s.status||"pending",phone:s.phone||prev.phone||"",d1_id:s.id,fuente:"D1"})});
  return[...byMail.values()].sort((a,b)=>a.name.localeCompare(b.name));
 }
 async function load(){
@@ -208,6 +209,25 @@ function render(){
   card.querySelector(".grp").onchange=e=>save({group_id:Number(e.target.value)||null},"grupo");
   card.querySelector(".lvl").onchange=e=>save({level:e.target.value},"nivel");
  });
+ const pend=students.filter(s=>s.d1_id&&s.status==="pending");
+ $("pendingBox").innerHTML=pend.length?`<div class="msg"><b>Solicitudes de acceso pendientes (${pend.length})</b>`
+  +pend.map(s=>`<div class="row" data-pend="${esc(s.email)}"><span><b>${esc(s.name)}</b> · ${esc(s.email)}${s.phone?" · "+esc(s.phone):""} · ${esc(s.level)}</span>`
+   +`<select class="pendGrp"><option value="">Elige grupo…</option>${groups.map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select>`
+   +`<button class="btn sm navy" type="button" data-approve="${s.d1_id}" style="background:#0B3D6E;color:#fff">Aprobar acceso</button>`
+   +`<button class="btn sm" type="button" data-reject="${s.d1_id}">Rechazar</button></div>`).join("")+"</div>":"";
+ document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{
+  const row=b.closest("[data-pend]"),gid=row.querySelector(".pendGrp").value;
+  if(!gid){status("⚠ Elige el grupo del alumno antes de aprobar.");row.querySelector(".pendGrp").focus();return}
+  status("Aprobando acceso en D1…");
+  const r=await apiD1("PATCH","/api/students/"+b.dataset.approve,{status:"active",group_id:Number(gid)});
+  if(!r.ok){status("No se pudo aprobar: "+r.error);return}
+  toast("✓ Acceso aprobado: el alumno quedó activo en su grupo.");load()});
+ document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=async()=>{
+  if(!confirm("¿Rechazar esta solicitud de acceso?"))return;
+  status("Rechazando solicitud en D1…");
+  const r=await apiD1("PATCH","/api/students/"+b.dataset.reject,{status:"suspended"});
+  if(!r.ok){status("No se pudo rechazar: "+r.error);return}
+  toast("Solicitud rechazada.");load()});
  $("footNote").textContent="Viendo: "+gLabel+" · "+rows.length+" de "+inScope.length
   +" alumno(s) · Fuente: "+(d1ok?"D1 (spanish-dp) + Firebase":"Firebase (D1 sin conexión)")
   +" · Última actualización: "+new Date().toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo"});
