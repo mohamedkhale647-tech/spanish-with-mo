@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>01 Escucha · Sesión 3</title>
+<title>B1.1 · Sesión 3 · Metas y sueños — Spanish with Mo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
@@ -358,7 +358,7 @@ body.pagina section.paso{padding-top:38px}
 .frase-puente b{color:var(--navy)}
 @media(max-width:760px){.paso0{padding:20px}}
 </style>
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"></head>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261226-sesiones"><script defer src="/assets/swm-theme.js?v=20261226-sesiones"></script></head>
 <body class="pagina">
 <header class="topbar"><div class="wrap">
   <div class="brand">Spanish with Mo <span>· B1.1 · Sesión 3</span></div>
@@ -928,7 +928,7 @@ document.querySelectorAll("[data-t]").forEach(function(b){
     var info=carta.querySelector(".fragmento-info"),rescate=carta.querySelector(".rescate-video");
     function reproducir(){
       marco.classList.add("reproduciendo");
-      marco.innerHTML='<iframe title="Vídeo" allowfullscreen allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/'+vid+'?rel=0&autoplay=1&start=0&end='+dur+'"></iframe>';
+      marco.innerHTML='';var fr=document.createElement('iframe');fr.title='Vídeo';fr.src='https://www.youtube.com/embed/'+vid+'?rel=0&autoplay=1&playsinline=1&start=0&end='+dur;fr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');fr.setAttribute('allowfullscreen','');fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');marco.appendChild(fr);
       if(rescate)rescate.classList.add("visible");
     }
     fachada.addEventListener("click",reproducir);
