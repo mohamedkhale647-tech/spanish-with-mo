@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Rendimiento y Notas</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-rendimiento"><style>.bar{height:6px;background:#efeae0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#C99A2E}.tag{display:inline-block;background:#FAF8F3;border:1px solid #E5E1D8;border-radius:99px;padding:2px 8px;font-size:11px;margin:2px 2px 0 0}</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261225-shell-unified"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261225-shell-unified"></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Rendimiento y Notas</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-rendimiento"><style>.bar{height:6px;background:#EAF1F8;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#0B3D6E}.tag{display:inline-block;background:#EAF1F8;border:1px solid #E3E7EC;color:#0B3D6E;border-radius:99px;padding:2px 8px;font-size:11px;margin:2px 2px 0 0}.content>section{background:transparent!important;padding:0!important}</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-rendimiento"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261226-rendimiento"></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
 <nav class="nav" id="nav"></nav></div>
@@ -6,15 +6,15 @@
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiante, grupo, error..."></div>
-<a class="btn" href="/app/calendario/">📅 Sesión de hoy</a>
-<a class="btn" href="/app/tareas/">🔔 Pendientes</a>
+<a class="btn" href="/app/calendario/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Sesión de hoy</a>
+<a class="btn" href="/app/tareas/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg> Pendientes</a>
 <a class="btn navy" href="/app/alumnos/">Gestión de Alumnos</a>
 <div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
-<main class="content"><section style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;padding:20px;overflow-x:clip">
+<main class="content"><section style="overflow-x:clip">
 <div class="crumb">Panel del Profesor › Rendimiento y Notas › <span id="crumbGroup">Todos</span></div>
 <div class="head"><div><h1>Rendimiento y Notas</h1><p class="sub" id="subtitle">Notas y errores reales por estudiante y grupo</p></div></div>
-<section class="selbar"><div class="selrow"><b style="font-size:12px">📁 Grupo:</b><span id="tabs" class="selrow" style="display:contents"></span><span style="flex:1"></span>
+<section class="selbar"><div class="selrow"><b style="font-size:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Grupo:</b><span id="tabs" class="selrow" style="display:contents"></span><span style="flex:1"></span>
 <label>Ordenar: <select id="sort"><option value="nota">Nota media</option><option value="pend">Pendientes</option><option value="err">Más errores</option><option value="nombre">Nombre</option></select></label></div></section>
 <div class="msg" id="msg">Cargando notas reales…</div>
 <section class="kpis" id="kpis"></section>
@@ -74,10 +74,10 @@ function render(){
  $("subtitle").textContent=gLabel+" · "+scoped.length+" estudiante(s) reales · notas y errores de sus entregas";
  $("msg").style.display="none";
  $("kpis").innerHTML=`
- <div class="kpi"><div class="t"><span>Nota media · ${esc(gLabel)}</span><a class="btn sm" href="/app/profesor/">Informe BI</a></div><div class="v">${avg===null?"—":avg.toFixed(1)+" / 10"}</div><div class="s">${sc.length?sc.length+" envío(s) con nota":"sin notas todavía"}</div></div>
- <div class="kpi"><div class="t"><span>Entregas</span><a class="btn sm" href="/app/tareas/">Revisar</a></div><div class="v">${all.length}</div><div class="s">${pend} pendiente(s) de corregir</div></div>
- <div class="kpi"><div class="t"><span>Estudiantes con nota</span></div><div class="v">${scoped.filter(s=>subsOf(s).some(x=>!isNaN(Number(x.score)))).length} / ${scoped.length}</div><div class="s">del grupo seleccionado</div></div>
- <div class="kpi"><div class="t"><span>Error más frecuente</span></div><div class="v" style="font-size:18px">${top?esc(top[0]):"—"}</div><div class="s">${top?top[1]+" vez/veces registrado":"sin errores registrados"}</div></div>`;
+ <div class="kpi"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16l4-6 4 3 5-8"/></svg><span>Nota media · ${esc(gLabel)}</span><a class="btn sm" href="/app/profesor/">Informe BI</a></div><div class="v">${avg===null?"—":avg.toFixed(1)+" / 10"}</div><div class="s">${sc.length?sc.length+" envío(s) con nota":"sin notas todavía"}</div></div>
+ <div class="kpi"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 11h6M9 15h4"/></svg><span>Entregas</span><a class="btn sm" href="/app/tareas/">Revisar</a></div><div class="v">${all.length}</div><div class="s">${pend} pendiente(s) de corregir</div></div>
+ <div class="kpi"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/></svg><span>Estudiantes con nota</span></div><div class="v">${scoped.filter(s=>subsOf(s).some(x=>!isNaN(Number(x.score)))).length} / ${scoped.length}</div><div class="s">del grupo seleccionado</div></div>
+ <div class="kpi"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></svg><span>Error más frecuente</span></div><div class="v" style="font-size:18px">${top?esc(top[0]):"—"}</div><div class="s">${top?top[1]+" vez/veces registrado":"sin errores registrados"}</div></div>`;
  $("grid").innerHTML=rows.length?rows.map(r=>{const s=r.s,ini=nameOf(s).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
   const focus=(s.auto_summary&&(s.auto_summary.top||s.auto_summary.focus))||"";
   return`<article class="stu"><div class="stu-h"><div class="stu-ava">${esc(ini)}</div><div><b>${esc(nameOf(s))}</b><div class="em">${esc(emailOf(s)||"sin email")} · ${esc(levelOf(s))}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""}</div></div><span class="badge ${r.pend?"late":"ok"}">${r.pend?r.pend+" pendiente(s)":"Al día"}</span></div>
@@ -96,4 +96,4 @@ async function load(){
 }
 $("q").oninput=render;$("sort").onchange=render;
 onAuthStateChanged(auth,u=>{if(!u){$("msg").innerHTML=`Entra primero con tu cuenta de profesor. <a class="btn navy" href="/app/#/login">Entrar</a>`;return}load()});
-</script><script type="module" src="../teacher-shell.js?v=20261225-shell-unified"></script></body></html>
+</script><script type="module" src="../teacher-shell.js?v=20261226-rendimiento"></script></body></html>

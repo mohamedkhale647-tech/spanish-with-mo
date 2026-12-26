@@ -67,3 +67,36 @@
 .btn:focus-visible,.icon-btn:focus-visible,.chip:focus-visible,.shell .side .nav a:focus-visible,.shell .side .logout-btn:focus-visible{outline:3px solid #7FB0DC;outline-offset:2px}
 .btn:disabled,.icon-btn:disabled{opacity:.55;cursor:wait;transform:none}
 @media(max-width:900px){.shell .side{position:fixed;inset-inline-start:0;top:0;height:100dvh;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px #0006}.shell.open .side{transform:none}}
+
+/* Rendimiento match 2026-12-26: kill old BI navy/cream/gold on teacher pages */
+html:not([data-swm-theme="dark"]) body{background:#F8F7F3!important;color:#243447}
+html:not([data-swm-theme="dark"]) .shell{background:#F8F7F3!important}
+html:not([data-swm-theme="dark"]) .top{background:#fff!important;border-bottom:1px solid #E3E7EC!important}
+html:not([data-swm-theme="dark"]) .search input{background:#fff!important;border:1px solid #E3E7EC!important;color:#243447}
+html:not([data-swm-theme="dark"]) .btn,html:not([data-swm-theme="dark"]) .icon-btn{background:#fff!important;border:1px solid #E3E7EC!important;color:#0B3D6E!important}
+html:not([data-swm-theme="dark"]) .btn:hover{background:#EAF1F8!important}
+html:not([data-swm-theme="dark"]) .btn.navy,html:not([data-swm-theme="dark"]) .btn.gold{background:#0B3D6E!important;border-color:#0B3D6E!important;color:#fff!important}
+html:not([data-swm-theme="dark"]) .ava,html:not([data-swm-theme="dark"]) .stu-ava{background:#0B3D6E!important;color:#fff!important}
+html:not([data-swm-theme="dark"]) h1{color:#0B3D6E!important;font-size:34px!important}
+html:not([data-swm-theme="dark"]) .crumb,html:not([data-swm-theme="dark"]) .sec{color:#7C93AC!important;letter-spacing:.14em}
+html:not([data-swm-theme="dark"]) .sub,html:not([data-swm-theme="dark"]) .kpi .s,html:not([data-swm-theme="dark"]) .stu-h .em,html:not([data-swm-theme="dark"]) .foot-note{color:#64748B!important}
+html:not([data-swm-theme="dark"]) .selbar,html:not([data-swm-theme="dark"]) .kpi,html:not([data-swm-theme="dark"]) .stu,html:not([data-swm-theme="dark"]) .msg{background:#fff!important;border:1px solid #E3E7EC!important;border-radius:18px!important;box-shadow:0 1px 3px rgba(11,61,110,.05)!important}
+html:not([data-swm-theme="dark"]) .chip{background:#fff!important;border:1px solid #E3E7EC!important;color:#0B3D6E!important}
+html:not([data-swm-theme="dark"]) .chip.on{background:#0B3D6E!important;border-color:#0B3D6E!important;color:#fff!important;box-shadow:none!important}
+html:not([data-swm-theme="dark"]) .selbar select,html:not([data-swm-theme="dark"]) .ctl select{background:#fff!important;border:1px solid #E3E7EC!important;color:#0B3D6E!important}
+html:not([data-swm-theme="dark"]) .gactions b{color:#0B3D6E!important}
+.kpi .t{text-transform:uppercase;letter-spacing:.12em;font-size:11px!important;color:#7C93AC!important;justify-content:flex-start!important}
+.kpi .t .btn{margin-inline-start:auto;text-transform:none;letter-spacing:0}
+.kpi .t svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
+.kpi .v{font-family:'Newsreader',Georgia,serif!important;font-size:32px!important;font-weight:600!important;color:#0B3D6E!important}
+html[data-swm-theme="dark"] .kpi .v{color:#fff!important}
+html:not([data-swm-theme="dark"]) .stu-h b,html:not([data-swm-theme="dark"]) .stats b{color:#0B3D6E!important}
+html:not([data-swm-theme="dark"]) .badge.ok{background:#EAF1F8!important;color:#0B3D6E!important}
+html:not([data-swm-theme="dark"]) .badge.late{background:#0B3D6E!important;color:#fff!important}
+html:not([data-swm-theme="dark"]) .badge.abs{background:#fff!important;border:1px solid #0B3D6E;color:#0B3D6E!important}
+html:not([data-swm-theme="dark"]) .badge.unk{background:#EAF1F8!important;color:#64748B!important}
+html:not([data-swm-theme="dark"]) .ok-t{color:#0B3D6E!important}
+html:not([data-swm-theme="dark"]) .warn-t{color:#0B3D6E!important}
+html:not([data-swm-theme="dark"]) .focus{background:#F8F7F3!important;border:1px solid #E3E7EC!important}
+html:not([data-swm-theme="dark"]) .toast{background:#082F55!important}
+.top .btn svg,.selbar svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
