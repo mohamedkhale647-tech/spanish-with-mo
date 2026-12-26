@@ -96,7 +96,22 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <button class="btn" type="submit">Asignar sesión al grupo y avisar</button><p class="small" id="cMsg"></p></form>
 <div class="eyebrow" style="margin-top:26px">Programadas</div><div id="programadas" style="margin-top:12px"></div></section>
 
-<section class="card"><div class="eyebrow">Estudiantes</div><h2 id="stuTitle">En la escuela</h2><div id="students"></div></section>
+<section class="card"><div class="eyebrow">Estudiantes · D1</div><h2 id="stuTitle">En la escuela</h2>
+<div class="row2"><div><label>Buscar por nombre, correo, grupo o nivel</label><input id="qStu" placeholder="Ej.: Nada, B1.1, correo…"></div>
+<div style="display:flex;gap:10px;align-items:flex-end"><button class="btn" type="button" id="btnBuscar" style="margin-top:0">Buscar</button><button class="edit" type="button" id="btnLimpiarBusqueda">Limpiar</button></div></div>
+<p class="small" id="qMsg" role="status"></p><div id="students"></div>
+<form id="fAlumno"><div class="eyebrow" style="margin-top:22px">Agregar / editar estudiante en D1</div>
+<input type="hidden" id="aId"><div class="row2">
+<div><label>Nombre</label><input id="aNombre" required placeholder="Nombre del alumno"></div>
+<div><label>Correo</label><input id="aCorreo" type="email" required placeholder="correo@ejemplo.com"></div></div>
+<div class="row2"><div><label>Nivel</label><select id="aNivel"><option>B1.1</option><option>A1.1</option><option>A1.2</option><option>A1.3</option><option>A2.1</option><option>A2.2</option><option>A2.3</option><option>B1.2</option><option>B1.3</option><option>B2.1</option><option>B2.2</option><option>B2.3</option></select></div>
+<div><label>Grupo D1</label><select id="aGrupo"></select></div></div>
+<div class="row2"><div><label>Título / etiqueta</label><input id="aTitulo" placeholder="Ej.: B1.1 Grupo 1"></div>
+<div><label>Estado</label><select id="aEstado"><option value="active">Activo</option><option value="pending">Pendiente</option><option value="suspended">Suspendido</option><option value="finished">Terminado</option></select></div></div>
+<!-- TODO frontend: WhatsApp no es columna de students en D1; sigue en Firebase hasta decidir campo. -->
+<button class="btn" type="submit" id="btnAlumno">Guardar estudiante en D1</button>
+<button class="edit" type="button" id="btnCancelarAlumno" hidden>Cancelar edición</button>
+<p class="small" id="aMsg" role="status"></p></form></section>
 
 <section class="card"><div class="eyebrow">Envíos</div><h2>Tareas recibidas</h2><div id="envios"></div></section>
 </div><div>
@@ -104,6 +119,7 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <form id="fTarea"><div class="row2">
 <div><label>Subnivel</label><select id="tNivel"><option>B1.1</option><option>A1.1</option><option>A2.1</option><option>B1.2</option><option>B2.1</option></select></div>
 <div><label>Sesión</label><select id="tSesion"></select></div></div>
+<label>Grupo D1</label><select id="tGrupo"></select>
 <label>Título</label><input id="tTitulo" placeholder="Graba 60 segundos sobre tu última anécdota" required>
 <div class="row2"><div><label>Tipo</label><select id="tTipo"><option>Oral</option><option>Escrita</option></select></div>
 <div><label>Entrega (opcional)</label><input type="date" id="tEntrega"></div></div>
@@ -112,7 +128,19 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 
 <section class="card" id="solicitudes"><div class="eyebrow">Inscripciones</div><h2>Solicitudes</h2><div id="sols"></div></section>
 
-<section class="card"><div class="eyebrow">Grupos</div><h2>Grupos B1.1</h2><div id="grupos" class="list"></div></section>
+<section class="card"><div class="eyebrow">Grupos · D1</div><h2>Grupos</h2><div id="grupos" class="list"></div>
+<form id="fGrupo"><div class="row2"><div><label>Nombre del grupo</label><input id="gNombre" required placeholder="Ej.: B1.1 Grupo 2"></div>
+<div><label>Nivel</label><select id="gNivel"><option>B1.1</option><option>A1.1</option><option>A1.2</option><option>A1.3</option><option>A2.1</option><option>A2.2</option><option>A2.3</option><option>B1.2</option><option>B1.3</option><option>B2.1</option><option>B2.2</option><option>B2.3</option></select></div></div>
+<button class="btn" type="submit">+ Grupo</button><p class="small" id="gMsg" role="status"></p></form></section>
+<section class="card"><div class="eyebrow">Clase en vivo · D1</div><h2>Asistencia / Oral</h2>
+<label>Estudiante D1</label><select id="aoAlumno"></select>
+<label>Sesión D1</label><select id="aoSesion"></select>
+<div class="row2"><div><label>Asistencia</label><select id="aoEstado"><option value="present">Presente</option><option value="late">Tarde</option><option value="absent">Ausente</option><option value="excused">Justificado</option></select></div>
+<div><label>Nota oral</label><input id="aoNota" type="number" min="0" step="0.5" placeholder="Ej.: 8"></div></div>
+<label>Notas</label><textarea id="aoNotas" rows="2" placeholder="Qué corregir / qué hizo bien"></textarea>
+<div class="row2"><button class="btn" type="button" id="btnAsistencia">Registrar asistencia</button>
+<button class="btn" type="button" id="btnOral">Registrar evaluación oral</button></div>
+<p class="small" id="aoMsg" role="status"></p></section>
 
 <section class="card" id="inicios"><div class="eyebrow">Actividad</div><h2>Últimos inicios</h2><div id="logins" class="list"></div></section>
 <section class="card" id="vista-alumno"><div class="eyebrow">Vista del alumno</div><h2>Lo que ve el alumno</h2>
@@ -152,27 +180,33 @@ onAuthStateChanged(auth,async u=>{
  const stu=[...byMail.values()].filter(s=>!/example|test|prueba/i.test(String(s.email||"")));
  // D1 (spanish-dp) vía Worker: token Firebase; profesor según TEACHER_EMAILS.
  // Si D1 falla o viene vacío, el panel sigue con Firebase y lo dice.
- let d1={students:[],sessions:[],tasks:[],ok:false,msg:""};
+ let d1={students:[],sessions:[],tasks:[],groups:[],ok:false,msg:""};
  try{
   const token=await u.getIdToken();
   const call=async path=>{const r=await fetch(path,{headers:{Authorization:"Bearer "+token}});
     const j=await r.json().catch(()=>({}));return{status:r.status,items:j.items||[]}};
-  const [ds,dse,dt]=await Promise.all([call("/api/students"),call("/api/sessions"),call("/api/tasks")]);
+  const [ds,dse,dt,dg]=await Promise.all([call("/api/students"),call("/api/sessions"),call("/api/tasks"),call("/api/groups")]);
   if(ds.status===401||ds.status===403){d1.msg="D1: sin acceso de profesor ("+ds.status+"). Revisa TEACHER_EMAILS; mostrando Firebase."}
-  else if(ds.status===200){d1={students:ds.items,sessions:dse.items,tasks:dt.items,ok:true,msg:""}}
+  else if(ds.status===200){d1={students:ds.items,sessions:dse.items,tasks:dt.items,groups:dg.items||[],ok:true,msg:""}}
   else d1.msg="D1 no respondió ("+ds.status+"); mostrando Firebase.";
  }catch(e){d1.msg="D1 no respondió; mostrando Firebase."}
  if(d1.ok){
   d1.students.forEach(s=>{const e=String(s.email||"").toLowerCase();if(!e)return;
    const prev=byMail.get(e)||{};
    byMail.set(e,{...prev,name:s.full_name,email:s.email,level:s.level,group:s.grupo,status:s.status,
-     title:s.title,created_at:s.registered_at,fuente:"D1",
+     title:s.title,created_at:s.registered_at,fuente:"D1",d1_id:s.id,group_id:s.group_id,
      prueba:/example|test|prueba/i.test(e)});});
   stu.length=0;stu.push(...[...byMail.values()].filter(s=>s.fuente==="D1"||!/example|test|prueba/i.test(String(s.email||""))));
  }
  $("fuenteDatos").textContent=d1.ok
   ?"D1 · spanish-dp · conectado · "+d1.students.length+" alumnos · "+d1.sessions.length+" sesiones · "+d1.tasks.length+" tareas, fusionado con Firebase (login y actividad)."
   :("D1 · spanish-dp · sin conexión, usando Firebase. "+d1.msg);
+ window.__d1=d1;
+ const groupOpts=(d1.groups||[]).map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("");
+ ["aGrupo","tGrupo"].forEach(id=>{if($(id))$(id).innerHTML=groupOpts||'<option value="">Sin grupos D1</option>'});
+ if($("cGrupo")&&groupOpts)$("cGrupo").innerHTML=groupOpts;
+ if($("aoAlumno"))$("aoAlumno").innerHTML=(d1.students||[]).map(x=>`<option value="${x.id}">${esc(x.full_name)} · ${esc(x.grupo||x.level||"")}</option>`).join("")||'<option value="">Sin alumnos D1</option>';
+ if($("aoSesion"))$("aoSesion").innerHTML=(d1.sessions||[]).map(x=>`<option value="${x.id}">${esc(x.topic)} · ${esc(x.grupo||"")} · ${fmt(x.starts_at)}</option>`).join("")||'<option value="">Sin sesiones D1: programa una clase primero</option>';
  const now=Date.now(),d7=now-7*864e5;
  const active=new Set(logins.filter(l=>ts(l.created_at||l.at||l.timestamp)?.getTime()>d7).map(l=>String(l.email||"").toLowerCase())).size;
  const visitas7=visits.filter(v=>!v.es_prueba&&ts(v.creado_en||v.created_at||v.at)?.getTime()>d7).length;
@@ -213,9 +247,9 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
    <text x="${X(i)}" y="${H-8}" font-size="13" fill="#8a97a8" text-anchor="middle">${d.lbl}</text>`).join("")}</svg>`;
 
  // Programadas
- const d1Slots=d1.ok?d1.sessions.map(s=>({title:s.topic,group:s.grupo,date:s.starts_at,zoom_url:s.zoom_url,fuente:"D1"})):[];
+ const d1Slots=d1.ok?d1.sessions.map(s=>({id:s.id,title:s.topic,group:s.grupo,date:s.starts_at,zoom_url:s.zoom_url,status:s.status,fuente:"D1"})):[];
  const future=[...d1Slots,...slots].filter(s=>ts(s.date||s.starts_at||s.at)).sort((a,b)=>ts(a.date||a.starts_at||a.at)-ts(b.date||b.starts_at||b.at));
- $("programadas").innerHTML=future.length?`<div class="list">${future.slice(0,8).map(s=>`<div><b>${esc(s.title||("Sesión "+(s.session||s.sesion||"")))}</b> · ${esc(s.group||s.grupo||"")} <span class="small">${fmt(s.date||s.starts_at||s.at)}</span>${s.fuente==="D1"?" <span class=\"chip\">D1</span>":""}${s.zoom_url||s.zoom?` · <a href="${esc(s.zoom_url||s.zoom)}" target="_blank" rel="noopener">Zoom</a>`:""}</div>`).join("")}</div>`
+ $("programadas").innerHTML=future.length?`<div class="list">${future.slice(0,8).map(s=>`<div><b>${esc(s.title||("Sesión "+(s.session||s.sesion||"")))}</b> · ${esc(s.group||s.grupo||"")} <span class="small">${fmt(s.date||s.starts_at||s.at)}</span>${s.fuente==="D1"?" <span class=\"chip\">D1</span>":""}${s.fuente==="D1"&&s.id?` <button class="edit" type="button" data-start="${s.id}" data-part="1">Iniciar clase · Parte 1</button> <button class="edit" type="button" data-start="${s.id}" data-part="2">Parte 2</button>`:""}</div>`).join("")}</div>`
   :empty("Sin clases programadas","Elige subnivel, fecha y enlace para que aparezcan en el panel del alumno.");
 
  // Estudiantes
@@ -225,7 +259,7 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
    return`<div class="stu"><b>${esc(s.name||s.nombre||s.email||"Alumno")}</b>
    <span class="chip">${esc(s.level||s.nivel||"Sin nivel")}</span><span class="chip">${esc(s.group||s.grupo||"Sin grupo")}</span>
    <span class="chip ${pend?"pend":"act"}">${pend?"Pendiente":"Activo"}</span>${s.prueba?'<span class="chip pend">Prueba D1</span>':""}
-   <a class="edit" href="/app/acceso/">Editar</a><div class="mail">${esc(s.email||"")}</div></div>`}).join("")
+   ${s.d1_id?`<button class="edit" type="button" data-edit-alumno="${s.d1_id}">Editar en D1</button>`:'<a class="edit" href="/app/acceso/">Editar</a>'}<div class="mail">${esc(s.email||"")}</div></div>`}).join("")
   :empty("Sin estudiantes todavía","Da acceso desde Acceso y Zoom y aparecerán aquí.");
 
  // Envíos
@@ -233,7 +267,7 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
  $("envios").innerHTML=recent.length?`<div class="list">${recent.map(s=>`<div><b>${esc(s.student_name||s.name||s.student_email||s.email||"Alumno")}</b> · ${esc(s.title||s.task||("Sesión "+(s.session||"")))} <span class="small">${fmt(s.created_at||s.at)}${s.score!=null?" · Nota "+esc(s.score):""}</span></div>`).join("")}</div>`
   :empty("Sin envíos todavía","Cuando un alumno entregue una tarea aparecerá aquí.");
  if(d1.ok&&d1.tasks.length)$("envios").innerHTML+='<div class="list" style="margin-top:12px"><div class="eyebrow">Tareas publicadas · D1</div>'
-  +d1.tasks.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b> · ${esc(t.grupo||"")} <span class="small">${esc(t.status||"")}${t.due_at?" · entrega "+fmt(t.due_at):""}</span></div>`).join("")+"</div>";
+  +d1.tasks.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b> · ${esc(t.grupo||"")} <span class="small">${esc(t.status||"")}${t.due_at?" · entrega "+fmt(t.due_at):""}</span> <button class="edit" type="button" data-entregas="${t.id}">Ver entregas</button><div id="entregas-${t.id}"></div></div>`).join("")+"</div>";
 
  // Solicitudes
  const sols=[...sols1,...sols2];
@@ -241,9 +275,10 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
   :empty("Sin solicitudes todavía","Lo que envíen desde la portada aparecerá aquí.");
 
  // Grupos
- const groups={};stu.forEach(s=>{const g=s.group||s.grupo||"Sin grupo";groups[g]=(groups[g]||0)+1});
+ if(d1.ok&&(d1.groups||[]).length)$("grupos").innerHTML=d1.groups.map(g=>`<div style="display:flex;justify-content:space-between"><span>${esc(g.name)} <span class="small">${esc(g.level)}</span></span><b>${g.alumnos??0}</b></div>`).join("");
+ else{const groups={};stu.forEach(s=>{const g=s.group||s.grupo||"Sin grupo";groups[g]=(groups[g]||0)+1});
  $("grupos").innerHTML=Object.keys(groups).length?Object.entries(groups).sort().map(([g,n])=>`<div style="display:flex;justify-content:space-between"><span>${esc(g)}</span><b>${n}</b></div>`).join("")
-  :empty("Sin grupos todavía","Asigna alumnos a un grupo en Acceso y Zoom.");
+  :empty("Sin grupos todavía","Crea el primer grupo con + Grupo.");}
 
  // Últimos inicios
  const lg=[...logins].sort((a,b)=>(ts(b.created_at||b.at||b.timestamp)||0)-(ts(a.created_at||a.at||a.timestamp)||0)).slice(0,8);
@@ -274,20 +309,113 @@ $("saveZoom").onclick=async()=>{const m=$("zMsg");m.textContent="Guardando…";
  if(dz&&dz.ok){m.textContent="✓ Enlaces fijos guardados en D1 para todos los niveles.";renderPreview()}
  else if(fb){m.textContent="✓ Enlaces guardados en Firebase (D1 aún sin tabla settings).";renderPreview()}
  else m.textContent="Guardado en este navegador; D1/Firestore lo rechazaron."};
-$("fClase").onsubmit=async e=>{e.preventDefault();const m=$("cMsg");m.textContent="Guardando…";
+$("fClase").onsubmit=async e=>{e.preventDefault();const m=$("cMsg");m.textContent="Programando en D1…";
+ const topic=SESSIONS[Number($("cSesion").value)-1]+" · "+$("cNivel").value;
+ const starts=new Date($("cFecha").value).toISOString();
+ const r=await apiD1("POST","/api/sessions",{group_id:Number($("cGrupo").value)||undefined,
+  group:Number($("cGrupo").value)?undefined:$("cGrupo").value,topic,starts_at:starts});
+ if(!r.ok){m.textContent="No se pudo programar en D1: "+r.error;return}
+ // TODO migración: el aviso al alumno y group_content siguen en Firebase
+ // hasta que el panel del alumno lea sesiones de D1. No se borra Firebase.
  try{await addDoc(collection(db,"ent_ClassSlot"),{level:$("cNivel").value,session:Number($("cSesion").value),
-  title:SESSIONS[Number($("cSesion").value)-1],group:$("cGrupo").value,
-  date:new Date($("cFecha").value).toISOString(),zoom_url1:$("z1").value.trim(),zoom_url2:$("z2").value.trim(),created_at:serverTimestamp()});
-  const gk=$("cGrupo").value.replace(/^Grupo\s+/i,"").toUpperCase(),sn=Number($("cSesion").value);
-  try{await setDoc(doc(db,"group_content",gk),{group:gk,["s"+sn]:{assigned:true,visible:true,locked:false}},{merge:true})}catch(e){}
+  title:SESSIONS[Number($("cSesion").value)-1],group:(r.item&&r.item.grupo)||$("cGrupo").value,
+  date:starts,zoom_url1:$("z1").value.trim(),zoom_url2:$("z2").value.trim(),created_at:serverTimestamp()});
+  const gk=String((r.item&&r.item.grupo)||"").replace(/^Grupo\s+/i,"").toUpperCase(),sn=Number($("cSesion").value);
+  try{await setDoc(doc(db,"group_content",gk||"A"),{group:gk||"A",["s"+sn]:{assigned:true,visible:true,locked:false}},{merge:true})}catch(e){}
   try{await addDoc(collection(db,"ent_Signal"),{type:"sesion_asignada",group:gk,level:$("cNivel").value,session:sn,
-   text:"Nueva sesión asignada: "+SESSIONS[sn-1]+" · "+$("cGrupo").value,from:"profesor",created_at:new Date().toISOString()})}catch(e){}
-  m.textContent="✓ Sesión asignada al grupo y aviso enviado a su panel. Recarga para verla en Programadas."}
- catch(err){m.textContent="No se pudo guardar (reglas de Firestore)."}};
-$("fTarea").onsubmit=async e=>{e.preventDefault();const m=$("tMsg");m.textContent="Publicando…";
+   text:"Nueva sesión asignada: "+SESSIONS[sn-1],from:"profesor",created_at:new Date().toISOString()})}catch(e){}
+ }catch(e){}
+ m.textContent="✓ Clase programada en D1 y aviso enviado. Actualizando…";
+ setTimeout(()=>location.reload(),900)};
+$("fTarea").onsubmit=async e=>{e.preventDefault();const m=$("tMsg");m.textContent="Publicando en D1…";
+ // TODO frontend/D1: tipo (Oral/Escrita) y subnivel/sesión no son columnas de
+ // tasks en D1; van en el título/descripción hasta decidir campos nuevos.
+ const title=$("tTitulo").value.trim();
+ const desc=[$("tTipo").value+" · "+$("tNivel").value+" · "+SESSIONS[Number($("tSesion").value)-1],
+   $("tInstr").value.trim()].filter(Boolean).join("\n");
+ const r=await apiD1("POST","/api/tasks",{group_id:Number($("tGrupo").value)||undefined,
+  title,description:desc,due_at:$("tEntrega").value||undefined,status:"published"});
+ if(!r.ok){m.textContent="No se pudo publicar en D1: "+r.error;return}
+ // TODO migración: copia en Firebase para el panel del alumno actual.
  try{await addDoc(collection(db,"tareas_publicadas"),{level:$("tNivel").value,session:Number($("tSesion").value),
-  title:$("tTitulo").value.trim(),type:$("tTipo").value,due:$("tEntrega").value||null,
-  instructions:$("tInstr").value.trim(),created_at:serverTimestamp()});
-  m.textContent="✓ Tarea publicada.";e.target.reset()}
- catch(err){m.textContent="No se pudo publicar (reglas de Firestore)."}};
+  title,type:$("tTipo").value,due:$("tEntrega").value||null,
+  instructions:$("tInstr").value.trim(),created_at:serverTimestamp()})}catch(e){}
+ m.textContent="✓ Tarea publicada en D1. Actualizando…";e.target.reset();
+ setTimeout(()=>location.reload(),900)};
+
+// ---- Botones D1: Buscar, + Grupo, alumno, Iniciar clase, entregas, Asistencia/Oral
+async function apiD1(method,path,body){
+ try{
+  if(!auth.currentUser)return{ok:false,error:"Entra con tu cuenta de profesor"};
+  const t=await auth.currentUser.getIdToken();
+  const r=await fetch(path,{method,headers:{Authorization:"Bearer "+t,"content-type":"application/json"},
+   body:body===undefined?undefined:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  return r.ok&&j.ok!==false?{ok:true,...j}:{ok:false,error:j.error||("Error "+r.status)};
+ }catch(e){return{ok:false,error:"Sin conexión con D1"}}
+}
+const stuRow=x=>`<div class="stu"><b>${esc(x.full_name)}</b> <span class="chip">${esc(x.level||"")}</span><span class="chip">${esc(x.grupo||"Sin grupo")}</span><span class="chip ${x.status==="active"?"act":"pend"}">${esc(x.status||"")}</span> <button class="edit" type="button" data-edit-alumno="${x.id}">Editar en D1</button><div class="mail">${esc(x.email||"")}</div></div>`;
+$("btnBuscar").onclick=async()=>{const q=$("qStu").value.trim(),m=$("qMsg");
+ m.textContent="Buscando en D1…";
+ const r=await apiD1("GET","/api/students?q="+encodeURIComponent(q));
+ if(!r.ok){m.textContent="No se pudo buscar: "+r.error;return}
+ window.__d1=window.__d1||{};window.__d1.students=r.items;
+ $("students").innerHTML=r.items.length?r.items.map(stuRow).join("")
+  :empty("Sin resultados","Ningún alumno coincide con «"+esc(q)+"».");
+ m.textContent=r.items.length+" resultado(s) en D1"+(q?" para «"+q+"»":"")+"."};
+$("qStu").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("btnBuscar").click()}});
+$("btnLimpiarBusqueda").onclick=()=>location.reload();
+$("fGrupo").onsubmit=async e=>{e.preventDefault();const m=$("gMsg");m.textContent="Creando grupo en D1…";
+ const r=await apiD1("POST","/api/groups",{name:$("gNombre").value.trim(),level:$("gNivel").value});
+ if(!r.ok){m.textContent="No se pudo crear: "+r.error;return}
+ m.textContent="✓ Grupo creado en D1. Actualizando…";setTimeout(()=>location.reload(),900)};
+$("fAlumno").onsubmit=async e=>{e.preventDefault();const m=$("aMsg"),id=$("aId").value;
+ m.textContent=id?"Guardando cambios en D1…":"Agregando estudiante en D1…";
+ const payload={full_name:$("aNombre").value.trim(),email:$("aCorreo").value.trim(),
+  level:$("aNivel").value,group_id:Number($("aGrupo").value)||undefined,
+  title:$("aTitulo").value.trim(),status:$("aEstado").value};
+ const r=id?await apiD1("PATCH","/api/students/"+id,payload)
+           :await apiD1("POST","/api/students",payload);
+ if(!r.ok){m.textContent="No se pudo guardar: "+r.error;return}
+ m.textContent="✓ Estudiante guardado en D1. Actualizando…";setTimeout(()=>location.reload(),900)};
+$("btnCancelarAlumno").onclick=()=>{$("fAlumno").reset();$("aId").value="";
+ $("btnAlumno").textContent="Guardar estudiante en D1";$("btnCancelarAlumno").hidden=true;$("aMsg").textContent=""};
+document.addEventListener("click",async e=>{
+ const ed=e.target.closest("[data-edit-alumno]");
+ if(ed){const x=((window.__d1||{}).students||[]).find(v=>String(v.id)===ed.dataset.editAlumno);
+  if(!x){$("aMsg").textContent="Recarga el panel para editar este alumno.";return}
+  $("aId").value=x.id;$("aNombre").value=x.full_name||"";$("aCorreo").value=x.email||"";
+  $("aNivel").value=x.level||"B1.1";if(x.group_id)$("aGrupo").value=String(x.group_id);
+  $("aTitulo").value=x.title||"";$("aEstado").value=x.status||"active";
+  $("btnAlumno").textContent="Guardar cambios en D1";$("btnCancelarAlumno").hidden=false;
+  $("fAlumno").scrollIntoView({behavior:"smooth",block:"center"});return}
+ const st=e.target.closest("[data-start]");
+ if(st){st.disabled=true;st.textContent="Iniciando…";
+  const r=await apiD1("PATCH","/api/sessions/"+st.dataset.start+"/start",{part:Number(st.dataset.part)});
+  if(!r.ok){st.disabled=false;st.textContent="Iniciar clase · Parte "+st.dataset.part;
+   alert("No se pudo iniciar: "+r.error);return}
+  window.open(r.zoom_url,"_blank","noopener");
+  st.textContent="✓ En vivo · Parte "+r.part;return}
+ const en=e.target.closest("[data-entregas]");
+ if(en){const box=$("entregas-"+en.dataset.entregas);box.innerHTML='<span class="small">Cargando entregas…</span>';
+  const r=await apiD1("GET","/api/tasks/"+en.dataset.entregas+"/submissions");
+  if(!r.ok){box.innerHTML='<span class="small">No se pudo: '+esc(r.error)+"</span>";return}
+  box.innerHTML=r.items.length?r.items.map(x=>`<div class="small"><b>${esc(x.full_name)}</b> · ${esc(x.status)}${x.score!=null?" · Nota "+esc(x.score):""} · ${fmt(x.submitted_at)}${x.answer_text?"<br>"+esc(x.answer_text):""}${x.audio_url?' · <a href="'+esc(x.audio_url)+'" target="_blank" rel="noopener">Audio</a>':""}</div>`).join("")
+   :'<span class="small">Sin entregas todavía en D1.</span>';return}
+});
+$("btnAsistencia").onclick=async()=>{const m=$("aoMsg");
+ if(!$("aoAlumno").value||!$("aoSesion").value){m.textContent="Elige estudiante y sesión D1 primero.";return}
+ m.textContent="Registrando asistencia en D1…";
+ const r=await apiD1("POST","/api/attendance",{student_id:Number($("aoAlumno").value),
+  session_id:Number($("aoSesion").value),status:$("aoEstado").value,notes:$("aoNotas").value.trim()});
+ m.textContent=r.ok?"✓ Asistencia registrada en D1.":"No se pudo: "+r.error};
+$("btnOral").onclick=async()=>{const m=$("aoMsg");
+ if(!$("aoAlumno").value){m.textContent="Elige estudiante D1 primero.";return}
+ m.textContent="Registrando evaluación oral en D1…";
+ const r=await apiD1("POST","/api/evaluations",{student_id:Number($("aoAlumno").value),
+  session_id:Number($("aoSesion").value)||undefined,type:"oral",
+  score:$("aoNota").value===""?undefined:Number($("aoNota").value),max_score:10,
+  notes:$("aoNotas").value.trim()});
+ m.textContent=r.ok?"✓ Evaluación oral registrada en D1.":"No se pudo: "+r.error};
+
 </script><script type="module" src="../teacher-shell.js?v=20261226-rendimiento"></script></body></html>

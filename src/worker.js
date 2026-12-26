@@ -127,30 +127,266 @@ async function api(request, env, url) {
   }
   if (!isTeacher(env, payload))
     return json({ ok: false, error: "403: solo profesor (TEACHER_EMAILS)" }, 403);
-  const queries = {
-    "/api/students":
-      "SELECT s.id,s.full_name,s.email,s.level,s.title,s.status,s.registered_at,g.name AS grupo " +
-      "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE 1=1 ORDER BY s.id DESC LIMIT 200",
-    "/api/sessions":
-      "SELECT cs.id,cs.starts_at,cs.ends_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
-      "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id WHERE 1=1 ORDER BY cs.starts_at DESC LIMIT 200",
-    "/api/tasks":
-      "SELECT t.id,t.title,t.description,t.due_at,t.status,t.published_at,g.name AS grupo " +
-      "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id WHERE 1=1 ORDER BY t.id DESC LIMIT 200",
-  };
-  let q = queries[url.pathname];
-  if (!q) return json({ ok: false, error: "404: ruta API no existe" }, 404);
-  // Filtros genéricos para todo el sitio/niveles: ?level=B1 &group=B1.1 &status=published
-  const binds = [];
-  const addFilter = (column, param) => {
-    const v = url.searchParams.get(param);
-    if (v) { q = q.replace(" ORDER BY", ` AND ${column}=? ORDER BY`); binds.push(v); }
-  };
-  if (url.pathname === "/api/students") { addFilter("s.level", "level"); addFilter("g.name", "group"); }
-  if (url.pathname === "/api/sessions") { addFilter("g.name", "group"); addFilter("cs.status", "status"); }
-  if (url.pathname === "/api/tasks") { addFilter("g.name", "group"); addFilter("t.status", "status"); }
-  const { results } = await env.DB.prepare(q).bind(...binds).all();
-  return json({ ok: true, items: results });
+
+  // ---- CRUD panel del profesor. D1 es la fuente de verdad; Firebase, login.
+  // TODO migración Firebase→D1: alumnos/sesiones/tareas viejos de Firebase
+  // (students, ent_ClassSlot, ent_Submission, ent_Attendance, ent_Mistake)
+  // aún no están migrados; el panel fusiona lectura y escribe en D1.
+  const path = url.pathname, method = request.method;
+  const body = async () => request.json().catch(() => ({}));
+  const str = (v, max = 300) => String(v ?? "").trim().slice(0, max);
+  const posInt = (v) => { const n = Number(v); return Number.isInteger(n) && n > 0 ? n : null; };
+  const bad = (error) => json({ ok: false, error }, 400);
+  const notFound = (what) => json({ ok: false, error: "404: " + what + " no existe" }, 404);
+  const oneOf = (v, list, def) => list.includes(v) ? v : (v ? null : def);
+  const LEVELS = ["A1","A2","B1","B2","A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
+  async function resolveGroup(b) {
+    const id = posInt(b.group_id);
+    if (id) {
+      const g = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?").bind(id).first();
+      return g ? { id: g.id } : { error: "El grupo no existe en D1" };
+    }
+    const name = str(b.group || b.grupo, 80);
+    if (!name) return { id: null };
+    const g = await env.DB.prepare("SELECT id FROM groups WHERE name=?").bind(name).first();
+    return g ? { id: g.id } : { error: "El grupo «" + name + "» no existe en D1; créalo con + Grupo" };
+  }
+  async function exists(table, id) {
+    return !!(await env.DB.prepare(`SELECT id FROM ${table} WHERE id=?`).bind(id).first());
+  }
+  try {
+    // Grupos
+    if (path === "/api/groups" && method === "GET") {
+      const { results } = await env.DB.prepare(
+        "SELECT g.id,g.name,g.level,g.created_at,COUNT(s.id) AS alumnos " +
+        "FROM groups g LEFT JOIN students s ON s.group_id=g.id " +
+        "GROUP BY g.id ORDER BY g.name").all();
+      return json({ ok: true, items: results });
+    }
+    if (path === "/api/groups" && method === "POST") {
+      const b = await body(), name = str(b.name || b.nombre, 80), level = str(b.level || b.nivel, 10).toUpperCase();
+      if (!name) return bad("Falta el nombre del grupo");
+      if (!LEVELS.includes(level)) return bad("Nivel no válido (A1.1–B2.3, sin C1/C2)");
+      const r = await env.DB.prepare("INSERT INTO groups(name,level) VALUES(?,?)").bind(name, level).run();
+      const item = await env.DB.prepare("SELECT id,name,level,created_at FROM groups WHERE id=?")
+        .bind(r.meta.last_row_id).first();
+      return json({ ok: true, item }, 201);
+    }
+    // Estudiantes: buscar / crear / editar
+    if (path === "/api/students" && method === "GET") {
+      const q = str(url.searchParams.get("q"), 120).replace(/[%_\\]/g, "\\$&");
+      const binds = [], where = ["1=1"];
+      if (q) {
+        where.push("(s.full_name LIKE ? ESCAPE '\\' OR s.email LIKE ? ESCAPE '\\' OR g.name LIKE ? ESCAPE '\\' OR s.level LIKE ? ESCAPE '\\')");
+        binds.push("%" + q + "%", "%" + q + "%", "%" + q + "%", "%" + q + "%");
+      }
+      for (const [param, col] of [["level", "s.level"], ["group", "g.name"], ["status", "s.status"]]) {
+        const v = url.searchParams.get(param);
+        if (v) { where.push(col + "=?"); binds.push(v); }
+      }
+      const { results } = await env.DB.prepare(
+        "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,s.registered_at,g.name AS grupo " +
+        "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE " + where.join(" AND ") +
+        " ORDER BY s.id DESC LIMIT 200").bind(...binds).all();
+      return json({ ok: true, items: results });
+    }
+    if (path === "/api/students" && method === "POST") {
+      const b = await body();
+      const full_name = str(b.full_name || b.name || b.nombre, 120);
+      const email = str(b.email || b.correo, 160).toLowerCase();
+      const level = str(b.level || b.nivel, 10).toUpperCase();
+      const status = oneOf(str(b.status, 20), ["pending","active","suspended","finished"], "pending");
+      if (!full_name) return bad("Falta el nombre del estudiante");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad("Correo no válido");
+      if (!LEVELS.includes(level)) return bad("Nivel no válido (A1.1–B2.3, sin C1/C2)");
+      if (!status) return bad("Estado no válido");
+      const g = await resolveGroup(b); if (g.error) return bad(g.error);
+      const r = await env.DB.prepare(
+        "INSERT INTO students(full_name,email,level,group_id,title,status) VALUES(?,?,?,?,?,?)")
+        .bind(full_name, email, level, g.id, str(b.title || b.titulo, 80) || null, status).run();
+      const item = await env.DB.prepare(
+        "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,g.name AS grupo " +
+        "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE s.id=?").bind(r.meta.last_row_id).first();
+      return json({ ok: true, item }, 201);
+    }
+    const stuPatch = path.match(/^\/api\/students\/(\d+)$/);
+    if (stuPatch && method === "PATCH") {
+      const id = Number(stuPatch[1]), b = await body();
+      const cur = await env.DB.prepare("SELECT * FROM students WHERE id=?").bind(id).first();
+      if (!cur) return notFound("El estudiante");
+      const full_name = b.full_name ?? b.name ?? b.nombre;
+      const email = b.email ?? b.correo;
+      const level = b.level ?? b.nivel;
+      const next = {
+        full_name: full_name === undefined ? cur.full_name : str(full_name, 120),
+        email: email === undefined ? cur.email : str(email, 160).toLowerCase(),
+        level: level === undefined ? cur.level : str(level, 10).toUpperCase(),
+        title: (b.title ?? b.titulo) === undefined ? cur.title : (str(b.title ?? b.titulo, 80) || null),
+        status: b.status === undefined ? cur.status : oneOf(str(b.status, 20), ["pending","active","suspended","finished"], null),
+        group_id: cur.group_id,
+      };
+      if (!next.full_name) return bad("Falta el nombre del estudiante");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.email)) return bad("Correo no válido");
+      if (!LEVELS.includes(next.level)) return bad("Nivel no válido (A1.1–B2.3, sin C1/C2)");
+      if (!next.status) return bad("Estado no válido");
+      if (b.group_id !== undefined || b.group !== undefined || b.grupo !== undefined) {
+        const g = await resolveGroup(b); if (g.error) return bad(g.error);
+        next.group_id = g.id;
+      }
+      await env.DB.prepare(
+        "UPDATE students SET full_name=?,email=?,level=?,group_id=?,title=?,status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?")
+        .bind(next.full_name, next.email, next.level, next.group_id, next.title, next.status, id).run();
+      const item = await env.DB.prepare(
+        "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,g.name AS grupo " +
+        "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE s.id=?").bind(id).first();
+      return json({ ok: true, item });
+    }
+    // Sesiones: programar / iniciar (devuelve Zoom fijo según parte)
+    if (path === "/api/sessions" && method === "GET") {
+      const binds = [], where = ["1=1"];
+      for (const [param, col] of [["group", "g.name"], ["status", "cs.status"]]) {
+        const v = url.searchParams.get(param);
+        if (v) { where.push(col + "=?"); binds.push(v); }
+      }
+      const { results } = await env.DB.prepare(
+        "SELECT cs.id,cs.group_id,cs.starts_at,cs.ends_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
+        "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id WHERE " + where.join(" AND ") +
+        " ORDER BY cs.starts_at DESC LIMIT 200").bind(...binds).all();
+      return json({ ok: true, items: results });
+    }
+    if (path === "/api/sessions" && method === "POST") {
+      const b = await body();
+      const topic = str(b.topic || b.title || b.tema, 200);
+      const starts_at = str(b.starts_at || b.date || b.fecha, 40);
+      const status = oneOf(str(b.status, 20), ["scheduled","live","done","cancelled","postponed"], "scheduled");
+      if (!topic) return bad("Falta el tema de la clase");
+      if (!starts_at || isNaN(Date.parse(starts_at))) return bad("Fecha y hora no válidas");
+      if (!status) return bad("Estado no válido");
+      const g = await resolveGroup(b); if (g.error) return bad(g.error);
+      const r = await env.DB.prepare(
+        "INSERT INTO class_sessions(group_id,starts_at,ends_at,topic,zoom_url,status) VALUES(?,?,?,?,?,?)")
+        .bind(g.id, starts_at, str(b.ends_at, 40) || null, topic, str(b.zoom_url, 500) || null, status).run();
+      const item = await env.DB.prepare(
+        "SELECT cs.id,cs.group_id,cs.starts_at,cs.ends_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
+        "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id WHERE cs.id=?").bind(r.meta.last_row_id).first();
+      return json({ ok: true, item }, 201);
+    }
+    const startMatch = path.match(/^\/api\/sessions\/(\d+)\/start$/);
+    if (startMatch && method === "PATCH") {
+      const id = Number(startMatch[1]), b = await body();
+      const part = Number(b.part || b.parte || 1) === 2 ? 2 : 1;
+      const ses = await env.DB.prepare("SELECT * FROM class_sessions WHERE id=?").bind(id).first();
+      if (!ses) return notFound("La sesión");
+      if (ses.status === "cancelled") return json({ ok: false, error: "409: la sesión está cancelada" }, 409);
+      let zoom = "";
+      try {
+        const row = await env.DB.prepare("SELECT value FROM settings WHERE key=?")
+          .bind("zoom_url" + part).first();
+        zoom = row && row.value ? row.value : "";
+      } catch (e) { if (!/no such table/i.test(String(e && e.message || e))) throw e; }
+      zoom = zoom || ses.zoom_url || "";
+      if (!zoom) return json({ ok: false, error: "409: no hay enlace Zoom fijo guardado (Acceso y Zoom)" }, 409);
+      await env.DB.prepare("UPDATE class_sessions SET status='live',zoom_url=? WHERE id=?").bind(zoom, id).run();
+      const item = await env.DB.prepare(
+        "SELECT cs.id,cs.group_id,cs.starts_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
+        "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id WHERE cs.id=?").bind(id).first();
+      return json({ ok: true, item, zoom_url: zoom, part });
+    }
+    // Tareas: publicar / ver entregas
+    if (path === "/api/tasks" && method === "GET") {
+      const binds = [], where = ["1=1"];
+      for (const [param, col] of [["group", "g.name"], ["status", "t.status"]]) {
+        const v = url.searchParams.get(param);
+        if (v) { where.push(col + "=?"); binds.push(v); }
+      }
+      const { results } = await env.DB.prepare(
+        "SELECT t.id,t.group_id,t.session_id,t.title,t.description,t.due_at,t.status,t.published_at,g.name AS grupo " +
+        "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id WHERE " + where.join(" AND ") +
+        " ORDER BY t.id DESC LIMIT 200").bind(...binds).all();
+      return json({ ok: true, items: results });
+    }
+    if (path === "/api/tasks" && method === "POST") {
+      const b = await body();
+      const title = str(b.title || b.titulo, 200);
+      const status = oneOf(str(b.status, 20), ["draft","published","closed"], "published");
+      const session_id = b.session_id ? posInt(b.session_id) : null;
+      if (!title) return bad("Falta el título de la tarea");
+      if (!status) return bad("Estado no válido");
+      if (b.session_id && !session_id) return bad("Sesión no válida");
+      if (session_id && !(await exists("class_sessions", session_id))) return bad("La sesión no existe en D1");
+      const g = await resolveGroup(b); if (g.error) return bad(g.error);
+      const r = await env.DB.prepare(
+        "INSERT INTO tasks(group_id,session_id,title,description,due_at,status,published_at) " +
+        "VALUES(?,?,?,?,?,?,CASE WHEN ?='published' THEN CURRENT_TIMESTAMP END)")
+        .bind(g.id, session_id, title, str(b.description || b.instructions || b.descripcion, 2000) || null,
+          str(b.due_at || b.due, 40) || null, status, status).run();
+      const item = await env.DB.prepare(
+        "SELECT t.id,t.group_id,t.session_id,t.title,t.description,t.due_at,t.status,t.published_at,g.name AS grupo " +
+        "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id WHERE t.id=?").bind(r.meta.last_row_id).first();
+      return json({ ok: true, item }, 201);
+    }
+    const subsMatch = path.match(/^\/api\/tasks\/(\d+)\/submissions$/);
+    if (subsMatch && method === "GET") {
+      const id = Number(subsMatch[1]);
+      if (!(await exists("tasks", id))) return notFound("La tarea");
+      const { results } = await env.DB.prepare(
+        "SELECT ts.id,ts.task_id,ts.student_id,ts.answer_text,ts.file_url,ts.audio_url,ts.status," +
+        "ts.score,ts.feedback,ts.submitted_at,ts.reviewed_at,s.full_name,s.email " +
+        "FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE ts.task_id=? " +
+        "ORDER BY ts.submitted_at DESC LIMIT 200").bind(id).all();
+      return json({ ok: true, items: results });
+    }
+    // Asistencia y evaluación oral
+    if (path === "/api/attendance" && method === "POST") {
+      const b = await body();
+      const session_id = posInt(b.session_id), student_id = posInt(b.student_id);
+      const status = oneOf(str(b.status, 20), ["present","absent","late","excused"], "present");
+      if (!session_id || !student_id) return bad("Faltan sesión o estudiante");
+      if (!status) return bad("Estado de asistencia no válido");
+      if (!(await exists("class_sessions", session_id))) return bad("La sesión no existe en D1");
+      if (!(await exists("students", student_id))) return bad("El estudiante no existe en D1");
+      await env.DB.prepare(
+        "INSERT INTO attendance(session_id,student_id,status,notes) VALUES(?,?,?,?) " +
+        "ON CONFLICT(session_id,student_id) DO UPDATE SET status=excluded.status,notes=excluded.notes")
+        .bind(session_id, student_id, status, str(b.notes || b.notas, 1000) || null).run();
+      const item = await env.DB.prepare(
+        "SELECT id,session_id,student_id,status,notes,created_at FROM attendance WHERE session_id=? AND student_id=?")
+        .bind(session_id, student_id).first();
+      return json({ ok: true, item }, 201);
+    }
+    if (path === "/api/evaluations" && method === "POST") {
+      const b = await body();
+      const student_id = posInt(b.student_id);
+      const session_id = b.session_id ? posInt(b.session_id) : null;
+      const type = oneOf(str(b.type || b.tipo, 20), ["oral","quiz","exam","homework","note"], "oral");
+      const score = b.score === undefined || b.score === "" ? null : Number(b.score);
+      const max_score = b.max_score === undefined || b.max_score === "" ? 10 : Number(b.max_score);
+      if (!student_id) return bad("Falta el estudiante");
+      if (!type) return bad("Tipo de evaluación no válido");
+      if (score !== null && (!isFinite(score) || score < 0)) return bad("Nota no válida");
+      if (!isFinite(max_score) || max_score <= 0) return bad("Nota máxima no válida");
+      if (score !== null && score > max_score) return bad("La nota no puede superar la máxima");
+      if (!(await exists("students", student_id))) return bad("El estudiante no existe en D1");
+      if (session_id && !(await exists("class_sessions", session_id))) return bad("La sesión no existe en D1");
+      const r = await env.DB.prepare(
+        "INSERT INTO progress_evaluations(student_id,session_id,type,score,max_score,notes,audio_url) VALUES(?,?,?,?,?,?,?)")
+        .bind(student_id, session_id, type, score, max_score,
+          str(b.notes || b.notas, 2000) || null, str(b.audio_url, 500) || null).run();
+      const item = await env.DB.prepare(
+        "SELECT id,student_id,session_id,type,score,max_score,notes,audio_url,evaluated_at " +
+        "FROM progress_evaluations WHERE id=?").bind(r.meta.last_row_id).first();
+      return json({ ok: true, item }, 201);
+    }
+    return json({ ok: false, error: "404: ruta API no existe" }, 404);
+  } catch (e) {
+    const msg = String(e && e.message || e);
+    if (/UNIQUE constraint failed/i.test(msg))
+      return json({ ok: false, error: "409: ya existe (correo o grupo duplicado)" }, 409);
+    if (/no such table/i.test(msg))
+      return json({ ok: false, error: "503: falta una tabla en D1: " + msg }, 503);
+    throw e;
+  }
+
 }
 
 export default {
