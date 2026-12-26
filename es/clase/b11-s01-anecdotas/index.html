@@ -307,7 +307,7 @@ details .retro.visible{display:block}
 .resumen-video figure img{aspect-ratio:16/9}
 @media(max-width:760px){table{font-size:14px}th,td{padding:8px 6px;overflow-wrap:break-word}}
 </style>
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"></head>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261226-sesiones"><script defer src="/assets/swm-theme.js?v=20261226-sesiones"></script></head>
 <body>
 <header class="topbar"><div class="wrap">
   <div class="brand">Spanish with Mo <span>· B1.1 · Sesión 1</span></div>
@@ -1659,7 +1659,7 @@ document.querySelectorAll("[data-t]").forEach(function(b){
     var info=carta.querySelector(".fragmento-info"),rescate=carta.querySelector(".rescate-video");
     function reproducir(){
       marco.classList.add("reproduciendo");
-      marco.innerHTML='<iframe title="Vídeo" allowfullscreen allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/'+vid+'?rel=0&autoplay=1&start=0&end='+dur+'"></iframe>';
+      marco.innerHTML='';var fr=document.createElement('iframe');fr.title='Vídeo';fr.src='https://www.youtube.com/embed/'+vid+'?rel=0&autoplay=1&playsinline=1&start=0&end='+dur;fr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');fr.setAttribute('allowfullscreen','');fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');marco.appendChild(fr);
       if(rescate)rescate.classList.add("visible");
     }
     fachada.addEventListener("click",reproducir);
