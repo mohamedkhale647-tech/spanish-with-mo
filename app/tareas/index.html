@@ -1,15 +1,73 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Tareas y Entregas</title><meta name="description" content="Spanish with Mo · Tareas y Entregas — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-tareas"><style>
-/* Tareas match 2026-12-26: white + marine, same shell/cards as Panel y Rendimiento */
-.tabs{display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid #E3E7EC;margin:6px 0 20px}.tabs button{background:none;border:0;padding:10px 2px;font-weight:600;color:#64748B;cursor:pointer;font-size:14px}.tabs button.on{color:#0B3D6E;border-bottom:3px solid #0B3D6E}
-.bar{height:6px;background:#EAF1F8;border-radius:99px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:#0B3D6E}
-textarea{width:100%;box-sizing:border-box;border:1px solid #E3E7EC;border-radius:12px;padding:11px 12px;font:inherit;background:#fff;color:#243447}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rec{background:#0B3D6E!important;color:#fff!important;border-color:#0B3D6E!important}.wa{background:#fff!important;color:#0B3D6E!important;border-color:#C9D6E4!important}
-audio{width:100%;margin:8px 0}.resp{background:#F8F7F3;border:1px solid #E3E7EC;border-radius:12px;padding:12px 14px;white-space:pre-wrap;margin:10px 0;line-height:1.6}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));align-items:start}
-.stu{padding:24px!important}.stu-h{display:flex;gap:12px;align-items:flex-start}.stu-h .badge{margin-inline-start:auto;white-space:nowrap}
-.task{margin:14px 0 4px;color:#243447}.focus{background:#F8F7F3;border:1px solid #E3E7EC;border-radius:12px;padding:10px 12px;margin:10px 0}
-.selbar select{border:1px solid #E3E7EC;border-radius:10px;padding:8px 10px;background:#fff;color:#0B3D6E;font:inherit;min-height:40px}
+/* Tareas 2026-12-26 · identidad: marino #0F2744, crema #FAF8F3, dorado #C99A2E, tarjetas blancas.
+   Principios UI/UX (ref. ui-ux-pro-max, sin copiar código): sin overflow horizontal,
+   targets >=44px, foco visible, contraste AA, grid consistente, 1 CTA principal por tarjeta. */
+:root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--ink:#243447;--mut:#5B6B7D;--line:#E5DFD3}
+html,body{overflow-x:clip;max-width:100%}
+body{background:var(--cream)}
+.shell{display:flex;min-height:100vh;max-width:100%}
+.shell .side{flex:0 0 264px;width:264px;position:sticky;top:0;height:100dvh;align-self:flex-start;background:var(--navy)!important}
+.main{flex:1 1 auto;min-width:0;max-width:100%}
+.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:12px 24px!important;background:#fff;border-bottom:1px solid var(--line)}
+.top .search{flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:8px}
+.top .search input{flex:1;min-width:0;width:100%}
+.top .btn{flex:0 1 auto;white-space:nowrap}
+.top .user{display:flex;align-items:center;gap:10px;margin-inline-start:auto;min-width:0}
+.content{max-width:1440px;margin:0 auto;padding:28px 32px 48px!important;box-sizing:border-box}
+.head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 20px}
+.head .row{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:6px 0 20px}
+.tabs button{background:none;border:0;padding:10px 2px;min-height:44px;font-weight:600;color:var(--mut);cursor:pointer;font-size:14px}
+.tabs button.on{color:var(--navy);border-bottom:3px solid var(--gold)}
+.bar{height:6px;background:#EFE7D6;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--gold)}
+textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink);resize:vertical}
+audio{width:100%;max-width:100%;margin:8px 0}
+.resp{background:var(--cream);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;margin:10px 0;line-height:1.65;color:var(--ink)}
+.resp-t{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.grid .msg{grid-column:1/-1}
+.stu{display:flex;flex-direction:column;height:100%;box-sizing:border-box;background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 1px 3px rgba(15,39,68,.06);padding:24px!important;min-width:0;overflow-wrap:anywhere}
+.stu-h{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.stu-h .badge{margin-inline-start:auto;white-space:nowrap;flex:0 0 auto}
+.stu-h .em{overflow-wrap:anywhere}
+.task{margin:14px 0 4px;color:var(--ink);overflow-wrap:anywhere}
+.focus{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.selbar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:18px}
+.selrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+.selbar select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--navy);font:inherit;min-height:44px;max-width:100%}
+.chip{min-height:44px}
+.fb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:14px}
+.fb-row .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:13.5px;font-weight:700;line-height:1.2;text-align:center;cursor:pointer;white-space:normal}
+.fb-row .btn:hover{background:var(--cream)}
+.fb-row .btn.primary{background:var(--navy);color:#fff}
+.fb-row .btn.primary:hover{background:#16365D}
+.fb-row .btn.wa{border-color:var(--gold);color:var(--navy)}
+.fb-row .btn.rec{background:var(--gold)!important;color:var(--navy)!important;border-color:var(--gold)!important}
+.fb-row .btn:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html[data-swm-theme="dark"] .stu,html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .selbar{background:#111!important;border-color:#333!important;color:#fff}
+html[data-swm-theme="dark"] .resp,html[data-swm-theme="dark"] .focus{background:#1A1A1A;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] .resp-t,html[data-swm-theme="dark"] .task{color:#fff}
+html[data-swm-theme="dark"] textarea{background:#1A1A1A;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] .top{background:#000;border-bottom-color:#333}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+ .shell .side{position:fixed;inset-inline-start:0;top:0;z-index:40;transform:translateX(-105%);transition:transform .2s}
+ .shell.open .side{transform:none}
+ .content{padding:20px 16px 40px!important}
+ .top{padding:12px 16px!important}
+ .kpis{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+ .fb-row{grid-template-columns:minmax(0,1fr)}
+ .top .user{margin-inline-start:0}
+ .top .btn{flex:1 1 auto}
+ .stu{padding:18px!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261226-review"><script src="/assets/swm-theme.js?v=20261226-review"></script><meta name="robots" content="noindex,nofollow"></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
@@ -42,6 +100,33 @@ import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.
 import{getFirestore,collection,getDocs,doc,getDoc,updateDoc,addDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import{esc as _esc,clean,ts,nameOf,emailOf,levelOf,groupOf,groupKey,isTest}from"../teacher-bi-state.js";
 const esc=v=>_esc(clean(v));
+/* Respuesta legible: parsea string/JSON/objeto/array sin mostrar JSON crudo ni caracteres corruptos */
+function fixText(t){let x=String(t).replace(/\uFFFD/g,"").replace(/\\n/g,"\n").replace(/\\r/g,"").replace(/\\t/g," ");
+ if(/[ÃÂ]/.test(x)){try{const y=decodeURIComponent(escape(x));if(!/[ÃÂ]/.test(y))x=y}catch(e){}}
+ return x.replace(/\u([0-9a-fA-F]{4})/g,(m,h)=>String.fromCharCode(parseInt(h,16))).trim()}
+function fmtVal(v,depth){
+ depth=depth||0;if(v==null||depth>4)return"";
+ if(typeof v==="number"||typeof v==="boolean")return String(v);
+ if(typeof v==="string"){const raw=v.trim();if(!raw)return"";
+  if(/^[{\[]/.test(raw)){try{const p=JSON.parse(raw);if(p&&typeof p==="object")return fmtVal(p,depth+1)}catch(e){
+   const pairs=[...raw.matchAll(/"([^"]+)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)];
+   if(pairs.length)return pairs.map(m=>{let val=m[2];try{val=JSON.parse('"'+val+'"')}catch(_){}
+    const label=m[1].replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
+    return /^(text|texto|respuesta|response|answer)$/i.test(m[1])?fixText(val):label+": "+fixText(val)}).join("\n")}}
+  if(/^".*"$/.test(raw)){try{return fixText(JSON.parse(raw))}catch(e){}}
+  return fixText(raw)}
+ if(Array.isArray(v)){const items=v.map(i=>fmtVal(i,depth+1)).filter(Boolean);
+  return items.length>1&&items.every(i=>!i.includes("\n"))?items.map(i=>"• "+i).join("\n"):items.join("\n\n")}
+ if(typeof v==="object"){
+  if(v.seconds!=null&&Object.keys(v).length<=2){const d=new Date(v.seconds*1000);return isNaN(d)?"":d.toLocaleString("es-ES")}
+  const keys=Object.keys(v).filter(k=>!/^(id|student_id|student_email|email|created_at|timestamp|file_uri|audio|audio_url)$/i.test(k));
+  const solo=keys.length===1&&/^(text|texto|respuesta|response|answer|content|contenido|value)$/i.test(keys[0]);
+  if(solo)return fmtVal(v[keys[0]],depth+1);
+  return keys.map(k=>{const val=fmtVal(v[k],depth+1);if(!val)return"";
+   if(/^(text|texto|respuesta|response|answer|content|contenido)$/i.test(k))return val;
+   const label=k.replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
+   return val.includes("\n")?label+":\n"+val:label+": "+val}).filter(Boolean).join("\n")}
+ return fixText(v)}
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const _cb=$("collapse");if(_cb)_cb.onclick=()=>$("shell").classList.toggle("collapsed");$("burger").onclick=()=>$("shell").classList.toggle("open");
@@ -51,7 +136,7 @@ const stuOf=x=>students.find(s=>emailOf(s)===(x.student_email||x.email||"").toLo
 const when=x=>ts(x.created_at||x.creado_en||x.timestamp||x.submitted_at);
 const isOral=x=>!!(x.file_uri||x.audio||x.audio_url)||/oral|audio|graba/i.test(JSON.stringify([x.type,x.tipo,x.task,x.title]));
 const done=x=>!!(x.reviewed||x.revisado||x.teacher_feedback||x.feedback);
-const titleOf=x=>clean(x.task_title||x.title||x.task||x.tarea||x.prompt||"Tarea sin título");
+const titleOf=x=>fmtVal(x.task_title||x.title||x.task||x.tarea||x.prompt||"Tarea sin título")||"Tarea sin título";
 function ago(t){if(!t)return"—";const d=Math.floor((Date.now()-t)/864e5);return d<=0?"hoy":d===1?"hace 1 día":"hace "+d+" días"}
 function scoped(){return subs.filter(x=>{const s=stuOf(x);return !sel||(sel==="__none"?!groupKey(s):groupKey(s)===sel)})}
 function render(){
@@ -82,15 +167,15 @@ function render(){
   <span class="badge ${done(x)?"ok":"late"}">${done(x)?"Corregida ✓":"Pendiente"}</span></div>
   <div class="task"><span>${isOral(x)?"Oral":"Escrita"}${x.session?" · Sesión "+esc(x.session):""} — <b>${esc(titleOf(x))}</b>${x.score!=null?" · Nota: <b>"+esc(x.score)+" / 10</b>":""}</span></div>
   ${audio?(audio.startsWith("clip:")?`<button class="btn sm navy" data-clip="${esc(audio.slice(5))}">Escuchar grabación del estudiante</button><span id="clip-${esc(x.id)}"></span>`:`<audio controls src="${esc(audio)}"></audio>`):""}
-  ${x.response?`<div class="resp">${esc(x.response)}</div>`:""}
-  ${x.auto_feedback?`<div class="focus">Automático: ${esc(x.auto_feedback)}</div>`:""}
-  ${x.teacher_feedback?`<div class="focus">Tus comentarios: ${esc(x.teacher_feedback)}</div>`:""}
+  ${(()=>{const r=fmtVal(x.response??x.respuesta??x.answer??x.texto??x.text);return r?`<p class="resp-t">Respuesta del estudiante</p><div class="resp">${esc(r)}</div>`:""})()}
+  ${x.auto_feedback?`<div class="focus">Automático: ${esc(fmtVal(x.auto_feedback))}</div>`:""}
+  ${x.teacher_feedback?`<div class="focus">Tu feedback: ${esc(fmtVal(x.teacher_feedback))}</div>`:""}
   ${x.teacher_feedback_audio?`<audio controls src="${esc(x.teacher_feedback_audio)}"></audio>`:""}
-  <textarea rows="2" placeholder="Escribe tus comentarios para el estudiante…" id="fb-${esc(x.id)}">${esc(x.teacher_feedback||"")}</textarea>
-  <div class="row">
-   <button class="btn sm" data-act="rec">Grabar comentarios</button>
-   <button class="btn sm navy" data-act="send">Enviar al estudiante</button>
-   <button class="btn sm wa" data-act="wa">${phone?"WhatsApp":"WhatsApp (sin número)"}</button>
+  <textarea rows="2" aria-label="Feedback para el estudiante" placeholder="Escribe tu feedback para el estudiante…" id="fb-${esc(x.id)}">${esc(fmtVal(x.teacher_feedback||""))}</textarea>
+  <div class="fb-row">
+   <button type="button" class="btn" data-act="rec">Grabar feedback</button>
+   <button type="button" class="btn primary" data-act="send">Enviar al estudiante</button>
+   <button type="button" class="btn wa" data-act="wa">${phone?"WhatsApp":"WhatsApp (sin número)"}</button>
   </div><div class="em" id="st-${esc(x.id)}"></div></article>`}).join("")
   :`<div class="msg">Sin entregas con este grupo/filtro. Los conteos son reales.</div>`;
  $("footNote").textContent="Viendo "+gLabel+" · "+rows.length+" de "+all.length+" entrega(s) · comentarios guardados en la entrega y aviso al estudiante";
@@ -111,7 +196,7 @@ async function act(kind,x,card,btn){
    let mr;try{mr=new MediaRecorder(stream,{audioBitsPerSecond:32000,...(mime?{mimeType:mime}:{})})}catch(e){mr=new MediaRecorder(stream)}
    const ch=[];recs[x.id]=mr;let sec=0;
    mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
-   mr.onstop=()=>{clearInterval(mr._timer);stream.getTracks().forEach(t=>t.stop());delete recs[x.id];btn.textContent="Grabar comentarios";btn.classList.remove("rec");
+   mr.onstop=()=>{clearInterval(mr._timer);stream.getTracks().forEach(t=>t.stop());delete recs[x.id];btn.textContent="Grabar feedback";btn.classList.remove("rec");
     const blob=new Blob(ch,{type:mr.mimeType||mime||"audio/webm"});
     const r=new FileReader();r.onload=()=>{x._fbAudio=r.result;
      st.innerHTML="Audio listo ✓ ("+sec+" s) Escúchalo y pulsa «Enviar al estudiante». ";
@@ -128,7 +213,7 @@ async function act(kind,x,card,btn){
   else{navigator.clipboard&&navigator.clipboard.writeText(msg);st.textContent="Sin teléfono registrado: mensaje copiado para pegarlo en WhatsApp."}
   return}
  if(kind==="send"){
-  if(!txt&&!x._fbAudio){st.textContent="Escribe o graba los comentarios primero.";return}
+  if(!txt&&!x._fbAudio){st.textContent="Escribe o graba el feedback primero.";return}
   btn.disabled=true;st.textContent="Enviando…";
   try{
    const upd={teacher_feedback:txt,reviewed:true,feedback_at:new Date().toISOString()};
