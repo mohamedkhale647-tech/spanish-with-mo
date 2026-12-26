@@ -1,5 +1,5 @@
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,onAuthStateChanged,signOut,updateProfile}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getAuth,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,collection,getDocs,doc,getDoc,setDoc,addDoc,updateDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id);
 export const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clean=v=>String(v??"").replace(/�/g,"").replace(/«ل\/ل»/g,"");
 export const SESSIONS=[{n:1,t:"Anécdotas: ¡qué me pasó!",d:"2026-11-11",slug:"b11-s01-anecdotas"},{n:2,t:"Antes y ahora",d:"2026-11-18",slug:"b11-s02-antes-y-ahora"},{n:3,t:"Metas y sueños",d:"2026-11-25",slug:"b11-s03-metas-y-suenos"},{n:4,t:"¿Qué harías tú?",d:"2026-12-02",slug:"b11-s04-harias-tu"},{n:5,t:"Una oportunidad inesperada",d:"2026-12-09",slug:"b11-s05-oportunidad"},{n:6,t:"Quiero que…",d:"2026-12-16",slug:"b11-s06-quiero-que"},{n:7,t:"Te recomiendo que…",d:"2026-12-23",slug:"b11-s07-te-recomiendo-que"},{n:8,t:"Mi evaluación B1.1",d:"2026-12-30",slug:"b11-s08-evaluacion"}];
-const NAV=[["Inicio","/","<svg viewBox=\"0 0 24 24\"><path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/></svg>"],["Mi panel","/panel/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16\"/></svg>"],["Sesiones","/sesiones/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Mi perfil","/perfil/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4-6 8-6s7 2 8 6\"/></svg>"],["Mis tareas","/mis-tareas/","<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 11h6M9 15h4\"/></svg>"],["Calendario","/calendario/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Asistencia","/asistencia/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 12l5 5L20 6\"/></svg>"],["Comunidad","/comunidad/","<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5\"/></svg>"],["Recursos","/recursos/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5zM9 4v16\"/></svg>"],["Historial","/historial/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h16\"/></svg>"],["Directorio","/directorio/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"],["Progreso","/progreso/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5M4 19h16M8 15l4-5 3 3 5-7\"/></svg>"],["Biblioteca","/biblioteca/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 1-4 15-3-1z\"/></svg>"],["Notificaciones","/notificaciones/","<svg viewBox=\"0 0 24 24\"><path d=\"M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0\"/></svg>"],["Solicitudes","/solicitudes/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 8l9 6 9-6\"/></svg>"],["Gestión","/gestion/","<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 11l2 2 4-4\"/></svg>"],["Expresiones","/es/expresiones/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h10\"/></svg>"],["Vídeos","/es/videos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9l5 3-5 3z\"/></svg>"]];
+const NAV=[["Inicio","/","<svg viewBox=\"0 0 24 24\"><path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/></svg>"],["Mi panel","/panel/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16\"/></svg>"],["Sesiones","/sesiones/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Mi perfil","/perfil/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4-6 8-6s7 2 8 6\"/></svg>"],["Mis tareas","/mis-tareas/","<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 11h6M9 15h4\"/></svg>"],["Calendario","/calendario/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Asistencia","/asistencia/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 12l5 5L20 6\"/></svg>"],["Comunidad","/comunidad/","<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5\"/></svg>"],["Recursos","/recursos/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5zM9 4v16\"/></svg>"],["Historial","/historial/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h16\"/></svg>"],["Directorio","/directorio/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"],["Progreso","/progreso/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5M4 19h16M8 15l4-5 3 3 5-7\"/></svg>"],["Biblioteca","/biblioteca/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 1-4 15-3-1z\"/></svg>"],["Notificaciones","/notificaciones/","<svg viewBox=\"0 0 24 24\"><path d=\"M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0\"/></svg>"],["Solicitudes","/solicitudes/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 8l9 6 9-6\"/></svg>"],["Gestión","/gestion/","<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 11l2 2 4-4\"/></svg>"],["Configuración","/configuracion/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z\"/></svg>"],["Preguntas","/preguntas/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5A2.5 2.5 0 1 1 12 12v1.5M12 17h.01\"/></svg>"],["Pagos","/pagos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 10h18M7 15h4\"/></svg>"],["Contacto","/contacto/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>"],["Expresiones","/es/expresiones/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h10\"/></svg>"],["Vídeos","/es/videos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9l5 3-5 3z\"/></svg>"]];
 const ts=v=>{if(!v)return null;if(v.toDate)return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
 const fmt=v=>{const d=ts(v);return d?d.toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",year:"numeric"}):"—"};
 const mine=(x,u)=>{const e=(u.email||"").toLowerCase();return [x.student_email,x.email,x.studentEmail].some(v=>String(v||"").toLowerCase()===e)||x.student_id===u.uid||x.studentId===u.uid||x.uid===u.uid};
@@ -233,4 +233,63 @@ async historial(u,p){
   try{await updateDoc(doc(db,"students",x.id),{level:$("lv"+i).value,group:$("gr"+i).value,status:$("st"+i).value,updated_at:serverTimestamp()});$("m").textContent="Guardado ✓"}
   catch(e){$("m").textContent="No se pudo guardar (reglas de Firestore para students): "+(e.code||e.message)}}});
 }
+,async configuracion(u,p){
+ const prefs=p.prefs||{};
+ $("body").innerHTML=`<section class="kpis">${kpi(p.level||p.nivel||"B1.1","Nivel actual asignado")}${kpi(p.group||p.grupo||"—","Grupo")}${kpi(p.status||p.estado||"activo","Estado de la cuenta")}</section>
+ <div class="grid"><section class="card"><h2>Seguridad de la cuenta</h2>
+ <label>Correo</label><input value="${esc(u.email)}" disabled>
+ <p>Para cambiar tu contraseña te enviamos un enlace seguro a tu correo. Nunca compartas tu contraseña con nadie.</p>
+ <p class="row"><button class="btn navy" id="reset">Enviar enlace para cambiar la contraseña</button><a class="btn" href="/mfa/">Verificación en dos pasos</a></p><p id="m"></p></section>
+ <section class="card"><h2>Preferencias personales</h2>
+ <label>Idioma de apoyo</label><select id="pLang"><option value="ar">العربية (بالعربي)</option><option value="es">Español</option><option value="en">English</option></select>
+ <label>Avisos de clase y tareas</label><select id="pNotif"><option value="si">Sí, avísame</option><option value="no">No</option></select>
+ <label>Meta personal</label><textarea id="pGoal" placeholder="Quiero hablar de…">${esc(clean(prefs.goal||""))}</textarea>
+ <p><button class="btn navy" id="saveP">Guardar preferencias</button></p><p id="mp"></p>
+ <p>El modo día / noche se cambia con el botón «Modo noche» de la esquina y se queda guardado en este navegador.</p></section></div>
+ <section class="card" style="margin-top:18px"><h2>Tu cuenta</h2><p class="row"><a class="btn" href="/perfil/">Mi perfil</a><a class="btn" href="/notificaciones/">Notificaciones</a><a class="btn" href="/pagos/">Resumen de pagos</a><a class="btn" href="/contacto/">Contacto administrativo</a></p></section>`;
+ $("pLang").value=prefs.lang||"ar";$("pNotif").value=prefs.notif||"si";
+ $("reset").onclick=async()=>{try{await sendPasswordResetEmail(auth,u.email);$("m").textContent="Enlace enviado a tu correo ✓ Revisa también la carpeta de spam."}catch(e){$("m").textContent="No se pudo enviar: "+(e.code||e.message)}};
+ $("saveP").onclick=async()=>{const data={prefs:{lang:$("pLang").value,notif:$("pNotif").value,goal:$("pGoal").value}};
+  try{if(p.id)await updateDoc(doc(db,p._col,p.id),data);else await setDoc(doc(db,"students",u.uid),{email:u.email,uid:u.uid,...data},{merge:true});$("mp").textContent="Guardado ✓"}
+  catch(e){$("mp").textContent="No se pudo guardar (reglas de Firestore): "+(e.code||e.message)}};
+}
+,async preguntas(u,p){
+ const faqs=[
+ ["¿Cómo son las clases?","Clases en vivo por Zoom, en grupos pequeños, de 120 minutos. La página de cada sesión es tu guía en clase y tu material para estudiar después."],
+ ["¿Dónde veo mi próxima sesión?","En tu panel y en el calendario. El enlace de Zoom aparece en tu panel antes de la clase."],
+ ["¿Por qué una sesión sale con candado?","Mo abre las sesiones para tu grupo paso a paso. Cuando la asigne a tu grupo, se abre sola y te llega el aviso en Notificaciones."],
+ ["¿Cómo entrego mis tareas?","En Mis tareas: escribe tu respuesta o grábala en la app y envíala para revisión. Mo te deja su feedback en audio o texto y tu nota queda en el Historial."],
+ ["¿Cuánto tiempo se guardan mis entregas?","Las tareas se guardan 40 días y después se borran; tu nota y el resumen de tus errores se quedan en tu perfil."],
+ ["¿Qué pasa si falto a una clase?","Tu asistencia queda registrada en Asistencia. Avisa a Mo por WhatsApp y revisa la sesión en tu panel para ponerte al día."],
+ ["¿Cómo cambio mi contraseña?","En Configuración de cuenta te enviamos un enlace seguro a tu correo. Nunca compartas tu contraseña."],
+ ["¿Dónde pago?","En esta página no se paga nada. Los precios y el pago se hablan directamente con Mo por WhatsApp; tu estado queda en Resumen de pagos."]];
+ $("body").innerHTML=`<section class="card"><h2>Dudas sobre las clases</h2>
+ ${faqs.map(f=>`<details style="border-top:1px solid #E3E7EC;padding:14px 0"><summary style="cursor:pointer;font-weight:700;color:#0B3D6E">${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("")}
+ <p class="row"><a class="btn navy" href="/contacto/">Preguntar a Mo</a><a class="btn" href="https://wa.me/201093486391" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="/calendario/">Calendario</a></p></section>`;
+}
+,async pagos(u,p){
+ const rows=(await all("pagos")).filter(x=>mine(x,u)).sort((a,b)=>(ts(b.created_at||b.fecha)||0)-(ts(a.created_at||a.fecha)||0));
+ const estado=p.estado_pago||p.payment_status||p.pago||(rows.length?"Registrado":"Sin registro todavía");
+ $("body").innerHTML=`<section class="kpis">${kpi(estado,"Estado de pago")}${kpi(p.plan||p.nivel||p.level||"B1.1","Plan / nivel")}${kpi(p.group||p.grupo||"—","Grupo")}${kpi(rows.length,"Pagos registrados")}</section>
+ <section class="card"><h2>Historial y estado de facturación académica</h2>
+ ${rows.length?`<table><tr><th>Fecha</th><th>Concepto</th><th>Estado</th></tr>${rows.map(x=>`<tr><td>${fmt(x.created_at||x.fecha)}</td><td>${esc(clean(x.concepto||x.concept||x.plan||"Clases de español"))}</td><td><span class="tag ok">${esc(x.estado||x.status||"Registrado")}</span></td></tr>`).join("")}</table>`
+ :"<p>Aún no hay pagos registrados en tu cuenta.</p>"}
+ <p>En esta página no se paga nada: los precios y el pago se hablan directamente con Mo. Si ya pagaste y no aparece aquí, escríbele.</p>
+ <p class="row"><a class="btn navy" href="https://wa.me/201093486391" target="_blank" rel="noopener">Hablar con Mo por WhatsApp</a><a class="btn" href="/contacto/">Contacto administrativo</a><a class="btn" href="/perfil/">Mi perfil</a></p></section>`;
+}
+,async contacto(u,p){
+ $("body").innerHTML=`<div class="grid"><section class="card"><h2>Consulta directa al profesor</h2>
+ <label>Asunto</label><select id="cSub"><option>Clases y sesiones</option><option>Tareas y notas</option><option>Pagos e inscripción</option><option>Mi cuenta</option><option>Otro tema</option></select>
+ <label>Tu mensaje</label><textarea id="cTxt" placeholder="Hola Mo, quiero preguntar…"></textarea>
+ <p><button class="btn navy" id="cSend">Enviar consulta</button></p><p id="m"></p></section>
+ <section class="card"><h2>Respuesta rápida</h2>
+ <p>Para algo urgente de tu clase, escríbele a Mo por WhatsApp. Para dudas comunes, mira primero las preguntas frecuentes.</p>
+ <p class="row"><a class="btn navy" href="https://wa.me/201093486391" target="_blank" rel="noopener">WhatsApp de Mo</a><a class="btn" href="/preguntas/">Preguntas frecuentes</a><a class="btn" href="/notificaciones/">Notificaciones</a></p>
+ <p>Tu nivel: <b>${esc(p.level||p.nivel||"B1.1")}</b> · Tu grupo: <b>${esc(p.group||p.grupo||"—")}</b></p></section></div>`;
+ $("cSend").onclick=async()=>{const t=$("cTxt").value.trim();if(!t){$("m").textContent="Escribe tu mensaje primero.";return}
+  try{await addDoc(collection(db,"contacto_mensajes"),{name:clean(p.name||p.nombre||u.displayName||"Estudiante"),email:u.email,group:p.group||p.grupo||"",subject:$("cSub").value,text:t,created_at:serverTimestamp()});
+  $("m").textContent="Consulta enviada ✓ Mo la verá en su panel.";$("cTxt").value=""}
+  catch(e){$("m").textContent="No se pudo enviar (reglas de Firestore para contacto_mensajes): "+(e.code||e.message)+". Escríbele por WhatsApp."}};
+}
+
 };
