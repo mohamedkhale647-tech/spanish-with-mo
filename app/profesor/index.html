@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spanish with Mo · Panel del profesor</title><link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261225-profesor">
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261225-shell-unified">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.num{font-family:Cairo,Inter,sans-serif}.shell{display:flex;min-height:100vh}
@@ -44,7 +44,7 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}}
 @media(max-width:820px){.side{position:fixed;inset-inline-start:-300px;transition:.25s}.shell.open .side{inset-inline-start:0;box-shadow:0 0 60px #0006}
 #burger{display:block}.main{padding:18px 14px 40px}.hero{padding:24px}.hero h1{font-size:30px}.kpis{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script></head><body>
+</style><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261225-shell-unified"></head><body>
 <div class="shell" id="shell">
 <aside class="side"><div class="side-top">
 <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo">Spanish with Mo</a>
@@ -259,4 +259,4 @@ $("fTarea").onsubmit=async e=>{e.preventDefault();const m=$("tMsg");m.textConten
   instructions:$("tInstr").value.trim(),created_at:serverTimestamp()});
   m.textContent="✓ Tarea publicada.";e.target.reset()}
  catch(err){m.textContent="No se pudo publicar (reglas de Firestore)."}};
-</script></body></html>
+</script><script type="module" src="../teacher-shell.js?v=20261225-shell-unified"></script></body></html>

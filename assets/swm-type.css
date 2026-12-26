@@ -15,3 +15,9 @@ html body .nav a.on,html body .nav a.active{background:rgba(255,255,255,.16)!imp
 html body .nav a svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html body .kpi,html body .card{border-color:#E3E7EC;border-radius:18px;box-shadow:0 1px 3px rgba(11,61,110,.05)}
 html body p{line-height:1.65}
+
+/* Unified buttons 2026-12-25 */
+html body .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+html body .btn:hover{transform:translateY(-1px)}
+html body .btn:focus-visible{outline:3px solid #7FB0DC;outline-offset:2px}
+html body .btn:disabled{opacity:.55;cursor:wait;transform:none}

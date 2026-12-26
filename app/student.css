@@ -40,3 +40,12 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;color:#0B3D6E}
 .btn.gold{background:#0B3D6E;border-color:#0B3D6E;color:#fff}
 .ava{background:#EAF1F8;color:#0B3D6E}
 @media(max-width:900px){.content{padding:22px 16px 40px}}
+
+/* Unified shell 2026-12-25: same banner + buttons as teacher pages */
+.shell .side{width:264px!important;flex:0 0 264px!important;background:linear-gradient(180deg,#0B3D6E,#082F55)!important}
+.shell .side .nav a{padding:12px 14px!important;border-radius:12px!important;color:#D7E4F2!important;font-size:14.5px!important}
+.shell .side .nav a svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell .side .nav a:hover{background:rgba(255,255,255,.10)!important;color:#fff!important}
+.shell .side .nav a.on{background:rgba(255,255,255,.16)!important;color:#fff!important;border-inline-start:none!important}
+.shell .side .logout{min-height:44px;border-radius:12px!important;border:1px solid #fff!important;background:#fff!important;color:#0B3D6E!important;font-weight:700}
+.shell .side .logout:hover{background:#EAF1F8!important}

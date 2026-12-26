@@ -19,7 +19,7 @@
 input[type=date],input[type=time],select{border:1px solid #E5DFD3;border-radius:8px;padding:8px;font-size:12px;font-weight:700;color:#0F2744;background:#fff}
 @media(max-width:1100px){.cal-layout{grid-template-columns:1fr}}
 @media(max-width:760px){.day{min-height:64px;padding:4px}.ev{font-size:9px;padding:2px 4px}.cal-card{padding:10px}}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script></head><body>
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261225-shell-unified"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261225-shell-unified"></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
 <nav class="nav" id="nav"></nav></div>
@@ -245,4 +245,4 @@ async function load(user){
 }
 onAuthStateChanged(auth,u=>{if(!u){$("msg").innerHTML=`Entra primero con tu cuenta. <a class="btn navy" href="/app/#/login">Entrar</a>`;render();return}load(u)});
 render();
-</script></body></html>
+</script><script type="module" src="../teacher-shell.js?v=20261225-shell-unified"></script></body></html>

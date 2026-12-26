@@ -49,3 +49,21 @@
 .grid{gap:22px!important}
 .top{background:#fff;border-bottom:1px solid #E3E7EC}
 @media(max-width:900px){.content{padding:22px 16px 40px!important}}
+
+/* Unified shell 2026-12-25: same banner + buttons on every teacher page */
+.shell .side{width:264px!important;flex:0 0 264px!important;background:linear-gradient(180deg,#0B3D6E,#082F55)!important}
+.shell .side .brand{font-size:17px!important;font-weight:700;color:#fff!important;text-decoration:none}
+.shell .side .nav{display:flex;flex-direction:column;gap:4px}
+.shell .side .nav a{display:flex!important;align-items:center;gap:12px;padding:12px 14px!important;border-radius:12px!important;color:#D7E4F2!important;font-size:14.5px!important;font-weight:600;text-decoration:none;line-height:1.25}
+.shell .side .nav a svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell .side .nav a:hover{background:rgba(255,255,255,.10)!important;color:#fff!important}
+.shell .side .nav a.on{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.shell .side .foot{display:flex;flex-direction:column;gap:10px}
+.shell .side .logout,.shell .side .logout-btn{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:12px 14px!important;border-radius:12px!important;border:1px solid #fff!important;background:#fff!important;color:#0B3D6E!important;font-size:14px!important;font-weight:700;cursor:pointer}
+.shell .side .logout svg,.shell .side .logout-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell .side .logout:hover,.shell .side .logout-btn:hover{background:#EAF1F8!important}
+.btn,.icon-btn,.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover,.icon-btn:hover,.chip:hover{transform:translateY(-1px)}
+.btn:focus-visible,.icon-btn:focus-visible,.chip:focus-visible,.shell .side .nav a:focus-visible,.shell .side .logout-btn:focus-visible{outline:3px solid #7FB0DC;outline-offset:2px}
+.btn:disabled,.icon-btn:disabled{opacity:.55;cursor:wait;transform:none}
+@media(max-width:900px){.shell .side{position:fixed;inset-inline-start:0;top:0;height:100dvh;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px #0006}.shell.open .side{transform:none}}
