@@ -23,10 +23,10 @@ export function sesiones(){
    shell("Sesiones "+label,"Este subnivel se construye sesión a sesión con Mo.",
      `<section class="card"><span class="tag lock">Próximamente</span><h2>${label} · Próximamente</h2><p>Ahora está activo <b>B1.1</b> con sus 8 sesiones.</p><p><a href="/sesiones/b1/b1-1/">Ver B1.1 →</a></p></section>`,"/sesiones/");return}
  if(lv){shell("Nivel "+lv[1],lv[2]+" · 3 subniveles.",
-   `<div class="grid">${[1,2,3].map(i=>{const id=lv[0]+"-"+i,lab=lv[1]+"."+i,on=lv[0]!=="b2",cnt=id==="a2-2"?6:8;
+   `<div class="grid">${[1,2,3].map(i=>{const id=lv[0]+"-"+i,lab=lv[1]+"."+i,on=id==="b1-1",cnt=8;
      return `<section class="card"><span class="tag${on?"":" lock"}">${on?"Activo · "+cnt+" sesiones":"Próximamente"}</span><h2>${lab}</h2><p><a href="/sesiones/${lv[0]}/${id}/">${on?"Ver sesiones":"Ver subnivel"} →</a></p></section>`}).join("")}</div>`,"/sesiones/");return}
- shell("Niveles y sesiones","12 subniveles · A1.1 a B2.3. Activos: A1, A2 y B1 completos.",
-  `<div class="grid">${LEVELS.map(l=>`<section class="card"><span class="tag${l[0]==="b1"?"":" lock"}">${l[0]!=="b2"?"Activo":"Próximamente"}</span><div class="num">${l[1]}</div><h2>${l[2]}</h2><p>${l[1]}.1 · ${l[1]}.2 · ${l[1]}.3</p><p><a href="/sesiones/${l[0]}/">Ver nivel →</a></p></section>`).join("")}</div>
+ shell("Niveles y sesiones","12 subniveles · A1.1 a B2.3. Activo ahora: B1.1 con sus 8 sesiones.",
+  `<div class="grid">${LEVELS.map(l=>`<section class="card"><span class="tag${l[0]==="b1"?"":" lock"}">${l[0]==="b1"?"Activo · B1.1":"Próximamente"}</span><div class="num">${l[1]}</div><h2>${l[2]}</h2><p>${l[1]}.1 · ${l[1]}.2 · ${l[1]}.3</p><p><a href="/sesiones/${l[0]}/">Ver nivel →</a></p></section>`).join("")}</div>
    <h2 style="margin:32px 0 14px">B1.1 · Las 8 sesiones</h2>
    <div class="grid">${S8.map(s=>`<section class="card"><span class="tag">Sesión ${s[0]}</span><h2>${s[1]}</h2><p><a href="/sesiones/b1/b1-1/${s[0]}/">Abrir sesión →</a></p></section>`).join("")}</div>`,"/sesiones/");
 }
