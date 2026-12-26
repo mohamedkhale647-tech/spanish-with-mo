@@ -373,6 +373,29 @@ async function api(request, env, url) {
       return json({ ok: true, items: results });
     }
     // Asistencia y evaluación oral
+    if (path === "/api/attendance" && method === "GET") {
+      const { results } = await env.DB.prepare(
+        "SELECT a.id,a.session_id,a.student_id,a.status,a.notes,a.created_at," +
+        "s.full_name,cs.topic FROM attendance a JOIN students s ON s.id=a.student_id " +
+        "LEFT JOIN class_sessions cs ON cs.id=a.session_id " +
+        "ORDER BY a.created_at DESC LIMIT 500").all();
+      return json({ ok: true, items: results });
+    }
+    if (path === "/api/evaluations" && method === "GET") {
+      const { results } = await env.DB.prepare(
+        "SELECT pe.id,pe.student_id,pe.session_id,pe.type,pe.score,pe.max_score,pe.notes," +
+        "pe.evaluated_at,s.full_name FROM progress_evaluations pe " +
+        "JOIN students s ON s.id=pe.student_id ORDER BY pe.evaluated_at DESC LIMIT 500").all();
+      return json({ ok: true, items: results });
+    }
+    if (path === "/api/submissions" && method === "GET") {
+      const { results } = await env.DB.prepare(
+        "SELECT ts.id,ts.task_id,ts.student_id,ts.status,ts.score,ts.submitted_at," +
+        "s.full_name,t.title AS tarea FROM task_submissions ts " +
+        "JOIN students s ON s.id=ts.student_id LEFT JOIN tasks t ON t.id=ts.task_id " +
+        "ORDER BY ts.submitted_at DESC LIMIT 500").all();
+      return json({ ok: true, items: results });
+    }
     if (path === "/api/attendance" && method === "POST") {
       const b = await body();
       const session_id = posInt(b.session_id), student_id = posInt(b.student_id);

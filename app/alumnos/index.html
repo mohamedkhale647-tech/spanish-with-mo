@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-alumnos"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261226-alumnos"><script src="/assets/swm-theme.js?v=20261226-alumnos"></script><meta name="robots" content="noindex,nofollow">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-alumnos"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261226-alumnos"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-datos"><script src="/assets/swm-theme.js?v=20261226-alumnos"></script><meta name="robots" content="noindex,nofollow">
 <style>
 .swm-group-ctrl{background:#FAF8F3;color:#0F2744;padding:20px;overflow-x:clip}
 .swm-group-ctrl .crumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
@@ -69,6 +69,13 @@
 <div class="msg" id="msg">Cargando datos reales…</div>
 <section id="pendingBox"></section>
 <section class="kpis" id="kpis"></section>
+<section class="card"><div class="sec">Escuela por nivel</div><h2>Resumen por nivel</h2>
+<div class="niveles" id="niveles"></div><p class="fuente" id="nivelesFuente"></p></section>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<section class="card"><div class="sec">Atención</div><h2>Estudiantes que necesitan atención</h2><div id="atencion"></div></section>
+<section class="card"><div class="sec">Próximas sesiones · Zoom</div><h2>Sesiones programadas</h2><div id="proxSesiones"></div></section>
+<section class="card"><div class="sec">Tareas recientes</div><h2>Tareas y entregas</h2><div id="tareasRecientes"></div></section>
+</div>
 <p class="sec">Tarjetas flexibles por estudiante · datos reales</p>
 <section class="grid" id="swm-students-grid"></section>
 <p class="foot-note" id="footNote"></p>
@@ -89,7 +96,7 @@ const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LEVELS=["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
-let user=null,groups=[],students=[],sessions=[],d1ok=false,selGroup="",loaded=false;
+let user=null,groups=[],students=[],sessions=[],tasks=[],attendance=[],evaluations=[],submissions=[],d1ok=false,selGroup="",loaded=false;
 const status=t=>{$("panelStatus").textContent=t};
 let toastTimer;const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("show");status(m);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),4500)};
 const openModal=(t,h)=>{$("modalTitle").textContent=t;$("modalBody").innerHTML=h;$("modal").classList.add("open")};
@@ -130,17 +137,19 @@ function mergeStudents(d1List,fbList){
 }
 async function load(){
  status("Cargando grupos y estudiantes desde D1…");
- const [dg,ds,dse,fb1,fb2]=await Promise.all([
+ const [dg,ds,dse,dt,da,de,dsub,fb1,fb2]=await Promise.all([
   apiD1("GET","/api/groups"),apiD1("GET","/api/students"),apiD1("GET","/api/sessions"),
+  apiD1("GET","/api/tasks"),apiD1("GET","/api/attendance"),apiD1("GET","/api/evaluations"),
+  apiD1("GET","/api/submissions"),
   grabFB("students"),grabFB("allowed_students")]);
  const fb=[...fb1,...fb2];
  if(dg.ok&&ds.ok){
-  d1ok=true;groups=dg.items||[];sessions=dse.ok?(dse.items||[]):[];
+  d1ok=true;groups=dg.items||[];sessions=dse.ok?(dse.items||[]):[];tasks=dt.ok?(dt.items||[]):[];attendance=da.ok?(da.items||[]):[];evaluations=de.ok?(de.items||[]):[];submissions=dsub.ok?(dsub.items||[]):[];
   students=mergeStudents(ds.items||[],fb);
   status("D1 · spanish-dp · conectado · "+groups.length+" grupos · "+(ds.items||[]).length
    +" alumnos D1"+(fb.length?" · fusionado con Firebase (teléfonos y actividad)":"")+".");
  }else{
-  d1ok=false;groups=[];sessions=[];students=mergeStudents([],fb);
+  d1ok=false;groups=[];sessions=[];tasks=[];attendance=[];evaluations=[];submissions=[];students=mergeStudents([],fb);
   const reason=(ds.error||dg.error||"sin respuesta");
   status("D1 sin conexión: "+reason+" Mostrando Firebase ("+students.length+" alumnos).");
  }
@@ -174,11 +183,72 @@ function render(){
  $("msg").style.display="none";
  const d1Count=inScope.filter(s=>s.d1_id).length;
  const phones=inScope.filter(s=>s.phone).length;
- $("kpis").innerHTML=`
-  <div class="kpi"><div class="t">Estudiantes · ${esc(gLabel)}</div><div class="v">${inScope.length}</div><div>${d1Count} en D1 · ${inScope.length-d1Count} solo Firebase</div></div>
-  <div class="kpi"><div class="t">Grupos D1</div><div class="v">${groups.length}</div><div>${d1ok?"desde spanish-dp":"D1 sin conexión"}</div></div>
-  <div class="kpi"><div class="t">Con WhatsApp</div><div class="v">${phones} / ${inScope.length}</div><div>teléfonos de Firebase (TODO: columna en D1)</div></div>
-  <div class="kpi"><div class="t">Sesiones D1</div><div class="v">${sessions.length}</div><div>${sessions.filter(s=>s.status==="live").length} en vivo ahora</div></div>`;
+ const IC={cap:'<svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>',
+users:'<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/></svg>',
+cal:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg>',
+chart:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-6 4 3 5-8"/></svg>',
+clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 11h6M9 15h4"/></svg>'};
+ const activos=inScope.filter(s=>s.status==="active").length;
+ const pendientes=students.filter(s=>s.d1_id&&s.status==="pending").length;
+ const progSes=sessions.filter(s=>s.status!=="done"&&s.status!=="cancelled").length;
+ const pubTasks=tasks.filter(t=>t.status==="published").length;
+ const attMedia=attendance.length?Math.round(100*attendance.filter(a=>a.status==="present"||a.status==="late").length/attendance.length)+"%":"—";
+ const oral=evaluations.filter(x=>x.type==="oral"&&x.score!=null);
+ const notaOral=oral.length?(oral.reduce((a,x)=>a+Number(x.score)/(Number(x.max_score)||10)*10,0)/oral.length).toFixed(1):"—";
+ const kpi=(ic,t,v,sub)=>`<div class="kpi">${ic}<div class="t">${t}</div><div class="v num">${v}</div><div class="sub">${sub}</div></div>`;
+ $("kpis").innerHTML=
+  kpi(IC.cap,"Estudiantes · "+esc(gLabel),inScope.length,d1Count+" en D1 · "+(inScope.length-d1Count)+" solo Firebase")
+  +kpi(IC.users,"Activos",activos,"Con acceso en el grupo")
+  +kpi(IC.clip,"Pendientes",pendientes,"Solicitudes por aprobar")
+  +kpi(IC.users,"Grupos",groups.length,d1ok?"Grupos en D1":"D1 sin conexión")
+  +kpi(IC.cal,"Sesiones programadas",d1ok?progSes:"—",sessions.filter(s=>s.status==="live").length+" en vivo ahora")
+  +kpi(IC.clip,"Tareas publicadas",d1ok?pubTasks:"—","En D1")
+  +kpi(IC.clip,"Entregas",submissions.length,"Entregas en D1")
+  +kpi(IC.cal,"Asistencia media",attMedia,attendance.length?attendance.length+" registros D1":"Sin registros D1 todavía")
+  +kpi(IC.chart,"Nota media oral",notaOral,oral.length?oral.length+" evaluaciones orales":"Sin evaluaciones orales todavía")
+  +kpi(IC.users,"Con WhatsApp",phones+" / "+inScope.length,"Teléfonos registrados");
+ // Resumen por nivel
+ $("niveles").innerHTML=LEVELS.map(l=>{
+  const n=students.filter(s=>String(s.level||"").toUpperCase()===l).length;
+  const g=groups.filter(x=>String(x.level).toUpperCase()===l).length;
+  return `<div class="nivel ${l==="B1.1"?"activo":""}"><b>${l}</b><div class="n num">${n}</div><span>alumno(s) · ${g} grupo(s)${l==="B1.1"?" · activo":" · Próximamente"}</span></div>`}).join("");
+ $("nivelesFuente").textContent="Fuente: alumnos D1 + Firebase fusionados por correo; grupos desde D1. Solo B1.1 tiene sesiones.";
+ // Atención con datos reales
+ const attBy={},evalBy={},subBy={};
+ attendance.forEach(a=>{(attBy[a.student_id]=attBy[a.student_id]||[]).push(a)});
+ evaluations.forEach(x=>{if(x.score!=null)(evalBy[x.student_id]=evalBy[x.student_id]||[]).push(x)});
+ submissions.forEach(x=>{subBy[x.student_id]=(subBy[x.student_id]||0)+1});
+ const attIcon='<svg class="ic" viewBox="0 0 24 24"><path d="M12 3l10 17H2z"/><path d="M12 10v4M12 17.5v.5"/></svg>';
+ const attRows=[];
+ inScope.filter(s=>s.d1_id&&!/example|test|prueba/i.test(s.email)).forEach(s=>{
+  const why=[];const aus=(attBy[s.d1_id]||[]).filter(a=>a.status==="absent").length;
+  if(aus>=2)why.push(aus+" ausencias en D1");
+  const evs=evalBy[s.d1_id]||[];
+  if(evs.length){const m=evs.reduce((a,e)=>a+Number(e.score)/(Number(e.max_score)||10)*10,0)/evs.length;
+   if(m<6)why.push("nota media "+m.toFixed(1)+"/10")}
+  if(pubTasks>0&&!subBy[s.d1_id]&&s.status==="active")why.push("sin entregas en D1 con tareas publicadas");
+  if(why.length)attRows.push({s,why:why.join(" · ")})});
+ $("atencion").innerHTML=attRows.length?attRows.slice(0,8).map(r=>
+  `<div class="att">${attIcon}<div><b>${esc(r.s.name)}</b> <span class="badge">${esc(r.s.level||"")}</span><div class="why">${esc(r.why)}</div></div></div>`).join("")
+  :'<div class="msg">Sin alertas con los datos actuales. '+(d1ok?"Nadie cumple los criterios en D1.":"D1 sin conexión: sin datos para calcular.")+"</div>";
+ // Próximas sesiones con Zoom
+ const fmtD=v=>{const d=new Date(v);return isNaN(d)?"—":d.toLocaleString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})};
+ const prox=[...sessions].filter(s=>s.status!=="done"&&s.status!=="cancelled")
+  .sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)).slice(0,6);
+ $("proxSesiones").innerHTML=prox.length?prox.map(s=>
+  `<div class="att">${IC.cal}<div><b>${esc(s.topic||"Sesión")}</b><div class="why">${esc(s.grupo||"")} · ${fmtD(s.starts_at)} · ${esc(s.status||"")}</div>
+   <div class="row"><button class="btn sm navy" type="button" data-zoom-sesion="${s.id}" style="background:#0B3D6E;color:#fff">Iniciar clase · Zoom</button></div></div></div>`).join("")
+  :'<div class="msg">Sin sesiones programadas en D1. Programa una clase desde el panel.</div>';
+ document.querySelectorAll("[data-zoom-sesion]").forEach(b=>b.onclick=async()=>{
+  status("Iniciando clase en D1 y buscando Zoom…");
+  const r=await apiD1("PATCH","/api/sessions/"+b.dataset.zoomSesion+"/start",{part:1});
+  if(!r.ok){status("No se pudo iniciar: "+r.error);return}
+  window.open(r.zoom_url,"_blank","noopener");status("✓ Clase en vivo: Zoom abierto.");load()});
+ // Tareas recientes con entregas
+ const entBy={};submissions.forEach(x=>{entBy[x.task_id]=(entBy[x.task_id]||0)+1});
+ $("tareasRecientes").innerHTML=tasks.length?tasks.slice(0,6).map(t=>
+  `<div class="att">${IC.clip}<div><b>${esc(t.title)}</b><div class="why">${esc(t.grupo||"")} · ${esc(t.status||"")}${t.due_at?" · entrega "+fmtD(t.due_at):""} · ${entBy[t.id]||0} entrega(s)</div></div></div>`).join("")
+  :'<div class="msg">Sin tareas en D1 todavía. Publica una desde el panel o «Enviar tarea grupal».</div>';
  $("swm-students-grid").innerHTML=rows.length?rows.map(s=>{
   const ini=s.name.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
   return`<article class="stu" data-email="${esc(s.email)}">
@@ -210,7 +280,7 @@ function render(){
   card.querySelector(".lvl").onchange=e=>save({level:e.target.value},"nivel");
  });
  const pend=students.filter(s=>s.d1_id&&s.status==="pending");
- $("pendingBox").innerHTML=pend.length?`<div class="msg"><b>Solicitudes de acceso pendientes (${pend.length})</b>`
+ $("pendingBox").innerHTML=pend.length?`<div class="msg pend-destacado"><b>Solicitudes de acceso pendientes (${pend.length})</b>`
   +pend.map(s=>`<div class="row" data-pend="${esc(s.email)}"><span><b>${esc(s.name)}</b> · ${esc(s.email)}${s.phone?" · "+esc(s.phone):""} · ${esc(s.level)}</span>`
    +`<select class="pendGrp"><option value="">Elige grupo…</option>${groups.map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select>`
    +`<button class="btn sm navy" type="button" data-approve="${s.d1_id}" style="background:#0B3D6E;color:#fff">Aprobar acceso</button>`

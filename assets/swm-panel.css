@@ -1,0 +1,95 @@
+/* Spanish with Mo — panel del profesor y Alumnos: datos ricos, blanco/marine.
+   Newsreader (titulares/números) + Archivo (texto) vía swm-type.css.
+   Noche: negro real, tarjetas #111, escritura blanca legible. */
+:root{--p-marine:#0B3D6E;--p-deep:#082F55;--p-soft:#EAF1F8;--p-paper:#F8F7F3;
+--p-card:#fff;--p-line:#E3E7EC;--p-ink:#243447;--p-muted:#64748B}
+body{background:var(--p-paper)}
+.main,.content{min-width:0}
+.hero{background:linear-gradient(135deg,var(--p-marine),var(--p-deep));border-radius:24px;
+ padding:38px 42px;box-shadow:0 18px 40px rgba(8,47,85,.18)}
+.hero h1{font-size:46px;line-height:1.05}
+.card,.selbar,.msg{background:var(--p-card);border:1px solid var(--p-line);border-radius:22px;
+ padding:28px 30px;margin-bottom:24px;box-shadow:0 6px 24px rgba(8,47,85,.05)}
+.card h2{font-size:28px;margin:4px 0 16px}
+.eyebrow,.sec,.crumb{letter-spacing:.22em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px;
+ background:transparent;border:0;margin:24px 0;overflow:visible}
+.kpi{background:var(--p-card);border:1px solid var(--p-line);border-radius:20px;
+ padding:22px;box-shadow:0 6px 24px rgba(8,47,85,.05)}
+.kpi .ic{width:26px;height:26px;stroke:var(--p-marine);fill:none;stroke-width:1.7;
+ stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:10px}
+.kpi .lbl,.kpi .t{font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+ color:var(--p-muted);font-weight:700}
+.kpi .num,.kpi .v{font-size:38px;line-height:1.05;margin:6px 0 4px;color:var(--p-deep)}
+.kpi .sub{color:var(--p-muted);font-size:13px}
+.grid{gap:24px}
+.btn{min-height:46px;border-radius:999px}
+.btn:hover{background:var(--p-marine)}
+input,select,textarea{border:1px solid var(--p-line);border-radius:14px;background:#fff;color:var(--p-ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(11,61,110,.25);outline-offset:1px}
+.chip{border-color:var(--p-line);color:var(--p-ink);background:#fff}
+.chip.on{background:var(--p-marine);color:#fff;border-color:var(--p-marine)}
+.chip.pend{border-color:var(--p-marine);color:var(--p-marine);background:var(--p-soft)}
+.chip.act{border-color:#bcd3ea;color:var(--p-deep);background:var(--p-soft)}
+.stu{border-bottom:1px solid var(--p-line)}
+.swm-group-ctrl{background:var(--p-paper);color:var(--p-ink);padding:8px 0}
+.swm-group-ctrl h1{font-size:40px;line-height:1.08;color:var(--p-deep)}
+.swm-group-ctrl .stu{background:var(--p-card);border:1px solid var(--p-line);border-radius:20px;
+ padding:22px;box-shadow:0 6px 24px rgba(8,47,85,.05)}
+.stu-ava{background:var(--p-marine)}
+.badge{border-color:var(--p-marine);color:var(--p-marine)}
+/* Resumen por nivel A1.1–B2.3 */
+.niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+.nivel{border:1px solid var(--p-line);border-radius:16px;padding:16px;background:#fff;text-align:center}
+.nivel b{display:block;font-size:22px;color:var(--p-deep)}
+.nivel .n{font-size:30px;line-height:1.1}
+.nivel span{color:var(--p-muted);font-size:12px}
+.nivel.activo{border-color:var(--p-marine);background:var(--p-soft)}
+/* Atención / listas de datos */
+.att{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--p-line)}
+.att:last-child{border-bottom:0}
+.att .ic{width:22px;height:22px;flex:0 0 22px;stroke:var(--p-marine);fill:none;
+ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.att b{font-size:16px}.att .why{color:var(--p-muted);font-size:13.5px}
+.pend-destacado{border-inline-start:6px solid var(--p-marine);background:var(--p-soft)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.datos{width:100%;border-collapse:collapse;font-size:14.5px}
+table.datos th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+ color:var(--p-muted);padding:10px 12px;border-bottom:2px solid var(--p-line);white-space:nowrap}
+table.datos td{padding:12px;border-bottom:1px solid var(--p-line);vertical-align:top}
+table.datos tr:last-child td{border-bottom:0}
+.fuente{color:var(--p-muted);font-size:12.5px;margin-top:10px}
+/* Noche negra legible */
+html[data-swm-theme="dark"] body{background:#000;color:#fff}
+html[data-swm-theme="dark"] .shell,html[data-swm-theme="dark"] .swm-group-ctrl{background:#000;color:#fff}
+html[data-swm-theme="dark"] .card,html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .selbar,
+html[data-swm-theme="dark"] .msg,html[data-swm-theme="dark"] .swm-group-ctrl .stu,
+html[data-swm-theme="dark"] .nivel{background:#111;border-color:#2b2b2b;color:#fff;box-shadow:none}
+html[data-swm-theme="dark"] .kpi .num,html[data-swm-theme="dark"] .kpi .v,
+html[data-swm-theme="dark"] .nivel b,html[data-swm-theme="dark"] .swm-group-ctrl h1{color:#fff}
+html[data-swm-theme="dark"] .kpi .lbl,html[data-swm-theme="dark"] .kpi .t,
+html[data-swm-theme="dark"] .kpi .sub,html[data-swm-theme="dark"] .small,
+html[data-swm-theme="dark"] .att .why,html[data-swm-theme="dark"] .fuente,
+html[data-swm-theme="dark"] label,html[data-swm-theme="dark"] .em{color:#c9d4e2}
+html[data-swm-theme="dark"] input,html[data-swm-theme="dark"] select,
+html[data-swm-theme="dark"] textarea{background:#1a1a1a;color:#fff;border-color:#3a3a3a}
+html[data-swm-theme="dark"] .chip,html[data-swm-theme="dark"] .edit{background:#1a1a1a;color:#fff;border-color:#3a3a3a}
+html[data-swm-theme="dark"] .chip.on{background:#fff;color:#000;border-color:#fff}
+html[data-swm-theme="dark"] .chip.pend,html[data-swm-theme="dark"] .chip.act{background:#1d2f47;color:#fff}
+html[data-swm-theme="dark"] .pend-destacado{background:#16283f}
+html[data-swm-theme="dark"] .nivel.activo{background:#16283f;border-color:#5b83ad}
+html[data-swm-theme="dark"] .empty{background:#111;border-color:#3a3a3a}
+html[data-swm-theme="dark"] .list div,html[data-swm-theme="dark"] .stu,
+html[data-swm-theme="dark"] .att,html[data-swm-theme="dark"] table.datos td{border-color:#2b2b2b}
+html[data-swm-theme="dark"] table.datos th{color:#c9d4e2;border-color:#3a3a3a}
+html[data-swm-theme="dark"] .btn{background:#fff;color:#000}
+html[data-swm-theme="dark"] .btn:hover{background:#dbe7f4}
+@media(max-width:640px){
+ .main{padding:16px 12px 40px}.content{padding:16px 12px 40px!important}
+ .hero{padding:26px 22px}.hero h1{font-size:32px}
+ .card,.selbar,.msg{padding:22px 18px;border-radius:18px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .kpi{padding:18px}.kpi .num,.kpi .v{font-size:30px}
+ .niveles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .swm-group-ctrl h1{font-size:30px}
+}
