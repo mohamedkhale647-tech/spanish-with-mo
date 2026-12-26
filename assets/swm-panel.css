@@ -93,3 +93,64 @@ html[data-swm-theme="dark"] .btn:hover{background:#dbe7f4}
  .niveles{grid-template-columns:repeat(3,minmax(0,1fr))}
  .swm-group-ctrl h1{font-size:30px}
 }
+
+/* ===== Sistema de diseño (principios UI/UX Pro Max, identidad de Mohamed) =====
+   Reglas aplicadas: sistema ligado al producto (panel docente), identidad
+   blanco/marine existente, espaciado consistente, jerarquía clara,
+   componentes unificados, estados carga/error/vacío, foco visible,
+   contraste medido, RTL/árabe, móvil sin recorte y movimiento reducido. */
+:root{
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;
+ --r-sm:12px;--r-md:16px;--r-lg:22px;--tap:44px;
+ --p-muted:#4E6178; /* contraste >= 6:1 sobre blanco */
+ --p-focus:#0B3D6E;--p-error:#9B2226;--p-ok:#14532D;
+ --shadow:0 6px 24px rgba(8,47,85,.06);
+}
+body{line-height:1.55;text-rendering:optimizeLegibility}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+p,li,td{overflow-wrap:anywhere}
+.main,.content{max-width:1280px;margin-inline:auto;width:100%}
+/* Objetivos táctiles y botones consistentes */
+.btn,button,.chip,input,select,textarea{min-height:var(--tap)}
+.btn,button{padding:10px 20px;font-weight:700;cursor:pointer;
+ transition:background .18s ease,transform .12s ease,box-shadow .18s ease}
+.btn:active,button:active{transform:translateY(1px)}
+.btn:disabled,button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+input,select,textarea{padding:10px 14px;font-size:16px} /* 16px: sin zoom en iOS */
+label{font-weight:700;font-size:13.5px;display:block;margin-bottom:var(--sp-1)}
+/* Foco visible para teclado en todo lo interactivo */
+:focus-visible{outline:3px solid var(--p-focus);outline-offset:2px;border-radius:6px}
+html[data-swm-theme="dark"] :focus-visible{outline-color:#fff}
+/* Estados: carga / error / vacío / éxito, nunca solo por color */
+.empty,.msg{border:1.5px dashed var(--p-line);text-align:center;color:var(--p-muted)}
+.msg.err,.err{border-color:var(--p-error);color:var(--p-error);font-weight:700}
+.msg.ok,.ok{border-color:var(--p-ok);color:var(--p-ok);font-weight:700}
+[aria-busy="true"]{opacity:.75;pointer-events:none}
+.badge,.chip{font-weight:700;border-width:1.5px} /* significado no solo por color */
+/* Tarjetas y datos: jerarquía y lectura */
+.card h2{letter-spacing:-.01em}
+.kpi{transition:box-shadow .18s ease}
+.kpi:hover{box-shadow:0 10px 30px rgba(8,47,85,.10)}
+.tblwrap{border-radius:var(--r-md)}
+table.datos thead th{position:sticky;top:0;background:var(--p-card);z-index:1}
+table.datos tbody tr:hover{background:var(--p-soft)}
+html[data-swm-theme="dark"] table.datos thead th{background:#111}
+html[data-swm-theme="dark"] table.datos tbody tr:hover{background:#1a1a1a}
+html[data-swm-theme="dark"] .msg.err,html[data-swm-theme="dark"] .err{color:#ffb4ab;border-color:#ffb4ab}
+html[data-swm-theme="dark"] .msg.ok,html[data-swm-theme="dark"] .ok{color:#a7e8bd;border-color:#a7e8bd}
+/* Árabe / RTL donde aparezca */
+[dir="rtl"],.ar{font-family:'IBM Plex Sans Arabic','Archivo',system-ui,sans-serif;
+ text-align:right;line-height:1.9}
+[dir="rtl"] .tblwrap{direction:rtl}
+/* Sin scroll horizontal y texto largo sin recorte */
+img,video,iframe,svg{max-width:100%;height:auto}
+@media(max-width:640px){
+ .btn,button{width:auto}
+ .card h2{font-size:23px}
+ table.datos{font-size:14px}
+}
+/* Movimiento reducido */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;
+  scroll-behavior:auto!important}
+}

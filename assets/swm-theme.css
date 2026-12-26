@@ -45,3 +45,23 @@ html[data-swm-theme="dark"] body :where(summary,details){color:#fff!important}
 /* swm-overflow-guard-20261226: sin scroll horizontal en móvil */
 html,body{overflow-x:clip}
 img,video,iframe{max-width:100%}
+
+/* ===== Sistema de diseño compartido (principios UI/UX Pro Max) =====
+   Solo reglas universales: no pisa la identidad de cada vista
+   (blanco/marine; Tareas conserva su marino/crema/dorado). */
+:root{--swm-tap:44px;--swm-focus:#0B3D6E}
+body{line-height:1.55}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+p,li,td{overflow-wrap:anywhere}
+button,.btn,input,select,textarea{min-height:var(--swm-tap)}
+input,select,textarea{font-size:16px}
+button:disabled,.btn:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--swm-focus);outline-offset:2px}
+html[data-swm-theme="dark"] :focus-visible{outline-color:#fff}
+[dir="rtl"],.ar{font-family:'IBM Plex Sans Arabic','Archivo',system-ui,sans-serif;
+ text-align:right;line-height:1.9}
+[aria-busy="true"]{opacity:.75;pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;
+  scroll-behavior:auto!important}
+}
