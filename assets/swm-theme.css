@@ -16,3 +16,10 @@ html[data-swm-theme="dark"] body :where(input,textarea)::placeholder{color:#9fb0
 html[data-swm-theme="dark"] body button:not(.swm-theme-btn),html[data-swm-theme="dark"] body .btn{background:#fff!important;color:#000!important;border-color:#fff!important}
 html[data-swm-theme="dark"] .swm-theme-btn{background:#111;color:#fff;border-color:#3a3a3a}
 @media(max-width:640px){.swm-theme-btn{padding:8px 11px;font-size:12px}}
+
+/* swm-review-20261226 */
+.swm-skip{position:fixed;left:16px;top:-80px;z-index:10000;background:#fff;color:#0B3D6E;border:2px solid #0B3D6E;border-radius:10px;padding:10px 16px;font:700 14px 'Archivo',system-ui,sans-serif;text-decoration:none;transition:top .15s}
+.swm-skip:focus{top:16px}
+::selection{background:#0B3D6E;color:#fff}
+img{max-width:100%}
+@media print{.side,.sidebar,.swm-theme-btn,.swm-skip{display:none!important}body{background:#fff!important;color:#000!important}}

@@ -10,7 +10,7 @@ audio{width:100%;margin:8px 0}.resp{background:#F8F7F3;border:1px solid #E3E7EC;
 .stu{padding:24px!important}.stu-h{display:flex;gap:12px;align-items:flex-start}.stu-h .badge{margin-inline-start:auto;white-space:nowrap}
 .task{margin:14px 0 4px;color:#243447}.focus{background:#F8F7F3;border:1px solid #E3E7EC;border-radius:12px;padding:10px 12px;margin:10px 0}
 .selbar select{border:1px solid #E3E7EC;border-radius:10px;padding:8px 10px;background:#fff;color:#0B3D6E;font:inherit;min-height:40px}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script><meta name="robots" content="noindex,nofollow"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261226-review"><script src="/assets/swm-theme.js?v=20261226-review"></script><meta name="robots" content="noindex,nofollow"></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
 <nav class="nav" id="nav"></nav></div>
@@ -135,12 +135,12 @@ async function act(kind,x,card,btn){
    if(x._fbAudio){if(x._fbAudio.length>800000)throw new Error("audio demasiado largo, graba uno más corto");upd.teacher_feedback_audio=x._fbAudio}
    await updateDoc(doc(db,"ent_Submission",x.id),upd);
    await addDoc(collection(db,"ent_Signal"),{type:"feedback",student_email:x.student_email||emailOf(s),submission_id:x.id,text:txt,created_at:new Date().toISOString()}).catch(()=>{});
-   Object.assign(x,upd);toast("Feedback enviado a "+nameOf(s));render();
+   Object.assign(x,upd);toast("Comentarios enviados a "+nameOf(s));render();
   }catch(e){btn.disabled=false;st.textContent="No se pudo enviar (reglas de Firestore?): "+e.message}
  }
 }
 $("exportBtn").onclick=()=>{const rows=scoped().map(x=>[nameOf(stuOf(x)),x.student_email||"",titleOf(x),x.session||"",x.score??"",done(x)?"corregida":"pendiente",x.teacher_feedback||""]);
- const csv="\ufeffEstudiante,Email,Tarea,Sesión,Nota,Estado,Feedback\n"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const csv="\ufeffEstudiante,Email,Tarea,Sesión,Nota,Estado,Comentarios\n"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="tareas-entregas.csv";a.click()};
 async function load(){
  const grab=async n=>{try{const s=await getDocs(collection(db,n));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}};
