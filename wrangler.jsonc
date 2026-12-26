@@ -1,7 +1,22 @@
 {
-  "name": "spanish-with-mo",
-  "compatibility_date": "2026-12-22",
   "assets": {
-    "directory": "./"
+    "binding": "ASSETS",
+    "directory": "./",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "compatibility_date": "2026-12-22",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_id": "605b9296-7526-4373-8869-70cbe0353154",
+      "database_name": "spanish-dp"
+    }
+  ],
+  "main": "src/worker.js",
+  "name": "spanish-with-mo-site",
+  "vars": {
+    "TEACHER_EMAILS": "mohamedkhale647@gmail.com"
   }
 }
