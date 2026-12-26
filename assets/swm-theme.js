@@ -9,4 +9,4 @@ document.querySelectorAll('iframe').forEach(function(f){if(!f.hasAttribute('load
 document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.rel='noopener noreferrer'});
 document.querySelectorAll('.nav a,.sidebar a,.side a').forEach(function(a){try{var u=new URL(a.href,location.href);if(u.pathname===location.pathname)a.setAttribute('aria-current','page')}catch(e){}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance()})();
-(function(){if(/\/es\/clase\/b11-s(01|02|03|04|05|07|08)-/.test(location.pathname)&&!document.querySelector('script[src*="swm-contenido"]')){var m=document.createElement('script');m.src='/assets/swm-contenido.js?v=20261226-contenido';m.defer=true;document.head.appendChild(m)}})();
+(function(){if(/\/es\/clase\/b11-s(01|02|03|04|05|07|08)-/.test(location.pathname)&&!document.querySelector('script[src*="swm-contenido"]')){var m=document.createElement('script');m.src='/assets/swm-contenido.js?v=20261226-apertura';m.defer=true;document.head.appendChild(m)}})();

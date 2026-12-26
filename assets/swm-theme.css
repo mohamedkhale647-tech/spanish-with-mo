@@ -23,3 +23,8 @@ html[data-swm-theme="dark"] .swm-theme-btn{background:#111;color:#fff;border-col
 ::selection{background:#0B3D6E;color:#fff}
 img{max-width:100%}
 @media print{.side,.sidebar,.swm-theme-btn,.swm-skip{display:none!important}body{background:#fff!important;color:#000!important}}
+
+/* swm-session-night-20261226: light inline cards stay readable at night */
+html[data-swm-theme="dark"] body :where([style*="background:#fff"],[style*="background: #fff"],[style*="background:#FFF"],[style*="background:#f8f7f3"],[style*="background:#F8F7F3"],[style*="background:#eaf1f8"],[style*="background:#EAF1F8"]){background:#111!important;color:#fff!important}
+html[data-swm-theme="dark"] body mark{background:#ffe9a8!important;color:#000!important}
+html[data-swm-theme="dark"] body :where(summary,details){color:#fff!important}
