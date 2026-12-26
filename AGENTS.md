@@ -1,0 +1,124 @@
+# AGENTS.md — Reglas vinculantes de Spanish with Mo
+
+Este archivo obliga a **cualquier AI agent** (y a cualquier persona) que trabaje en
+este repositorio. Si una instrucción de una tarea contradice estas reglas, gana la
+decisión más reciente y explícita de Mohamed, y el conflicto se nombra en el
+informe en vez de seguir ambas.
+
+## Modelo y fuentes
+
+1. **El modelo es la escala de sesiones y la Sesión 6 de B1.1** («Quiero que…»).
+   Antes de construir o publicar cualquier sesión o sección, compárala sección
+   por sección con ese modelo y di en una línea por sección qué falta. Ninguna
+   sección se da por terminada por debajo del suelo medido del modelo; lo que no
+   existe en el modelo cuenta como pendiente, no se salta ni se inventa.
+2. **Contenido solo de fuentes documentadas**: Documento Maestro, modalidad de
+   *Gramática de uso*, modalidad de *Viva el Vocabulario*, CEFR/PCIC, y el
+   material de Mohamed. No inventes contenido, niveles, sesiones, números,
+   transcripciones, clips, minutos, frases literales ni traducciones al árabe.
+   No copies textos protegidos de los libros; sigue su modalidad simplificándola.
+   Lo que falta se marca **pendiente**.
+3. **Una sesión cada vez.** No construyas la siguiente sin orden de Mohamed y sin
+   su medición de la anterior. Dentro de la sesión autorizada, termina sin
+   preguntar entre secciones.
+4. **Borra lo viejo antes de actualizar.** Nada de capas duplicadas, páginas
+   dobles ni botones que salten a páginas viejas. Borrar la capa duplicada nunca
+   significa borrar su función: cada fundamental sigue visible o se dice dónde
+   se movió.
+
+## Estructura de cada sesión
+
+5. Cada una de las 7 secciones (01 Escucha · 02 Gramática · 03 Vídeo ·
+   04 Vocabulario y lectura · 05 Conversación · 06 Práctica · 07 Cierre) es
+   **su propia página/ruta**, con su entrada en el menú, la actual marcada y
+   enlaces «← Anterior» / «Siguiente →». Nunca una página larga con scroll ni
+   anclas `#s1…#s7`. En vista previa, un solo artefacto con rutas hash
+   `#/01-escucha…#/07-cierre`.
+6. **Paso 0**: cada sesión abre con un repaso de 2 minutos de la sesión anterior
+   real y hace reutilizar su estructura dentro del habla nueva. Cada clase
+   termina con un reto que la siguiente recupera.
+7. **04 Vocabulario y lectura, siempre solo tres cosas**: texto íntegro de libro
+   en un bloque como libro, con highlight y la gramática de la sesión aplicada
+   dentro; después preguntas; al final el banco de palabras. Nada más ahí.
+8. **Banco de palabras organizado**: palabra + significado + modelo, filtros, y
+   fotos que coinciden con la palabra. Si una foto no coincide, tarjeta de
+   texto o foto nueva verificada, nunca una foto decorativa que no ilustra.
+
+## Respuestas, árabe y separación alumno/profesor
+
+9. **Respuestas correctas equilibradas entre A/B/C** (aprox. tercios). Nunca
+   siempre A ni siempre la primera opción. Al mezclar opciones, la clave y la
+   letra en el texto de corrección se actualizan con la misma respuesta.
+10. Toda respuesta oculta es concluyente: modelo exacto listo para clase, una
+    línea «Por qué», «Empieza así», apoyo «¿No puedes responder?» y árabe solo
+    dentro de «بالعربي». Estado inicial limpio: todo el apoyo cerrado.
+11. **Árabe tras botón** dentro de la sesión; sin inglés visible salvo la marca.
+    Excepción: el reto «¿Cómo lo dirías…?» empieza en árabe con botón
+    «Convertirlo a español →» (4 por sección en 01/02/03/05/06/07, 0 en 04).
+12. Separación estricta alumno/profesor: guía de Mohamed, notas y tiempos nunca
+    en la pantalla ni en el enlace del alumno; documento aparte. La etiqueta
+    visible es «Ver respuesta esperada», sin su nombre. No toques un texto que
+    Mohamed haya fijado. Nunca escribas «certificable».
+
+## Vídeo, fotos y audio
+
+13. **Vídeos reales y variados, de nivel**: entrevistas/conversaciones reales
+    donde una persona cuenta su historia y usa la gramática de la sesión.
+    Nunca canales de enseñanza de español, títulos en inglés ni explicaciones
+    de gramática. Cada URL se verifica (oEmbed) antes de entrar. Cabecera:
+    «Clip N · tema» pequeño, título real grande, entrevistado/canal pequeño.
+    Minuto exacto y frase literal verificados en subtítulos, o marcados
+    pendientes («DESDE EL INICIO») sin inventar. Nunca quites
+    «↺ Repetir el fragmento». Minutos, no segundos.
+14. **Fotos reales licenciadas que coinciden con el texto**, únicas en el
+    bloque, con crédito «Foto: Nombre · Pexels» y autor cierto, o tarjeta de
+    texto. Nada de imágenes generadas ni rostros humanos generados.
+15. **Audio real de Mohamed y su equipo.** No hagas el audio ni digas que está
+    hecho. La voz del navegador es solo un respaldo temporal etiquetado. La
+    línea escrita coincide con la voz que se oye, o se marca pendiente.
+
+## Conversación y doble versión
+
+16. Conversación con meta clara y método exacto **preguntar · escuchar y
+    resumir · responder**: modelo de 30 segundos, 3 frases propias escritas
+    antes de hablar, dos turnos de 2 minutos con dos preguntas y resumen del
+    que escucha, corrección después del turno (3 errores, sin nombres), salida
+    de 3 frases corregidas + grabación de 1 minuto. Sin teatro.
+17. **Doble versión desde la misma fuente**: (a) web interactiva para la clase
+    en vivo y el repaso; (b) **e-book PDF imprimible** por sesión (A4, foco,
+    palabras con foto, gramática, lectura con highlight, ejercicios, frases de
+    conversación y repaso final con fotos/highlight). Las dos versiones salen
+    del mismo contenido; nunca divergen ni se duplica el contenido a mano.
+18. Diseño: blanco y azul marino, limpio y con aire, título + una línea cuando
+    baste, nada de bloques de texto pegados ni colores alternos sin sentido.
+    **Noche negra con escritura blanca legible**; día por defecto. Logo
+    original sin redibujar ni recortar. Marca solo «Spanish with Mo».
+
+## Verificación e informe
+
+19. Antes de decir «hecho»: comprueba en vivo la pantalla que abre Mohamed,
+    clicando botones y rutas, en escritorio y **móvil 390px** sin scroll
+    horizontal. Distingue construido / subido / servido en vivo / visto /
+    confirmado por Mohamed. La caché no es explicación dos veces sin comprobar
+    la versión publicada. Ejecuta `node tools/check-site.mjs` y reporta su
+    salida real.
+20. Crédito: avisa antes de cualquier etapa estimada en más de 5 puntos del
+    límite semanal; sin cifras exactas inventadas. Lotes relacionados en un
+    solo commit claro, con los archivos exactos.
+21. **Formato de informe obligatorio**:
+    - Hecho
+    - Archivos exactos
+    - Commit
+    - Comprobado
+    - No comprobado
+    - Pendiente / decisión de Mohamed
+
+## Límites
+
+- No toques el sitio vivo de Surge ni cuentas fuera del trabajo aprobado en
+  GitHub/Cloudflare. Sin contraseñas ni tokens en el chat.
+- No instales ni copies repositorios externos enteros dentro del proyecto, ni
+  carpetas `.claude`. Los recursos externos se usan como referencia,
+  herramienta de comprobación o fuente de verificación según
+  `docs/RECURSOS-GITHUB.md`, respetando su licencia.
+- No rompas Firebase Auth, los endpoints del Worker ni la navegación.

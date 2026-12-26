@@ -28,3 +28,16 @@ img{max-width:100%}
 html[data-swm-theme="dark"] body :where([style*="background:#fff"],[style*="background: #fff"],[style*="background:#FFF"],[style*="background:#f8f7f3"],[style*="background:#F8F7F3"],[style*="background:#eaf1f8"],[style*="background:#EAF1F8"]){background:#111!important;color:#fff!important}
 html[data-swm-theme="dark"] body mark{background:#ffe9a8!important;color:#000!important}
 html[data-swm-theme="dark"] body :where(summary,details){color:#fff!important}
+
+/* swm-ebook-print-20261226: e-book imprimible A4 desde la misma fuente (ver AGENTS.md §17) */
+@media print{
+  @page{size:A4;margin:16mm 14mm 18mm}
+  html,body{background:#fff!important;color:#000!important}
+  .side,.sidebar,.swm-theme-btn,.swm-skip,.swm-top,nav,button,iframe,video,audio{display:none!important}
+  mark{background:#ffe9a8!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  img{max-width:100%!important;break-inside:avoid}
+  .bloque,.card,details,figure,table{break-inside:avoid}
+  h1,h2,h3{break-after:avoid;color:#0B3D6E!important}
+  a{color:#0B3D6E!important;text-decoration:none}
+  details:not([open])>*:not(summary){display:none!important}
+}
