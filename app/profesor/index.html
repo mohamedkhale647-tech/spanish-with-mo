@@ -72,6 +72,7 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <p>Todo lo que pasa en la escuela, con datos reales.</p></div><div class="date" id="today"></div></section>
 
 <section class="kpis" id="kpis"></section>
+<p class="small" id="fuenteDatos" role="status">Fuente de datos: comprobando D1…</p>
 
 <section class="card"><div class="eyebrow">Inteligencia educativa</div>
 <span class="legend"><i style="background:#0F2744"></i>Inicios de sesión<i style="background:#b9c6d6"></i>Alumnos nuevos</span>
@@ -149,6 +150,29 @@ onAuthStateChanged(auth,async u=>{
   ["students","allowed_students","login_logs","ent_Submission","ent_Mistake","ent_Attendance","ent_ClassSlot","solicitudes","inscripciones","group_content","visitas_pagina"].map(all));
  const byMail=new Map();[...allowed,...students].forEach(s=>{const e=String(s.email||s.student_email||"").toLowerCase();if(e)byMail.set(e,{...byMail.get(e),...s})});
  const stu=[...byMail.values()].filter(s=>!/example|test|prueba/i.test(String(s.email||"")));
+ // D1 (spanish-dp) vía Worker: token Firebase; profesor según TEACHER_EMAILS.
+ // Si D1 falla o viene vacío, el panel sigue con Firebase y lo dice.
+ let d1={students:[],sessions:[],tasks:[],ok:false,msg:""};
+ try{
+  const token=await u.getIdToken();
+  const call=async path=>{const r=await fetch(path,{headers:{Authorization:"Bearer "+token}});
+    const j=await r.json().catch(()=>({}));return{status:r.status,items:j.items||[]}};
+  const [ds,dse,dt]=await Promise.all([call("/api/students"),call("/api/sessions"),call("/api/tasks")]);
+  if(ds.status===401||ds.status===403){d1.msg="D1: sin acceso de profesor ("+ds.status+"). Revisa TEACHER_EMAILS; mostrando Firebase."}
+  else if(ds.status===200){d1={students:ds.items,sessions:dse.items,tasks:dt.items,ok:true,msg:""}}
+  else d1.msg="D1 no respondió ("+ds.status+"); mostrando Firebase.";
+ }catch(e){d1.msg="D1 no respondió; mostrando Firebase."}
+ if(d1.ok){
+  d1.students.forEach(s=>{const e=String(s.email||"").toLowerCase();if(!e)return;
+   const prev=byMail.get(e)||{};
+   byMail.set(e,{...prev,name:s.full_name,email:s.email,level:s.level,group:s.grupo,status:s.status,
+     title:s.title,created_at:s.registered_at,fuente:"D1",
+     prueba:/example|test|prueba/i.test(e)});});
+  stu.length=0;stu.push(...[...byMail.values()].filter(s=>s.fuente==="D1"||!/example|test|prueba/i.test(String(s.email||""))));
+ }
+ $("fuenteDatos").textContent=d1.ok
+  ?"Fuente de datos: D1 (spanish-dp) · "+d1.students.length+" alumnos · "+d1.sessions.length+" sesiones · "+d1.tasks.length+" tareas, fusionado con Firebase (login y actividad)."
+  :("Fuente de datos: Firebase. "+d1.msg);
  const now=Date.now(),d7=now-7*864e5;
  const active=new Set(logins.filter(l=>ts(l.created_at||l.at||l.timestamp)?.getTime()>d7).map(l=>String(l.email||"").toLowerCase())).size;
  const visitas7=visits.filter(v=>!v.es_prueba&&ts(v.creado_en||v.created_at||v.at)?.getTime()>d7).length;
@@ -189,8 +213,9 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
    <text x="${X(i)}" y="${H-8}" font-size="13" fill="#8a97a8" text-anchor="middle">${d.lbl}</text>`).join("")}</svg>`;
 
  // Programadas
- const future=slots.filter(s=>ts(s.date||s.starts_at||s.at)).sort((a,b)=>ts(a.date||a.starts_at||a.at)-ts(b.date||b.starts_at||b.at));
- $("programadas").innerHTML=future.length?`<div class="list">${future.slice(0,8).map(s=>`<div><b>${esc(s.title||("Sesión "+(s.session||s.sesion||"")))}</b> · ${esc(s.group||s.grupo||"")} <span class="small">${fmt(s.date||s.starts_at||s.at)}</span>${s.zoom_url||s.zoom?` · <a href="${esc(s.zoom_url||s.zoom)}" target="_blank" rel="noopener">Zoom</a>`:""}</div>`).join("")}</div>`
+ const d1Slots=d1.ok?d1.sessions.map(s=>({title:s.topic,group:s.grupo,date:s.starts_at,zoom_url:s.zoom_url,fuente:"D1"})):[];
+ const future=[...d1Slots,...slots].filter(s=>ts(s.date||s.starts_at||s.at)).sort((a,b)=>ts(a.date||a.starts_at||a.at)-ts(b.date||b.starts_at||b.at));
+ $("programadas").innerHTML=future.length?`<div class="list">${future.slice(0,8).map(s=>`<div><b>${esc(s.title||("Sesión "+(s.session||s.sesion||"")))}</b> · ${esc(s.group||s.grupo||"")} <span class="small">${fmt(s.date||s.starts_at||s.at)}</span>${s.fuente==="D1"?" <span class=\"chip\">D1</span>":""}${s.zoom_url||s.zoom?` · <a href="${esc(s.zoom_url||s.zoom)}" target="_blank" rel="noopener">Zoom</a>`:""}</div>`).join("")}</div>`
   :empty("Sin clases programadas","Elige subnivel, fecha y enlace para que aparezcan en el panel del alumno.");
 
  // Estudiantes
@@ -199,7 +224,7 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
    const pend=/pend|suspend/.test(st)||!s.level&&!s.nivel;
    return`<div class="stu"><b>${esc(s.name||s.nombre||s.email||"Alumno")}</b>
    <span class="chip">${esc(s.level||s.nivel||"Sin nivel")}</span><span class="chip">${esc(s.group||s.grupo||"Sin grupo")}</span>
-   <span class="chip ${pend?"pend":"act"}">${pend?"Pendiente":"Activo"}</span>
+   <span class="chip ${pend?"pend":"act"}">${pend?"Pendiente":"Activo"}</span>${s.prueba?'<span class="chip pend">Prueba D1</span>':""}
    <a class="edit" href="/app/acceso/">Editar</a><div class="mail">${esc(s.email||"")}</div></div>`}).join("")
   :empty("Sin estudiantes todavía","Da acceso desde Acceso y Zoom y aparecerán aquí.");
 
@@ -207,6 +232,8 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
  const recent=[...subs].sort((a,b)=>(ts(b.created_at||b.at)||0)-(ts(a.created_at||a.at)||0)).slice(0,6);
  $("envios").innerHTML=recent.length?`<div class="list">${recent.map(s=>`<div><b>${esc(s.student_name||s.name||s.student_email||s.email||"Alumno")}</b> · ${esc(s.title||s.task||("Sesión "+(s.session||"")))} <span class="small">${fmt(s.created_at||s.at)}${s.score!=null?" · Nota "+esc(s.score):""}</span></div>`).join("")}</div>`
   :empty("Sin envíos todavía","Cuando un alumno entregue una tarea aparecerá aquí.");
+ if(d1.ok&&d1.tasks.length)$("envios").innerHTML+='<div class="list" style="margin-top:12px"><div class="eyebrow">Tareas publicadas · D1</div>'
+  +d1.tasks.slice(0,6).map(t=>`<div><b>${esc(t.title)}</b> · ${esc(t.grupo||"")} <span class="small">${esc(t.status||"")}${t.due_at?" · entrega "+fmt(t.due_at):""}</span></div>`).join("")+"</div>";
 
  // Solicitudes
  const sols=[...sols1,...sols2];
