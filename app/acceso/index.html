@@ -38,7 +38,7 @@ input[type=url],input[type=email]{flex:1 1 220px}
 <div class="frow"><button class="btn gold" id="addBtn">✓ Dar acceso</button><span class="sub" id="addSt"></span></div>
 <div class="focus">Invitación lista para enviar: después de dar acceso, usa «Invitar» en su tarjeta (WhatsApp o copiar mensaje).</div>
 </section>
-<section class="card"><h2>Enlaces de Zoom</h2><p class="sub">Parte 1 y Parte 2. Al guardar, los estudiantes y el calendario usan estos enlaces.</p>
+<section class="card"><h2>Enlaces de Zoom</h2><p class="sub">Parte 1 y Parte 2. Al guardar, los estudiantes y el calendario usan estos enlaces. Si caducan, pega aquí los nuevos y guarda: no hay que tocar código.</p>
 <div class="frow"><label>Enlace 1</label><input type="url" id="z1" placeholder="https://zoom.us/j/..."></div>
 <div class="frow"><label>Enlace 2</label><input type="url" id="z2" placeholder="https://zoom.us/j/... (Parte 2)"></div>
 <div class="frow"><button class="btn navy" id="saveZoom">Guardar enlaces</button>
@@ -70,12 +70,16 @@ const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("show");setTi
 const activeOf=s=>!(s.active===false||s.access===false||s.suspended===true||String(s.status||"").toLowerCase()==="suspendido");
 const phoneOf=s=>String(s.phone||s.whatsapp||s.telefono||"").replace(/[^0-9]/g,"");
 async function grab(col){try{const snap=await getDocs(collection(db,col));return snap.docs.map(d=>({id:d.id,_col:col,...d.data()}))}catch(e){return[]}}
+async function d1Zoom(method,body){try{const u=auth.currentUser;if(!u)return null;const t=await u.getIdToken();
+ const r=await fetch("/api/settings/zoom",{method,headers:{authorization:"Bearer "+t,...(body?{"content-type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+ const d=await r.json().catch(()=>null);return r.ok&&d&&d.ok?d:null}catch(e){return null}}
 async function load(){
  const [a,b]=await Promise.all([grab("students"),grab("allowed_students")]);
  const byEmail=new Map();
  [...b,...a].forEach(s=>{const k=(emailOf(s)||s.id||"").toLowerCase();if(k)byEmail.set(k,{...(byEmail.get(k)||{}),...s})});
  students=[...byEmail.values()].filter(s=>!isTest(s));
- try{const d=await getDoc(doc(db,"class_settings","main"));if(d.exists())settings=d.data()}catch(e){}
+ const dz=await d1Zoom("GET");if(dz&&(dz.zoom_url1||dz.zoom_url2))settings={zoom_url1:dz.zoom_url1||"",zoom_url2:dz.zoom_url2||"",fuente:"D1"};
+ if(!settings.zoom_url1){try{const d=await getDoc(doc(db,"class_settings","main"));if(d.exists())settings={...d.data(),fuente:"Firebase"}}catch(e){}}
  if(!settings.zoom_url1){try{settings={...settings,...JSON.parse(localStorage.getItem("swm_class_settings")||"{}")}}catch(e){}}
  $("z1").value=settings.zoom_url1||settings.zoom_url||"";$("z2").value=settings.zoom_url2||"";
  $("zoomNow").textContent=settings.zoom_url1?"Enlace 1 activo para la clase. Parte 2: "+(settings.zoom_url2?"lista.":"pendiente de añadir."):"Todavía no hay enlace de Zoom guardado.";
@@ -143,9 +147,11 @@ $("addBtn").onclick=async()=>{
 $("saveZoom").onclick=async()=>{
  settings={zoom_url1:$("z1").value.trim(),zoom_url2:$("z2").value.trim()};
  localStorage.setItem("swm_class_settings",JSON.stringify(settings));
- try{await setDoc(doc(db,"class_settings","main"),{...settings,updated_at:new Date().toISOString()},{merge:true});
-  $("zoomSt").textContent="✓ Guardado para todos";toast("Enlaces de Zoom guardados");render()}
- catch(e){$("zoomSt").textContent="Guardado en este navegador; Firestore lo rechazó (reglas).";toast("Zoom guardado solo en este navegador")}
+ const dz=await d1Zoom("PUT",settings);
+ let fb=false;try{await setDoc(doc(db,"class_settings","main"),{...settings,updated_at:new Date().toISOString()},{merge:true});fb=true}catch(e){}
+ if(dz){$("zoomSt").textContent="✓ Guardado en D1 para todos"+(fb?" (+ copia Firebase)":"");toast("Enlaces de Zoom guardados en D1");render()}
+ else if(fb){$("zoomSt").textContent="✓ Guardado en Firebase (D1 aún sin tabla settings)";toast("Enlaces de Zoom guardados");render()}
+ else{$("zoomSt").textContent="Guardado en este navegador; D1/Firestore lo rechazaron.";toast("Zoom guardado solo en este navegador")}
 };
 $("testZoom").onclick=()=>{const u=$("z1").value.trim();if(u)window.open(u,"_blank");else toast("Primero escribe el Enlace 1")};
 $("q").oninput=render;$("fGroup").onchange=render;$("fState").onchange=render;

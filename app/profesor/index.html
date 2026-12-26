@@ -171,7 +171,7 @@ onAuthStateChanged(auth,async u=>{
   stu.length=0;stu.push(...[...byMail.values()].filter(s=>s.fuente==="D1"||!/example|test|prueba/i.test(String(s.email||""))));
  }
  $("fuenteDatos").textContent=d1.ok
-  ?D1 · spanish-dp · conectado · "+d1.students.length+" alumnos · "+d1.sessions.length+" sesiones · "+d1.tasks.length+" tareas, fusionado con Firebase (login y actividad)."
+  ?"D1 · spanish-dp · conectado · "+d1.students.length+" alumnos · "+d1.sessions.length+" sesiones · "+d1.tasks.length+" tareas, fusionado con Firebase (login y actividad)."
   :("D1 · spanish-dp · sin conexión, usando Firebase. "+d1.msg);
  const now=Date.now(),d7=now-7*864e5;
  const active=new Set(logins.filter(l=>ts(l.created_at||l.at||l.timestamp)?.getTime()>d7).map(l=>String(l.email||"").toLowerCase())).size;
@@ -251,6 +251,8 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
   :empty("Sin inicios todavía","Los inicios de sesión aparecerán aquí.");
 
  try{const d=await getDoc(doc(db,"class_settings","main"));if(d.exists()){const st=d.data();$("z1").value=st.zoom_url1||st.zoom_url||"";$("z2").value=st.zoom_url2||""}}catch(e){}
+ try{const t=await u.getIdToken();const r=await fetch("/api/settings/zoom",{headers:{authorization:"Bearer "+t}});const dz=await r.json().catch(()=>null);
+  if(r.ok&&dz&&dz.ok&&(dz.zoom_url1||dz.zoom_url2)){$("z1").value=dz.zoom_url1||"";$("z2").value=dz.zoom_url2||""}}catch(e){}
  if(!$("z1").value){try{const st=JSON.parse(localStorage.getItem("swm_class_settings")||"{}");$("z1").value=st.zoom_url1||"";$("z2").value=st.zoom_url2||""}catch(e){}}
  const gc={};gcDocs.forEach(d=>gc[d.group||d.id]=d);
  window.__gc=gc;renderPreview();
@@ -267,9 +269,11 @@ $("pvGrupo").onchange=renderPreview;
 $("saveZoom").onclick=async()=>{const m=$("zMsg");m.textContent="Guardando…";
  const st={zoom_url1:$("z1").value.trim(),zoom_url2:$("z2").value.trim()};
  localStorage.setItem("swm_class_settings",JSON.stringify(st));
- try{await setDoc(doc(db,"class_settings","main"),{...st,updated_at:new Date().toISOString()},{merge:true});
-  m.textContent="✓ Enlaces fijos guardados para todos los niveles.";renderPreview()}
- catch(e){m.textContent="Guardado en este navegador; Firestore lo rechazó (reglas class_settings)."}};
+ let dz=null;try{const t=await auth.currentUser.getIdToken();const r=await fetch("/api/settings/zoom",{method:"PUT",headers:{authorization:"Bearer "+t,"content-type":"application/json"},body:JSON.stringify(st)});dz=r.ok?await r.json().catch(()=>null):null}catch(e){}
+ let fb=false;try{await setDoc(doc(db,"class_settings","main"),{...st,updated_at:new Date().toISOString()},{merge:true});fb=true}catch(e){}
+ if(dz&&dz.ok){m.textContent="✓ Enlaces fijos guardados en D1 para todos los niveles.";renderPreview()}
+ else if(fb){m.textContent="✓ Enlaces guardados en Firebase (D1 aún sin tabla settings).";renderPreview()}
+ else m.textContent="Guardado en este navegador; D1/Firestore lo rechazaron."};
 $("fClase").onsubmit=async e=>{e.preventDefault();const m=$("cMsg");m.textContent="Guardando…";
  try{await addDoc(collection(db,"ent_ClassSlot"),{level:$("cNivel").value,session:Number($("cSesion").value),
   title:SESSIONS[Number($("cSesion").value)-1],group:$("cGrupo").value,

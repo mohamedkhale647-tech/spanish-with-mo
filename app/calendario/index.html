@@ -239,6 +239,8 @@ async function load(user){
  students=students.filter(s=>!isTest(s));
  isStudent=students.some(s=>emailOf(s)===(user.email||"").toLowerCase());
  try{const d=await getDoc(doc(db,"class_settings","main"));if(d.exists())settings=d.data()}catch(e){}
+ try{const t=await user.getIdToken();const r=await fetch("/api/settings/zoom",{headers:{authorization:"Bearer "+t}});const dz=await r.json().catch(()=>null);
+  if(r.ok&&dz&&dz.ok&&(dz.zoom_url1||dz.zoom_url2))settings={...settings,zoom_url1:dz.zoom_url1||"",zoom_url2:dz.zoom_url2||""}}catch(e){}
  if(!zoom1()){try{const r=await fetch("/assets/class-settings.json",{cache:"no-store"});if(r.ok)settings={...settings,...await r.json()}}catch(e){}}
  if(!zoom1()){try{settings={...settings,...JSON.parse(localStorage.getItem("swm_class_settings")||"{}")}}catch(e){}}
  render();

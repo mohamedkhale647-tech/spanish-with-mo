@@ -85,6 +85,46 @@ async function api(request, env, url) {
       .bind(payload.email || "").first();
     return json({ ok: true, student: row || null });
   }
+  if (url.pathname === "/api/settings/zoom") {
+    // Enlaces fijos de Zoom (Parte 1 y 2) en D1 tabla settings clave/valor.
+    // Lectura: cualquier alumno/profesor con token Firebase válido.
+    // Escritura: solo profesor. Los enlaces nunca van en el repo.
+    const validZoom = (v) => {
+      if (!v) return true;
+      try { const u = new URL(v); return u.protocol === "https:" &&
+        (u.hostname === "zoom.us" || u.hostname.endsWith(".zoom.us")); }
+      catch { return false; }
+    };
+    try {
+      if (request.method === "GET") {
+        const { results } = await env.DB.prepare(
+          "SELECT key,value FROM settings WHERE key IN ('zoom_url1','zoom_url2')").all();
+        const out = { zoom_url1: "", zoom_url2: "" };
+        for (const r of results) out[r.key] = r.value || "";
+        return json({ ok: true, fuente: "D1", ...out });
+      }
+      if (request.method === "PUT" || request.method === "POST") {
+        if (!isTeacher(env, payload))
+          return json({ ok: false, error: "403: solo profesor (TEACHER_EMAILS)" }, 403);
+        const body = await request.json().catch(() => ({}));
+        const z1 = String(body.zoom_url1 || "").trim();
+        const z2 = String(body.zoom_url2 || "").trim();
+        if (!validZoom(z1) || !validZoom(z2))
+          return json({ ok: false, error: "Enlace Zoom no válido (debe ser https://…zoom.us/…)" }, 400);
+        const stmt = env.DB.prepare(
+          "INSERT INTO settings(key,value,updated_at) VALUES(?,?,CURRENT_TIMESTAMP) " +
+          "ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP");
+        await env.DB.batch([stmt.bind("zoom_url1", z1), stmt.bind("zoom_url2", z2)]);
+        return json({ ok: true, fuente: "D1", zoom_url1: z1, zoom_url2: z2 });
+      }
+      return json({ ok: false, error: "405: método no permitido" }, 405);
+    } catch (e) {
+      const msg = String(e && e.message || e);
+      if (/no such table/i.test(msg))
+        return json({ ok: false, error: "settings_no_creada: falta crear la tabla settings en D1" }, 503);
+      throw e;
+    }
+  }
   if (!isTeacher(env, payload))
     return json({ ok: false, error: "403: solo profesor (TEACHER_EMAILS)" }, 403);
   const queries = {
