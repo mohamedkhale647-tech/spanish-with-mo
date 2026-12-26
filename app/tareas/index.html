@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Tareas y Entregas</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-tareas"><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Tareas y Entregas</title><meta name="description" content="Spanish with Mo · Tareas y Entregas — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-tareas"><style>
 /* Tareas match 2026-12-26: white + marine, same shell/cards as Panel y Rendimiento */
 .tabs{display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid #E3E7EC;margin:6px 0 20px}.tabs button{background:none;border:0;padding:10px 2px;font-weight:600;color:#64748B;cursor:pointer;font-size:14px}.tabs button.on{color:#0B3D6E;border-bottom:3px solid #0B3D6E}
 .bar{height:6px;background:#EAF1F8;border-radius:99px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:#0B3D6E}
@@ -10,7 +10,7 @@ audio{width:100%;margin:8px 0}.resp{background:#F8F7F3;border:1px solid #E3E7EC;
 .stu{padding:24px!important}.stu-h{display:flex;gap:12px;align-items:flex-start}.stu-h .badge{margin-inline-start:auto;white-space:nowrap}
 .task{margin:14px 0 4px;color:#243447}.focus{background:#F8F7F3;border:1px solid #E3E7EC;border-radius:12px;padding:10px 12px;margin:10px 0}
 .selbar select{border:1px solid #E3E7EC;border-radius:10px;padding:8px 10px;background:#fff;color:#0B3D6E;font:inherit;min-height:40px}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-tareas"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-tareas"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script></head><body>
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
 <nav class="nav" id="nav"></nav></div>
@@ -24,7 +24,7 @@ audio{width:100%;margin:8px 0}.resp{background:#F8F7F3;border:1px solid #E3E7EC;
 </header>
 <main class="content"><section style="overflow-x:clip">
 <div class="crumb">Panel del Profesor › Tareas y Entregas › <span id="crumbGroup">Todos</span></div>
-<div class="head"><div><h1>Tareas y Entregas</h1><p class="sub" id="subtitle">Entregas reales · envía feedback en audio o texto al estudiante y por WhatsApp</p></div>
+<div class="head"><div><h1>Tareas y Entregas</h1><p class="sub" id="subtitle">Entregas reales · envía comentarios en audio o texto al estudiante y por WhatsApp</p></div>
 <div class="row"><button class="btn" id="exportBtn">Exportar reporte</button><a class="btn" href="/app/alumnos/">Ajustes de tareas</a></div></div>
 <div class="msg" id="msg">Cargando entregas reales…</div>
 <section class="kpis" id="kpis"></section>
@@ -66,7 +66,7 @@ function render(){
  const pct=all.length?Math.round(sent.length/all.length*100):0;
  $("kpis").innerHTML=`
  <div class="kpi"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 11h6M9 15h4"/></svg><span>Pendientes · ${esc(gLabel)}</span></div><div class="v">${pend.length}</div><div class="s">entregas por corregir</div><div class="bar"><i style="width:${all.length?pend.length/all.length*100:0}%"></i></div></div>
- <div class="kpi"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Corregidas</span></div><div class="v">${sent.length}</div><div class="s">con feedback enviado</div><div class="bar"><i style="width:${pct}%"></i></div></div>
+ <div class="kpi"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Corregidas</span></div><div class="v">${sent.length}</div><div class="s">con comentarios enviados</div><div class="bar"><i style="width:${pct}%"></i></div></div>
  <div class="kpi"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg><span>Progreso</span></div><div class="v">${pct}%</div><div class="s">${sent.length} / ${all.length} entregas corregidas</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
  const T=[["","Todas",all.length],["oral","Orales",all.filter(isOral).length],["escrita","Escritas",all.filter(x=>!isOral(x)).length],["pend","Pendientes",pend.length],["sent","Corregidas",sent.length]];
  $("ftabs").innerHTML=T.map(t=>`<button data-t="${t[0]}" class="${ftab===t[0]?"on":""}">${t[1]} (${t[2]})</button>`).join("");
@@ -86,14 +86,14 @@ function render(){
   ${x.auto_feedback?`<div class="focus">Automático: ${esc(x.auto_feedback)}</div>`:""}
   ${x.teacher_feedback?`<div class="focus">Tu feedback: ${esc(x.teacher_feedback)}</div>`:""}
   ${x.teacher_feedback_audio?`<audio controls src="${esc(x.teacher_feedback_audio)}"></audio>`:""}
-  <textarea rows="2" placeholder="Escribe tu feedback para el estudiante…" id="fb-${esc(x.id)}">${esc(x.teacher_feedback||"")}</textarea>
+  <textarea rows="2" placeholder="Escribe tus comentarios para el estudiante…" id="fb-${esc(x.id)}">${esc(x.teacher_feedback||"")}</textarea>
   <div class="row">
-   <button class="btn sm" data-act="rec">Grabar feedback</button>
+   <button class="btn sm" data-act="rec">Grabar comentarios</button>
    <button class="btn sm navy" data-act="send">Enviar al estudiante</button>
    <button class="btn sm wa" data-act="wa">${phone?"WhatsApp":"WhatsApp (sin número)"}</button>
   </div><div class="em" id="st-${esc(x.id)}"></div></article>`}).join("")
   :`<div class="msg">Sin entregas con este grupo/filtro. Los conteos son reales.</div>`;
- $("footNote").textContent="Viendo "+gLabel+" · "+rows.length+" de "+all.length+" entrega(s) · feedback guardado en la entrega y aviso al estudiante";
+ $("footNote").textContent="Viendo "+gLabel+" · "+rows.length+" de "+all.length+" entrega(s) · comentarios guardados en la entrega y aviso al estudiante";
  document.querySelectorAll("#grid .stu").forEach(card=>{const id=card.dataset.id,x=subs.find(s=>s.id===id);
   card.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act,x,card,b));
   const cb=card.querySelector("[data-clip]");if(cb)cb.onclick=async()=>{cb.disabled=true;cb.textContent="Cargando audio…";
@@ -106,12 +106,12 @@ async function act(kind,x,card,btn){
  if(kind==="rec"){
   if(recs[x.id]){recs[x.id].stop();return}
   try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-   if(typeof MediaRecorder==="undefined")throw new Error("este navegador no graba audio; escribe el feedback o usa Chrome");
+   if(typeof MediaRecorder==="undefined")throw new Error("este navegador no graba audio; escribe los comentarios o usa Chrome");
    const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
    let mr;try{mr=new MediaRecorder(stream,{audioBitsPerSecond:32000,...(mime?{mimeType:mime}:{})})}catch(e){mr=new MediaRecorder(stream)}
    const ch=[];recs[x.id]=mr;let sec=0;
    mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
-   mr.onstop=()=>{clearInterval(mr._timer);stream.getTracks().forEach(t=>t.stop());delete recs[x.id];btn.textContent="Grabar feedback";btn.classList.remove("rec");
+   mr.onstop=()=>{clearInterval(mr._timer);stream.getTracks().forEach(t=>t.stop());delete recs[x.id];btn.textContent="Grabar comentarios";btn.classList.remove("rec");
     const blob=new Blob(ch,{type:mr.mimeType||mime||"audio/webm"});
     const r=new FileReader();r.onload=()=>{x._fbAudio=r.result;
      st.innerHTML="Audio listo ✓ ("+sec+" s) Escúchalo y pulsa «Enviar al estudiante». ";
@@ -128,7 +128,7 @@ async function act(kind,x,card,btn){
   else{navigator.clipboard&&navigator.clipboard.writeText(msg);st.textContent="Sin teléfono registrado: mensaje copiado para pegarlo en WhatsApp."}
   return}
  if(kind==="send"){
-  if(!txt&&!x._fbAudio){st.textContent="Escribe o graba el feedback primero.";return}
+  if(!txt&&!x._fbAudio){st.textContent="Escribe o graba los comentarios primero.";return}
   btn.disabled=true;st.textContent="Enviando…";
   try{
    const upd={teacher_feedback:txt,reviewed:true,feedback_at:new Date().toISOString()};

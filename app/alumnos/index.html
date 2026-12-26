@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-modular"><link rel="stylesheet" href="/assets/swm-type.css?v=20261225-shell-unified"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-rendimiento"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-modular"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261225-day-night"><script src="/assets/swm-theme.js?v=20261225-day-night"></script></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
 <nav class="nav" id="nav"><a href="/app/profesor/" class=""><span>▦</span><span class="lbl">Inicio</span></a><a href="/app/profesor/" class=""><span>▦</span><span class="lbl">Panel del profesor</span></a><a href="/app/alumnos/" class="on"><span>▦</span><span class="lbl">Gestión de Alumnos</span></a><a href="/app/rendimiento/" class=""><span>▦</span><span class="lbl">Rendimiento y Notas</span></a><a href="/app/tareas/" class=""><span>▦</span><span class="lbl">Tareas y Entregas</span></a><a href="/app/calendario/" class=""><span>▦</span><span class="lbl">Calendario y Clases</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Sesiones</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Contenido Multimedia</span></a><a href="/app/acceso/" class=""><span>▦</span><span class="lbl">Acceso y Zoom</span></a><a href="/app/herramientas/" class=""><span>▦</span><span class="lbl">Configuración</span></a></nav></div>
@@ -6,8 +6,8 @@
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiantes, tareas, notas, nivel, asistencia..."></div>
-<a class="btn" href="/app/calendario/" id="todayBtn">📅 Sesión de hoy</a>
-<button class="btn" id="bellBtn" aria-label="Avisos">🔔</button>
+<a class="btn" href="/app/calendario/" id="todayBtn">Sesión de hoy</a>
+<button class="btn" id="bellBtn" aria-label="Avisos"></button>
 <button class="btn navy" id="zoomBtn">Ir a Zoom (En vivo)</button>
 <a class="btn" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
 <button class="logout-top" type="button">⏻ Salir</button><div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
@@ -16,7 +16,7 @@
 <div class="crumb">Panel del Profesor › Gestión de Alumnos › <span id="crumbGroup">B1.1</span></div>
 <div class="head"><div><h1 id="title">Control de Estudiantes por Grupo</h1><p class="sub" id="subtitle"></p></div></div>
 <section class="selbar" aria-label="Seleccionar grupo y filtros">
-<div class="selrow"><b style="font-size:12px;color:#0F2744">📁 Seleccionar Grupo:</b><span id="swm-group-tabs" class="selrow" style="display:contents"></span>
+<div class="selrow"><b style="font-size:12px;color:#0F2744">Seleccionar Grupo:</b><span id="swm-group-tabs" class="selrow" style="display:contents"></span>
 <button class="chip" id="newGroup">+ Nuevo Grupo</button>
 <span style="flex:1"></span>
 <label>Nivel: <select id="swm-filter-level"><option value="">Todos</option></select></label>
@@ -24,7 +24,7 @@
 <label>Filtrar por: <select id="fMode"><option value="activos">Activos</option><option value="todos">Todos</option><option value="pendientes">Con pendientes</option><option value="sinentregas">Sin entregas</option></select></label>
 </div>
 <div class="selrow"><b style="font-size:12px;color:#8A6A1F">⚡ Acciones para <span id="swm-active-group-name">el grupo</span>:</b>
-<button class="btn sm navy" id="startClassBtn" style="background:#C99A2E;color:#fff;border:none">▶ Iniciar clase y avisar</button>
+<button class="btn sm navy" id="startClassBtn" style="background:#0B3D6E;color:#fff;border:none">▶ Iniciar clase y avisar</button>
 <button class="btn sm" id="attAll">Pasar asistencia rápida</button>
 <button class="btn sm" id="taskGroup">Enviar tarea grupal</button>
 <button class="btn sm" id="waGroup">Enviar aviso WhatsApp</button>

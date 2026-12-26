@@ -96,7 +96,7 @@ function render(){
   return`<article class="stu" data-id="${esc(s.id)}">
    <div class="stu-h"><div class="stu-ava">${esc(ini)}</div><div><b>${esc(nameOf(s))}</b><div class="em">${esc(emailOf(s)||"sin email")}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""}</div></div><span class="badge ${pr[0]}">● ${pr[1]}</span></div>
    <div class="row">
-    <button class="btn sm act" data-a="chat">💬 Chat</button>
+    <button class="btn sm act" data-a="chat">Chat</button>
     <button class="btn sm act" data-a="note">✎ Enviar nota</button>
     <button class="btn sm act" data-a="alert">⚠ Alerta</button>
     <button class="btn sm act" data-a="absence">✕ Registrar Ausencia</button>
@@ -104,9 +104,9 @@ function render(){
    <div class="stats"><span>Asistencia: <b>${attTxt}</b></span><span>Nota media: <b>${myAvg}</b></span><span>Última entrega: <b>${ago(lastT)}</b></span></div>
    <div class="task"><span><b>Tarea:</b> ${esc(taskName)} <span class="sub">(${taskState})</span></span><a class="btn sm" href="/app/#/tasks">${last?"Corregir Tarea":"Reclamar Tarea"}</a></div>
    <div class="ctl"><label class="sub">Grupo: <select class="grp"><option value="">Sin grupo</option>${allGroups.map(g=>`<option value="${esc(g)}" ${g===groupKey(s)?"selected":""}>Grupo ${esc(g)}</option>`).join("")}</select></label><label class="sub">Nivel: <select class="lvl">${["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"].map(l=>`<option ${l===levelOf(s)?"selected":""}>${l}</option>`).join("")}</select></label>
-    <button class="btn sm act" data-a="mic">🎙 Permitir micrófono</button>
+    <button class="btn sm act" data-a="mic">Permitir micrófono</button>
     <button class="btn sm act" data-a="turn">✋ Dar turno</button>
-    <button class="btn sm act" data-a="share">🖥 Compartir pantalla</button>
+    <button class="btn sm act" data-a="share">Compartir pantalla</button>
    </div>
    ${focus?`<div class="focus">Foco: ${esc(typeof focus==="string"?focus:JSON.stringify(focus))}</div>`:""}
   </article>`}).join(""):`<div class="msg">Sin estudiantes con este grupo/filtro. Cambia el grupo o los filtros; los conteos son reales.</div>`;

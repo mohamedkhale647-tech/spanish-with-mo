@@ -19,12 +19,12 @@ export function init(page,title,sub){
  <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo"><span><b>Spanish with Mo</b><br><small style="color:#cbd5e1">Panel del estudiante</small></span></a>
  <nav class="nav">${NAV.map(n=>`<a href="${n[1]}" class="${n[1]==="/"+page+"/"?"on":""}">${n[2]}${n[0]}</a>`).join("")}</nav></div>
  <div class="foot"><button class="logout" id="logout">⏻ Salir · Cerrar sesión</button>Spanish with Mo</div></aside>
- <div class="main"><header class="top"><button class="btn" id="burger">☰</button><a class="btn" href="/sesiones/">Sesiones</a><a class="btn" href="/calendario/">📅 Calendario</a><span class="sp"></span><span id="nextLbl" class="tag"></span><div class="ava" id="ava">?</div><div><b id="uName">…</b><div style="color:#64748b;font-size:12px" id="uMeta">Estudiante</div></div></header>
+ <div class="main"><header class="top"><button class="btn" id="burger">☰</button><a class="btn" href="/sesiones/">Sesiones</a><a class="btn" href="/calendario/">Calendario</a><span class="sp"></span><span id="nextLbl" class="tag"></span><div class="ava" id="ava">?</div><div><b id="uName">…</b><div style="color:#64748b;font-size:12px" id="uMeta">Estudiante</div></div></header>
  <main class="content"><div class="crumb">Panel del estudiante › ${esc(title)}</div><div class="head"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div id="body"><div class="msg">Cargando tus datos reales…</div></div></main></div></div>`;
  $("burger").onclick=()=>$("shell").classList.toggle("open");
  $("logout").onclick=async()=>{await signOut(auth);location.href="/"};
  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
- const nx=SESSIONS.find(s=>s.d>=today);$("nextLbl").textContent=nx?`🔔 Próxima: Sesión 0${nx.n} · ${nx.t} · ${nx.d.slice(8)}/${nx.d.slice(5,7)}`:"";
+ const nx=SESSIONS.find(s=>s.d>=today);$("nextLbl").textContent=nx?`Próxima: Sesión 0${nx.n} · ${nx.t} · ${nx.d.slice(8)}/${nx.d.slice(5,7)}`:"";
  onAuthStateChanged(auth,async u=>{
   if(!u){$("body").innerHTML=`<div class="msg">Entra con tu cuenta para ver esta página. <a class="btn navy" href="/login/">Entrar</a></div>`;return}
   const prof=await me(u);const name=clean(prof.name||prof.nombre||u.displayName||u.email);
@@ -69,7 +69,7 @@ async "mis-tareas"(u,p){
  <div class="grid">${pend.map((t,i)=>`<section class="card"><span class="tag">Sesión 0${t.s.n} · Tarea ${t.t}</span><h2 style="margin:10px 0">${esc(t.title)}</h2>
  <p style="color:#64748b">${esc(t.s.t)} — escribe tu respuesta y envíala para revisión, o grábala en la app.</p>
  <textarea id="a${i}" placeholder="Escribe aquí en español…"></textarea>
- <p class="row"><button class="btn navy" data-send="${i}">Enviar para revisión</button><a class="btn" href="/app/#/tasks?sesion=${t.s.n}&tarea=${t.t}">🎙 Grabar en la app</a><a class="btn" href="/es/clase/${t.s.slug}/">Abrir sesión</a></p><p id="m${i}"></p></section>`).join("")||'<div class="msg">No tienes tareas pendientes 🎉</div>'}</div>
+ <p class="row"><button class="btn navy" data-send="${i}">Enviar para revisión</button><a class="btn" href="/app/#/tasks?sesion=${t.s.n}&tarea=${t.t}">Grabar en la app</a><a class="btn" href="/es/clase/${t.s.slug}/">Abrir sesión</a></p><p id="m${i}"></p></section>`).join("")||'<div class="msg">No tienes tareas pendientes </div>'}</div>
  <section class="card" style="margin-top:18px"><h2>Mis entregas</h2>${subs.length?`<table><tr><th>Sesión</th><th>Tarea</th><th>Fecha</th><th>Nota</th><th>Feedback de Mo</th></tr>${subs.slice().sort((a,b)=>(ts(b.created_at||b.submitted_at)||0)-(ts(a.created_at||a.submitted_at)||0)).map(x=>`<tr><td>${esc(x.session||x.sesion||"—")}</td><td>${esc(x.task_title||x.title||x.tarea||"—")}</td><td>${fmt(x.created_at||x.submitted_at)}</td><td>${x.score!=null?esc(x.score)+" / 10":"—"}</td><td>${esc(clean(x.teacher_feedback||x.auto_feedback||"Esperando revisión"))}</td></tr>`).join("")}</table>`:"<p>Aún no hay entregas.</p>"}</section>`;
  document.querySelectorAll("[data-send]").forEach(b=>b.onclick=async()=>{const t=pend[+b.dataset.send],txt=$("a"+b.dataset.send).value.trim(),m=$("m"+b.dataset.send);
   if(!txt){m.textContent="Escribe tu respuesta primero.";return}b.disabled=true;
@@ -132,7 +132,7 @@ async panel(u,p){
  const open=new Set(gc.filter(x=>String(x.group||x.grupo||"")===grp&&(x.visible!==false)).map(x=>Number(x.session||x.sesion)));
  $("body").innerHTML=`<section class="kpis">${kpi(p.level||p.nivel||"B1.1","Nivel actual")}${kpi(grp||"—","Tu grupo")}${kpi(mineSubs.length,"Entregas")}${kpi(avg+" / 10","Nota media")}</section>
  ${nx?`<section class="card" style="margin-bottom:18px"><span class="tag">Próxima sesión · ${nx.d.slice(8)}/${nx.d.slice(5,7)}</span><h2>Sesión 0${nx.n} · ${esc(nx.t)}</h2><p class="row"><a class="btn navy" href="/sesiones/b1/b1-1/0${nx.n}/">Abrir sesión</a><a class="btn" href="/calendario/">Calendario</a><a class="btn" href="/mis-tareas/">Mis tareas</a></p></section>`:""}
- <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta para tu grupo":" · 🔒 Aún no"):""}</span><h2>${esc(x.t)}</h2><p><a href="/sesiones/b1/b1-1/0${x.n}/">Abrir sesión →</a></p></section>`).join("")}</div>`;
+ <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta para tu grupo":" · Aún no"):""}</span><h2>${esc(x.t)}</h2><p><a href="/sesiones/b1/b1-1/0${x.n}/">Abrir sesión →</a></p></section>`).join("")}</div>`;
 },
 async recursos(u,p){
  const gc=await all("group_content");const grp=String(p.group||p.grupo||"");
@@ -143,7 +143,7 @@ async recursos(u,p){
  <section class="card"><span class="tag">Escucha</span><h2>Vídeos</h2><p>Entrevistas y conversaciones reales en español.</p><p><a href="/es/videos/">Ver vídeos →</a></p></section>
  <section class="card"><span class="tag">Tu nivel</span><h2>Test de nivel</h2><p>Comprueba tu nivel cuando quieras.</p><p><a href="/es/test-nivel.html">Hacer el test →</a></p></section></div>
  <h2 style="margin:28px 0 14px">Material de tus sesiones</h2>
- <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta":" · 🔒 Aún no"):""}</span><h2>${esc(x.t)}</h2><p class="row"><a class="btn" href="/sesiones/b1/b1-1/0${x.n}/">Abrir sesión</a><a class="btn" href="/mis-tareas/">Tareas</a></p></section>`).join("")}</div>`;
+ <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta":" · Aún no"):""}</span><h2>${esc(x.t)}</h2><p class="row"><a class="btn" href="/sesiones/b1/b1-1/0${x.n}/">Abrir sesión</a><a class="btn" href="/mis-tareas/">Tareas</a></p></section>`).join("")}</div>`;
 },
 async historial(u,p){
  const [subs,att,abs]=await Promise.all([all("ent_Submission"),all("ent_Attendance"),all("absences")]);
@@ -186,7 +186,7 @@ async historial(u,p){
  <section class="card"><span class="tag">Habla real</span><h2>Expresiones</h2><p>Expresiones de la vida diaria para sonar natural.</p><p><a href="/es/expresiones/">Abrir expresiones →</a></p></section>
  <section class="card"><span class="tag">Escucha</span><h2>Vídeos</h2><p>Entrevistas y conversaciones reales en español.</p><p><a href="/es/videos/">Ver vídeos →</a></p></section></div>
  <h2 style="margin:28px 0 14px">Material por sesión</h2>
- <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta para tu grupo":" · 🔒 Aún no"):""}</span><h2>${esc(x.t)}</h2><p class="row"><a class="btn" href="/sesiones/b1/b1-1/0${x.n}/">Abrir material</a><a class="btn" href="/mis-tareas/">Tareas</a></p></section>`).join("")}</div>`;
+ <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta para tu grupo":" · Aún no"):""}</span><h2>${esc(x.t)}</h2><p class="row"><a class="btn" href="/sesiones/b1/b1-1/0${x.n}/">Abrir material</a><a class="btn" href="/mis-tareas/">Tareas</a></p></section>`).join("")}</div>`;
 }
 ,async notificaciones(u,p){
  const [sig,subs]=await Promise.all([all("ent_Signal"),all("ent_Submission")]);
@@ -210,7 +210,7 @@ async historial(u,p){
  $("body").innerHTML=`<section class="kpis">${kpi(pend.length,"Solicitudes pendientes")}${kpi(students.length,"Estudiantes registrados")}</section>
  <section class="card"><h2>Nuevos estudiantes interesados</h2><p id="m"></p>
  ${pend.length?pend.map((x,i)=>`<div style="border-top:1px solid #e5e1d8;padding:14px 0"><p><b>${esc(clean(x.name||x.nombre||"Estudiante"))}</b> · ${esc(x.email||"")} · <span class="tag">${esc(x.status||x.estado||"pendiente")}</span></p>
- <p class="row"><input id="lv${i}" value="${esc(x.level||x.nivel||"B1.1")}" style="max-width:110px" aria-label="Nivel"><input id="gr${i}" value="${esc(x.group||x.grupo||"")}" placeholder="Grupo" style="max-width:140px" aria-label="Grupo"><button class="btn navy" data-act="${i}">Activar estudiante</button></p></div>`).join(""):"<p>No hay solicitudes pendientes. 🎉</p>"}
+ <p class="row"><input id="lv${i}" value="${esc(x.level||x.nivel||"B1.1")}" style="max-width:110px" aria-label="Nivel"><input id="gr${i}" value="${esc(x.group||x.grupo||"")}" placeholder="Grupo" style="max-width:140px" aria-label="Grupo"><button class="btn navy" data-act="${i}">Activar estudiante</button></p></div>`).join(""):"<p>No hay solicitudes pendientes. </p>"}
  <p class="row"><a class="btn" href="/app/profesor/">Panel del profesor</a><a class="btn" href="/gestion/">Gestión de estudiantes</a></p></section>`;
  pend.forEach((x,i)=>{const b=document.querySelector(`[data-act="${i}"]`);if(!b)return;b.onclick=async()=>{
   try{await updateDoc(doc(db,"students",x.id),{level:$("lv"+i).value,group:$("gr"+i).value,status:"activo",updated_at:serverTimestamp()});$("m").textContent="Estudiante activado ✓";setTimeout(()=>location.reload(),700)}
@@ -258,7 +258,7 @@ async historial(u,p){
  ["¿Cómo son las clases?","Clases en vivo por Zoom, en grupos pequeños, de 120 minutos. La página de cada sesión es tu guía en clase y tu material para estudiar después."],
  ["¿Dónde veo mi próxima sesión?","En tu panel y en el calendario. El enlace de Zoom aparece en tu panel antes de la clase."],
  ["¿Por qué una sesión sale con candado?","Mo abre las sesiones para tu grupo paso a paso. Cuando la asigne a tu grupo, se abre sola y te llega el aviso en Notificaciones."],
- ["¿Cómo entrego mis tareas?","En Mis tareas: escribe tu respuesta o grábala en la app y envíala para revisión. Mo te deja su feedback en audio o texto y tu nota queda en el Historial."],
+ ["¿Cómo entrego mis tareas?","En Mis tareas: escribe tu respuesta o grábala en la app y envíala para revisión. Mo te deja sus comentarios en audio o texto y tu nota queda en el Historial."],
  ["¿Cuánto tiempo se guardan mis entregas?","Las tareas se guardan 40 días y después se borran; tu nota y el resumen de tus errores se quedan en tu perfil."],
  ["¿Qué pasa si falto a una clase?","Tu asistencia queda registrada en Asistencia. Avisa a Mo por WhatsApp y revisa la sesión en tu panel para ponerte al día."],
  ["¿Cómo cambio mi contraseña?","En Configuración de cuenta te enviamos un enlace seguro a tu correo. Nunca compartas tu contraseña."],

@@ -51,7 +51,7 @@ function autoFeedback(text,seconds,trans,conf){
  score+=Math.min(3,hits.length);
  if(hits.length)notes.push("Bien usado: "+hits.slice(0,3).join(" · ")+".");
  if(miss.length&&words>0)notes.push("Prueba a añadir: "+miss[0]+".");
- if(!t&&seconds>0)notes.push("Escribe también lo que dijiste: así el feedback revisa tus frases.");
+ if(!t&&seconds>0)notes.push("Escribe también lo que dijiste: así la corrección revisa tus frases.");
  var mistakes=[];
  function mk(cat,tag,example,advice){mistakes.push({category:cat,tag:tag,example:String(example||"").slice(0,160),advice:advice})}
  var low=t.toLowerCase();
@@ -122,16 +122,16 @@ function studentPanel(){
  var box=document.createElement("section");box.id="swm-tareas";
  box.style.cssText="margin:22px auto;max-width:980px;background:#fff;border:2px solid #0E3A6E;border-radius:20px;padding:20px;color:#33404F;font-family:inherit";
  box.innerHTML='<h2 style="color:#0E3A6E;margin:0 0 4px">Enviar mi tarea</h2>'
- +'<p style="margin:0 0 14px">Graba tu voz o escribe. Llega a Mo con feedback automático. Se guarda <b>40 días</b> y después se borra sola.</p>'
+ +'<p style="margin:0 0 14px">Graba tu voz o escribe. Llega a Mo con corrección automática. Se guarda <b>40 días</b> y después se borra sola.</p>'
  +'<label style="display:block;font-weight:700;color:#0E3A6E">Tarea</label>'
- +'<select id="swm-t-prompt" style="width:100%;padding:11px;border:1px solid #C9A227;border-radius:12px;margin:6px 0 12px;background:#F8F6EF">'
+ +'<select id="swm-t-prompt" style="width:100%;padding:11px;border:1px solid #0B3D6E;border-radius:12px;margin:6px 0 12px;background:#F8F6EF">'
  +(prompts.length?prompts.map(function(p){return'<option>'+esc(p)+'</option>'}).join(""):'<option>Mi tarea de hoy</option>')
  +'<option value="">Otra tarea (escríbela abajo)</option></select>'
  +'<textarea id="swm-t-text" rows="4" placeholder="Escribe tu respuesta… o escribe lo que vas a decir en el audio" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:12px;box-sizing:border-box"></textarea>'
  +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">'
  +'<button id="swm-t-rec" type="button" style="background:#0E3A6E;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer">● Grabar</button>'
  +'<span id="swm-t-recinfo"></span><audio id="swm-t-audio" controls style="display:none;max-width:260px"></audio>'
- +'<button id="swm-t-send" type="button" style="background:#C9A227;color:#0E3A6E;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer;margin-left:auto">Enviar a Mo</button></div>'
+ +'<button id="swm-t-send" type="button" style="background:#0B3D6E;color:#0E3A6E;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer;margin-left:auto">Enviar a Mo</button></div>'
  +'<p id="swm-t-msg" style="display:none;margin-top:12px;padding:12px;border-radius:12px"></p>';
  main.appendChild(box);
  var msg=box.querySelector("#swm-t-msg");
@@ -160,7 +160,7 @@ function studentPanel(){
    }catch(e){recog=null}
    rec.start();btn.textContent="■ Parar";
    recTimer=setInterval(function(){recSec++;info.textContent="Grabando… "+recSec+" s / 90 s";if(recSec>=90)rec.stop()},1000);
-  }catch(e){say(e&&e.message==="sin-grabadora"?"Este navegador no puede grabar audio aquí. Abre la página en Chrome o escribe tu respuesta.":"No pude usar el micrófono. Permite el micrófono en el navegador (candado 🔒 junto a la dirección) o escribe tu respuesta.",false)}
+  }catch(e){say(e&&e.message==="sin-grabadora"?"Este navegador no puede grabar audio aquí. Abre la página en Chrome o escribe tu respuesta.":"No pude usar el micrófono. Permite el micrófono en el navegador (candado junto a la dirección) o escribe tu respuesta.",false)}
  };
  box.querySelector("#swm-t-send").onclick=async function(){
   var btn=this,text=box.querySelector("#swm-t-text").value.trim();
@@ -244,7 +244,7 @@ function summaryHTML(sum,title){
  var maxCat=Math.max.apply(null,Object.values(sum.cats).concat([1]));
  var bars=Object.keys(sum.cats).sort(function(a,b){return sum.cats[b]-sum.cats[a]}).map(function(c){
   return '<div style="margin:6px 0"><b style="color:#0E3A6E">'+esc(c)+'</b> · '+sum.cats[c]
-  +'<div style="height:10px;background:#E6DFD6;border-radius:99px"><div style="height:10px;width:'+Math.round(sum.cats[c]/maxCat*100)+'%;background:#C9A227;border-radius:99px"></div></div></div>'}).join("");
+  +'<div style="height:10px;background:#E6DFD6;border-radius:99px"><div style="height:10px;width:'+Math.round(sum.cats[c]/maxCat*100)+'%;background:#0B3D6E;border-radius:99px"></div></div></div>'}).join("");
  var tops=sum.top.map(function(t){return '<li><b>'+esc(t)+'</b> ×'+sum.tags[t]+(sum.examples[t]?' — <i>«'+esc(sum.examples[t])+'»</i>':'')+'</li>'}).join("");
  return '<div style="background:#fff;border:2px solid #0E3A6E;border-radius:16px;padding:16px;margin:12px 0">'
  +'<h3 style="color:#0E3A6E;margin:0 0 6px">'+esc(title)+'</h3>'
@@ -324,7 +324,7 @@ async function teacherPanel(anchor){
    if(!s.subs.length){body.appendChild(document.createTextNode("Todavía no envió nada."));return}
    s.subs.slice(0,30).forEach(function(x){
     var card=document.createElement("div");
-    card.style.cssText="background:#fff;border:1px solid #C9A227;border-radius:16px;padding:14px;margin:10px 0";
+    card.style.cssText="background:#fff;border:1px solid #0B3D6E;border-radius:16px;padding:14px;margin:10px 0";
     var fbk=x.auto_feedback?('<p style="background:#F8F6EF;border-radius:10px;padding:9px"><b>Feedback automático '+(x.auto_score!=null?x.auto_score+"/"+(x.auto_max||10):"")+'</b> '+esc(x.auto_feedback)+'</p>'):"";
     card.innerHTML='<b style="color:#0E3A6E">'+esc(x.prompt||x.session_slug||"Tarea")+'</b>'
      +'<div style="color:#667">'+fmtDate(x.created_date)+(x.seconds?" · audio "+x.seconds+" s":"")+(x.expires_at?" · se borra el "+fmtDate(x.expires_at):"")+'</div>'
@@ -354,7 +354,7 @@ async function studentProgress(){
  if(document.getElementById("swm-mi-progreso"))return;
  var main=document.querySelector("main");if(!main)return;
  var box=document.createElement("section");box.id="swm-mi-progreso";
- box.style.cssText="margin:22px auto;max-width:980px;background:#F8F6EF;border:2px solid #C9A227;border-radius:20px;padding:20px;color:#33404F";
+ box.style.cssText="margin:22px auto;max-width:980px;background:#F8F6EF;border:2px solid #0B3D6E;border-radius:20px;padding:20px;color:#33404F";
  box.innerHTML='<h2 style="color:#0E3A6E;margin:0">Mi nota y mis errores</h2><div id="swm-mp-body">Cargando…</div>';
  main.appendChild(box);
  try{await initFb();if(!user){box.querySelector("#swm-mp-body").textContent="Entra con tu cuenta.";return}
@@ -369,11 +369,11 @@ async function studentProgress(){
    return '<div style="background:#fff;border:1px solid #E5DFD3;border-radius:14px;padding:12px;margin:10px 0">'
    +'<b style="color:#0E3A6E">'+esc(cleanText(x.prompt||"Mi tarea"))+'</b>'
    +'<div style="color:#667;font-size:12px">'+fmtDate(x.created_date)+(x.auto_score!=null?" · nota automática "+x.auto_score+"/10":"")+(hasFb?" · ✓ corregida por Mo":" · esperando corrección")+'</div>'
-   +(x.teacher_feedback?'<p style="background:#FFF8E6;border:1px solid #C9A227;border-radius:10px;padding:9px;margin:8px 0"><b>Feedback de Mo:</b> '+esc(x.teacher_feedback)+'</p>':"")
+   +(x.teacher_feedback?'<p style="background:#FFF8E6;border:1px solid #0B3D6E;border-radius:10px;padding:9px;margin:8px 0"><b>Feedback de Mo:</b> '+esc(x.teacher_feedback)+'</p>':"")
    +(x.teacher_feedback_audio?'<audio controls src="'+esc(x.teacher_feedback_audio)+'" style="width:100%"></audio>':"")
    +'</div>'}).join("");
   box.querySelector("#swm-mp-body").innerHTML=subs.length||mis.length
-   ?summaryHTML(summarize(subs,mis),"Tu resumen desde que empezaste")+(fbHtml?'<h3 style="color:#0E3A6E;margin:16px 0 4px">Mis entregas y el feedback de Mo</h3>'+fbHtml:"")
+   ?summaryHTML(summarize(subs,mis),"Tu resumen desde que empezaste")+(fbHtml?'<h3 style="color:#0E3A6E;margin:16px 0 4px">Mis entregas y los comentarios de Mo</h3>'+fbHtml:"")
    :"<p>Todavía no enviaste tareas. Cuando envíes, aquí verás tu nota y en qué fallas.</p>";
  }catch(e){box.querySelector("#swm-mp-body").textContent="No se pudo cargar tu progreso."}
 }
