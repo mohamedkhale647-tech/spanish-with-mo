@@ -41,3 +41,7 @@ html[data-swm-theme="dark"] body :where(summary,details){color:#fff!important}
   a{color:#0B3D6E!important;text-decoration:none}
   details:not([open])>*:not(summary){display:none!important}
 }
+
+/* swm-overflow-guard-20261226: sin scroll horizontal en móvil */
+html,body{overflow-x:clip}
+img,video,iframe{max-width:100%}
