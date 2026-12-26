@@ -84,7 +84,7 @@ function render(){
   ${audio?(audio.startsWith("clip:")?`<button class="btn sm navy" data-clip="${esc(audio.slice(5))}">Escuchar grabación del estudiante</button><span id="clip-${esc(x.id)}"></span>`:`<audio controls src="${esc(audio)}"></audio>`):""}
   ${x.response?`<div class="resp">${esc(x.response)}</div>`:""}
   ${x.auto_feedback?`<div class="focus">Automático: ${esc(x.auto_feedback)}</div>`:""}
-  ${x.teacher_feedback?`<div class="focus">Tu feedback: ${esc(x.teacher_feedback)}</div>`:""}
+  ${x.teacher_feedback?`<div class="focus">Tus comentarios: ${esc(x.teacher_feedback)}</div>`:""}
   ${x.teacher_feedback_audio?`<audio controls src="${esc(x.teacher_feedback_audio)}"></audio>`:""}
   <textarea rows="2" placeholder="Escribe tus comentarios para el estudiante…" id="fb-${esc(x.id)}">${esc(x.teacher_feedback||"")}</textarea>
   <div class="row">
@@ -123,7 +123,7 @@ async function act(kind,x,card,btn){
   return}
  if(kind==="wa"){
   const phone=String(s.phone||s.telefono||s.whatsapp||"").replace(/\D/g,"");
-  const msg="Hola "+nameOf(s)+", soy Mo. Feedback de tu tarea «"+titleOf(x)+"»: "+(txt||x.teacher_feedback||"míralo en tu panel de Spanish with Mo.");
+  const msg="Hola "+nameOf(s)+", soy Mo. Comentarios de tu tarea «"+titleOf(x)+"»: "+(txt||x.teacher_feedback||"míralo en tu panel de Spanish with Mo.");
   if(phone)window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
   else{navigator.clipboard&&navigator.clipboard.writeText(msg);st.textContent="Sin teléfono registrado: mensaje copiado para pegarlo en WhatsApp."}
   return}

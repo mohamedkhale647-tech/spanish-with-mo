@@ -9,9 +9,9 @@
  if(secs.some(function(s){return !s}))return;
  var style=document.createElement("style");
  style.textContent=".swm-route-nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:28px auto 40px;max-width:980px;padding:0 16px}"
- +".swm-route-nav a{background:#0E3A6E;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 20px;border:2px solid #C9A227}"
+ +".swm-route-nav a{background:#0B3D6E;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 20px;border:2px solid #FFFFFF}"
  +".swm-route-nav a.off{opacity:.35;pointer-events:none}"
- +".step-link.on,.paso.on{outline:3px solid #C9A227;outline-offset:-3px}";
+ +".step-link.on,.paso.on{outline:3px solid #FFFFFF;outline-offset:-3px}";
  document.head.appendChild(style);
  document.querySelectorAll('a[href^="#s"]').forEach(function(a){
   var m=(a.getAttribute("href")||"").match(/^#s([1-7])$/);

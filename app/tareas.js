@@ -325,7 +325,7 @@ async function teacherPanel(anchor){
    s.subs.slice(0,30).forEach(function(x){
     var card=document.createElement("div");
     card.style.cssText="background:#fff;border:1px solid #0B3D6E;border-radius:16px;padding:14px;margin:10px 0";
-    var fbk=x.auto_feedback?('<p style="background:#F8F6EF;border-radius:10px;padding:9px"><b>Feedback automático '+(x.auto_score!=null?x.auto_score+"/"+(x.auto_max||10):"")+'</b> '+esc(x.auto_feedback)+'</p>'):"";
+    var fbk=x.auto_feedback?('<p style="background:#F8F6EF;border-radius:10px;padding:9px"><b>Corrección automática '+(x.auto_score!=null?x.auto_score+"/"+(x.auto_max||10):"")+'</b> '+esc(x.auto_feedback)+'</p>'):"";
     card.innerHTML='<b style="color:#0E3A6E">'+esc(x.prompt||x.session_slug||"Tarea")+'</b>'
      +'<div style="color:#667">'+fmtDate(x.created_date)+(x.seconds?" · audio "+x.seconds+" s":"")+(x.expires_at?" · se borra el "+fmtDate(x.expires_at):"")+'</div>'
      +(x.response?'<p>'+esc(cleanText(x.response))+'</p>':"")+fbk
@@ -369,7 +369,7 @@ async function studentProgress(){
    return '<div style="background:#fff;border:1px solid #E5DFD3;border-radius:14px;padding:12px;margin:10px 0">'
    +'<b style="color:#0E3A6E">'+esc(cleanText(x.prompt||"Mi tarea"))+'</b>'
    +'<div style="color:#667;font-size:12px">'+fmtDate(x.created_date)+(x.auto_score!=null?" · nota automática "+x.auto_score+"/10":"")+(hasFb?" · ✓ corregida por Mo":" · esperando corrección")+'</div>'
-   +(x.teacher_feedback?'<p style="background:#FFF8E6;border:1px solid #0B3D6E;border-radius:10px;padding:9px;margin:8px 0"><b>Feedback de Mo:</b> '+esc(x.teacher_feedback)+'</p>':"")
+   +(x.teacher_feedback?'<p style="background:#FFF8E6;border:1px solid #0B3D6E;border-radius:10px;padding:9px;margin:8px 0"><b>Comentarios de Mo:</b> '+esc(x.teacher_feedback)+'</p>':"")
    +(x.teacher_feedback_audio?'<audio controls src="'+esc(x.teacher_feedback_audio)+'" style="width:100%"></audio>':"")
    +'</div>'}).join("");
   box.querySelector("#swm-mp-body").innerHTML=subs.length||mis.length
