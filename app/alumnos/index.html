@@ -1,34 +1,70 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-modular"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261226-review"><script src="/assets/swm-theme.js?v=20261226-review"></script><meta name="robots" content="noindex,nofollow"></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-alumnos"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261226-alumnos"><script src="/assets/swm-theme.js?v=20261226-alumnos"></script><meta name="robots" content="noindex,nofollow">
+<style>
+.swm-group-ctrl{background:#FAF8F3;color:#0F2744;padding:20px;overflow-x:clip}
+.swm-group-ctrl .crumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+.swm-group-ctrl h1{margin:6px 0 2px;font-size:30px}
+.swm-group-ctrl .sub{color:#475569;margin:0 0 14px}
+#panelStatus{display:block;background:#0B3D6E;color:#fff;border-radius:10px;padding:12px 16px;font-weight:700;margin:0 0 14px;min-height:44px}
+.selbar{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:14px}
+.selrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.chip{border:1px solid #0B3D6E;background:#fff;color:#0B3D6E;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
+.chip.on{background:#0B3D6E;color:#fff}
+.swm-group-ctrl .btn{min-height:44px;border-radius:10px;padding:8px 14px;cursor:pointer}
+.swm-group-ctrl select,.swm-group-ctrl input,.swm-group-ctrl textarea{min-height:44px;border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;max-width:100%}
+.swm-group-ctrl textarea{width:100%;min-height:90px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px}
+.kpi .t{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
+.kpi .v{font-size:26px;font-weight:800;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.stu{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px}
+.stu-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.stu-ava{width:44px;height:44px;border-radius:50%;background:#0B3D6E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.em{color:#64748b;font-size:13px;word-break:break-all}
+.badge{margin-inline-start:auto;font-size:12px;font-weight:700;border:1px solid #0B3D6E;color:#0B3D6E;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.msg{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:14px}
+.sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+.modal{display:none;position:fixed;inset:0;background:rgba(8,47,85,.55);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;color:#0F2744;border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.modal-box label{display:block;margin:10px 0 4px;font-weight:700}
+.modal-box input,.modal-box select{width:100%}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#0B3D6E;color:#fff;border-radius:10px;padding:12px 18px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
+.toast.show{opacity:1}
+:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.swm-group-ctrl{padding:12px}}
+</style></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
-<nav class="nav" id="nav"><a href="/app/profesor/" class=""><span>▦</span><span class="lbl">Inicio</span></a><a href="/app/profesor/" class=""><span>▦</span><span class="lbl">Panel del profesor</span></a><a href="/app/alumnos/" class="on"><span>▦</span><span class="lbl">Gestión de Alumnos</span></a><a href="/app/rendimiento/" class=""><span>▦</span><span class="lbl">Rendimiento y Notas</span></a><a href="/app/tareas/" class=""><span>▦</span><span class="lbl">Tareas y Entregas</span></a><a href="/app/calendario/" class=""><span>▦</span><span class="lbl">Calendario y Clases</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Sesiones</span></a><a href="/app/#/sessions" class=""><span>▦</span><span class="lbl">Contenido Multimedia</span></a><a href="/app/acceso/" class=""><span>▦</span><span class="lbl">Acceso y Zoom</span></a><a href="/app/herramientas/" class=""><span>▦</span><span class="lbl">Configuración</span></a></nav></div>
-<div class="foot"><button class="logout-btn" type="button">⏻ Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · BI Suite v2.5</span></div></aside>
+<nav class="nav" id="nav"></nav></div>
+<div class="foot"><button class="logout-btn" type="button">Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo</span></div></aside>
 <div class="main"><header class="top">
-<button class="icon-btn" id="burger">☰</button>
+<button class="icon-btn" id="burger" type="button" aria-label="Menú">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiantes, tareas, notas, nivel, asistencia..."></div>
 <a class="btn" href="/app/calendario/" id="todayBtn">Sesión de hoy</a>
-<button class="btn" id="bellBtn" aria-label="Avisos"></button>
-<button class="btn navy" id="zoomBtn">Ir a Zoom (En vivo)</button>
+<button class="btn" id="bellBtn" type="button">Avisos</button>
+<button class="btn navy" id="zoomBtn" type="button">Ir a Zoom (En vivo)</button>
 <a class="btn" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
-<button class="logout-top" type="button">⏻ Salir</button><div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+<button class="logout-top" type="button">Salir</button><div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
-<main class="content"><section class="swm-group-ctrl" style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;padding:20px;overflow-x:clip">
+<main class="content"><section class="swm-group-ctrl">
 <div class="crumb">Panel del Profesor › Gestión de Alumnos › <span id="crumbGroup">B1.1</span></div>
-<div class="head"><div><h1 id="title">Control de Estudiantes por Grupo</h1><p class="sub" id="subtitle"></p></div></div>
+<div class="head"><div><h1 id="title">Control de Estudiantes por Grupo</h1><p class="sub" id="subtitle">Cargando…</p></div></div>
+<div id="panelStatus" role="status">Comprobando conexión con D1…</div>
 <section class="selbar" aria-label="Seleccionar grupo y filtros">
-<div class="selrow"><b style="font-size:12px;color:#0F2744">Seleccionar Grupo:</b><span id="swm-group-tabs" class="selrow" style="display:contents"></span>
-<button class="chip" id="newGroup">+ Nuevo Grupo</button>
+<div class="selrow"><b>Seleccionar Grupo:</b><span id="swm-group-tabs" style="display:contents"></span>
+<button class="chip" id="newGroup" type="button">+ Nuevo Grupo</button>
 <span style="flex:1"></span>
 <label>Nivel: <select id="swm-filter-level"><option value="">Todos</option></select></label>
-<label>Estado: <select id="swm-filter-status"><option value="">Todos</option><option value="ok">Presente / Activo</option><option value="late">Tarde</option><option value="abs">Ausente hoy</option><option value="unk">Sin registro hoy</option></select></label>
-<label>Filtrar por: <select id="fMode"><option value="activos">Activos</option><option value="todos">Todos</option><option value="pendientes">Con pendientes</option><option value="sinentregas">Sin entregas</option></select></label>
+<label>Estado: <select id="swm-filter-status"><option value="">Todos</option><option value="active">Activo</option><option value="pending">Pendiente</option><option value="suspended">Suspendido</option><option value="finished">Terminado</option></select></label>
 </div>
-<div class="selrow"><b style="font-size:12px;color:#8A6A1F">⚡ Acciones para <span id="swm-active-group-name">el grupo</span>:</b>
-<button class="btn sm navy" id="startClassBtn" style="background:#0B3D6E;color:#fff;border:none">▶ Iniciar clase y avisar</button>
-<button class="btn sm" id="attAll">Pasar asistencia rápida</button>
-<button class="btn sm" id="taskGroup">Enviar tarea grupal</button>
-<button class="btn sm" id="waGroup">Enviar aviso WhatsApp</button>
-<a class="btn sm" href="/app/profesor/">Exportar BI</a></div>
+<div class="selrow"><b>Acciones para <span id="swm-active-group-name">el grupo</span>:</b>
+<button class="btn sm navy" id="startClassBtn" type="button" style="background:#0B3D6E;color:#fff;border:none">▶ Iniciar clase y avisar</button>
+<button class="btn sm" id="attAll" type="button">Pasar asistencia rápida</button>
+<button class="btn sm" id="taskGroup" type="button">Enviar tarea grupal</button>
+<button class="btn sm" id="waGroup" type="button">Enviar aviso WhatsApp</button>
+<a class="btn sm" href="/app/profesor/?v=20261226-botones">Exportar BI</a></div>
 </section>
 <div class="msg" id="msg">Cargando datos reales…</div>
 <section class="kpis" id="kpis"></section>
@@ -36,6 +72,259 @@
 <section class="grid" id="swm-students-grid"></section>
 <p class="foot-note" id="footNote"></p>
 </section></main></div></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row"><button class="btn" id="modalClose">Cerrar</button></div></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row"><button class="btn" id="modalClose" type="button">Cerrar</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
-<script type="module" src="../teacher-bi-view.js?v=20261224-inicio-bi"></script><script type="module" src="../teacher-shell.js?v=20261226-rendimiento"></script></body></html>
+
+<script type="module">
+// Gestión de Alumnos — D1 (spanish-dp) fuente de verdad vía Worker API;
+// Firebase solo login + respaldo de lectura (teléfonos/actividad antiguos).
+// TODO migración Firebase→D1: alumnos viejos de students/allowed_students,
+// ent_Attendance y teléfonos WhatsApp aún no están migrados a D1.
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,getDocs,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const cfg={"apiKey":"AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8","authDomain":"spanish-with-mo.firebaseapp.com","projectId":"spanish-with-mo","storageBucket":"spanish-with-mo.firebasestorage.app","messagingSenderId":"85190649792","appId":"1:85190649792:web:e94c558f052ca5ef8bca25"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LEVELS=["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
+let user=null,groups=[],students=[],sessions=[],d1ok=false,selGroup="",loaded=false;
+const status=t=>{$("panelStatus").textContent=t};
+let toastTimer;const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("show");status(m);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),4500)};
+const openModal=(t,h)=>{$("modalTitle").textContent=t;$("modalBody").innerHTML=h;$("modal").classList.add("open")};
+const closeModal=()=>$("modal").classList.remove("open");
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
+
+async function apiD1(method,path,body){
+ try{
+  if(!auth.currentUser)return{ok:false,error:"Entra con tu cuenta de profesor"};
+  const t=await auth.currentUser.getIdToken();
+  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),10000);
+  const r=await fetch(path,{method,signal:ctl.signal,headers:{Authorization:"Bearer "+t,"content-type":"application/json"},
+   body:body===undefined?undefined:JSON.stringify(body)});
+  clearTimeout(timer);
+  const j=await r.json().catch(()=>({}));
+  return r.ok&&j.ok!==false?{ok:true,...j}
+   :{ok:false,status:r.status,error:(j.error||("Error "+r.status))
+     +(r.status===403?" · Tu correo de acceso ("+(auth.currentUser.email||"")+") no está en TEACHER_EMAILS.":"")
+     +(r.status===401?" · Vuelve a entrar con tu cuenta de profesor.":"")};
+ }catch(e){return{ok:false,error:e.name==="AbortError"?"D1 tardó más de 10 segundos":"Sin conexión con D1"}}
+}
+async function grabFB(name){
+ try{const s=await withTimeout(getDocs(collection(db,name)),8000);
+  return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}
+}
+const phoneOf=s=>String(s.phone||s.telefono||s.whatsapp||"").replace(/\D/g,"");
+function mergeStudents(d1List,fbList){
+ const byMail=new Map();
+ fbList.forEach(s=>{const e=String(s.email||s.student_email||"").toLowerCase();if(!e)return;
+  byMail.set(e,{name:s.name||s.full_name||s.nombre||e,email:e,level:s.level||s.nivel||"",
+   groupName:s.group||s.grupo||"",groupId:null,status:s.status||s.estado||"active",
+   phone:phoneOf(s),d1_id:null,fuente:"Firebase"})});
+ d1List.forEach(s=>{const e=String(s.email||"").toLowerCase();if(!e)return;
+  const prev=byMail.get(e)||{};
+  byMail.set(e,{...prev,name:s.full_name,email:e,level:s.level||"",groupName:s.grupo||"",
+   groupId:s.group_id,status:s.status||"pending",phone:prev.phone||"",d1_id:s.id,fuente:"D1"})});
+ return[...byMail.values()].sort((a,b)=>a.name.localeCompare(b.name));
+}
+async function load(){
+ status("Cargando grupos y estudiantes desde D1…");
+ const [dg,ds,dse,fb1,fb2]=await Promise.all([
+  apiD1("GET","/api/groups"),apiD1("GET","/api/students"),apiD1("GET","/api/sessions"),
+  grabFB("students"),grabFB("allowed_students")]);
+ const fb=[...fb1,...fb2];
+ if(dg.ok&&ds.ok){
+  d1ok=true;groups=dg.items||[];sessions=dse.ok?(dse.items||[]):[];
+  students=mergeStudents(ds.items||[],fb);
+  status("D1 · spanish-dp · conectado · "+groups.length+" grupos · "+(ds.items||[]).length
+   +" alumnos D1"+(fb.length?" · fusionado con Firebase (teléfonos y actividad)":"")+".");
+ }else{
+  d1ok=false;groups=[];sessions=[];students=mergeStudents([],fb);
+  const reason=(ds.error||dg.error||"sin respuesta");
+  status("D1 sin conexión: "+reason+" Mostrando Firebase ("+students.length+" alumnos).");
+ }
+ loaded=true;render();
+}
+const groupOfId=id=>groups.find(g=>String(g.id)===String(id));
+const scoped=()=>students.filter(s=>!selGroup||(selGroup==="__none"?!s.groupName
+ :(groupOfId(selGroup)?(String(s.groupId)===String(selGroup)||s.groupName===groupOfId(selGroup).name)
+  :s.groupName===selGroup)));
+function render(){
+ const q=$("q").value.trim().toLowerCase();
+ const tabs=[["","Todos ("+students.length+" alumnos)"]]
+  .concat(groups.map(g=>[String(g.id),g.name+" · "+g.level+" ("+(g.alumnos??students.filter(s=>String(s.groupId)===String(g.id)).length)+")"]));
+ if(students.some(s=>!s.groupName))tabs.push(["__none","Sin grupo ("+students.filter(s=>!s.groupName).length+")"]);
+ $("swm-group-tabs").innerHTML=tabs.map(t=>
+  `<button class="chip ${selGroup===t[0]?"on":""}" type="button" data-g="${esc(t[0])}">${esc(t[1])}</button>`).join("");
+ document.querySelectorAll("#swm-group-tabs .chip").forEach(c=>c.onclick=()=>{
+  selGroup=c.dataset.g;render();status("Grupo seleccionado: "+c.textContent)});
+ const levels=[...new Set(students.map(s=>s.level).filter(Boolean))].sort();
+ const cur=$("swm-filter-level").value;
+ $("swm-filter-level").innerHTML='<option value="">Todos</option>'
+  +levels.map(l=>`<option ${l===cur?"selected":""}>${esc(l)}</option>`).join("");
+ const gLabel=selGroup==="__none"?"Sin grupo":(groupOfId(selGroup)?groupOfId(selGroup).name:(selGroup||"Todos los grupos"));
+ $("crumbGroup").textContent=gLabel;$("swm-active-group-name").textContent=gLabel;
+ const inScope=scoped();
+ const fLvl=$("swm-filter-level").value,fSt=$("swm-filter-status").value;
+ const rows=inScope.filter(s=>(!q||JSON.stringify(s).toLowerCase().includes(q))
+  &&(!fLvl||s.level===fLvl)&&(!fSt||s.status===fSt));
+ $("subtitle").textContent=new Date().toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"})
+  +" · "+gLabel+" · "+inScope.length+" estudiante(s) en el grupo";
+ $("msg").style.display="none";
+ const d1Count=inScope.filter(s=>s.d1_id).length;
+ const phones=inScope.filter(s=>s.phone).length;
+ $("kpis").innerHTML=`
+  <div class="kpi"><div class="t">Estudiantes · ${esc(gLabel)}</div><div class="v">${inScope.length}</div><div>${d1Count} en D1 · ${inScope.length-d1Count} solo Firebase</div></div>
+  <div class="kpi"><div class="t">Grupos D1</div><div class="v">${groups.length}</div><div>${d1ok?"desde spanish-dp":"D1 sin conexión"}</div></div>
+  <div class="kpi"><div class="t">Con WhatsApp</div><div class="v">${phones} / ${inScope.length}</div><div>teléfonos de Firebase (TODO: columna en D1)</div></div>
+  <div class="kpi"><div class="t">Sesiones D1</div><div class="v">${sessions.length}</div><div>${sessions.filter(s=>s.status==="live").length} en vivo ahora</div></div>`;
+ $("swm-students-grid").innerHTML=rows.length?rows.map(s=>{
+  const ini=s.name.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+  return`<article class="stu" data-email="${esc(s.email)}">
+   <div class="stu-h"><div class="stu-ava">${esc(ini)}</div>
+   <div><b>${esc(s.name)}</b><div class="em">${esc(s.email)}${s.groupName?" · "+esc(s.groupName):""}${s.level?" · "+esc(s.level):""}</div></div>
+   <span class="badge">${esc(s.fuente)} · ${esc(s.status)}</span></div>
+   <div class="row">
+    ${s.phone?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(s.phone)}">WhatsApp</a>`:""}
+    <a class="btn sm" href="mailto:${esc(s.email)}">Correo</a>
+    <a class="btn sm" href="/app/tareas/">Ver entregas</a>
+   </div>
+   <div class="row"><label>Grupo <select class="grp" ${s.d1_id?"":"disabled"}>
+     <option value="">Sin grupo</option>
+     ${groups.map(g=>`<option value="${g.id}" ${String(s.groupId)===String(g.id)?"selected":""}>${esc(g.name)} · ${esc(g.level)}</option>`).join("")}
+    </select></label>
+    <label>Nivel <select class="lvl" ${s.d1_id?"":"disabled"}>
+     ${LEVELS.map(l=>`<option ${l===s.level?"selected":""}>${l}</option>`).join("")}
+    </select></label></div>
+   ${s.d1_id?"":'<div class="em">Solo en Firebase: agrégalo en el panel para editarlo en D1.</div>'}
+  </article>`}).join("")
+  :'<div class="msg">Sin estudiantes con este grupo/filtro. Los conteos son reales; cambia el grupo o la búsqueda.</div>';
+ document.querySelectorAll(".stu").forEach(card=>{
+  const s=students.find(x=>x.email===card.dataset.email);if(!s||!s.d1_id)return;
+  const save=async(payload,what)=>{status("Guardando "+what+" de "+s.name+" en D1…");
+   const r=await apiD1("PATCH","/api/students/"+s.d1_id,payload);
+   if(!r.ok){toast("No se pudo guardar: "+r.error);render();return}
+   toast("✓ "+what+" de "+s.name+" guardado en D1.");load()};
+  card.querySelector(".grp").onchange=e=>save({group_id:Number(e.target.value)||null},"grupo");
+  card.querySelector(".lvl").onchange=e=>save({level:e.target.value},"nivel");
+ });
+ $("footNote").textContent="Viendo: "+gLabel+" · "+rows.length+" de "+inScope.length
+  +" alumno(s) · Fuente: "+(d1ok?"D1 (spanish-dp) + Firebase":"Firebase (D1 sin conexión)")
+  +" · Última actualización: "+new Date().toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo"});
+}
+// ---- Botones: cada uno responde en la barra de estado, ninguno muerto
+let qTimer;
+$("q").addEventListener("input",()=>{render();clearTimeout(qTimer);
+ const q=$("q").value.trim();if(!q)return;
+ qTimer=setTimeout(async()=>{status("Buscando «"+q+"» en D1…");
+  const r=await apiD1("GET","/api/students?q="+encodeURIComponent(q));
+  status(r.ok?("D1: "+r.items.length+" resultado(s) para «"+q+"».")
+   :("No se pudo buscar en D1: "+r.error))},500)});
+$("swm-filter-level").onchange=render;$("swm-filter-status").onchange=render;
+$("burger").onclick=()=>$("shell").classList.toggle("open");
+$("modalClose").onclick=closeModal;$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("waBtn").href="https://wa.me/201093486391";
+$("bellBtn").onclick=()=>status(loaded
+ ?("Avisos: "+sessions.filter(s=>s.status==="live").length+" sesión(es) en vivo · "+students.length+" alumnos en total.")
+ :"Avisos: los datos aún están cargando.");
+$("newGroup").onclick=()=>{
+ openModal("+ Nuevo Grupo",`<label>Nombre del grupo</label>
+  <input id="ngName" placeholder="Ej.: B1.1 Grupo 2">
+  <label>Nivel</label><select id="ngLevel">${LEVELS.map(l=>`<option ${l==="B1.1"?"selected":""}>${l}</option>`).join("")}</select>
+  <div class="row"><button class="btn navy" id="ngSave" type="button" style="background:#0B3D6E;color:#fff">Crear grupo en D1</button></div>`);
+ $("ngName").focus();
+ $("ngSave").onclick=async()=>{
+  const name=$("ngName").value.trim();
+  if(!name){status("⚠ Escribe el nombre del grupo primero.");$("ngName").focus();return}
+  status("Creando grupo «"+name+"» en D1…");
+  const r=await apiD1("POST","/api/groups",{name,level:$("ngLevel").value});
+  if(!r.ok){status("No se pudo crear el grupo: "+r.error);return}
+  closeModal();selGroup=String(r.item.id);
+  toast("✓ Grupo «"+name+"» creado en D1.");load()}};
+async function zoomLinks(){
+ const r=await apiD1("GET","/api/settings/zoom");
+ return r.ok?{z1:r.zoom_url1||"",z2:r.zoom_url2||""}:{error:r.error};
+}
+async function openZoom(avisar){
+ status("Buscando enlaces Zoom guardados en D1…");
+ const z=await zoomLinks();
+ if(z.error){status("No se pudieron leer los enlaces Zoom: "+z.error);return}
+ if(!z.z1&&!z.z2){openModal("Zoom pendiente",
+  '<p>Sin enlace de Zoom guardado. Guárdalo en <b>Acceso y Zoom</b> y vuelve aquí.</p>'
+  +'<div class="row"><a class="btn navy" href="/app/acceso/">Ir a Acceso y Zoom</a></div>');
+  status("Zoom pendiente: falta guardar Enlace 1 / Enlace 2 en Acceso y Zoom.");return}
+ if(avisar){try{await addDoc(collection(db,"ent_Signal"),
+   {type:"iniciar_clase",group:selGroup||"todos",created_at:serverTimestamp()})}catch(e){}}
+ openModal("Clase en directo (Zoom)",'<div class="row">'
+  +(z.z1?`<a class="btn navy" target="_blank" rel="noopener" href="${esc(z.z1)}">Zoom · Parte 1</a>`:"")
+  +(z.z2?`<a class="btn navy" target="_blank" rel="noopener" href="${esc(z.z2)}">Zoom · Parte 2</a>`:"")
+  +"</div><p>Enlaces fijos guardados en D1. Para cambiarlos: Acceso y Zoom.</p>");
+ status("Zoom listo: elige Parte 1 o Parte 2."+(avisar?" Aviso enviado al grupo.":""));
+}
+$("zoomBtn").onclick=()=>openZoom(false);
+$("startClassBtn").onclick=()=>openZoom(true);
+$("attAll").onclick=async()=>{
+ const list=scoped().filter(s=>s.d1_id);
+ if(!list.length){status("Sin estudiantes D1 en este grupo para pasar lista. "
+  +"Agrega los alumnos en el panel o elige otro grupo.");return}
+ if(!confirm("¿Marcar presentes hoy a los "+list.length+" estudiantes D1 del grupo?"))return;
+ status("Pasando asistencia rápida en D1…");
+ let ses=sessions.find(s=>String(s.group_id)===String(selGroup))
+  ||sessions[sessions.length-1];
+ if(!ses||(selGroup&&String(ses.group_id)!==String(selGroup))){
+  const r=await apiD1("POST","/api/sessions",{
+   group_id:Number(selGroup)||undefined,
+   starts_at:new Date().toISOString(),
+   topic:"Clase de hoy · "+($("swm-active-group-name").textContent)});
+  if(!r.ok){status("No se pudo crear la sesión de hoy: "+r.error);return}
+  ses=r.item}
+ let ok=0,fail=0;
+ for(const s of list){
+  const r=await apiD1("POST","/api/attendance",
+   {session_id:ses.id,student_id:s.d1_id,status:"present"});
+  r.ok?ok++:fail++}
+ toast("✓ Asistencia guardada en D1: "+ok+" presente(s)"+(fail?" · Falló: "+fail:"")+".");
+ load()};
+$("taskGroup").onclick=()=>{
+ const list=scoped();
+ openModal("Enviar tarea grupal",`<p>Grupo: <b>${esc($("swm-active-group-name").textContent)}</b> · ${list.length} alumno(s)</p>
+  <label>Título</label><input id="tgTitle" placeholder="Ej.: Graba 1 minuto">
+  <label>Descripción</label><textarea id="tgDesc" placeholder="Instrucciones para el grupo…"></textarea>
+  <label>Entrega (opcional)</label><input id="tgDue" type="date">
+  <div class="row"><button class="btn navy" id="tgSave" type="button" style="background:#0B3D6E;color:#fff">Publicar tarea en D1</button></div>`);
+ $("tgTitle").focus();
+ $("tgSave").onclick=async()=>{
+  const title=$("tgTitle").value.trim();
+  if(!title){status("⚠ Escribe el título de la tarea primero.");$("tgTitle").focus();return}
+  status("Publicando tarea en D1…");
+  const r=await apiD1("POST","/api/tasks",{group_id:Number(selGroup)||undefined,
+   title,description:$("tgDesc").value.trim(),due_at:$("tgDue").value||undefined,
+   status:"published"});
+  if(!r.ok){status("No se pudo publicar la tarea: "+r.error);return}
+  closeModal();toast("✓ Tarea «"+title+"» publicada en D1.");load()}};
+$("waGroup").onclick=()=>{
+ const list=scoped(),conTel=list.filter(s=>s.phone);
+ if(!conTel.length){status("Sin números WhatsApp registrados en este grupo ("
+  +list.length+" alumno(s), 0 con teléfono). Los teléfonos vienen de Firebase; "
+  +"TODO: columna WhatsApp en D1.");return}
+ openModal("Aviso WhatsApp · "+$("swm-active-group-name").textContent,
+  `<p>${list.length} alumno(s) en el grupo · ${conTel.length} con teléfono registrado.</p>
+   <label>Mensaje</label><textarea id="waTxt" placeholder="Aviso para el grupo…"></textarea>
+   <div id="waLinks" class="row"></div>`);
+ const paint=()=>{const txt=$("waTxt").value.trim();
+  $("waLinks").innerHTML=conTel.map(s=>
+   `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(s.phone)}${txt?"?text="+encodeURIComponent(txt):""}">WhatsApp · ${esc(s.name)}</a>`).join("")};
+ $("waTxt").oninput=paint;paint();
+ status("Escribe el aviso y toca el botón WhatsApp de cada alumno ("+conTel.length+" con teléfono).")};
+// Arranque con tiempo límite: nunca «Cargando» para siempre
+setTimeout(()=>{if(!loaded)status("La carga tarda más de lo normal. "
+ +"Revisa tu conexión y entra con tu cuenta de profesor; si sigue así, pulsa Ctrl+Shift+R.")},12000);
+onAuthStateChanged(auth,u=>{
+ user=u;
+ if(!u){loaded=true;$("msg").style.display="block";
+  $("msg").innerHTML='Entra primero con tu cuenta de profesor para ver los datos. <a class="btn navy" href="/app/#/login">Entrar</a>';
+  status("Sin sesión: entra con tu cuenta de profesor para cargar D1.");render();return}
+ load()});
+render();
+</script><script type="module" src="../teacher-shell.js?v=20261226-alumnos"></script></body></html>
