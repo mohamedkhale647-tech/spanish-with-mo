@@ -65,6 +65,17 @@ async function api(request, env, url) {
     }
     return json({ ok: true, db: "spanish-dp", counts });
   }
+  if (url.pathname === "/api/levels") {
+    // Estructura de todo el sitio: 12 subniveles A1.1–B2.3, sin C1/C2.
+    // Solo B1.1 está activo; el resto sigue Próximamente hasta construirlo
+    // uno a uno con recursos y medición contra la Sesión 6. Marketing hasta B1.
+    const subs = ["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3",
+      "B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
+    return json({ ok: true, marketing_hasta: "B1", subniveles: subs.map((s) => ({
+      subnivel: s, nivel: s.slice(0, 2),
+      estado: s === "B1.1" ? "activo" : "proximamente",
+    })) });
+  }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
   if (url.pathname === "/api/me") {
@@ -79,17 +90,26 @@ async function api(request, env, url) {
   const queries = {
     "/api/students":
       "SELECT s.id,s.full_name,s.email,s.level,s.title,s.status,s.registered_at,g.name AS grupo " +
-      "FROM students s LEFT JOIN groups g ON g.id=s.group_id ORDER BY s.id DESC LIMIT 200",
+      "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE 1=1 ORDER BY s.id DESC LIMIT 200",
     "/api/sessions":
       "SELECT cs.id,cs.starts_at,cs.ends_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
-      "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id ORDER BY cs.starts_at DESC LIMIT 200",
+      "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id WHERE 1=1 ORDER BY cs.starts_at DESC LIMIT 200",
     "/api/tasks":
       "SELECT t.id,t.title,t.description,t.due_at,t.status,t.published_at,g.name AS grupo " +
-      "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id ORDER BY t.id DESC LIMIT 200",
+      "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id WHERE 1=1 ORDER BY t.id DESC LIMIT 200",
   };
-  const q = queries[url.pathname];
+  let q = queries[url.pathname];
   if (!q) return json({ ok: false, error: "404: ruta API no existe" }, 404);
-  const { results } = await env.DB.prepare(q).all();
+  // Filtros genéricos para todo el sitio/niveles: ?level=B1 &group=B1.1 &status=published
+  const binds = [];
+  const addFilter = (column, param) => {
+    const v = url.searchParams.get(param);
+    if (v) { q = q.replace(" ORDER BY", ` AND ${column}=? ORDER BY`); binds.push(v); }
+  };
+  if (url.pathname === "/api/students") { addFilter("s.level", "level"); addFilter("g.name", "group"); }
+  if (url.pathname === "/api/sessions") { addFilter("g.name", "group"); addFilter("cs.status", "status"); }
+  if (url.pathname === "/api/tasks") { addFilter("g.name", "group"); addFilter("t.status", "status"); }
+  const { results } = await env.DB.prepare(q).bind(...binds).all();
   return json({ ok: true, items: results });
 }
 
