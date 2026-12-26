@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /panel/
+Disallow: /perfil/
+Disallow: /mis-tareas/
+Disallow: /calendario/
+Disallow: /asistencia/
+Disallow: /comunidad/
+Disallow: /login/
+Disallow: /register/
+Disallow: /mfa/
+Disallow: /reset-password/
+Disallow: /forgot-password/
+Disallow: /docs/
+
+Sitemap: https://spanish-with-mo-site.mohamedkhale647.workers.dev/sitemap.xml
