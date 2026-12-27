@@ -67,3 +67,36 @@ function build(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 new MutationObserver(function(){build()}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* swm-footer-pro-20261227: pie profesional unico en paginas publicas */
+(function(){
+var p=location.pathname;
+var pub=(p==='/'||p.indexOf('/sesiones/')===0||p.indexOf('/preguntas/')===0||p.indexOf('/contacto/')===0||(p.indexOf('/es/')===0&&p.indexOf('/es/clase/')!==0));
+if(!pub)return;
+function ico(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
+var wa=ico('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 3 1.5c-.5 1.5-1.5 2.5-3 2.5C11 17 7 13 6.5 8c0-1.5 1-2.5 2.5-3L10.5 8z"/>');
+var fb=ico('<path d="M15 3h3v4h-3c-.6 0-1 .4-1 1v3h4l-.5 4H14v6h-4v-6H7v-4h3V8c0-2.8 2.2-5 5-5z"/>');
+var mail=ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>');
+function build(){
+ if(!document.body||document.querySelector('.swm-footer-pro'))return;
+ document.querySelectorAll('footer').forEach(function(f){f.remove()});
+ var f=document.createElement('footer');f.className='swm-footer-pro';
+ f.innerHTML='<div class="swm-foot-grid">'
+ +'<div class="swm-foot-brand"><a class="swm-foot-logo" href="/">Spanish with Mo</a>'
+ +'<p>Español para estudiantes egipcios y arabófonos. Habla desde la primera sesión, hasta B1.</p>'
+ +'<div class="swm-foot-social">'
+ +'<a href="https://wa.me/201093486391" target="_blank" rel="noopener" aria-label="WhatsApp de Spanish with Mo">'+wa+'</a>'
+ +'<a href="https://www.facebook.com/people/Spanish-with-Mo/61596556103969/" target="_blank" rel="noopener" aria-label="Facebook de Spanish with Mo">'+fb+'</a>'
+ +'<a href="mailto:mohamedkhale647@gmail.com" aria-label="Correo de Spanish with Mo">'+mail+'</a></div></div>'
+ +'<nav aria-label="Niveles"><h3>Niveles</h3><a href="/sesiones/a1/">A1 · Principiante</a><a href="/sesiones/a2/">A2 · Elemental</a><a href="/sesiones/b1/">B1 · Intermedio</a><a href="/sesiones/b1/b1-1/">Curso B1.1 · 8 sesiones</a></nav>'
+ +'<nav aria-label="Aprende"><h3>Aprende</h3><a href="/es/expresiones/">Expresiones</a><a href="/es/videos/">Vídeos</a><a href="/es/test-nivel.html">Test de nivel</a><a href="/preguntas/">Preguntas frecuentes</a></nav>'
+ +'<nav aria-label="Cuenta"><h3>Cuenta</h3><a href="/login/">Entrar</a><a href="/register/">Crear cuenta</a><a href="/contacto/">Contacto</a></nav>'
+ +'<div class="swm-foot-contact"><h3>Contáctanos</h3>'
+ +'<a href="https://wa.me/201093486391" target="_blank" rel="noopener">'+wa+'<span>WhatsApp<br><b>+20 109 348 6391</b></span></a>'
+ +'<a href="https://www.facebook.com/people/Spanish-with-Mo/61596556103969/" target="_blank" rel="noopener">'+fb+'<span>Facebook<br><b>Spanish with Mo</b></span></a>'
+ +'<a href="mailto:mohamedkhale647@gmail.com">'+mail+'<span>Correo<br><b>mohamedkhale647@gmail.com</b></span></a></div>'
+ +'</div><div class="swm-foot-bottom"><span>© 2026 Spanish with Mo</span><span>Niveles hasta B1 · Sesiones por Zoom</span></div>';
+ document.body.appendChild(f);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();

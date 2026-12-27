@@ -236,3 +236,26 @@ html[dir="rtl"] header .menu{margin-inline-start:auto;margin-left:0}
  .swm-lang-btn{width:100%;justify-content:center}
  .swm-lang-menu{inset-inline:0;min-width:0}
 }
+
+/* swm-footer-pro-20261227 */
+.swm-footer-pro{margin-top:64px;border-top:1px solid #D8E2EE;background:#fff;color:#243447;font-family:Archivo,system-ui,sans-serif}
+.swm-foot-grid{max-width:1440px;margin:0 auto;padding:44px 24px 32px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.5fr;gap:32px}
+.swm-foot-logo{font-size:22px;font-weight:800;color:#0B3D6E;text-decoration:none}
+.swm-foot-brand p{margin:12px 0 18px;line-height:1.6;color:#52657A;max-width:34ch}
+.swm-foot-social{display:flex;gap:10px}
+.swm-foot-social a{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #B9CBDE;border-radius:12px;color:#0B3D6E}
+.swm-foot-social svg,.swm-foot-contact svg{width:21px;height:21px;flex:0 0 21px}
+.swm-footer-pro h3{margin:0 0 14px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#0B3D6E}
+.swm-footer-pro nav a{display:flex;align-items:center;min-height:40px;color:#33475E;text-decoration:none;font-weight:600}
+.swm-footer-pro nav a:hover,.swm-foot-contact a:hover{color:#0B3D6E;text-decoration:underline}
+.swm-foot-contact a{display:flex;gap:12px;align-items:center;min-height:48px;color:#33475E;text-decoration:none}
+.swm-foot-contact b{color:#0B3D6E;overflow-wrap:anywhere}
+.swm-foot-bottom{max-width:1440px;margin:0 auto;padding:18px 24px;border-top:1px solid #E3EBF4;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#52657A;font-size:14px}
+html[data-swm-theme="dark"] .swm-footer-pro{background:#000;border-top-color:#2b2b2b;color:#fff}
+html[data-swm-theme="dark"] .swm-foot-logo,html[data-swm-theme="dark"] .swm-footer-pro h3,html[data-swm-theme="dark"] .swm-foot-contact b{color:#fff}
+html[data-swm-theme="dark"] .swm-foot-brand p,html[data-swm-theme="dark"] .swm-foot-bottom{color:#c9c9c9}
+html[data-swm-theme="dark"] .swm-footer-pro nav a,html[data-swm-theme="dark"] .swm-foot-contact a{color:#e8e8e8}
+html[data-swm-theme="dark"] .swm-foot-social a{border-color:#3a3a3a;color:#fff}
+html[data-swm-theme="dark"] .swm-foot-bottom{border-top-color:#2b2b2b}
+@media(max-width:900px){.swm-foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.swm-foot-grid{grid-template-columns:1fr;padding:36px 16px 24px;gap:26px}.swm-foot-bottom{padding:16px;flex-direction:column}}
