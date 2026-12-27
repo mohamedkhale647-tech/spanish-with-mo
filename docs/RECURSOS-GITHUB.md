@@ -13,7 +13,7 @@ contrastar contenido, sin copiarlo en bloque.
 
 | # | Recurso | Licencia | Para qué sirve aquí | Cómo se usa sin copiar el repo | Estado |
 |---|---------|----------|---------------------|--------------------------------|--------|
-| 1 | nextlevelbuilder/ui-ux-pro-max-skill | Ver repo | Reglas UI/UX: sin scroll horizontal, targets ≥44px, foco visible, contraste, grid consistente, un CTA principal | Se leen `AGENTS.md` y `src/ui-ux-pro-max` como referencia al diseñar; no se instala ni se sube | Aplicado ahora (referencia; ya usado en `app/tareas/`) |
+| 1 | nextlevelbuilder/ui-ux-pro-max-skill | MIT | Reglas UI/UX obligatorias en sitio y en cada sesión: contraste ≥4.5:1, foco visible, alt, targets ≥44×44px con ≥8px de separación, texto móvil ≥16px, línea 1.5–1.75, sin scroll horizontal/recorte en 390/768/escritorio, rejillas que envuelven, un CTA principal por bloque, iconos SVG, reduced-motion, noche negra legible | Referencia permanente dentro de la identidad blanco/marine/Base44 de Mohamed; checklist en `AGENTS.md` regla 18b y capa de sesiones en `assets/swm-theme.css`; no se instala ni se copia el repo | Aplicado ahora (sitio + sesiones B1.1 S1–S8, 2026-12-27) |
 | 2 | Lucide | ISC | Iconos lineales consistentes en menús y KPIs, sin emoji | Solo los SVG concretos que se necesiten, con su aviso de licencia; no la librería entera | Referencia / adopción por icono |
 | 3 | Playwright (microsoft/playwright) | Apache-2.0 | Clic real, móvil 390px, capturas y regresión visual antes de decir «hecho» | Se ejecuta en el entorno del agent/CI, no en el sitio; no se añade al deploy | Comprobación |
 | 4 | axe-core (dequelabs/axe-core) | MPL-2.0 | Accesibilidad y contraste día/noche | Auditoría externa sobre las páginas publicadas | Comprobación |

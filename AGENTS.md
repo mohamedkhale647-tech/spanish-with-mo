@@ -107,6 +107,24 @@ informe en vez de seguir ambas.
     **Noche negra con escritura blanca legible**; día por defecto. Logo
     original sin redibujar ni recortar. Marca solo «Spanish with Mo».
 
+18b. **UI/UX Pro Max en cada sesión (orden de Mohamed, 2026-12-27).** Antes de
+    construir, rehacer o dar por terminada cualquier sesión, aplica como
+    referencia obligatoria `nextlevelbuilder/ui-ux-pro-max-skill`
+    (https://github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT) dentro de
+    la identidad de Mohamed: blanco, azul marino y tipografía Base44
+    (Newsreader/Archivo), sin copiar un diseño ajeno ni instalar el repo.
+    Checklist mínimo por sesión y por sección, comparado con Sesión 6:
+    contraste ≥4.5:1 en texto normal; foco visible; alt en imágenes;
+    objetivos táctiles ≥44×44px con ≥8px entre ellos; cursor pointer y
+    feedback al pulsar; texto base legible (≥16px en móvil) y línea 1.5–1.75;
+    sin scroll horizontal ni recorte en 390px, 768px y escritorio; rejillas
+    que envuelven a una columna en móvil; un CTA principal claro por bloque;
+    iconos SVG, no emoji como icono; `prefers-reduced-motion`; noche negra
+    legible. Si una regla choca con un texto fijado por Mohamed, con
+    `SWM_KEY`/`off()` o con la identidad, gana Mohamed y el conflicto se
+    nombra en el informe. La evidencia se muestra en pantalla o con
+    `tools/check-site.mjs`, nunca solo con una lista.
+
 ## Verificación e informe
 
 19. Antes de decir «hecho»: comprueba en vivo la pantalla que abre Mohamed,
