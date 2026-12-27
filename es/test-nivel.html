@@ -2,10 +2,10 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Test de nivel · Spanish with Mo</title>
-<meta name="description" content="Test de nivel adaptativo de 15 puntos: gramática, vocabulario, lectura, escucha y conversación con grabación. Mo confirma tu nivel en la primera conversación.">
+<meta name="description" content="Test de nivel adaptativo de 21 tareas con temporizador: lectura, vocabulario, gramática, escucha, repetición y conversación grabada. Mo confirma tu nivel en la primera conversación.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-placement">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-placement-v2">
 <style>
 :root{--navy:#0E3A6E;--hover:#1A5FA0;--cream:#F8F6EF;--text:#33404F;--line:#E6DFD6;--card:#fff;--muted:#66788c}
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
@@ -50,7 +50,10 @@ input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;fo
 [data-swm-theme="dark"] .lvl{color:#fff}
 audio{width:100%;margin-top:14px}
 .rec{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.timer{font-size:28px;font-weight:800;color:var(--navy)}
+.timer{font-size:28px;font-weight:800;color:var(--navy);margin:4px 0}
+.skillrow{display:grid;grid-template-columns:130px 1fr 52px;gap:10px;align-items:center;margin:8px 0}
+.skillbar{margin:0}
+@media(max-width:480px){.skillrow{grid-template-columns:104px 1fr 46px}}
 [data-swm-theme="dark"] .timer{color:#fff}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
 [hidden]{display:none!important}
@@ -66,8 +69,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
 <a href="/login/">Entrar</a></nav></div></header>
 <main><div class="wrap">
 <h1>Test de nivel</h1>
-<p class="lead">15 puntos y listo: 14 preguntas cortas que se adaptan a ti y 1 grabación hablando. Gramática, vocabulario, lectura, escucha y conversación en unos 5 minutos.</p>
-<p class="note">Si aciertas, las preguntas suben de nivel. Si fallas, bajan solas. Al final Mo escucha tu grabación y confirma tu nivel en la primera conversación.</p>
+<p class="lead">21 tareas con temporizador en unos 12 a 20 minutos: lectura (5 frases en 10 segundos), vocabulario y gramática (5 y 5), escucha difícil (3), escucha y repite (2) y tu grabación hablando.</p>
+<p class="note">Ítems originales orientados por los descriptores CEFR/PCIC del Instituto Cervantes, DELE y RAE. Si aciertas, las tareas suben de nivel; si fallas, bajan solas. Al final ves tu nivel, tu fluidez y tus puntos débiles, y Mo confirma todo en la primera conversación.</p>
 <section class="card" id="intro">
 <h2>Antes de empezar</h2>
 <label for="name">Tu nombre</label>
@@ -93,14 +96,15 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
 <p class="msg" id="introMsg" role="status"></p>
 </section>
 <section class="card" id="quiz" hidden>
-<p class="prog" id="prog"></p><div class="bar"><i id="fill"></i></div>
+<p class="prog" id="prog"></p><p class="timer" id="taskTimer" role="timer"></p><div class="bar"><i id="fill"></i></div>
+<p class="q" id="stim" hidden></p>
 <p class="q" id="q"></p>
 <div class="opts" id="opts"></div>
 <button class="btn" id="next" type="button" disabled>Siguiente</button>
 <p class="note">Sin nota y sin rojo: solo medimos dónde empiezas.</p>
 </section>
 <section class="card" id="speak" hidden>
-<p class="prog">Conversación · Punto 15 de 15</p>
+<p class="prog">Conversación · Tarea 21 de 21</p>
 <div class="bar"><i style="width:93%"></i></div>
 <h2>Ahora habla tú</h2>
 <p class="q" id="prompt"></p>
@@ -117,7 +121,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
 <p class="prog">Resultado</p>
 <p>Tu nivel recomendado es</p>
 <p class="lvl" id="lvl"></p>
-<p id="why"></p><p id="skills"></p>
+<p id="why"></p><p id="fluency"></p><div id="skillBars"></div><p id="weak"></p><p id="skills"></p>
 <p class="msg" id="saveMsg"></p>
 <div class="chips">
 <a class="chip" id="wa" target="_blank" rel="noopener" href="https://wa.me/201093486391">Hablar con Mo por WhatsApp</a>
@@ -128,7 +132,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
 </section>
 </div></main>
 <footer><div class="wrap">© 2026 Spanish with Mo</div></footer>
-<script src="/assets/swm-placement.js?v=20261227-placement" defer></script>
-<script src="/assets/swm-theme.js?v=20261227-placement" defer></script>
+<script src="/assets/swm-placement.js?v=20261227-placement-v2" defer></script>
+<script src="/assets/swm-theme.js?v=20261227-placement-v2" defer></script>
 <script src="/assets/visitas.js" defer></script>
 </body></html>

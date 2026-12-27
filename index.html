@@ -208,7 +208,8 @@ html[data-swm-theme="dark"] .levels-menu a.on small{color:#000!important}
 </div></section>
 
 <section id="reserva"><p class="kicker">Quiero empezar</p><h2>Reserva tu plaza</h2>
-<p>Te escribimos para confirmar tu nivel y tu grupo. En esta página no se paga nada.</p>
+<p>Al inscribirte haces directamente el test de nivel: 21 tareas con temporizador y tu grabación hablando. Con tu resultado confirmamos tu nivel y tu grupo. En esta página no se paga nada.</p>
+<p style="margin:16px 0"><a class="btn" href="/es/test-nivel.html" style="min-height:52px;display:inline-flex;align-items:center">Inscribirme: hacer el test de nivel</a></p>
 <div class="card"><form id="reservaForm">
 <label>Nombre<input name="nombre" required autocomplete="name"></label>
 <label>WhatsApp<input name="whatsapp" placeholder="+20 ..." required autocomplete="tel" inputmode="tel"></label>
@@ -219,7 +220,7 @@ html[data-swm-theme="dark"] .levels-menu a.on small{color:#000!important}
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div id="reservaEval" role="status" style="display:none;padding:12px 14px;border:1px solid currentColor;border-radius:10px;font-weight:700"></div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
-<a class="btn ghost" id="reservaEvalBtn" href="/es/test-nivel.html?rapido=1&nivel=A1" style="min-height:48px;display:inline-flex;align-items:center">Evaluación rápida A1 · 5 minutos</a>
+<a class="btn ghost" id="reservaEvalBtn" href="/es/test-nivel.html?rapido=1&nivel=A1" style="min-height:48px;display:inline-flex;align-items:center">Test de nivel A1 · 12-20 minutos</a>
 <button class="btn" type="submit" style="min-height:48px">Enviar mi solicitud</button>
 <button class="btn ghost" type="button" id="reservaWa" style="min-height:48px">Enviar por WhatsApp</button>
 </div>
@@ -242,7 +243,7 @@ document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{if
 var msg=document.getElementById('reservaMsg'),evalBox=document.getElementById('reservaEval'),evalBtn=document.getElementById('reservaEvalBtn');
 function nivelElegido(){var t=document.querySelector('[data-name=programa] .on').textContent.trim();return t.indexOf('A1')===0?'A1':t.indexOf('A2')===0?'A2':'B1'}
 function guardaBorrador(){try{var f=new FormData(form);localStorage.setItem('swm_reserva_draft',JSON.stringify({nombre:f.get('nombre'),whatsapp:f.get('whatsapp'),correo:f.get('correo'),edad:f.get('edad'),programa:document.querySelector('[data-name=programa] .on').textContent.trim(),nivel:document.querySelector('[data-name=nivel] .on').textContent.trim()}))}catch(e){}}
-function pintaEval(){var n=nivelElegido();evalBtn.href='/es/test-nivel.html?rapido=1&nivel='+n;evalBtn.textContent='Evaluación rápida '+n+' · 5 minutos'}
+function pintaEval(){var n=nivelElegido();evalBtn.href='/es/test-nivel.html?rapido=1&nivel='+n;evalBtn.textContent='Test de nivel '+n+' · 12-20 minutos'}
 try{var draft=JSON.parse(localStorage.getItem('swm_reserva_draft')||'null');if(draft){['nombre','whatsapp','correo','edad'].forEach(function(k){if(draft[k])form.elements[k].value=draft[k]});document.querySelectorAll('.chips').forEach(function(g){var want=g.dataset.name==='programa'?draft.programa:draft.nivel;g.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.textContent.trim()===want)})})}}catch(e){}
 pintaEval();
 form.addEventListener('input',guardaBorrador);

@@ -748,7 +748,7 @@ async function transcribeCached(env, bytes) {
   return { transcript, cached: false, hash };
 }
 
-// ---- Test de nivel adaptativo (15 puntos: 14 preguntas + 1 grabación) ----
+// ---- Test de nivel adaptativo v2 (21 tareas: 20 puntuables + 1 grabación) ----
 // Público con anti-spam: registro con teléfono O Gmail, audio en D1 por
 // trozos (sin R2), transcripción y borrador IA para Mo. La recomendación
 // la confirma Mo en la primera conversación; la IA no promete 100%.
@@ -768,7 +768,7 @@ async function ensurePlacementSchema(env) {
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_placement_created " +
     "ON placement_tests(created_at)").run();
 }
-const PLACEMENT_SKILLS = ["Gramática","Vocabulario","Lectura","Escucha","Conversación"];
+const PLACEMENT_SKILLS = ["Lectura","Vocabulario","Gramática","Escucha","Conversación"];
 function placementResult(answers) {
   const bands = ["A1","A2","B1"], bySkill = {}, byBand = {};
   let score = 0;
@@ -787,7 +787,10 @@ function placementResult(answers) {
   const sub = level + "." + (pct < 0.4 ? "1" : pct < 0.8 ? "2" : "3");
   const detail = PLACEMENT_SKILLS.filter(k => bySkill[k])
     .map(k => k + ": " + bySkill[k][0] + "/" + bySkill[k][1]).join(" · ");
-  return { score, total: answers.length, level, sublevel: sub, detail, bySkill, byBand };
+  const weak = PLACEMENT_SKILLS.filter(k => bySkill[k] && bySkill[k][0] / bySkill[k][1] < 0.6);
+  const position = sub.endsWith(".1") ? "al principio del nivel"
+    : sub.endsWith(".2") ? "en la mitad del nivel" : "al final del nivel";
+  return { score, total: answers.length, level, sublevel: sub, detail, bySkill, byBand, weak, position };
 }
 
 async function activeStudent(env, payload) {
@@ -1214,7 +1217,7 @@ async function api(request, env, url) {
     const contact_type = email ? "gmail" : "phone";
     const chosen = ["A1","A2","B1","Conversación","No sé"].includes(b.chosen_level)
       ? b.chosen_level : "No sé";
-    const answers = Array.isArray(b.answers) ? b.answers.slice(0, 14).map(a => ({
+    const answers = Array.isArray(b.answers) ? b.answers.slice(0, 25).map(a => ({
       skill: PLACEMENT_SKILLS.includes(a && a.skill) ? a.skill : null,
       band: ["A1","A2","B1"].includes(a && a.band) ? a.band : null,
       correct: !!(a && a.correct),
@@ -1224,8 +1227,8 @@ async function api(request, env, url) {
       return json({ ok:false, error:"Escribe tu teléfono o tu Gmail (uno de los dos)" }, 400);
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return json({ ok:false, error:"Gmail no válido; o usa tu teléfono" }, 400);
-    if (answers.length !== 14)
-      return json({ ok:false, error:"Completa las 14 preguntas antes de enviar" }, 400);
+    if (answers.length < 18 || answers.length > 24)
+      return json({ ok:false, error:"Completa las 20 tareas antes de enviar" }, 400);
     const audio = validateAiAudio(b.audio_base64, b.audio_mime, b.audio_duration);
     if (audio.error) return json({ ok:false, error:audio.error }, 400);
     await ensurePlacementSchema(env);
@@ -1256,6 +1259,13 @@ async function api(request, env, url) {
     }
     if (!draft) draft = "Borrador IA no disponible: escucha la grabación y confirma el nivel " +
       res.sublevel + " en la primera conversación. Detalle: " + res.detail + ".";
+    const fluWords = transcript ? transcript.trim().split(/\s+/).filter(Boolean).length : 0;
+    const fluWpm = fluWords && audio.duration ? Math.round(fluWords / audio.duration * 60) : 0;
+    const fluency = fluWords ? { words: fluWords, wpm: fluWpm,
+      label: fluWpm < 50 ? "en construcción" : fluWpm < 90 ? "en desarrollo"
+        : fluWpm < 130 ? "fluida para tu nivel" : "muy fluida" } : null;
+    if (fluency) res.detail += " · Fluidez: " + fluency.label + " (" + fluWpm + " ppm)";
+    if (res.weak && res.weak.length) res.detail += " · A reforzar: " + res.weak.join(", ");
     let studentId = null;
     if (email) {
       try {
@@ -1302,6 +1312,7 @@ async function api(request, env, url) {
     try { await track(env, "placement", res.sublevel); } catch (e) {}
     return json({ ok:true, id:pid, level:res.level, sublevel:res.sublevel,
       score:res.score, total:res.total, detail:res.detail,
+      position:res.position, weak:res.weak, fluency,
       transcript: transcript || null,
       message:"Guardado en D1 ✓ Mo escucha tu grabación y confirma tu nivel en la primera conversación." }, 201);
   }
