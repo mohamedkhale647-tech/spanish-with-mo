@@ -8,13 +8,13 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
 <link rel="stylesheet" href="/assets/swm-pages.css?v=20261227-revision-total">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-auditoria-total">
-<script src="/assets/swm-theme.js?v=20261227-auditoria-total"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-login-centrado">
+<script src="/assets/swm-theme.js?v=20261227-login-centrado"></script>
 <meta name="robots" content="noindex,nofollow">
 <style>
   body{margin:0;background:#F8F6EF;color:#243447}
-  .login-wrap{min-height:100svh;display:grid;place-items:center;padding:24px 16px;box-sizing:border-box}
-  .login-card{width:min(100%,460px);background:#fff;border:1px solid #D8E2EE;border-radius:20px;padding:30px;box-sizing:border-box;box-shadow:0 18px 44px rgba(8,47,85,.10)}
+  .login-wrap{width:100%;min-height:100svh;display:grid;place-items:center;align-content:center;justify-content:center;padding:32px 16px 88px;box-sizing:border-box;margin:0 auto}
+  .login-card{width:min(100%,460px);margin-inline:auto;background:#fff;border:1px solid #D8E2EE;border-radius:20px;padding:30px;box-sizing:border-box;box-shadow:0 18px 44px rgba(8,47,85,.10)}
   .login-brand{display:flex;align-items:center;gap:12px;color:#0B3D6E;text-decoration:none;font-weight:800;margin-bottom:26px}
   .login-brand img{width:44px;height:44px;object-fit:contain}
   .login-card h1{margin:0 0 8px;color:#0B3D6E;font-size:34px;line-height:1.1}
@@ -25,11 +25,18 @@
   #go{border:0;background:#0B3D6E;color:#fff}
   #google{margin-top:12px;border:1px solid #B9CBDE;background:#fff;color:#0B3D6E}
   .login-card button:disabled{opacity:.6;cursor:wait}
-  #m{min-height:24px;margin:16px 0 0;color:#52657A;line-height:1.45}
+  #m{min-height:24px;margin:16px 0 0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;color:#52657A;line-height:1.45;text-align:center}
   #m.err{color:#B91C1C}#m.ok{color:#177245}
   .login-links{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px}
   .login-links a{color:#0B3D6E;font-weight:700}
-  @media(max-width:520px){.login-wrap{padding:14px}.login-card{padding:24px 20px}.login-card h1{font-size:30px}}
+  #swm-theme-btn.swm-theme-float{right:16px;left:auto;bottom:16px;max-width:calc(100vw - 32px);min-height:44px;padding:10px 16px}
+  html[data-swm-theme="dark"] body{background:#000;color:#fff}
+  html[data-swm-theme="dark"] .login-card{background:#111;border-color:#2b2b2b;color:#fff}
+  html[data-swm-theme="dark"] .login-card h1,html[data-swm-theme="dark"] .login-brand,html[data-swm-theme="dark"] .login-links a{color:#fff}
+  html[data-swm-theme="dark"] .login-card .sub,html[data-swm-theme="dark"] #m{color:#c9d4e2}
+  html[data-swm-theme="dark"] .login-card input{background:#000;color:#fff;border-color:#3a3a3a}
+  html[data-swm-theme="dark"] #google{background:#fff;color:#0B3D6E}
+  @media(max-width:520px){.login-wrap{padding:20px 14px 88px}.login-card{padding:24px 20px}.login-card h1{font-size:30px}.login-links{justify-content:center;text-align:center}}
 </style>
 </head>
 <body>
@@ -57,6 +64,7 @@
 (function(){
   var form=document.getElementById('login-form');
   var msg=document.getElementById('m');
+  document.getElementById('google').onclick=function(){msg.textContent='Cargando el acceso seguro… espera un momento.';msg.className='msg'};
   form.addEventListener('submit',function(e){
     if(!window.__swmLoginReady){
       e.preventDefault();

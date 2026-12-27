@@ -560,3 +560,7 @@ html[data-swm-theme="dark"] .swm-repaso-bar a{background:#fff;color:#0F2744!impo
 
 /* swm-auditoria-total-20261227: menu siempre, una seccion por pagina, sin mezcla */
 @media(max-width:900px){html body .shell.open .side,html body .shell.closed .side,html body .shell.collapsed .side{transform:none!important}}
+
+/* swm-login-centrado-20261227: mensaje de acceso sin caja vacia */
+html body form .msg,html body .auth .msg{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.swm-theme-float{max-width:calc(100vw - 32px);min-height:44px}
