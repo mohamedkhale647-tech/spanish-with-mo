@@ -169,10 +169,50 @@ function paymentFields(b, cur) {
 // ---- Salas de chat en vivo por grupo (Durable Objects) ----
 // El navegador no puede mandar Authorization en WebSocket: se pide una
 // entrada de un solo uso (90 s) con token Firebase y se canjea al conectar.
+const CHAT_IMAGE_MAX_BYTES = 256 * 1024;
+const CHAT_IMAGE_DAILY_LIMIT = 20;
+const CHAT_IMAGE_TOTAL_BYTES = 400 * 1024 * 1024;
+const CHAT_IMAGE_MIMES = ["image/jpeg", "image/png", "image/webp"];
 async function ensureChatSchema(env) {
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS chat_tickets(" +
     "hash TEXT PRIMARY KEY, group_id INTEGER, group_name TEXT," +
     "display_name TEXT, is_teacher INTEGER, expires_at INTEGER)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS chat_messages(" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, group_id INTEGER NOT NULL," +
+    "student_id INTEGER, author_name TEXT NOT NULL, author_email TEXT NOT NULL," +
+    "is_teacher INTEGER DEFAULT 0, body TEXT, image_mime TEXT," +
+    "image_size INTEGER, image_name TEXT," +
+    "created_at TEXT DEFAULT CURRENT_TIMESTAMP, deleted_at TEXT)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS chat_image_chunks(" +
+    "message_id INTEGER NOT NULL, chunk_index INTEGER NOT NULL," +
+    "data_base64 TEXT NOT NULL, PRIMARY KEY(message_id, chunk_index))").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_chat_messages_group_time " +
+    "ON chat_messages(group_id, id)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_chat_messages_author_time " +
+    "ON chat_messages(author_email, created_at)").run();
+}
+function decodeChatImage(value, mime) {
+  const clean = String(value || "").replace(/^data:[^;]+;base64,/, "").replace(/\s/g, "");
+  if (!clean || clean.length > Math.ceil(CHAT_IMAGE_MAX_BYTES * 4 / 3) + 8 ||
+      !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) return null;
+  let bytes;
+  try { bytes = Uint8Array.from(atob(clean), (c) => c.charCodeAt(0)); }
+  catch { return null; }
+  if (!bytes.length || bytes.length > CHAT_IMAGE_MAX_BYTES) return null;
+  const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  const png = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+  const webp = bytes.length > 12 && String.fromCharCode(...bytes.slice(0,4)) === "RIFF" &&
+    String.fromCharCode(...bytes.slice(8,12)) === "WEBP";
+  if ((mime === "image/jpeg" && !jpeg) || (mime === "image/png" && !png) ||
+      (mime === "image/webp" && !webp)) return null;
+  return { base64: clean, bytes };
+}
+function chatMessageView(r) {
+  return { id: r.id, group_id: r.group_id, name: r.author_name,
+    author_email: r.author_email, teacher: !!r.is_teacher,
+    text: r.body || "", image_mime: r.image_mime || null,
+    image_size: r.image_size || null, image_name: r.image_name || null,
+    created_at: r.created_at };
 }
 async function sha256hex(text) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -1581,6 +1621,113 @@ async function api(request, env, url) {
     return json({ ok: true, ticket, room: { id: room.id, name: room.name } });
   }
 
+  if (url.pathname.startsWith("/api/chat/messages")) {
+    await ensureChatSchema(env);
+    const acc = await chatAccess(env, payload);
+    const email = (payload.email || "").toLowerCase();
+    const imageMatch = url.pathname.match(/^\/api\/chat\/messages\/(\d+)\/image$/);
+    const idMatch = url.pathname.match(/^\/api\/chat\/messages\/(\d+)$/);
+    if (url.pathname === "/api/chat/messages" && request.method === "GET") {
+      const room = acc.rooms.find((g) => g.id === Number(url.searchParams.get("group_id")));
+      if (!room) return json({ ok: false, error: "403: solo entras a la sala de tu grupo" }, 403);
+      const before = Number(url.searchParams.get("before") || 0);
+      const rows = (await env.DB.prepare(
+        "SELECT * FROM chat_messages WHERE group_id=? AND deleted_at IS NULL" +
+        (before ? " AND id<?" : "") + " ORDER BY id DESC LIMIT 51")
+        .bind(...(before ? [room.id, before] : [room.id])).all()).results || [];
+      const page = rows.slice(0, 50).reverse();
+      return json({ ok: true, teacher: acc.teacher, room,
+        messages: page.map(chatMessageView), has_more: rows.length > 50,
+        limits: { image_max_kb: 256, images_per_day: CHAT_IMAGE_DAILY_LIMIT } });
+    }
+    if (url.pathname === "/api/chat/messages" && request.method === "POST") {
+      const b = await request.json().catch(() => ({}));
+      const room = acc.rooms.find((g) => g.id === Number(b.group_id));
+      if (!room) return json({ ok: false, error: "403: solo escribes en la sala de tu grupo" }, 403);
+      const text = String(b.text || "").trim().slice(0, 1000);
+      const mime = String(b.image_mime || "").toLowerCase();
+      let image = null;
+      if (b.image_data) {
+        if (!CHAT_IMAGE_MIMES.includes(mime))
+          return json({ ok: false, error: "400: la foto debe ser JPG, PNG o WebP" }, 400);
+        image = decodeChatImage(b.image_data, mime);
+        if (!image) return json({ ok: false,
+          error: "400: foto no válida o mayor de 256 KB después de comprimir" }, 400);
+        const today = await env.DB.prepare(
+          "SELECT COUNT(*) AS n, COALESCE(SUM(image_size),0) AS bytes FROM chat_messages " +
+          "WHERE author_email=? AND image_size IS NOT NULL AND deleted_at IS NULL " +
+          "AND date(created_at,'+2 hours')=date('now','+2 hours')").bind(email).first();
+        if (today && today.n >= CHAT_IMAGE_DAILY_LIMIT)
+          return json({ ok: false, error: "429: máximo 20 fotos al día por persona" }, 429);
+        const total = await env.DB.prepare(
+          "SELECT COALESCE(SUM(image_size),0) AS bytes FROM chat_messages " +
+          "WHERE image_size IS NOT NULL AND deleted_at IS NULL").first();
+        if (total && total.bytes + image.bytes.length > CHAT_IMAGE_TOTAL_BYTES)
+          return json({ ok: false, error: "507: almacenamiento de fotos del chat lleno; avisa a Mo" }, 507);
+      }
+      if (!text && !image)
+        return json({ ok: false, error: "Escribe un mensaje o adjunta una foto" }, 400);
+      const recent = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM chat_messages WHERE author_email=? " +
+        "AND created_at > datetime('now','-1 minute')").bind(email).first();
+      if (recent && recent.n >= 30)
+        return json({ ok: false, error: "429: vas muy rápido; espera un minuto" }, 429);
+      const r = await env.DB.prepare(
+        "INSERT INTO chat_messages(group_id,student_id,author_name,author_email," +
+        "is_teacher,body,image_mime,image_size,image_name) VALUES(?,?,?,?,?,?,?,?,?)")
+        .bind(room.id, acc.me ? acc.me.id : null, acc.name, email,
+          acc.teacher ? 1 : 0, text || null, image ? mime : null,
+          image ? image.bytes.length : null,
+          image ? String(b.image_name || "foto").slice(0, 120) : null).run();
+      const id = r.meta.last_row_id;
+      if (image) {
+        const chunkSize = 48000;
+        for (let i = 0, at = 0; at < image.base64.length; i++, at += chunkSize)
+          await env.DB.prepare(
+            "INSERT INTO chat_image_chunks(message_id,chunk_index,data_base64) VALUES(?,?,?)")
+            .bind(id, i, image.base64.slice(at, at + chunkSize)).run();
+      }
+      const row = await env.DB.prepare("SELECT * FROM chat_messages WHERE id=?")
+        .bind(id).first();
+      return json({ ok: true, message: chatMessageView(row),
+        saved: "Guardado en D1" }, 201);
+    }
+    if (imageMatch && request.method === "GET") {
+      const row = await env.DB.prepare(
+        "SELECT * FROM chat_messages WHERE id=? AND deleted_at IS NULL AND image_size IS NOT NULL")
+        .bind(Number(imageMatch[1])).first();
+      if (!row) return json({ ok: false, error: "404: la foto no existe" }, 404);
+      if (!acc.rooms.some((g) => g.id === row.group_id))
+        return json({ ok: false, error: "403: esta foto es solo para tu grupo" }, 403);
+      const chunks = (await env.DB.prepare(
+        "SELECT data_base64 FROM chat_image_chunks WHERE message_id=? ORDER BY chunk_index")
+        .bind(row.id).all()).results || [];
+      const image = decodeChatImage(chunks.map((c) => c.data_base64).join(""), row.image_mime);
+      if (!image) return json({ ok: false, error: "500: foto guardada no válida" }, 500);
+      return new Response(image.bytes, { headers: {
+        "content-type": row.image_mime,
+        "content-length": String(image.bytes.length),
+        "content-disposition": "inline; filename=chat-" + row.id,
+        "cache-control": "private, no-store",
+        "x-content-type-options": "nosniff" } });
+    }
+    if (idMatch && request.method === "DELETE") {
+      const row = await env.DB.prepare(
+        "SELECT * FROM chat_messages WHERE id=? AND deleted_at IS NULL")
+        .bind(Number(idMatch[1])).first();
+      if (!row) return json({ ok: false, error: "404: el mensaje no existe" }, 404);
+      if (!acc.teacher && row.author_email !== email)
+        return json({ ok: false, error: "403: solo Mo o el autor puede borrar este mensaje" }, 403);
+      await env.DB.prepare("DELETE FROM chat_image_chunks WHERE message_id=?")
+        .bind(row.id).run();
+      await env.DB.prepare(
+        "UPDATE chat_messages SET deleted_at=CURRENT_TIMESTAMP,body=NULL," +
+        "image_mime=NULL,image_size=NULL,image_name=NULL WHERE id=?")
+        .bind(row.id).run();
+      return json({ ok: true, deleted: row.id, group_id: row.group_id });
+    }
+    return json({ ok: false, error: "404: ruta de chat no existe" }, 404);
+  }
   if (url.pathname.startsWith("/api/my-notifications")) {
     // Campana del alumno: solo ve lo suyo, lo de su grupo y lo de todos.
     await ensureStudentNotifSchema(env);
@@ -3084,8 +3231,7 @@ export class GroupChatRoom {
       .slice(0, 80);
     this.state.acceptWebSocket(server);
     server.serializeAttachment({ name, teacher, times: [] });
-    const history = (await this.state.storage.get("history")) || [];
-    server.send(JSON.stringify({ type: "history", room, messages: history,
+    server.send(JSON.stringify({ type: "history", room, messages: [],
       users: this.presence() }));
     this.broadcast({ type: "presence", users: this.presence() });
     return new Response(null, { status: 101, webSocket: client });
@@ -3093,6 +3239,24 @@ export class GroupChatRoom {
   async webSocketMessage(ws, raw) {
     let data; try { data = JSON.parse(String(raw)); } catch { return; }
     if (data.type === "ping") { try { ws.send('{"type":"pong"}'); } catch {} return; }
+    const att0 = ws.deserializeAttachment() || {};
+    if (data.type === "typing") {
+      this.broadcast({ type: "typing", name: att0.name || "Estudiante" }); return;
+    }
+    if (data.type === "saved" && data.message && data.message.id) {
+      const m = data.message;
+      this.broadcast({ type: "saved", message: {
+        id: Number(m.id), group_id: Number(m.group_id) || null,
+        name: String(m.name || att0.name || "Estudiante").slice(0, 80),
+        author_email: String(m.author_email || "").slice(0, 160),
+        teacher: !!att0.teacher, text: String(m.text || "").slice(0, 1000),
+        image_mime: m.image_mime || null, image_size: m.image_size || null,
+        image_name: m.image_name || null, created_at: m.created_at || null } });
+      return;
+    }
+    if (data.type === "deleted" && data.id) {
+      this.broadcast({ type: "deleted", id: Number(data.id) }); return;
+    }
     if (data.type !== "msg") return;
     const text = String(data.text || "").trim();
     if (!text) return;

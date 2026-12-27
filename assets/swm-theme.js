@@ -17,7 +17,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 var KEY='swm_lang';
 var DICT={en:{},ar:{}};var dictLoaded=false,dictLoading=false;
-function loadDict(cb){if(dictLoaded)return cb&&cb();if(dictLoading)return;dictLoading=true;var sc=document.createElement('script');sc.src='/assets/swm-i18n.js?v=20261227-i18n-total';sc.onload=function(){if(window.SWM_I18N){DICT=window.SWM_I18N;REV=null}dictLoaded=true;cb&&cb()};sc.onerror=function(){dictLoading=false};document.head.appendChild(sc)}
+function loadDict(cb){if(dictLoaded)return cb&&cb();if(dictLoading)return;dictLoading=true;var sc=document.createElement('script');sc.src='/assets/swm-i18n.js?v=20261227-chat-whatsapp';sc.onload=function(){if(window.SWM_I18N){DICT=window.SWM_I18N;REV=null}dictLoaded=true;cb&&cb()};sc.onerror=function(){dictLoading=false};document.head.appendChild(sc)}
 var NAMES={es:'Español',en:'English',ar:'العربية'};
 function saved(){try{return localStorage.getItem(KEY)||'es'}catch(e){return 'es'}}
 var REV=null;

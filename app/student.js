@@ -341,54 +341,189 @@ async comunidad(u,p){
  const posts=r.items||[],comments=r.comments||[];
  const byPost={};comments.forEach(c=>{(byPost[c.post_id]=byPost[c.post_id]||[]).push(c)});
  $("body").innerHTML=`<section class="kpis">${kpi(posts.length,"Avances publicados")}${kpi(p.group||p.grupo||"—","Tu grupo")}${kpi("D1","Guardado en Cloudflare")}</section>
- <section class="card" style="margin-bottom:18px"><h2>Sala de chat de tu grupo · en vivo</h2>
- <p class="row" style="align-items:center"><label for="chatRoom" style="margin:0">Sala</label><select id="chatRoom" style="flex:1;min-width:180px"></select><span class="tag" id="chatState">Conectando…</span></p>
- <p id="chatPresence" style="color:#64748b;margin:8px 0"></p>
- <div id="chatMsgs" aria-live="polite" style="border:1px solid #CBD5E1;border-radius:12px;padding:12px;height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div>
- <p class="row" style="margin-top:10px"><input id="chatInput" maxlength="500" placeholder="Escribe en español…" aria-label="Tu mensaje" style="flex:1;min-width:160px"><button class="btn navy" id="chatSend">Enviar</button></p>
- <p id="chatErr" style="min-height:1.2em"></p></section>
+ <section class="wa" aria-label="Chat de tu grupo">
+  <header class="wa-head">
+   <div class="wa-avatar" id="chatAvatar" aria-hidden="true">M</div>
+   <div class="wa-title"><h2 id="chatTitle">Chat de tu grupo</h2>
+    <p id="chatPresence">Conectando…</p></div>
+   <label class="wa-room"><span>Sala</span><select id="chatRoom" aria-label="Sala"></select></label>
+   <span class="wa-state" id="chatState">Conectando…</span>
+  </header>
+  <div class="wa-msgs" id="chatMsgs" aria-live="polite"></div>
+  <div class="wa-preview" id="chatPreview" hidden>
+   <img id="chatPreviewImg" alt="Foto lista para enviar">
+   <div><b id="chatPreviewName"></b><small id="chatPreviewSize"></small></div>
+   <button type="button" class="wa-icon" id="chatPreviewX" aria-label="Quitar foto">×</button>
+  </div>
+  <form class="wa-composer" id="chatForm">
+   <label class="wa-icon wa-attach" for="chatFile" aria-label="Adjuntar foto" title="Adjuntar foto">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.8 1.8 0 0 1-2.6-2.6L15 8.3"/></svg>
+   </label>
+   <input id="chatFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+   <textarea id="chatInput" maxlength="1000" rows="1" placeholder="Escribe un mensaje o pega un enlace…" aria-label="Tu mensaje"></textarea>
+   <button class="wa-send" id="chatSend" type="submit" aria-label="Enviar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+   </button>
+  </form>
+  <p class="wa-note">Fotos JPG, PNG o WebP · se comprimen a 256 KB máximo · 20 al día. Todo queda guardado en D1.</p>
+  <p id="chatErr" class="wa-err" role="status"></p>
+ </section>
  <section class="card"><h2>Comparte tu avance</h2><textarea id="post" maxlength="1000" placeholder="Hoy aprendí a decir…"></textarea>
  <p><button class="btn navy" id="send">Publicar para la comunidad</button></p><p id="m"></p></section>
  <div class="grid" style="margin-top:18px">${posts.map(x=>`<section class="card"><span class="tag">${fmt(x.created_at)}</span><p><b>${esc(clean(x.author_name||"Estudiante"))}</b></p><p>${esc(clean(x.body))}</p>
  ${(byPost[x.id]||[]).map(c=>`<p style="border-top:1px solid #E3E7EC;padding-top:8px"><b>${esc(clean(c.author_name||"Estudiante"))}</b> · ${esc(clean(c.body))}</p>`).join("")}
  <p class="row"><input id="cm${x.id}" maxlength="500" placeholder="Comenta…" aria-label="Tu comentario" style="flex:1;min-width:160px"><button class="btn" data-comment="${x.id}">Comentar</button></p><p id="mm${x.id}"></p></section>`).join("")||'<div class="msg">Aún no hay avances publicados. ¡Sé el primero!</div>'}</div>`;
 
- // Sala en vivo por grupo (Durable Objects): entrada de un solo uso,
- // presencia, mensajes al instante y reconexión automática.
+ // Chat tipo WhatsApp: historial/fotos en D1, presencia y aviso en vivo
+ // por Durable Objects. Solo profesor o alumno activo de su grupo.
  (async()=>{const state=$("chatState"),box=$("chatMsgs"),sel=$("chatRoom"),
-  pres=$("chatPresence"),inp=$("chatInput"),err=$("chatErr");
+  pres=$("chatPresence"),inp=$("chatInput"),err=$("chatErr"),form=$("chatForm"),
+  file=$("chatFile"),preview=$("chatPreview"),previewImg=$("chatPreviewImg");
   const rr=await apiD1(u,"GET","/api/chat/rooms");
   if(!rr.ok||!(rr.rooms||[]).length){state.textContent="Sin sala";
    pres.textContent=(rr&&rr.message)||("No se pudo abrir tu sala: "+(rr.error||""));
-   inp.disabled=true;$("chatSend").disabled=true;return}
+   inp.disabled=true;$("chatSend").disabled=true;file.disabled=true;return}
   sel.innerHTML=rr.rooms.map(g=>`<option value="${g.id}">${esc(g.name)}${g.level?" · "+esc(g.level):""}</option>`).join("");
-  let ws=null,gen=0,wait=1000;
-  const line=m=>{const d=document.createElement("div");
-   const hora=new Date(m.ts).toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
-   d.innerHTML=`<b>${esc(m.name)}${m.teacher?" · Profesor":""}</b> <small style="color:#64748b">${hora}</small><br>${esc(m.text)}`;
-   box.appendChild(d);box.scrollTop=box.scrollHeight};
-  const connect=async()=>{const my=++gen;state.textContent="Conectando…";
+  const myEmail=String(u.email||"").toLowerCase();
+  let ws=null,gen=0,wait=1000,pendingImage=null,typingTimer=null,oldest=null,hasMore=false;
+  const seen=new Set();
+  const setRoomTitle=()=>{const g=rr.rooms.find(x=>x.id===Number(sel.value));
+   $("chatTitle").textContent=g?g.name:"Chat de tu grupo";
+   $("chatAvatar").textContent=(g&&g.name||"M").trim().charAt(0).toUpperCase()};
+  const linkify=text=>{
+   const parts=String(text||"").split(/(https?:\/\/[^\s<]+)/gi);
+   return parts.map(part=>{
+    if(!/^https?:\/\//i.test(part))return esc(part).replace(/\n/g,"<br>");
+    let host=part;try{host=new URL(part).hostname.replace(/^www\./,"")}catch(_){}
+    const yt=part.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    const thumb=yt?`<img class="wa-link-thumb" src="https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg" alt="" loading="lazy">`:"";
+    return `<a class="wa-link" href="${esc(part)}" target="_blank" rel="noopener noreferrer">${thumb}<span><b>${esc(host)}</b><small>${esc(part)}</small></span></a>`;
+   }).join("")};
+  const dayLabel=d=>{const now=new Date(),x=new Date(d);
+   const same=(a,b)=>a.toDateString()===b.toDateString();
+   if(same(x,now))return"Hoy";
+   const y=new Date(now);y.setDate(now.getDate()-1);
+   if(same(x,y))return"Ayer";
+   return x.toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",day:"numeric",month:"long",year:"numeric"})};
+  let lastDay="";
+  const addDay=m=>{const d=m.created_at?new Date(m.created_at.replace(" ","T")+"Z"):new Date();
+   const label=dayLabel(d);if(label===lastDay)return;lastDay=label;
+   const div=document.createElement("div");div.className="wa-day";div.textContent=label;box.appendChild(div)};
+  const loadImage=async(img,id)=>{
+   try{const t=await u.getIdToken();
+    const r=await fetch("/api/chat/messages/"+id+"/image",{headers:{Authorization:"Bearer "+t}});
+    if(!r.ok)throw new Error("foto");
+    img.src=URL.createObjectURL(await r.blob());
+   }catch(_){img.alt="No se pudo cargar la foto";img.classList.add("wa-img-broken")}};
+  const line=(m,prepend=false)=>{
+   if(!m||seen.has(m.id))return;seen.add(m.id);
+   if(!prepend)addDay(m);
+   const mine=String(m.author_email||"").toLowerCase()===myEmail;
+   const d=document.createElement("article");
+   d.className="wa-row "+(mine?"mine":"other");d.dataset.mid=m.id;
+   const when=m.created_at?new Date(m.created_at.replace(" ","T")+"Z"):new Date();
+   const hora=when.toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
+   const canDelete=rr.teacher||mine;
+   d.innerHTML=`<div class="wa-bubble">
+     ${mine?"":`<b class="wa-name">${esc(m.name||"Estudiante")}${m.teacher?" · Profesor":""}</b>`}
+     ${m.image_mime?`<img class="wa-photo" alt="${esc(m.image_name||"Foto del chat")}" loading="lazy">`:""}
+     ${m.text?`<div class="wa-text">${linkify(m.text)}</div>`:""}
+     <span class="wa-meta">${hora}${mine?" ✓✓":""}</span>
+     ${canDelete?`<button type="button" class="wa-delete" data-del="${m.id}" aria-label="Borrar mensaje" title="Borrar mensaje">Borrar</button>`:""}
+    </div>`;
+   if(prepend)box.prepend(d);else box.appendChild(d);
+   const img=d.querySelector(".wa-photo");if(img)loadImage(img,m.id);
+   const del=d.querySelector("[data-del]");
+   if(del)del.onclick=async()=>{if(!confirm("¿Borrar este mensaje para todo el grupo?"))return;
+    del.disabled=true;err.textContent="Borrando…";
+    const r=await apiD1(u,"DELETE","/api/chat/messages/"+m.id);
+    if(!r.ok){del.disabled=false;err.textContent="No se pudo borrar: "+r.error;return}
+    d.remove();seen.delete(m.id);err.textContent="Mensaje borrado ✓";
+    if(ws&&ws.readyState===1)ws.send(JSON.stringify({type:"deleted",id:m.id}))};
+   if(!prepend)box.scrollTop=box.scrollHeight;
+  };
+  const loadHistory=async(before)=>{
+   const q="/api/chat/messages?group_id="+encodeURIComponent(sel.value)+(before?"&before="+before:"");
+   const r=await apiD1(u,"GET",q);
+   if(!r.ok){err.textContent="No se pudo cargar el chat: "+r.error;return}
+   hasMore=!!r.has_more;
+   if(before){const oldH=box.scrollHeight;
+    [...(r.messages||[])].reverse().forEach(m=>line(m,true));
+    box.scrollTop=box.scrollHeight-oldH;
+   }else{box.innerHTML="";seen.clear();lastDay="";
+    if(hasMore){const b=document.createElement("button");b.type="button";
+     b.className="wa-older";b.textContent="Ver mensajes anteriores";
+     b.onclick=()=>{b.disabled=true;b.textContent="Cargando…";loadHistory(oldest)};
+     box.appendChild(b)}
+    (r.messages||[]).forEach(m=>line(m));
+    if(!(r.messages||[]).length)
+     box.innerHTML='<div class="wa-empty">Saluda a tu grupo en español. Puedes enviar texto, enlaces y fotos.</div>';
+    box.scrollTop=box.scrollHeight}
+   if((r.messages||[]).length)oldest=r.messages[0].id;
+  };
+  const connect=async()=>{const my=++gen;state.textContent="Conectando…";setRoomTitle();
+   await loadHistory();
    const t=await apiD1(u,"POST","/api/chat/ticket",{group_id:Number(sel.value)});
    if(my!==gen)return;
    if(!t.ok){state.textContent="Sin acceso";err.textContent=t.error;return}
    ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+
      "/api/chat/ws?ticket="+encodeURIComponent(t.ticket));
-   ws.onopen=()=>{if(my!==gen)return;wait=1000;state.textContent="En vivo ●";err.textContent=""};
+   ws.onopen=()=>{if(my!==gen)return;wait=1000;state.textContent="En línea ●";err.textContent=""};
    ws.onmessage=e=>{if(my!==gen)return;let d;try{d=JSON.parse(e.data)}catch(_){return}
-    if(d.type==="history"){box.innerHTML="";(d.messages||[]).forEach(line);
-     if(!(d.messages||[]).length)box.innerHTML="<p>Saluda a tu grupo en español.</p>";
-     pres.textContent="En la sala: "+((d.users||[]).join(", ")||"—")}
-    else if(d.type==="msg")line(d);
-    else if(d.type==="presence")pres.textContent="En la sala: "+((d.users||[]).join(", ")||"—");
+    if(d.type==="history"||d.type==="presence")
+     pres.textContent="En la sala: "+((d.users||[]).join(", ")||"—");
+    else if(d.type==="saved")line(d.message);
+    else if(d.type==="deleted"){const el=box.querySelector('[data-mid="'+d.id+'"]');
+     if(el)el.remove();seen.delete(d.id)}
+    else if(d.type==="typing"){pres.textContent=d.name+" está escribiendo…";
+     clearTimeout(typingTimer);typingTimer=setTimeout(()=>pres.textContent="En la sala",2500)}
     else if(d.type==="error")err.textContent=d.error};
    ws.onclose=()=>{if(my!==gen)return;state.textContent="Reconectando…";
     setTimeout(()=>{if(my===gen)connect()},wait);wait=Math.min(15000,wait*2)}};
   sel.onchange=()=>{gen++;if(ws)try{ws.close()}catch(_){}connect()};
-  const send=()=>{const text=inp.value.trim();if(!text)return;
-   if(!ws||ws.readyState!==1){err.textContent="Espera a que la sala conecte.";return}
-   ws.send(JSON.stringify({type:"msg",text}));inp.value="";err.textContent=""};
-  $("chatSend").onclick=send;
-  inp.onkeydown=e=>{if(e.key==="Enter")send()};
+  const compress=async f=>{
+   const bmp=await createImageBitmap(f);
+   let w=bmp.width,h=bmp.height;const max=1280;
+   if(Math.max(w,h)>max){const k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+   const c=document.createElement("canvas");c.width=w;c.height=h;
+   c.getContext("2d").drawImage(bmp,0,0,w,h);
+   for(const q of[.82,.72,.62,.5,.4]){
+    const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",q));
+    if(blob&&blob.size<=256*1024)return blob;
+   }
+   throw new Error("La foto sigue mayor de 256 KB; prueba otra más pequeña")};
+  const blobToData=blob=>new Promise((resolve,reject)=>{
+   const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)});
+  file.onchange=async()=>{const f=file.files&&file.files[0];if(!f)return;
+   err.textContent="Comprimiendo foto…";
+   try{if(!["image/jpeg","image/png","image/webp"].includes(f.type))
+     throw new Error("La foto debe ser JPG, PNG o WebP");
+    const blob=await compress(f);
+    pendingImage={data:await blobToData(blob),mime:"image/jpeg",name:f.name,size:blob.size};
+    previewImg.src=pendingImage.data;$("chatPreviewName").textContent=f.name;
+    $("chatPreviewSize").textContent=Math.max(1,Math.round(blob.size/1024))+" KB · lista para enviar";
+    preview.hidden=false;err.textContent="Foto lista ✓";inp.focus();
+   }catch(e){pendingImage=null;preview.hidden=true;err.textContent=e.message}
+   file.value=""};
+  $("chatPreviewX").onclick=()=>{pendingImage=null;preview.hidden=true;err.textContent="Foto quitada"};
+  inp.addEventListener("input",()=>{inp.style.height="auto";
+   inp.style.height=Math.min(120,inp.scrollHeight)+"px";
+   if(ws&&ws.readyState===1)ws.send(JSON.stringify({type:"typing"}))});
+  inp.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}};
+  form.onsubmit=async e=>{e.preventDefault();
+   const text=inp.value.trim();
+   if(!text&&!pendingImage){err.textContent="Escribe un mensaje o adjunta una foto.";return}
+   const btn=$("chatSend");btn.disabled=true;err.textContent="Enviando y guardando en D1…";
+   const body={group_id:Number(sel.value),text};
+   if(pendingImage){body.image_data=pendingImage.data;body.image_mime=pendingImage.mime;
+    body.image_name=pendingImage.name}
+   const r=await apiD1(u,"POST","/api/chat/messages",body);
+   btn.disabled=false;
+   if(!r.ok){err.textContent="No se pudo enviar: "+r.error;return}
+   inp.value="";inp.style.height="auto";pendingImage=null;preview.hidden=true;
+   line(r.message);err.textContent="Guardado en D1 ✓";
+   if(ws&&ws.readyState===1)ws.send(JSON.stringify({type:"saved",message:r.message}));
+  };
   connect()})();
  $("send").onclick=async()=>{const t=$("post").value.trim();if(!t){$("m").textContent="Escribe tu avance primero.";return}
   $("m").textContent="Publicando en D1…";const rr=await apiD1(u,"POST","/api/community/posts",{body:t});
