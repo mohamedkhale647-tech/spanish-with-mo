@@ -138,7 +138,7 @@ Cloudflare Workers y rutas intactos.
   fondo `#0F2744` solo en el paso visible. Cada sección es su propia
   página y el menú siempre visible.
 - Cuerpo en `.libro-shell{max-width:1200px;margin:0 auto;
-  padding:24px 24px 112px}`. «Qué hacemos aquí, en orden» en 6
+  padding:24px 24px 116px}`. «Qué hacemos aquí, en orden» en 6
   tarjetas `repeat(auto-fit,minmax(170px,1fr))`; badge
   «EMPIEZA AQUÍ» con `overflow:hidden`, nunca invade el título.
   Escritorio >=1024px dos columnas 65/35; móvil una columna con
@@ -147,3 +147,15 @@ Cloudflare Workers y rutas intactos.
   falla, `aria-disabled="true"` y mensaje visible, nunca fallo
   silencioso. `padding-bottom` suficiente y barra flotante compacta
   si tapa el destino al hacer scroll a `#s3`.
+
+
+CSS exacto de Mohamed (2026-12-27): `.libro-shell` 1200px,
+`padding:24px 24px 116px`, `overflow-x:hidden`; `.steps-strip`
+`repeat(7,minmax(0,1fr))` gap 10px y `[aria-current="step"]`
+`#0F2744`/`#FAF8F3`; `.order-grid` `repeat(6,minmax(0,1fr))`
+gap 12px; `.order-card` relative, min-width 0, blanco, borde
+`#E2E8F0`, radio 12px, padding 16px; `.order-badge` inline-flex
+gap 6px, fondo `#C99A2E`, texto `#0F2744`, 11px/700, padding
+2px 8px, radio 999px, margin-bottom 8px; móvil <=1024px steps y
+order en 2 columnas; `.floating-dock.is-hidden` opacity 0,
+pointer-events none, translateY(16px).

@@ -276,10 +276,37 @@ informe en vez de seguir ambas.
     Modo noche en `.swm-controles-topbar` con `aria-pressed` sin
     saltos; pasos 01-07 `role="tablist"`/`data-step="s1..s7"` con
     IntersectionObserver + hashchange y `aria-current="step"` solo en
-    el visible; `.libro-shell` 1200px `padding:24px 24px 112px`;
+    el visible; `.libro-shell` 1200px `padding:24px 24px 116px`;
     Qué hacemos `repeat(auto-fit,minmax(170px,1fr))` y badge
     EMPIEZA AQUÍ `overflow:hidden`; escritorio >=1024px 65/35, móvil
     una columna `overflow-x:hidden`; Repaso PDF valida blob/URL o
     `aria-disabled` con mensaje, y barra flotante compacta si tapa
     `#s3`. Paleta `#0F2744`/`#FAF8F3`/`#C99A2E`; Auth/Workers/rutas
     intactos.
+
+30. **Store único nivel/grupo (Mohamed, 2026-12-27).** Todo el sitio usa
+    `assets/swm-store.js` (`window.SWMStore`): `levelCode`, `groupId`,
+    `d1Online`, `authOk`, `version`, sincronizado con URL query/hash y
+    `popstate`. Pulsar una píldora A1.1–B2.3, un grupo o Todos actualiza
+    KPI `Sesiones hechas · <LEVEL>`, título de Control de contenido,
+    catálogo (0 si no hay sesiones publicadas en D1 para ese nivel; solo
+    B1.1 tiene 8) y rutas de apertura. Render idempotente: un solo
+    contenedor raíz por vista, reemplazo antes de montar y
+    `dataset.bound="1"` sin listeners duplicados. Escritura/exportación
+    sin `d1Online` o sin `groupId` se bloquea con mensaje visible.
+    Assets `swm-*.js/css` con `Cache-Control: no-cache` desde el Worker.
+    Paleta `#0F2744`/`#FAF8F3`/`#C99A2E`; Auth/Workers/rutas intactos.
+    No existen carpetas `product/` ni `scale/` en el repo: la escala
+    vive en este archivo y en `docs/`.
+
+
+CSS exacto de Mohamed (2026-12-27): `.libro-shell` 1200px,
+`padding:24px 24px 116px`, `overflow-x:hidden`; `.steps-strip`
+`repeat(7,minmax(0,1fr))` gap 10px y `[aria-current="step"]`
+`#0F2744`/`#FAF8F3`; `.order-grid` `repeat(6,minmax(0,1fr))`
+gap 12px; `.order-card` relative, min-width 0, blanco, borde
+`#E2E8F0`, radio 12px, padding 16px; `.order-badge` inline-flex
+gap 6px, fondo `#C99A2E`, texto `#0F2744`, 11px/700, padding
+2px 8px, radio 999px, margin-bottom 8px; móvil <=1024px steps y
+order en 2 columnas; `.floating-dock.is-hidden` opacity 0,
+pointer-events none, translateY(16px).

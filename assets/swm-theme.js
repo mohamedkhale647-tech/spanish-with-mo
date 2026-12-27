@@ -1,4 +1,8 @@
 (function(){var KEY='swm_theme';function saved(){try{return localStorage.getItem(KEY)}catch(e){return null}}function apply(t){document.documentElement.setAttribute('data-swm-theme',t);var b=document.getElementById('swm-theme-btn');if(b){b.textContent=t==='dark'?'☀ Modo día':'☾ Modo noche';b.setAttribute('aria-pressed',t==='dark'?'true':'false');b.title=t==='dark'?'Cambiar a modo día':'Cambiar a modo noche'}}var initial=saved()==='dark'?'dark':'light';apply(initial);function insert(){if(document.getElementById('swm-theme-btn')||!document.body)return;var b=document.createElement('button');b.id='swm-theme-btn';b.type='button';b.className='swm-theme-btn';b.onclick=function(){var next=document.documentElement.getAttribute('data-swm-theme')==='dark'?'light':'dark';try{localStorage.setItem(KEY,next)}catch(e){}apply(next)};var host=document.querySelector('header .wrap.nav,header .nav,.top,header,.header,nav,.side .foot,.sidebar .foot');if(host){host.appendChild(b)}else{b.classList.add('swm-theme-float');document.body.appendChild(b)}apply(document.documentElement.getAttribute('data-swm-theme')||initial)}var tries=0;function attempt(){if(document.getElementById('swm-theme-btn'))return;var host=document.body&&document.querySelector('header .wrap.nav,header .nav,.top,header,.header,nav,.side .foot,.sidebar .foot');if(host||tries>=40){insert();return}tries++;setTimeout(attempt,100)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attempt);else attempt()})();
+/* swm-store-unico-20261227: estado nivel/grupo único en todo el sitio */
+(function(){if(window.SWMStore||document.querySelector('script[src*="swm-store.js"]'))return;
+var sc=document.createElement('script');sc.src='/assets/swm-store.js?v=20261227-store-unico';
+document.head.appendChild(sc)})();
 /* Método completo: solo en sesiones B1.1 (la Sesión 6 modelo no se toca) */
 
 /* swm-review-20261226: accesibilidad y rendimiento en todo el sitio */
@@ -188,7 +192,7 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
   if(!document.body||document.querySelector('.swm-repaso-bar'))return;
   var title=(document.querySelector('h1')||{}).textContent||document.title||'Spanish with Mo';
   title=title.trim().replace(/\s+/g,' ');
-  var bar=document.createElement('div');bar.className='swm-repaso-bar';
+  var bar=document.createElement('div');bar.className='swm-repaso-bar floating-dock';
   bar.innerHTML='<button type="button" aria-disabled="true">⬇ Repaso: descargar actividades</button><a target="_blank" rel="noopener">Compartir con Mo por WhatsApp</a><span class="swm-repaso-estado" role="status" aria-live="polite"></span>';
   bar.querySelector('button').textContent='⬇ Repaso PDF: descargar actividades';
   function pdfBytes(){
@@ -238,9 +242,9 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
    }catch(e){btnPdf.setAttribute('aria-disabled','true');estadoPdf.textContent='No se pudo crear el Repaso PDF. Inténtalo otra vez.'}
   };
   function compactarBarra(){
-   var t=document.getElementById('s3');if(!t||location.hash!=='#s3'){bar.classList.remove('compacta');return}
+   var t=document.getElementById('s3');if(!t||location.hash!=='#s3'){bar.classList.remove('compacta','is-hidden');return}
    var r=t.getBoundingClientRect(),b=bar.getBoundingClientRect();
-   bar.classList.toggle('compacta',r.top<b.bottom&&r.bottom>b.top);
+   var tapa=r.top<b.bottom&&r.bottom>b.top;bar.classList.toggle('compacta',tapa);bar.classList.toggle('is-hidden',tapa);
   }
   addEventListener('scroll',compactarBarra,{passive:true});addEventListener('hashchange',compactarBarra);compactarBarra();
   bar.querySelector('a').href='https://wa.me/201093486391?text='+encodeURIComponent('Hola Mo, te comparto mi repaso de '+title);
@@ -273,7 +277,7 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
   document.body.classList.remove('indice-abierto');
   var main=document.querySelector('main');if(main)main.classList.add('libro-shell');
   var listaPasos=document.querySelector('.stepbar .wrap,.menu-pasos .pasos,.stepbar,.menu-pasos');
-  if(listaPasos)listaPasos.setAttribute('role','tablist');
+  if(listaPasos){listaPasos.setAttribute('role','tablist');listaPasos.classList.add('steps-strip')}
   var enlacesPasos=[].slice.call(document.querySelectorAll('.stepbar .step-link,.menu-pasos .paso')).slice(0,7);
   enlacesPasos.forEach(function(a,j){
    a.setAttribute('role','tab');a.dataset.step='s'+(j+1);a.id=a.id||('paso-s'+(j+1));
@@ -333,6 +337,10 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
     else window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};
    actions.appendChild(libro);}
   libro.classList.add('libro-cta-activo');libro.setAttribute('aria-pressed','true');
+  document.querySelectorAll('.orden ol,.flujo-clase').forEach(function(g){
+   g.classList.add('order-grid');
+   g.querySelectorAll(':scope > li').forEach(function(li){li.classList.add('order-card')});});
+  document.querySelectorAll('.empieza-aqui').forEach(function(b){b.classList.add('order-badge')});
   /* Lateral derecho: habla / preguntas / reto / cierre */
   document.querySelectorAll('.paso > .bloque').forEach(function(bl){
    var h=(bl.querySelector('h2,h3')||{}).textContent||'';

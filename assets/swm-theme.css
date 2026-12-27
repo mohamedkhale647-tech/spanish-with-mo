@@ -594,3 +594,19 @@ body.swm-libro-final :where(section[id^="s"],[role="tabpanel"]){scroll-margin-to
 }
 html[data-swm-theme="dark"] body.swm-libro-final [role="tab"][aria-current="step"]{background:#0F2744!important;color:#fff!important}
 html[data-swm-theme="dark"] .swm-repaso-bar .swm-repaso-estado{color:#fff}
+
+/* swm-sesion-viva-css-exacto-20261227: valores exactos de Mohamed */
+body.swm-libro-final .libro-shell{max-width:1200px;margin:0 auto;padding:24px 24px 116px;overflow-x:hidden}
+body.swm-libro-final .steps-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;overflow-x:visible}
+body.swm-libro-final .steps-strip [aria-current="step"]{background:#0F2744!important;color:#FAF8F3!important;border-color:#0F2744!important}
+body.swm-libro-final .steps-strip [aria-current="step"] :where(small,.min,.num){color:#FAF8F3!important}
+body.swm-libro-final .order-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}
+body.swm-libro-final .order-card{position:relative;min-width:0;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:16px}
+body.swm-libro-final .order-badge{display:inline-flex;gap:6px;background:#C99A2E;color:#0F2744;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:8px;overflow:hidden;max-width:100%;white-space:nowrap;text-overflow:ellipsis}
+.floating-dock{transition:opacity .2s ease,transform .2s ease}
+.floating-dock.is-hidden{opacity:0;pointer-events:none;transform:translateY(16px)}
+.swm-repaso-bar.floating-dock.is-hidden{transform:translateX(-50%) translateY(16px)}
+@media(max-width:1024px){
+ body.swm-libro-final .steps-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.swm-libro-final .order-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
