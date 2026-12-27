@@ -3835,9 +3835,19 @@ a.primary{background:#0F2744;color:#fff}.gold{color:#8A6A1F;font-weight:700}
 @media(prefers-color-scheme:dark){body{background:#000;color:#fff}.card{background:#111;border-color:#2b2b2b}p{color:#cbd5e1}a{color:#fff;border-color:#fff}a.primary{background:#fff;color:#000}}
 html[data-theme=dark] body{background:#000;color:#fff}</style></head>
 <body><main><section class="card"><p class="gold">Spanish with Mo</p>
-<h1>${title}</h1><p id="m">${body}</p><div class="row">
-<a class="primary" href="/login/?next=${next}">Entrar con mi correo</a>
-<a href="/panel/">Mi panel</a><a href="/sesiones/">Ver niveles</a></div></section></main>
+<h1 id="t">${title}</h1><p id="m">${body}</p><div class="row">
+<a class="primary" id="loginBtn" href="/login/?next=${next}">Entrar con mi correo</a>
+<a id="panelBtn" href="/panel/">Mi panel</a><a id="levelsBtn" href="/sesiones/">Ver niveles</a></div></section></main>
+<script>
+try{const L=localStorage.getItem("swm_lang")||"es";
+const T={en:["Sign in to open your session","Checking your account… If you already signed in, your session opens by itself. Otherwise sign in with your assigned email.","Sign in with my email","My panel","See levels"],
+ar:["ادخل عشان تفتح جلستك","بنراجع حسابك… لو داخل بالفعل جلستك هتفتح لوحدها. غير كده ادخل بالإيميل المعيّن ليك.","الدخول بالإيميل","لوحتي","شوف المستويات"]}[L];
+if(T){document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+document.getElementById("t").textContent=T[0];document.getElementById("m").textContent=T[1];
+document.getElementById("loginBtn").textContent=T[2];
+document.getElementById("panelBtn").textContent=T[3];
+document.getElementById("levelsBtn").textContent=T[4];}}catch(e){}
+</script>
 <script type="module">
 const m=document.getElementById("m");
 try{
