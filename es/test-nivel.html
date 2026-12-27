@@ -5,7 +5,7 @@
 <meta name="description" content="Test de nivel adaptativo de 21 tareas con temporizador: lectura, vocabulario, gramática, escucha, repetición y conversación grabada. Mo confirma tu nivel en la primera conversación.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-placement-db-v3">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-lectura-grabada">
 <style>
 :root{--navy:#0E3A6E;--hover:#1A5FA0;--cream:#F8F6EF;--text:#33404F;--line:#E6DFD6;--card:#fff;--muted:#66788c}
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
@@ -62,6 +62,45 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
 :focus-visible{outline:3px solid var(--hover);outline-offset:2px}
 @media(max-width:480px){.card{padding:18px}.btn{width:100%}.rec .btn{width:auto;flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* swm-test-nivel-lectura-20261227: sin recorte, logo encajado, aire */
+html,body{max-width:100%;overflow-x:clip}
+body>header,body>main,body>footer{max-width:100%}
+html body .wrap{width:min(860px,calc(100% - 36px));max-width:860px;margin-inline:auto;padding-inline:0}
+header .nav{flex-wrap:wrap;row-gap:10px}
+header .brand{flex:0 1 auto;min-width:0;white-space:normal}
+header .brand img{width:46px!important;height:46px!important;flex:0 0 46px;object-fit:contain!important;object-position:center;padding:0!important;background:#fff;border:1px solid var(--line);border-radius:13px;box-sizing:border-box}
+header .menu{flex-wrap:wrap;justify-content:flex-end;min-width:0}
+header #swm-theme-btn{min-height:44px;flex:0 0 auto}
+main{padding:clamp(28px,5vw,48px) 0 64px}
+h1{font-size:clamp(38px,6vw,54px);overflow-wrap:break-word}
+.lead,.note{max-width:720px}
+.card{padding:clamp(20px,4vw,32px);max-width:100%;min-width:0}
+.readbox{margin-top:20px;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--cream);display:grid;gap:14px}
+[data-swm-theme="dark"] .readbox{background:#000}
+.readbox p{margin:0}
+.readrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.readrow .btn{margin-top:0;flex:1 1 220px}
+.readstatus{font-weight:700;color:var(--navy)}
+[data-swm-theme="dark"] .readstatus{color:#fff}
+.readbox audio{width:100%}
+@media(max-width:768px){
+ html body .wrap{width:calc(100% - 32px)}
+ header .menu{order:3;width:100%;margin-inline-start:0;justify-content:flex-start}
+ header #swm-theme-btn{margin-inline-start:auto}
+}
+@media(max-width:480px){
+ html body .wrap{width:calc(100% - 28px)}
+ header .brand{font-size:18px}
+ header .brand img{width:42px!important;height:42px!important;flex-basis:42px}
+ header .menu{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%}
+ header .menu a{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center}
+ h1{font-size:clamp(34px,11vw,42px)}
+ .lead{font-size:17px}
+ .card{padding:20px 18px}
+ .readbox{padding:18px 16px}
+ .readrow .btn{flex:1 1 100%;width:100%}
+}
+
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -71,7 +110,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
 <a href="/login/">Entrar</a></nav></div></header>
 <main><div class="wrap">
 <h1>Test de nivel</h1>
-<p class="lead">21 tareas con temporizador en unos 12 a 20 minutos: lectura (5 frases en 10 segundos), vocabulario y gramática (5 y 5), escucha difícil (3), escucha y repite (2) y tu grabación hablando.</p>
+<p class="lead">21 tareas con temporizador en unos 12 a 20 minutos: lectura en voz alta grabada (5 frases), vocabulario y gramática (5 y 5), escucha difícil (3), escucha y repite (2) y tu grabación hablando.</p>
 <p class="note">Ítems originales orientados por los descriptores CEFR/PCIC del Instituto Cervantes, DELE y RAE. Si aciertas, las tareas suben de nivel; si fallas, bajan solas. Al final ves tu nivel, tu fluidez y tus puntos débiles, y Mo confirma todo en la primera conversación.</p>
 <section class="card" id="intro">
 <h2>Antes de empezar</h2>
@@ -134,8 +173,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
 </section>
 </div></main>
 <footer><div class="wrap">© 2026 Spanish with Mo</div></footer>
-<script src="/assets/swm-plugins.js?v=20261227-placement-db-v3" defer></script>
-<script src="/assets/swm-placement.js?v=20261227-placement-db-v3" defer></script>
-<script src="/assets/swm-theme.js?v=20261227-repaso-pdf" defer></script>
+<script src="/assets/swm-plugins.js?v=20261227-lectura-grabada" defer></script>
+<script src="/assets/swm-placement.js?v=20261227-lectura-grabada" defer></script>
+<script src="/assets/swm-theme.js?v=20261227-lectura-grabada" defer></script>
 <script src="/assets/visitas.js" defer></script>
 </body></html>

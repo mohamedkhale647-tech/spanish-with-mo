@@ -1,5 +1,5 @@
 /* Test de nivel v2 adaptativo: 21 tareas en unos 12-20 minutos.
-   Lectura 5 (lee en 10 s) · Vocabulario 5 · Gramática 5 ·
+   Lectura 5 (lee en voz alta y se graba, 10 s) · Vocabulario 5 · Gramática 5 ·
    Escucha 3 (comprensión difícil) · Escucha y repite 2 (10 s) ·
    Conversación 1 grabación. Ítems originales orientados por los
    descriptores CEFR/PCIC (Cervantes), DELE y RAE; sin copiar textos.
@@ -85,7 +85,7 @@ var state={contact:"phone",
  band:1,sec:0,inSec:0,idx:0,answers:[],used:{},sel:null,cur:null,
  streakUp:0,streakDown:0,wrong:0,blob:null,mime:"",duration:0,
  rec:null,engine:null,taskTimer:null,phase:"answer",
- repeatText:""};
+ repeatText:"",readings:[],curReading:null,readRec:null,readSR:null};
 function $(id){return document.getElementById(id)}
 function chips(id,fn){
  var box=$(id);if(!box)return;
@@ -144,9 +144,10 @@ function render(){
  $("stim").hidden=true;$("opts").textContent="";$("next").disabled=true;
  $("next").textContent=state.idx===SCORED-1?"Ir a mi grabación":"Siguiente";
  if(skill==="Lectura"){
-  state.phase="read";$("q").textContent="Lee esta frase en 10 segundos:";
+  state.phase="read";state.curReading=null;
+  $("q").textContent="Lee esta frase en voz alta y grábala:";
   $("stim").textContent=state.cur.stim;$("stim").hidden=false;
-  setTimer(plan[2],"Leyendo",function(){showQuestion(plan)});
+  showReading(plan);
  }else if(skill==="Escucha"||skill==="Repite"){
   state.phase="listen";
   $("q").textContent=skill==="Repite"
@@ -160,6 +161,103 @@ function render(){
   $("q").textContent=state.cur.q;showOptions(plan);
  }
  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showReading(plan){
+ var box=document.createElement("div");box.className="readbox";
+ var help=document.createElement("p");help.className="note";
+ help.textContent="Pulsa Grabar mi lectura, lee la frase en voz alta y para. "+
+  "Si terminas rápido, pulsa Ya leí y sigues sin esperar. Tu grabación "+
+  "llega a Mo con tu resultado.";
+ var status=document.createElement("p");status.className="readstatus";
+ status.setAttribute("role","status");
+ status.textContent="Sin grabar todavía.";
+ var row=document.createElement("div");row.className="readrow";
+ var recBtn=document.createElement("button");recBtn.type="button";
+ recBtn.className="btn";recBtn.textContent="Grabar mi lectura";
+ var doneBtn=document.createElement("button");doneBtn.type="button";
+ doneBtn.className="btn ghost";doneBtn.textContent="Ya leí · Siguiente";
+ doneBtn.disabled=true;
+ var skipBtn=document.createElement("button");skipBtn.type="button";
+ skipBtn.className="btn ghost";skipBtn.textContent="Saltar grabación";
+ var preview=document.createElement("audio");preview.controls=true;
+ preview.hidden=true;
+ row.appendChild(recBtn);row.appendChild(doneBtn);row.appendChild(skipBtn);
+ box.appendChild(help);box.appendChild(status);box.appendChild(preview);
+ box.appendChild(row);$("opts").appendChild(box);
+ function finishReading(){
+  stopTimer();
+  if(state.readSR){try{state.readSR.stop()}catch(e){}state.readSR=null}
+  showQuestion(plan);
+ }
+ doneBtn.onclick=finishReading;
+ skipBtn.onclick=function(){
+  state.curReading={task:state.idx+1,band:state.cur.band,
+   stimulus:state.cur.stim,skipped:true,transcript:"",match:null};
+  finishReading();
+ };
+ function startCountdown(){
+  setTimer(plan[2],"Leyendo",function(){
+   if(state.readRec&&state.readRec.recording()){
+    state.readRec.stop();
+    status.textContent="Tiempo terminado. Escucha tu lectura y pulsa Ya leí.";
+   }else if(state.curReading&&state.curReading.blob){
+    status.textContent="Lectura grabada. Escúchala o pulsa Ya leí.";
+   }else{
+    state.curReading={task:state.idx+1,band:state.cur.band,
+     stimulus:state.cur.stim,skipped:true,transcript:"",match:null};
+    showQuestion(plan);
+   }
+  });
+ }
+ startCountdown();
+ recBtn.onclick=function(){
+  if(state.readRec&&state.readRec.recording()){state.readRec.stop();return}
+  if(!P||!P.get("recorder").supported()){
+   status.textContent="Tu navegador no permite grabar aquí. Abre el test "+
+    "en Chrome o Safari actualizado, o pulsa Saltar grabación.";
+   return}
+  var transcript="";
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){try{
+   var sr=new SR();sr.lang="es-ES";sr.interimResults=true;sr.continuous=true;
+   sr.onresult=function(e){
+    transcript=[].map.call(e.results,function(r){return r[0].transcript}).join(" ");
+   };
+   sr.onerror=function(){};
+   sr.start();state.readSR=sr;
+  }catch(e){state.readSR=null}}
+  state.readRec=P.get("recorder").create({maxSeconds:15,
+   onStart:function(){
+    recBtn.textContent="Parar la grabación";doneBtn.disabled=true;
+    skipBtn.disabled=true;preview.hidden=true;
+    status.textContent="Grabando tu lectura… lee la frase en voz alta.";
+    startCountdown();
+   },
+   onTick:function(sec){
+    status.textContent="Grabando tu lectura… "+sec+" s. Lee la frase en voz alta.";
+   },
+   onStop:function(r){
+    if(state.readSR){try{state.readSR.stop()}catch(e){}state.readSR=null}
+    stopTimer();$("taskTimer").textContent="Lectura grabada";
+    var match=transcript&&P?P.get("recorder").wordMatch(state.cur.stim,transcript):null;
+    state.curReading={task:state.idx+1,band:state.cur.band,
+     stimulus:state.cur.stim,blob:r.blob,mime:r.mime,duration:r.duration,
+     transcript:transcript,match:match,skipped:false};
+    preview.src=URL.createObjectURL(r.blob);preview.hidden=false;
+    recBtn.textContent="Grabar otra vez";skipBtn.disabled=false;
+    doneBtn.disabled=false;
+    status.textContent=match===null
+     ?"Lectura grabada ("+r.duration+" s). Escúchala: si está bien, pulsa Ya leí."
+     :"Lectura grabada ("+r.duration+" s). Se entendió el "+
+      Math.round(match*100)+"% de las palabras. Escúchala y pulsa Ya leí.";
+   }});
+  state.readRec.start().catch(function(){
+   if(state.readSR){try{state.readSR.stop()}catch(e){}state.readSR=null}
+   status.textContent="No se abrió el micrófono. Permite el micrófono en "+
+    "tu navegador y pulsa Grabar mi lectura otra vez, o pulsa Saltar grabación.";
+  });
+ };
 }
 function showQuestion(plan,keepAudio){
  state.phase="answer";$("stim").hidden=true;
@@ -234,7 +332,15 @@ function advance(){
   question:state.cur.q||"",stimulus:state.cur.stim||"",
   selected:state.repeatText||(state.sel===null?"Sin respuesta":state.cur.opts[state.sel]),
   correct_answer:state.cur.skill==="Repite"?state.cur.stim:state.cur.opts[state.cur.ok],
-  repeat:state.repeatText||undefined});
+  repeat:state.repeatText||undefined,
+  reading_recorded:state.cur.skill==="Lectura"&&!!(state.curReading&&state.curReading.blob),
+  reading_skipped:state.cur.skill==="Lectura"&&!!(state.curReading&&state.curReading.skipped),
+  reading_duration:state.curReading?state.curReading.duration||0:0,
+  reading_transcript:state.curReading?state.curReading.transcript||"":"",
+  reading_match:state.curReading?state.curReading.match:null});
+ if(state.cur.skill==="Lectura"&&state.curReading&&state.curReading.blob)
+  state.readings.push(state.curReading);
+ state.curReading=null;
  if(P&&state.engine){state.band=state.engine.answer(correct)}
  else if(correct){state.streakUp++;state.streakDown=0;
   if(state.streakUp>=2&&state.band<2){state.band++;state.streakUp=0}}
@@ -317,18 +423,33 @@ function localResult(){
  return{level:"A1",sublevel:"A1.1",score:0,detail:"",bySkill:{},weak:[],
   position:"al principio del nivel"};
 }
-$("send").onclick=function(){
+function blobToDataUrl(blob){
+ return new Promise(function(resolve,reject){
+  var fr=new FileReader();
+  fr.onload=function(){resolve(String(fr.result))};
+  fr.onerror=reject;fr.readAsDataURL(blob);
+ });
+}
+$("send").onclick=async function(){
  if(!state.blob)return;
  $("send").disabled=true;
- $("speakMsg").textContent="Enviando tu resultado y tu grabación a Mo…";
- var reader=new FileReader();
- reader.onload=async function(){
+ $("speakMsg").textContent="Enviando tu resultado y tus grabaciones a Mo…";
+ try{
   var r=localResult();
+  var readings=[];
+  for(var i=0;i<state.readings.length;i++){
+   var rd=state.readings[i];
+   readings.push({task:rd.task,band:rd.band,stimulus:rd.stimulus,
+    audio_base64:await blobToDataUrl(rd.blob),
+    audio_mime:rd.mime||rd.blob.type,audio_duration:rd.duration,
+    transcript:rd.transcript||"",match:rd.match});
+  }
   var payload={full_name:$("name").value.trim(),chosen_level:state.chosen,
    answers:state.answers,speaking_prompt:$("prompt").textContent,
-   audio_base64:String(reader.result),
+   audio_base64:await blobToDataUrl(state.blob),
    audio_mime:state.mime||state.blob.type,
-   audio_duration:state.duration,website:$("website").value};
+   audio_duration:state.duration,readings:readings,
+   website:$("website").value};
   if(state.contact==="phone")payload.phone=normalizePhone($("phone").value);
   else payload.email=$("gmail").value.trim().toLowerCase();
   try{
@@ -342,8 +463,11 @@ $("send").onclick=function(){
     " Tu grabación sigue aquí; pulsa Enviar otra vez.";
    $("send").disabled=false;
   }
- };
- reader.readAsDataURL(state.blob);
+ }catch(e){
+  $("speakMsg").textContent="No se pudo preparar tu grabación: "+e.message+
+   " Pulsa Enviar otra vez.";
+  $("send").disabled=false;
+ }
 };
 function showResult(j,r){
  var sub=j.sublevel||r.sublevel,

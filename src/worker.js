@@ -767,6 +767,17 @@ async function ensurePlacementSchema(env) {
     "data_base64 TEXT NOT NULL, PRIMARY KEY(placement_id, chunk_index))").run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_placement_created " +
     "ON placement_tests(created_at)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS placement_readings(" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, placement_id INTEGER NOT NULL," +
+    "student_id INTEGER, task INTEGER, band TEXT, stimulus TEXT," +
+    "audio_mime TEXT, audio_size INTEGER, audio_duration INTEGER," +
+    "transcript TEXT, match_pct INTEGER," +
+    "created_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS placement_reading_chunks(" +
+    "reading_id INTEGER NOT NULL, chunk_index INTEGER NOT NULL," +
+    "data_base64 TEXT NOT NULL, PRIMARY KEY(reading_id, chunk_index))").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_placement_readings " +
+    "ON placement_readings(placement_id)").run();
 }
 const PLACEMENT_SKILLS = ["Lectura","Vocabulario","Gramática","Escucha","Conversación"];
 function placementName(v) {
@@ -1247,6 +1258,12 @@ async function api(request, env, url) {
       selected: String(a && a.selected || "Sin respuesta").slice(0, 500),
       correct_answer: String(a && a.correct_answer || "").slice(0, 500),
       repeat: String(a && a.repeat || "").slice(0, 500) || undefined,
+      reading_recorded: !!(a && a.reading_recorded),
+      reading_skipped: !!(a && a.reading_skipped),
+      reading_duration: Math.max(0, Math.min(30, Number(a && a.reading_duration) || 0)),
+      reading_transcript: String(a && a.reading_transcript || "").slice(0, 500),
+      reading_match: a && a.reading_match != null
+        ? Math.max(0, Math.min(1, Number(a.reading_match) || 0)) : null,
     })).filter(a => a.skill && a.band) : [];
     if (!full_name) return json({ ok:false, field:"name",
       error:"Error: escribe tu nombre real con letras (mínimo 3 letras)." }, 400);
@@ -1260,6 +1277,22 @@ async function api(request, env, url) {
       return json({ ok:false, error:"Completa las 20 tareas antes de enviar" }, 400);
     const audio = validateAiAudio(b.audio_base64, b.audio_mime, b.audio_duration);
     if (audio.error) return json({ ok:false, error:audio.error }, 400);
+    const readingsIn = Array.isArray(b.readings) ? b.readings.slice(0, 5) : [];
+    const readings = [];
+    for (const rd of readingsIn) {
+      const ra = validateAiAudio(rd && rd.audio_base64, rd && rd.audio_mime,
+        rd && rd.audio_duration);
+      if (ra.error) continue; // una lectura corrupta no bloquea el test
+      readings.push({
+        task: Math.max(1, Math.min(25, Number(rd.task) || readings.length + 1)),
+        band: ["A1","A2","B1"].includes(rd.band) ? rd.band : null,
+        stimulus: String(rd.stimulus || "").slice(0, 500),
+        transcript: String(rd.transcript || "").slice(0, 500),
+        match_pct: rd.match != null
+          ? Math.round(Math.max(0, Math.min(1, Number(rd.match) || 0)) * 100) : null,
+        audio: ra,
+      });
+    }
     await ensurePlacementSchema(env);
     const recent = await env.DB.prepare(
       "SELECT COUNT(*) AS n FROM placement_tests WHERE created_at>datetime('now','-1 day') " +
@@ -1338,18 +1371,34 @@ async function api(request, env, url) {
         "INSERT INTO placement_audio_chunks(placement_id,chunk_index,data_base64) VALUES(?,?,?)")
         .bind(pid, k, audio.base64.slice(i, i + CH)).run();
     }
+    for (const rd of readings) {
+      const rins = await env.DB.prepare(
+        "INSERT INTO placement_readings(placement_id,student_id,task,band," +
+        "stimulus,audio_mime,audio_size,audio_duration,transcript,match_pct) " +
+        "VALUES(?,?,?,?,?,?,?,?,?,?)")
+        .bind(pid, studentId, rd.task, rd.band, rd.stimulus, rd.audio.mime,
+          rd.audio.bytes.length, rd.audio.duration, rd.transcript || null,
+          rd.match_pct).run();
+      const rid = rins.meta && rins.meta.last_row_id;
+      for (let i = 0, k = 0; i < rd.audio.base64.length; i += CH, k++) {
+        await env.DB.prepare(
+          "INSERT INTO placement_reading_chunks(reading_id,chunk_index,data_base64) VALUES(?,?,?)")
+          .bind(rid, k, rd.audio.base64.slice(i, i + CH)).run();
+      }
+    }
     const wrongCount = answers.filter(a => !a.correct).length;
     await notifyTeacher(env, "test-nivel",
       (studentCreated ? "Nuevo alumno registrado: " : "Nuevo test de nivel: ") + full_name,
       res.sublevel + " · " + res.score + "/" + res.total + " puntos · " +
-      wrongCount + " errores · " + res.detail + " · contacto: " + (email || phone) +
+      wrongCount + " errores · " + readings.length + " lecturas grabadas · " + res.detail + " · contacto: " + (email || phone) +
       " · seguimiento en Gestión de alumnos → Tests de nivel", studentId);
     try { await track(env, "placement", res.sublevel); } catch (e) {}
     return json({ ok:true, id:pid, student_id:studentId, student_created:studentCreated, level:res.level, sublevel:res.sublevel,
       score:res.score, total:res.total, detail:res.detail,
       position:res.position, weak:res.weak, fluency,
       transcript: transcript || null,
-      message:"Guardado en D1 ✓ Mo escucha tu grabación y confirma tu nivel en la primera conversación." }, 201);
+      readings_saved: readings.length,
+      message:"Guardado en D1 ✓ Mo escucha tu grabación y tus lecturas y confirma tu nivel en la primera conversación." }, 201);
   }
 
   if (url.pathname === "/api/access-request" && request.method === "POST") {
@@ -2652,7 +2701,18 @@ async function api(request, env, url) {
         "answers,speaking_prompt,audio_mime,audio_size,audio_duration,transcript," +
         "ai_draft,student_id,status,created_at FROM placement_tests " +
         "ORDER BY id DESC LIMIT 50").all();
-      return json({ ok:true, items: results || [] });
+      const items = results || [];
+      if (items.length) {
+        const ids = items.map(x => x.id).join(",");
+        const { results: rds } = await env.DB.prepare(
+          "SELECT id,placement_id,task,band,stimulus,audio_duration," +
+          "transcript,match_pct FROM placement_readings " +
+          "WHERE placement_id IN (" + ids + ") ORDER BY task").all()
+          .catch(() => ({ results: [] }));
+        for (const x of items)
+          x.readings = (rds || []).filter(r => r.placement_id === x.id);
+      }
+      return json({ ok:true, items });
     }
     const placementAudio = path.match(/^\/api\/placement\/(\d+)\/audio$/);
     if (placementAudio && method === "GET") {
@@ -2666,6 +2726,24 @@ async function api(request, env, url) {
         "ORDER BY chunk_index").bind(id).all();
       const b64 = (results || []).map(r => r.data_base64).join("");
       if (!b64) return notFound("La grabación");
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new Response(bytes, { headers: {
+        "content-type": row.audio_mime || "audio/webm",
+        "cache-control": "no-store" } });
+    }
+    const readingAudio = path.match(/^\/api\/placement\/reading\/(\d+)\/audio$/);
+    if (readingAudio && method === "GET") {
+      await ensurePlacementSchema(env);
+      const rid = Number(readingAudio[1]);
+      const row = await env.DB.prepare(
+        "SELECT audio_mime FROM placement_readings WHERE id=?").bind(rid).first();
+      if (!row) return notFound("La lectura grabada");
+      const { results } = await env.DB.prepare(
+        "SELECT data_base64 FROM placement_reading_chunks WHERE reading_id=? " +
+        "ORDER BY chunk_index").bind(rid).all();
+      const b64 = (results || []).map(r => r.data_base64).join("");
+      if (!b64) return notFound("La lectura grabada");
       const bin = atob(b64);
       const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
       return new Response(bytes, { headers: {

@@ -14,17 +14,20 @@ if(box&&getApps().length){
   return j;
  }
  async function play(id,btn){
+  const label=btn.textContent;
   btn.disabled=true;btn.textContent="Cargando grabación…";
   try{
    const t=await auth.currentUser.getIdToken();
-   const r=await fetch("/api/placement/"+id+"/audio",
+   const path=btn.dataset.readingAudio
+    ?"/api/placement/reading/"+id+"/audio":"/api/placement/"+id+"/audio";
+   const r=await fetch(path,
     {headers:{Authorization:"Bearer "+t}});
    if(!r.ok)throw new Error("Error "+r.status);
    const url=URL.createObjectURL(await r.blob());
    const a=document.createElement("audio");
    a.controls=true;a.src=url;a.style.width="100%";a.style.marginTop="10px";
    btn.replaceWith(a);a.play().catch(()=>{});
-  }catch(e){btn.disabled=false;btn.textContent="Escuchar grabación";
+  }catch(e){btn.disabled=false;btn.textContent=label;
    box.querySelector(".placement-msg").textContent="No se pudo cargar: "+e.message}
  }
  async function load(){
@@ -49,6 +52,15 @@ if(box&&getApps().length){
        "<br>Respondió: "+esc(a.selected||"Sin respuesta")+
        "<br>Correcta: "+esc(a.correct_answer||"")+"</p>").join("")+"</details>":
       "<p>Sin errores en las tareas puntuables.</p>")+
+     ((x.readings&&x.readings.length)?
+      '<div style="margin-top:10px"><b>Lecturas grabadas ('+x.readings.length+')</b>'+
+      x.readings.map(rd=>'<p style="margin:8px 0">Tarea '+esc(rd.task||"")+
+       ' · '+esc(rd.band||"")+' · «'+esc(rd.stimulus||"")+'»'+
+       (rd.match_pct!=null?' · se entendió el '+esc(rd.match_pct)+'%':'')+
+       (rd.transcript?'<br>Se oyó: «'+esc(rd.transcript)+'»':'')+
+       '<br><button class="btn sm" type="button" data-reading-audio="'+rd.id+
+       '">Escuchar lectura ('+esc(rd.audio_duration||"?")+' s)</button></p>').join("")+
+      '</div>':'<p>Sin lecturas grabadas en este test.</p>')+
      '<div class="row"><button class="btn sm navy" type="button" data-placement-audio="'+
      x.id+'">Escuchar grabación ('+esc(x.audio_duration||"?")+' s)</button>'+
      (x.phone?'<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/'+
@@ -67,6 +79,8 @@ if(box&&getApps().length){
      :"<p>Todavía no hay tests de nivel. Comparte el enlace del test con tus alumnos.</p>");
    box.querySelectorAll("[data-placement-audio]").forEach(b=>{
     b.onclick=()=>play(b.dataset.placementAudio,b)});
+   box.querySelectorAll("[data-reading-audio]").forEach(b=>{
+    b.onclick=()=>play(b.dataset.readingAudio,b)});
   }catch(e){
    box.innerHTML="<b>Tests de nivel</b><p>No se pudieron cargar: "+esc(e.message)+"</p>";
   }
