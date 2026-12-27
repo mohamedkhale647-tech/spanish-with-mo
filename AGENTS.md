@@ -177,6 +177,19 @@ informe en vez de seguir ambas.
     old+new pegado. Noche negra legible, móvil 390 sin recorte, árabe tras
     botón, footer intacto.
 
+24. **Libro · Repaso Paso 4 (orden de Mohamed, 2026-12-27).** Estándar
+    permanente A1/A2/B1+ en `docs/ORGANIZACION-REFERENCIA-SESIONES.md`:
+    contenedor centrado `max-width:1200px;margin:0 auto;padding:0 24px`;
+    dos columnas 65/35 con `gap:24px` que colapsan a una en móvil —
+    izquierda expresiones (rejilla `repeat(3,1fr)`, `gap:16px`),
+    comprensión auditiva 16:9 con controles sin desbordar y
+    entrenamiento; derecha «Ahora habla tú» con «Ver respuesta
+    esperada» y foto pequeña más caja «Ver el reto de hoy en 07
+    Cierre»; sin panel de profesor/cronómetro/barras en modo libro;
+    `padding-bottom:80px` para Repaso PDF + WhatsApp; colores
+    `#0F2744`/`#FAF8F3`/`#C99A2E`; Firebase Auth, Workers y
+    redirecciones intactos. Capa viva `swm-libro-repaso-paso4-20261227`.
+
 ## Verificación e informe
 
 19. Antes de decir «hecho»: comprueba en vivo la pantalla que abre Mohamed,

@@ -559,3 +559,41 @@ html[data-swm-theme="dark"] body.paso-ancho .reloj-grande{color:#fff}
 html[data-swm-theme="dark"] mark{background:#17365d!important;color:#fff!important}
 html[data-swm-theme="dark"] .swm-repaso-bar{background:transparent;border:0}
 html[data-swm-theme="dark"] .swm-repaso-bar a{background:#fff;color:#0e3a6e!important}
+
+/* ===== swm-libro-repaso-paso4-20261227 =====
+   Paso 4 de Mohamed: vista Libro · Repaso de Sesión 6 y estándar
+   permanente A1/A2/B1+. Contenedor 1200px, dos columnas 65/35 que
+   colapsan a una en móvil, gap 24px, sin panel de profesor ni
+   cronómetro en modo libro, padding-bottom 80px para Repaso PDF +
+   WhatsApp. Colores de marca: #0F2744 · #FAF8F3 · #C99A2E. */
+body.paso-ancho{--azul:#0F2744;--crema:#FAF8F3;--oro:#C99A2E;background:#FAF8F3}
+body.paso-ancho .envoltura{max-width:1200px;margin:0 auto;padding:0 24px 80px;box-sizing:border-box}
+body.paso-ancho #panelTablero,body.paso-ancho .timer-clase,
+body.paso-ancho #progresoSesion,body.paso-ancho .barra-presentar{display:none!important}
+body.paso-ancho #s1{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);
+ gap:24px;align-items:start;padding-bottom:80px}
+body.paso-ancho #s1>*{min-width:0;margin-bottom:0}
+body.paso-ancho #s1>.etiqueta,body.paso-ancho #s1>h1,body.paso-ancho #s1>.meta,
+body.paso-ancho #s1>.instrucciones,body.paso-ancho #s1>#bloqueRetoApertura,
+body.paso-ancho #s1>.carta-cierre,body.paso-ancho #s1>#pvS1{grid-column:1/-1}
+body.paso-ancho #s1>#bloqueVocabulario{grid-column:1;grid-row:6}
+body.paso-ancho #s1>#bloquePrimeraEscucha{grid-column:1;grid-row:7}
+body.paso-ancho #s1>#bloquePizarra{grid-column:1;grid-row:8}
+body.paso-ancho #s1>#bloqueSegundaEscucha{grid-column:1;grid-row:9}
+body.paso-ancho #s1>#bloquePreguntas{grid-column:2;grid-row:6/span 2}
+body.paso-ancho #s1>section.carta:last-of-type{grid-column:2;grid-row:8/span 2}
+body.paso-ancho #s1 .carta{margin-bottom:0}
+body.paso-ancho #bloqueVocabulario .colocaciones.cinco{display:grid;
+ grid-template-columns:repeat(3,1fr);gap:16px}
+body.paso-ancho #bloqueVocabulario .colocaciones.cinco .colocacion{grid-column:auto;min-width:0}
+body.paso-ancho #bloquePrimeraEscucha .escena{aspect-ratio:16/9;max-width:100%;overflow:hidden}
+body.paso-ancho #bloquePrimeraEscucha .controles{display:flex;flex-wrap:wrap;gap:10px;max-width:100%}
+body.paso-ancho #bloquePreguntas .foto-pregunta{float:none;width:100%;max-width:220px;margin:0 0 12px}
+body.paso-ancho #bloquePreguntas .foto-pregunta img{width:100%;height:auto;object-fit:cover}
+body.paso-ancho .swm-repaso-bar{margin-bottom:0}
+@media(max-width:900px){
+ body.paso-ancho #s1{grid-template-columns:minmax(0,1fr)}
+ body.paso-ancho #s1>*{grid-column:1!important;grid-row:auto!important}
+ body.paso-ancho #bloqueVocabulario .colocaciones.cinco{grid-template-columns:minmax(0,1fr)}
+}
+html[data-swm-theme="dark"] body.paso-ancho{background:#000}

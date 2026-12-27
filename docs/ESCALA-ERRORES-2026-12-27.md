@@ -117,3 +117,12 @@ vieja correcta se borra: esta escala se suma a `AGENTS.md`, a
   profesor en pantalla del alumno; sin capas duplicadas.
 - [ ] `node tools/check-site.mjs` sin errores duros y salida real en el
   informe; versión nueva vista en vivo o decir «publicación retrasada».
+
+## Libro · Repaso Paso 4 (2026-12-27)
+Checklist permanente A1/A2/B1+: contenedor 1200px centrado con
+`padding:0 24px`; dos columnas 65/35 `gap:24px` → 1 columna en móvil;
+expresiones `repeat(3,1fr)` `gap:16px`; auditiva 16:9 sin desbordar;
+«Ahora habla tú» + reto 07 a la derecha; sin panel de profesor ni
+cronómetro en modo libro; `padding-bottom:80px`; colores
+`#0F2744`/`#FAF8F3`/`#C99A2E`. Detalle en
+`docs/ORGANIZACION-REFERENCIA-SESIONES.md`.

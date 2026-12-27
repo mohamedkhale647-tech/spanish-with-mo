@@ -42,3 +42,33 @@ Implementación viva: capa única `swm-organizacion-referencia-20261227` en
 - Antes de construir A1/A2/B1 se lee esta organización y la escala de
   errores `docs/ESCALA-ERRORES-2026-12-27.md`; después se comprueba punto
   por punto contra la captura y se dice qué coincide y qué no.
+
+## Libro · Repaso — Paso 4 (Mohamed, 2026-12-27, regla permanente)
+
+Estándar permanente para todas las clases y sesiones actuales y futuras
+de A1 a B1+ al generar o actualizar la vista «Libro · Repaso»:
+
+1. Contenedor principal centrado y espacioso:
+   `max-width: 1200px; margin: 0 auto; padding: 0 24px;`, aprovechando
+   todo el ancho, sin espacios vacíos laterales ni elementos apretados
+   en vertical.
+2. Dos columnas Grid/Flexbox responsivas (izquierda ~65%, derecha ~35%,
+   `gap: 24px`), colapsando a 1 columna en móvil:
+   - Izquierda: tarjeta 2 «Cinco expresiones para la escena» con sus
+     bloques de vocabulario en fila
+     (`display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;`);
+     tarjeta 3 Comprensión Auditiva enmarcada 16:9 estable con controles
+     integrados debajo sin desbordar; tarjeta 4 Entrenamiento
+     «Quiero que…» (en cada sesión, su entrenamiento equivalente).
+   - Derecha: tarjeta 5 «Ahora habla tú» (actividad oral, pregunta
+     interactiva, botón «Ver respuesta esperada» y pequeña foto de
+     contexto) y caja de acceso rápido «Ver el reto de hoy en 07 Cierre».
+3. Espaciado consistente `gap: 24px` / `margin-bottom: 24px`. En modo
+   libro se elimina/oculta el panel de profesor (Tu sesión, cronómetro
+   y barras de clase).
+4. `padding-bottom: 80px` para que los botones «Repaso PDF» y
+   «WhatsApp» nunca tapen texto ni tarjetas al hacer scroll.
+5. Colores de marca idénticos: `#0F2744`, `#FAF8F3`, `#C99A2E`.
+   Firebase Auth, Cloudflare Workers y redirecciones intactos.
+6. Implementación viva en Sesión 6: capa única
+   `swm-libro-repaso-paso4-20261227` en `assets/swm-theme.css`.
