@@ -1,16 +1,30 @@
-# Tareas: grabación, escritura, 40 días y feedback automático
+# Tareas de grabación: dónde vive el audio y borrado a 40 días
 
-- El estudiante graba (máx. 90 s, 32 kbps) o escribe en **Tareas → Enviar mi tarea**.
-- Audio: colección existente `voice_clips` (base64 en Firestore, límite actual 800.000
-  caracteres ≈ 600 KB; 90 s a 32 kbps ≈ 360 KB, cabe). No se usa Firebase Storage
-  (en planes nuevos puede exigir facturación) ni ningún servicio de pago.
-- Envío: colección existente `ent_Submission` con `file_uri`, `response`,
-  `auto_feedback`, `auto_score` y `expires_at` = envío + 40 días.
-- Borrado: al abrir la app se borran los envíos/clips vencidos (el estudiante los
-  suyos; el profesor todos los que las reglas le permitan). Para borrado garantizado
-  aunque nadie entre: Firebase Console → Firestore → TTL policy sobre `expires_at`
-  en `ent_Submission` y `voice_clips` (gratis).
-- Feedback automático: reglas en el navegador (duración, palabras, estructuras:
-  si+condicional, quiero/recomiendo que+subjuntivo, porque, orden, opinión,
-  ventajas, meta, antes/ahora, ya había). No es IA externa; Mo ve el mismo
-  feedback en los cuadrados Grupo → estudiante → envíos y corrige en clase.
+## Flujo
+1. Mo publica una tarea de grupo con Entrega = «Grabación de audio ·
+   1 minuto» en Gestión de Alumnos.
+2. El alumno activo abre Mis tareas, graba desde el móvil (máx. 60 s),
+   escucha la vista previa y envía.
+3. La entrega aparece en Mis tareas y Mi perfil del alumno, en su
+   Perfil completo y en Tareas, donde Mo la escucha, comenta y califica.
+
+## Almacenamiento sin R2 ni tarjeta
+- El audio comprimido (24 kbps, máx. 512 KB) se guarda en trozos base64
+  en la tabla privada de Cloudflare D1 `submission_audio_chunks`.
+- D1 `task_submissions` guarda los metadatos: alumno, tarea, sesión,
+  duración, tamaño, fecha de vencimiento, estado, nota y comentarios.
+- No hay enlace público: `GET /api/submissions/:id/audio` exige token
+  Firebase y solo responde al alumno dueño o al profesor.
+- Límites gratuitos: 5 grabaciones/día por alumno, 30 activas,
+  8 MB por alumno y 500 MB totales de audios activos. Al llegar al
+  límite, la página lo dice claro y no se pierde lo ya entregado.
+
+## Borrado a los 40 días
+- Cron diario del Worker (`17 3 * * *` UTC) más limpieza al abrir los
+  endpoints: se borran los trozos de audio vencidos aunque nadie entre.
+- Quedan en el perfil la entrega, la nota y los comentarios de Mo.
+- Si Mo o el alumno eliminan la entrega, el audio se borra al momento.
+
+## Etapa posterior
+R2 solo si el volumen de audios crece y Mo decide activarlo; hoy no
+hace falta ni se pide tarjeta.

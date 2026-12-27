@@ -463,6 +463,8 @@ $("taskGroup").onclick=()=>{
  const list=scoped();
  openModal("Enviar tarea grupal",`<p>Grupo: <b>${esc($("swm-active-group-name").textContent)}</b> · ${list.length} alumno(s)</p>
   <label>Título</label><input id="tgTitle" placeholder="Ej.: Graba 1 minuto">
+  <label>Entrega</label><select id="tgType"><option value="audio">Grabación de audio · 1 minuto</option><option value="escrita">Escrita</option></select>
+  <p class="em">Audio privado en D1: el alumno graba desde Mis tareas, aparece en su perfil y tú lo escuchas en Tareas. Se borra a los 40 días.</p>
   <label>Tipo</label><select id="tgCat"><option value="grammar">Grammar · gramática</option><option value="vocab">Vocab · vocabulario</option><option value="escucha">Escucha</option><option value="lectura">Lectura</option><option value="conversación">Conversación</option><option value="escritura">Escritura</option><option value="otro">Otro</option></select>
   <label>Sesión B1.1</label><select id="tgSession"><option value="">Sin sesión</option>${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Sesión ${n}</option>`).join("")}</select>
   <label>Descripción</label><textarea id="tgDesc" placeholder="Instrucciones para el grupo…"></textarea>
@@ -474,7 +476,7 @@ $("taskGroup").onclick=()=>{
   if(!title){status("⚠ Escribe el título de la tarea primero.");$("tgTitle").focus();return}
   status("Publicando tarea en D1…");
   const r=await apiD1("POST","/api/tasks",{group_id:Number(selGroup)||undefined,
-   title,description:$("tgDesc").value.trim(),due_at:$("tgDue").value||undefined,category:$("tgCat").value,session_num:$("tgSession").value?Number($("tgSession").value):undefined,task_type:$("tgCat").value,
+   title,description:$("tgDesc").value.trim(),due_at:$("tgDue").value||undefined,category:$("tgCat").value,session_num:$("tgSession").value?Number($("tgSession").value):undefined,task_type:$("tgType").value,
    status:"published"});
   if(!r.ok){status("No se pudo publicar la tarea: "+r.error);return}
   closeModal();toast("✓ Tarea «"+title+"» publicada en D1.");load()}};
@@ -552,7 +554,7 @@ async function openProfile(s){
   <h3>Feedback enviado y borradores</h3>
   ${list(r.feedback,f=>`<div class="row"><span><b>${esc(f.status)}</b> · ${esc(f.channel)} · ${esc(String(f.created_at||"").slice(0,16))}<br>${esc(f.body)}</span></div>`,"Sin feedback todavía.")}
   <h3>Entregas</h3>
-  ${list(r.submissions,x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b>${x.category?" · "+esc(x.category):""}${x.session_num?" · Sesión "+x.session_num:""} · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br>${esc(String(x.answer_text||"").slice(0,220))}</span><button class="btn sm" type="button" data-ai-sub="${x.id}">Borrador AI</button></div>`,"Sin entregas en D1.")}
+  ${list(r.submissions,x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b>${x.category?" · "+esc(x.category):""}${x.session_num?" · Sesión "+x.session_num:""} · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br>${esc(String(x.answer_text||"").slice(0,220))}${Number(x.audio_available)?`<br><button class="btn sm navy" type="button" data-play-sub="${x.id}">Escuchar grabación (${esc(x.audio_duration||"")} s)</button> <span data-play-slot="${x.id}"></span> · se borra el ${esc(String(x.audio_expires_at||"").slice(0,10))}`:x.type==="audio"?"<br>Audio borrado a los 40 días":""}</span><button class="btn sm" type="button" data-ai-sub="${x.id}">Borrador AI</button></div>`,"Sin entregas en D1.")}
   <h3>Tareas del grupo (Grammar / Vocab)</h3>
   ${list(r.group_tasks,t=>`<div class="row"><span><b>${esc(t.title)}</b> · ${esc(t.category||"sin tipo")}${t.session_num?" · Sesión "+t.session_num:""} · ${esc(t.status||"")}</span></div>`,"Sin tareas del grupo.")}
   <h3>Actividad reciente en sesiones</h3>
@@ -584,6 +586,18 @@ async function openProfile(s){
  $("pfDraft").onclick=()=>draft({text:$("pfText").value.trim(),submission_id:subId||undefined});
  document.querySelectorAll("[data-ai-sub]").forEach(b=>b.onclick=()=>{
   subId=Number(b.dataset.aiSub);draft({submission_id:subId});});
+ document.querySelectorAll("[data-play-sub]").forEach(b=>b.onclick=async()=>{
+  const slot=document.querySelector(`[data-play-slot="${b.dataset.playSub}"]`);
+  b.disabled=true;b.textContent="Cargando audio…";
+  try{const t=await auth.currentUser.getIdToken();
+   const r=await fetch("/api/submissions/"+b.dataset.playSub+"/audio",
+    {headers:{Authorization:"Bearer "+t}});
+   if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||("Error "+r.status))}
+   const a=document.createElement("audio");a.controls=true;a.style.width="100%";
+   a.src=URL.createObjectURL(await r.blob());slot.innerHTML="";slot.appendChild(a);
+   b.textContent="Escuchar grabación";a.play().catch(()=>{});
+  }catch(e){b.textContent="Audio no disponible";slot.textContent=e.message}
+  b.disabled=false;});
  document.querySelectorAll("[data-resolve]").forEach(b=>b.onclick=async()=>{
   const x=await apiD1("PATCH","/api/mistakes/"+b.dataset.resolve,{status:"resolved"});
   if(!x.ok){status("No se pudo: "+x.error);return}toast("✓ Error marcado resuelto.");openProfile(s);});

@@ -86,9 +86,51 @@ async function actividadHTML(u){
  ${err?`<h2 style="margin-top:18px">Para repasar</h2>${err}`:""}
  ${resp?"":"<p>Entra a una sesión y responde: tu actividad aparece aquí al momento.</p>"}</section>`;
 }
+
+// Grabaciones de tareas: audio privado en D1 (sin R2). Solo se escucha
+// con token: el alumno dueño o Mo. Se borra a los 40 días.
+async function playPrivateAudio(u,id,btn,slot){
+ btn.disabled=true;btn.textContent="Cargando audio…";
+ try{const t=await u.getIdToken();
+  const r=await fetch("/api/submissions/"+id+"/audio",{headers:{Authorization:"Bearer "+t}});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||("Error "+r.status))}
+  const blob=await r.blob();const a=document.createElement("audio");
+  a.controls=true;a.style.width="100%";a.src=URL.createObjectURL(blob);
+  slot.innerHTML="";slot.appendChild(a);btn.textContent="Escuchar mi grabación";
+  a.play().catch(()=>{});
+ }catch(e){btn.textContent="Audio no disponible";slot.textContent=e.message}
+ btn.disabled=false;
+}
+function blobToBase64(blob){return blob.arrayBuffer().then(buf=>{
+ const bytes=new Uint8Array(buf);let bin="";
+ for(let i=0;i<bytes.length;i+=32768)
+  bin+=String.fromCharCode(...bytes.subarray(i,i+32768));
+ return btoa(bin)})}
+const isAudioTask=t=>["audio","oral","grabación","grabacion"].includes(String(t.task_type||"").toLowerCase())||String(t.category||"").toLowerCase()==="conversación";
+function d1SubmissionsHTML(subs){
+ if(!subs.length)return "<p>Aún no hay entregas en D1.</p>";
+ return `<div style="display:grid;gap:12px">${subs.map(x=>`<div style="border:1px solid #E3E7EC;border-radius:12px;padding:12px">
+ <p style="margin:0"><b>${esc(x.tarea||x.task_title||"Tarea")}</b>${x.session_num?" · Sesión "+esc(x.session_num):x.session?" · Sesión "+esc(x.session):""} · ${fmt(x.submitted_at)} · ${x.status==="reviewed"?"Corregida ✓":"Esperando revisión"}${x.score!=null?" · Nota "+esc(x.score)+" / 10":""}</p>
+ ${x.answer_text?`<p>${esc(x.answer_text)}</p>`:""}
+ ${x.feedback?`<p><b>Comentarios de Mo:</b> ${esc(x.feedback)}</p>`:""}
+ ${Number(x.audio_available)?`<p class="row"><button class="btn navy" type="button" data-play-audio="${x.id}">Escuchar mi grabación</button><span>${esc(x.audio_duration||"")} s · se borra el ${fmt(x.audio_expires_at)} (40 días)</span></p><div data-audio-slot="${x.id}"></div>`
+  :x.type==="audio"?`<p>Audio borrado a los 40 días; quedan tu nota y los comentarios.</p>`:""}
+ <p><button class="btn" type="button" data-del-sub="${x.id}">Eliminar entrega</button></p>
+ </div>`).join("")}</div>`;
+}
+function bindD1Submissions(u){
+ document.querySelectorAll("[data-play-audio]").forEach(b=>b.onclick=()=>
+  playPrivateAudio(u,b.dataset.playAudio,b,document.querySelector(`[data-audio-slot="${b.dataset.playAudio}"]`)));
+ document.querySelectorAll("[data-del-sub]").forEach(b=>b.onclick=async()=>{
+  if(!confirm("¿Eliminar esta entrega y su grabación?"))return;
+  b.disabled=true;const r=await apiD1(u,"DELETE","/api/my-submissions/"+b.dataset.delSub);
+  if(r.ok)location.reload();else{b.disabled=false;alert(r.error)}});
+}
 const PAGES={
 async perfil(u,p){
  const subs=(await all("ent_Submission")).filter(x=>mine(x,u));
+ const d1=await apiD1(u,"GET","/api/my-tasks");
+ const d1Subs=d1.ok?(d1.submissions||[]):[];
  const scores=subs.map(x=>Number(x.score)).filter(x=>!isNaN(x));
  const avg=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):"—";
  const prefs=p.prefs||{};
@@ -103,7 +145,12 @@ async perfil(u,p){
  <label>Idioma de apoyo</label><select id="pLang"><option value="ar">العربية (بالعربي)</option><option value="es">Español</option><option value="en">English</option></select>
  <label>Avisos de clase y tareas</label><select id="pNotif"><option value="si">Sí, avísame</option><option value="no">No</option></select>
  <label>Meta personal</label><textarea id="pGoal" placeholder="Quiero hablar de…">${esc(clean(prefs.goal||""))}</textarea>
- <p><button class="btn gold" id="saveP">Guardar preferencias</button></p><p id="mp"></p></section></div>`;
+ <p><button class="btn gold" id="saveP">Guardar preferencias</button></p><p id="mp"></p></section></div>
+ <section class="card" style="margin-top:18px"><h2>Mis grabaciones y entregas</h2>
+ <p style="color:#64748b">Tu audio es privado: solo tú y Mo. Se guarda 40 días; después quedan tu nota y los comentarios.</p>
+ ${d1.ok?d1SubmissionsHTML(d1Subs):`<p>${esc(d1.error||"Tus entregas aparecen cuando Mo activa tu grupo.")}</p>`}
+ <p class="row"><a class="btn navy" href="/mis-tareas/">Ir a Mis tareas</a></p></section>`;
+ bindD1Submissions(u);
  $("pLang").value=prefs.lang||"ar";$("pNotif").value=prefs.notif||"si";
  const save=async(data,el)=>{try{
    if(p.id)await updateDoc(doc(db,p._col,p.id),data);
@@ -115,15 +162,78 @@ async perfil(u,p){
 async "mis-tareas"(u,p){
  const subs=(await all("ent_Submission")).filter(x=>mine(x,u));
  const done=new Set(subs.map(x=>`${x.session||x.sesion||""}-${x.tarea||x.task||""}`));
- const tasks=SESSIONS.flatMap(s=>[1,2].map(t=>({s,t,title:t===1?"Vocabulario en voz alta":"Gramática en voz alta",done:done.has(`${s.n}-${t}`)})));
- const pend=tasks.filter(t=>!t.done);
- $("body").innerHTML=`<section class="kpis">${kpi(pend.length,"Tareas pendientes")}${kpi(tasks.length-pend.length,"Entregadas")}${kpi(Math.round((tasks.length-pend.length)/tasks.length*100)+"%","Progreso",(tasks.length-pend.length)/tasks.length*100)}</section>
- <div class="grid">${pend.map((t,i)=>`<section class="card"><span class="tag">Sesión 0${t.s.n} · Tarea ${t.t}</span><h2 style="margin:10px 0">${esc(t.title)}</h2>
- <p style="color:#64748b">${esc(t.s.t)} — escribe tu respuesta y envíala para revisión, o grábala en la app.</p>
+ const legacy=SESSIONS.flatMap(s=>[1,2].map(t=>({s,t,title:t===1?"Vocabulario en voz alta":"Gramática en voz alta",done:done.has(`${s.n}-${t}`)})));
+ const pendLegacy=legacy.filter(t=>!t.done);
+ const d1=await apiD1(u,"GET","/api/my-tasks");
+ const d1Tasks=d1.ok?(d1.tasks||[]):[],d1Subs=d1.ok?(d1.submissions||[]):[];
+ const subByTask={};d1Subs.forEach(x=>{if(x.task_id&&!subByTask[x.task_id])subByTask[x.task_id]=x});
+ const audioTasks=d1Tasks.filter(isAudioTask);
+ const otherTasks=d1Tasks.filter(t=>!isAudioTask(t));
+ const pendAudio=audioTasks.filter(t=>!subByTask[t.id]);
+ const lim=d1.audio_limits||{};
+ $("body").innerHTML=`<section class="kpis">${kpi(pendAudio.length+pendLegacy.length,"Tareas pendientes")}${kpi(d1Subs.length,"Entregas en tu perfil")}${kpi((lim.used_today||0)+" / "+(lim.daily||5),"Grabaciones hoy")}${kpi("40 días","Audio guardado")}</section>
+ ${d1.ok?"":`<div class="msg"><b>Tareas de tu grupo en D1:</b> ${esc(d1.error||"no disponibles todavía")}</div>`}
+ <section class="card" style="margin-bottom:18px"><h2>Grabaciones para Mo</h2>
+ <p style="color:#64748b">Graba máximo 1 minuto desde el móvil. Tu audio es privado, aparece en tu perfil y Mo lo escucha en Tareas para comentarlo y poner nota. Se borra a los 40 días.</p>
+ <div class="grid">${audioTasks.map(t=>{const sub=subByTask[t.id];return `<section class="card" style="margin:0">
+ <span class="tag${sub?" ok":""}">${t.session_num?"Sesión "+esc(t.session_num)+" · ":""}${esc(t.category||"audio")} · ${sub?"Entregada ✓":"Pendiente"}</span>
+ <h3 style="margin:10px 0">${esc(t.title)}</h3>
+ ${t.description?`<p>${esc(t.description)}</p>`:""}
+ ${t.due_at?`<p>Entrega: ${fmt(t.due_at)}</p>`:""}
+ <label>Nota corta (opcional)</label><textarea id="note-${t.id}" maxlength="2000" placeholder="Escribe una frase si quieres…"></textarea>
+ <p class="row"><button class="btn navy" type="button" data-rec="${t.id}">● Grabar 1 minuto</button>
+ <button class="btn" type="button" data-send-audio="${t.id}" disabled>Enviar grabación</button></p>
+ <div id="preview-${t.id}"></div><p id="msg-${t.id}" role="status"></p>
+ </section>`}).join("")||"<p>Aún no tienes tareas de grabación de tu grupo. Cuando Mo publique una, aparece aquí.</p>"}</div></section>
+ ${otherTasks.length?`<section class="card" style="margin-bottom:18px"><h2>Otras tareas de tu grupo</h2>${otherTasks.map(t=>`<p><b>${esc(t.title)}</b>${t.category?" · "+esc(t.category):""}${t.session_num?" · Sesión "+esc(t.session_num):""}${t.description?"<br>"+esc(t.description):""}</p>`).join("")}</section>`:""}
+ <section class="card" style="margin-bottom:18px"><h2>Mis entregas y grabaciones</h2>${d1SubmissionsHTML(d1Subs)}</section>
+ <section class="card"><h2>Tareas de sesión</h2><div class="grid">${pendLegacy.map((t,i)=>`<section class="card" style="margin:0"><span class="tag">Sesión 0${t.s.n} · Tarea ${t.t}</span><h3 style="margin:10px 0">${esc(t.title)}</h3>
+ <p style="color:#64748b">${esc(t.s.t)} — escribe tu respuesta y envíala para revisión.</p>
  <textarea id="a${i}" placeholder="Escribe aquí en español…"></textarea>
- <p class="row"><button class="btn navy" data-send="${i}">Enviar para revisión</button><a class="btn" href="/mis-tareas/?sesion=${t.s.n}&tarea=${t.t}">Grabar en la app</a><a class="btn" href="/es/clase/${t.s.slug}/">Abrir sesión</a></p><p id="m${i}"></p></section>`).join("")||'<div class="msg">No tienes tareas pendientes </div>'}</div>
- <section class="card" style="margin-top:18px"><h2>Mis entregas</h2>${subs.length?`<table><tr><th>Sesión</th><th>Tarea</th><th>Fecha</th><th>Nota</th><th>Comentarios de Mo</th></tr>${subs.slice().sort((a,b)=>(ts(b.created_at||b.submitted_at)||0)-(ts(a.created_at||a.submitted_at)||0)).map(x=>`<tr><td>${esc(x.session||x.sesion||"—")}</td><td>${esc(x.task_title||x.title||x.tarea||"—")}</td><td>${fmt(x.created_at||x.submitted_at)}</td><td>${x.score!=null?esc(x.score)+" / 10":"—"}</td><td>${esc(clean(x.teacher_feedback||x.auto_feedback||"Esperando revisión"))}</td></tr>`).join("")}</table>`:"<p>Aún no hay entregas.</p>"}</section>`;
- document.querySelectorAll("[data-send]").forEach(b=>b.onclick=async()=>{const t=pend[+b.dataset.send],txt=$("a"+b.dataset.send).value.trim(),m=$("m"+b.dataset.send);
+ <p class="row"><button class="btn navy" data-send="${i}">Enviar para revisión</button><a class="btn" href="/es/clase/${t.s.slug}/">Abrir sesión</a></p><p id="m${i}"></p></section>`).join("")||"<p>No tienes tareas de sesión pendientes.</p>"}</div>
+ ${subs.length?`<h3 style="margin-top:18px">Entregas anteriores</h3><table><tr><th>Sesión</th><th>Tarea</th><th>Fecha</th><th>Nota</th><th>Comentarios de Mo</th></tr>${subs.slice().sort((a,b)=>(ts(b.created_at||b.submitted_at)||0)-(ts(a.created_at||a.submitted_at)||0)).map(x=>`<tr><td>${esc(x.session||x.sesion||"—")}</td><td>${esc(x.task_title||x.title||x.tarea||"—")}</td><td>${fmt(x.created_at||x.submitted_at)}</td><td>${x.score!=null?esc(x.score)+" / 10":"—"}</td><td>${esc(clean(x.teacher_feedback||x.auto_feedback||"Esperando revisión"))}</td></tr>`).join("")}</table>`:""}</section>`;
+ bindD1Submissions(u);
+ const recorders={};
+ document.querySelectorAll("[data-rec]").forEach(btn=>btn.onclick=async()=>{
+  const id=btn.dataset.rec,msg=$("msg-"+id),send=document.querySelector(`[data-send-audio="${id}"]`);
+  if(recorders[id]&&recorders[id].mr.state==="recording"){recorders[id].mr.stop();return}
+  try{
+   if(!navigator.mediaDevices||typeof MediaRecorder==="undefined")
+    throw new Error("este navegador no graba; usa Chrome o Safari actualizado");
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"]
+    .find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+   let mr;try{mr=new MediaRecorder(stream,{audioBitsPerSecond:24000,...(mime?{mimeType:mime}:{})})}
+   catch(e){mr=new MediaRecorder(stream)}
+   const chunks=[],started=Date.now();let sec=0;
+   recorders[id]={mr,stream,chunks,started};
+   mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+   mr.onstop=()=>{
+    clearInterval(mr._timer);stream.getTracks().forEach(t=>t.stop());
+    const duration=Math.max(1,Math.min(60,Math.round((Date.now()-started)/1000)));
+    const blob=new Blob(chunks,{type:mr.mimeType||mime||"audio/webm"});
+    recorders[id]={blob,duration,mime:(mr.mimeType||mime||"audio/webm").split(";")[0]};
+    btn.textContent="● Grabar otra vez";send.disabled=false;
+    msg.textContent="Grabación lista ("+duration+" s · "+Math.round(blob.size/1024)+" KB). Escúchala y pulsa Enviar.";
+    const a=document.createElement("audio");a.controls=true;a.style.width="100%";
+    a.src=URL.createObjectURL(blob);$("preview-"+id).innerHTML="";$("preview-"+id).appendChild(a)};
+   mr.start(250);btn.textContent="■ Detener";send.disabled=true;
+   msg.textContent="Grabando… 0 s / 60 s";
+   mr._timer=setInterval(()=>{sec++;msg.textContent="Grabando… "+sec+" s / 60 s";
+    if(sec>=60&&mr.state==="recording")mr.stop()},1000);
+  }catch(e){msg.textContent="No se pudo usar el micrófono: "+e.message}});
+ document.querySelectorAll("[data-send-audio]").forEach(btn=>btn.onclick=async()=>{
+  const id=btn.dataset.sendAudio,rec=recorders[id],msg=$("msg-"+id);
+  if(!rec||!rec.blob){msg.textContent="Graba primero.";return}
+  if(rec.blob.size>512*1024){msg.textContent="Audio demasiado grande: graba más corto (máximo 60 s).";return}
+  btn.disabled=true;msg.textContent="Subiendo tu grabación a tu perfil…";
+  const r=await apiD1(u,"POST","/api/my-tasks/"+id+"/audio-submission",
+   {audio_base64:await blobToBase64(rec.blob),mime:rec.mime,
+    duration_seconds:rec.duration,answer_text:$("note-"+id).value.trim()});
+  if(!r.ok){btn.disabled=false;msg.textContent="No se pudo enviar: "+r.error;return}
+  msg.textContent="Enviada ✓ "+(r.message||"Mo la revisará.");
+  setTimeout(()=>location.reload(),1000)});
+ document.querySelectorAll("[data-send]").forEach(b=>b.onclick=async()=>{const t=pendLegacy[+b.dataset.send],txt=$("a"+b.dataset.send).value.trim(),m=$("m"+b.dataset.send);
   if(!txt){m.textContent="Escribe tu respuesta primero.";return}b.disabled=true;
   try{await addDoc(collection(db,"ent_Submission"),{student_email:u.email,student_id:u.uid,session:t.s.n,tarea:t.t,task_title:t.title,type:"escrita",response:txt,reviewed:false,created_at:serverTimestamp(),submitted_at:new Date().toISOString(),expires_at:new Date(Date.now()+40*864e5).toISOString()});
   m.textContent="Enviada ✓ Mo la revisará.";setTimeout(()=>location.reload(),900)}

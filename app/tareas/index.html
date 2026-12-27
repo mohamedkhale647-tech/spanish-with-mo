@@ -140,7 +140,7 @@ let students=[],subs=[],fbSubs=[],curUser=null,d1Mode=false,sel=localStorage.get
 const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3500)};
 const stuOf=x=>{const f=students.find(s=>emailOf(s)===(x.student_email||x.email||"").toLowerCase()||s.id===x.student_id);return f||{name:x.student_name||x.student_email||"Alumno",email:x.student_email||"",level:x.level||"B1.1",group:x.grupo||""}};
 const when=x=>ts(x.created_at||x.creado_en||x.timestamp||x.submitted_at);
-const isOral=x=>!!(x.file_uri||x.audio||x.audio_url)||/oral|audio|graba/i.test(JSON.stringify([x.type,x.tipo,x.task,x.title]));
+const isOral=x=>!!(x.file_uri||x.audio||x.audio_url||Number(x.audio_available))||/oral|audio|graba/i.test(JSON.stringify([x.type,x.tipo,x.task,x.title,x.task_type]));
 const done=x=>x.status==="reviewed"||!!(x.reviewed||x.revisado||x.teacher_feedback||x.feedback);
 const titleOf=x=>fmtVal(x.task_title||x.title||x.task||x.tarea||x.prompt||"Tarea sin título")||"Tarea sin título";
 function ago(t){if(!t)return"—";const d=Math.floor((Date.now()-t)/864e5);return d<=0?"hoy":d===1?"hace 1 día":"hace "+d+" días"}
@@ -172,7 +172,9 @@ function render(){
   return`<article class="stu" data-id="${esc(x.id)}"><div class="stu-h"><div class="stu-ava">${esc(ini)}</div><div><b>${esc(nameOf(s))}</b><div class="em">${esc(x.student_email||emailOf(s))} · ${esc(levelOf(s))}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""} · ${ago(when(x))}</div></div>
   <span class="badge ${done(x)?"ok":"late"}">${done(x)?"Corregida ✓":"Pendiente"}</span></div>
   <div class="task"><span>${isOral(x)?"Oral":"Escrita"}${x.session?" · Sesión "+esc(x.session):""} — <b>${esc(titleOf(x))}</b>${x.score!=null?" · Nota: <b>"+esc(x.score)+" / 10</b>":""}</span></div>
-  ${audio?(audio.startsWith("clip:")?`<button class="btn sm navy" data-clip="${esc(audio.slice(5))}">Escuchar grabación del estudiante</button><span id="clip-${esc(x.id)}"></span>`:`<audio controls src="${esc(audio)}"></audio>`):""}
+  ${Number(x.audio_available)?`<button class="btn sm navy" type="button" data-d1-audio="${esc(x.d1_id)}">Escuchar grabación del estudiante (${esc(x.audio_duration||"")} s)</button><span id="d1audio-${esc(x.id)}"></span><div class="em">Audio privado en D1 · se borra el ${esc(String(x.audio_expires_at||"").slice(0,10))} (40 días)</div>`
+   :audio?(audio.startsWith("clip:")?`<button class="btn sm navy" data-clip="${esc(audio.slice(5))}">Escuchar grabación del estudiante</button><span id="clip-${esc(x.id)}"></span>`:`<audio controls src="${esc(audio)}"></audio>`)
+   :x.type==="audio"?`<div class="em">Audio borrado a los 40 días; quedan nota y comentarios.</div>`:""}
   ${(()=>{const r=fmtVal(x.response??x.respuesta??x.answer??x.texto??x.text);return r?`<p class="resp-t">Respuesta del estudiante</p><div class="resp">${esc(r)}</div>`:""})()}
   ${x.auto_feedback?`<div class="focus">Automático: ${esc(fmtVal(x.auto_feedback))}</div>`:""}
   ${x.teacher_feedback?`<div class="focus">Tus comentarios: ${esc(fmtVal(x.teacher_feedback))}</div>`:""}
@@ -193,6 +195,13 @@ function render(){
  $("footNote").textContent=(d1Mode?"Fuente: D1 (Cloudflare) · ":"Fuente: Firebase (D1 vacío o sin conexión) · ")+"Viendo "+gLabel+" · "+rows.length+" de "+all.length+" entrega(s) · comentarios guardados en la entrega y aviso al estudiante";
  document.querySelectorAll("#grid .stu").forEach(card=>{const id=card.dataset.id,x=subs.find(s=>s.id===id);
   card.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act,x,card,b));
+  const db=card.querySelector("[data-d1-audio]");if(db)db.onclick=async()=>{db.disabled=true;db.textContent="Cargando audio…";
+   try{const token=await curUser.getIdToken();
+    const r=await fetch("/api/submissions/"+db.dataset.d1Audio+"/audio",{headers:{authorization:"Bearer "+token}});
+    if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||("Error "+r.status))}
+    const a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(await r.blob());
+    db.replaceWith(a);a.play().catch(()=>{})}
+   catch(e){db.disabled=false;db.textContent="Audio no disponible: "+e.message}};
   const cb=card.querySelector("[data-clip]");if(cb)cb.onclick=async()=>{cb.disabled=true;cb.textContent="Cargando audio…";
    try{const d=await getDoc(doc(db,"voice_clips",cb.dataset.clip));if(!d.exists())throw new Error("borrado");
     const a=document.createElement("audio");a.controls=true;a.src=d.data().data;cb.replaceWith(a);a.play().catch(()=>{})}
@@ -280,7 +289,9 @@ async function apiD1(method,path,bodyObj){
 const mapD1=it=>({id:"d1-"+it.id,d1_id:it.id,source_id:it.source_id||null,
  student_id:it.student_id,student_email:it.email,student_name:it.full_name,level:it.level,grupo:it.grupo,
  task_title:it.task_title||it.tarea,session:it.session,type:it.type,
- response:it.answer_text,audio_url:it.audio_url,status:it.status,
+ response:it.answer_text,audio_url:it.audio_url,audio_available:it.audio_available,
+ audio_duration:it.audio_duration,audio_expires_at:it.audio_expires_at,
+ audio_deleted_at:it.audio_deleted_at,task_type:it.task_type,status:it.status,
  reviewed:it.status==="reviewed",score:it.score,teacher_feedback:it.feedback,
  auto_feedback:it.auto_feedback,teacher_feedback_audio:it.teacher_audio,
  submitted_at:it.submitted_at});
@@ -288,7 +299,7 @@ const importPayload=()=>fbSubs.map(x=>{const s=stuOf(x);return{source_id:x.id,
  student_email:x.student_email||emailOf(s),student_name:nameOf(s),level:levelOf(s),
  task_title:titleOf(x),session:x.session||null,type:isOral(x)?"oral":"escrita",
  answer_text:fmtVal(x.response??x.respuesta??x.answer??x.texto??x.text),
- audio_url:(x.file_uri&&!String(x.file_uri).startsWith("clip:"))?x.file_uri:(x.audio_url||x.audio||null),
+ audio_url:(x.file_uri&&!String(x.file_uri).startsWith("clip:"))?x.file_uri:((x.audio_url&&!String(x.audio_url).startsWith("/api/"))?x.audio_url:(x.audio||null)),
  reviewed:done(x),score:x.score??null,feedback:x.teacher_feedback||x.feedback||null,
  auto_feedback:fmtVal(x.auto_feedback||"")||null,teacher_audio:x.teacher_feedback_audio||null,
  submitted_at:when(x)?new Date(when(x)).toISOString():null}});

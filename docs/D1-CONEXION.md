@@ -283,3 +283,26 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   borrador sale por reglas desde D1 y se dice en los pasos.
 - `/api/health` muestra `agent: true`, `agent_tracing: "d1"` y el conteo
   de `agent_runs`.
+
+## Grabaciones de tareas sin R2 — 2026-12-27
+- Mo crea la tarea en Gestión de Alumnos → «Enviar tarea grupal» con
+  Entrega = «Grabación de audio · 1 minuto» (`tasks.task_type='audio'`,
+  categoría Grammar/Vocab/etc. y sesión opcionales).
+- El alumno activo graba en Mis tareas (máx. 60 s, 24 kbps, 512 KB,
+  5 grabaciones/día, 30 activas y 8 MB por alumno). El audio comprimido
+  se guarda en trozos base64 en la tabla privada D1
+  `submission_audio_chunks`; `task_submissions` guarda alumno, tarea,
+  sesión, duración, tamaño, vencimiento, nota y comentarios. No hay URL
+  pública ni tarjeta: R2 no se activa.
+- Endpoints: `GET /api/my-tasks`,
+  `POST /api/my-tasks/:id/audio-submission`,
+  `GET /api/submissions/:id/audio` (solo alumno dueño o profesor, con
+  token Firebase), `DELETE /api/my-submissions/:id`.
+- La grabación aparece en Mis tareas y Mi perfil del alumno, en el
+  Perfil completo de Gestión de Alumnos y en Tareas, donde Mo la escucha,
+  comenta y pone nota.
+- Borrado: cron diario `17 3 * * *` UTC + limpieza al abrir endpoints;
+  a los 40 días se borran los trozos de audio y quedan nota/comentarios.
+  Al eliminar la entrega se borra también el audio al momento.
+- R2 queda como etapa posterior si el volumen crece; el límite total
+  interno actual es 500 MB de audios activos para proteger el plan gratis.

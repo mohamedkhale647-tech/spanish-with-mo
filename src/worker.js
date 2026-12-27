@@ -454,6 +454,88 @@ async function runAgent(env,task,groupId){
     students:d.students.length,groupName};
 }
 
+// ---- Grabaciones de tareas (sin R2 ni tarjeta) ----
+// El audio comprimido (máx. 60 s) vive en trozos base64 dentro de D1, en
+// una tabla privada sin URL pública. task_submissions guarda el enlace
+// interno y los metadatos (alumno, tarea, sesión, nota y comentarios).
+// Solo el alumno dueño y Mo pueden escucharlo con token Firebase.
+// A los 40 días se borra el audio; quedan nota y comentarios en el perfil.
+// R2 queda para una etapa posterior si el volumen crece.
+const AUDIO_MAX_SECONDS = 60;
+const AUDIO_MAX_BYTES = 512 * 1024;
+const AUDIO_DAILY_LIMIT = 5;
+const AUDIO_ACTIVE_LIMIT = 30;
+const AUDIO_STUDENT_BYTES = 8 * 1024 * 1024;
+const AUDIO_TOTAL_BYTES = 500 * 1024 * 1024;
+const AUDIO_MIMES = ["audio/webm", "audio/mp4", "audio/ogg", "audio/mpeg"];
+async function ensureAudioTaskSchema(env) {
+  await ensureReviewSchema(env);
+  for (const col of ["source_id TEXT", "task_title TEXT", "session TEXT",
+    "type TEXT", "auto_feedback TEXT", "teacher_audio TEXT",
+    "audio_mime TEXT", "audio_size INTEGER", "audio_duration INTEGER",
+    "audio_expires_at TEXT", "audio_deleted_at TEXT"]) {
+    try { await env.DB.prepare(
+      "ALTER TABLE task_submissions ADD COLUMN " + col).run(); }
+    catch (e) { if (!/duplicate column/i.test(String(e && e.message || e))) throw e; }
+  }
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS submission_audio_chunks(" +
+    "submission_id INTEGER NOT NULL, chunk_index INTEGER NOT NULL," +
+    "data_base64 TEXT NOT NULL, PRIMARY KEY(submission_id, chunk_index))").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS audio_upload_events(" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, student_id INTEGER NOT NULL," +
+    "task_id INTEGER, created_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_audio_events_student_day " +
+    "ON audio_upload_events(student_id, created_at)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_submissions_audio_expires " +
+    "ON task_submissions(audio_expires_at)").run();
+}
+async function cleanupExpiredAudio(env) {
+  await ensureAudioTaskSchema(env);
+  const expired = await env.DB.prepare(
+    "SELECT id FROM task_submissions WHERE audio_expires_at IS NOT NULL " +
+    "AND audio_expires_at<=CURRENT_TIMESTAMP AND audio_deleted_at IS NULL").all();
+  let deleted = 0;
+  for (const row of expired.results || []) {
+    await env.DB.prepare(
+      "DELETE FROM submission_audio_chunks WHERE submission_id=?").bind(row.id).run();
+    await env.DB.prepare(
+      "UPDATE task_submissions SET audio_url=NULL,audio_size=NULL," +
+      "audio_deleted_at=CURRENT_TIMESTAMP WHERE id=?").bind(row.id).run();
+    deleted++;
+  }
+  await env.DB.prepare(
+    "DELETE FROM audio_upload_events WHERE created_at<datetime('now','-2 days')").run();
+  return deleted;
+}
+function decodeAudioBase64(value) {
+  const clean = String(value || "").replace(/^data:[^;]+;base64,/, "")
+    .replace(/\s/g, "");
+  if (!clean || clean.length > Math.ceil(AUDIO_MAX_BYTES * 4 / 3) + 8)
+    return null;
+  try {
+    const bin = atob(clean);
+    if (!bin.length || bin.length > AUDIO_MAX_BYTES) return null;
+    return { base64: clean, bytes: Uint8Array.from(bin, (c) => c.charCodeAt(0)) };
+  } catch { return null; }
+}
+function audioMagicOk(bytes, mime) {
+  const starts = (...vals) => vals.every((v, i) => bytes[i] === v);
+  const ascii = (from, text) => [...text].every(
+    (c, i) => bytes[from + i] === c.charCodeAt(0));
+  if (mime === "audio/webm") return starts(0x1a, 0x45, 0xdf, 0xa3);
+  if (mime === "audio/ogg") return ascii(0, "OggS");
+  if (mime === "audio/mp4") return ascii(4, "ftyp");
+  if (mime === "audio/mpeg") return ascii(0, "ID3") ||
+    (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0);
+  return false;
+}
+async function activeStudent(env, payload) {
+  const me = await env.DB.prepare(
+    "SELECT id,full_name,status,group_id,level FROM students " +
+    "WHERE lower(email)=lower(?)").bind(payload.email || "").first();
+  return me && me.status === "active" ? me : null;
+}
+
 // ---- Búsqueda semántica (Vectorize) con alternativa en D1 ----
 // Catálogo seguro: títulos y temas públicos de sesiones, expresiones y
 // recursos. Sin respuestas ocultas, sin datos de alumnos, sin textos de
@@ -742,16 +824,20 @@ async function api(request, env, url) {
     await ensureStudentNotifSchema(env);
     await ensureAiSchema(env);
     await ensureAgentSchema(env);
+    const audioExpiredDeleted = await cleanupExpiredAudio(env);
     const tables = ["groups", "students", "class_sessions", "attendance",
       "tasks", "task_submissions", "progress_evaluations",
-      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback", "student_notifications", "ai_usage", "agent_runs"];
+      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback", "student_notifications", "ai_usage", "agent_runs", "submission_audio_chunks"];
     const counts = {};
     for (const t of tables) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
       counts[t] = row ? row.n : 0;
     }
     const aiSearchCatalog=await ensureAiSearchCatalog(env);
-    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, ai_search_namespace: AI_SEARCH_NAMESPACE, ai_search_instance: AI_SEARCH_INSTANCE, ai_search_catalog: aiSearchCatalog, agent: true, agent_tracing: "d1", counts });
+    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, ai_search_namespace: AI_SEARCH_NAMESPACE, ai_search_instance: AI_SEARCH_INSTANCE, ai_search_catalog: aiSearchCatalog, agent: true, agent_tracing: "d1", audio_storage: "d1-chunks",
+      audio_limits: { seconds: AUDIO_MAX_SECONDS, bytes: AUDIO_MAX_BYTES,
+        daily: AUDIO_DAILY_LIMIT, retention_days: 40 },
+      audio_expired_deleted: audioExpiredDeleted, counts });
   }
   if (url.pathname === "/api/levels") {
     // Estructura de todo el sitio: 12 subniveles A1.1–B2.3, sin C1/C2.
@@ -1421,6 +1507,192 @@ async function api(request, env, url) {
     }
     return json({ok:false,error:"404: herramienta IA no existe"},404);
   }
+
+  if (url.pathname === "/api/my-tasks" && request.method === "GET") {
+    // Tareas publicadas de MI grupo + mis entregas. El audio no va en la
+    // lista: solo metadatos y si sigue disponible (40 días).
+    await cleanupExpiredAudio(env);
+    const me = await activeStudent(env, payload);
+    if (!me) return json({ ok: false,
+      error: "403: tus tareas aparecen cuando Mo activa tu cuenta y tu grupo" }, 403);
+    const tasks = me.group_id ? (await env.DB.prepare(
+      "SELECT t.id,t.group_id,t.session_id,t.title,t.description,t.due_at," +
+      "t.status,t.category,t.session_num,t.task_type,g.name AS grupo " +
+      "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id " +
+      "WHERE t.group_id=? AND t.status='published' ORDER BY t.id DESC LIMIT 100")
+      .bind(me.group_id).all()).results || [] : [];
+    const submissions = (await env.DB.prepare(
+      "SELECT ts.id,ts.task_id,ts.answer_text,ts.status,ts.score,ts.feedback," +
+      "ts.submitted_at,ts.reviewed_at,ts.type,ts.task_title,ts.session," +
+      "ts.audio_mime,ts.audio_size,ts.audio_duration,ts.audio_expires_at," +
+      "ts.audio_deleted_at,t.title AS tarea,t.category,t.session_num,t.task_type," +
+      "EXISTS(SELECT 1 FROM submission_audio_chunks c WHERE c.submission_id=ts.id) " +
+      "AS audio_available FROM task_submissions ts " +
+      "LEFT JOIN tasks t ON t.id=ts.task_id WHERE ts.student_id=? " +
+      "ORDER BY ts.id DESC LIMIT 100").bind(me.id).all()).results || [];
+    const today = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM audio_upload_events WHERE student_id=? " +
+      "AND date(created_at,'+2 hours')=date('now','+2 hours')").bind(me.id).first();
+    const active = await env.DB.prepare(
+      "SELECT COUNT(*) AS n,COALESCE(SUM(audio_size),0) AS bytes FROM " +
+      "task_submissions WHERE student_id=? AND audio_size IS NOT NULL " +
+      "AND audio_deleted_at IS NULL AND EXISTS(SELECT 1 FROM " +
+      "submission_audio_chunks c WHERE c.submission_id=task_submissions.id)").bind(me.id).first();
+    return json({ ok: true, student: { id: me.id, group_id: me.group_id },
+      tasks, submissions,
+      audio_limits: { seconds: AUDIO_MAX_SECONDS, bytes: AUDIO_MAX_BYTES,
+        daily: AUDIO_DAILY_LIMIT, used_today: today ? today.n : 0,
+        active: active ? active.n : 0, active_bytes: active ? active.bytes : 0,
+        retention_days: 40 } });
+  }
+  const audioUploadMatch = url.pathname.match(
+    /^\/api\/my-tasks\/(\d+)\/audio-submission$/);
+  if (audioUploadMatch && request.method === "POST") {
+    await cleanupExpiredAudio(env);
+    const me = await activeStudent(env, payload);
+    if (!me) return json({ ok: false,
+      error: "403: solo alumnos activos entregan grabaciones" }, 403);
+    const taskId = Number(audioUploadMatch[1]);
+    const task = await env.DB.prepare(
+      "SELECT id,group_id,title,category,session_num,task_type,status " +
+      "FROM tasks WHERE id=?").bind(taskId).first();
+    if (!task || task.status !== "published" || task.group_id !== me.group_id)
+      return json({ ok: false,
+        error: "404: esta tarea no está publicada para tu grupo" }, 404);
+    const isAudioTask = ["audio", "oral", "grabación", "grabacion"]
+      .includes(String(task.task_type || "").toLowerCase()) ||
+      String(task.category || "").toLowerCase() === "conversación";
+    if (!isAudioTask) return json({ ok: false,
+      error: "400: esta tarea no es de grabación; pide a Mo una tarea de audio" }, 400);
+    const b = await request.json().catch(() => ({}));
+    const duration = Math.round(Number(b.duration_seconds) || 0);
+    const mime = String(b.mime || "").split(";")[0].trim().toLowerCase();
+    if (!AUDIO_MIMES.includes(mime)) return json({ ok: false,
+      error: "400: formato de audio no válido; graba desde el móvil en la página" }, 400);
+    if (!duration || duration > AUDIO_MAX_SECONDS) return json({ ok: false,
+      error: "400: la grabación debe durar máximo " + AUDIO_MAX_SECONDS + " segundos" }, 400);
+    const decoded = decodeAudioBase64(b.audio_base64);
+    if (!decoded || !audioMagicOk(decoded.bytes, mime)) return json({ ok: false,
+      error: "400: no se recibió un audio válido o supera " +
+        Math.round(AUDIO_MAX_BYTES / 1024) + " KB; graba más corto y cerca del micrófono" }, 400);
+    const today = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM audio_upload_events WHERE student_id=? " +
+      "AND date(created_at,'+2 hours')=date('now','+2 hours')").bind(me.id).first();
+    if (today && today.n >= AUDIO_DAILY_LIMIT) return json({ ok: false,
+      error: "429: llegaste al límite gratuito de hoy (" + AUDIO_DAILY_LIMIT +
+        " grabaciones). Vuelve mañana; tu tarea anterior sigue guardada." }, 429);
+    const existing = await env.DB.prepare(
+      "SELECT id,status,audio_size FROM task_submissions " +
+      "WHERE task_id=? AND student_id=? ORDER BY id DESC LIMIT 1")
+      .bind(taskId, me.id).first();
+    const active = await env.DB.prepare(
+      "SELECT COUNT(*) AS n,COALESCE(SUM(audio_size),0) AS bytes FROM " +
+      "task_submissions WHERE student_id=? AND audio_size IS NOT NULL " +
+      "AND audio_deleted_at IS NULL AND EXISTS(SELECT 1 FROM " +
+      "submission_audio_chunks c WHERE c.submission_id=task_submissions.id)").bind(me.id).first();
+    const replacingBytes = existing && existing.audio_size ? existing.audio_size : 0;
+    if ((!existing || !existing.audio_size) && active && active.n >= AUDIO_ACTIVE_LIMIT)
+      return json({ ok: false, error: "429: tienes " + AUDIO_ACTIVE_LIMIT +
+        " grabaciones guardadas; las más viejas se borran a los 40 días" }, 429);
+    if (active && active.bytes - replacingBytes + decoded.bytes.length > AUDIO_STUDENT_BYTES)
+      return json({ ok: false,
+        error: "429: llegaste al espacio gratuito de grabaciones; espera el borrado de 40 días" }, 429);
+    const total = await env.DB.prepare(
+      "SELECT COALESCE(SUM(audio_size),0) AS bytes FROM task_submissions " +
+      "WHERE audio_deleted_at IS NULL AND audio_size IS NOT NULL").first();
+    if (total && total.bytes - replacingBytes + decoded.bytes.length > AUDIO_TOTAL_BYTES)
+      return json({ ok: false,
+        error: "503: el almacenamiento gratuito de audios está lleno por ahora; avisa a Mo" }, 503);
+    const answer = String(b.answer_text || "").trim().slice(0, 2000) || null;
+    let submissionId;
+    if (existing) {
+      submissionId = existing.id;
+      await env.DB.prepare(
+        "DELETE FROM submission_audio_chunks WHERE submission_id=?")
+        .bind(submissionId).run();
+      await env.DB.prepare(
+        "UPDATE task_submissions SET answer_text=?,type='audio',task_title=?," +
+        "session=?,status='pending',score=NULL,feedback=NULL,reviewed_at=NULL," +
+        "submitted_at=CURRENT_TIMESTAMP,audio_mime=?,audio_size=?," +
+        "audio_duration=?,audio_expires_at=datetime('now','+40 days')," +
+        "audio_deleted_at=NULL WHERE id=?").bind(answer, task.title,
+          task.session_num ? String(task.session_num) : null, mime,
+          decoded.bytes.length, duration, submissionId).run();
+    } else {
+      const r = await env.DB.prepare(
+        "INSERT INTO task_submissions(task_id,student_id,answer_text,status," +
+        "submitted_at,type,task_title,session,audio_mime,audio_size," +
+        "audio_duration,audio_expires_at) VALUES(?,?,?,'pending'," +
+        "CURRENT_TIMESTAMP,'audio',?,?,?,?,?,datetime('now','+40 days'))")
+        .bind(taskId, me.id, answer, task.title,
+          task.session_num ? String(task.session_num) : null, mime,
+          decoded.bytes.length, duration).run();
+      submissionId = r.meta.last_row_id;
+    }
+    const audioUrl = "/api/submissions/" + submissionId + "/audio";
+    await env.DB.prepare("UPDATE task_submissions SET audio_url=? WHERE id=?")
+      .bind(audioUrl, submissionId).run();
+    const chunkSize = 48000;
+    for (let i = 0, at = 0; at < decoded.base64.length; i++, at += chunkSize) {
+      await env.DB.prepare(
+        "INSERT INTO submission_audio_chunks(submission_id,chunk_index,data_base64) " +
+        "VALUES(?,?,?)").bind(submissionId, i,
+          decoded.base64.slice(at, at + chunkSize)).run();
+    }
+    await env.DB.prepare(
+      "INSERT INTO audio_upload_events(student_id,task_id) VALUES(?,?)")
+      .bind(me.id, taskId).run();
+    await notifyTeacher(env, "audio_submission", "Grabación nueva",
+      (me.full_name || "Un alumno") + " · " + task.title, me.id);
+    return json({ ok: true, submission_id: submissionId, audio_url: audioUrl,
+      duration_seconds: duration, size_bytes: decoded.bytes.length,
+      expires_in_days: 40,
+      message: "Grabación guardada en tu perfil. Mo puede escucharla y comentarla; el audio se borra a los 40 días." }, 201);
+  }
+  const audioPlayMatch = url.pathname.match(/^\/api\/submissions\/(\d+)\/audio$/);
+  if (audioPlayMatch && request.method === "GET") {
+    await cleanupExpiredAudio(env);
+    const id = Number(audioPlayMatch[1]);
+    const sub = await env.DB.prepare(
+      "SELECT id,student_id,audio_mime,audio_size,audio_expires_at," +
+      "audio_deleted_at FROM task_submissions WHERE id=?").bind(id).first();
+    if (!sub) return json({ ok: false, error: "404: la entrega no existe" }, 404);
+    if (!isTeacher(env, payload)) {
+      const me = await activeStudent(env, payload);
+      if (!me || me.id !== sub.student_id) return json({ ok: false,
+        error: "403: esta grabación es privada: solo el alumno y Mo" }, 403);
+    }
+    if (sub.audio_deleted_at || !sub.audio_size) return json({ ok: false,
+      error: "410: el audio ya se borró (40 días); quedan la nota y los comentarios" }, 410);
+    const chunks = (await env.DB.prepare(
+      "SELECT data_base64 FROM submission_audio_chunks WHERE submission_id=? " +
+      "ORDER BY chunk_index").bind(id).all()).results || [];
+    if (!chunks.length) return json({ ok: false,
+      error: "410: el audio ya no está guardado" }, 410);
+    const decoded = decodeAudioBase64(chunks.map((c) => c.data_base64).join(""));
+    if (!decoded) return json({ ok: false, error: "500: audio guardado no válido" }, 500);
+    return new Response(decoded.bytes, { headers: {
+      "content-type": sub.audio_mime || "audio/webm",
+      "content-length": String(decoded.bytes.length),
+      "content-disposition": "inline; filename=grabacion-" + id,
+      "cache-control": "private, no-store" } });
+  }
+  const mySubDeleteMatch = url.pathname.match(/^\/api\/my-submissions\/(\d+)$/);
+  if (mySubDeleteMatch && request.method === "DELETE") {
+    await ensureAudioTaskSchema(env);
+    const me = await activeStudent(env, payload);
+    if (!me) return json({ ok: false, error: "403: solo alumnos activos" }, 403);
+    const id = Number(mySubDeleteMatch[1]);
+    const sub = await env.DB.prepare(
+      "SELECT id FROM task_submissions WHERE id=? AND student_id=?")
+      .bind(id, me.id).first();
+    if (!sub) return json({ ok: false, error: "404: la entrega no existe" }, 404);
+    await env.DB.prepare(
+      "DELETE FROM submission_audio_chunks WHERE submission_id=?").bind(id).run();
+    await env.DB.prepare("DELETE FROM task_submissions WHERE id=?").bind(id).run();
+    return json({ ok: true, deleted: id });
+  }
+
   if (!isTeacher(env, payload))
     return json({ ok: false, error: "403: solo profesor (TEACHER_EMAILS)" }, 403);
 
@@ -1452,7 +1724,7 @@ async function api(request, env, url) {
   }
   try {
 
-    await ensureReviewSchema(env);
+    await cleanupExpiredAudio(env);
     // Perfil completo del alumno (solo profesor): todo desde D1.
     const profMatch = path.match(/^\/api\/students\/(\d+)\/profile$/);
     if (profMatch && method === "GET") {
@@ -1466,7 +1738,7 @@ async function api(request, env, url) {
         q("SELECT session_num,section,activity_type,correct,score,detail,created_at FROM session_activity WHERE student_id=? ORDER BY id DESC LIMIT 80", id),
         q("SELECT * FROM student_mistakes WHERE student_id=? ORDER BY id DESC LIMIT 100", id),
         q("SELECT * FROM student_feedback WHERE student_id=? ORDER BY id DESC LIMIT 50", id),
-        q("SELECT ts.id,ts.task_id,ts.answer_text,ts.status,ts.score,ts.feedback,ts.submitted_at,t.title AS tarea,t.category,t.session_num FROM task_submissions ts LEFT JOIN tasks t ON t.id=ts.task_id WHERE ts.student_id=? ORDER BY ts.id DESC LIMIT 50", id),
+        q("SELECT ts.id,ts.task_id,ts.answer_text,ts.status,ts.score,ts.feedback,ts.submitted_at,ts.type,ts.audio_url,ts.audio_mime,ts.audio_size,ts.audio_duration,ts.audio_expires_at,ts.audio_deleted_at,t.title AS tarea,t.category,t.session_num,t.task_type,EXISTS(SELECT 1 FROM submission_audio_chunks c WHERE c.submission_id=ts.id) AS audio_available FROM task_submissions ts LEFT JOIN tasks t ON t.id=ts.task_id WHERE ts.student_id=? ORDER BY ts.id DESC LIMIT 50", id),
         q("SELECT type,score,max_score,notes,evaluated_at FROM progress_evaluations WHERE student_id=? ORDER BY id DESC LIMIT 50", id),
         q("SELECT a.status,a.notes,a.created_at,cs.topic FROM attendance a LEFT JOIN class_sessions cs ON cs.id=a.session_id WHERE a.student_id=? ORDER BY a.id DESC LIMIT 50", id),
         student.group_id ? q("SELECT id,title,description,category,session_num,task_type,due_at,status FROM tasks WHERE group_id=? ORDER BY id DESC LIMIT 50", student.group_id) : Promise.resolve([]),
@@ -1881,12 +2153,15 @@ async function api(request, env, url) {
       const category = oneOf(str(b.category,30).toLowerCase(),
         ["grammar","vocab","escucha","lectura","conversación","escritura","otro"], null);
       if (b.category && !category) return bad("Categoría de tarea no válida");
+      const taskType = oneOf(str(b.task_type,40).toLowerCase(),
+        ["audio","oral","escrita","grammar","vocab","escucha","lectura","conversación","otro"], null);
+      if (b.task_type && !taskType) return bad("Tipo de entrega no válido (audio/escrita)");
       const r = await env.DB.prepare(
         "INSERT INTO tasks(group_id,session_id,title,description,due_at,status,published_at,category,session_num,task_type) " +
         "VALUES(?,?,?,?,?,?,CASE WHEN ?='published' THEN CURRENT_TIMESTAMP END,?,?,?)")
         .bind(g.id, session_id, title, str(b.description || b.instructions || b.descripcion, 2000) || null,
           str(b.due_at || b.due, 40) || null, status, status,
-          category, posInt(b.session_num), str(b.task_type,40)||null).run();
+          category, posInt(b.session_num), taskType).run();
       const item = await env.DB.prepare(
         "SELECT t.id,t.group_id,t.session_id,t.title,t.description,t.due_at,t.status,t.published_at,t.category,t.session_num,t.task_type,g.name AS grupo " +
         "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id WHERE t.id=?").bind(r.meta.last_row_id).first();
@@ -1904,7 +2179,7 @@ async function api(request, env, url) {
       if (!(await exists("tasks", id))) return notFound("La tarea");
       const { results } = await env.DB.prepare(
         "SELECT ts.id,ts.task_id,ts.student_id,ts.answer_text,ts.file_url,ts.audio_url,ts.status," +
-        "ts.score,ts.feedback,ts.submitted_at,ts.reviewed_at,s.full_name,s.email " +
+        "ts.score,ts.feedback,ts.submitted_at,ts.reviewed_at,ts.audio_mime,ts.audio_size,ts.audio_duration,ts.audio_expires_at,ts.audio_deleted_at,s.full_name,s.email " +
         "FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE ts.task_id=? " +
         "ORDER BY ts.submitted_at DESC LIMIT 200").bind(id).all();
       return json({ ok: true, items: results });
@@ -1930,6 +2205,7 @@ async function api(request, env, url) {
     // Columnas extra y tabla de tumbas se crean solas si faltan; si D1 no
     // permite DDL, se sigue con las columnas base y se avisa en la respuesta.
     async function ensureSubmissionSchema() {
+      await cleanupExpiredAudio(env);
       let extra = true;
       for (const col of ["source_id TEXT", "task_title TEXT", "session TEXT",
         "type TEXT", "auto_feedback TEXT", "teacher_audio TEXT"]) {
@@ -1953,6 +2229,9 @@ async function api(request, env, url) {
           "NULL AS auto_feedback,NULL AS teacher_audio,";
       const { results } = await env.DB.prepare(
         "SELECT ts.id,ts.task_id,ts.student_id,ts.answer_text,ts.file_url,ts.audio_url," +
+        "ts.audio_mime,ts.audio_size,ts.audio_duration,ts.audio_expires_at," +
+        "ts.audio_deleted_at,EXISTS(SELECT 1 FROM submission_audio_chunks c " +
+        "WHERE c.submission_id=ts.id) AS audio_available," +
         "ts.status,ts.score,ts.feedback,ts.submitted_at,ts.reviewed_at," + cols +
         "s.full_name,s.email,s.level,g.name AS grupo,t.title AS tarea " +
         "FROM task_submissions ts JOIN students s ON s.id=ts.student_id " +
@@ -2068,6 +2347,8 @@ async function api(request, env, url) {
       if (extra && cur.source_id) await env.DB.prepare(
         "INSERT OR IGNORE INTO submission_tombstones(source_id) VALUES(?)")
         .bind(cur.source_id).run();
+      await env.DB.prepare(
+        "DELETE FROM submission_audio_chunks WHERE submission_id=?").bind(id).run();
       await env.DB.prepare("DELETE FROM task_submissions WHERE id=?").bind(id).run();
       return json({ ok: true, deleted: id, source_id: cur.source_id || null,
         tombstone: !!(extra && cur.source_id) });
@@ -2192,6 +2473,10 @@ export class GroupChatRoom {
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    // Cron diario: borra audios de más de 40 días aunque nadie entre.
+    ctx.waitUntil(cleanupExpiredAudio(env));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
