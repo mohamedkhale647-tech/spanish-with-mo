@@ -132,7 +132,10 @@ function mergeStudents(d1List,fbList){
  d1List.forEach(s=>{const e=String(s.email||"").toLowerCase();if(!e)return;
   const prev=byMail.get(e)||{};
   byMail.set(e,{...prev,name:s.full_name,email:e,level:s.level||"",groupName:s.grupo||"",
-   groupId:s.group_id,status:s.status||"pending",phone:s.phone||prev.phone||"",d1_id:s.id,fuente:"D1"})});
+   groupId:s.group_id,status:s.status||"pending",phone:s.phone||prev.phone||"",d1_id:s.id,fuente:"D1",
+   age:s.age,program:s.program,spanish_level:s.spanish_level,assessment_level:s.assessment_level,
+   assessment_score:s.assessment_score,assessment_total:s.assessment_total,
+   assessment_detail:s.assessment_detail,request_source:s.request_source,requested_at:s.requested_at})});
  return[...byMail.values()].sort((a,b)=>a.name.localeCompare(b.name));
 }
 async function load(){
@@ -281,7 +284,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
  });
  const pend=students.filter(s=>s.d1_id&&s.status==="pending");
  $("pendingBox").innerHTML=pend.length?`<div class="msg pend-destacado"><b>Solicitudes de acceso pendientes (${pend.length})</b>`
-  +pend.map(s=>`<div class="row" data-pend="${esc(s.email)}"><span><b>${esc(s.name)}</b> · ${esc(s.email)}${s.phone?" · "+esc(s.phone):""} · ${esc(s.level)}</span>`
+  +pend.map(s=>`<div class="row" data-pend="${esc(s.email)}"><span><b>${esc(s.name)}</b> · ${esc(s.email)}${s.phone?" · WhatsApp "+esc(s.phone):""} · ${esc(s.level)}${s.age?" · "+esc(s.age)+" años":""}${s.program?" · Programa: "+esc(s.program):""}${s.spanish_level?" · Español: "+esc(s.spanish_level):""}${s.assessment_level?" · Evaluación rápida: <b>"+esc(s.assessment_level)+"</b> ("+esc(s.assessment_score)+"/"+esc(s.assessment_total)+")"+(s.assessment_detail?" · "+esc(s.assessment_detail):""):" · Sin evaluación rápida"}${s.requested_at?" · "+esc(String(s.requested_at).slice(0,16)):""}</span>`
    +`<select class="pendGrp" aria-label="Grupo del alumno pendiente"><option value="">Elige grupo…</option>${groups.map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select>`
    +`<button class="btn sm navy" type="button" data-approve="${s.d1_id}" style="background:#0B3D6E;color:#fff">Aprobar acceso</button>`
    +`<button class="btn sm" type="button" data-reject="${s.d1_id}">Rechazar</button></div>`).join("")+"</div>":"";

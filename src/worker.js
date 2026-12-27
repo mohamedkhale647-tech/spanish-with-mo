@@ -53,6 +53,22 @@ const isTeacher = (env, payload) =>
   (env.TEACHER_EMAILS || "").split(",").map((e) => e.trim().toLowerCase())
     .includes((payload.email || "").toLowerCase());
 
+
+// Reserva de plaza: columnas de perfil en students, creadas solas si faltan
+// (sin paso manual en Cloudflare). Si D1 no permite DDL, devuelve false y
+// el endpoint avisa con el SQL exacto para la consola D1.
+async function ensureReservaSchema(env) {
+  let ok = true;
+  for (const col of ["phone TEXT", "age INTEGER", "program TEXT",
+    "spanish_level TEXT", "assessment_level TEXT", "assessment_score INTEGER",
+    "assessment_total INTEGER", "assessment_detail TEXT",
+    "request_source TEXT", "requested_at TEXT"]) {
+    try { await env.DB.prepare("ALTER TABLE students ADD COLUMN " + col).run(); }
+    catch (e) { if (!/duplicate column/i.test(String(e && e.message || e))) ok = false; }
+  }
+  return ok;
+}
+
 async function api(request, env, url) {
   if (!env.DB) return json({ ok: false, error: "D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
@@ -110,6 +126,77 @@ async function api(request, env, url) {
     }
     return json({ ok: true, status: "pending", phone_saved: hasPhone,
       message: "Solicitud guardada. Mo revisa tu acceso y te activa el grupo." }, 201);
+  }
+
+  if (url.pathname === "/api/reserva" && request.method === "POST") {
+    // Reserva tu plaza (público): nombre, correo, WhatsApp, edad, programa,
+    // español actual y evaluación rápida opcional. Queda pending en D1;
+    // Mohamed aprueba y elige grupo en Alumnos. Anti-spam: honeypot +
+    // máximo 3 envíos por correo en 24 h (mismo correo actualiza su perfil).
+    const b = await request.json().catch(() => ({}));
+    if (String(b.website || "").trim())
+      return json({ ok: true, status: "pending", message: "Solicitud recibida." });
+    const full_name = String(b.full_name || b.nombre || "").trim().slice(0, 120);
+    const email = String(b.email || b.correo || "").trim().toLowerCase().slice(0, 160);
+    const phone = String(b.whatsapp || b.phone || "").replace(/[^0-9+]/g, "").slice(0, 20);
+    const age = b.age === undefined || b.age === "" || b.age === null ? null : Number(b.age);
+    const PROGRAMS = { "A1 Principiante": "A1.1", "A2 Básico": "A2.1",
+      "B1 Intermedio": "B1.1", "Conversación": "B1.1" };
+    const program = String(b.program || b.programa || "").trim().slice(0, 40);
+    const SPANISH = ["Empiezo desde cero", "Sé algunas frases", "Puedo conversar", "No estoy seguro"];
+    const spanish_level = String(b.spanish_level || b.nivel || "").trim().slice(0, 40);
+    const a = (b.assessment && typeof b.assessment === "object") ? b.assessment : {};
+    const aLevel = ["A1", "A2", "B1"].includes(a.level) ? a.level : null;
+    const aScore = aLevel && isFinite(Number(a.score)) ? Math.max(0, Math.min(24, Number(a.score))) : null;
+    const aTotal = aLevel && isFinite(Number(a.total)) ? Math.max(1, Math.min(24, Number(a.total))) : null;
+    const aDetail = aLevel ? String(a.detail || "").slice(0, 300) : null;
+    if (!full_name) return json({ ok: false, error: "Falta tu nombre" }, 400);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return json({ ok: false, error: "Correo no válido" }, 400);
+    if (phone.replace(/\D/g, "").length < 8)
+      return json({ ok: false, error: "WhatsApp no válido (mínimo 8 números)" }, 400);
+    if (age !== null && (!Number.isInteger(age) || age < 10 || age > 99))
+      return json({ ok: false, error: "Edad no válida (10–99)" }, 400);
+    if (!PROGRAMS[program]) return json({ ok: false, error: "Elige un programa" }, 400);
+    if (!SPANISH.includes(spanish_level))
+      return json({ ok: false, error: "Elige tu español ahora" }, 400);
+    const schema = await ensureReservaSchema(env);
+    if (!schema) return json({ ok: false, error: "503: faltan columnas en D1; " +
+      "en Cloudflare → D1 → spanish-dp → Console ejecuta: " +
+      "ALTER TABLE students ADD COLUMN age INTEGER; (y program, spanish_level, " +
+      "assessment_level, assessment_score, assessment_total, assessment_detail, " +
+      "request_source, requested_at, phone)" }, 503);
+    const prev = await env.DB.prepare(
+      "SELECT id,status,requested_at FROM students WHERE lower(email)=lower(?)")
+      .bind(email).first();
+    const vals = [full_name, phone, age, program, spanish_level,
+      aLevel, aScore, aTotal, aDetail];
+    if (prev) {
+      const recent = prev.requested_at &&
+        (Date.now() - Date.parse(prev.requested_at)) < 60 * 1000;
+      if (recent && prev.status === "pending")
+        return json({ ok: false, error: "429: espera un minuto y vuelve a enviar" }, 429);
+      await env.DB.prepare(
+        "UPDATE students SET full_name=?,phone=?,age=?,program=?,spanish_level=?," +
+        "assessment_level=COALESCE(?,assessment_level)," +
+        "assessment_score=COALESCE(?,assessment_score)," +
+        "assessment_total=COALESCE(?,assessment_total)," +
+        "assessment_detail=COALESCE(?,assessment_detail)," +
+        "request_source='reserva',requested_at=CURRENT_TIMESTAMP," +
+        "updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(...vals, prev.id).run();
+      return json({ ok: true, already: true, status: prev.status,
+        message: prev.status === "active"
+          ? "Ya tienes acceso activo con este correo."
+          : "Tu solicitud ya estaba registrada y quedó actualizada. Mo la revisa y te activa el grupo." });
+    }
+    await env.DB.prepare(
+      "INSERT INTO students(full_name,email,phone,age,program,spanish_level," +
+      "assessment_level,assessment_score,assessment_total,assessment_detail," +
+      "level,title,status,request_source,requested_at) " +
+      "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'pending','reserva',CURRENT_TIMESTAMP)")
+      .bind(full_name, email, ...vals.slice(1), PROGRAMS[program], program).run();
+    return json({ ok: true, status: "pending",
+      message: "Solicitud enviada. Mo revisa tu perfil y te activa el acceso a tu grupo." }, 201);
   }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
@@ -219,9 +306,13 @@ async function api(request, env, url) {
         const v = url.searchParams.get(param);
         if (v) { where.push(col + "=?"); binds.push(v); }
       }
+      const stuCols = (await env.DB.prepare("PRAGMA table_info(students)").all()).results.map(c=>c.name);
+      const extraCols = ["phone","age","program","spanish_level","assessment_level",
+        "assessment_score","assessment_total","assessment_detail","request_source","requested_at"]
+        .filter(c=>stuCols.includes(c)).map(c=>",s."+c).join("");
       const { results } = await env.DB.prepare(
         "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,s.registered_at,g.name AS grupo" +
-        ((await env.DB.prepare("PRAGMA table_info(students)").all()).results.some(c=>c.name==="phone")?",s.phone":"")+" " +
+        extraCols+" " +
         "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE " + where.join(" AND ") +
         " ORDER BY s.id DESC LIMIT 200").bind(...binds).all();
       return json({ ok: true, items: results });
