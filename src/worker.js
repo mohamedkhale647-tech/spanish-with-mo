@@ -3388,18 +3388,34 @@ async function api(request, env, url) {
       if (!status) return bad("Estado no válido");
       const starts_at = b.starts_at === undefined ? ses.starts_at : str(b.starts_at, 40);
       if (!starts_at || isNaN(Date.parse(starts_at))) return bad("Fecha y hora no válidas");
-      await env.DB.prepare("UPDATE class_sessions SET status=?,starts_at=? WHERE id=?")
-        .bind(status, starts_at, id).run();
-      if (ses.group_id && (status !== ses.status || starts_at !== ses.starts_at)) {
+      const ends_at = b.ends_at === undefined ? ses.ends_at : (str(b.ends_at, 40) || null);
+      if (ends_at && isNaN(Date.parse(ends_at))) return bad("Hora de fin no válida");
+      const topic = b.topic === undefined && b.title === undefined && b.tema === undefined
+        ? ses.topic : str(b.topic || b.title || b.tema, 200);
+      if (!topic) return bad("Falta el tema de la clase");
+      let group_id = ses.group_id;
+      if (b.group_id !== undefined || b.group !== undefined || b.grupo !== undefined) {
+        const g = await resolveGroup(b); if (g.error) return bad(g.error);
+        group_id = g.id;
+      }
+      await env.DB.prepare(
+        "UPDATE class_sessions SET status=?,starts_at=?,ends_at=?,topic=?,group_id=? WHERE id=?")
+        .bind(status, starts_at, ends_at, topic, group_id, id).run();
+      const changed = status !== ses.status || starts_at !== ses.starts_at
+        || topic !== ses.topic || group_id !== ses.group_id;
+      if (changed) {
         const titles = { postponed: "Clase aplazada: ", cancelled: "Clase cancelada: ",
-          scheduled: "Clase reprogramada: " };
-        await notifyStudents(env, { audience_type: "group", group_id: ses.group_id,
-          type: "clase_" + status,
-          title: (titles[status] || "Cambio de clase: ") + (ses.topic || ""),
-          body: status === "cancelled" ? "Esta clase no se hace. Mo te avisa la nueva fecha."
-            : "Nueva fecha: " + starts_at.slice(0, 16).replace("T", " ") + " (hora de El Cairo).",
-          link: "/calendario/",
-          dedupe_key: "session-" + id + "-" + status + "-" + starts_at });
+          scheduled: "Clase reprogramada: ", done: "Clase hecha: ", live: "Clase en vivo: " };
+        const audiences = [...new Set([ses.group_id, group_id].filter(Boolean))];
+        for (const gid of audiences) {
+          await notifyStudents(env, { audience_type: "group", group_id: gid,
+            type: "clase_" + status,
+            title: (titles[status] || "Cambio de clase: ") + topic,
+            body: status === "cancelled" ? "Esta clase no se hace. Mo te avisa la nueva fecha."
+              : "Fecha: " + starts_at.slice(0, 16).replace("T", " ") + " (hora de El Cairo).",
+            link: "/calendario/",
+            dedupe_key: "session-" + id + "-" + gid + "-" + status + "-" + starts_at + "-" + topic });
+        }
       }
       const item = await env.DB.prepare(
         "SELECT cs.id,cs.group_id,cs.starts_at,cs.ends_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
