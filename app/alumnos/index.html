@@ -27,7 +27,7 @@
 .sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
 .modal{display:none;position:fixed;inset:0;background:rgba(8,47,85,.55);z-index:60;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
-.modal-box{background:#fff;color:#0F2744;border-radius:16px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.modal-box{background:#fff;color:#0F2744;border-radius:16px;padding:20px;max-width:860px;width:100%;max-height:90vh;overflow:auto}
 .modal-box label{display:block;margin:10px 0 4px;font-weight:700}
 .modal-box input,.modal-box select{width:100%}
 .toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#0B3D6E;color:#fff;border-radius:10px;padding:12px 18px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
@@ -70,6 +70,13 @@
 </section>
 <div class="msg" id="msg">Cargando datos reales…</div>
 <section id="pendingBox"></section>
+<section class="msg" id="quickMistake"><b>Registrar error en clase · rápido</b>
+<div class="row"><label>Alumno <select id="qmStudent" aria-label="Alumno del error"></select></label>
+<label>Categoría <select id="qmCat"><option>gramática</option><option>vocabulario</option><option>pronunciación</option><option>comprensión</option><option>fluidez</option><option>escritura</option><option>ortografía</option><option>otro</option></select></label>
+<label>Sesión <select id="qmSession"><option value="">—</option>${""}</select></label></div>
+<div class="row"><input id="qmNote" placeholder="Nota del error (ej.: dice yo es en vez de yo soy)" style="flex:1;min-width:220px">
+<button class="btn navy" id="qmSave" type="button" style="background:#0B3D6E;color:#fff">Guardar error en D1</button></div>
+<p class="em">Se guarda en el perfil del alumno y alimenta su feedback. Tú lo revisas antes de enviar nada.</p></section>
 <section class="kpis" id="kpis"></section>
 <section class="card"><div class="sec">Escuela por nivel</div><h2>Resumen por nivel</h2>
 <div class="niveles" id="niveles"></div><p class="fuente" id="nivelesFuente"></p></section>
@@ -278,6 +285,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
    <div><b>${esc(s.name)}</b><div class="em">${esc(s.email)}${s.groupName?" · "+esc(s.groupName):""}${s.level?" · "+esc(s.level):""}</div></div>
    <span class="badge">${esc(s.fuente)} · ${esc(s.status)}</span></div>
    <div class="row">
+    <button class="btn sm" type="button" data-profile="${esc(s.email)}">Perfil completo</button>
     <button class="btn sm" type="button" data-wa-student="${esc(s.email)}">WhatsApp · plantilla</button>
     <a class="btn sm" href="mailto:${esc(s.email)}">Correo</a>
     <a class="btn sm" href="/app/tareas/">Ver entregas</a>
@@ -296,6 +304,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
  document.querySelectorAll(".stu").forEach(card=>{
   const s=students.find(x=>x.email===card.dataset.email);if(!s)return;
   const waB=card.querySelector("[data-wa-student]");if(waB)waB.onclick=()=>openWaStudent(s);
+  const pfB=card.querySelector("[data-profile]");if(pfB)pfB.onclick=()=>openProfile(s);
   if(!s.d1_id)return;
   const save=async(payload,what)=>{status("Guardando "+what+" de "+s.name+" en D1…");
    const r=await apiD1("PATCH","/api/students/"+s.d1_id,payload);
@@ -304,6 +313,10 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
   card.querySelector(".grp").onchange=e=>save({group_id:Number(e.target.value)||null},"grupo");
   card.querySelector(".lvl").onchange=e=>save({level:e.target.value},"nivel");
  });
+ const qms=$("qmStudent"); if(qms){const cur=qms.value;
+  qms.innerHTML=students.filter(x=>x.d1_id).map(x=>`<option value="${x.d1_id}">${esc(x.name)} · ${esc(x.groupName||"sin grupo")}</option>`).join("");
+  if(cur)qms.value=cur;
+  $("qmSession").innerHTML='<option value="">—</option>'+[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Sesión ${n}</option>`).join("");}
  const pend=students.filter(s=>s.d1_id&&s.status==="pending");
  const paySel=(cls,val)=>`<select class="${cls}" aria-label="Estado de cuota">${["pendiente","parcial","pagado"].map(o=>`<option ${o===val?"selected":""}>${o}</option>`).join("")}</select>`;
  const notifHtml=notifs.length?`<div class="msg"><b>Avisos nuevos (${unread} sin leer)</b>`
@@ -449,6 +462,8 @@ $("taskGroup").onclick=()=>{
  const list=scoped();
  openModal("Enviar tarea grupal",`<p>Grupo: <b>${esc($("swm-active-group-name").textContent)}</b> · ${list.length} alumno(s)</p>
   <label>Título</label><input id="tgTitle" placeholder="Ej.: Graba 1 minuto">
+  <label>Tipo</label><select id="tgCat"><option value="grammar">Grammar · gramática</option><option value="vocab">Vocab · vocabulario</option><option value="escucha">Escucha</option><option value="lectura">Lectura</option><option value="conversación">Conversación</option><option value="escritura">Escritura</option><option value="otro">Otro</option></select>
+  <label>Sesión B1.1</label><select id="tgSession"><option value="">Sin sesión</option>${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Sesión ${n}</option>`).join("")}</select>
   <label>Descripción</label><textarea id="tgDesc" placeholder="Instrucciones para el grupo…"></textarea>
   <label>Entrega (opcional)</label><input id="tgDue" type="date">
   <div class="row"><button class="btn navy" id="tgSave" type="button" style="background:#0B3D6E;color:#fff">Publicar tarea en D1</button></div>`);
@@ -458,10 +473,106 @@ $("taskGroup").onclick=()=>{
   if(!title){status("⚠ Escribe el título de la tarea primero.");$("tgTitle").focus();return}
   status("Publicando tarea en D1…");
   const r=await apiD1("POST","/api/tasks",{group_id:Number(selGroup)||undefined,
-   title,description:$("tgDesc").value.trim(),due_at:$("tgDue").value||undefined,
+   title,description:$("tgDesc").value.trim(),due_at:$("tgDue").value||undefined,category:$("tgCat").value,session_num:$("tgSession").value?Number($("tgSession").value):undefined,task_type:$("tgCat").value,
    status:"published"});
   if(!r.ok){status("No se pudo publicar la tarea: "+r.error);return}
   closeModal();toast("✓ Tarea «"+title+"» publicada en D1.");load()}};
+
+async function openProfile(s){
+ if(!s.d1_id){openModal("Perfil de "+s.name,"<p>Este alumno solo está en Firebase. Regístralo en D1 para ver su perfil completo.</p>");return}
+ openModal("Perfil de "+s.name,"<p>Cargando perfil desde D1…</p>");
+ const r=await apiD1("GET","/api/students/"+s.d1_id+"/profile");
+ if(!r.ok){$("modalBody").innerHTML="<p>No se pudo cargar: "+esc(r.error)+"</p>";return}
+ const st=r.student,sum=r.summary||{};
+ const list=(arr,f,empty)=>arr&&arr.length?arr.map(f).join(""):'<p class="em">'+empty+"</p>";
+ const cats=Object.entries(sum.errores_por_categoria||{}).map(([k,v])=>esc(k)+": "+v).join(" · ")||"sin errores registrados";
+ openModal("Perfil de "+st.full_name,`
+  <p><b>${esc(st.grupo||"Sin grupo")} · ${esc(st.level||"")} · ${esc(st.status||"")}</b>${st.phone?" · WhatsApp "+esc(st.phone):""}</p>
+  <p>Actividad: <b>${sum.eventos||0}</b> eventos · respuestas <b>${sum.aciertos||0}/${sum.respuestas||0}</b> · errores abiertos <b>${sum.errores_abiertos||0}</b><br>Errores por categoría: ${cats}</p>
+  ${st.payment_total!=null?`<p>Pago 2 cuotas: <b>${esc(st.payment_total)} ${esc(st.payment_currency||"")}</b> · 1ª ${esc(st.payment_first_status||"pendiente")} · 2ª ${esc(st.payment_second_status||"pendiente")}</p>`:""}
+  <h3>Errores clasificados</h3>
+  ${list(r.mistakes,m=>`<div class="row"><span><b>${esc(m.category)}</b>${m.session_num?" · Sesión "+m.session_num:""} · ${esc(m.note||"")}${m.example_wrong?" · «"+esc(m.example_wrong)+"» → «"+esc(m.example_right||"")+"»":""} · ${esc(m.status)}</span>${m.status!=="resolved"?`<button class="btn sm" type="button" data-resolve="${m.id}">Marcar resuelto</button>`:""}</div>`,"Sin errores registrados todavía.")}
+  <h3>Feedback enviado y borradores</h3>
+  ${list(r.feedback,f=>`<div class="row"><span><b>${esc(f.status)}</b> · ${esc(f.channel)} · ${esc(String(f.created_at||"").slice(0,16))}<br>${esc(f.body)}</span></div>`,"Sin feedback todavía.")}
+  <h3>Entregas</h3>
+  ${list(r.submissions,x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b>${x.category?" · "+esc(x.category):""}${x.session_num?" · Sesión "+x.session_num:""} · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br>${esc(String(x.answer_text||"").slice(0,220))}</span><button class="btn sm" type="button" data-ai-sub="${x.id}">Borrador AI</button></div>`,"Sin entregas en D1.")}
+  <h3>Tareas del grupo (Grammar / Vocab)</h3>
+  ${list(r.group_tasks,t=>`<div class="row"><span><b>${esc(t.title)}</b> · ${esc(t.category||"sin tipo")}${t.session_num?" · Sesión "+t.session_num:""} · ${esc(t.status||"")}</span></div>`,"Sin tareas del grupo.")}
+  <h3>Actividad reciente en sesiones</h3>
+  ${list((r.activity||[]).slice(0,15),a=>`<div class="row"><span>Sesión ${esc(a.session_num||"—")} · ${esc(a.section||"")} · ${esc(a.activity_type)}${a.correct===1?" · ✓":a.correct===0?" · ✗":""} · ${esc(String(a.created_at||"").slice(0,16))}</span></div>`,"Sin actividad registrada.")}
+  <h3>Evaluaciones y asistencia</h3>
+  ${list(r.evaluations,e=>`<div class="row"><span>${esc(e.type||"evaluación")}: ${esc(e.score)}/${esc(e.max_score||10)} · ${esc(e.notes||"")}</span></div>`,"Sin evaluaciones.")}
+  ${list(r.attendance,a=>`<div class="row"><span>Asistencia: ${esc(a.status)} · ${esc(a.topic||"")} · ${esc(String(a.created_at||"").slice(0,10))}</span></div>`,"Sin asistencia.")}
+  <h3>Feedback rápido (tú apruebas antes de enviar)</h3>
+  <label>Texto o nota para el borrador</label><textarea id="pfText" rows="3" placeholder="Pega la respuesta del alumno o tu nota…"></textarea>
+  <div class="row"><button class="btn sm" type="button" id="pfDraft">Generar borrador AI</button>
+  <button class="btn sm" type="button" id="pfRecord">Grabar nota de voz · 1 min</button>
+  <span class="em" id="pfRecState"></span></div>
+  <label>Borrador editable</label><textarea id="pfBody" rows="6"></textarea>
+  <p class="em" id="pfNote"></p>
+  <div class="row"><button class="btn sm" type="button" id="pfSaveDraft">Guardar borrador</button>
+  <button class="btn sm navy" type="button" id="pfSendSite" style="background:#0B3D6E;color:#fff">Aprobar y enviar en el sitio</button>
+  <button class="btn sm" type="button" id="pfSendWa">Aprobar y abrir WhatsApp</button></div>`);
+ let aiUsed=false,subId=null;
+ const draft=async(payload)=>{
+  status("Generando borrador… nada se envía sin tu aprobación.");
+  const d=await apiD1("POST",payload.audio_base64?"/api/ai/audio-feedback":"/api/ai/feedback-draft",
+   {student_id:s.d1_id,...payload});
+  if(!d.ok){status("No se pudo: "+d.error);return}
+  aiUsed=!!d.ai;$("pfBody").value=d.draft||"";
+  $("pfNote").textContent=(d.transcript?"Transcripción: "+d.transcript+" · ":"")
+   +(d.note||"")+" "+(d.aviso||"")
+   +((d.suggested_mistakes||[]).length?" Errores sugeridos: "+d.suggested_mistakes.map(m=>m.category+": "+m.note).join(" · "):"");
+  status("✓ Borrador listo. Revísalo, edítalo y apruébalo tú.");};
+ $("pfDraft").onclick=()=>draft({text:$("pfText").value.trim(),submission_id:subId||undefined});
+ document.querySelectorAll("[data-ai-sub]").forEach(b=>b.onclick=()=>{
+  subId=Number(b.dataset.aiSub);draft({submission_id:subId});});
+ document.querySelectorAll("[data-resolve]").forEach(b=>b.onclick=async()=>{
+  const x=await apiD1("PATCH","/api/mistakes/"+b.dataset.resolve,{status:"resolved"});
+  if(!x.ok){status("No se pudo: "+x.error);return}toast("✓ Error marcado resuelto.");openProfile(s);});
+ let rec=null,chunks=[];
+ $("pfRecord").onclick=async()=>{
+  if(rec&&rec.state==="recording"){rec.stop();return}
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   rec=new MediaRecorder(stream);chunks=[];
+   rec.ondataavailable=e=>chunks.push(e.data);
+   rec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());
+    $("pfRecState").textContent="Transcribiendo con Workers AI…";
+    const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
+    const buf=await blob.arrayBuffer();let bin="";
+    new Uint8Array(buf).forEach(c=>bin+=String.fromCharCode(c));
+    await draft({audio_base64:btoa(bin)});$("pfRecState").textContent="";};
+   rec.start();$("pfRecState").textContent="Grabando… toca otra vez para parar (máx. 1 minuto).";
+   setTimeout(()=>{if(rec&&rec.state==="recording")rec.stop()},60000);
+  }catch(e){status("No se pudo grabar: permite el micrófono o escribe la nota.");}};
+ const saveFb=async(statusFb,channel)=>{
+  const text=$("pfBody").value.trim();
+  if(!text){status("⚠ Genera o escribe el feedback primero.");return null}
+  const x=await apiD1("POST","/api/feedback",{student_id:s.d1_id,body:text,
+   channel,status:statusFb,ai_assisted:aiUsed,submission_id:subId||undefined});
+  if(!x.ok){status("No se pudo guardar: "+x.error);return null}
+  return text;};
+ $("pfSaveDraft").onclick=async()=>{if(await saveFb("draft","site"))toast("✓ Borrador guardado en D1, sin enviar.")};
+ $("pfSendSite").onclick=async()=>{if(await saveFb("sent","site")){toast("✓ Feedback aprobado y enviado en el sitio.");openProfile(s);}};
+ $("pfSendWa").onclick=async()=>{
+  const text=await saveFb("sent","whatsapp");if(!text)return;
+  const phone=phoneOf(s);
+  if(!phone){status("Feedback guardado, pero el alumno no tiene WhatsApp registrado.");return}
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(text),"_blank","noopener");
+  toast("✓ Feedback aprobado: WhatsApp abierto con el mensaje listo.");};
+}
+document.addEventListener("click",async e=>{
+ if(e.target.id!=="qmSave")return;
+ const sid=Number($("qmStudent").value),note=$("qmNote").value.trim();
+ if(!sid){status("⚠ Elige el alumno primero.");return}
+ if(!note){status("⚠ Escribe la nota del error.");$("qmNote").focus();return}
+ status("Guardando error en D1…");
+ const r=await apiD1("POST","/api/mistakes",{student_id:sid,category:$("qmCat").value,
+  session_num:$("qmSession").value?Number($("qmSession").value):undefined,note,source:"clase"});
+ if(!r.ok){status("No se pudo guardar el error: "+r.error);return}
+ $("qmNote").value="";toast("✓ Error guardado en el perfil del alumno.");});
+
 
 function waContext(s){
  const next=[...sessions].filter(x=>x.status!=="done"&&x.status!=="cancelled"

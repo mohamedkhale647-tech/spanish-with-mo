@@ -34,5 +34,8 @@
         "GroupChatRoom"
       ]
     }
-  ]
+  ],
+  "ai": {
+    "binding": "AI"
+  }
 }

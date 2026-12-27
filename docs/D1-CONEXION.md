@@ -182,3 +182,16 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   con filtro; el panel la refresca cada 15 s.
 - Captura: `assets/swm-activity.js`, montado desde `swm-theme.js` en las
   sesiones B1.1 sin tocar su contenido. Sin cuenta, queda en cola local.
+
+## Perfil, errores y feedback (2026-12-27)
+- `GET /api/students/:id/profile` (profesor): alumno, grupo, pagos,
+  actividad, errores clasificados, feedback, entregas, evaluaciones,
+  asistencia y tareas Grammar/Vocab del grupo.
+- `POST /api/mistakes` + `PATCH /api/mistakes/:id`: error rápido en clase
+  (categoría, sesión, nota, ejemplo mal→bien) en `student_mistakes`.
+- `POST /api/feedback`: borrador o envío aprobado por Mo en
+  `student_feedback`; nunca automático.
+- `POST /api/ai/feedback-draft` y `/api/ai/audio-feedback`: Workers AI
+  (binding `AI`, Whisper + Llama) propone transcripción/borrador; si AI no
+  responde, borrador por reglas desde errores guardados. Mo revisa y aprueba.
+- Tareas con `category` (grammar/vocab/…), `session_num` y `task_type`.

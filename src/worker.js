@@ -176,20 +176,90 @@ async function ensureActivitySchema(env) {
 const ACT_TYPES = ["answer","writing","recording","section_open",
   "section_complete","session_complete","reveal","speaking"];
 
+// ---- Revisión, errores y feedback (D1) ----
+// Perfil del alumno, errores clasificados durante la clase y feedback que
+// Mo revisa y aprueba antes de enviar. Workers AI solo propone borrador.
+async function ensureReviewSchema(env) {
+  await ensureFeatureSchema(env); await ensureActivitySchema(env);
+  for (const col of ["category TEXT","session_num INTEGER","task_type TEXT"]) {
+    try { await env.DB.prepare("ALTER TABLE tasks ADD COLUMN "+col).run(); }
+    catch(e){ if(!/duplicate column/i.test(String(e&&e.message||e))) throw e; }
+  }
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS student_mistakes("+
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, student_id INTEGER, group_id INTEGER,"+
+    "session_num INTEGER, session_slug TEXT, category TEXT, note TEXT,"+
+    "example_wrong TEXT, example_right TEXT, source TEXT, status TEXT DEFAULT 'open',"+
+    "created_at TEXT DEFAULT CURRENT_TIMESTAMP, resolved_at TEXT)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS student_feedback("+
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, student_id INTEGER, submission_id INTEGER,"+
+    "session_num INTEGER, body TEXT, channel TEXT DEFAULT 'site',"+
+    "status TEXT DEFAULT 'draft', ai_assisted INTEGER DEFAULT 0,"+
+    "created_at TEXT DEFAULT CURRENT_TIMESTAMP, sent_at TEXT)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_mistakes_student "+
+    "ON student_mistakes(student_id, created_at)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_feedback_student "+
+    "ON student_feedback(student_id, created_at)").run();
+}
+const MISTAKE_CATS=["gramática","vocabulario","pronunciación","comprensión",
+  "fluidez","escritura","ortografía","otro"];
+function ruleDraft(name, mistakes, answer) {
+  const cats=[...new Set((mistakes||[]).map(m=>m.category).filter(Boolean))];
+  const lines=["Hola "+(name||"")+", buen trabajo. Revisé tu práctica."];
+  if(cats.length) lines.push("Para mejorar, trabaja hoy en: "+cats.join(", ")+".");
+  (mistakes||[]).slice(0,3).forEach(m=>{
+    if(m.example_wrong&&m.example_right)
+      lines.push("Ojo: «"+m.example_wrong+"» → «"+m.example_right+"».");
+    else if(m.note) lines.push("Ojo ("+(m.category||"error")+"): "+m.note);
+  });
+  if(answer) lines.push("Tu respuesta tiene ideas claras; ahora repítela en voz alta corrigiendo esos puntos.");
+  lines.push("Tarea corta: escribe 3 frases nuevas usando la forma correcta y grábate 1 minuto.");
+  return lines.join("\n");
+}
+async function aiDraft(env, name, mistakes, text) {
+  const fallback=ruleDraft(name,mistakes,text);
+  if(!env.AI) return {draft:fallback, ai:false,
+    note:"Workers AI no está enlazado: borrador por reglas desde errores guardados."};
+  try{
+    const prompt="Eres profesor de español B1 para alumnos egipcios. Escribe feedback breve, claro y amable en español simple (máx. 120 palabras), sin inventar datos. Alumno: "+(name||"")+
+      ". Errores registrados: "+JSON.stringify((mistakes||[]).slice(0,8))+
+      ". Texto/transcripción a revisar: "+String(text||"").slice(0,3000)+
+      ". Termina con una tarea corta de práctica. Devuelve solo el feedback.";
+    const r=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",
+      {messages:[{role:"user",content:prompt}],max_tokens:350});
+    const draft=String(r&&r.response||"").trim();
+    return draft?{draft,ai:true,note:"Borrador de Workers AI: revísalo antes de enviar."}
+      :{draft:fallback,ai:false,note:"Workers AI no devolvió texto: borrador por reglas."};
+  }catch(e){ return {draft:fallback,ai:false,
+    note:"Workers AI no respondió ("+String(e&&e.message||e).slice(0,120)+"): borrador por reglas."}; }
+}
+function suggestedMistakes(text) {
+  const t=" "+String(text||"").toLowerCase()+" ", out=[];
+  const rules=[
+    [/ yo es | yo tiene | yo quiere /,"gramática","Conjugación de yo (soy/tengo/quiero)"],
+    [/ quiero que (tú |él |ella )?(viene|tiene|hace|puede) /,"gramática","Quiero que + subjuntivo"],
+    [/ me gustaría que (tú |él |ella )?(viene|tiene) /,"gramática","Me gustaría que + subjuntivo"],
+    [/ ayer (voy|vengo|tengo) /,"gramática","Pasado con ayer"],
+    [/ estoy (cansado|cansada) de (hacer|estudiar) /,"vocabulario","Expresión con estar cansado de"],
+  ];
+  for(const [re,cat,note] of rules) if(re.test(t)) out.push({category:cat,note});
+  return out;
+}
+
+
 async function api(request, env, url) {
   if (!env.DB) return json({ ok: false, error: "D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
     await ensureFeatureSchema(env);
-    await ensureActivitySchema(env);
+    await ensureReviewSchema(env);
     const tables = ["groups", "students", "class_sessions", "attendance",
       "tasks", "task_submissions", "progress_evaluations",
-      "notifications", "community_posts", "session_activity"];
+      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback"];
     const counts = {};
     for (const t of tables) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
       counts[t] = row ? row.n : 0;
     }
-    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, counts });
+    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, counts });
   }
   if (url.pathname === "/api/levels") {
     // Estructura de todo el sitio: 12 subniveles A1.1–B2.3, sin C1/C2.
@@ -666,7 +736,126 @@ async function api(request, env, url) {
     return !!(await env.DB.prepare(`SELECT id FROM ${table} WHERE id=?`).bind(id).first());
   }
   try {
-    await ensureFeatureSchema(env);
+
+    await ensureReviewSchema(env);
+    // Perfil completo del alumno (solo profesor): todo desde D1.
+    const profMatch = path.match(/^\/api\/students\/(\d+)\/profile$/);
+    if (profMatch && method === "GET") {
+      const id = Number(profMatch[1]);
+      const student = await env.DB.prepare(
+        "SELECT s.*,g.name AS grupo FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE s.id=?")
+        .bind(id).first();
+      if (!student) return notFound("El alumno");
+      const q = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results || [];
+      const [activity, mistakes, feedback, subs, evals, att, tasksG] = await Promise.all([
+        q("SELECT session_num,section,activity_type,correct,score,detail,created_at FROM session_activity WHERE student_id=? ORDER BY id DESC LIMIT 80", id),
+        q("SELECT * FROM student_mistakes WHERE student_id=? ORDER BY id DESC LIMIT 100", id),
+        q("SELECT * FROM student_feedback WHERE student_id=? ORDER BY id DESC LIMIT 50", id),
+        q("SELECT ts.id,ts.task_id,ts.answer_text,ts.status,ts.score,ts.feedback,ts.submitted_at,t.title AS tarea,t.category,t.session_num FROM task_submissions ts LEFT JOIN tasks t ON t.id=ts.task_id WHERE ts.student_id=? ORDER BY ts.id DESC LIMIT 50", id),
+        q("SELECT type,score,max_score,notes,evaluated_at FROM progress_evaluations WHERE student_id=? ORDER BY id DESC LIMIT 50", id),
+        q("SELECT a.status,a.notes,a.created_at,cs.topic FROM attendance a LEFT JOIN class_sessions cs ON cs.id=a.session_id WHERE a.student_id=? ORDER BY a.id DESC LIMIT 50", id),
+        student.group_id ? q("SELECT id,title,description,category,session_num,task_type,due_at,status FROM tasks WHERE group_id=? ORDER BY id DESC LIMIT 50", student.group_id) : Promise.resolve([]),
+      ]);
+      const answers = activity.filter(a=>a.activity_type==="answer");
+      const byCat = {};
+      mistakes.forEach(m=>{ byCat[m.category||"otro"]=(byCat[m.category||"otro"]||0)+1; });
+      const bySession = {};
+      activity.forEach(a=>{ const k=a.session_num||0; bySession[k]=(bySession[k]||0)+1; });
+      return json({ ok:true, student, activity, mistakes, feedback,
+        submissions:subs, evaluations:evals, attendance:att, group_tasks:tasksG,
+        summary:{ eventos:activity.length, respuestas:answers.length,
+          aciertos:answers.filter(a=>a.correct===1).length,
+          errores_abiertos:mistakes.filter(m=>m.status!=="resolved").length,
+          errores_por_categoria:byCat, actividad_por_sesion:bySession } });
+    }
+    // Registrar error rápido durante la clase.
+    if (path === "/api/mistakes" && method === "POST") {
+      const b = await body(), sid = posInt(b.student_id);
+      const category = str(b.category, 40).toLowerCase();
+      if (!sid || !(await exists("students", sid))) return bad("Elige un alumno válido de D1");
+      if (!MISTAKE_CATS.includes(category)) return bad("Categoría no válida: "+MISTAKE_CATS.join(", "));
+      const note = str(b.note, 500), wrong = str(b.example_wrong, 300), right = str(b.example_right, 300);
+      if (!note && !wrong) return bad("Escribe la nota del error o el ejemplo");
+      const stu = await env.DB.prepare("SELECT group_id FROM students WHERE id=?").bind(sid).first();
+      const r = await env.DB.prepare(
+        "INSERT INTO student_mistakes(student_id,group_id,session_num,category,note,example_wrong,example_right,source) VALUES(?,?,?,?,?,?,?,?)")
+        .bind(sid, stu?stu.group_id:null, posInt(b.session_num), category,
+          note||null, wrong||null, right||null, str(b.source,30)||"clase").run();
+      const item = await env.DB.prepare("SELECT * FROM student_mistakes WHERE id=?")
+        .bind(r.meta.last_row_id).first();
+      return json({ ok:true, item }, 201);
+    }
+    const mistMatch = path.match(/^\/api\/mistakes\/(\d+)$/);
+    if (mistMatch && method === "PATCH") {
+      const b = await body(), status = str(b.status,20);
+      if (!["open","resolved"].includes(status)) return bad("Estado no válido");
+      await env.DB.prepare("UPDATE student_mistakes SET status=?,resolved_at=CASE WHEN ?='resolved' THEN CURRENT_TIMESTAMP ELSE NULL END WHERE id=?")
+        .bind(status,status,Number(mistMatch[1])).run();
+      return json({ ok:true });
+    }
+    // Feedback: Mo lo guarda como borrador o lo envía; nunca automático.
+    if (path === "/api/feedback" && method === "POST") {
+      const b = await body(), sid = posInt(b.student_id);
+      const text = str(b.body, 3000);
+      if (!sid || !(await exists("students", sid))) return bad("Elige un alumno válido de D1");
+      if (!text) return bad("Escribe el feedback antes de guardar");
+      const channel = oneOf(str(b.channel,20), ["site","whatsapp"], "site");
+      const status = oneOf(str(b.status,20), ["draft","sent"], "draft");
+      if (!channel || !status) return bad("Canal o estado no válido");
+      const r = await env.DB.prepare(
+        "INSERT INTO student_feedback(student_id,submission_id,session_num,body,channel,status,ai_assisted,sent_at) VALUES(?,?,?,?,?,?,?,CASE WHEN ?='sent' THEN CURRENT_TIMESTAMP END)")
+        .bind(sid, posInt(b.submission_id), posInt(b.session_num), text, channel, status,
+          b.ai_assisted?1:0, status).run();
+      if (status==="sent" && posInt(b.submission_id)) {
+        try{ await env.DB.prepare("UPDATE task_submissions SET feedback=?,status='reviewed',reviewed_at=CURRENT_TIMESTAMP WHERE id=?")
+          .bind(text, posInt(b.submission_id)).run(); }catch(e){}
+      }
+      const item = await env.DB.prepare("SELECT * FROM student_feedback WHERE id=?")
+        .bind(r.meta.last_row_id).first();
+      return json({ ok:true, item }, 201);
+    }
+    // Borrador AI/reglas: propone, Mo revisa y aprueba. No envía nada.
+    if (path === "/api/ai/feedback-draft" && method === "POST") {
+      const b = await body(), sid = posInt(b.student_id);
+      if (!sid || !(await exists("students", sid))) return bad("Elige un alumno válido de D1");
+      const stu = await env.DB.prepare("SELECT full_name FROM students WHERE id=?").bind(sid).first();
+      let text = str(b.text, 4000);
+      if (!text && posInt(b.submission_id)) {
+        const sub = await env.DB.prepare("SELECT answer_text FROM task_submissions WHERE id=?")
+          .bind(posInt(b.submission_id)).first();
+        text = sub ? String(sub.answer_text||"") : "";
+      }
+      const { results: mistakes } = await env.DB.prepare(
+        "SELECT category,note,example_wrong,example_right FROM student_mistakes WHERE student_id=? AND status='open' ORDER BY id DESC LIMIT 8")
+        .bind(sid).all();
+      const out = await aiDraft(env, stu?stu.full_name:"", mistakes, text);
+      return json({ ok:true, ...out, suggested_mistakes:suggestedMistakes(text),
+        aviso:"Borrador sin enviar: revísalo y apruébalo tú." });
+    }
+    // Audio de Mo o del alumno: transcripción Workers AI si está enlazado.
+    if (path === "/api/ai/audio-feedback" && method === "POST") {
+      const b = await body(), sid = posInt(b.student_id);
+      if (!sid || !(await exists("students", sid))) return bad("Elige un alumno válido de D1");
+      const b64 = String(b.audio_base64||"");
+      if (!b64 || b64.length > 2800000) return bad("Audio vacío o demasiado grande (máx. ~2 MB, graba 1 minuto)");
+      if (!env.AI) return json({ ok:false, error:"Workers AI no está enlazado todavía: escribe la nota y usa el borrador por reglas." }, 503);
+      let bytes; try{ bytes=[...Uint8Array.from(atob(b64),c=>c.charCodeAt(0))]; }
+      catch(e){ return bad("Audio no válido"); }
+      let transcript="";
+      try{
+        const tr = await env.AI.run("@cf/openai/whisper", { audio: bytes });
+        transcript = String(tr && tr.text || "").trim();
+      }catch(e){ return json({ ok:false, error:"No se pudo transcribir: "+String(e&&e.message||e).slice(0,160) }, 502); }
+      if (!transcript) return json({ ok:false, error:"No se entendió el audio: graba de nuevo cerca del micrófono." }, 422);
+      const stu = await env.DB.prepare("SELECT full_name FROM students WHERE id=?").bind(sid).first();
+      const { results: mistakes } = await env.DB.prepare(
+        "SELECT category,note,example_wrong,example_right FROM student_mistakes WHERE student_id=? AND status='open' ORDER BY id DESC LIMIT 8")
+        .bind(sid).all();
+      const out = await aiDraft(env, stu?stu.full_name:"", mistakes, transcript);
+      return json({ ok:true, transcript, ...out,
+        suggested_mistakes:suggestedMistakes(transcript),
+        aviso:"Transcripción y borrador sin enviar: revísalos y apruébalos tú." });
+    }
     // Notificaciones del profesor: solicitudes y evaluaciones nuevas.
     if (path === "/api/notifications" && method === "GET") {
       const { results } = await env.DB.prepare(
@@ -883,7 +1072,7 @@ async function api(request, env, url) {
         if (v) { where.push(col + "=?"); binds.push(v); }
       }
       const { results } = await env.DB.prepare(
-        "SELECT t.id,t.group_id,t.session_id,t.title,t.description,t.due_at,t.status,t.published_at,g.name AS grupo " +
+        "SELECT t.id,t.group_id,t.session_id,t.title,t.description,t.due_at,t.status,t.published_at,t.category,t.session_num,t.task_type,g.name AS grupo " +
         "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id WHERE " + where.join(" AND ") +
         " ORDER BY t.id DESC LIMIT 200").bind(...binds).all();
       return json({ ok: true, items: results });
@@ -898,13 +1087,17 @@ async function api(request, env, url) {
       if (b.session_id && !session_id) return bad("Sesión no válida");
       if (session_id && !(await exists("class_sessions", session_id))) return bad("La sesión no existe en D1");
       const g = await resolveGroup(b); if (g.error) return bad(g.error);
+      const category = oneOf(str(b.category,30).toLowerCase(),
+        ["grammar","vocab","escucha","lectura","conversación","escritura","otro"], null);
+      if (b.category && !category) return bad("Categoría de tarea no válida");
       const r = await env.DB.prepare(
-        "INSERT INTO tasks(group_id,session_id,title,description,due_at,status,published_at) " +
-        "VALUES(?,?,?,?,?,?,CASE WHEN ?='published' THEN CURRENT_TIMESTAMP END)")
+        "INSERT INTO tasks(group_id,session_id,title,description,due_at,status,published_at,category,session_num,task_type) " +
+        "VALUES(?,?,?,?,?,?,CASE WHEN ?='published' THEN CURRENT_TIMESTAMP END,?,?,?)")
         .bind(g.id, session_id, title, str(b.description || b.instructions || b.descripcion, 2000) || null,
-          str(b.due_at || b.due, 40) || null, status, status).run();
+          str(b.due_at || b.due, 40) || null, status, status,
+          category, posInt(b.session_num), str(b.task_type,40)||null).run();
       const item = await env.DB.prepare(
-        "SELECT t.id,t.group_id,t.session_id,t.title,t.description,t.due_at,t.status,t.published_at,g.name AS grupo " +
+        "SELECT t.id,t.group_id,t.session_id,t.title,t.description,t.due_at,t.status,t.published_at,t.category,t.session_num,t.task_type,g.name AS grupo " +
         "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id WHERE t.id=?").bind(r.meta.last_row_id).first();
       return json({ ok: true, item }, 201);
     }

@@ -179,6 +179,7 @@ function render(){
   ${x.teacher_feedback_audio?`<audio controls src="${esc(x.teacher_feedback_audio)}"></audio>`:""}
   <textarea rows="2" aria-label="Comentarios para el estudiante" placeholder="Escribe tus comentarios para el estudiante…" id="fb-${esc(x.id)}">${esc(fmtVal(x.teacher_feedback||""))}</textarea>
   <div class="fb-row">
+   <button type="button" class="btn" data-act="ai">Borrador AI</button>
    <button type="button" class="btn" data-act="rec">Grabar feedback</button>
    <button type="button" class="btn primary" data-act="send">Enviar al estudiante</button>
    <button type="button" class="btn wa" data-act="wa">${phone?"WhatsApp":"WhatsApp (sin número)"}</button>
@@ -217,6 +218,16 @@ async function act(kind,x,card,btn){
    mr._timer=setInterval(()=>{sec++;st.textContent="Grabando… "+sec+" s / 90 s";if(sec>=90&&mr.state==="recording")mr.stop()},1000);
   }catch(e){st.textContent="No se pudo usar el micrófono: "+e.message}
   return}
+ if(kind==="ai"){
+  if(!x.student_id){st.textContent="Esta entrega aún no está en D1: sincroniza entregas primero.";return}
+  btn.disabled=true;st.textContent="Generando borrador… nada se envía sin tu aprobación.";
+  try{const d=await apiD1("POST","/api/ai/feedback-draft",
+    {student_id:x.student_id,submission_id:x.d1_id||undefined,
+     text:fmtVal(x.response??x.respuesta??x.answer??x.texto??x.text)||undefined});
+   ($("fb-"+x.id)||{}).value=d.draft||"";
+   st.textContent="✓ Borrador listo ("+(d.ai?"Workers AI":"reglas")+"). Revísalo, edítalo y pulsa Enviar tú. "+(d.note||"");
+  }catch(e){st.textContent="No se pudo: "+e.message}
+  btn.disabled=false;return}
  if(kind==="wa"){
   const phone=String(s.phone||s.telefono||s.whatsapp||"").replace(/\D/g,"");
   const msg="Hola "+nameOf(s)+", soy Mo. Comentarios de tu tarea «"+titleOf(x)+"»: "+(txt||x.teacher_feedback||"míralo en tu panel de Spanish with Mo.");
@@ -267,7 +278,7 @@ async function apiD1(method,path,bodyObj){
  if(!r.ok||d.ok===false)throw new Error(d.error||("D1 respondió "+r.status));
  return d}
 const mapD1=it=>({id:"d1-"+it.id,d1_id:it.id,source_id:it.source_id||null,
- student_email:it.email,student_name:it.full_name,level:it.level,grupo:it.grupo,
+ student_id:it.student_id,student_email:it.email,student_name:it.full_name,level:it.level,grupo:it.grupo,
  task_title:it.task_title||it.tarea,session:it.session,type:it.type,
  response:it.answer_text,audio_url:it.audio_url,status:it.status,
  reviewed:it.status==="reviewed",score:it.score,teacher_feedback:it.feedback,
