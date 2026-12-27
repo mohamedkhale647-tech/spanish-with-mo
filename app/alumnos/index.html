@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-movil"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-profesor-idioma"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-movil"><script src="/assets/swm-theme.js?v=20261227-i18n-total"></script><meta name="robots" content="noindex,nofollow">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-alumnos-orden"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-profesor-idioma"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-alumnos-orden"><script src="/assets/swm-theme.js?v=20261227-i18n-total"></script><meta name="robots" content="noindex,nofollow">
 <style>
 .swm-group-ctrl{background:#FAF8F3;color:#0F2744;padding:20px;overflow-x:clip}
 .swm-group-ctrl .crumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
@@ -38,6 +38,33 @@
 .prev-stu h3{margin:0 0 6px}.prev-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 html[data-theme="dark"] .prev-stu,html.dark .prev-stu{border-color:#334155}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.swm-group-ctrl{padding:12px}.prev-cols{grid-template-columns:1fr}}
+
+/* alumnos-orden-20261227: ui-ux-pro-max — un CTA, jerarquía, aire, 44px */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E3E7EC;padding:12px 24px!important}
+.top .search{flex:1 1 260px;min-width:200px;display:flex;align-items:center;gap:8px;border:1px solid #E3E7EC;border-radius:999px;padding:0 16px;background:#F8F7F3}
+.top .search input{flex:1;border:0!important;background:transparent!important;min-height:44px;outline:none;font-size:15px;color:#243447}
+.top .btn,.top .logout-top{min-height:44px;border-radius:999px;white-space:nowrap;text-decoration:none}
+.top .user{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+.top .ava{width:42px;height:42px;border-radius:50%;background:#0B3D6E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.icon-btn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid #E3E7EC;background:#fff;color:#0B3D6E;cursor:pointer}
+.swm-group-ctrl{max-width:1280px;margin:0 auto}
+.swm-group-ctrl .head{margin:4px 0 18px}
+.swm-group-ctrl h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.01em}
+.selbar{display:flex;flex-direction:column;gap:18px}
+.selrow{align-items:center;gap:10px;margin:0}
+.selrow>b{flex:0 0 100%;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7C93AC}
+.selbar .chip,.selbar .btn{min-height:44px;border-radius:999px;text-decoration:none}
+.selbar label{display:inline-flex;align-items:center;gap:8px;margin:0}
+#prevSessionBtn{background:#0B3D6E!important;color:#fff!important;border:1px solid #0B3D6E!important}
+#startClassBtn{background:#fff!important;color:#0B3D6E!important;border:1.5px solid #0B3D6E!important}
+.msg{text-align:start}
+.msg>b,.msg>h2{display:block;font-size:19px;color:#082F55;margin-bottom:6px}
+#panelStatus{border-radius:14px}
+html[data-swm-theme="dark"] .top{background:#000!important;border-color:#2b2b2b}
+html[data-swm-theme="dark"] .top .search{background:#111;border-color:#2b2b2b}
+html[data-swm-theme="dark"] .top .search input{color:#fff}
+html[data-swm-theme="dark"] .msg>b{color:#fff}
+@media(max-width:640px){.top{padding:10px 14px!important}.top .search{order:2;flex:1 1 100%}.top .user{margin-inline-start:0}.top .btn{flex:1 1 auto}.selrow>b{flex-basis:100%}.selbar .chip,.selbar .btn{flex:1 1 auto}}
 </style></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
