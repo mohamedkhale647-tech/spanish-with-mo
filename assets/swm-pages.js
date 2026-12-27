@@ -115,18 +115,18 @@ async function destinoPorRol(u){
 }
 export async function authPage(kind){
  const T={login:["Entrar","Entra con tu cuenta para ver tus sesiones, tareas y calendario."],
-  register:["Crear cuenta","Crea tu cuenta de estudiante. Mo activa tu nivel y tu grupo."],
+  register:["Crear cuenta","Alumno sin contraseña: te enviamos un enlace seguro a tu correo. Mo activa tu nivel y tu grupo."],
   forgot:["Recuperar contraseña","Escribe tu correo y te enviamos un enlace para crear una contraseña nueva."],
   reset:["Contraseña nueva","Escribe tu contraseña nueva."],
   mfa:["Verificación en dos pasos","Protege tu cuenta con un segundo paso al entrar."]}[kind];
  const fields=kind==="register"?`<label>Nombre</label><input id="name" autocomplete="name" placeholder="Tu nombre"><label>Teléfono / WhatsApp</label><input id="phone" type="tel" autocomplete="tel" placeholder="+20 1xx xxx xxxx"><label>Nivel</label><select id="level">${["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"].map(l=>`<option ${l==="B1.1"?"selected":""}>${l}</option>`).join("")}</select>`:"";
  const mail=kind!=="reset"&&kind!=="mfa"?`<label>Correo</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com">`:"";
- const pass=kind==="login"||kind==="register"||kind==="reset"?`<label>${kind==="reset"?"Contraseña nueva":"Contraseña"}</label><input id="pass" type="password" autocomplete="${kind==="login"?"current-password":"new-password"}" placeholder="••••••••">`:"";
- const btn={login:"Entrar",register:"Crear mi cuenta",forgot:"Enviar enlace",reset:"Guardar contraseña",mfa:"Activar verificación"}[kind];
+ const pass=kind==="reset"?`<label>${kind==="reset"?"Contraseña nueva":"Contraseña"}</label><input id="pass" type="password" autocomplete="${kind==="login"?"current-password":"new-password"}" placeholder="••••••••">`:"";
+ const btn={login:"Enviar enlace de acceso",register:"Enviar enlace de acceso",forgot:"Enviar enlace",reset:"Guardar contraseña",mfa:"Activar verificación"}[kind];
  const standaloneLogin=kind==="login"&&document.getElementById("login-form");
  if(!standaloneLogin)shell(T[0],T[1],`<section class="card auth">${fields}${mail}${pass}
   <p style="margin-top:20px"><button class="btn navy" id="go">${btn}</button></p>
-  ${kind==="login"||kind==="register"?`<div class="row"><button class="btn" id="google">Entrar con Google</button><button class="btn" id="googleRedirect" type="button">Google sin ventana emergente</button></div>`:""}
+  
   <p class="msg" id="m"></p>
   <div class="links">${kind!=="login"?`<a href="/login/">Ya tengo cuenta · Entrar</a>`:`<a href="/forgot-password/">¿Olvidaste tu contraseña?</a>`}
   ${kind!=="register"?`<a href="/register/">Crear cuenta</a>`:""}</div></section>`,"");
@@ -134,6 +134,47 @@ export async function authPage(kind){
  try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
  if(new URLSearchParams(location.search).get("salir")){await fetch("/api/access-cookie",{method:"DELETE"}).catch(()=>{});await A.signOut(auth).catch(()=>{});msg("Sesión cerrada. Hasta pronto.",1)}
  else if(standaloneLogin)msg("");
+ // Alumno sin contraseña: enlace seguro al correo. Profesor (owner
+ // Spanish with Mo + 93) entra con correo y contraseña; 647 es alumno.
+ let teacherMode=false;
+ const normMail=v=>String(v||"").trim().toLowerCase().replace(/@googlemail\.com$/,"@gmail.com");
+ const isOwnerMail=v=>OWNER_EMAILS.includes(normMail(v));
+ const setTeacherMode=on=>{
+   teacherMode=!!on;
+   const box=$("teacherPass");if(box)box.hidden=!teacherMode;
+   const fl=$("forgotLink");if(fl)fl.hidden=!teacherMode;
+   const tm=$("teacherMode");
+   if(tm)tm.textContent=teacherMode?"Soy alumno · Entrar sin contraseña":"Soy Mo · Entrar como profesor";
+   if($("go"))$("go").textContent=teacherMode?"Entrar como profesor":"Enviar enlace de acceso";
+   msg(teacherMode?"Profesor: entra con tu correo de Mo y tu contraseña.":"Alumno: escribe tu correo y te enviamos un enlace seguro, sin contraseña.",1);
+ };
+ if(kind==="login"&&$("teacherMode"))$("teacherMode").onclick=()=>setTeacherMode(!teacherMode);
+ const enviarEnlaceAlumno=async(email,reg)=>{
+   const n=next();
+   const url=location.origin+"/login/"+(n?"?next="+encodeURIComponent(n):"");
+   await A.sendSignInLinkToEmail(auth,email,{url,handleCodeInApp:true});
+   try{localStorage.setItem("swm_email_link",email);
+     if(reg)localStorage.setItem("swm_email_link_reg",JSON.stringify(reg));
+     else localStorage.removeItem("swm_email_link_reg");}catch(e){}
+   msg("Enlace enviado ✓ Revisa tu correo (y spam) y ábrelo en este mismo navegador. Solo quien tiene tu correo puede entrar.",1);
+ };
+ let pendingEmailLink=false;
+ if((kind==="login"||kind==="register")&&A.isSignInWithEmailLink(auth,location.href)){
+   pendingEmailLink=true;
+   let saved="";try{saved=localStorage.getItem("swm_email_link")||""}catch(e){}
+   if(saved&&$("email"))$("email").value=saved;
+   msg(saved?"Confirmando tu enlace seguro…":"Escribe el mismo correo al que llegó el enlace y pulsa el botón.",1);
+   if(saved){
+     try{
+       const c=await A.signInWithEmailLink(auth,saved,location.href);
+       let reg=null;try{reg=JSON.parse(localStorage.getItem("swm_email_link_reg")||"null");
+         localStorage.removeItem("swm_email_link");localStorage.removeItem("swm_email_link_reg")}catch(e){}
+       if(reg){try{await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:reg.full_name||c.user.displayName||"",email:c.user.email,phone:reg.phone||"",level:reg.level||"B1.1"})})}catch(e){}}
+       msg("Entraste ✓ Abriendo tu panel…",1);
+       location.href=await destinoPorRol(c.user);return;
+     }catch(e){msg("El enlace caducó o ya se usó. Pide uno nuevo con tu correo.");pendingEmailLink=false}
+   }
+ }
  if(kind==="mfa"){
    A.onAuthStateChanged(auth,u=>{
      if(!u){msg("Entra primero con tu cuenta.");$("go").textContent="Entrar";$("go").onclick=()=>location.href="/login/?next=/mfa/";return}
@@ -146,8 +187,10 @@ export async function authPage(kind){
   const email=$("email")?$("email").value.trim():"";
   if(kind!=="reset"&&kind!=="mfa"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     return fieldError("email","Escribe un correo válido, por ejemplo tu@correo.com.");
-  if((kind==="login"||kind==="register"||kind==="reset")&&$("pass").value.length<6)
-    return fieldError("pass",kind==="login"?"Escribe tu contraseña completa.":"La contraseña debe tener al menos 6 caracteres.");
+  if(kind==="login"&&teacherMode&&$("pass").value.length<6)
+    return fieldError("pass","Escribe tu contraseña de profesor completa.");
+  if(kind==="reset"&&$("pass").value.length<6)
+    return fieldError("pass","La contraseña debe tener al menos 6 caracteres.");
   if(kind==="register"&&$("name").value.trim().length<3)
     return fieldError("name","Escribe tu nombre completo.");
   if(kind==="register"&&!/^[+0-9][0-9\s-]{7,}$/.test($("phone").value.trim()))
@@ -160,18 +203,34 @@ export async function authPage(kind){
   if(c.includes("weak-password"))return "La contraseña es demasiado corta: usa al menos 6 caracteres.";
   if(c.includes("invalid-email"))return "El correo no es válido. Escríbelo como tu@correo.com.";
   if(c.includes("too-many-requests"))return "Demasiados intentos. Espera unos minutos y vuelve a probar.";
+  if(c.includes("operation-not-allowed"))return "Falta activar el enlace por correo en Firebase: Authentication → Sign-in method → Email/Password → Email link (passwordless).";
+  if(c.includes("invalid-action-code")||c.includes("expired-action-code"))return "El enlace caducó o ya se usó. Pide uno nuevo con tu correo.";
   if(c.includes("network"))return "Sin conexión. Revisa tu internet y vuelve a intentarlo.";
   return "No se pudo completar. Revisa los datos e inténtalo otra vez. ("+(c||"error")+")"};
  $("go").onclick=async()=>{
   if(!validate())return;
   $("go").disabled=true;msg("Comprobando tus datos…",1);
   try{
-   if(kind==="login"){const c=await A.signInWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value);msg("Entraste como "+(c.user.email||"")+". Abriendo tu panel…",1);location.href=await destinoPorRol(c.user)}
+   if(kind==="login"){
+     const email=normMail($("email").value);
+     if(pendingEmailLink){
+       const c=await A.signInWithEmailLink(auth,email,location.href);
+       try{localStorage.removeItem("swm_email_link")}catch(e){}
+       msg("Entraste ✓ Abriendo tu panel…",1);location.href=await destinoPorRol(c.user);
+     }else if(teacherMode){
+       if(!isOwnerMail(email)){msg("Este correo no es de profesor. El alumno entra sin contraseña con el enlace a su correo.");return}
+       const c=await A.signInWithEmailAndPassword(auth,email,$("pass").value);
+       msg("Entraste como profesor. Abriendo tu panel…",1);location.href=await destinoPorRol(c.user);
+     }else if(isOwnerMail(email)){
+       setTeacherMode(true);msg("Este es el correo del profesor: escribe tu contraseña para entrar como Mo.");
+     }else{
+       await enviarEnlaceAlumno(email,null);
+     }
+   }
    else if(kind==="register"){
-     const c=await A.createUserWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value);
-     await A.updateProfile(c.user,{displayName:$("name").value.trim()}).catch(()=>{});
-     try{const r=await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:$("name").value.trim(),email:c.user.email,phone:$("phone").value.trim(),level:$("level").value})});const j=await r.json().catch(()=>({}));msg(r.ok?"Cuenta creada ✓ Solicitud guardada en D1: Mo activa tu nivel y tu grupo.":"Cuenta creada ✓ Mo activa tu nivel y tu grupo. ("+(j.error||"solicitud no guardada")+")",1)}catch(e){msg("Cuenta creada ✓ Mo activa tu nivel y tu grupo.",1)}
-     setTimeout(()=>location.href="/panel/",1400);
+     const email=normMail($("email").value);
+     if(isOwnerMail(email)){msg("Este es el correo del profesor. Entra desde Entrar como profesor con tu contraseña.");return}
+     await enviarEnlaceAlumno(email,{full_name:$("name").value.trim(),phone:$("phone").value.trim(),level:$("level").value});
    }
    else if(kind==="forgot"){await A.sendPasswordResetEmail(auth,$("email").value.trim(),{url:location.origin+"/login/"});msg("Enlace enviado ✓ Revisa tu correo.",1)}
    else if(kind==="reset"){
