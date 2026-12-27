@@ -62,6 +62,16 @@
   // instancia "broken-art-8512". El binding no necesita clave y el Worker
   // sube/indexa solo el catálogo seguro con items.upload; Mo no tiene que
   // usar Upload files. Mientras procesa, responde la búsqueda D1.
+  // Analytics Engine (plan gratuito 100k puntos/día): el dataset se crea
+  // solo en la primera escritura; Mo no tiene que pulsar Create Dataset.
+  // Solo eventos agregados sin datos personales; D1 guarda el agregado
+  // diario para el panel del profesor (cuotas y aviso antes de agotar).
+  "analytics_engine_datasets": [
+    {
+      "binding": "ANALYTICS",
+      "dataset": "spanish_with_mo_events"
+    }
+  ],
   "ai_search_namespaces": [
     {
       "binding": "AI_SEARCH",

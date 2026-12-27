@@ -118,7 +118,9 @@ async function notifyStudents(env, n) {
       String(n.body || "").slice(0, 1000) || null,
       String(n.link || "").slice(0, 500) || null,
       n.dedupe_key ? String(n.dedupe_key).slice(0, 120) : null).run();
-    return r.meta && r.meta.changes ? 1 : 0;
+    const sent=r.meta && r.meta.changes ? 1 : 0;
+    if(sent) await track(env,"notification",String(n.type||"aviso"));
+    return sent;
   } catch (e) { return 0; }
 }
 
@@ -337,9 +339,40 @@ async function aiGate(env,email,tool){
     .bind(email,tool,day,limit).first();
   if(!row){
     const peek=await aiUsagePeek(env,email,tool);
+    await track(env,"ai_quota",tool);
     return {ok:false,used:peek.used,limit,day,remaining:0};
   }
+  await track(env,"ai",tool);
   return {ok:true,used:row.count,limit,day,remaining:limit-row.count};
+}
+
+// ---- Analytics Engine + agregados D1 (sin datos personales) ----
+// Eventos agregados: visitas públicas, búsqueda, IA por herramienta,
+// grabaciones (nº y bytes), notificaciones y errores. Nunca nombres,
+// correos ni textos de alumnos. El dataset se crea solo en la primera
+// escritura (plan gratuito: 100k puntos/día). D1 guarda el agregado
+// diario para el panel; Analytics Engine guarda la serie (3 meses).
+const ANALYTICS_DATASET="spanish_with_mo_events";
+async function ensureAnalyticsSchema(env){
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS analytics_daily("+
+    "day TEXT NOT NULL,event TEXT NOT NULL,dim TEXT NOT NULL,"+
+    "count INTEGER NOT NULL DEFAULT 0,value_sum REAL NOT NULL DEFAULT 0,"+
+    "PRIMARY KEY(day,event,dim))").run();
+}
+async function track(env,event,dim,value){
+  try{
+    const ev=String(event||"").replace(/[^a-z0-9_]/gi,"").slice(0,40)||"evento";
+    const dm=String(dim||"-").replace(/[^a-z0-9_\/-]/gi,"").slice(0,80)||"-";
+    const val=isFinite(Number(value))?Number(value):1;
+    if(env.ANALYTICS&&env.ANALYTICS.writeDataPoint)
+      env.ANALYTICS.writeDataPoint({blobs:[ev,dm],doubles:[val,1],indexes:[ev]});
+    await ensureAnalyticsSchema(env);
+    await env.DB.prepare(
+      "INSERT INTO analytics_daily(day,event,dim,count,value_sum) VALUES(?,?,?,1,?) "+
+      "ON CONFLICT(day,event,dim) DO UPDATE SET count=count+1,"+
+      "value_sum=value_sum+excluded.value_sum")
+      .bind(cairoDay(),ev,dm,val).run();
+  }catch(e){/* medir nunca rompe la clase */}
 }
 async function sha256Hex(data){
   const bytes=data instanceof Uint8Array?data:new TextEncoder().encode(String(data));
@@ -377,6 +410,7 @@ async function aiCacheStore(env,tool,key,value){
 async function aiCached(env,tool,identity,parts,produce){
   const hit=await aiCacheLookup(env,tool,parts);
   if(hit.value!==null){
+    await track(env,"ai_cache",tool);
     const peek=await aiUsagePeek(env,identity,tool);
     return {ok:true,value:hit.value,cached:true,used:peek.used,
       limit:peek.limit,remaining:peek.remaining};
@@ -1054,6 +1088,7 @@ async function api(request, env, url) {
     const aiSearchCatalog=await ensureAiSearchCatalog(env);
     const publicCache=await publicCatalogCache(env).catch(e=>({cache:"d1",kv:!!env.PUBLIC_CACHE,error:String(e&&e.message||e).slice(0,160)}));
     return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, ai_search_namespace: AI_SEARCH_NAMESPACE, ai_search_instance: AI_SEARCH_INSTANCE, ai_search_catalog: aiSearchCatalog, agent: true, agent_tracing: "d1", audio_storage: "d1-chunks",
+      analytics_engine: !!env.ANALYTICS, analytics_dataset: ANALYTICS_DATASET,
       workers_kv: !!env.PUBLIC_CACHE,
       public_cache: { binding: "PUBLIC_CACHE", cache: publicCache.cache,
         kv: !!publicCache.kv, catalog_entries: SEARCH_CATALOG.length,
@@ -1264,14 +1299,16 @@ async function api(request, env, url) {
       !!env.VECTORIZE];
     const hit=await aiCacheLookup(env,"search",cacheParts);
     if(hit.value){
+      await track(env,"search","cache");
       const peek=await searchUsagePeek(env,who);
       return json({ok:true,q,...hit.value,cached:true,used:peek.used,
         limit:SEARCH_LIMIT,remaining:peek.remaining,
         aviso:(hit.value.aviso||"")+" Respuesta repetida desde caché: no consumió cuota."});
     }
     const gate=await searchGate(env,who);
-    if(!gate.ok) return json({ok:false,used:gate.used,limit:SEARCH_LIMIT,remaining:0,
-      error:"429: llegaste al límite gratuito de búsqueda de hoy ("+SEARCH_LIMIT+"/día). Vuelve mañana."},429);
+    if(!gate.ok){ await track(env,"search_quota","dia");
+      return json({ok:false,used:gate.used,limit:SEARCH_LIMIT,remaining:0,
+      error:"429: llegaste al límite gratuito de búsqueda de hoy ("+SEARCH_LIMIT+"/día). Vuelve mañana."},429); }
     let value=null;
     try{
       const sem=await semanticSearch(env,q);
@@ -1283,11 +1320,64 @@ async function api(request, env, url) {
       results:keywordSearch(q),
       aviso:"Búsqueda por palabras en D1 (la cuota IA de hoy no respondió)."};
     if(value.mode!=="palabras-d1") await aiCacheStore(env,"search",hit.key,value);
+    await track(env,"search",value.mode);
     return json({ok:true,q,...value,cached:false,used:gate.used,
       limit:SEARCH_LIMIT,remaining:gate.remaining});
   }
+  if (url.pathname === "/api/track" && request.method === "POST") {
+    // Visita pública anónima desde assets/visitas.js: solo ruta y origen,
+    // sin visitante_id ni datos personales. Dedupe por sesión en cliente.
+    const b = await request.json().catch(() => ({}));
+    const pagina = String(b.pagina || "/").split("?")[0].slice(0, 80);
+    if (!/^\/[a-z0-9_\/-]*$/i.test(pagina))
+      return json({ ok: false, error: "ruta no válida" }, 400);
+    await track(env, "pageview", pagina);
+    return json({ ok: true });
+  }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
+  if (url.pathname === "/api/analytics/summary" && request.method === "GET") {
+    if (!isTeacher(env, payload))
+      return json({ ok: false, error: "403: métricas solo para el profesor" }, 403);
+    await ensureAnalyticsSchema(env); await ensureAiSchema(env);
+    await ensureSearchSchema(env); await ensureAudioTaskSchema(env);
+    const day = cairoDay(), month = day.slice(0, 7);
+    const agg = async (where, bind) => (await env.DB.prepare(
+      "SELECT event,dim,SUM(count) AS count,SUM(value_sum) AS value_sum " +
+      "FROM analytics_daily WHERE " + where + " GROUP BY event,dim " +
+      "ORDER BY count DESC LIMIT 60").bind(bind).all()).results || [];
+    const today = await agg("day=?", day);
+    const monthRows = await agg("substr(day,1,7)=?", month);
+    const sumEv = (rows, ev) => rows.filter(r => r.event === ev)
+      .reduce((a, r) => a + (r.count || 0), 0);
+    const askMonth = await aiSearchMonthUsed(env).catch(() => 0);
+    const audio = await env.DB.prepare(
+      "SELECT COUNT(*) AS active,COALESCE(SUM(audio_size),0) AS bytes " +
+      "FROM task_submissions WHERE audio_size IS NOT NULL " +
+      "AND audio_deleted_at IS NULL").first();
+    const quotas = [
+      { id: "ai_search_mes", label: "AI Search (mes)", used: askMonth,
+        cap: AI_SEARCH_MONTH_CAP },
+      { id: "analytics_dia", label: "Analytics Engine puntos hoy (est.)",
+        used: today.reduce((a, r) => a + (r.count || 0), 0), cap: 100000 },
+      { id: "audio_bytes", label: "Audios activos (bytes)",
+        used: audio ? audio.bytes : 0, cap: AUDIO_TOTAL_BYTES },
+    ].map(q => ({ ...q, pct: q.cap ? Math.round(1000 * q.used / q.cap) / 10 : 0,
+      aviso: q.cap && q.used / q.cap >= 0.8 }));
+    return json({ ok: true, day, month,
+      analytics_engine: !!env.ANALYTICS, dataset: ANALYTICS_DATASET,
+      fuente: env.ANALYTICS ? "analytics-engine+d1" : "d1",
+      today, month_rows: monthRows,
+      resumen: { pageviews_hoy: sumEv(today, "pageview"),
+        busquedas_hoy: sumEv(today, "search"),
+        ia_hoy: sumEv(today, "ai"), ia_cache_hoy: sumEv(today, "ai_cache"),
+        grabaciones_hoy: sumEv(today, "audio"),
+        notificaciones_hoy: sumEv(today, "notification"),
+        errores_hoy: sumEv(today, "error") },
+      quotas, avisos: quotas.filter(q => q.aviso).map(q =>
+        "⚠ " + q.label + " al " + q.pct + "% del cupo gratuito (" +
+        q.used + "/" + q.cap + ")") });
+  }
   if (url.pathname === "/api/me" || url.pathname === "/api/my-payments") {
     await ensureFeatureSchema(env);
     const row = await env.DB.prepare(
@@ -1964,6 +2054,7 @@ async function api(request, env, url) {
     await env.DB.prepare(
       "INSERT INTO audio_upload_events(student_id,task_id) VALUES(?,?)")
       .bind(me.id, taskId).run();
+    await track(env,"audio","grabacion",decoded.bytes.length);
     await notifyTeacher(env, "audio_submission", "Grabación nueva",
       (me.full_name || "Un alumno") + " · " + task.title, me.id);
     return json({ ok: true, submission_id: submissionId, audio_url: audioUrl,
@@ -2967,7 +3058,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
       try { return await api(request, env, url); }
-      catch (e) { return json({ ok: false, error: String(e && e.message || e) }, 500); }
+      catch (e) { await track(env, "error",
+          url.pathname.split("/").slice(0, 3).join("/"));
+        return json({ ok: false, error: String(e && e.message || e) }, 500); }
     }
     return env.ASSETS.fetch(request);
   },

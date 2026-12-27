@@ -346,3 +346,24 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   Cloudflare → **Workers KV** → **Create a KV namespace** → nombre
   `spanish-with-mo-site-PUBLIC_CACHE` y avisar; mientras tanto el sitio
   funciona igual con memoria + D1.
+
+## Analytics Engine y métricas de cuota
+
+- Binding `ANALYTICS`, dataset `spanish_with_mo_events`. El dataset se
+  crea solo en la primera escritura al desplegar; Mo no tiene que pulsar
+  **Create Dataset** ni pegar claves. Plan gratuito: 100 000 puntos/día,
+  retención de 3 meses en Analytics Engine.
+- Eventos agregados sin datos personales: `pageview` (ruta pública desde
+  `assets/visitas.js`, sin visitante_id), `search`, `ai` y `ai_cache` por
+  herramienta, `ai_quota`/`search_quota` al llegar al límite, `audio`
+  (nº y bytes), `notification` por tipo y `error` por ruta API. Nunca
+  nombres, correos ni textos de alumnos.
+- D1 guarda el agregado diario en `analytics_daily` (fuente del panel);
+  `GET /api/analytics/summary` es solo profesor y devuelve hoy/mes,
+  cupos (AI Search 900/mes, Analytics Engine 100k/día estimado,
+  audios 500 MB) y aviso al 80%. `/api/health` muestra
+  `analytics_engine` y `analytics_dataset`.
+- Si tras el despliegue `analytics_engine` saliera `false`, el paso de
+  Mo sería: Cloudflare → **Analytics Engine** → **Create Dataset** →
+  nombre `spanish_with_mo_events` y avisar; mientras tanto las métricas
+  del panel siguen saliendo de D1.

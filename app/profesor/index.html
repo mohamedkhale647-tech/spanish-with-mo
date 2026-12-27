@@ -160,6 +160,10 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <p><button class="btn" type="button" id="aiSearchIndexBtn">Indexar catálogo ahora</button>
 <button class="btn" type="button" id="aiSearchStatusBtn">Ver estado</button></p>
 <p class="small" id="aiSearchIndexMsg" role="status">Estado de indexación: cargando…</p></section>
+<section class="card" id="metricasCuota"><div class="eyebrow">Analytics Engine · plan gratuito</div><h2>Métricas y cuota gratuita</h2>
+<p class="small">Eventos agregados sin datos personales: visitas públicas, búsqueda, IA por herramienta, grabaciones, notificaciones y errores. Aviso al llegar al 80% de un cupo.</p>
+<p class="small" id="metricasMsg" role="status">Cargando métricas…</p>
+<div id="metricasList" class="list"></div></section>
 <section class="card" id="agenteMo"><div class="eyebrow">Cloudflare Agents · limitado · solo profesor</div><h2>Agente de Mo</h2>
 <p class="small">Lee D1 en varios pasos y prepara borradores: informe semanal, alumnos que necesitan seguimiento, mensajes de seguimiento y errores por grupo. Nada se envía ni se modifica solo: lo revisas y lo apruebas tú. Los nombres no salen del panel ni van al modelo IA.</p>
 <div class="row2"><div><label>Tarea del agente</label><select id="agentTask"><option value="weekly">Informe semanal (borrador)</option><option value="attention">Alumnos que necesitan seguimiento</option><option value="followup">Mensajes de seguimiento (borrador)</option><option value="group_errors">Errores abiertos por grupo</option></select></div>
@@ -447,6 +451,18 @@ async function aiUsoCargar(){const r=await apiD1("GET","/api/ai/usage?all=1");
   ". Límites por alumno/día: búsqueda "+r.limits.search+", voz "+r.limits.tts+", habla "+r.limits.speak+", traducción "+r.limits.translate+", preguntas "+(r.limits.ask||20)+", feedback IA "+(r.limits.feedback||30)+"; profesor: borradores "+r.limits.draft+", agente "+(r.limits.agent||20)+".")
   :"Uso IA no disponible: "+r.error}
 aiUsoCargar();
+async function metricasCargar(){const r=await apiD1("GET","/api/analytics/summary");
+ if(!r.ok){$("metricasMsg").textContent="Métricas no disponibles: "+r.error;return}
+ const s=r.resumen||{};
+ $("metricasMsg").textContent=(r.analytics_engine?"Analytics Engine activo ("+r.dataset+") + agregados D1. ":"Analytics Engine aún no responde; agregados D1. ")+
+  "Hoy ("+r.day+"): visitas "+(s.pageviews_hoy||0)+" · búsqueda "+(s.busquedas_hoy||0)+
+  " · IA "+(s.ia_hoy||0)+" (caché sin cuota "+(s.ia_cache_hoy||0)+") · grabaciones "+(s.grabaciones_hoy||0)+
+  " · notificaciones "+(s.notificaciones_hoy||0)+" · errores "+(s.errores_hoy||0)+"."+
+  ((r.avisos||[]).length?" "+r.avisos.join(" "):" Sin avisos de cuota.");
+ $("metricasList").innerHTML=(r.quotas||[]).map(q=>`<div><b>${esc(q.label)}</b> · ${esc(q.used)}/${esc(q.cap)} (${esc(q.pct)}%)${q.aviso?" ⚠ cerca del límite gratuito":""}</div>`).join("")+
+  (r.today||[]).slice(0,12).map(x=>`<div>${esc(x.event)} · ${esc(x.dim)} · ${esc(x.count)}</div>`).join("")}
+metricasCargar();
+
 function aiSearchIndexText(r){return r.ok?("AI Search: "+r.indexed_items+"/"+r.catalog_entries+
  " entradas indexadas · "+(r.indexed_chunks||0)+" fragmentos · estado "+r.status+
  ". "+(r.aviso||"")):("AI Search no indexó: "+r.error)}

@@ -31,6 +31,8 @@ function send(esRegistro){
 }
 window.swmVisitaRegistro=function(){if(!ls.getItem("swm_registrado")){ls.setItem("swm_registrado","1");send(1)}};
 send(0);
+/* Analytics Engine vía Worker: solo ruta pública, sin visitante_id. */
+try{fetch("/api/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pagina:pagina.split("#")[0],origen:origen||"directo"}),keepalive:true}).catch(function(){})}catch(e){}
 /* Registro/login completado: entra al panel (hash de app ya autenticado). */
 function checkReg(){if(location.pathname.indexOf("/app")===0&&/#\/(dashboard|sessions|tasks|calendar|teacher)/.test(location.hash))window.swmVisitaRegistro()}
 checkReg();addEventListener("hashchange",checkReg);
