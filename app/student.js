@@ -203,7 +203,7 @@ async perfil(u,p){
  <label>Nivel asignado (lo cambia Mo)</label><input value="${esc(p.level||p.nivel||"B1.1")}" disabled>
  <p><button class="btn navy" id="save">Guardar datos</button></p><p id="m"></p></section>
  <section class="card"><h2>Preferencias</h2>
- <label>Idioma de apoyo</label><select id="pLang"><option value="ar">العربية (بالعربي)</option><option value="es">Español</option><option value="en">English</option></select>
+ <label>Idioma de apoyo</label><select id="pLang"><option value="ar">Árabe (بالعربي)</option><option value="es">Español</option><option value="en">English</option></select>
  <label>Avisos de clase y tareas</label><select id="pNotif"><option value="si">Sí, avísame</option><option value="no">No</option></select>
  <label>Meta personal</label><textarea id="pGoal" placeholder="Quiero hablar de…">${esc(clean(prefs.goal||""))}</textarea>
  <p><button class="btn gold" id="saveP">Guardar preferencias</button></p><p id="mp"></p></section></div>
@@ -640,7 +640,7 @@ async historial(u,p){
  <p>Para cambiar tu contraseña te enviamos un enlace seguro a tu correo. Nunca compartas tu contraseña con nadie.</p>
  <p class="row"><button class="btn navy" id="reset">Enviar enlace para cambiar la contraseña</button><a class="btn" href="/mfa/">Verificación en dos pasos</a></p><p id="m"></p></section>
  <section class="card"><h2>Preferencias personales</h2>
- <label>Idioma de apoyo</label><select id="pLang"><option value="ar">العربية (بالعربي)</option><option value="es">Español</option><option value="en">English</option></select>
+ <label>Idioma de apoyo</label><select id="pLang"><option value="ar">Árabe (بالعربي)</option><option value="es">Español</option><option value="en">English</option></select>
  <label>Avisos de clase y tareas</label><select id="pNotif"><option value="si">Sí, avísame</option><option value="no">No</option></select>
  <label>Meta personal</label><textarea id="pGoal" placeholder="Quiero hablar de…">${esc(clean(prefs.goal||""))}</textarea>
  <p><button class="btn navy" id="saveP">Guardar preferencias</button></p><p id="mp"></p>
