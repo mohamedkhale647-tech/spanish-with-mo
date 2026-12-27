@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Calendario y Clases</title><meta name="description" content="Spanish with Mo · Calendario y Clases — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-calendario"><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Calendario y clases</title><meta name="description" content="Spanish with Mo · Calendario y clases — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-calendario"><style>
 .cal-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
 .cal-card{background:#fff;border:1px solid #E5DFD3;border-radius:12px;padding:16px;min-width:0}
 .cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
@@ -19,21 +19,21 @@
 input[type=date],input[type=time],select{border:1px solid #E5DFD3;border-radius:8px;padding:8px;font-size:12px;font-weight:700;color:#0F2744;background:#fff}
 @media(max-width:1100px){.cal-layout{grid-template-columns:1fr}}
 @media(max-width:760px){.day{min-height:64px;padding:4px}.ev{font-size:9px;padding:2px 4px}.cal-card{padding:10px}}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-diseno-total"><script src="/assets/swm-theme.js?v=20261227-i18n-total"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261226-audit"><meta name="robots" content="noindex,nofollow"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-revision-total"><script src="/assets/swm-theme.js?v=20261227-revision-total"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261226-audit"><meta name="robots" content="noindex,nofollow"></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
-<div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
+<div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Mohamed</div></div></div>
 <nav class="nav" id="nav"></nav></div>
-<div class="foot"><span class="foot-t">Spanish with Mo · BI Suite v2.5</span><button class="icon-btn" id="collapse" aria-label="Abrir o cerrar menú">⇄</button></div></aside>
+<div class="foot"><span class="foot-t">Spanish with Mo · Panel del profesor</span><button class="icon-btn" id="collapse" aria-label="Abrir o cerrar menú">⇄</button></div></aside>
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger" aria-label="Menú">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar sesión, grupo, palabra..."></div>
 <a class="btn" href="/app/calendario/">Sesión de hoy</a><a class="btn" href="/app/profesor/">Avisos</a>
 <a class="btn navy" href="/app/herramientas/">▶ Iniciar clase</a>
-<div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+<div class="user"><div class="ava">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
 <main class="content"><section style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;overflow-x:clip">
-<div class="crumb">Panel del Profesor › Calendario y Clases</div>
-<div class="head"><div><h1>Calendario y Clases </h1><p class="sub">Una sesión por semana, dos horas en vivo por Zoom · hora de El Cairo · <span id="todayLbl"></span></p></div>
+<div class="crumb">Panel del profesor › Calendario y clases</div>
+<div class="head"><div><h1>Calendario y clases </h1><p class="sub">Una sesión por semana, dos horas en vivo por Zoom · hora de El Cairo · <span id="todayLbl"></span></p></div>
 <div class="row" style="flex:0 1 auto"><button class="btn" id="prevBtn">‹ Mes anterior</button><button class="btn gold" id="todayBtn">Hoy</button><button class="btn" id="nextBtn">Mes siguiente ›</button></div></div>
 <section class="selbar"><div class="selrow"><b style="font-size:12px">Grupo:</b><span id="tabs" class="selrow" style="display:contents"></span><span style="flex:1"></span>
 <a class="btn navy" href="/app/herramientas/">+ Programar clase</a></div></section>
@@ -60,7 +60,7 @@ import{esc as _esc,clean,ts,nameOf,emailOf,groupKey,isTest,dayKey}from"../teache
 const esc=v=>_esc(clean(v));
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const NAV=[["Inicio","/app/profesor/"],["Panel del profesor","/app/profesor/"],["Gestión de Alumnos","/app/alumnos/"],["Rendimiento y Notas","/app/rendimiento/"],["Tareas y Entregas","/app/tareas/"],["Calendario y Clases","/app/calendario/"],["Contenido Multimedia","/sesiones/"],["Configuración","/app/herramientas/"]];
+const NAV=[["Inicio","/app/profesor/"],["Panel del profesor","/app/profesor/"],["Gestión de alumnos","/app/alumnos/"],["Rendimiento y notas","/app/rendimiento/"],["Tareas y entregas","/app/tareas/"],["Calendario y clases","/app/calendario/"],["Contenido multimedia","/sesiones/"],["Configuración","/app/herramientas/"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===5?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
 $("collapse").onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
 const SESSIONS=[
@@ -99,7 +99,7 @@ async function saveGC(g,n,patch,quiet){
  cur.sessions[n]={...gcSess(g,n),...patch};cur.updated_at=new Date().toISOString();
  groupContent[g]=cur;
  try{await setDoc(doc(db,"group_content",g),cur,{merge:true});
-  if(!quiet)await signal("contenido_grupo","Contenido Grupo "+g+": Sesión "+n+" "+(cur.sessions[n].locked?"bloqueada":cur.sessions[n].assigned?"asignada y abierta":"no asignada"),{group:g,session:n}).catch(()=>{});
+  if(!quiet)await signal("contenido_grupo","Contenido del grupo "+g+": Sesión "+n+" "+(cur.sessions[n].locked?"bloqueada":cur.sessions[n].assigned?"asignada y abierta":"no asignada"),{group:g,session:n}).catch(()=>{});
   toast("Control guardado · Grupo "+g+" · Sesión "+String(n).padStart(2,"0"));render();return true}
  catch(e){toast("No se pudo guardar (reglas Firestore: group_content)");return false}
 }

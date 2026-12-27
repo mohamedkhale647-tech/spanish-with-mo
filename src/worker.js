@@ -255,8 +255,8 @@ async function ensureActivitySchema(env) {
 const ACT_TYPES = ["answer","writing","recording","section_open",
   "section_complete","session_complete","reveal","speaking"];
 
-// ---- Revisión, errores y feedback (D1) ----
-// Perfil del alumno, errores clasificados durante la clase y feedback que
+// ---- Revisión, errores y comentarios (D1) ----
+// Perfil del alumno, errores clasificados durante la clase y comentarios que
 // Mo revisa y aprueba antes de enviar. Workers AI solo propone borrador.
 async function ensureReviewSchema(env) {
   await ensureFeatureSchema(env); await ensureActivitySchema(env);
@@ -299,10 +299,10 @@ async function aiDraft(env, name, mistakes, text) {
   if(!env.AI) return {draft:fallback, ai:false,
     note:"Workers AI no está enlazado: borrador por reglas desde errores guardados."};
   try{
-    const prompt="Eres profesor de español B1 para alumnos egipcios. Escribe feedback breve, claro y amable en español simple (máx. 120 palabras), sin inventar datos. Alumno: "+(name||"")+
+    const prompt="Eres profesor de español B1 para alumnos egipcios. Escribe comentarios breves, claros y amables en español simple (máx. 120 palabras), sin inventar datos. Alumno: "+(name||"")+
       ". Errores registrados: "+JSON.stringify((mistakes||[]).slice(0,8))+
       ". Texto/transcripción a revisar: "+String(text||"").slice(0,3000)+
-      ". Termina con una tarea corta de práctica. Devuelve solo el feedback.";
+      ". Termina con una tarea corta de práctica. Devuelve solo los comentarios.";
     const r=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",
       {messages:[{role:"user",content:prompt}],max_tokens:350});
     const draft=String(r&&r.response||"").trim();
@@ -325,7 +325,7 @@ function suggestedMistakes(text) {
 }
 
 
-// Feedback del profesor: cuota diaria POR ALUMNO (tool feedback), caché
+// Comentarios del profesor: cuota diaria POR ALUMNO (tool feedback), caché
 // por hash del contexto exacto y nunca envío automático. Si Workers AI
 // no está enlazado, borrador por reglas sin consumir cuota.
 async function feedbackDraftCached(env,student,name,mistakes,text){
@@ -343,8 +343,8 @@ async function feedbackDraftCached(env,student,name,mistakes,text){
 }
 function feedbackQuota(cached){
   return json({ok:false,used:cached.used,limit:cached.limit,remaining:0,
-    error:"429: llegaste al límite gratuito de hoy de feedback IA para este alumno ("+
-      cached.limit+"/día). Escribe tu feedback a mano o vuelve mañana."},429);
+    error:"429: llegaste al límite gratuito de hoy de comentarios IA para este alumno ("+
+      cached.limit+"/día). Escribe tus comentarios a mano o vuelve mañana."},429);
 }
 
 // ---- Herramientas Workers AI (plan gratuito, con límites diarios) ----
@@ -579,7 +579,7 @@ function agentDraft(task,d,attention,groupName){
   if(task==="weekly")return ["BORRADOR · Informe semanal ("+scope+")",
     "Alumnos activos: "+d.students.length+" · Solicitudes pendientes: "+d.pending,
     "Entregas últimos 7 días: "+d.subsWeek+" · Tareas publicadas (7 días): "+d.tasksWeek,
-    "Feedback en borrador sin enviar: "+d.feedbackDrafts,
+    "Comentarios en borrador sin enviar: "+d.feedbackDrafts,
     "Alumnos que necesitan seguimiento: "+attention.length,
     ...(attLines.length?["","Seguimiento sugerido:",...attLines]:[]),
     ...(catLines.length?["","Errores abiertos por tipo:",...catLines]:[]),
@@ -639,7 +639,7 @@ async function runAgent(env,task,groupId){
 // ---- Grabaciones de tareas (sin R2 ni tarjeta) ----
 // El audio comprimido (máx. 60 s) vive en trozos base64 dentro de D1, en
 // una tabla privada sin URL pública. task_submissions guarda el enlace
-// interno y los metadatos (alumno, tarea, sesión, nota y comentarios).
+// interno y los metadatos (alumno, tarea, sesión, nota y feedback).
 // Solo el alumno dueño y Mo pueden escucharlo con token Firebase.
 // A los 40 días se borra el audio; quedan nota y comentarios en el perfil.
 // R2 queda para una etapa posterior si el volumen crece.
@@ -1781,7 +1781,7 @@ async function api(request, env, url) {
     if (url.pathname === "/api/community/posts" && request.method === "GET") {
       const { results } = await env.DB.prepare(
         "SELECT p.id,p.author_name,p.body,p.created_at," +
-        "(SELECT COUNT(*) FROM community_comments c WHERE c.post_id=p.id AND c.deleted_at IS NULL) AS comentarios " +
+        "(SELECT COUNT(*) FROM community_comments c WHERE c.post_id=p.id AND c.deleted_at IS NULL) AS comments_count " +
         "FROM community_posts p WHERE p.deleted_at IS NULL ORDER BY p.id DESC LIMIT 100").all();
       const comments = await env.DB.prepare(
         "SELECT id,post_id,author_name,body,created_at FROM community_comments " +
@@ -1879,7 +1879,7 @@ async function api(request, env, url) {
     return json({ ok: false, error: "405: método no permitido" }, 405);
   }
   if (url.pathname === "/api/settings/zoom") {
-    // Enlaces fijos de Zoom (Parte 1 y 2) en D1 tabla settings clave/valor.
+    // Enlaces fijos de Zoom (Parte 1 y 2) en D1 tabla de ajustes clave/valor.
     // Lectura: cualquier alumno/profesor con token Firebase válido.
     // Escritura: solo profesor. Los enlaces nunca van en el repo.
     const validZoom = (v) => {
@@ -1914,7 +1914,7 @@ async function api(request, env, url) {
     } catch (e) {
       const msg = String(e && e.message || e);
       if (/no such table/i.test(msg))
-        return json({ ok: false, error: "settings_no_creada: falta crear la tabla settings en D1" }, 503);
+        return json({ ok: false, error: "settings_no_creada: falta crear la tabla de ajustes en D1" }, 503);
       throw e;
     }
   }
@@ -2118,7 +2118,7 @@ async function api(request, env, url) {
         const cached=await aiCached(env,"draft",email,[kind,level,topic],async()=>{
           const ask={ejemplos:"8 ejemplos vivos y cortos, cada uno con una pregunta para hablar",
             ejercicio:"un ejercicio corto de 6 ítems con respuestas separadas al final",
-            feedback:"feedback breve y amable con una tarea corta de práctica"}[kind];
+            feedback:"comentarios breves y amable con una tarea corta de práctica"}[kind];
           const out=await aiText(env,"Eres profesor de español para alumnos egipcios, nivel "+level+
             ". Prepara "+ask+" sobre: "+topic+". Español simple, sin copiar libros, "+
             "sin inventar datos del alumno. Es un borrador para que Mo lo revise.",650);
@@ -2412,12 +2412,12 @@ async function api(request, env, url) {
         .bind(status,status,Number(mistMatch[1])).run();
       return json({ ok:true });
     }
-    // Feedback: Mo lo guarda como borrador o lo envía; nunca automático.
+    // Comentarios: Mo lo guarda como borrador o lo envía; nunca automático.
     if (path === "/api/feedback" && method === "POST") {
       const b = await body(), sid = posInt(b.student_id);
       const text = str(b.body, 3000);
       if (!sid || !(await exists("students", sid))) return bad("Elige un alumno válido de D1");
-      if (!text) return bad("Escribe el feedback antes de guardar");
+      if (!text) return bad("Escribe los comentarios antes de guardar");
       const channel = oneOf(str(b.channel,20), ["site","whatsapp"], "site");
       const status = oneOf(str(b.status,20), ["draft","sent"], "draft");
       if (!channel || !status) return bad("Canal o estado no válido");
@@ -2451,13 +2451,13 @@ async function api(request, env, url) {
       let notified=0;
       if (status==="sent" && channel==="site") {
         notified = await notifyStudents(env, { audience_type:"student",
-          student_id:sid, type:"feedback", title:"Feedback nuevo de Mo",
+          student_id:sid, type:"feedback", title:"Comentarios nuevos de Mo",
           body:text.slice(0,300), link:"/mis-tareas/",
-          dedupe_key:"feedback-"+r.meta.last_row_id });
+          dedupe_key:"comentarios-"+r.meta.last_row_id });
       }
       return json({ ok:true, item, mistakes_saved:mistakesSaved, notified }, 201);
     }
-    // Borrador AI/reglas: propone, Mo revisa y aprueba. No envía nada.
+    // Borrador IA/reglas: propone, Mo revisa y aprueba. No envía nada.
     if (path === "/api/ai/feedback-draft" && method === "POST") {
       const b = await body(), sid = posInt(b.student_id);
       if (!sid || !(await exists("students", sid))) return bad("Elige un alumno válido de D1");
@@ -2537,12 +2537,12 @@ async function api(request, env, url) {
         if (sub.audio_deleted_at || !sub.audio_size ||
             !sub.audio_duration || sub.audio_duration>AUDIO_MAX_SECONDS ||
             sub.audio_size>AUDIO_MAX_BYTES)
-          return bad("Audio guardado vacío, corrupto o mayor de 60 segundos: escúchalo tú y escribe el feedback");
+          return bad("Audio guardado vacío, corrupto o mayor de 60 segundos: escúchalo tú y escribe los comentarios");
         const decoded = decodeAudioBase64(chunks.map(c=>c.data_base64).join(""));
         if (!decoded || decoded.bytes.length!==sub.audio_size ||
             decoded.bytes.length<1024 ||
             !audioMagicOk(decoded.bytes,sub.audio_mime||""))
-          return bad("Audio guardado no válido o corrupto: escúchalo tú y escribe el feedback");
+          return bad("Audio guardado no válido o corrupto: escúchalo tú y escribe los comentarios");
         if (!env.AI) return json({ ok:false, error:"Workers AI no está enlazado: escucha la grabación y escribe tus errores a mano." }, 503);
         audioBytes=decoded.bytes;
         audioHash=await sha256Hex(audioBytes);
@@ -2570,7 +2570,7 @@ async function api(request, env, url) {
       }catch(e){ return json({ ok:false, error:"No se pudo transcribir: "+String(e&&e.message||e).slice(0,160) }, 502); }
       if(!cached.ok) return feedbackQuota(cached);
       if(!cached.value.transcript)
-        return json({ ok:false, error:"No se entendió la grabación: escúchala tú y escribe el feedback." }, 422);
+        return json({ ok:false, error:"No se entendió la grabación: escúchala tú y escribe los comentarios." }, 422);
       return json({ ok:true, student_id:sub.student_id, ...cached.value,
         cached:cached.cached,used:cached.used,limit:cached.limit,
         remaining:cached.remaining,
@@ -2604,7 +2604,7 @@ async function api(request, env, url) {
         students:Object.values(byStudent) });
     }
     // Sesión anterior del grupo (solo profesor): alumnos, tareas,
-    // entregas con audio, errores abiertos y último feedback para
+    // entregas con audio, errores abiertos y último comentarios para
     // abrir la clase repasando rápido y corregir hablando.
     const prevMatch = path.match(/^\/api\/groups\/(\d+)\/previous-session$/);
     if (prevMatch && method === "GET") {
@@ -2613,7 +2613,7 @@ async function api(request, env, url) {
       const group = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?").bind(gid).first();
       if (!group) return notFound("El grupo");
       const q = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results || [];
-      const [stu, tasksG, subs, mistakes, feedback] = await Promise.all([
+      const [stu, tasksG, subs, mistakes, comentarios] = await Promise.all([
         q("SELECT id,full_name,email,level,status FROM students WHERE group_id=? ORDER BY full_name", gid),
         q("SELECT id,title,category,session_num,task_type,due_at,status FROM tasks WHERE group_id=? ORDER BY id DESC LIMIT 30", gid),
         q("SELECT ts.id,ts.student_id,ts.task_id,ts.status,ts.score,ts.type,ts.audio_duration,ts.submitted_at,t.title AS tarea,t.category,t.session_num,EXISTS(SELECT 1 FROM submission_audio_chunks c WHERE c.submission_id=ts.id) AS audio_available FROM task_submissions ts JOIN students s ON s.id=ts.student_id LEFT JOIN tasks t ON t.id=ts.task_id WHERE s.group_id=? ORDER BY ts.id DESC LIMIT 120", gid),
@@ -2627,7 +2627,7 @@ async function api(request, env, url) {
         ...st,
         submissions: subs.filter(x=>x.student_id===st.id).slice(0,8),
         mistakes: mistakes.filter(m=>m.student_id===st.id).map(m=>({...m,practice:practice(m)})),
-        last_feedback: feedback.find(f=>f.student_id===st.id) || null,
+        last_feedback: comentarios.find(f=>f.student_id===st.id) || null,
       }));
       const byCat = {}, byNote = {};
       mistakes.forEach(m=>{ byCat[m.category||"otro"]=(byCat[m.category||"otro"]||0)+1;

@@ -80,7 +80,7 @@ export function sesiones(){
  if(lv){shell("Nivel "+lv[1],lv[3],
    `<div class="grid">${[1,2,3].map(i=>{const id=lv[0]+"-"+i,lab=lv[1]+"."+i,on=id==="b1-1";
      return `<section class="card"><span class="tag${on?"":" lock"}">${on?"Activo · 8 sesiones":"Próximamente"}</span><h2>${lab}</h2><p>${SUBDESC[id]||""}</p><p><a href="/sesiones/${lv[0]}/${id}/">${on?"Ver las 8 sesiones":"Ver vista breve"} →</a></p></section>`}).join("")}</div>`,"/sesiones/");return}
- shell("Niveles y sesiones","12 subniveles · A1.1 a B2.3. Activo ahora: B1.1 con sus 8 sesiones. Vista breve para todos; contenido completo solo con cuenta activada por Mo.",
+ shell("Niveles y sesiones","9 subniveles · A1.1 a B1.3. Activo ahora: B1.1 con sus 8 sesiones. Vista breve para todos; contenido completo solo con cuenta activada por Mo.",
   `<div class="grid">${LEVELS.map(l=>`<section class="card"><span class="tag${l[0]==="b1"?"":" lock"}">${l[0]==="b1"?"Activo · B1.1":"Próximamente"}</span><div class="num">${l[1]}</div><h2>${l[2]}</h2><p>${l[3]}</p><p>${l[1]}.1 · ${l[1]}.2 · ${l[1]}.3</p><p><a href="/sesiones/${l[0]}/">Ver nivel →</a></p></section>`).join("")}</div>
    <h2 style="margin:32px 0 14px">B1.1 · Las 8 sesiones</h2>
    <div class="grid">${S8.map(sessionCard).join("")}</div>

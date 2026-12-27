@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Tareas y Entregas</title><meta name="description" content="Spanish with Mo · Tareas y Entregas — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-tareas"><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Tareas y entregas</title><meta name="description" content="Spanish with Mo · Tareas y entregas — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-tareas"><style>
 /* Tareas 2026-12-26 · identidad: marino #0F2744, crema #FAF8F3, dorado #C99A2E, tarjetas blancas.
    Principios UI/UX (ref. ui-ux-pro-max, sin copiar código): sin overflow horizontal,
    targets >=44px, foco visible, contraste AA, grid consistente, 1 CTA principal por tarjeta. */
@@ -74,21 +74,21 @@ html[data-swm-theme="dark"] .top{background:#000;border-bottom-color:#333}
  .stu{padding:18px!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-movil"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-diseno-total"><script src="/assets/swm-theme.js?v=20261227-i18n-total"></script><meta name="robots" content="noindex,nofollow"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-movil"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-revision-total"><script src="/assets/swm-theme.js?v=20261227-revision-total"></script><meta name="robots" content="noindex,nofollow"></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
 <nav class="nav" id="nav"></nav></div>
-<div class="foot"><button class="logout-btn" type="button">Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · BI Suite v2.5</span></div></aside>
+<div class="foot"><button class="logout-btn" type="button">Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiante, tarea, sesión..."></div>
 <a class="btn" href="/app/calendario/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Sesión de hoy</a><a class="btn" href="/app/profesor/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg> Pendientes</a>
-<a class="btn navy" href="/app/alumnos/">Gestión de Alumnos</a>
-<div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+<a class="btn navy" href="/app/alumnos/">Gestión de alumnos</a>
+<div class="user"><div class="ava">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
 <main class="content"><section style="overflow-x:clip">
-<div class="crumb">Panel del Profesor › Tareas y Entregas › <span id="crumbGroup">Todos</span></div>
-<div class="head"><div><h1>Tareas y Entregas</h1><p class="sub" id="subtitle">Entregas reales · envía comentarios en audio o texto al estudiante y por WhatsApp</p></div>
+<div class="crumb">Panel del profesor › Tareas y entregas › <span id="crumbGroup">Todos</span></div>
+<div class="head"><div><h1>Tareas y entregas</h1><p class="sub" id="subtitle">Entregas reales · envía comentarios en audio o texto al estudiante y por WhatsApp</p></div>
 <div class="row"><button class="btn navy" id="syncBtn">Sincronizar entregas a D1</button><button class="btn" id="exportBtn">Exportar reporte</button><a class="btn" href="/app/alumnos/">Ajustes de tareas</a></div></div>
 <div class="msg" id="msg">Cargando entregas reales…</div>
 <section class="kpis" id="kpis"></section>
@@ -177,15 +177,15 @@ function render(){
    :x.type==="audio"?`<div class="em">Audio borrado a los 40 días; quedan nota y comentarios.</div>`:""}
   ${(()=>{const r=fmtVal(x.response??x.respuesta??x.answer??x.texto??x.text);return r?`<p class="resp-t">Respuesta del estudiante</p><div class="resp">${esc(r)}</div>`:""})()}
   ${x.auto_feedback?`<div class="focus">Automático: ${esc(fmtVal(x.auto_feedback))}</div>`:""}
-  ${x.teacher_feedback?`<div class="focus">Tus comentarios: ${esc(fmtVal(x.teacher_feedback))}</div>`:""}
+  ${x.teacher_feedback?`<div class="focus">Tus feedback: ${esc(fmtVal(x.teacher_feedback))}</div>`:""}
   ${x.teacher_feedback_audio?`<audio controls src="${esc(x.teacher_feedback_audio)}"></audio>`:""}
   <div class="em" id="tr-${esc(x.id)}" role="status"></div>
-  <textarea rows="3" aria-label="Comentarios para el estudiante" placeholder="1 · Escucha la grabación · 2 · Borrador AI editable…" id="fb-${esc(x.id)}">${esc(fmtVal(x.teacher_feedback||""))}</textarea>
+  <textarea rows="3" aria-label="Comentarios para el estudiante" placeholder="1 · Escucha la grabación · 2 · Borrador IA editable…" id="fb-${esc(x.id)}">${esc(fmtVal(x.teacher_feedback||""))}</textarea>
   <textarea rows="3" aria-label="Errores que añades tú, uno por línea" placeholder="3 · Errores que añades tú (uno por línea: categoría | nota | mal → bien)" id="err-${esc(x.id)}"></textarea>
   <div class="em">Categorías: gramática, vocabulario, pronunciación, comprensión, fluidez, escritura, ortografía, otro. Al enviar en el sitio llega aviso a la campana; WhatsApp abre el mensaje listo. Nada se envía solo.</div>
   <div class="fb-row">
-   <button type="button" class="btn" data-act="ai">Borrador AI</button>
-   <button type="button" class="btn" data-act="rec">Grabar feedback</button>
+   <button type="button" class="btn" data-act="ai">Borrador IA</button>
+   <button type="button" class="btn" data-act="rec">Grabar comentarios</button>
    <button type="button" class="btn primary" data-act="send">Enviar al estudiante</button>
    <button type="button" class="btn wa" data-act="wa">${phone?"WhatsApp":"WhatsApp (sin número)"}</button>
   </div>
@@ -231,7 +231,7 @@ async function act(kind,x,card,btn){
    let mr;try{mr=new MediaRecorder(stream,{audioBitsPerSecond:32000,...(mime?{mimeType:mime}:{})})}catch(e){mr=new MediaRecorder(stream)}
    const ch=[];recs[x.id]=mr;let sec=0;
    mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
-   mr.onstop=()=>{clearInterval(mr._timer);stream.getTracks().forEach(t=>t.stop());delete recs[x.id];btn.textContent="Grabar feedback";btn.classList.remove("rec");
+   mr.onstop=()=>{clearInterval(mr._timer);stream.getTracks().forEach(t=>t.stop());delete recs[x.id];btn.textContent="Grabar comentarios";btn.classList.remove("rec");
     const blob=new Blob(ch,{type:mr.mimeType||mime||"audio/webm"});
     const r=new FileReader();r.onload=()=>{x._fbAudio=r.result;
      st.innerHTML="Audio listo ✓ ("+sec+" s) Escúchalo y pulsa «Enviar al estudiante». ";
@@ -260,7 +260,7 @@ async function act(kind,x,card,btn){
    st.textContent="✓ Borrador listo ("+(d.ai?"Workers AI":"reglas")+
     (d.cached?", caché sin consumir cuota":"")+
     "). Revísalo, añade tus errores y pulsa Enviar tú. "+
-    (d.remaining!=null?"Feedback IA hoy: "+d.used+"/"+d.limit+" · quedan "+d.remaining+". ":"")+
+    (d.remaining!=null?"Comentarios IA hoy: "+d.used+"/"+d.limit+" · quedan "+d.remaining+". ":"")+
     (d.note||"")+" "+(d.aviso||"");
   }catch(e){st.textContent="No se pudo: "+e.message}
   btn.disabled=false;return}

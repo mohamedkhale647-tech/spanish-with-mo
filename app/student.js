@@ -208,7 +208,7 @@ async perfil(u,p){
  <label>Meta personal</label><textarea id="pGoal" placeholder="Quiero hablar de…">${esc(clean(prefs.goal||""))}</textarea>
  <p><button class="btn gold" id="saveP">Guardar preferencias</button></p><p id="mp"></p></section></div>
  <section class="card" style="margin-top:18px"><h2>Tu acceso</h2>
- ${isTeacherUser(u)?`<p><b>Cuenta de profesor ✓</b> Este correo está en la lista de profesores.</p><p class="row"><a class="btn navy" href="/app/profesor/">Panel del profesor</a><a class="btn" href="/app/alumnos/">Gestión de Alumnos</a></p>`
+ ${isTeacherUser(u)?`<p><b>Cuenta de profesor ✓</b> Este correo está en la lista de profesores.</p><p class="row"><a class="btn navy" href="/app/profesor/">Panel del profesor</a><a class="btn" href="/app/alumnos/">Gestión de alumnos</a></p>`
  :`<p><b>Cuenta de estudiante.</b> Entraste con <b>${esc(u.email||"")}</b> y ese correo no está en la lista de profesores, por eso ves el panel del estudiante. Si eres Mo, entra con tu correo de profesor o pide que se añada este correo a la lista.</p>`}</section>
  <section class="card" style="margin-top:18px"><h2>Mis grabaciones y entregas</h2>
  <p style="color:#64748b">Tu audio es privado: solo tú y Mo. Se guarda 40 días; después quedan tu nota y los comentarios.</p>
@@ -330,7 +330,7 @@ async asistencia(u,p){
   const st=ab?"Ausente":a?(a.status||a.estado||"Presente"):s.d<today?"Sin registro":"Próxima";
   return{...s,st,when:a?fmt(a.created_at||a.date||a.fecha):ab?fmt(ab.created_at||ab.date||ab.fecha):s.d}});
  const pres=rows.filter(r=>/presente|tarde/i.test(r.st)).length,aus=rows.filter(r=>r.st==="Ausente").length;
- $("body").innerHTML=`<section class="kpis">${kpi(pres,"Sesiones presente")}${kpi(aus,"Ausencias")}${kpi(rows.filter(r=>r.d<today).length?Math.round(pres/Math.max(1,rows.filter(r=>r.d<today).length)*100)+"%":"—","Asistencia",pres/8*100)}${kpi("7 / 8","Sesiones hechas del grupo")}</section>
+ $("body").innerHTML=`<section class="kpis">${kpi(pres,"Sesiones a las que asististe")}${kpi(aus,"Ausencias")}${kpi(rows.filter(r=>r.d<today).length?Math.round(pres/Math.max(1,rows.filter(r=>r.d<today).length)*100)+"%":"—","Asistencia",pres/8*100)}${kpi("7 / 8","Sesiones hechas del grupo")}</section>
  <section class="card"><h2>Registro detallado</h2><table><tr><th>Sesión</th><th>Fecha</th><th>Estado</th><th>Registro</th></tr>
  ${rows.map(r=>`<tr><td><b>0${r.n} · ${esc(r.t)}</b></td><td>${r.d}</td><td><span class="tag ${/presente/i.test(r.st)?"ok":r.st==="Ausente"?"bad":""}">${esc(r.st)}</span></td><td>${esc(r.when)}</td></tr>`).join("")}</table>
  <p style="color:#64748b">Si falta un registro o hay un error, avisa a Mo por WhatsApp.</p></section>`;
@@ -587,7 +587,7 @@ async recursos(u,p){
  <div id="aiTrOut" hidden></div><p id="aiTrMsg" role="status"></p>
  <p><small>Traducción de ayuda: el contenido de la clase lo revisa Mo.</small></p></section></div>`;
  const uso=async()=>{const r=await apiD1(u,"GET","/api/ai/usage");
-  $("aiUso").textContent=r.ok?`Hoy: búsqueda ${r.used.search||0}/${r.limits.search} · preguntas ${r.used.ask||0}/${r.limits.ask} · voz ${r.used.tts||0}/${r.limits.tts} · habla ${r.used.speak||0}/${r.limits.speak} · traducción ${r.used.translate||0}/${r.limits.translate} · feedback IA ${r.used.feedback||0}/${r.limits.feedback}. Las respuestas repetidas salen de caché y no consumen cuota. Al llegar al límite, vuelve mañana.`:"Uso IA no disponible ahora."};
+  $("aiUso").textContent=r.ok?`Hoy: búsqueda ${r.used.search||0}/${r.limits.search} · preguntas ${r.used.ask||0}/${r.limits.ask} · voz ${r.used.tts||0}/${r.limits.tts} · habla ${r.used.speak||0}/${r.limits.speak} · traducción ${r.used.translate||0}/${r.limits.translate} · comentarios IA ${r.used.feedback||0}/${r.limits.feedback}. Las respuestas repetidas salen de caché y no consumen cuota. Al llegar al límite, vuelve mañana.`:"Uso IA no disponible ahora."};
  uso();
  const doSearch=async()=>{const q=$("srchQ").value.trim(),m=$("srchMsg"),out=$("srchOut");
   if(q.length<2){m.textContent="Escribe una palabra en árabe o español.";return}

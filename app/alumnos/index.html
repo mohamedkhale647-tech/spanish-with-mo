@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-alumnos-orden"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-diseno-total"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-alumnos-orden"><script src="/assets/swm-theme.js?v=20261227-i18n-total"></script><meta name="robots" content="noindex,nofollow">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de alumnos</title><meta name="description" content="Spanish with Mo · Gestión de alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-alumnos-orden"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-revision-total"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-alumnos-orden"><script src="/assets/swm-theme.js?v=20261227-revision-total"></script><meta name="robots" content="noindex,nofollow">
 <style>
 .swm-group-ctrl{background:#FAF8F3;color:#0F2744;padding:20px;overflow-x:clip}
 .swm-group-ctrl .crumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
@@ -67,7 +67,7 @@ html[data-swm-theme="dark"] .msg>b{color:#fff}
 @media(max-width:640px){.top{padding:10px 14px!important}.top .search{order:2;flex:1 1 100%}.top .user{margin-inline-start:0}.top .btn{flex:1 1 auto}.selrow>b{flex-basis:100%}.selbar .chip,.selbar .btn{flex:1 1 auto}}
 </style></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
-<div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
+<div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Mohamed</div></div></div>
 <nav class="nav" id="nav"></nav></div>
 <div class="foot"><button class="logout-btn" type="button">Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo</span></div></aside>
 <div class="main"><header class="top">
@@ -77,10 +77,10 @@ html[data-swm-theme="dark"] .msg>b{color:#fff}
 <button class="btn" id="bellBtn" type="button">Avisos</button>
 <button class="btn navy" id="zoomBtn" type="button">Ir a Zoom (En vivo)</button>
 <a class="btn" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
-<button class="logout-top" type="button">Salir</button><div class="user"><div class="ava">M</div><div><b>Muhammad</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+<button class="logout-top" type="button">Salir</button><div class="user"><div class="ava">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
 <main class="content"><section class="swm-group-ctrl">
-<div class="crumb">Panel del Profesor › Gestión de Alumnos › <span id="crumbGroup">B1.1</span></div>
+<div class="crumb">Panel del profesor › Gestión de alumnos › <span id="crumbGroup">B1.1</span></div>
 <div class="head"><div><h1 id="title">Control de Estudiantes por Grupo</h1><p class="sub" id="subtitle">Cargando…</p></div></div>
 <div id="panelStatus" role="status">Comprobando conexión con D1…</div>
 <section class="selbar" aria-label="Seleccionar grupo y filtros">
@@ -109,9 +109,9 @@ html[data-swm-theme="dark"] .msg>b{color:#fff}
 <label>Sesión <select id="qmSession"><option value="">—</option>${""}</select></label></div>
 <div class="row"><input id="qmNote" placeholder="Nota del error (ej.: dice yo es en vez de yo soy)" style="flex:1;min-width:220px">
 <button class="btn navy" id="qmSave" type="button" style="background:#0B3D6E;color:#fff">Guardar error en D1</button></div>
-<p class="em">Se guarda en el perfil del alumno y alimenta su feedback. Tú lo revisas antes de enviar nada.</p></section>
+<p class="em">Se guarda en el perfil del alumno y alimenta su comentarios. Tú lo revisas antes de enviar nada.</p></section>
 <section class="msg" id="prevSession" hidden><b id="prevSessionTitle">Sesión anterior</b>
-<p class="em">Repaso rápido antes de empezar: tareas, grabaciones, errores abiertos y último feedback de cada alumno. Solo lo ves tú.</p>
+<p class="em">Repaso rápido antes de empezar: tareas, grabaciones, errores abiertos y último comentarios de cada alumno. Solo lo ves tú.</p>
 <div id="prevSessionBody"><p class="em">Elige un grupo y pulsa «Sesión anterior».</p></div></section>
 <section class="msg" id="classStart"><b>Inicio de clase · errores de la clase anterior</b>
 <p class="em">Empieza la sesión con esta lista: cada alumno corrige hablando. Marca «resuelto» cuando ya lo diga bien. Solo lo ves tú.</p>
@@ -132,7 +132,7 @@ html[data-swm-theme="dark"] .msg>b{color:#fff}
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
-// Gestión de Alumnos — D1 (spanish-dp) fuente de verdad vía Worker API;
+// Gestión de alumnos — D1 (spanish-dp) fuente de verdad vía Worker API;
 // Firebase solo login + respaldo de lectura (teléfonos/actividad antiguos).
 // TODO migración Firebase→D1: alumnos viejos de students/allowed_students,
 // ent_Attendance y teléfonos WhatsApp aún no están migrados a D1.
@@ -601,9 +601,9 @@ async function loadPrevSession(){
   ${st.submissions.length?st.submissions.map(x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b>${x.category?" · "+esc(x.category):""}${x.session_num?" · Sesión "+x.session_num:""} · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br><span class="em">${esc(String(x.submitted_at||"").slice(0,16))}</span>${Number(x.audio_available)?`<br><button class="btn sm navy" type="button" data-prev-play="${x.id}">🎙 Escuchar (${esc(x.audio_duration||"")} s)</button> <span data-prev-slot="${x.id}"></span>`:""}</span></div>`).join(""):'<p class="em">Sin entregas todavía.</p>'}</div>
   <div><b>Errores abiertos (${st.mistakes.length})</b>
   ${st.mistakes.length?st.mistakes.map(m=>`<div class="row"><span><b>${esc(m.category)}</b>${m.session_num?" · Sesión "+m.session_num:""} · ${esc(m.note||"")}${m.example_wrong?" · «"+esc(m.example_wrong)+"» → «"+esc(m.example_right||"")+"»":""}<br><span class="em">Práctica: ${esc(m.practice)}</span></span><button class="btn sm" type="button" data-prev-resolve="${m.id}">Ya lo dice bien</button></div>`).join(""):'<p class="em">Sin errores abiertos. 👏</p>'}</div>
-  <div><b>Último feedback</b>
-  ${st.last_feedback?`<p>${esc(st.last_feedback.body)}<br><span class="em">${esc(st.last_feedback.status)} · ${esc(st.last_feedback.channel)} · ${esc(String(st.last_feedback.created_at||"").slice(0,16))}</span></p>`:'<p class="em">Sin feedback todavía.</p>'}
-  <button class="btn sm navy" type="button" data-prev-profile="${st.id}" style="background:#0B3D6E;color:#fff">Escuchar + feedback AI</button></div></div></article>`).join(""):'<p class="em">Este grupo no tiene alumnos en D1 todavía.</p>'}`;
+  <div><b>Último comentarios</b>
+  ${st.last_feedback?`<p>${esc(st.last_feedback.body)}<br><span class="em">${esc(st.last_feedback.status)} · ${esc(st.last_feedback.channel)} · ${esc(String(st.last_feedback.created_at||"").slice(0,16))}</span></p>`:'<p class="em">Sin comentarios todavía.</p>'}
+  <button class="btn sm navy" type="button" data-prev-profile="${st.id}" style="background:#0B3D6E;color:#fff">Escuchar + comentarios AI</button></div></div></article>`).join(""):'<p class="em">Este grupo no tiene alumnos en D1 todavía.</p>'}`;
  box.querySelectorAll("[data-prev-resolve]").forEach(b=>b.onclick=async()=>{
   const x=await apiD1("PATCH","/api/mistakes/"+b.dataset.prevResolve,{status:"resolved"});
   if(!x.ok){status("No se pudo: "+x.error);return}
@@ -654,8 +654,8 @@ async function openProfile(s){
   ${st.payment_total!=null?`<p>Pago 2 cuotas: <b>${esc(st.payment_total)} ${esc(st.payment_currency||"")}</b> · 1ª ${esc(st.payment_first_status||"pendiente")} · 2ª ${esc(st.payment_second_status||"pendiente")}</p>`:""}
   <h3>Errores clasificados</h3>
   ${list(r.mistakes,m=>`<div class="row"><span><b>${esc(m.category)}</b>${m.session_num?" · Sesión "+m.session_num:""} · ${esc(m.note||"")}${m.example_wrong?" · «"+esc(m.example_wrong)+"» → «"+esc(m.example_right||"")+"»":""} · ${esc(m.status)}</span>${m.status!=="resolved"?`<button class="btn sm" type="button" data-resolve="${m.id}">Marcar resuelto</button>`:""}</div>`,"Sin errores registrados todavía.")}
-  <h3>Feedback enviado y borradores</h3>
-  ${list(r.feedback,f=>`<div class="row"><span><b>${esc(f.status)}</b> · ${esc(f.channel)} · ${esc(String(f.created_at||"").slice(0,16))}<br>${esc(f.body)}</span></div>`,"Sin feedback todavía.")}
+  <h3>Comentarios enviado y borradores</h3>
+  ${list(r.feedback,f=>`<div class="row"><span><b>${esc(f.status)}</b> · ${esc(f.channel)} · ${esc(String(f.created_at||"").slice(0,16))}<br>${esc(f.body)}</span></div>`,"Sin comentarios todavía.")}
   <h3>Entregas</h3>
   ${list(r.submissions,x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b>${x.category?" · "+esc(x.category):""}${x.session_num?" · Sesión "+x.session_num:""} · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br>${esc(String(x.answer_text||"").slice(0,220))}${Number(x.audio_available)?`<br><button class="btn sm navy" type="button" data-play-sub="${x.id}">Escuchar grabación (${esc(x.audio_duration||"")} s)</button> <span data-play-slot="${x.id}"></span> · se borra el ${esc(String(x.audio_expires_at||"").slice(0,10))}`:x.type==="audio"?"<br>Audio borrado a los 40 días":""}</span><button class="btn sm" type="button" data-ai-sub="${x.id}">Escuchar + borrador AI</button></div>`,"Sin entregas en D1.")}
   <h3>Tareas del grupo (Grammar / Vocab)</h3>
@@ -665,12 +665,12 @@ async function openProfile(s){
   <h3>Evaluaciones y asistencia</h3>
   ${list(r.evaluations,e=>`<div class="row"><span>${esc(e.type||"evaluación")}: ${esc(e.score)}/${esc(e.max_score||10)} · ${esc(e.notes||"")}</span></div>`,"Sin evaluaciones.")}
   ${list(r.attendance,a=>`<div class="row"><span>Asistencia: ${esc(a.status)} · ${esc(a.topic||"")} · ${esc(String(a.created_at||"").slice(0,10))}</span></div>`,"Sin asistencia.")}
-  <h3>Feedback rápido (tú apruebas antes de enviar)</h3>
+  <h3>Comentarios rápido (tú apruebas antes de enviar)</h3>
   <label>Texto o nota para el borrador</label><textarea id="pfText" rows="3" placeholder="Pega la respuesta del alumno o tu nota…"></textarea>
   <div class="row"><button class="btn sm" type="button" id="pfDraft">Generar borrador AI</button>
   <button class="btn sm" type="button" id="pfRecord">Grabar nota de voz · 1 min</button>
   <span class="em" id="pfRecState"></span></div>
-  <label>1 · Escucha la grabación arriba · 2 · Borrador AI editable</label><textarea id="pfBody" rows="6"></textarea>
+  <label>1 · Escucha la grabación arriba · 2 · Borrador IA editable</label><textarea id="pfBody" rows="6"></textarea>
   <label>3 · Errores que añades tú (uno por línea: categoría | nota | mal → bien)</label>
   <textarea id="pfMistakes" rows="3" placeholder="pronunciación | la r suena suave | pero → perro"></textarea>
   <p class="em">Categorías: gramática, vocabulario, pronunciación, comprensión, fluidez, escritura, ortografía, otro. Se guardan abiertos y salen en «Inicio de clase» la próxima sesión.</p>
@@ -690,7 +690,7 @@ async function openProfile(s){
    +((d.suggested_mistakes||[]).length?" Errores sugeridos: "+d.suggested_mistakes.map(m=>m.category+": "+m.note).join(" · "):"");
   if((d.suggested_mistakes||[]).length&&$("pfMistakes"))
    $("pfMistakes").value=d.suggested_mistakes.map(m=>m.category+" | "+m.note).join("\n");
-  status("✓ Borrador listo. Revísalo, edítalo y apruébalo tú."+(d.remaining!=null?" Feedback IA hoy: "+d.used+"/"+d.limit+" · quedan "+d.remaining+".":""));};
+  status("✓ Borrador listo. Revísalo, edítalo y apruébalo tú."+(d.remaining!=null?" Comentarios IA hoy: "+d.used+"/"+d.limit+" · quedan "+d.remaining+".":""));};
  $("pfDraft").onclick=()=>draft({text:$("pfText").value.trim(),submission_id:subId||undefined});
  document.querySelectorAll("[data-ai-sub]").forEach(b=>b.onclick=()=>{
   subId=Number(b.dataset.aiSub);draft({submission_id:subId});});
@@ -733,7 +733,7 @@ async function openProfile(s){
   }catch(e){status("No se pudo grabar: permite el micrófono o escribe la nota.");}};
  const saveFb=async(statusFb,channel)=>{
   const text=$("pfBody").value.trim();
-  if(!text){status("⚠ Genera o escribe el feedback primero.");return null}
+  if(!text){status("⚠ Genera o escribe los comentarios primero.");return null}
   const mistakes=($("pfMistakes")?$("pfMistakes").value:"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
    const parts=l.split("|").map(x=>x.trim());
    const ex=(parts[2]||"").split("→").map(x=>x.trim());
@@ -745,13 +745,13 @@ async function openProfile(s){
   if(x.mistakes_saved)status("✓ "+x.mistakes_saved+" error(es) guardado(s) para el inicio de la próxima clase.");
   return text;};
  $("pfSaveDraft").onclick=async()=>{if(await saveFb("draft","site"))toast("✓ Borrador guardado en D1, sin enviar.")};
- $("pfSendSite").onclick=async()=>{if(await saveFb("sent","site")){toast("✓ Feedback enviado en el sitio: aviso en la campana del alumno.");openProfile(s);}};
+ $("pfSendSite").onclick=async()=>{if(await saveFb("sent","site")){toast("✓ Comentarios enviado en el sitio: aviso en la campana del alumno.");openProfile(s);}};
  $("pfSendWa").onclick=async()=>{
   const text=await saveFb("sent","whatsapp");if(!text)return;
   const phone=phoneOf(s);
-  if(!phone){status("Feedback guardado, pero el alumno no tiene WhatsApp registrado.");return}
+  if(!phone){status("Comentarios guardado, pero el alumno no tiene WhatsApp registrado.");return}
   window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(text),"_blank","noopener");
-  toast("✓ Feedback aprobado: WhatsApp abierto con el mensaje listo.");};
+  toast("✓ Comentarios aprobado: WhatsApp abierto con el mensaje listo.");};
 }
 document.addEventListener("click",async e=>{
  if(e.target.id!=="qmSave")return;
@@ -833,7 +833,7 @@ $("waGroup").onclick=()=>{
  const list=scoped(),conTel=list.filter(s=>s.phone);
  if(!conTel.length){status("Sin números WhatsApp registrados en este grupo ("
   +list.length+" alumno(s), 0 con teléfono). Los teléfonos vienen de Firebase; "
-  +"TODO: columna WhatsApp en D1.");return}
+  +"Falta la columna de WhatsApp en D1.");return}
  openModal("Aviso WhatsApp · "+$("swm-active-group-name").textContent,
   `<p>${list.length} alumno(s) en el grupo · ${conTel.length} con teléfono registrado.</p>
    <label>Mensaje</label><textarea id="waTxt" placeholder="Aviso para el grupo…"></textarea>

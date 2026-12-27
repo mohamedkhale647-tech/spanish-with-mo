@@ -10,9 +10,9 @@ var css='#swm-app-side{position:fixed;inset-inline-start:0;top:0;width:264px;hei
 +'#swm-app-side .foot{padding:16px;border-top:1px solid rgba(255,255,255,.18)}#swm-app-side .out{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;background:#fff;color:#0B3D6E;font-weight:700;font-size:14px;text-decoration:none}'
 +'body.swm-has-side{padding-inline-start:264px}body.swm-has-side #root{min-width:0}'
 +'@media(max-width:900px){#swm-app-side{display:none}body.swm-has-side{padding-inline-start:0}}';
-function teacher(){return !!document.querySelector('[data-testid="left-sidebar"]')||/Profesor\s*·|Panel del Profesor/.test(document.body.innerText.slice(0,3000))}
+function teacher(){return !!document.querySelector('[data-testid="left-sidebar"]')||/Profesor\s*·|Panel del profesor/.test(document.body.innerText.slice(0,3000))}
 function items(){var h=location.hash;
- if(teacher())return [['/','Inicio','home'],['/app/profesor/','Panel del profesor','chart'],['/app/alumnos/','Gestión de Alumnos','users'],['/app/rendimiento/','Rendimiento y Notas','trend'],['/app/tareas/','Tareas y Entregas','clip'],['/app/calendario/','Calendario y Clases','cal'],['/sesiones/','Sesiones','cal'],['/es/videos/','Contenido Multimedia','video'],['/app/acceso/','Acceso y Zoom','key'],['/app/herramientas/','Configuración','tool'],['/comunidad/','Comunidad','users']];
+ if(teacher())return [['/','Inicio','home'],['/app/profesor/','Panel del profesor','chart'],['/app/alumnos/','Gestión de alumnos','users'],['/app/rendimiento/','Rendimiento y notas','trend'],['/app/tareas/','Tareas y entregas','clip'],['/app/calendario/','Calendario y clases','cal'],['/sesiones/','Sesiones','cal'],['/es/videos/','Contenido multimedia','video'],['/app/acceso/','Acceso y Zoom','key'],['/app/herramientas/','Configuración','tool'],['/comunidad/','Comunidad','users']];
  return [['/','Inicio','home'],['/sesiones/','Sesiones','cal'],['/perfil/','Mi perfil','users'],['/mis-tareas/','Mis tareas','clip'],['/calendario/','Calendario','cal'],['/asistencia/','Asistencia','trend'],['/comunidad/','Comunidad','users'],['/es/expresiones/','Expresiones','clip'],['/es/videos/','Vídeos','video']]}
 function mount(){
  var h=location.hash||'';

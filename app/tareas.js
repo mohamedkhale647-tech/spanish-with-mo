@@ -1,4 +1,4 @@
-/* Spanish with Mo · Tareas: grabar/escribir -> Firebase, 40 días, feedback automático,
+/* Spanish with Mo · Tareas: grabar/escribir -> Firebase, 40 días, comentarios automático,
    vista del profesor en cuadrados grupo -> estudiante -> envíos. Sin servicios de pago.
    Audio: colección existente voice_clips (data URI base64, máx. 800k caracteres en el
    código actual) a 32 kbps => ~90 s caben. Envíos: ent_Submission (misma colección). */
@@ -28,7 +28,7 @@ async function initFb(){
  await new Promise(function(res){var un=authMod.onAuthStateChanged(fb.auth,function(u){user=u;un();res()})});
  return fb;
 }
-/* ---------- feedback automático por reglas (gratis, sin IA externa) ---------- */
+/* ---------- comentarios automático por reglas (gratis, sin IA externa) ---------- */
 var STRUCTS=[
  {re:/\bsi\b[^.]{0,60}\b(haría|sería|iría|podría|viviría|ganara|pudiera|tuviera)\b/i,label:"hipótesis con «si… haría/sería»"},
  {re:/\b(quiero que|te recomiendo que|recomiendo que|es importante que)\b[^.]{0,40}\b(descanses|vengas|hagas|tengas|seas|estudies|practiques|duermas|salgas)\b/i,label:"«quiero/recomiendo que» + subjuntivo"},
