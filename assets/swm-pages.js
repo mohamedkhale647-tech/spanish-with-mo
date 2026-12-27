@@ -87,7 +87,7 @@ export function sesiones(){
    <p class="row"><a class="btn navy" style="width:auto" href="${WA("Hola Mo, quiero acceso al curso B1.1 de Spanish with Mo")}" target="_blank" rel="noopener">Pedir acceso por WhatsApp</a><a class="btn" href="/register/">Crear cuenta</a><a class="btn" href="/login/?next=/sesiones/b1/b1-1/">Ya tengo cuenta · Entrar</a></p></section>`,"/sesiones/");
  estadoAcceso().then(st=>{if(st==="activo")marcaAbierto()});
 }
-const CFG={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
+const CFG={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": (typeof location!=="undefined"&&location.hostname?location.hostname:"spanish-with-mo.firebaseapp.com"), "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
 async function fb(){
  const [{initializeApp},{getAuth},fs]=await Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
@@ -177,7 +177,7 @@ export async function authPage(kind){
  const googleError=e=>{
    const c=e&&e.code||"";
    if(c.includes("popup-blocked")||c.includes("popup-closed")||c.includes("cancelled-popup"))
-     return "La ventana de Google no se abrió o se cerró. Pulsa «Google sin ventana emergente» y entrarás en esta misma pestaña.";
+     return "La ventana de Google no se abrió o quedó en blanco. Ciérrala y entra con tu correo y contraseña aquí mismo, o pulsa «Google sin ventana emergente».";
    if(c.includes("unauthorized-domain"))
      return "Este dominio aún no está autorizado en Firebase. Mo debe añadir "+location.hostname+" en Authentication → Settings → Authorized domains.";
    if(c.includes("network"))return "Sin conexión con Google. Revisa tu internet y prueba «Google sin ventana emergente».";
@@ -192,6 +192,11 @@ export async function authPage(kind){
  // camino entra en la misma pestaña y vuelve aquí con la sesión.
  try{
    const red=await A.getRedirectResult(auth);
+   if(!red||!red.user){
+     let pend=0;try{pend=+sessionStorage.getItem("swm_google_pending")||0;sessionStorage.removeItem("swm_google_pending")}catch(e){}
+     if(pend&&Date.now()-pend<10*60*1000)
+       msg("Google no devolvió la sesión (la página de acceso quedó en blanco o bloqueada). Entra con tu correo y contraseña aquí mismo: funciona igual y te lleva a tu panel.");
+   }
    if(red&&red.user){
      let reg=null;try{reg=JSON.parse(sessionStorage.getItem("swm_google_reg")||"null");sessionStorage.removeItem("swm_google_reg")}catch(e){}
      await afterGoogle(red.user,reg);return;
@@ -206,6 +211,7 @@ export async function authPage(kind){
    gr.disabled=true;msg("Yendo a Google en esta misma pestaña…",1);
    try{
      if(kind==="register")try{sessionStorage.setItem("swm_google_reg",JSON.stringify({full_name:$("name").value.trim(),phone:$("phone").value.trim(),level:$("level").value}))}catch(e){}
+     try{sessionStorage.setItem("swm_google_pending",String(Date.now()))}catch(e){}
      await A.signInWithRedirect(auth,new A.GoogleAuthProvider());
    }catch(e){msg(googleError(e));gr.disabled=false}};
 }

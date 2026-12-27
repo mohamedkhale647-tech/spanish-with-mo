@@ -3915,6 +3915,37 @@ export default {
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Handler de Firebase Auth en el MISMO dominio del sitio (solución
+    // oficial): con authDomain en firebaseapp.com, Chrome bloquea el
+    // almacenamiento de terceros y la página de Google queda en blanco
+    // (popup y redirect). Se sirve /__/auth/* desde el proyecto Firebase
+    // a través de este Worker; el navegador lo ve como mismo origen.
+    if (url.pathname.startsWith("/__/auth/") ||
+        url.pathname.startsWith("/__/firebase/")) {
+      const target = "https://spanish-with-mo.firebaseapp.com" +
+        url.pathname + url.search;
+      const init = { method: request.method, headers: request.headers,
+        redirect: "manual" };
+      if (request.method !== "GET" && request.method !== "HEAD")
+        init.body = await request.arrayBuffer();
+      try {
+        const r = await fetch(target, init);
+        const out = new Response(r.body, r);
+        out.headers.set("cache-control", "no-store");
+        return out;
+      } catch (e) {
+        return new Response(
+          "<!doctype html><html lang=\"es\"><meta charset=\"utf-8\">" +
+          "<title>Spanish with Mo · Acceso</title>" +
+          "<body style=\"font-family:system-ui,sans-serif;padding:32px;color:#0F2744\">" +
+          "<h1>No se pudo abrir Google</h1>" +
+          "<p>El servicio de acceso de Google no respondió. " +
+          "Vuelve y entra con tu correo y contraseña, que funciona igual.</p>" +
+          "<p><a href=\"/login/\">Volver a Entrar</a></p></body></html>",
+          { status: 502, headers: { "content-type": "text/html; charset=utf-8",
+            "cache-control": "no-store" } });
+      }
+    }
     if (url.pathname.startsWith("/api/")) {
       try { return await api(request, env, url); }
       catch (e) { await track(env, "error",
