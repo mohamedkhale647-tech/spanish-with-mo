@@ -3999,7 +3999,7 @@ export default {
       catch (e) { return gatePage(request, kind, "error"); }
     }
     const res = await env.ASSETS.fetch(request);
-    if (/^\/assets\/swm-(theme|pages|i18n)\.(css|js)$/.test(url.pathname) ||
+    if (/^\/assets\/swm-[a-z0-9-]+\.(css|js)$/.test(url.pathname) ||
         url.pathname === "/app/student.js" || url.pathname === "/app/teacher-shell.js") {
       const out = new Response(res.body, res);
       out.headers.set("cache-control", "no-cache");

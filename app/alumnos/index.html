@@ -4,6 +4,7 @@
 <link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261227-alumnos-cc">
 <script src="/assets/swm-theme.js?v=20261227-alumnos-cc"></script>
+<script src="/assets/swm-store.js?v=20261227-store-unico"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261227-alumnos-cc"></script>
 <style>
 :root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--card:#FFFFFF;--line:#E2E8F0;--ink:#243447;--mut:#64748b}
@@ -188,7 +189,7 @@ const WA_DEFAULTS={bienvenida:{label:"Bienvenida al grupo",text:"¡Hola {nombre}
  cuota:{label:"Cuota pendiente",text:"Hola {nombre}, te recuerdo tu cuota de Spanish with Mo: {cuota}. Plan: mitad ahora y mitad al final del curso."}};
 waTemplates=JSON.parse(JSON.stringify(WA_DEFAULTS));
 /* Estado central único: guards de TODOS los botones leen de aquí */
-const PanelState={authOk:false,d1Online:false,selectedGroup:"",dirtyRow:null,tab:"solicitudes",levelFilter:"",query:"",
+const PanelState={authOk:false,d1Online:false,selectedGroup:(window.SWMStore&&SWMStore.get().groupId)||"",dirtyRow:null,tab:"solicitudes",levelFilter:new URLSearchParams(location.search).get("level")||"",query:"",
  set(patch){Object.assign(this,patch);render()},
  canD1(){return this.authOk&&this.d1Online},
  reasonD1(){return !this.authOk?"Entra con tu cuenta de profesor para usar esta acción.":"D1 sin conexión: pulsa «Reconectar / Verificar sesión»."}};
@@ -391,6 +392,9 @@ function viewTareas(){
 }
 const VIEWS={solicitudes:viewSolicitudes,alumnos:viewAlumnos,niveles:viewNiveles,sesiones:viewSesiones,tareas:viewTareas};
 function render(){
+ if(window.SWMStore)SWMStore.set({levelCode:PanelState.levelFilter||"B1.1",
+  groupId:PanelState.selectedGroup,d1Online:PanelState.d1Online,
+  authOk:PanelState.authOk},"alumnos-render");
  $("panelStatus").classList.toggle("ok",PanelState.canD1());
  $("manualStudentTop").disabled=!PanelState.canD1();
  $("manualStudentTop").setAttribute("aria-disabled",String(!PanelState.canD1()));
@@ -410,17 +414,25 @@ function render(){
  $("footNote").textContent="Vista: "+PanelState.tab+" · Fuente: "+(PanelState.d1Online?"D1 (spanish-dp) + Firebase":"Firebase (D1 sin conexión)")
   +" · Última actualización: "+new Date().toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo"});
  bindView();
+ if(window.SWMStore&&!window.__swmAlumnosSub){window.__swmAlumnosSub=1;
+  SWMStore.subscribe((st,src)=>{if(src==="popstate"){PanelState.levelFilter=st.levelCode||"";
+   PanelState.selectedGroup=st.groupId||"";render()}})}
  if(PanelState.tab==="solicitudes"&&window.SWMPlacementTeacher)window.SWMPlacementTeacher.refresh?.();
 }
 function bindView(){
- document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-tab]").forEach(b=>{b.dataset.bound="1";b.onclick=()=>{
   PanelState.tab=b.dataset.tab;$("shell").classList.remove("open");render();
-  status("Vista: "+b.textContent.trim())});
- document.querySelectorAll("[data-group]").forEach(b=>b.onclick=()=>{
-  PanelState.selectedGroup=b.dataset.group;render();status("Grupo seleccionado: "+b.textContent.trim())});
- document.querySelectorAll("[data-nivel]").forEach(b=>b.onclick=()=>{
-  PanelState.levelFilter=b.dataset.nivel;PanelState.tab="alumnos";render();
-  status("Nivel "+b.dataset.nivel+": "+students.filter(s=>String(s.level||"").toUpperCase()===b.dataset.nivel).length+" alumno(s) reales.")});
+  status("Vista: "+b.textContent.trim())}});
+ document.querySelectorAll("[data-group]").forEach(b=>{b.dataset.bound="1";b.onclick=()=>{
+  PanelState.selectedGroup=b.dataset.group;
+  const g=groupOfId(b.dataset.group);if(g)PanelState.levelFilter=String(g.level).toUpperCase();
+  render();status("Grupo seleccionado: "+b.textContent.trim())}});
+ document.querySelectorAll("[data-nivel]").forEach(b=>{b.dataset.bound="1";b.onclick=()=>{
+  PanelState.levelFilter=b.dataset.nivel;
+  const g=groupForLevel(b.dataset.nivel);
+  PanelState.selectedGroup=g?String(g.id):"";
+  PanelState.tab="alumnos";render();
+  status("Nivel "+b.dataset.nivel+": "+students.filter(s=>String(s.level||"").toUpperCase()===b.dataset.nivel).length+" alumno(s) reales.")}});
  document.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>actions[b.dataset.action]?.());
  const readAll=$("readAll");if(readAll)readAll.onclick=async()=>{
   status("Marcando avisos como leídos…");
@@ -480,8 +492,9 @@ function bindView(){
    session_num:$("qmSession").value?Number($("qmSession").value):undefined,note,source:"clase"});
   if(!r.ok){status("No se pudo guardar el error: "+r.error);return}
   toast("✓ Error guardado en el perfil del alumno.");render()};
- const ex=$("exportBi");if(ex)ex.onclick=e=>{
-  if(!PanelState.canD1()){e.preventDefault();status("⚠ "+PanelState.reasonD1())}};
+ const ex=$("exportBi");if(ex){ex.dataset.bound="1";ex.onclick=e=>{
+  const why=window.SWMStore?SWMStore.guardWrite({}):(!PanelState.canD1()?PanelState.reasonD1():"");
+  if(why){e.preventDefault();status("⚠ "+why)}}}
 }
 const actions={
  clearFilter(){PanelState.selectedGroup="";PanelState.levelFilter="";PanelState.query="";$("q").value="";render();status("Filtro limpio: viendo todos los grupos y niveles.")},
