@@ -85,5 +85,7 @@ if(box&&getApps().length){
    box.innerHTML="<b>Tests de nivel</b><p>No se pudieron cargar: "+esc(e.message)+"</p>";
   }
  }
- onAuthStateChanged(auth,u=>{if(u)load()});
+ onAuthStateChanged(auth,async u=>{if(!u)return;
+ try{const t=await u.getIdToken();const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t}});
+ const j=await r.json().catch(()=>({}));if(r.ok&&j.role==="teacher")load()}catch(e){}});
 }

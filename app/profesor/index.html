@@ -44,7 +44,7 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}}
 @media(max-width:820px){.side{position:fixed;inset-inline-start:-300px;transition:.25s}.shell.open .side{inset-inline-start:0;box-shadow:0 0 60px #0006}
 #burger{display:block}.main{padding:18px 14px 40px}.hero{padding:24px}.hero h1{font-size:30px}.kpis{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-escala-errores"><script src="/assets/swm-theme.js?v=20261227-repaso-pdf"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261227-movil"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-movil"><meta name="robots" content="noindex,nofollow"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-escala-errores"><script src="/assets/swm-theme.js?v=20261227-repaso-pdf"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261227-movil"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-rol-profesor"><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261227-rol-profesor"></script></head><body>
 <div class="shell" id="shell">
 <aside class="side"><div class="side-top">
 <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo">Spanish with Mo</a>
@@ -82,7 +82,7 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <div id="chart"></div></section>
 
 <div class="grid"><section class="card"><div class="eyebrow">Escuela por nivel</div><h2>Resumen por nivel</h2>
-<div class="niveles" id="niveles"></div><p class="fuente" id="nivelesFuente"></p></section>
+<div class="niveles" id="niveles"></div><p class="fuente" id="nivelesFuente"></p><div id="nivelDetalle" role="status"></div></section>
 <section class="card"><div class="eyebrow">Atención</div><h2>Estudiantes que necesitan atención</h2>
 <div id="atencion"></div></section></div>
 <div class="grid"><div>
@@ -208,8 +208,13 @@ const fmt=v=>{const d=ts(v);return d?d.toLocaleString("es-ES",{timeZone:"Africa/
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
 const empty=(t,s)=>`<div class="empty"><b>${t}</b><span>${s}</span></div>`;
 
+const swmIsTeacher=async u=>{try{const t=await u.getIdToken();
+ const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t}});
+ const j=await r.json().catch(()=>({}));return r.ok&&j.role==="teacher"}catch(e){return false}};
+const swmStudentOut=()=>{location.replace("/panel/")};
 onAuthStateChanged(auth,async u=>{window.__authUser=u;
  if(!u){$("gate").innerHTML='Entra primero con tu cuenta de profesor. <a href="/login/"><b>Entrar</b></a>';return}
+ if(!(await swmIsTeacher(u))){$("gate").textContent="Este panel es solo para el profesor. Te llevo a tu panel de alumno…";swmStudentOut();return}
  $("uName").textContent=u.displayName||u.email||"Profesor";
  const [students,allowed,logins,subs,mistakes,att,slots,sols1,sols2,gcDocs,visits]=await Promise.all(
   ["students","allowed_students","login_logs","ent_Submission","ent_Mistake","ent_Attendance","ent_ClassSlot","solicitudes","inscripciones","group_content","visitas_pagina"].map(all));
@@ -300,7 +305,7 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
  const LV=["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
  $("niveles").innerHTML=LV.map(l=>{const n=stu.filter(x=>String(x.level||x.nivel||"").toUpperCase()===l).length;
   const g=(d1.groups||[]).filter(x=>String(x.level).toUpperCase()===l).length;
-  return `<div class="nivel ${l==="B1.1"?"activo":""}"><b>${l}</b><div class="n num">${n}</div><span>alumno(s) · ${g} grupo(s)${l==="B1.1"?" · activo":" · Próximamente"}</span></div>`}).join("");
+  return `<button type="button" class="nivel ${l==="B1.1"?"activo":""}" data-nivel="${l}" aria-pressed="false" title="Ver alumnos de ${l}"><b>${l}</b><div class="n num">${n}</div><span>alumno(s) · ${g} grupo(s)${l==="B1.1"?" · activo":" · Próximamente"}</span></button>`}).join("");
  $("nivelesFuente").textContent="Fuente: alumnos D1 + Firebase fusionados por correo; grupos desde D1. Solo B1.1 tiene sesiones; el resto está en Próximamente.";
  // Necesitan atención: solo con datos reales; sin datos se dice, no se inventa
  const attByStu={},evalByStu={},subByStu={};
@@ -321,6 +326,29 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
  $("atencion").innerHTML=attRows.length?attRows.slice(0,8).map(r=>
   `<div class="att">${attIcon}<div><b>${esc(r.x.name||r.x.email)}</b> <span class="chip">${esc(r.x.level||"")}</span><div class="why">${esc(r.why)}</div></div></div>`).join("")
   :empty("Sin alertas con los datos actuales",d1.ok?"Nadie cumple los criterios (ausencias, nota baja o sin entregas) en D1.":"D1 sin conexión: sin datos para calcular alertas.");
+ // Botones de nivel/grupo: datos reales D1+Firebase ya cargados, sin inventar.
+ const showNivel=(label,rows)=>{
+  showStatus("Procesando: "+label+"…");
+  document.querySelectorAll("[data-nivel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.nivel===label)));
+  const rowHtml=x=>{const atts=x.d1_id?(attByStu[x.d1_id]||[]):[];
+   const pres=atts.filter(a=>a.status==="present"||a.status==="late").length;
+   const evs=x.d1_id?(evalByStu[x.d1_id]||[]):[];
+   const notaX=evs.length?(evs.reduce((a,e)=>a+Number(e.score)/(Number(e.max_score)||10)*10,0)/evs.length).toFixed(1):"—";
+   const mis=mistakes.filter(m=>String(m.student_email||m.email||"").toLowerCase()===String(x.email||"").toLowerCase()).length;
+   return `<div class="stu"><b>${esc(x.name||x.nombre||x.email||"Alumno")}</b>
+    <span class="chip">${esc(x.level||x.nivel||"Sin nivel")}</span><span class="chip">${esc(x.group||x.grupo||"Sin grupo")}</span>
+    <span class="chip ${/pend|suspend/i.test(String(x.status||x.estado||""))?"pend":"act"}">${esc(x.status||x.estado||"Activo")}</span>
+    <div class="mail">Asistencia: ${atts.length?pres+"/"+atts.length:"sin registros D1"} · Nota media: ${notaX} · Entregas D1: ${x.d1_id?(subByStu[x.d1_id]||0):"—"} · Errores registrados: ${mis}</div>
+    <div class="mail">${esc(x.email||"")}</div></div>`};
+  $("nivelDetalle").innerHTML=`<div class="eyebrow" style="margin-top:18px">Estudiantes · ${esc(label)}</div>`+
+   (rows.length?rows.map(rowHtml).join(""):empty("Sin estudiantes en "+esc(label),"Los conteos son reales desde D1; cuando Mo active alumnos de este nivel aparecerán aquí."))+
+   `<p class="small"><a href="/app/alumnos/">Abrir en Gestión de alumnos →</a></p>`;
+  $("nivelDetalle").scrollIntoView({behavior:"smooth",block:"nearest"});
+  showStatus("✓ "+label+": "+rows.length+" estudiante(s) con datos reales de D1.");};
+ document.querySelectorAll("[data-nivel]").forEach(b=>b.onclick=()=>
+  showNivel(b.dataset.nivel,stu.filter(x=>String(x.level||x.nivel||"").toUpperCase()===b.dataset.nivel)));
+ window.__showGrupo=(name,level)=>showNivel(name,stu.filter(x=>
+  String(x.group||x.grupo||"")===name||(level&&String(x.level||x.nivel||"").toUpperCase()===String(level).toUpperCase()&&String(x.group||x.grupo||"")===name)));
  // Programadas
  const d1Slots=d1.ok?d1.sessions.map(s=>({id:s.id,title:s.topic,group:s.grupo,date:s.starts_at,zoom_url:s.zoom_url,status:s.status,fuente:"D1"})):[];
  const future=[...d1Slots,...slots].filter(s=>ts(s.date||s.starts_at||s.at)).sort((a,b)=>ts(a.date||a.starts_at||a.at)-ts(b.date||b.starts_at||b.at));
@@ -354,7 +382,8 @@ pen:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0
   :empty("Sin solicitudes todavía","Cuando un alumno envíe su reserva o haga la evaluación, aparecerá aquí con aviso."));
 
  // Grupos
- if(d1.ok&&(d1.groups||[]).length)$("grupos").innerHTML=d1.groups.map(g=>`<div style="display:flex;justify-content:space-between"><span>${esc(g.name)} <span class="small">${esc(g.level)}</span></span><b>${g.alumnos??0}</b></div>`).join("");
+ if(d1.ok&&(d1.groups||[]).length){$("grupos").innerHTML=d1.groups.map(g=>`<button type="button" class="edit" data-grupo="${esc(g.name)}" data-gnivel="${esc(g.level||"")}" style="display:flex;justify-content:space-between;width:100%;min-height:44px;align-items:center;margin:4px 0"><span>${esc(g.name)} <span class="small">${esc(g.level)}</span></span><b>${g.alumnos??0}</b></button>`).join("");
+  document.querySelectorAll("[data-grupo]").forEach(b=>b.onclick=()=>window.__showGrupo&&window.__showGrupo(b.dataset.grupo,b.dataset.gnivel));}
  else{const groups={};stu.forEach(s=>{const g=s.group||s.grupo||"Sin grupo";groups[g]=(groups[g]||0)+1});
  $("grupos").innerHTML=Object.keys(groups).length?Object.entries(groups).sort().map(([g,n])=>`<div style="display:flex;justify-content:space-between"><span>${esc(g)}</span><b>${n}</b></div>`).join("")
   :empty("Sin grupos todavía","Crea el primer grupo con + Grupo.");}
