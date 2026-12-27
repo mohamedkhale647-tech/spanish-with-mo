@@ -276,25 +276,126 @@ function suggestedMistakes(text) {
 }
 
 
+// Feedback del profesor: cuota diaria POR ALUMNO (tool feedback), caché
+// por hash del contexto exacto y nunca envío automático. Si Workers AI
+// no está enlazado, borrador por reglas sin consumir cuota.
+async function feedbackDraftCached(env,student,name,mistakes,text){
+  const identity=String(student.email||("student:"+student.id)).toLowerCase();
+  if(!env.AI){
+    const peek=await aiUsagePeek(env,identity,"feedback");
+    return {ok:true,value:await aiDraft(env,name,mistakes,text),cached:false,
+      used:peek.used,limit:peek.limit,remaining:peek.remaining};
+  }
+  return aiCached(env,"feedback",identity,
+    [student.id,name,mistakes,text],async()=>{
+      const out=await aiDraft(env,name,mistakes,text);
+      return out.ai?out:{...out,__cache:false};
+    });
+}
+function feedbackQuota(cached){
+  return json({ok:false,used:cached.used,limit:cached.limit,remaining:0,
+    error:"429: llegaste al límite gratuito de hoy de feedback IA para este alumno ("+
+      cached.limit+"/día). Escribe tu feedback a mano o vuelve mañana."},429);
+}
+
 // ---- Herramientas Workers AI (plan gratuito, con límites diarios) ----
 // Voz, habla, traducción y borradores. Nada se publica ni se envía solo:
 // el alumno practica y Mo revisa cualquier borrador antes de usarlo.
-const AI_LIMITS={tts:30,speak:20,translate:40,draft:30,ask:20,agent:20};
+const AI_LIMITS={tts:30,speak:20,translate:40,draft:30,ask:20,agent:20,feedback:30};
+const AI_CACHE_TTL_DAYS={tts:30,speak:40,transcript:40,translate:30,draft:7,ask:1,feedback:40,search:1};
+const cairoDay=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
 async function ensureAiSchema(env){
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS ai_usage("+
     "email TEXT NOT NULL,tool TEXT NOT NULL,day TEXT NOT NULL,"+
     "count INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(email,tool,day))").run();
+  // Caché privado en D1 (nunca KV: puede contener transcripciones/feedback).
+  // La clave es SHA-256 de la entrada exacta; KV queda solo para lo público.
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS ai_response_cache("+
+    "cache_key TEXT PRIMARY KEY,tool TEXT NOT NULL,response_json TEXT NOT NULL,"+
+    "hits INTEGER NOT NULL DEFAULT 0,created_at TEXT DEFAULT CURRENT_TIMESTAMP,"+
+    "expires_at TEXT NOT NULL)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_ai_cache_expires "+
+    "ON ai_response_cache(expires_at)").run();
+}
+async function aiUsagePeek(env,email,tool){
+  await ensureAiSchema(env);
+  const day=cairoDay(),limit=AI_LIMITS[tool]||20;
+  const row=await env.DB.prepare("SELECT count FROM ai_usage WHERE email=? AND tool=? AND day=?")
+    .bind(email,tool,day).first();
+  const used=row?row.count:0;
+  return {used,limit,day,remaining:Math.max(0,limit-used)};
 }
 async function aiGate(env,email,tool){
   await ensureAiSchema(env);
-  const day=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
-  const row=await env.DB.prepare("SELECT count FROM ai_usage WHERE email=? AND tool=? AND day=?")
-    .bind(email,tool,day).first();
-  const used=row?row.count:0, limit=AI_LIMITS[tool]||20;
-  if(used>=limit) return {ok:false,used,limit,day};
-  await env.DB.prepare("INSERT INTO ai_usage(email,tool,day,count) VALUES(?,?,?,1) "+
-    "ON CONFLICT(email,tool,day) DO UPDATE SET count=count+1").bind(email,tool,day).run();
-  return {ok:true,used:used+1,limit,day,remaining:limit-used-1};
+  const day=cairoDay(), limit=AI_LIMITS[tool]||20;
+  // Incremento atómico condicionado: dos peticiones a la vez no pueden
+  // pasar el límite diario estricto por alumno/persona.
+  const row=await env.DB.prepare(
+    "INSERT INTO ai_usage(email,tool,day,count) VALUES(?,?,?,1) "+
+    "ON CONFLICT(email,tool,day) DO UPDATE SET count=count+1 "+
+    "WHERE ai_usage.count<? RETURNING count")
+    .bind(email,tool,day,limit).first();
+  if(!row){
+    const peek=await aiUsagePeek(env,email,tool);
+    return {ok:false,used:peek.used,limit,day,remaining:0};
+  }
+  return {ok:true,used:row.count,limit,day,remaining:limit-row.count};
+}
+async function sha256Hex(data){
+  const bytes=data instanceof Uint8Array?data:new TextEncoder().encode(String(data));
+  const digest=await crypto.subtle.digest("SHA-256",bytes);
+  return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function aiCacheLookup(env,tool,parts){
+  await ensureAiSchema(env);
+  const key=tool+":"+await sha256Hex(JSON.stringify(parts));
+  const row=await env.DB.prepare(
+    "SELECT response_json FROM ai_response_cache WHERE cache_key=? "+
+    "AND expires_at>CURRENT_TIMESTAMP").bind(key).first();
+  if(!row) return {key,value:null};
+  try{
+    const value=JSON.parse(row.response_json);
+    await env.DB.prepare("UPDATE ai_response_cache SET hits=hits+1 WHERE cache_key=?")
+      .bind(key).run();
+    return {key,value};
+  }catch(e){return {key,value:null}}
+}
+async function aiCacheStore(env,tool,key,value){
+  if(value===null||value===undefined||value==="") return false;
+  const json=JSON.stringify(value);
+  if(json.length>1500000) return false;
+  const days=AI_CACHE_TTL_DAYS[tool]||7;
+  await env.DB.prepare(
+    "INSERT INTO ai_response_cache(cache_key,tool,response_json,hits,expires_at) "+
+    "VALUES(?,?,?,0,datetime('now','+"+days+" days')) "+
+    "ON CONFLICT(cache_key) DO UPDATE SET response_json=excluded.response_json,"+
+    "expires_at=excluded.expires_at").bind(key,tool,json).run();
+  return true;
+}
+// Respuesta repetida = caché por hash y NO consume cuota. Solo un fallo de
+// caché pasa por la puerta diaria estricta antes de llamar a Workers AI.
+async function aiCached(env,tool,identity,parts,produce){
+  const hit=await aiCacheLookup(env,tool,parts);
+  if(hit.value!==null){
+    const peek=await aiUsagePeek(env,identity,tool);
+    return {ok:true,value:hit.value,cached:true,used:peek.used,
+      limit:peek.limit,remaining:peek.remaining};
+  }
+  const gate=await aiGate(env,identity,tool);
+  if(!gate.ok) return {ok:false,quota:true,cached:false,...gate};
+  const value=await produce();
+  const cacheable=value&&value.__cache!==false;
+  const clean=value&&typeof value==="object"?{...value}:value;
+  if(clean&&typeof clean==="object") delete clean.__cache;
+  if(cacheable) await aiCacheStore(env,tool,hit.key,clean);
+  return {ok:true,value:clean,cached:false,used:gate.used,
+    limit:gate.limit,remaining:gate.remaining};
+}
+async function cleanupAiCache(env){
+  await ensureAiSchema(env);
+  const r=await env.DB.prepare(
+    "DELETE FROM ai_response_cache WHERE expires_at<=CURRENT_TIMESTAMP").run();
+  return r.meta&&r.meta.changes?r.meta.changes:0;
 }
 const normWords=t=>String(t||"").toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g,"").replace(/[^a-zñ0-9\s]/g," ")
@@ -505,16 +606,19 @@ async function cleanupExpiredAudio(env) {
   }
   await env.DB.prepare(
     "DELETE FROM audio_upload_events WHERE created_at<datetime('now','-2 days')").run();
+  await cleanupAiCache(env);
   return deleted;
 }
-function decodeAudioBase64(value) {
+function decodeAudioBase64(value, maxBytes) {
+  const max = maxBytes || AUDIO_MAX_BYTES;
   const clean = String(value || "").replace(/^data:[^;]+;base64,/, "")
     .replace(/\s/g, "");
-  if (!clean || clean.length > Math.ceil(AUDIO_MAX_BYTES * 4 / 3) + 8)
+  if (!clean || clean.length > Math.ceil(max * 4 / 3) + 8 ||
+      !/^[A-Za-z0-9+/]+={0,2}$/.test(clean))
     return null;
   try {
     const bin = atob(clean);
-    if (!bin.length || bin.length > AUDIO_MAX_BYTES) return null;
+    if (!bin.length || bin.length > max) return null;
     return { base64: clean, bytes: Uint8Array.from(bin, (c) => c.charCodeAt(0)) };
   } catch { return null; }
 }
@@ -528,6 +632,39 @@ function audioMagicOk(bytes, mime) {
   if (mime === "audio/mpeg") return ascii(0, "ID3") ||
     (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0);
   return false;
+}
+function detectAudioMime(bytes) {
+  return AUDIO_MIMES.find((mime) => audioMagicOk(bytes, mime)) || "";
+}
+// Puerta previa a Workers AI: vacío/corrupto/>60 s nunca llega a Whisper
+// ni consume cuota. La duración la manda el grabador (tope 60 s en UI) y
+// el servidor además exige firma real del formato y tamaño acotado.
+function validateAiAudio(value, mimeValue, durationValue) {
+  const duration = Math.round(Number(durationValue) || 0);
+  if (!duration || duration > AUDIO_MAX_SECONDS)
+    return { error: "400: la grabación debe durar entre 1 y " +
+      AUDIO_MAX_SECONDS + " segundos; graba otra más corta" };
+  const decoded = decodeAudioBase64(value, 2 * 1024 * 1024);
+  if (!decoded || decoded.bytes.length < 1024)
+    return { error: "400: audio vacío, corrupto o demasiado grande; " +
+      "graba de nuevo cerca del micrófono (máx. 1 minuto)" };
+  const detected = detectAudioMime(decoded.bytes);
+  const mime = String(mimeValue || "").split(";")[0].trim().toLowerCase();
+  if (!detected || (mime && mime !== detected))
+    return { error: "400: formato de audio no válido o corrupto; " +
+      "graba desde el móvil en la página" };
+  return { ...decoded, mime: detected, duration };
+}
+async function transcribeCached(env, bytes) {
+  const hash = await sha256Hex(bytes);
+  const hit = await aiCacheLookup(env, "transcript", [hash]);
+  if (hit.value && hit.value.transcript)
+    return { transcript: hit.value.transcript, cached: true, hash };
+  const tr = await env.AI.run("@cf/openai/whisper", { audio: [...bytes] });
+  const transcript = String(tr && tr.text || "").trim();
+  if (transcript)
+    await aiCacheStore(env, "transcript", hit.key, { transcript });
+  return { transcript, cached: false, hash };
 }
 async function activeStudent(env, payload) {
   const me = await env.DB.prepare(
@@ -649,16 +786,28 @@ async function ensureSearchSchema(env){
   await env.DB.batch(SEARCH_CATALOG.map(x=>stmt.bind(x.id,x.type,x.title,x.url,x.desc,x.kw)));
 }
 const SEARCH_LIMIT=60;
-async function searchGate(env,who){
+async function searchUsagePeek(env,who){
   await ensureSearchSchema(env);
-  const day=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+  const day=cairoDay();
   const row=await env.DB.prepare("SELECT count FROM search_usage WHERE who=? AND day=?")
     .bind(who,day).first();
   const used=row?row.count:0;
-  if(used>=SEARCH_LIMIT) return {ok:false,used,limit:SEARCH_LIMIT};
-  await env.DB.prepare("INSERT INTO search_usage(who,day,count) VALUES(?,?,1) "+
-    "ON CONFLICT(who,day) DO UPDATE SET count=count+1").bind(who,day).run();
-  return {ok:true,used:used+1,limit:SEARCH_LIMIT,remaining:SEARCH_LIMIT-used-1};
+  return {used,limit:SEARCH_LIMIT,day,remaining:Math.max(0,SEARCH_LIMIT-used)};
+}
+async function searchGate(env,who){
+  await ensureSearchSchema(env);
+  const day=cairoDay();
+  const row=await env.DB.prepare(
+    "INSERT INTO search_usage(who,day,count) VALUES(?,?,1) "+
+    "ON CONFLICT(who,day) DO UPDATE SET count=count+1 "+
+    "WHERE search_usage.count<? RETURNING count")
+    .bind(who,day,SEARCH_LIMIT).first();
+  if(!row){
+    const peek=await searchUsagePeek(env,who);
+    return {ok:false,used:peek.used,limit:SEARCH_LIMIT,day,remaining:0};
+  }
+  return {ok:true,used:row.count,limit:SEARCH_LIMIT,day,
+    remaining:SEARCH_LIMIT-row.count};
 }
 async function embedTexts(env,texts){
   const r=await env.AI.run("@cf/baai/bge-m3",{text:texts});
@@ -891,11 +1040,12 @@ async function api(request, env, url) {
     await ensureReviewSchema(env);
     await ensureStudentNotifSchema(env);
     await ensureAiSchema(env);
+    await ensureSearchSchema(env);
     await ensureAgentSchema(env);
     const audioExpiredDeleted = await cleanupExpiredAudio(env);
     const tables = ["groups", "students", "class_sessions", "attendance",
       "tasks", "task_submissions", "progress_evaluations",
-      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback", "student_notifications", "ai_usage", "agent_runs", "submission_audio_chunks"];
+      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback", "student_notifications", "ai_usage", "ai_response_cache", "search_usage", "agent_runs", "submission_audio_chunks"];
     const counts = {};
     for (const t of tables) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
@@ -908,6 +1058,8 @@ async function api(request, env, url) {
       public_cache: { binding: "PUBLIC_CACHE", cache: publicCache.cache,
         kv: !!publicCache.kv, catalog_entries: SEARCH_CATALOG.length,
         aviso: publicCache.aviso||null, error: publicCache.error||null },
+      ai_limits: {...AI_LIMITS,search:SEARCH_LIMIT},
+      ai_cache: "d1-hash", ai_search_month_cap: AI_SEARCH_MONTH_CAP,
       audio_limits: { seconds: AUDIO_MAX_SECONDS, bytes: AUDIO_MAX_BYTES,
         daily: AUDIO_DAILY_LIMIT, retention_days: 40 },
       audio_expired_deleted: audioExpiredDeleted, counts });
@@ -1098,19 +1250,41 @@ async function api(request, env, url) {
     // se agotó, palabras en D1 con aviso claro. Límite diario por persona.
     const q=String(url.searchParams.get("q")||"").trim().slice(0,200);
     if(q.length<2) return json({ok:false,error:"Escribe una palabra en árabe o español"},400);
-    const who=(request.headers.get("cf-connecting-ip")||"anon").slice(0,60);
+    // Alumno identificado = límite por alumno. Sin sesión, límite por IP
+    // para el catálogo público. Token inválido no se disfraza de anónimo.
+    let who=(request.headers.get("cf-connecting-ip")||"anon").slice(0,60);
+    if(request.headers.get("authorization")){
+      const authPayload=await verifyFirebaseToken(request);
+      if(!authPayload) return json({ok:false,error:"401: falta token Firebase válido"},401);
+      who=String(authPayload.email||who).toLowerCase().slice(0,160);
+    }
+    const normalized=q.toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
+    const cacheParts=[normalized,publicCacheHash(JSON.stringify(SEARCH_CATALOG)),
+      !!env.VECTORIZE];
+    const hit=await aiCacheLookup(env,"search",cacheParts);
+    if(hit.value){
+      const peek=await searchUsagePeek(env,who);
+      return json({ok:true,q,...hit.value,cached:true,used:peek.used,
+        limit:SEARCH_LIMIT,remaining:peek.remaining,
+        aviso:(hit.value.aviso||"")+" Respuesta repetida desde caché: no consumió cuota."});
+    }
     const gate=await searchGate(env,who);
-    if(!gate.ok) return json({ok:false,error:"429: llegaste al límite gratuito de búsqueda de hoy ("+SEARCH_LIMIT+"/día). Vuelve mañana."},429);
+    if(!gate.ok) return json({ok:false,used:gate.used,limit:SEARCH_LIMIT,remaining:0,
+      error:"429: llegaste al límite gratuito de búsqueda de hoy ("+SEARCH_LIMIT+"/día). Vuelve mañana."},429);
+    let value=null;
     try{
       const sem=await semanticSearch(env,q);
-      if(sem) return json({ok:true,q,mode:sem.mode,vectorize:!!env.VECTORIZE,
-        remaining:gate.remaining,results:sem.results,
+      if(sem) value={mode:sem.mode,vectorize:!!env.VECTORIZE,results:sem.results,
         aviso:sem.mode==="vectorize"?"Búsqueda por significado con Vectorize.":
-          "Búsqueda por significado en D1: el índice Vectorize aún no está enlazado."});
+          "Búsqueda por significado en D1: el índice Vectorize aún no está enlazado."};
     }catch(e){/* cae a palabras */}
-    return json({ok:true,q,mode:"palabras-d1",vectorize:!!env.VECTORIZE,
-      remaining:gate.remaining,results:keywordSearch(q),
-      aviso:"Búsqueda por palabras en D1 (la cuota IA de hoy no respondió)."});
+    if(!value) value={mode:"palabras-d1",vectorize:!!env.VECTORIZE,
+      results:keywordSearch(q),
+      aviso:"Búsqueda por palabras en D1 (la cuota IA de hoy no respondió)."};
+    if(value.mode!=="palabras-d1") await aiCacheStore(env,"search",hit.key,value);
+    return json({ok:true,q,...value,cached:false,used:gate.used,
+      limit:SEARCH_LIMIT,remaining:gate.remaining});
   }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
@@ -1449,8 +1623,9 @@ async function api(request, env, url) {
     const b=request.method==="POST"?await request.json().catch(()=>({})):{};
     const txt=(v,max)=>String(v??"").trim().slice(0,max);
     if(url.pathname==="/api/ai/usage"&&request.method==="GET"){
-      await ensureAiSchema(env);
-      const day=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+      await ensureAiSchema(env); await ensureSearchSchema(env);
+      await cleanupAiCache(env);
+      const day=cairoDay(), limits={...AI_LIMITS,search:SEARCH_LIMIT};
       if(teacher&&url.searchParams.get("all")==="1"){
         const {results}=await env.DB.prepare(
           "SELECT tool,SUM(count) AS total,COUNT(DISTINCT email) AS personas "+
@@ -1458,18 +1633,43 @@ async function api(request, env, url) {
         const today=await env.DB.prepare(
           "SELECT email,tool,count FROM ai_usage WHERE day=? ORDER BY count DESC LIMIT 50")
           .bind(day).all();
-        return json({ok:true,day,limits:AI_LIMITS,by_tool:results,top:today.results});
+        const searchToday=await env.DB.prepare(
+          "SELECT COALESCE(SUM(count),0) AS total,COUNT(DISTINCT who) AS personas "+
+          "FROM search_usage WHERE day=?").bind(day).first();
+        const cache=await env.DB.prepare(
+          "SELECT COUNT(*) AS entries,COALESCE(SUM(hits),0) AS hits "+
+          "FROM ai_response_cache WHERE expires_at>CURRENT_TIMESTAMP").first();
+        const askMonth=await aiSearchMonthUsed(env).catch(()=>0);
+        await ensureAudioTaskSchema(env);
+        const audio=await env.DB.prepare(
+          "SELECT COUNT(*) AS active,COALESCE(SUM(audio_size),0) AS bytes "+
+          "FROM task_submissions WHERE audio_size IS NOT NULL "+
+          "AND audio_deleted_at IS NULL AND EXISTS(SELECT 1 FROM "+
+          "submission_audio_chunks c WHERE c.submission_id=task_submissions.id)").first();
+        return json({ok:true,day,limits,by_tool:results,top:today.results,
+          metrics:{search_today:searchToday?searchToday.total:0,
+            search_personas:searchToday?searchToday.personas:0,
+            cache_entries:cache?cache.entries:0,cache_hits:cache?cache.hits:0,
+            ask_month:askMonth,ask_month_cap:AI_SEARCH_MONTH_CAP,
+            audio_active:audio?audio.active:0,audio_bytes:audio?audio.bytes:0,
+            audio_total_cap_bytes:AUDIO_TOTAL_BYTES}});
       }
       const {results}=await env.DB.prepare(
         "SELECT tool,count FROM ai_usage WHERE email=? AND day=?").bind(email,day).all();
       const used={};results.forEach(r=>used[r.tool]=r.count);
-      return json({ok:true,day,limits:AI_LIMITS,used});
+      const search=await searchUsagePeek(env,email);
+      used.search=search.used;
+      const remaining={};Object.keys(limits).forEach(tool=>{
+        remaining[tool]=Math.max(0,limits[tool]-(used[tool]||0));});
+      return json({ok:true,day,limits,used,remaining});
     }
     const gate=async tool=>{
       const g=await aiGate(env,email,tool);
       return g.ok?g:null;
     };
-    const quota=tool=>json({ok:false,error:"429: llegaste al límite gratuito de hoy para esta herramienta ("+
+    const quota=(tool,g)=>json({ok:false,used:g?g.used:(AI_LIMITS[tool]||20),
+      limit:AI_LIMITS[tool]||20,remaining:0,
+      error:"429: llegaste al límite gratuito de hoy para esta herramienta ("+
       (AI_LIMITS[tool]||20)+"/día). Vuelve mañana; tu clase con Mo sigue igual."},429);
     try{
     if(url.pathname==="/api/ai/agent"&&request.method==="POST"){
@@ -1513,84 +1713,115 @@ async function api(request, env, url) {
       if(url.pathname==="/api/ai/tts"&&request.method==="POST"){
         const text=txt(b.text,300);
         if(!text) return json({ok:false,error:"Escribe una frase en español"},400);
-        const g=await gate("tts"); if(!g) return quota("tts");
-        const r=await env.AI.run("@cf/myshell-ai/melotts",{prompt:text,lang:"es"});
-        let b64="";
-        if(r&&typeof r.audio==="string") b64=r.audio;
-        else{
-          let buf=null;
-          if(r instanceof ArrayBuffer) buf=new Uint8Array(r);
-          else if(r&&r.getReader){const rd=r.getReader(),parts=[];let n=0;
-            for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length}
-            buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}}
-          else if(r instanceof Uint8Array) buf=r;
-          if(buf){let bin="";for(let i=0;i<buf.length;i+=8192)
-            bin+=String.fromCharCode(...buf.subarray(i,i+8192));b64=btoa(bin)}
-        }
-        if(!b64) return json({ok:false,error:"502: la voz IA no devolvió audio; prueba otra vez"},502);
-        return json({ok:true,audio_base64:b64,mime:"audio/mpeg",remaining:g.remaining,
-          aviso:"Voz automática temporal para practicar: no sustituye la voz de Mo."});
+        const cached=await aiCached(env,"tts",email,[text],async()=>{
+          const r=await env.AI.run("@cf/myshell-ai/melotts",{prompt:text,lang:"es"});
+          let b64="";
+          if(r&&typeof r.audio==="string") b64=r.audio;
+          else{
+            let buf=null;
+            if(r instanceof ArrayBuffer) buf=new Uint8Array(r);
+            else if(r&&r.getReader){const rd=r.getReader(),parts=[];let n=0;
+              for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length}
+              buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}}
+            else if(r instanceof Uint8Array) buf=r;
+            if(buf){let bin="";for(let i=0;i<buf.length;i+=8192)
+              bin+=String.fromCharCode(...buf.subarray(i,i+8192));b64=btoa(bin)}
+          }
+          return b64?{audio_base64:b64,mime:"audio/mpeg"}:{__cache:false};
+        });
+        if(!cached.ok) return quota("tts",cached);
+        if(!cached.value.audio_base64)
+          return json({ok:false,error:"502: la voz IA no devolvió audio; prueba otra vez"},502);
+        return json({ok:true,...cached.value,cached:cached.cached,
+          used:cached.used,limit:cached.limit,remaining:cached.remaining,
+          aviso:"Voz automática temporal para practicar: no sustituye la voz de Mo."+
+            (cached.cached?" Respuesta repetida desde caché: no consumió cuota.":"")});
       }
       if(url.pathname==="/api/ai/speak-check"&&request.method==="POST"){
-        const target=txt(b.target,300),b64=String(b.audio_base64||"");
+        const target=txt(b.target,300);
         if(!target) return json({ok:false,error:"Escribe primero la frase objetivo"},400);
-        if(!b64||b64.length>2800000)
-          return json({ok:false,error:"Audio vacío o demasiado grande (graba hasta 1 minuto)"},400);
-        const g=await gate("speak"); if(!g) return quota("speak");
-        let bytes;try{bytes=[...Uint8Array.from(atob(b64),c=>c.charCodeAt(0))]}
-        catch(e){return json({ok:false,error:"Audio no válido"},400)}
-        const tr=await env.AI.run("@cf/openai/whisper",{audio:bytes});
-        const transcript=String(tr&&tr.text||"").trim();
+        const audio=validateAiAudio(b.audio_base64,b.mime,b.duration_seconds);
+        if(audio.error) return json({ok:false,error:audio.error},400);
+        const audioHash=await sha256Hex(audio.bytes);
+        const cached=await aiCached(env,"speak",email,[audioHash,target],async()=>{
+          const tr=await transcribeCached(env,audio.bytes);
+          return tr.transcript?{transcript:tr.transcript}:{__cache:false};
+        });
+        if(!cached.ok) return quota("speak",cached);
+        const transcript=cached.value.transcript||"";
         if(!transcript) return json({ok:false,error:"422: no se entendió el audio; graba cerca del micrófono"},422);
         return json({ok:true,target,transcript,...compareSpeech(target,transcript),
-          remaining:g.remaining,
-          aviso:"Ayuda de práctica, sin nota final: la transcripción puede fallar y Mo corrige en clase."});
+          cached:cached.cached,used:cached.used,limit:cached.limit,
+          remaining:cached.remaining,
+          aviso:"Ayuda de práctica, sin nota final: la transcripción puede fallar y Mo corrige en clase."+
+            (cached.cached?" Respuesta repetida desde caché: no consumió cuota.":"")});
       }
       if(url.pathname==="/api/ai/translate"&&request.method==="POST"){
         const text=txt(b.text,500),dir=b.direction==="ar-es"?"ar-es":"es-ar";
         if(!text) return json({ok:false,error:"Escribe una palabra o frase corta"},400);
-        const g=await gate("translate"); if(!g) return quota("translate");
-        const prompt=dir==="es-ar"
-          ?"Traduce al árabe egipcio claro y breve, solo la traducción y, si ayuda, una nota de uso de máximo 8 palabras. Texto en español: "+text
-          :"Traduce al español claro y breve, solo la traducción. Texto en árabe: "+text;
-        const out=await aiText(env,prompt,220);
-        if(!out) return json({ok:false,error:"502: la IA no devolvió traducción"},502);
-        return json({ok:true,translation:out,direction:dir,remaining:g.remaining,
-          aviso:"Traducción de ayuda: el contenido de la clase lo revisa Mo."});
+        const cached=await aiCached(env,"translate",email,[dir,text],async()=>{
+          const prompt=dir==="es-ar"
+            ?"Traduce al árabe egipcio claro y breve, solo la traducción y, si ayuda, una nota de uso de máximo 8 palabras. Texto en español: "+text
+            :"Traduce al español claro y breve, solo la traducción. Texto en árabe: "+text;
+          const out=await aiText(env,prompt,220);
+          return out?{translation:out}:{__cache:false};
+        });
+        if(!cached.ok) return quota("translate",cached);
+        if(!cached.value.translation)
+          return json({ok:false,error:"502: la IA no devolvió traducción"},502);
+        return json({ok:true,...cached.value,direction:dir,cached:cached.cached,
+          used:cached.used,limit:cached.limit,remaining:cached.remaining,
+          aviso:"Traducción de ayuda: el contenido de la clase lo revisa Mo."+
+            (cached.cached?" Respuesta repetida desde caché: no consumió cuota.":"")});
       }
       if(url.pathname==="/api/ai/ask"&&request.method==="POST"){
         const q=txt(b.question,300);
         if(q.length<3) return json({ok:false,error:"Escribe tu pregunta en árabe o español"},400);
-        const g=await gate("ask"); if(!g) return quota("ask");
-        let found=null,mode="palabras-d1";
-        try{ found=await aiSearchAsk(env,q); if(found) mode=found.mode; }catch(e){ found=null; }
-        if(!found){
-          try{ const sem=await semanticSearch(env,q);
-            if(sem){found=sem;mode=sem.mode;} }catch(e){ found=null; }
-        }
-        const sources=found?found.results.slice(0,5):keywordSearch(q).slice(0,5);
-        const answer=await groundedAnswer(env,q,sources);
+        const normalized=q.toLowerCase().normalize("NFD")
+          .replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
+        const cached=await aiCached(env,"ask",email,
+          [normalized,publicCacheHash(JSON.stringify(SEARCH_CATALOG))],async()=>{
+          let found=null,mode="palabras-d1";
+          try{ found=await aiSearchAsk(env,q); if(found) mode=found.mode; }catch(e){ found=null; }
+          if(!found){
+            try{ const sem=await semanticSearch(env,q);
+              if(sem){found=sem;mode=sem.mode;} }catch(e){ found=null; }
+          }
+          const sources=found?found.results.slice(0,5):keywordSearch(q).slice(0,5);
+          const answer=await groundedAnswer(env,q,sources);
+          return {answer,sources,mode,...(mode==="palabras-d1"?{__cache:false}:{})};
+        });
+        if(!cached.ok) return quota("ask",cached);
+        const {answer,sources,mode}=cached.value;
         return json({ok:true,question:q,answer,sources,mode,
-          ai_search:!!env.AI_SEARCH,remaining:g.remaining,
-          aviso:mode==="ai-search"
+          ai_search:!!env.AI_SEARCH,cached:cached.cached,used:cached.used,
+          limit:cached.limit,remaining:cached.remaining,
+          aviso:(mode==="ai-search"
             ?"Respuesta de AI Search desde el contenido seguro del sitio, con fuentes."
-            :"AI Search aún no respondió o llegó a su cuota gratuita del mes: respuesta desde la búsqueda del sitio (D1/Vectorize) con fuentes. Pregúntale a Mo si necesitas más."});
+            :"AI Search aún no respondió o llegó a su cuota gratuita del mes: respuesta desde la búsqueda del sitio (D1/Vectorize) con fuentes. Pregúntale a Mo si necesitas más.")+
+            (cached.cached?" Respuesta repetida desde caché: no consumió cuota.":"")});
       }
       if(url.pathname==="/api/ai/draft"&&request.method==="POST"){
         if(!teacher) return json({ok:false,error:"403: los borradores son solo para el profesor"},403);
         const kind=["ejemplos","ejercicio","feedback"].includes(b.kind)?b.kind:"ejemplos";
         const topic=txt(b.topic,300),level=txt(b.level,20)||"B1.1";
         if(!topic) return json({ok:false,error:"Escribe el tema o la forma de la sesión"},400);
-        const g=await gate("draft"); if(!g) return quota("draft");
-        const ask={ejemplos:"8 ejemplos vivos y cortos, cada uno con una pregunta para hablar",
-          ejercicio:"un ejercicio corto de 6 ítems con respuestas separadas al final",
-          feedback:"feedback breve y amable con una tarea corta de práctica"}[kind];
-        const out=await aiText(env,"Eres profesor de español para alumnos egipcios, nivel "+level+
-          ". Prepara "+ask+" sobre: "+topic+". Español simple, sin copiar libros, "+
-          "sin inventar datos del alumno. Es un borrador para que Mo lo revise.",650);
-        if(!out) return json({ok:false,error:"502: la IA no devolvió borrador"},502);
-        return json({ok:true,kind,draft:out,remaining:g.remaining,
-          aviso:"Borrador sin publicar ni enviar: revísalo y apruébalo tú."});
+        const cached=await aiCached(env,"draft",email,[kind,level,topic],async()=>{
+          const ask={ejemplos:"8 ejemplos vivos y cortos, cada uno con una pregunta para hablar",
+            ejercicio:"un ejercicio corto de 6 ítems con respuestas separadas al final",
+            feedback:"feedback breve y amable con una tarea corta de práctica"}[kind];
+          const out=await aiText(env,"Eres profesor de español para alumnos egipcios, nivel "+level+
+            ". Prepara "+ask+" sobre: "+topic+". Español simple, sin copiar libros, "+
+            "sin inventar datos del alumno. Es un borrador para que Mo lo revise.",650);
+          return out?{draft:out}:{__cache:false};
+        });
+        if(!cached.ok) return quota("draft",cached);
+        if(!cached.value.draft)
+          return json({ok:false,error:"502: la IA no devolvió borrador"},502);
+        return json({ok:true,kind,...cached.value,cached:cached.cached,
+          used:cached.used,limit:cached.limit,remaining:cached.remaining,
+          aviso:"Borrador sin publicar ni enviar: revísalo y apruébalo tú."+
+            (cached.cached?" Respuesta repetida desde caché: no consumió cuota.":"")});
       }
     }catch(e){
       return json({ok:false,error:"502: Workers AI no respondió ("+
@@ -1920,7 +2151,7 @@ async function api(request, env, url) {
     if (path === "/api/ai/feedback-draft" && method === "POST") {
       const b = await body(), sid = posInt(b.student_id);
       if (!sid || !(await exists("students", sid))) return bad("Elige un alumno válido de D1");
-      const stu = await env.DB.prepare("SELECT full_name FROM students WHERE id=?").bind(sid).first();
+      const stu = await env.DB.prepare("SELECT id,full_name,email FROM students WHERE id=?").bind(sid).first();
       let text = str(b.text, 4000);
       if (!text && posInt(b.submission_id)) {
         const sub = await env.DB.prepare("SELECT answer_text FROM task_submissions WHERE id=?")
@@ -1930,67 +2161,111 @@ async function api(request, env, url) {
       const { results: mistakes } = await env.DB.prepare(
         "SELECT category,note,example_wrong,example_right FROM student_mistakes WHERE student_id=? AND status='open' ORDER BY id DESC LIMIT 8")
         .bind(sid).all();
-      const out = await aiDraft(env, stu?stu.full_name:"", mistakes, text);
-      return json({ ok:true, ...out, suggested_mistakes:suggestedMistakes(text),
-        aviso:"Borrador sin enviar: revísalo y apruébalo tú." });
+      const cached = await feedbackDraftCached(env,stu,stu?stu.full_name:"",mistakes,text);
+      if(!cached.ok) return feedbackQuota(cached);
+      return json({ ok:true, ...cached.value, cached:cached.cached,
+        used:cached.used,limit:cached.limit,remaining:cached.remaining,
+        suggested_mistakes:suggestedMistakes(text),
+        aviso:"Borrador sin enviar: revísalo y apruébalo tú."+
+          (cached.cached?" Respuesta repetida desde caché: no consumió cuota.":"") });
     }
-    // Audio de Mo o del alumno: transcripción Workers AI si está enlazado.
+    // Audio de Mo o del alumno: validación previa, transcripción y
+    // borrador con cuota diaria por alumno y caché por hash de audio.
     if (path === "/api/ai/audio-feedback" && method === "POST") {
       const b = await body(), sid = posInt(b.student_id);
       if (!sid || !(await exists("students", sid))) return bad("Elige un alumno válido de D1");
-      const b64 = String(b.audio_base64||"");
-      if (!b64 || b64.length > 2800000) return bad("Audio vacío o demasiado grande (máx. ~2 MB, graba 1 minuto)");
+      const audio = validateAiAudio(b.audio_base64,b.mime,b.duration_seconds);
+      if (audio.error) return bad(audio.error.replace(/^400: /,""));
       if (!env.AI) return json({ ok:false, error:"Workers AI no está enlazado todavía: escribe la nota y usa el borrador por reglas." }, 503);
-      let bytes; try{ bytes=[...Uint8Array.from(atob(b64),c=>c.charCodeAt(0))]; }
-      catch(e){ return bad("Audio no válido"); }
-      let transcript="";
-      try{
-        const tr = await env.AI.run("@cf/openai/whisper", { audio: bytes });
-        transcript = String(tr && tr.text || "").trim();
-      }catch(e){ return json({ ok:false, error:"No se pudo transcribir: "+String(e&&e.message||e).slice(0,160) }, 502); }
-      if (!transcript) return json({ ok:false, error:"No se entendió el audio: graba de nuevo cerca del micrófono." }, 422);
-      const stu = await env.DB.prepare("SELECT full_name FROM students WHERE id=?").bind(sid).first();
+      const stu = await env.DB.prepare("SELECT id,full_name,email FROM students WHERE id=?").bind(sid).first();
       const { results: mistakes } = await env.DB.prepare(
         "SELECT category,note,example_wrong,example_right FROM student_mistakes WHERE student_id=? AND status='open' ORDER BY id DESC LIMIT 8")
         .bind(sid).all();
-      const out = await aiDraft(env, stu?stu.full_name:"", mistakes, transcript);
-      return json({ ok:true, transcript, ...out,
-        suggested_mistakes:suggestedMistakes(transcript),
-        aviso:"Transcripción y borrador sin enviar: revísalos y apruébalos tú." });
+      const audioHash = await sha256Hex(audio.bytes);
+      const identity = String(stu.email||("student:"+sid)).toLowerCase();
+      let cached;
+      try{
+        cached = await aiCached(env,"feedback",identity,
+          [sid,stu.full_name,mistakes,audioHash],async()=>{
+            const tr = await transcribeCached(env,audio.bytes);
+            if(!tr.transcript) return {transcript:"",__cache:false};
+            const out = await aiDraft(env, stu.full_name, mistakes, tr.transcript);
+            return {transcript:tr.transcript,...out,
+              suggested_mistakes:suggestedMistakes(tr.transcript),
+              ...(out.ai?{}:{__cache:false})};
+          });
+      }catch(e){ return json({ ok:false, error:"No se pudo transcribir: "+String(e&&e.message||e).slice(0,160) }, 502); }
+      if(!cached.ok) return feedbackQuota(cached);
+      if (!cached.value.transcript) return json({ ok:false, error:"No se entendió el audio: graba de nuevo cerca del micrófono." }, 422);
+      return json({ ok:true, ...cached.value, cached:cached.cached,
+        used:cached.used,limit:cached.limit,remaining:cached.remaining,
+        aviso:"Transcripción y borrador sin enviar: revísalos y apruébalos tú."+
+          (cached.cached?" Respuesta repetida desde caché: no consumió cuota.":"") });
     }
 
     // Revisar la grabación DEL ALUMNO: Mo la escucha, Workers AI la
     // transcribe y propone borrador y errores. Nada se envía sin su OK.
+    // Cuota diaria por alumno + caché por hash; audio inválido/>60 s se
+    // rechaza antes de Whisper y no consume cuota.
     if (path === "/api/ai/submission-feedback" && method === "POST") {
       const b = await body(), subId = posInt(b.submission_id);
       if (!subId) return bad("Elige la entrega de audio");
+      await ensureAudioTaskSchema(env);
       const sub = await env.DB.prepare(
-        "SELECT ts.id,ts.student_id,ts.answer_text,ts.type,s.full_name " +
-        "FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE ts.id=?")
+        "SELECT ts.id,ts.student_id,ts.answer_text,ts.type,ts.audio_mime," +
+        "ts.audio_size,ts.audio_duration,ts.audio_expires_at,ts.audio_deleted_at," +
+        "s.full_name,s.email FROM task_submissions ts " +
+        "JOIN students s ON s.id=ts.student_id WHERE ts.id=?")
         .bind(subId).first();
       if (!sub) return notFound("La entrega");
       let transcript = String(sub.answer_text || "").trim();
       const chunks = (await env.DB.prepare(
         "SELECT data_base64 FROM submission_audio_chunks WHERE submission_id=? ORDER BY chunk_index")
         .bind(subId).all()).results || [];
+      let audioBytes=null,audioHash="";
       if (chunks.length) {
-        if (!env.AI) return json({ ok:false, error:"Workers AI no está enlazado: escucha la grabación y escribe tus errores a mano." }, 503);
+        if (sub.audio_deleted_at || !sub.audio_size ||
+            !sub.audio_duration || sub.audio_duration>AUDIO_MAX_SECONDS ||
+            sub.audio_size>AUDIO_MAX_BYTES)
+          return bad("Audio guardado vacío, corrupto o mayor de 60 segundos: escúchalo tú y escribe el feedback");
         const decoded = decodeAudioBase64(chunks.map(c=>c.data_base64).join(""));
-        if (!decoded) return bad("Audio guardado no válido");
-        try {
-          const tr = await env.AI.run("@cf/openai/whisper", { audio:[...decoded.bytes] });
-          transcript = String(tr && tr.text || "").trim();
-        } catch(e) { return json({ ok:false, error:"No se pudo transcribir: "+String(e&&e.message||e).slice(0,160) }, 502); }
-        if (!transcript) return json({ ok:false, error:"No se entendió la grabación: escúchala tú y escribe el feedback." }, 422);
+        if (!decoded || decoded.bytes.length!==sub.audio_size ||
+            decoded.bytes.length<1024 ||
+            !audioMagicOk(decoded.bytes,sub.audio_mime||""))
+          return bad("Audio guardado no válido o corrupto: escúchalo tú y escribe el feedback");
+        if (!env.AI) return json({ ok:false, error:"Workers AI no está enlazado: escucha la grabación y escribe tus errores a mano." }, 503);
+        audioBytes=decoded.bytes;
+        audioHash=await sha256Hex(audioBytes);
       }
-      if (!transcript) return bad("La entrega no tiene audio ni texto para revisar");
+      if (!audioBytes && !transcript) return bad("La entrega no tiene audio ni texto para revisar");
       const { results: mistakes } = await env.DB.prepare(
         "SELECT category,note,example_wrong,example_right FROM student_mistakes WHERE student_id=? AND status='open' ORDER BY id DESC LIMIT 8")
         .bind(sub.student_id).all();
-      const out = await aiDraft(env, sub.full_name, mistakes, transcript);
-      return json({ ok:true, student_id:sub.student_id, transcript, ...out,
-        suggested_mistakes:suggestedMistakes(transcript),
-        aviso:"Escucha la grabación, revisa la transcripción y el borrador, añade tus errores y aprueba tú. Nada se envía solo." });
+      const identity=String(sub.email||("student:"+sub.student_id)).toLowerCase();
+      let cached;
+      try{
+        cached=await aiCached(env,"feedback",identity,
+          [sub.student_id,sub.full_name,mistakes,audioHash||transcript],async()=>{
+            let text=transcript;
+            if(audioBytes){
+              const tr=await transcribeCached(env,audioBytes);
+              text=tr.transcript;
+              if(!text) return {transcript:"",__cache:false};
+            }
+            const out=await aiDraft(env,sub.full_name,mistakes,text);
+            return {transcript:text,...out,
+              suggested_mistakes:suggestedMistakes(text),
+              ...(out.ai?{}:{__cache:false})};
+          });
+      }catch(e){ return json({ ok:false, error:"No se pudo transcribir: "+String(e&&e.message||e).slice(0,160) }, 502); }
+      if(!cached.ok) return feedbackQuota(cached);
+      if(!cached.value.transcript)
+        return json({ ok:false, error:"No se entendió la grabación: escúchala tú y escribe el feedback." }, 422);
+      return json({ ok:true, student_id:sub.student_id, ...cached.value,
+        cached:cached.cached,used:cached.used,limit:cached.limit,
+        remaining:cached.remaining,
+        aviso:"Escucha la grabación, revisa la transcripción y el borrador, añade tus errores y aprueba tú. Nada se envía solo."+
+          (cached.cached?" Respuesta repetida desde caché: no consumió cuota.":"") });
     }
     // Inicio de clase: errores abiertos de la clase anterior por alumno,
     // con pregunta rápida de práctica para corregir hablando.

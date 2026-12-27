@@ -437,9 +437,14 @@ $("aiDraftBtn").onclick=async()=>{const m=$("aiDraftMsg");
  if(!r.ok){m.textContent=r.error;showStatus(m.textContent);return}
  $("aiDraftOut").value=r.draft;m.textContent=r.aviso+" Te quedan "+r.remaining+" hoy.";aiUsoCargar()};
 async function aiUsoCargar(){const r=await apiD1("GET","/api/ai/usage?all=1");
+ const m=r.metrics||{};
  $("aiUsoPanel").textContent=r.ok?("Uso IA de hoy ("+r.day+"): "+
   (r.by_tool.length?r.by_tool.map(x=>x.tool+" "+x.total+" ("+x.personas+" persona/s)").join(" · "):"sin uso todavía")+
-  ". Límites por persona/día: voz "+r.limits.tts+", habla "+r.limits.speak+", traducción "+r.limits.translate+", borradores "+r.limits.draft+", preguntas AI Search "+(r.limits.ask||20)+"/alumno, agente "+(r.limits.agent||20)+" y tope 900/mes del sitio.")
+  " · búsqueda "+(m.search_today||0)+" ("+(m.search_personas||0)+" persona/s)"+
+  " · caché D1 "+(m.cache_entries||0)+" respuestas / "+(m.cache_hits||0)+" aciertos sin cuota"+
+  " · AI Search mes "+(m.ask_month||0)+"/"+(m.ask_month_cap||900)+
+  " · audios activos "+(m.audio_active||0)+" ("+((m.audio_bytes||0)/1048576).toFixed(1)+" MB)"+
+  ". Límites por alumno/día: búsqueda "+r.limits.search+", voz "+r.limits.tts+", habla "+r.limits.speak+", traducción "+r.limits.translate+", preguntas "+(r.limits.ask||20)+", feedback IA "+(r.limits.feedback||30)+"; profesor: borradores "+r.limits.draft+", agente "+(r.limits.agent||20)+".")
   :"Uso IA no disponible: "+r.error}
 aiUsoCargar();
 function aiSearchIndexText(r){return r.ok?("AI Search: "+r.indexed_items+"/"+r.catalog_entries+

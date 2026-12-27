@@ -179,7 +179,10 @@ function render(){
   ${x.auto_feedback?`<div class="focus">Automático: ${esc(fmtVal(x.auto_feedback))}</div>`:""}
   ${x.teacher_feedback?`<div class="focus">Tus comentarios: ${esc(fmtVal(x.teacher_feedback))}</div>`:""}
   ${x.teacher_feedback_audio?`<audio controls src="${esc(x.teacher_feedback_audio)}"></audio>`:""}
-  <textarea rows="2" aria-label="Comentarios para el estudiante" placeholder="Escribe tus comentarios para el estudiante…" id="fb-${esc(x.id)}">${esc(fmtVal(x.teacher_feedback||""))}</textarea>
+  <div class="em" id="tr-${esc(x.id)}" role="status"></div>
+  <textarea rows="3" aria-label="Comentarios para el estudiante" placeholder="1 · Escucha la grabación · 2 · Borrador AI editable…" id="fb-${esc(x.id)}">${esc(fmtVal(x.teacher_feedback||""))}</textarea>
+  <textarea rows="3" aria-label="Errores que añades tú, uno por línea" placeholder="3 · Errores que añades tú (uno por línea: categoría | nota | mal → bien)" id="err-${esc(x.id)}"></textarea>
+  <div class="em">Categorías: gramática, vocabulario, pronunciación, comprensión, fluidez, escritura, ortografía, otro. Al enviar en el sitio llega aviso a la campana; WhatsApp abre el mensaje listo. Nada se envía solo.</div>
   <div class="fb-row">
    <button type="button" class="btn" data-act="ai">Borrador AI</button>
    <button type="button" class="btn" data-act="rec">Grabar feedback</button>
@@ -207,6 +210,17 @@ function render(){
     const a=document.createElement("audio");a.controls=true;a.src=d.data().data;cb.replaceWith(a);a.play().catch(()=>{})}
    catch(e){cb.disabled=false;cb.textContent="Audio no disponible (borrado a los 40 días o sin permiso)"}}});
 }
+const parseErrors=id=>String(($("err-"+id)||{}).value||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+ const parts=l.split("|").map(v=>v.trim()),ex=(parts[2]||"").split("→").map(v=>v.trim());
+ return{category:(parts[0]||"otro").toLowerCase(),note:parts[1]||parts[0]||"",
+  example_wrong:ex[0]||"",example_right:ex[1]||""};});
+const errorsText=id=>parseErrors(id).map(m=>"• "+m.category+": "+(m.note||"")+
+ (m.example_wrong?" («"+m.example_wrong+"» → «"+(m.example_right||"")+"»)":"")).join("\n");
+async function saveFeedbackD1(x,txt,channel){
+ if(!x.student_id)return null;
+ return apiD1("POST","/api/feedback",{student_id:x.student_id,
+  submission_id:x.d1_id||undefined,body:txt,channel,status:"sent",
+  ai_assisted:!!x._aiUsed,mistakes:parseErrors(x.id)});}
 async function act(kind,x,card,btn){
  const st=$("st-"+x.id),txt=($("fb-"+x.id)||{}).value.trim(),s=stuOf(x);
  if(kind==="rec"){
@@ -223,26 +237,54 @@ async function act(kind,x,card,btn){
      st.innerHTML="Audio listo ✓ ("+sec+" s) Escúchalo y pulsa «Enviar al estudiante». ";
      const a=document.createElement("audio");a.controls=true;a.src=URL.createObjectURL(blob);st.appendChild(a)};
     r.readAsDataURL(blob)};
-   mr.start(250);btn.textContent="Detener grabación";btn.classList.add("rec");st.textContent="Grabando… 0 s / 90 s";
-   mr._timer=setInterval(()=>{sec++;st.textContent="Grabando… "+sec+" s / 90 s";if(sec>=90&&mr.state==="recording")mr.stop()},1000);
+   mr.start(250);btn.textContent="Detener grabación";btn.classList.add("rec");st.textContent="Grabando… 0 s / 60 s";
+   mr._timer=setInterval(()=>{sec++;st.textContent="Grabando… "+sec+" s / 60 s";if(sec>=60&&mr.state==="recording")mr.stop()},1000);
   }catch(e){st.textContent="No se pudo usar el micrófono: "+e.message}
   return}
  if(kind==="ai"){
   if(!x.student_id){st.textContent="Esta entrega aún no está en D1: sincroniza entregas primero.";return}
-  btn.disabled=true;st.textContent="Generando borrador… nada se envía sin tu aprobación.";
-  try{const d=await apiD1("POST","/api/ai/feedback-draft",
-    {student_id:x.student_id,submission_id:x.d1_id||undefined,
-     text:fmtVal(x.response??x.respuesta??x.answer??x.texto??x.text)||undefined});
+  btn.disabled=true;st.textContent="Escuchando/transcribiendo y generando borrador… nada se envía sin tu aprobación.";
+  try{
+   const hasAudio=Number(x.audio_available)&&x.d1_id;
+   const d=hasAudio
+    ?await apiD1("POST","/api/ai/submission-feedback",{submission_id:x.d1_id})
+    :await apiD1("POST","/api/ai/feedback-draft",
+      {student_id:x.student_id,submission_id:x.d1_id||undefined,
+       text:fmtVal(x.response??x.respuesta??x.answer??x.texto??x.text)||undefined});
+   x._aiUsed=!!d.ai;
    ($("fb-"+x.id)||{}).value=d.draft||"";
-   st.textContent="✓ Borrador listo ("+(d.ai?"Workers AI":"reglas")+"). Revísalo, edítalo y pulsa Enviar tú. "+(d.note||"");
+   const tr=$("tr-"+x.id);
+   if(tr)tr.textContent=d.transcript?("Transcripción: "+d.transcript):"";
+   if((d.suggested_mistakes||[]).length&&$("err-"+x.id))
+    $("err-"+x.id).value=d.suggested_mistakes.map(m=>m.category+" | "+m.note).join("\n");
+   st.textContent="✓ Borrador listo ("+(d.ai?"Workers AI":"reglas")+
+    (d.cached?", caché sin consumir cuota":"")+
+    "). Revísalo, añade tus errores y pulsa Enviar tú. "+
+    (d.remaining!=null?"Feedback IA hoy: "+d.used+"/"+d.limit+" · quedan "+d.remaining+". ":"")+
+    (d.note||"")+" "+(d.aviso||"");
   }catch(e){st.textContent="No se pudo: "+e.message}
   btn.disabled=false;return}
  if(kind==="wa"){
   const phone=String(s.phone||s.telefono||s.whatsapp||"").replace(/\D/g,"");
-  const msg="Hola "+nameOf(s)+", soy Mo. Comentarios de tu tarea «"+titleOf(x)+"»: "+(txt||x.teacher_feedback||"míralo en tu panel de Spanish with Mo.");
-  if(phone)window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
-  else{navigator.clipboard&&navigator.clipboard.writeText(msg);st.textContent="Sin teléfono registrado: mensaje copiado para pegarlo en WhatsApp."}
-  return}
+  const errs=errorsText(x.id);
+  const body=txt||x.teacher_feedback||"míralo en tu panel de Spanish with Mo.";
+  const msg="Hola "+nameOf(s)+", soy Mo. Comentarios de tu tarea «"+titleOf(x)+"»: "+body+
+   (errs?"\n\nErrores para practicar:\n"+errs:"");
+  const saveKey=msg+"|"+JSON.stringify(parseErrors(x.id));
+  btn.disabled=true;
+  try{
+   if(x.student_id&&txt&&x._waSavedFor!==saveKey){
+    const saved=await saveFeedbackD1(x,txt,"whatsapp");
+    x._waSavedFor=saveKey;
+    if(saved&&saved.mistakes_saved)
+     st.textContent="✓ "+saved.mistakes_saved+" error(es) guardado(s) para la próxima clase. ";
+   }
+   if(phone){window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+    st.textContent=(st.textContent||"")+"WhatsApp abierto con el mensaje listo: pulsa enviar tú.";}
+   else{navigator.clipboard&&navigator.clipboard.writeText(msg);
+    st.textContent=(st.textContent||"")+"Sin teléfono registrado: mensaje copiado para pegarlo en WhatsApp."}
+  }catch(e){st.textContent="No se pudo guardar el feedback: "+e.message}
+  btn.disabled=false;return}
  if(kind==="mark"||kind==="del"){
   const scoreRaw=($("sc-"+x.id)||{}).value;
   if(kind==="del"&&!confirm("¿Eliminar esta entrega de "+nameOf(s)+"? Se borra de D1 y de Firebase y no vuelve al sincronizar."))return;
@@ -269,10 +311,14 @@ async function act(kind,x,card,btn){
   try{
    const upd={teacher_feedback:txt,reviewed:true,feedback_at:new Date().toISOString()};
    if(x._fbAudio){if(x._fbAudio.length>800000)throw new Error("audio demasiado largo, graba uno más corto");upd.teacher_feedback_audio=x._fbAudio}
+   let bell=null;
+   if(x.student_id&&txt)bell=await saveFeedbackD1(x,txt,"site");
    if(x.d1_id)await apiD1("PATCH","/api/submissions/"+x.d1_id,{status:"reviewed",feedback:txt,score:($("sc-"+x.id)||{}).value===""||($("sc-"+x.id)||{}).value==null?x.score??null:Number(($("sc-"+x.id)||{}).value)});
    if(x.source_id)await updateDoc(doc(db,"ent_Submission",x.source_id),upd).catch(e=>{if(!x.d1_id)throw e});
    await addDoc(collection(db,"ent_Signal"),{type:"feedback",student_email:x.student_email||emailOf(s),submission_id:x.source_id||x.id,text:txt,created_at:new Date().toISOString()}).catch(()=>{});
-   Object.assign(x,upd);toast("Comentarios enviados a "+nameOf(s));render();
+   Object.assign(x,upd);toast("Comentarios enviados a "+nameOf(s)+
+    (bell&&bell.notified?" · aviso en su campana":"")+
+    (bell&&bell.mistakes_saved?" · "+bell.mistakes_saved+" error(es) para la próxima clase":""));render();
   }catch(e){btn.disabled=false;st.textContent="No se pudo enviar (reglas de Firestore?): "+e.message}
  }
 }

@@ -663,7 +663,7 @@ async function openProfile(s){
    +((d.suggested_mistakes||[]).length?" Errores sugeridos: "+d.suggested_mistakes.map(m=>m.category+": "+m.note).join(" · "):"");
   if((d.suggested_mistakes||[]).length&&$("pfMistakes"))
    $("pfMistakes").value=d.suggested_mistakes.map(m=>m.category+" | "+m.note).join("\n");
-  status("✓ Borrador listo. Revísalo, edítalo y apruébalo tú.");};
+  status("✓ Borrador listo. Revísalo, edítalo y apruébalo tú."+(d.remaining!=null?" Feedback IA hoy: "+d.used+"/"+d.limit+" · quedan "+d.remaining+".":""));};
  $("pfDraft").onclick=()=>draft({text:$("pfText").value.trim(),submission_id:subId||undefined});
  document.querySelectorAll("[data-ai-sub]").forEach(b=>b.onclick=()=>{
   subId=Number(b.dataset.aiSub);draft({submission_id:subId});});
@@ -682,21 +682,27 @@ async function openProfile(s){
  document.querySelectorAll("[data-resolve]").forEach(b=>b.onclick=async()=>{
   const x=await apiD1("PATCH","/api/mistakes/"+b.dataset.resolve,{status:"resolved"});
   if(!x.ok){status("No se pudo: "+x.error);return}toast("✓ Error marcado resuelto.");openProfile(s);});
- let rec=null,chunks=[];
+ let rec=null,chunks=[],recStarted=0,recTimer=null;
  $("pfRecord").onclick=async()=>{
   if(rec&&rec.state==="recording"){rec.stop();return}
   try{
    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-   rec=new MediaRecorder(stream);chunks=[];
-   rec.ondataavailable=e=>chunks.push(e.data);
-   rec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());
+   const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(x=>{try{return MediaRecorder.isTypeSupported(x)}catch(e){return false}});
+   try{rec=new MediaRecorder(stream,{audioBitsPerSecond:24000,...(mime?{mimeType:mime}:{})})}catch(e){rec=new MediaRecorder(stream)}
+   chunks=[];
+   rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+   rec.onstop=async()=>{clearTimeout(recTimer);stream.getTracks().forEach(t=>t.stop());
+    const duration=Math.max(1,Math.min(60,Math.round((Date.now()-recStarted)/1000)));
+    const blob=new Blob(chunks,{type:rec.mimeType||mime||"audio/webm"});
+    if(!blob.size){$("pfRecState").textContent="Audio vacío: graba de nuevo.";return}
     $("pfRecState").textContent="Transcribiendo con Workers AI…";
-    const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
     const buf=await blob.arrayBuffer();let bin="";
     new Uint8Array(buf).forEach(c=>bin+=String.fromCharCode(c));
-    await draft({audio_base64:btoa(bin)});$("pfRecState").textContent="";};
-   rec.start();$("pfRecState").textContent="Grabando… toca otra vez para parar (máx. 1 minuto).";
-   setTimeout(()=>{if(rec&&rec.state==="recording")rec.stop()},60000);
+    await draft({audio_base64:btoa(bin),mime:blob.type,duration_seconds:duration});
+    $("pfRecState").textContent="";};
+   recStarted=Date.now();rec.start(250);
+   $("pfRecState").textContent="Grabando… toca otra vez para parar (máx. 1 minuto).";
+   recTimer=setTimeout(()=>{if(rec&&rec.state==="recording")rec.stop()},60000);
   }catch(e){status("No se pudo grabar: permite el micrófono o escribe la nota.");}};
  const saveFb=async(statusFb,channel)=>{
   const text=$("pfBody").value.trim();

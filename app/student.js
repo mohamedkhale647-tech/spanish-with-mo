@@ -14,7 +14,7 @@ const mine=(x,u)=>{const e=(u.email||"").toLowerCase();return [x.student_email,x
 async function apiD1(u,method,path,body){try{const t=await u.getIdToken();
  const r=await fetch(path,{method,headers:{Authorization:"Bearer "+t,"content-type":"application/json"},
  body:body===undefined?undefined:JSON.stringify(body)});
- const j=await r.json().catch(()=>({}));return r.ok&&j.ok!==false?{ok:true,...j}:{ok:false,error:j.error||("Error "+r.status)}}
+ const j=await r.json().catch(()=>({}));return r.ok&&j.ok!==false?{ok:true,...j}:{...j,ok:false,error:j.error||("Error "+r.status)}}
  catch(e){return{ok:false,error:"Sin conexión con D1"}}}
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
 async function me(u){for(const c of["students","allowed_students"]){const rows=await all(c);const r=rows.find(x=>mine(x,u));if(r)return{...r,_col:c}}return{}}
@@ -387,14 +387,14 @@ async recursos(u,p){
  <div id="aiTrOut" hidden></div><p id="aiTrMsg" role="status"></p>
  <p><small>Traducción de ayuda: el contenido de la clase lo revisa Mo.</small></p></section></div>`;
  const uso=async()=>{const r=await apiD1(u,"GET","/api/ai/usage");
-  $("aiUso").textContent=r.ok?`Hoy: preguntas ${r.used.ask||0}/${r.limits.ask} · voz ${r.used.tts||0}/${r.limits.tts} · habla ${r.used.speak||0}/${r.limits.speak} · traducción ${r.used.translate||0}/${r.limits.translate}. Al llegar al límite, vuelve mañana.`:"Uso IA no disponible ahora."};
+  $("aiUso").textContent=r.ok?`Hoy: búsqueda ${r.used.search||0}/${r.limits.search} · preguntas ${r.used.ask||0}/${r.limits.ask} · voz ${r.used.tts||0}/${r.limits.tts} · habla ${r.used.speak||0}/${r.limits.speak} · traducción ${r.used.translate||0}/${r.limits.translate} · feedback IA ${r.used.feedback||0}/${r.limits.feedback}. Las respuestas repetidas salen de caché y no consumen cuota. Al llegar al límite, vuelve mañana.`:"Uso IA no disponible ahora."};
  uso();
  const doSearch=async()=>{const q=$("srchQ").value.trim(),m=$("srchMsg"),out=$("srchOut");
   if(q.length<2){m.textContent="Escribe una palabra en árabe o español.";return}
   m.textContent="Buscando…";out.innerHTML="";
-  try{const r=await fetch("/api/search?q="+encodeURIComponent(q)).then(x=>x.json());
-   if(!r.ok){m.textContent=r.error||"No se pudo buscar ahora.";return}
-   m.textContent=r.aviso+" Te quedan "+r.remaining+" búsquedas hoy.";
+  try{const r=await apiD1(u,"GET","/api/search?q="+encodeURIComponent(q));
+   if(!r.ok){m.textContent=r.error||"No se pudo buscar ahora.";uso();return}
+   m.textContent=r.aviso+" Hoy "+r.used+"/"+r.limit+" · te quedan "+r.remaining+" búsquedas.";uso();
    out.innerHTML=r.results.length?r.results.map(x=>`<p style="margin:10px 0"><span class="tag">${esc(x.type)}</span> <a href="${esc(x.url)}"><b>${esc(x.title)}</b></a><br><small>${esc(x.desc)}</small></p>`).join(""):"<p>Sin resultados: prueba otra palabra, por ejemplo «consejo» o «حلم».</p>";
   }catch(e){m.textContent="No se pudo buscar ahora: revisa tu conexión e inténtalo otra vez."}};
  const doAsk=async()=>{const q=$("askQ").value.trim(),m=$("askMsg"),out=$("askOut");
@@ -414,27 +414,32 @@ async recursos(u,p){
   if(!r.ok){m.textContent=r.error;return}
   $("aiTtsAudio").src="data:"+(r.mime||"audio/mpeg")+";base64,"+r.audio_base64;
   $("aiTtsAudio").play().catch(()=>{});m.textContent=r.aviso+" Te quedan "+r.remaining+" hoy.";uso()};
- let rec=null,chunks=[];
+ let rec=null,chunks=[],recStarted=0,recTimer=null;
  $("aiRecBtn").onclick=async()=>{const m=$("aiSpkMsg");
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
-   rec=new MediaRecorder(st);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
-   rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());
-    const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
+   const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(x=>{try{return MediaRecorder.isTypeSupported(x)}catch(e){return false}});
+   try{rec=new MediaRecorder(st,{audioBitsPerSecond:24000,...(mime?{mimeType:mime}:{})})}catch(e){rec=new MediaRecorder(st)}
+   chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+   rec.onstop=async()=>{clearTimeout(recTimer);st.getTracks().forEach(t=>t.stop());
+    $("aiRecBtn").disabled=false;$("aiStopBtn").disabled=true;
+    const duration=Math.max(1,Math.min(60,Math.round((Date.now()-recStarted)/1000)));
+    const blob=new Blob(chunks,{type:rec.mimeType||mime||"audio/webm"});
+    if(!blob.size){m.textContent="Audio vacío: graba de nuevo cerca del micrófono.";return}
     const b64=await new Promise(res=>{const fr=new FileReader();
      fr.onload=()=>res(String(fr.result).split(",")[1]||"");fr.readAsDataURL(blob)});
     m.textContent="Escuchando tu grabación…";
-    const r=await apiD1(u,"POST","/api/ai/speak-check",{target:$("aiSpkTxt").value,audio_base64:b64});
-    if(!r.ok){m.textContent=r.error;return}
+    const r=await apiD1(u,"POST","/api/ai/speak-check",{target:$("aiSpkTxt").value,audio_base64:b64,mime:blob.type,duration_seconds:duration});
+    if(!r.ok){m.textContent=r.error;uso();return}
     $("aiSpkOut").innerHTML=`<p><b>Se oyó:</b> ${esc(r.transcript)}</p>
      <p>Palabras que coinciden: <b>${r.matched}/${r.total}</b></p>
      ${r.missing.length?`<p>Faltan o suenan distinto: <b>${esc(r.missing.join(", "))}</b></p>`:"<p>Se oyó completa. Repítela otra vez con ritmo.</p>"}
      ${r.extra.length?`<p>Palabras de más: ${esc(r.extra.join(", "))}</p>`:""}`;
     m.textContent=r.aviso+" Te quedan "+r.remaining+" hoy.";uso()};
-   rec.start();$("aiRecBtn").disabled=true;$("aiStopBtn").disabled=false;
-   m.textContent="Grabando… di la frase y pulsa Parar."}
+   recStarted=Date.now();rec.start(250);$("aiRecBtn").disabled=true;$("aiStopBtn").disabled=false;
+   recTimer=setTimeout(()=>{if(rec&&rec.state==="recording")rec.stop()},60000);
+   m.textContent="Grabando… di la frase y pulsa Parar (máx. 1 minuto)."}
   catch(e){m.textContent="No se pudo usar el micrófono: permite el acceso e inténtalo otra vez."}};
- $("aiStopBtn").onclick=()=>{if(rec&&rec.state!=="inactive")rec.stop();
-  $("aiRecBtn").disabled=false;$("aiStopBtn").disabled=true};
+ $("aiStopBtn").onclick=()=>{if(rec&&rec.state!=="inactive")rec.stop()};
  $("aiTrBtn").onclick=async()=>{const m=$("aiTrMsg"),out=$("aiTrOut");
   m.textContent="Traduciendo…";
   const r=await apiD1(u,"POST","/api/ai/translate",{text:$("aiTrTxt").value,direction:$("aiTrDir").value});

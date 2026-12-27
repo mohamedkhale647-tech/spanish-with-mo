@@ -191,9 +191,13 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   (categoría, sesión, nota, ejemplo mal→bien) en `student_mistakes`.
 - `POST /api/feedback`: borrador o envío aprobado por Mo en
   `student_feedback`; nunca automático.
-- `POST /api/ai/feedback-draft` y `/api/ai/audio-feedback`: Workers AI
-  (binding `AI`, Whisper + Llama) propone transcripción/borrador; si AI no
-  responde, borrador por reglas desde errores guardados. Mo revisa y aprueba.
+- `POST /api/ai/feedback-draft`, `/api/ai/audio-feedback` y
+  `/api/ai/submission-feedback`: Workers AI (binding `AI`, Whisper + Llama)
+  propone transcripción/borrador/errores; si AI no responde, borrador por
+  reglas desde errores guardados. Mo escucha, edita/añade errores uno por
+  línea y aprueba: envío en el sitio = campana del alumno; WhatsApp abre el
+  mensaje listo y Mo pulsa enviar. Nada automático. Igual en Perfil
+  completo y en Tareas.
 - Tareas con `category` (grammar/vocab/…), `session_num` y `task_type`.
 
 ## Notificaciones a alumnos (campana) — 2026-12-27
@@ -219,8 +223,20 @@ Mohamed no tiene que ejecutar SQL para que funcione.
 - Profesor en su panel: borradores de ejemplos/ejercicio/feedback
   (`/api/ai/draft`) y consumo del día (`/api/ai/usage?all=1`). Nada se
   publica ni se envía solo; sin imágenes generadas.
-- Límites por persona/día en D1 `ai_usage` para cuidar la cuota gratuita:
-  voz 30, habla 20, traducción 40, borradores 30. Al agotarse, 429 claro.
+- Límites estrictos por alumno/día en D1 `ai_usage` (incremento atómico):
+  búsqueda 60, preguntas 20, voz 30, habla 20, traducción 40 y feedback IA
+  30 por alumno; profesor: borradores 30 y agente 20. Contador visible en
+  Recursos y en el panel; al agotarse, 429 claro con usado/límite/restante.
+- Caché de respuestas repetidas en D1 privada `ai_response_cache`, clave
+  SHA-256 de audio/texto/consulta exacta (KV sigue solo para datos
+  públicos). Acierto de caché no llama a Workers AI ni consume cuota.
+  TTL: búsqueda/preguntas 1 día, borradores 7, voz/traducción 30,
+  transcripción/feedback 40. Métricas en `/api/ai/usage?all=1`: uso por
+  herramienta, búsqueda del día, entradas/aciertos de caché, AI Search del
+  mes y audios activos/MB.
+- Antes de Whisper se valida audio no vacío, firma real del formato,
+  tamaño acotado y duración 1–60 s; vacío/corrupto/>60 s = 400 sin consumir
+  cuota.
 
 ## Búsqueda semántica · Vectorize
 - En Recursos el alumno busca en árabe o español («نصيحة», «quiero que»)
