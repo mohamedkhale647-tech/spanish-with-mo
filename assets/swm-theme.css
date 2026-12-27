@@ -160,3 +160,49 @@ header .menu>.btn{white-space:nowrap}
  html[data-swm-theme="dark"] body header .levels-btn{background:#111!important;color:#fff!important;border:1px solid #3a3a3a!important}
  html[data-swm-theme="dark"] body header .menu>.btn{background:#fff!important;color:#000!important}
 }
+
+/* swm-dia-noche-paridad-20261227: mismo header y elementos en dia y noche.
+   Causa del dia desvanecido: swm-type.css pinta .nav a de azul palido
+   (pensado para la barra lateral marine) y alcanzaba al header publico. */
+header .nav a,header .menu a,header .brand,header .levels-btn,
+.swm-top .swm-menu a,.swm-top .swm-brand{opacity:1!important}
+html:not([data-swm-theme="dark"]) body header,
+html:not([data-swm-theme="dark"]) body .swm-top{background:#F8F7F3!important;border-bottom:1px solid #E3E7EC!important}
+html:not([data-swm-theme="dark"]) body header .brand,
+html:not([data-swm-theme="dark"]) body .swm-top .swm-brand{color:#0B3D6E!important;font-weight:700}
+html:not([data-swm-theme="dark"]) body header .menu a,
+html:not([data-swm-theme="dark"]) body header .nav .menu a,
+html:not([data-swm-theme="dark"]) body .swm-top .swm-menu a{color:#243447!important;font-weight:600}
+html:not([data-swm-theme="dark"]) body header .menu a:hover,
+html:not([data-swm-theme="dark"]) body .swm-top .swm-menu a:hover{color:#0B3D6E!important;text-decoration:underline;text-underline-offset:5px}
+html:not([data-swm-theme="dark"]) body header .levels-btn{color:#243447!important}
+html:not([data-swm-theme="dark"]) body header .pill,
+html:not([data-swm-theme="dark"]) body .swm-top .pill{background:#fff!important;color:#0B3D6E!important;border:1px solid #B9CBDE!important;font-weight:700}
+html:not([data-swm-theme="dark"]) body header .menu>.btn,
+html:not([data-swm-theme="dark"]) body header a.btn{background:#0B3D6E!important;color:#fff!important;border-color:#0B3D6E!important}
+html:not([data-swm-theme="dark"]) body .swm-theme-btn{background:#fff!important;color:#0B3D6E!important;border-color:#B9CBDE!important}
+html[data-swm-theme="dark"] body header,
+html[data-swm-theme="dark"] body .swm-top{background:#000!important;border-bottom:1px solid #2b2b2b!important}
+html[data-swm-theme="dark"] body header .brand,
+html[data-swm-theme="dark"] body header .menu a,
+html[data-swm-theme="dark"] body .swm-top .swm-brand,
+html[data-swm-theme="dark"] body .swm-top .swm-menu a{color:#fff!important;font-weight:600}
+html[data-swm-theme="dark"] body header .pill,
+html[data-swm-theme="dark"] body .swm-top .pill{background:#111!important;color:#fff!important;border:1px solid #3a3a3a!important;font-weight:700}
+/* Resto de la portada: nada desvanecido de dia, nada invisible de noche */
+html:not([data-swm-theme="dark"]) body :where(.kicker,.level small,.subcard span,.ssteps,.credit,.muted,.sub){color:#4A6076!important;opacity:1!important}
+html:not([data-swm-theme="dark"]) body .num{color:#5B84AD!important}
+html:not([data-swm-theme="dark"]) body .subcard.off{opacity:.8}
+html:not([data-swm-theme="dark"]) body :where(.tag,.chip){background:#fff!important;color:#0B3D6E!important;border-color:#B9CBDE!important;font-weight:600}
+html:not([data-swm-theme="dark"]) body .chip.on{background:#0B3D6E!important;color:#fff!important}
+html:not([data-swm-theme="dark"]) body :where(.badge-lock,.lock){background:#0B3D6E!important;color:#fff!important}
+html:not([data-swm-theme="dark"]) body .snum{background:#fff!important;color:#0B3D6E!important}
+html:not([data-swm-theme="dark"]) body :where(footer a,.wa){color:#0B3D6E!important;font-weight:600}
+html:not([data-swm-theme="dark"]) body :where(input,textarea)::placeholder{color:#64748B!important;opacity:1}
+@media(max-width:760px){
+ html:not([data-swm-theme="dark"]) body header .menu>a,
+ html:not([data-swm-theme="dark"]) body header .menu>.pill{background:#fff!important;color:#0B3D6E!important;border-color:#B9CBDE!important}
+ html:not([data-swm-theme="dark"]) body header .menu>.btn{background:#0B3D6E!important;color:#fff!important}
+ html[data-swm-theme="dark"] body header .menu>a,
+ html[data-swm-theme="dark"] body header .menu>.pill{background:#111!important;color:#fff!important;border-color:#3a3a3a!important}
+}
