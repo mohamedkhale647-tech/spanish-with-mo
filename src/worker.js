@@ -157,13 +157,33 @@ async function chatAccess(env, payload) {
     rooms: g ? [g] : [], me };
 }
 
+
+// ---- Actividad de sesiones en vivo (D1) ----
+// Cada respuesta/escritura/apertura se guarda sin el texto de la respuesta
+// ni la respuesta correcta: solo tipo, sesión, sección, acierto y nota.
+async function ensureActivitySchema(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS session_activity(" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT UNIQUE," +
+    "student_id INTEGER, group_id INTEGER, author_email TEXT, author_name TEXT," +
+    "session_slug TEXT, session_num INTEGER, section TEXT, activity_type TEXT," +
+    "item_key TEXT, correct INTEGER, score REAL, detail TEXT," +
+    "created_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_activity_student_time " +
+    "ON session_activity(student_id, created_at)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_activity_group_time " +
+    "ON session_activity(group_id, created_at)").run();
+}
+const ACT_TYPES = ["answer","writing","recording","section_open",
+  "section_complete","session_complete","reveal","speaking"];
+
 async function api(request, env, url) {
   if (!env.DB) return json({ ok: false, error: "D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
     await ensureFeatureSchema(env);
+    await ensureActivitySchema(env);
     const tables = ["groups", "students", "class_sessions", "attendance",
       "tasks", "task_submissions", "progress_evaluations",
-      "notifications", "community_posts"];
+      "notifications", "community_posts", "session_activity"];
     const counts = {};
     for (const t of tables) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
@@ -354,6 +374,96 @@ async function api(request, env, url) {
       return json({ ok: true, payment: { ...row, cuota: half } });
     }
     return json({ ok: true, student: row || null });
+  }
+
+
+  if (url.pathname === "/api/activity" && request.method === "POST") {
+    // Alumno activo (o profesor probando) registra su actividad. Lote máx 20.
+    await ensureActivitySchema(env);
+    const teacher = isTeacher(env, payload);
+    const meRow = teacher ? null : await env.DB.prepare(
+      "SELECT id,full_name,status,group_id FROM students WHERE lower(email)=lower(?)")
+      .bind(payload.email || "").first();
+    if (!teacher && (!meRow || meRow.status !== "active"))
+      return json({ ok: false, error: "403: la actividad es para alumnos activos" }, 403);
+    const email = (payload.email || "").toLowerCase();
+    const recent = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM session_activity WHERE author_email=? " +
+      "AND created_at > datetime('now','-1 minute')").bind(email).first();
+    if (recent && recent.n >= 120)
+      return json({ ok: false, error: "429: demasiada actividad, espera un minuto" }, 429);
+    const b = await request.json().catch(() => ({}));
+    const events = Array.isArray(b.events) ? b.events.slice(0, 20) : [b];
+    let saved = 0;
+    for (const ev of events) {
+      const slug = String(ev.session_slug || "").slice(0, 60);
+      const m = slug.match(/^b11-s0([1-8])-[a-z0-9-]+$/);
+      const type = String(ev.activity_type || "");
+      if (!m || !ACT_TYPES.includes(type)) continue;
+      const section = /^0[1-7]$/.test(String(ev.section || "")) ? String(ev.section) : "";
+      const correct = ev.correct === 1 || ev.correct === true ? 1
+        : ev.correct === 0 || ev.correct === false ? 0 : null;
+      const score = ev.score === null || ev.score === undefined ? null
+        : Math.max(0, Math.min(10, Number(ev.score) || 0));
+      const r = await env.DB.prepare(
+        "INSERT OR IGNORE INTO session_activity(event_id,student_id,group_id," +
+        "author_email,author_name,session_slug,session_num,section,activity_type," +
+        "item_key,correct,score,detail) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)")
+        .bind(String(ev.event_id || "").slice(0, 64) || null,
+          meRow ? meRow.id : null, meRow ? meRow.group_id : null, email,
+          teacher ? "Mo · Profesor" : (meRow.full_name || payload.name || "Estudiante"),
+          slug, Number(m[1]), section, type,
+          String(ev.item_key || "").slice(0, 40) || null, correct, score,
+          String(ev.detail || "").slice(0, 120) || null).run();
+      if (r.meta && r.meta.changes) saved++;
+      // Aviso importante sin molestar: sesión completada o grabación,
+      // máximo un aviso por alumno y tipo cada hora.
+      if (!teacher && (type === "session_complete" || type === "recording")) {
+        try {
+          await ensureFeatureSchema(env);
+          const dup = await env.DB.prepare(
+            "SELECT COUNT(*) AS n FROM notifications WHERE student_id=? AND type=? " +
+            "AND created_at > datetime('now','-1 hour')")
+            .bind(meRow.id, "activity_" + type).first();
+          if (!dup || !dup.n)
+            await notifyTeacher(env, "activity_" + type,
+              type === "session_complete" ? "Sesión completada" : "Grabación nueva",
+              (meRow.full_name || "Un alumno") + " · Sesión 0" + m[1], meRow.id);
+        } catch (e) { /* el aviso no tumba el registro */ }
+      }
+    }
+    return json({ ok: true, saved }, 201);
+  }
+  if (url.pathname === "/api/my-activity" && request.method === "GET") {
+    // Solo la actividad propia: resumen para el panel del alumno.
+    await ensureActivitySchema(env);
+    const email = (payload.email || "").toLowerCase();
+    const agg = await env.DB.prepare(
+      "SELECT COUNT(*) AS total," +
+      "SUM(CASE WHEN date(created_at,'+2 hours')=date('now','+2 hours') THEN 1 ELSE 0 END) AS hoy," +
+      "SUM(CASE WHEN activity_type='answer' THEN 1 ELSE 0 END) AS respuestas," +
+      "SUM(CASE WHEN activity_type='answer' AND correct=1 THEN 1 ELSE 0 END) AS aciertos," +
+      "SUM(CASE WHEN activity_type='answer' AND correct=0 THEN 1 ELSE 0 END) AS fallos " +
+      "FROM session_activity WHERE author_email=?").bind(email).first();
+    const bySession = await env.DB.prepare(
+      "SELECT session_num, COUNT(*) AS eventos," +
+      "SUM(CASE WHEN activity_type='answer' THEN 1 ELSE 0 END) AS respuestas," +
+      "SUM(CASE WHEN activity_type='answer' AND correct=1 THEN 1 ELSE 0 END) AS aciertos," +
+      "COUNT(DISTINCT CASE WHEN activity_type='section_open' THEN section END) AS secciones," +
+      "SUM(CASE WHEN activity_type='session_complete' THEN 1 ELSE 0 END) AS completada " +
+      "FROM session_activity WHERE author_email=? GROUP BY session_num ORDER BY session_num")
+      .bind(email).all();
+    const mistakes = await env.DB.prepare(
+      "SELECT session_num, section, COUNT(*) AS veces FROM session_activity " +
+      "WHERE author_email=? AND activity_type='answer' AND correct=0 AND item_key IS NOT NULL " +
+      "GROUP BY session_num, section, item_key HAVING veces>=2 ORDER BY veces DESC LIMIT 8")
+      .bind(email).all();
+    const recent = await env.DB.prepare(
+      "SELECT session_num,section,activity_type,correct,score,created_at " +
+      "FROM session_activity WHERE author_email=? ORDER BY id DESC LIMIT 20")
+      .bind(email).all();
+    return json({ ok: true, resumen: agg, por_sesion: bySession.results,
+      errores_repetidos: mistakes.results, recientes: recent.results });
   }
 
   if (url.pathname === "/api/chat/rooms" && request.method === "GET") {
@@ -578,6 +688,28 @@ async function api(request, env, url) {
         "UPDATE notifications SET read_at=CURRENT_TIMESTAMP WHERE id=?")
         .bind(Number(notifMatch[1])).run();
       return json({ ok: true });
+    }
+
+    // Actividad en vivo de las sesiones: filtro por grupo y sesión.
+    if (path === "/api/activity" && method === "GET") {
+      await ensureActivitySchema(env);
+      const gid = posInt(url.searchParams.get("group"));
+      const snum = posInt(url.searchParams.get("session"));
+      const where = [], binds = [];
+      if (gid) { where.push("a.group_id=?"); binds.push(gid); }
+      if (snum && snum <= 8) { where.push("a.session_num=?"); binds.push(snum); }
+      const q = "SELECT a.id,a.author_name,a.session_num,a.section,a.activity_type," +
+        "a.correct,a.score,a.detail,a.created_at,g.name AS grupo " +
+        "FROM session_activity a LEFT JOIN groups g ON g.id=a.group_id " +
+        (where.length ? "WHERE " + where.join(" AND ") + " " : "") +
+        "ORDER BY a.id DESC LIMIT 60";
+      const { results } = await env.DB.prepare(q).bind(...binds).all();
+      const hoy = await env.DB.prepare(
+        "SELECT COUNT(*) AS eventos, COUNT(DISTINCT author_email) AS alumnos," +
+        "SUM(CASE WHEN activity_type='answer' AND correct=1 THEN 1 ELSE 0 END) AS aciertos," +
+        "SUM(CASE WHEN activity_type='answer' THEN 1 ELSE 0 END) AS respuestas " +
+        "FROM session_activity WHERE date(created_at,'+2 hours')=date('now','+2 hours')").first();
+      return json({ ok: true, items: results, hoy });
     }
     // Grupos
     if (path === "/api/groups" && method === "GET") {

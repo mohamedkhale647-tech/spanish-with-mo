@@ -50,6 +50,19 @@ export function init(page,title,sub){
  });
 }
 const kpi=(v,l,bar)=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span>${bar!=null?`<div class="bar"><i style="width:${Math.min(100,bar)}%"></i></div>`:""}</div>`;
+
+async function actividadHTML(u){
+ const r=await apiD1(u,"GET","/api/my-activity");
+ if(!r.ok)return "";
+ const s=r.resumen||{},resp=Number(s.respuestas||0),ok=Number(s.aciertos||0);
+ const pct=resp?Math.round(100*ok/resp):0;
+ const by={};(r.por_sesion||[]).forEach(x=>by[x.session_num]=x);
+ const err=(r.errores_repetidos||[]).map(x=>`<p><span class="tag">Sesión 0${x.session_num}${x.section?" · paso "+x.section:""}</span> Una pregunta se te resiste: ${x.veces} intentos. Repásala con calma y habla la respuesta en voz alta.</p>`).join("");
+ return `<section class="kpis">${kpi(Number(s.hoy||0),"Tu actividad de hoy")}${kpi(resp,"Preguntas resueltas")}${kpi(resp?pct+"%":"—","Aciertos",pct)}${kpi(Number(s.total||0),"Actividad total")}</section>
+ <section class="card" style="margin-bottom:18px"><h2>Tu avance en cada sesión</h2><div class="grid">${SESSIONS.map(x=>{const a=by[x.n]||{};const sec=Number(a.secciones||0);const done=Number(a.completada||0)>0;const w=done?100:Math.min(100,Math.round(100*sec/7));return `<div><span class="tag${done?" ok":""}">Sesión 0${x.n}${done?" · Completada":sec?" · "+sec+"/7 pasos":""}</span><p><b>${esc(x.t)}</b></p><div class="bar"><i style="width:${w}%"></i></div><p>${Number(a.respuestas||0)} preguntas · ${Number(a.aciertos||0)} aciertos · <a href="/sesiones/b1/b1-1/0${x.n}/">Abrir sesión</a></p></div>`}).join("")}</div>
+ ${err?`<h2 style="margin-top:18px">Para repasar</h2>${err}`:""}
+ ${resp?"":"<p>Entra a una sesión y responde: tu actividad aparece aquí al momento.</p>"}</section>`;
+}
 const PAGES={
 async perfil(u,p){
  const subs=(await all("ent_Submission")).filter(x=>mine(x,u));
@@ -197,7 +210,8 @@ async panel(u,p){
  const nx=SESSIONS.find(x=>x.d>=today);
  const grp=String(p.group||p.grupo||"");
  const open=new Set(gc.filter(x=>String(x.group||x.grupo||"")===grp&&(x.visible!==false)).map(x=>Number(x.session||x.sesion)));
- $("body").innerHTML=`<section class="kpis">${kpi(p.level||p.nivel||"B1.1","Nivel actual")}${kpi(grp||"—","Tu grupo")}${kpi(mineSubs.length,"Entregas")}${kpi(avg+" / 10","Nota media")}</section>
+ const act=await actividadHTML(u);
+ $("body").innerHTML=`<section class="kpis">${kpi(p.level||p.nivel||"B1.1","Nivel actual")}${kpi(grp||"—","Tu grupo")}${kpi(mineSubs.length,"Entregas")}${kpi(avg+" / 10","Nota media")}</section>${act}
  ${nx?`<section class="card" style="margin-bottom:18px"><span class="tag">Próxima sesión · ${nx.d.slice(8)}/${nx.d.slice(5,7)}</span><h2>Sesión 0${nx.n} · ${esc(nx.t)}</h2><p class="row"><a class="btn navy" href="/sesiones/b1/b1-1/0${nx.n}/">Abrir sesión</a><a class="btn" href="/calendario/">Calendario</a><a class="btn" href="/mis-tareas/">Mis tareas</a></p></section>`:""}
  <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta para tu grupo":" · Aún no"):""}</span><h2>${esc(x.t)}</h2><p><a href="/sesiones/b1/b1-1/0${x.n}/">Abrir sesión →</a></p></section>`).join("")}</div>`;
 },
@@ -241,7 +255,8 @@ async historial(u,p){
  const grp=String(p.group||p.grupo||"");
  const open=new Set(gc.filter(x=>String(x.group||x.grupo||"")===grp&&x.visible!==false).map(x=>Number(x.session||x.sesion)));
  const done=new Set(my.map(x=>Number(x.session||x.sesion)).filter(Boolean));
- $("body").innerHTML=`<section class="kpis">${kpi(p.level||p.nivel||"B1.1","Nivel alcanzado")}${kpi(avg+" / 10","Nota media",scores.length?avg*10:0)}${kpi(my.length,"Entregas")}${kpi(attPct+"%","Asistencia",attPct)}</section>
+ const act=await actividadHTML(u);
+ $("body").innerHTML=`<section class="kpis">${kpi(p.level||p.nivel||"B1.1","Nivel alcanzado")}${kpi(avg+" / 10","Nota media",scores.length?avg*10:0)}${kpi(my.length,"Entregas")}${kpi(attPct+"%","Asistencia",attPct)}</section>${act}
  <section class="card"><h2>Logros por sesión</h2><div class="grid">${SESSIONS.map(x=>`<div><span class="tag${done.has(x.n)?" ok":""}">Sesión 0${x.n}${done.has(x.n)?" · Entregada":open.has(x.n)?" · Abierta":""}</span><p><b>${esc(x.t)}</b></p><div class="bar"><i style="width:${done.has(x.n)?100:open.has(x.n)?40:0}%"></i></div><p><a href="/sesiones/b1/b1-1/0${x.n}/">Abrir sesión →</a></p></div>`).join("")}</div>
  <p class="row"><a class="btn navy" href="/historial/">Historial de calificaciones</a><a class="btn" href="/mis-tareas/">Mis tareas</a></p></section>`;
 }

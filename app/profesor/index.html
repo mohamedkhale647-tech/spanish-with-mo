@@ -146,6 +146,10 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <button class="btn" type="button" id="btnOral">Registrar evaluación oral</button></div>
 <p class="small" id="aoMsg" role="status"></p></section>
 
+<section class="card" id="actividadViva"><div class="eyebrow">Clase en vivo · D1</div><h2>Actividad de las sesiones <span id="actHoy" class="small"></span></h2>
+<div class="row2"><div><label>Grupo</label><select id="actGrupo"><option value="">Todos los grupos</option></select></div>
+<div><label>Sesión</label><select id="actSesion"><option value="">Todas</option><option value="1">Sesión 01</option><option value="2">Sesión 02</option><option value="3">Sesión 03</option><option value="4">Sesión 04</option><option value="5">Sesión 05</option><option value="6">Sesión 06</option><option value="7">Sesión 07</option><option value="8">Sesión 08</option></select></div></div>
+<p class="small" id="actMsg" role="status">Cargando actividad…</p><div id="actFeed" class="list"></div></section>
 <section class="card" id="inicios"><div class="eyebrow">Actividad</div><h2>Últimos inicios</h2><div id="logins" class="list"></div></section>
 <section class="card" id="vista-alumno"><div class="eyebrow">Vista del alumno</div><h2>Lo que ve el alumno</h2>
 <p class="small">El alumno entra con su correo y solo ve las sesiones asignadas a su grupo. Elige un grupo para previsualizar:</p>
@@ -176,7 +180,7 @@ const fmt=v=>{const d=ts(v);return d?d.toLocaleString("es-ES",{timeZone:"Africa/
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
 const empty=(t,s)=>`<div class="empty"><b>${t}</b><span>${s}</span></div>`;
 
-onAuthStateChanged(auth,async u=>{
+onAuthStateChanged(auth,async u=>{window.__authUser=u;
  if(!u){$("gate").innerHTML='Entra primero con tu cuenta de profesor. <a href="/login/"><b>Entrar</b></a>';return}
  $("uName").textContent=u.displayName||u.email||"Profesor";
  const [students,allowed,logins,subs,mistakes,att,slots,sols1,sols2,gcDocs,visits]=await Promise.all(
@@ -465,4 +469,60 @@ $("btnOral").onclick=async()=>{const m=$("aoMsg");
   notes:$("aoNotas").value.trim()});
  m.textContent=r.ok?"✓ Evaluación oral registrada en D1.":"No se pudo: "+r.error};
 
-</script><script type="module" src="../teacher-shell.js?v=20261227-rutas"></script></body></html>
+</script><script type="module" src="../teacher-shell.js?v=20261227-rutas"></script>
+<script>
+/* Actividad en vivo: refresco cada 15 s, filtro grupo/sesión. */
+(function(){
+ var TIPO={answer:"respondió una pregunta",writing:"escribió",recording:"grabó su voz",
+  section_open:"abrió un paso",section_complete:"completó un paso",
+  session_complete:"completó la sesión",reveal:"vio una respuesta esperada",
+  speaking:"practicó hablando"};
+ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ var lastId=0;
+ async function load(first){
+  var feed=document.getElementById("actFeed");if(!feed)return;
+  try{
+   var u=window.__authUser;if(!u)return;
+   var t=await u.getIdToken();
+   var g=document.getElementById("actGrupo").value,
+       s=document.getElementById("actSesion").value;
+   var q="/api/activity"+(g||s?"?"+(g?"group="+g:"")+(g&&s?"&":"")+(s?"session="+s:""):"");
+   var r=await fetch(q,{headers:{Authorization:"Bearer "+t}});
+   var j=await r.json().catch(function(){return{}});
+   if(!r.ok||!j.ok){document.getElementById("actMsg").textContent=
+     "Actividad no disponible: "+(j.error||r.status);return}
+   var sel=document.getElementById("actGrupo");
+   if(first&&window.__d1&&window.__d1.groups&&sel.options.length===1){
+     window.__d1.groups.forEach(function(gr){var o=document.createElement("option");
+       o.value=gr.id;o.textContent=gr.name+" · "+gr.level;sel.appendChild(o)});}
+   var hoy=j.hoy||{};
+   document.getElementById("actHoy").textContent="· hoy: "+(hoy.eventos||0)+
+     " acciones · "+(hoy.alumnos||0)+" alumnos · "+(hoy.aciertos||0)+"/"+
+     (hoy.respuestas||0)+" aciertos";
+   var items=j.items||[];
+   if(items.length&&items[0].id>lastId&&!first){
+     document.getElementById("actMsg").textContent="Actividad nueva de "+
+       (items[0].author_name||"un alumno")+" · Sesión 0"+items[0].session_num;
+   } else if(first||!items.length){
+     document.getElementById("actMsg").textContent=items.length?
+       "Se actualiza solo cada 15 segundos.":
+       "Aún no hay actividad: cuando un alumno responda en una sesión, aparece aquí.";
+   }
+   if(items.length)lastId=Math.max(lastId,items[0].id);
+   feed.innerHTML=items.map(function(a){
+     var hora=String(a.created_at||"").slice(11,16);
+     var marca=a.activity_type==="answer"?(a.correct===1?" ✓":a.correct===0?" ✗":""):"";
+     return "<div><b>"+esc(a.author_name||"Alumno")+"</b> "+esc(TIPO[a.activity_type]||a.activity_type)+
+       marca+" · Sesión 0"+a.session_num+(a.section?" · paso "+a.section:"")+
+       (a.grupo?" · "+esc(a.grupo):"")+' <span class="small">'+hora+" UTC</span></div>";
+   }).join("");
+  }catch(e){/* el panel sigue; el siguiente refresco reintenta */}
+ }
+ document.addEventListener("change",function(e){
+  if(e.target.id==="actGrupo"||e.target.id==="actSesion")load(false)});
+ setTimeout(function(){load(true)},2500);
+ setInterval(function(){load(false)},15000);
+})();
+</script>
+</body></html>

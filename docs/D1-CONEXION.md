@@ -165,3 +165,20 @@ Mohamed no tiene que ejecutar SQL para que funcione.
 - `POST /api/chat/ticket`: entrada de un solo uso (90 s) tras token Firebase; el WebSocket `/api/chat/ws?ticket=…` la canjea y se borra.
 - Presencia en vivo, últimos 50 mensajes en el almacenamiento de la sala, máximo 500 letras y 10 mensajes/minuto por persona.
 - La sala está en `/comunidad/`; reconecta sola si se corta la conexión.
+
+## Actividad de sesiones en vivo (D1)
+
+- Tabla `session_activity`: alumno, grupo, sesión, paso, tipo
+  (`answer`/`writing`/`recording`/`section_open`/`section_complete`/
+  `session_complete`/`reveal`/`speaking`), acierto, nota y hora. No se
+  guarda el texto escrito ni la respuesta correcta; de la escritura solo
+  la longitud.
+- `POST /api/activity`: alumno activo (o profesor probando), lote de 20,
+  límite 120/minuto, `event_id` único contra duplicados. Sesión completada
+  o grabación avisa al profesor (máximo 1 aviso/alumno/tipo/hora).
+- `GET /api/my-activity`: solo lo propio — hoy, preguntas, aciertos,
+  avance por sesión y errores repetidos. Lo usa Mi panel y Progreso.
+- `GET /api/activity?group=&session=` (solo profesor): actividad reciente
+  con filtro; el panel la refresca cada 15 s.
+- Captura: `assets/swm-activity.js`, montado desde `swm-theme.js` en las
+  sesiones B1.1 sin tocar su contenido. Sin cuenta, queda en cola local.

@@ -119,3 +119,6 @@ fetch('/api/settings/contact').then(function(r){return r.json()}).then(function(
  if(num){swap(num);new MutationObserver(function(){swap(num)}).observe(document.documentElement,{childList:true,subtree:true})}
 }).catch(function(){});
 })();
+
+/* swm-activity-20261227: actividad de sesiones B1.1 en vivo (sin tocar contenido) */
+(function(){if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)&&!document.querySelector('script[src*="swm-activity"]')){var m=document.createElement('script');m.src='/assets/swm-activity.js?v=20261227-actividad';m.defer=true;document.head.appendChild(m)}})();
