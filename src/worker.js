@@ -69,11 +69,71 @@ async function ensureReservaSchema(env) {
   return ok;
 }
 
+// Features D1: notificaciones del profesor, nivel sugerido, plan de pago
+// en 2 cuotas (sin pago online) y comunidad. Tablas/columnas solas.
+async function ensureFeatureSchema(env) {
+  await ensureReservaSchema(env);
+  for (const col of ["suggested_level TEXT", "payment_total REAL",
+    "payment_currency TEXT", "payment_plan TEXT",
+    "payment_first_status TEXT", "payment_second_status TEXT",
+    "payment_notes TEXT"]) {
+    try { await env.DB.prepare("ALTER TABLE students ADD COLUMN " + col).run(); }
+    catch (e) { if (!/duplicate column/i.test(String(e && e.message || e))) throw e; }
+  }
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS notifications(" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT, title TEXT, body TEXT," +
+    "student_id INTEGER, read_at TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS community_posts(" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, student_id INTEGER, author_name TEXT," +
+    "author_email TEXT, body TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP," +
+    "deleted_at TEXT)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS community_comments(" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, student_id INTEGER," +
+    "author_name TEXT, author_email TEXT, body TEXT," +
+    "created_at TEXT DEFAULT CURRENT_TIMESTAMP, deleted_at TEXT)").run();
+}
+async function notifyTeacher(env, type, title, body, studentId) {
+  try {
+    await ensureFeatureSchema(env);
+    await env.DB.prepare("INSERT INTO notifications(type,title,body,student_id) VALUES(?,?,?,?)")
+      .bind(type, title, body, studentId || null).run();
+  } catch (e) { /* la solicitud del alumno no se cae por el aviso */ }
+}
+// Si no pasa la evaluación (<60%), baja un escalón: B1.1→A2.3, A2.1→A1.3.
+function suggestedLevel(base, score, total) {
+  if (score === null || !total) return base;
+  if (score / total >= 0.6) return base;
+  return { "B1.1": "A2.3", "A2.1": "A1.3", "A1.1": "A1.1" }[base] || base;
+}
+const PAY_STATUSES = ["pendiente", "pagado", "parcial"];
+function paymentFields(b, cur) {
+  const total = b.payment_total === undefined ? (cur ? cur.payment_total : null)
+    : (b.payment_total === null || b.payment_total === "" ? null : Number(b.payment_total));
+  if (total !== null && (!isFinite(total) || total < 0 || total > 10000000))
+    return { error: "Monto total no válido" };
+  const cur2 = String(b.payment_currency ?? (cur ? cur.payment_currency : "") ?? "")
+    .trim().toUpperCase().slice(0, 8) || null;
+  const first = b.payment_first_status === undefined
+    ? (cur ? cur.payment_first_status : null) : String(b.payment_first_status || "");
+  const second = b.payment_second_status === undefined
+    ? (cur ? cur.payment_second_status : null) : String(b.payment_second_status || "");
+  if (first && !PAY_STATUSES.includes(first)) return { error: "Estado de la primera cuota no válido" };
+  if (second && !PAY_STATUSES.includes(second)) return { error: "Estado de la segunda cuota no válido" };
+  return { payment_total: total, payment_currency: cur2,
+    payment_plan: total !== null ? "2 cuotas: mitad ahora, mitad al final del curso" : null,
+    payment_first_status: first || null, payment_second_status: second || null,
+    payment_notes: b.payment_notes === undefined
+      ? (cur ? cur.payment_notes : null)
+      : (String(b.payment_notes || "").trim().slice(0, 500) || null) };
+}
+
 async function api(request, env, url) {
   if (!env.DB) return json({ ok: false, error: "D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
+    await ensureFeatureSchema(env);
     const tables = ["groups", "students", "class_sessions", "attendance",
-      "tasks", "task_submissions", "progress_evaluations"];
+      "tasks", "task_submissions", "progress_evaluations",
+      "notifications", "community_posts"];
     const counts = {};
     for (const t of tables) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
@@ -124,6 +184,8 @@ async function api(request, env, url) {
         "INSERT INTO students(full_name,email,level,status) VALUES(?,?,?,'pending')")
         .bind(full_name, email, level).run();
     }
+    await notifyTeacher(env, "solicitud", "Nueva solicitud de acceso",
+      full_name + " · " + level, null);
     return json({ ok: true, status: "pending", phone_saved: hasPhone,
       message: "Solicitud guardada. Mo revisa tu acceso y te activa el grupo." }, 201);
   }
@@ -161,6 +223,8 @@ async function api(request, env, url) {
     if (!SPANISH.includes(spanish_level))
       return json({ ok: false, error: "Elige tu español ahora" }, 400);
     const schema = await ensureReservaSchema(env);
+    await ensureFeatureSchema(env);
+    const suggested = suggestedLevel(PROGRAMS[program], aScore, aTotal);
     if (!schema) return json({ ok: false, error: "503: faltan columnas en D1; " +
       "en Cloudflare → D1 → spanish-dp → Console ejecuta: " +
       "ALTER TABLE students ADD COLUMN age INTEGER; (y program, spanish_level, " +
@@ -181,10 +245,15 @@ async function api(request, env, url) {
         "assessment_level=COALESCE(?,assessment_level)," +
         "assessment_score=COALESCE(?,assessment_score)," +
         "assessment_total=COALESCE(?,assessment_total)," +
-        "assessment_detail=COALESCE(?,assessment_detail)," +
+        "assessment_detail=COALESCE(?,assessment_detail),suggested_level=?," +
         "request_source='reserva',requested_at=CURRENT_TIMESTAMP," +
-        "updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(...vals, prev.id).run();
+        "updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(...vals, suggested, prev.id).run();
+      await notifyTeacher(env, aLevel ? "evaluacion" : "solicitud",
+        aLevel ? "Alumno hizo la evaluación rápida" : "Solicitud actualizada",
+        full_name + " · " + program + (aLevel
+          ? " · " + aScore + "/" + aTotal + " · sugerido " + suggested : ""), prev.id);
       return json({ ok: true, already: true, status: prev.status,
+        suggested_level: suggested,
         message: prev.status === "active"
           ? "Ya tienes acceso activo con este correo."
           : "Tu solicitud ya estaba registrada y quedó actualizada. Mo la revisa y te activa el grupo." });
@@ -192,20 +261,102 @@ async function api(request, env, url) {
     await env.DB.prepare(
       "INSERT INTO students(full_name,email,phone,age,program,spanish_level," +
       "assessment_level,assessment_score,assessment_total,assessment_detail," +
-      "level,title,status,request_source,requested_at) " +
-      "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'pending','reserva',CURRENT_TIMESTAMP)")
-      .bind(full_name, email, ...vals.slice(1), PROGRAMS[program], program).run();
-    return json({ ok: true, status: "pending",
+      "level,title,status,request_source,requested_at,suggested_level) " +
+      "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'pending','reserva',CURRENT_TIMESTAMP,?)")
+      .bind(full_name, email, ...vals.slice(1), PROGRAMS[program], program, suggested)
+      .run().then(async (r) => {
+        await notifyTeacher(env, aLevel ? "evaluacion" : "solicitud",
+          aLevel ? "Nuevo alumno con evaluación rápida" : "Nueva solicitud de reserva",
+          full_name + " · " + program + (aLevel
+            ? " · " + aScore + "/" + aTotal + " · sugerido " + suggested : ""),
+          r.meta.last_row_id);
+      });
+    return json({ ok: true, status: "pending", suggested_level: suggested,
       message: "Solicitud enviada. Mo revisa tu perfil y te activa el acceso a tu grupo." }, 201);
   }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
-  if (url.pathname === "/api/me") {
+  if (url.pathname === "/api/me" || url.pathname === "/api/my-payments") {
+    await ensureFeatureSchema(env);
     const row = await env.DB.prepare(
-      "SELECT s.id,s.full_name,s.email,s.level,s.title,s.status,g.name AS grupo " +
+      "SELECT s.id,s.full_name,s.email,s.level,s.title,s.status,s.suggested_level," +
+      "s.payment_total,s.payment_currency,s.payment_plan,s.payment_first_status," +
+      "s.payment_second_status,g.name AS grupo " +
       "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE lower(s.email)=lower(?)")
       .bind(payload.email || "").first();
+    if (url.pathname === "/api/my-payments") {
+      if (!row) return json({ ok: true, payment: null });
+      const half = row.payment_total !== null && row.payment_total !== undefined
+        ? Math.round(row.payment_total * 50) / 100 : null;
+      return json({ ok: true, payment: { ...row, cuota: half } });
+    }
     return json({ ok: true, student: row || null });
+  }
+  if (url.pathname.startsWith("/api/community")) {
+    // Comunidad en D1: solo profesor o alumno activo. Nada público.
+    await ensureFeatureSchema(env);
+    const teacher = isTeacher(env, payload);
+    const meRow = await env.DB.prepare(
+      "SELECT id,full_name,status,level FROM students WHERE lower(email)=lower(?)")
+      .bind(payload.email || "").first();
+    if (!teacher && (!meRow || meRow.status !== "active"))
+      return json({ ok: false, error: "403: la comunidad es para alumnos activos" }, 403);
+    const author = teacher ? "Mo · Profesor"
+      : (meRow.full_name || payload.name || "Estudiante");
+    if (url.pathname === "/api/community/posts" && request.method === "GET") {
+      const { results } = await env.DB.prepare(
+        "SELECT p.id,p.author_name,p.body,p.created_at," +
+        "(SELECT COUNT(*) FROM community_comments c WHERE c.post_id=p.id AND c.deleted_at IS NULL) AS comentarios " +
+        "FROM community_posts p WHERE p.deleted_at IS NULL ORDER BY p.id DESC LIMIT 100").all();
+      const comments = await env.DB.prepare(
+        "SELECT id,post_id,author_name,body,created_at FROM community_comments " +
+        "WHERE deleted_at IS NULL ORDER BY id ASC LIMIT 500").all();
+      return json({ ok: true, items: results, comments: comments.results });
+    }
+    if (url.pathname === "/api/community/posts" && request.method === "POST") {
+      const b = await request.json().catch(() => ({}));
+      const text = String(b.body || b.text || "").trim().slice(0, 1000);
+      if (!text) return json({ ok: false, error: "Escribe tu avance primero" }, 400);
+      const recent = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM community_posts WHERE author_email=? " +
+        "AND created_at > datetime('now','-1 minute')")
+        .bind((payload.email || "").toLowerCase()).first();
+      if (recent && recent.n >= 5)
+        return json({ ok: false, error: "429: espera un minuto para publicar otra vez" }, 429);
+      const r = await env.DB.prepare(
+        "INSERT INTO community_posts(student_id,author_name,author_email,body) VALUES(?,?,?,?)")
+        .bind(meRow ? meRow.id : null, author, (payload.email || "").toLowerCase(), text).run();
+      return json({ ok: true, id: r.meta.last_row_id }, 201);
+    }
+    const comMatch = url.pathname.match(/^\/api\/community\/posts\/(\d+)\/comments$/);
+    if (comMatch && request.method === "POST") {
+      const post = await env.DB.prepare(
+        "SELECT id FROM community_posts WHERE id=? AND deleted_at IS NULL")
+        .bind(Number(comMatch[1])).first();
+      if (!post) return json({ ok: false, error: "404: la publicación no existe" }, 404);
+      const b = await request.json().catch(() => ({}));
+      const text = String(b.body || b.text || "").trim().slice(0, 500);
+      if (!text) return json({ ok: false, error: "Escribe tu comentario primero" }, 400);
+      const r = await env.DB.prepare(
+        "INSERT INTO community_comments(post_id,student_id,author_name,author_email,body) VALUES(?,?,?,?,?)")
+        .bind(post.id, meRow ? meRow.id : null, author,
+          (payload.email || "").toLowerCase(), text).run();
+      return json({ ok: true, id: r.meta.last_row_id }, 201);
+    }
+    const delMatch = url.pathname.match(/^\/api\/community\/posts\/(\d+)$/);
+    if (delMatch && request.method === "DELETE") {
+      const post = await env.DB.prepare(
+        "SELECT id,author_email FROM community_posts WHERE id=? AND deleted_at IS NULL")
+        .bind(Number(delMatch[1])).first();
+      if (!post) return json({ ok: false, error: "404: la publicación no existe" }, 404);
+      if (!teacher && post.author_email !== (payload.email || "").toLowerCase())
+        return json({ ok: false, error: "403: solo el autor o el profesor puede borrar" }, 403);
+      await env.DB.prepare(
+        "UPDATE community_posts SET deleted_at=CURRENT_TIMESTAMP WHERE id=?")
+        .bind(post.id).run();
+      return json({ ok: true, deleted: post.id });
+    }
+    return json({ ok: false, error: "404: ruta de comunidad no existe" }, 404);
   }
   if (url.pathname === "/api/settings/zoom") {
     // Enlaces fijos de Zoom (Parte 1 y 2) en D1 tabla settings clave/valor.
@@ -277,6 +428,29 @@ async function api(request, env, url) {
     return !!(await env.DB.prepare(`SELECT id FROM ${table} WHERE id=?`).bind(id).first());
   }
   try {
+    await ensureFeatureSchema(env);
+    // Notificaciones del profesor: solicitudes y evaluaciones nuevas.
+    if (path === "/api/notifications" && method === "GET") {
+      const { results } = await env.DB.prepare(
+        "SELECT id,type,title,body,student_id,read_at,created_at FROM notifications " +
+        "ORDER BY id DESC LIMIT 50").all();
+      const pend = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM students WHERE status='pending'").first();
+      const unread = results.filter((n) => !n.read_at).length;
+      return json({ ok: true, items: results, unread, pending_students: pend ? pend.n : 0 });
+    }
+    if (path === "/api/notifications/read-all" && method === "POST") {
+      await env.DB.prepare(
+        "UPDATE notifications SET read_at=CURRENT_TIMESTAMP WHERE read_at IS NULL").run();
+      return json({ ok: true });
+    }
+    const notifMatch = path.match(/^\/api\/notifications\/(\d+)\/read$/);
+    if (notifMatch && method === "PATCH") {
+      await env.DB.prepare(
+        "UPDATE notifications SET read_at=CURRENT_TIMESTAMP WHERE id=?")
+        .bind(Number(notifMatch[1])).run();
+      return json({ ok: true });
+    }
     // Grupos
     if (path === "/api/groups" && method === "GET") {
       const { results } = await env.DB.prepare(
@@ -308,7 +482,9 @@ async function api(request, env, url) {
       }
       const stuCols = (await env.DB.prepare("PRAGMA table_info(students)").all()).results.map(c=>c.name);
       const extraCols = ["phone","age","program","spanish_level","assessment_level",
-        "assessment_score","assessment_total","assessment_detail","request_source","requested_at"]
+        "assessment_score","assessment_total","assessment_detail","request_source","requested_at",
+        "suggested_level","payment_total","payment_currency","payment_plan",
+        "payment_first_status","payment_second_status","payment_notes"]
         .filter(c=>stuCols.includes(c)).map(c=>",s."+c).join("");
       const { results } = await env.DB.prepare(
         "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,s.registered_at,g.name AS grupo" +
@@ -328,9 +504,24 @@ async function api(request, env, url) {
       if (!LEVELS.includes(level)) return bad("Nivel no válido (A1.1–B2.3, sin C1/C2)");
       if (!status) return bad("Estado no válido");
       const g = await resolveGroup(b); if (g.error) return bad(g.error);
+      const dup = await env.DB.prepare(
+        "SELECT id,status FROM students WHERE lower(email)=lower(?)").bind(email).first();
+      if (dup) return json({ ok: false, error: "409: ya existe un alumno con este correo (" +
+        dup.status + "); edítalo en su tarjeta" }, 409);
+      const pay = paymentFields(b, null); if (pay.error) return bad(pay.error);
+      const phone = str(b.phone || b.whatsapp, 20).replace(/[^0-9+]/g, "") || null;
+      const age = b.age === undefined || b.age === "" || b.age === null ? null : Number(b.age);
+      if (age !== null && (!Number.isInteger(age) || age < 10 || age > 99))
+        return bad("Edad no válida (10–99)");
       const r = await env.DB.prepare(
-        "INSERT INTO students(full_name,email,level,group_id,title,status) VALUES(?,?,?,?,?,?)")
-        .bind(full_name, email, level, g.id, str(b.title || b.titulo, 80) || null, status).run();
+        "INSERT INTO students(full_name,email,level,group_id,title,status,phone,age,program," +
+        "request_source,requested_at,payment_total,payment_currency,payment_plan," +
+        "payment_first_status,payment_second_status,payment_notes) " +
+        "VALUES(?,?,?,?,?,?,?,?,?,'manual',CURRENT_TIMESTAMP,?,?,?,?,?,?)")
+        .bind(full_name, email, level, g.id, str(b.title || b.titulo, 80) || null, status,
+          phone, age, str(b.program, 40) || null, pay.payment_total, pay.payment_currency,
+          pay.payment_plan, pay.payment_first_status, pay.payment_second_status,
+          pay.payment_notes).run();
       const item = await env.DB.prepare(
         "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,g.name AS grupo " +
         "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE s.id=?").bind(r.meta.last_row_id).first();
@@ -360,9 +551,14 @@ async function api(request, env, url) {
         const g = await resolveGroup(b); if (g.error) return bad(g.error);
         next.group_id = g.id;
       }
+      const pay = paymentFields(b, cur); if (pay.error) return bad(pay.error);
       await env.DB.prepare(
-        "UPDATE students SET full_name=?,email=?,level=?,group_id=?,title=?,status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?")
-        .bind(next.full_name, next.email, next.level, next.group_id, next.title, next.status, id).run();
+        "UPDATE students SET full_name=?,email=?,level=?,group_id=?,title=?,status=?," +
+        "payment_total=?,payment_currency=?,payment_plan=?,payment_first_status=?," +
+        "payment_second_status=?,payment_notes=?,updated_at=CURRENT_TIMESTAMP WHERE id=?")
+        .bind(next.full_name, next.email, next.level, next.group_id, next.title, next.status,
+          pay.payment_total, pay.payment_currency, pay.payment_plan,
+          pay.payment_first_status, pay.payment_second_status, pay.payment_notes, id).run();
       const item = await env.DB.prepare(
         "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,g.name AS grupo " +
         "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE s.id=?").bind(id).first();

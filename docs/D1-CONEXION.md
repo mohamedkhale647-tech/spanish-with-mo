@@ -115,3 +115,45 @@ FROM students WHERE status='pending' ORDER BY requested_at DESC;
 
 Las columnas de la reserva se crean solas desde el Worker la primera vez;
 Mohamed no tiene que ejecutar SQL para que funcione.
+
+## Avisos, nivel sugerido, pago en 2 cuotas, registro manual y comunidad
+
+- **Avisos del profesor** (`notifications` en D1): cada reserva, solicitud
+  o evaluación rápida crea un aviso. Se ven con contador en Gestión de
+  Alumnos (botón Avisos y bloque «Avisos nuevos») y en el panel
+  («Solicitudes nuevas (N por aprobar · M aviso(s) nuevo(s))»).
+  Endpoints solo profesor: `GET /api/notifications`,
+  `POST /api/notifications/read-all`, `PATCH /api/notifications/:id/read`.
+- **Nivel sugerido** (`students.suggested_level`): si la evaluación rápida
+  es menor del 60%, baja un escalón (B1.1→A2.3, A2.1→A1.3, A1.1 se queda).
+  Mohamed lo ve antes de aprobar y puede cambiar el nivel al aprobar.
+- **Pago en 2 cuotas** (sin pago online, sin precios inventados): Mohamed
+  escribe el total y la moneda al aprobar o al registrar manualmente;
+  quedan `payment_total`, `payment_currency`, `payment_plan`
+  («mitad ahora, mitad al final del curso») y estado de cada cuota
+  (`pendiente`/`parcial`/`pagado`). El alumno lo ve en Resumen de Pagos
+  vía `GET /api/my-payments` (solo su propio correo).
+- **Registro manual**: botón «+ Registrar alumno» en Gestión de Alumnos →
+  `POST /api/students` con grupo existente, estado y plan de pago.
+  Correo duplicado devuelve 409 claro.
+- **Comunidad en D1** (`community_posts`, `community_comments`): publicar
+  y comentar solo profesor o alumno `active`; borrar solo autor o
+  profesor. Endpoints: `GET/POST /api/community/posts`,
+  `POST /api/community/posts/:id/comments`,
+  `DELETE /api/community/posts/:id`.
+
+### Cloudflare gratis: qué más se puede integrar después (sin exagerar)
+
+- **Workers + D1** (ya en uso): sitio, API y base de datos con límites
+  gratuitos amplios para una escuela pequeña.
+- **R2** (almacenamiento de archivos): audios de alumnos y PDFs sin
+  llenar la base; tiene capa gratuita.
+- **KV**: ajustes simples y caché ligera.
+- **Cron Triggers**: tareas programadas, p. ej. recordatorio semanal de
+  solicitudes pendientes o limpieza de entregas a los 40 días.
+- **Queues**: procesar avisos en segundo plano si crece el volumen.
+- **Turnstile**: anti-spam en formularios públicos, gratis.
+- **Web Analytics**: visitas sin cookies.
+- **Access / Zero Trust**: proteger páginas internas extra.
+- Correo transaccional y WhatsApp automático NO son gratis de Cloudflare:
+  necesitan un servicio externo; hoy el aviso es dentro del panel.

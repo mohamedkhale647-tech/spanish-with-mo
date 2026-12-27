@@ -11,6 +11,11 @@ const NAV=[["Inicio","/","<svg viewBox=\"0 0 24 24\"><path d=\"M3 11l9-8 9 8\"/>
 const ts=v=>{if(!v)return null;if(v.toDate)return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
 const fmt=v=>{const d=ts(v);return d?d.toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",year:"numeric"}):"—"};
 const mine=(x,u)=>{const e=(u.email||"").toLowerCase();return [x.student_email,x.email,x.studentEmail].some(v=>String(v||"").toLowerCase()===e)||x.student_id===u.uid||x.studentId===u.uid||x.uid===u.uid};
+async function apiD1(u,method,path,body){try{const t=await u.getIdToken();
+ const r=await fetch(path,{method,headers:{Authorization:"Bearer "+t,"content-type":"application/json"},
+ body:body===undefined?undefined:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));return r.ok&&j.ok!==false?{ok:true,...j}:{ok:false,error:j.error||("Error "+r.status)}}
+ catch(e){return{ok:false,error:"Sin conexión con D1"}}}
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
 async function me(u){for(const c of["students","allowed_students"]){const rows=await all(c);const r=rows.find(x=>mine(x,u));if(r)return{...r,_col:c}}return{}}
 export function init(page,title,sub){
@@ -120,17 +125,24 @@ async asistencia(u,p){
  <p style="color:#64748b">Si falta un registro o hay un error, avisa a Mo por WhatsApp.</p></section>`;
 },
 async comunidad(u,p){
- const [students,subs,posts]=await Promise.all([all("students"),all("ent_Submission"),all("comunidad_posts")]);
- const byEmail={};subs.forEach(x=>{const e=String(x.student_email||x.email||"").toLowerCase();byEmail[e]=(byEmail[e]||0)+1});
- const mates=students.filter(x=>!/test|prueba|example/i.test(x.email||""));
- $("body").innerHTML=`<section class="kpis">${kpi(mates.length,"Estudiantes")}${kpi(p.group||p.grupo||"—","Tu grupo")}${kpi(subs.filter(x=>mine(x,u)).length,"Tus entregas")}</section>
- <section class="card"><h2>Comparte tu avance</h2><textarea id="post" placeholder="Hoy aprendí a decir…"></textarea>
+ const r=await apiD1(u,"GET","/api/community/posts");
+ if(!r.ok){$("body").innerHTML=`<div class="msg"><b>Comunidad en Cloudflare D1.</b> ${esc(r.error)}. Si tu cuenta aún no está activa, Mo la activa y podrás publicar aquí. <a class="btn navy" href="https://wa.me/201093486391" target="_blank" rel="noopener">Hablar con Mo</a></div>`;return}
+ const posts=r.items||[],comments=r.comments||[];
+ const byPost={};comments.forEach(c=>{(byPost[c.post_id]=byPost[c.post_id]||[]).push(c)});
+ $("body").innerHTML=`<section class="kpis">${kpi(posts.length,"Avances publicados")}${kpi(p.group||p.grupo||"—","Tu grupo")}${kpi("D1","Guardado en Cloudflare")}</section>
+ <section class="card"><h2>Comparte tu avance</h2><textarea id="post" maxlength="1000" placeholder="Hoy aprendí a decir…"></textarea>
  <p><button class="btn navy" id="send">Publicar para la comunidad</button></p><p id="m"></p></section>
- <div class="grid" style="margin-top:18px">${posts.slice().sort((a,b)=>(ts(b.created_at)||0)-(ts(a.created_at)||0)).slice(0,20).map(x=>`<section class="card"><span class="tag">${esc(clean(x.group||""))} · ${fmt(x.created_at)}</span><p><b>${esc(clean(x.name||"Estudiante"))}</b></p><p>${esc(clean(x.text))}</p></section>`).join("")||'<div class="msg">Aún no hay avances publicados. ¡Sé el primero!</div>'}</div>
- <section class="card" style="margin-top:18px"><h2>Compañeros</h2><div class="grid">${mates.map(x=>`<div><div class="ava">${esc((clean(x.name||x.nombre||x.email||"?")[0]||"?").toUpperCase())}</div><p><b>${esc(clean(x.name||x.nombre||"Estudiante"))}</b><br><small style="color:#64748b">${esc(x.level||x.nivel||"B1.1")} · ${esc(x.group||x.grupo||"Sin grupo")} · ${byEmail[String(x.email||"").toLowerCase()]||0} entregas</small></p></div>`).join("")||"<p>Aún no hay estudiantes registrados.</p>"}</div></section>`;
+ <div class="grid" style="margin-top:18px">${posts.map(x=>`<section class="card"><span class="tag">${fmt(x.created_at)}</span><p><b>${esc(clean(x.author_name||"Estudiante"))}</b></p><p>${esc(clean(x.body))}</p>
+ ${(byPost[x.id]||[]).map(c=>`<p style="border-top:1px solid #E3E7EC;padding-top:8px"><b>${esc(clean(c.author_name||"Estudiante"))}</b> · ${esc(clean(c.body))}</p>`).join("")}
+ <p class="row"><input id="cm${x.id}" maxlength="500" placeholder="Comenta…" aria-label="Tu comentario" style="flex:1;min-width:160px"><button class="btn" data-comment="${x.id}">Comentar</button></p><p id="mm${x.id}"></p></section>`).join("")||'<div class="msg">Aún no hay avances publicados. ¡Sé el primero!</div>'}</div>`;
  $("send").onclick=async()=>{const t=$("post").value.trim();if(!t){$("m").textContent="Escribe tu avance primero.";return}
-  try{await addDoc(collection(db,"comunidad_posts"),{name:clean(p.name||p.nombre||u.displayName||"Estudiante"),email:u.email,group:p.group||p.grupo||"",text:t,created_at:serverTimestamp()});location.reload()}
-  catch(e){$("m").textContent="No se pudo publicar (reglas de Firestore para comunidad_posts): "+(e.code||e.message)}};
+  $("m").textContent="Publicando en D1…";const rr=await apiD1(u,"POST","/api/community/posts",{body:t});
+  if(!rr.ok){$("m").textContent="No se pudo publicar: "+rr.error;return}location.reload()};
+ document.querySelectorAll("[data-comment]").forEach(b=>b.onclick=async()=>{
+  const id=b.dataset.comment,t=$("cm"+id).value.trim();
+  if(!t){$("mm"+id).textContent="Escribe tu comentario primero.";return}
+  const rr=await apiD1(u,"POST","/api/community/posts/"+id+"/comments",{body:t});
+  if(!rr.ok){$("mm"+id).textContent="No se pudo comentar: "+rr.error;return}location.reload()});
 },
 async panel(u,p){
  const [subs,gc]=await Promise.all([all("ent_Submission"),all("group_content")]);
@@ -301,9 +313,16 @@ async historial(u,p){
  <p class="row"><a class="btn navy" href="/contacto/">Preguntar a Mo</a><a class="btn" href="https://wa.me/201093486391" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="/calendario/">Calendario</a></p></section>`;
 }
 ,async pagos(u,p){
+ const d1pay=await apiD1(u,"GET","/api/my-payments");
+ const pay=d1pay.ok?d1pay.payment:null;
  const rows=(await all("pagos")).filter(x=>mine(x,u)).sort((a,b)=>(ts(b.created_at||b.fecha)||0)-(ts(a.created_at||a.fecha)||0));
  const estado=p.estado_pago||p.payment_status||p.pago||(rows.length?"Registrado":"Sin registro todavía");
  $("body").innerHTML=`<section class="kpis">${kpi(estado,"Estado de pago")}${kpi(p.plan||p.nivel||p.level||"B1.1","Plan / nivel")}${kpi(p.group||p.grupo||"—","Grupo")}${kpi(rows.length,"Pagos registrados")}</section>
+ ${pay&&pay.payment_total!=null?`<section class="card" style="margin-bottom:18px"><h2>Tu plan en 2 cuotas</h2>
+ <p>Total acordado con Mo: <b>${esc(pay.payment_total)} ${esc(pay.payment_currency||"")}</b></p>
+ <p>1ª cuota · mitad ahora: <b>${esc(pay.cuota)} ${esc(pay.payment_currency||"")}</b> · ${esc(pay.payment_first_status||"pendiente")}<br>
+ 2ª cuota · mitad al final del curso: <b>${esc(pay.cuota)} ${esc(pay.payment_currency||"")}</b> · ${esc(pay.payment_second_status||"pendiente")}</p>
+ <p style="color:#64748b">Guardado en Cloudflare D1. Aquí no se paga nada en línea.</p></section>`:""}
  <section class="card"><h2>Historial y estado de facturación académica</h2>
  ${rows.length?`<table><tr><th>Fecha</th><th>Concepto</th><th>Estado</th></tr>${rows.map(x=>`<tr><td>${fmt(x.created_at||x.fecha)}</td><td>${esc(clean(x.concepto||x.concept||x.plan||"Clases de español"))}</td><td><span class="tag ok">${esc(x.estado||x.status||"Registrado")}</span></td></tr>`).join("")}</table>`
  :"<p>Aún no hay pagos registrados en tu cuenta.</p>"}

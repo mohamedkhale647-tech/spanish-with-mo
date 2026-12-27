@@ -55,6 +55,7 @@
 <section class="selbar" aria-label="Seleccionar grupo y filtros">
 <div class="selrow"><b>Seleccionar Grupo:</b><span id="swm-group-tabs" style="display:contents"></span>
 <button class="chip" id="newGroup" type="button">+ Nuevo Grupo</button>
+<button class="chip" id="manualStudent" type="button">+ Registrar alumno</button>
 <span style="flex:1"></span>
 <label>Nivel: <select id="swm-filter-level"><option value="">Todos</option></select></label>
 <label>Estado: <select id="swm-filter-status"><option value="">Todos</option><option value="active">Activo</option><option value="pending">Pendiente</option><option value="suspended">Suspendido</option><option value="finished">Terminado</option></select></label>
@@ -96,7 +97,7 @@ const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LEVELS=["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
-let user=null,groups=[],students=[],sessions=[],tasks=[],attendance=[],evaluations=[],submissions=[],d1ok=false,selGroup="",loaded=false;
+let user=null,groups=[],students=[],sessions=[],tasks=[],attendance=[],evaluations=[],submissions=[],notifs=[],unread=0,d1ok=false,selGroup="",loaded=false;
 const status=t=>{$("panelStatus").textContent=t};
 let toastTimer;const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("show");status(m);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),4500)};
 const openModal=(t,h)=>{$("modalTitle").textContent=t;$("modalBody").innerHTML=h;$("modal").classList.add("open")};
@@ -135,20 +136,25 @@ function mergeStudents(d1List,fbList){
    groupId:s.group_id,status:s.status||"pending",phone:s.phone||prev.phone||"",d1_id:s.id,fuente:"D1",
    age:s.age,program:s.program,spanish_level:s.spanish_level,assessment_level:s.assessment_level,
    assessment_score:s.assessment_score,assessment_total:s.assessment_total,
-   assessment_detail:s.assessment_detail,request_source:s.request_source,requested_at:s.requested_at})});
+   assessment_detail:s.assessment_detail,request_source:s.request_source,requested_at:s.requested_at,
+   suggested_level:s.suggested_level,payment_total:s.payment_total,payment_currency:s.payment_currency,
+   payment_plan:s.payment_plan,payment_first_status:s.payment_first_status,
+   payment_second_status:s.payment_second_status})});
  return[...byMail.values()].sort((a,b)=>a.name.localeCompare(b.name));
 }
 async function load(){
  status("Cargando grupos y estudiantes desde D1…");
- const [dg,ds,dse,dt,da,de,dsub,fb1,fb2]=await Promise.all([
+ const [dg,ds,dse,dt,da,de,dsub,dn,fb1,fb2]=await Promise.all([
   apiD1("GET","/api/groups"),apiD1("GET","/api/students"),apiD1("GET","/api/sessions"),
   apiD1("GET","/api/tasks"),apiD1("GET","/api/attendance"),apiD1("GET","/api/evaluations"),
-  apiD1("GET","/api/submissions"),
+  apiD1("GET","/api/submissions"),apiD1("GET","/api/notifications"),
   grabFB("students"),grabFB("allowed_students")]);
  const fb=[...fb1,...fb2];
  if(dg.ok&&ds.ok){
   d1ok=true;groups=dg.items||[];sessions=dse.ok?(dse.items||[]):[];tasks=dt.ok?(dt.items||[]):[];attendance=da.ok?(da.items||[]):[];evaluations=de.ok?(de.items||[]):[];submissions=dsub.ok?(dsub.items||[]):[];
   students=mergeStudents(ds.items||[],fb);
+  notifs=dn.ok?(dn.items||[]):[];unread=dn.ok?(dn.unread||0):0;
+  $("bellBtn").textContent="Avisos"+(unread?" ("+unread+")":"");
   status("D1 · spanish-dp · conectado · "+groups.length+" grupos · "+(ds.items||[]).length
    +" alumnos D1"+(fb.length?" · fusionado con Firebase (teléfonos y actividad)":"")+".");
  }else{
@@ -270,6 +276,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
     <label>Nivel <select class="lvl" ${s.d1_id?"":"disabled"}>
      ${LEVELS.map(l=>`<option ${l===s.level?"selected":""}>${l}</option>`).join("")}
     </select></label></div>
+   ${s.payment_total!=null?`<div class="em">Pago en 2 cuotas: <b>${esc(s.payment_total)} ${esc(s.payment_currency||"")}</b> · mitad ahora (${esc(s.payment_first_status||"pendiente")}) · mitad al final (${esc(s.payment_second_status||"pendiente")})</div>`:""}
    ${s.d1_id?"":'<div class="em">Solo en Firebase: agrégalo en el panel para editarlo en D1.</div>'}
   </article>`}).join("")
   :'<div class="msg">Sin estudiantes con este grupo/filtro. Los conteos son reales; cambia el grupo o la búsqueda.</div>';
@@ -283,18 +290,35 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
   card.querySelector(".lvl").onchange=e=>save({level:e.target.value},"nivel");
  });
  const pend=students.filter(s=>s.d1_id&&s.status==="pending");
- $("pendingBox").innerHTML=pend.length?`<div class="msg pend-destacado"><b>Solicitudes de acceso pendientes (${pend.length})</b>`
-  +pend.map(s=>`<div class="row" data-pend="${esc(s.email)}"><span><b>${esc(s.name)}</b> · ${esc(s.email)}${s.phone?" · WhatsApp "+esc(s.phone):""} · ${esc(s.level)}${s.age?" · "+esc(s.age)+" años":""}${s.program?" · Programa: "+esc(s.program):""}${s.spanish_level?" · Español: "+esc(s.spanish_level):""}${s.assessment_level?" · Evaluación rápida: <b>"+esc(s.assessment_level)+"</b> ("+esc(s.assessment_score)+"/"+esc(s.assessment_total)+")"+(s.assessment_detail?" · "+esc(s.assessment_detail):""):" · Sin evaluación rápida"}${s.requested_at?" · "+esc(String(s.requested_at).slice(0,16)):""}</span>`
+ const paySel=(cls,val)=>`<select class="${cls}" aria-label="Estado de cuota">${["pendiente","parcial","pagado"].map(o=>`<option ${o===val?"selected":""}>${o}</option>`).join("")}</select>`;
+ const notifHtml=notifs.length?`<div class="msg"><b>Avisos nuevos (${unread} sin leer)</b>`
+  +notifs.slice(0,8).map(n=>`<div class="row"><span>${n.read_at?"":"<b>Nuevo · </b>"}${esc(n.title)} — ${esc(n.body||"")} <span class="em">${esc(String(n.created_at||"").slice(0,16))}</span></span></div>`).join("")
+  +(unread?'<div class="row"><button class="btn sm" type="button" id="readAll">Marcar avisos como leídos</button></div>':"")+"</div>":"";
+ $("pendingBox").innerHTML=notifHtml+(pend.length?`<div class="msg pend-destacado" id="solicitudesNuevas"><b>Solicitudes nuevas por aprobar (${pend.length})</b>`
+  +pend.map(s=>`<div class="row" data-pend="${esc(s.email)}"><span><b>${esc(s.name)}</b> · ${esc(s.email)}${s.phone?" · WhatsApp "+esc(s.phone):""} · pidió ${esc(s.level)}${s.age?" · "+esc(s.age)+" años":""}${s.program?" · Programa: "+esc(s.program):""}${s.spanish_level?" · Español: "+esc(s.spanish_level):""}${s.assessment_level?" · Evaluación rápida: <b>"+esc(s.assessment_level)+"</b> ("+esc(s.assessment_score)+"/"+esc(s.assessment_total)+")"+(s.assessment_detail?" · "+esc(s.assessment_detail):""):" · Sin evaluación rápida"}${s.suggested_level?" · <b>Nivel sugerido: "+esc(s.suggested_level)+"</b>":""}${s.requested_at?" · "+esc(String(s.requested_at).slice(0,16)):""}</span>`
+   +`<label>Nivel al aprobar <select class="pendLevel" aria-label="Nivel al aprobar">${LEVELS.map(l=>`<option ${l===(s.suggested_level||s.level)?"selected":""}>${l}</option>`).join("")}</select></label>`
    +`<select class="pendGrp" aria-label="Grupo del alumno pendiente"><option value="">Elige grupo…</option>${groups.map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select>`
+   +`<label>Pago total <input class="pendTotal" type="number" min="0" step="any" placeholder="Lo escribe Mo" style="max-width:130px"></label>`
+   +`<select class="pendCur" aria-label="Moneda"><option>EGP</option><option>USD</option><option>EUR</option></select>`
+   +`<label>1ª cuota (mitad ahora) ${paySel("pendFirst","pendiente")}</label>`
+   +`<label>2ª cuota (mitad al final) ${paySel("pendSecond","pendiente")}</label>`
    +`<button class="btn sm navy" type="button" data-approve="${s.d1_id}" style="background:#0B3D6E;color:#fff">Aprobar acceso</button>`
-   +`<button class="btn sm" type="button" data-reject="${s.d1_id}">Rechazar</button></div>`).join("")+"</div>":"";
+   +`<button class="btn sm" type="button" data-reject="${s.d1_id}">Rechazar</button></div>`).join("")+"</div>":"");
+ if($("readAll"))$("readAll").onclick=async()=>{status("Marcando avisos como leídos…");
+  const r=await apiD1("POST","/api/notifications/read-all",{});
+  if(!r.ok){status("No se pudo: "+r.error);return}toast("✓ Avisos leídos.");load()};
  document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{
   const row=b.closest("[data-pend]"),gid=row.querySelector(".pendGrp").value;
   if(!gid){status("⚠ Elige el grupo del alumno antes de aprobar.");row.querySelector(".pendGrp").focus();return}
-  status("Aprobando acceso en D1…");
-  const r=await apiD1("PATCH","/api/students/"+b.dataset.approve,{status:"active",group_id:Number(gid)});
+  const total=row.querySelector(".pendTotal").value;
+  status("Aprobando acceso y guardando plan de pago en D1…");
+  const r=await apiD1("PATCH","/api/students/"+b.dataset.approve,{status:"active",group_id:Number(gid),
+   level:row.querySelector(".pendLevel").value,
+   payment_total:total===""?null:Number(total),payment_currency:row.querySelector(".pendCur").value,
+   payment_first_status:row.querySelector(".pendFirst").value,
+   payment_second_status:row.querySelector(".pendSecond").value});
   if(!r.ok){status("No se pudo aprobar: "+r.error);return}
-  toast("✓ Acceso aprobado: el alumno quedó activo en su grupo.");load()});
+  toast("✓ Acceso aprobado en su grupo con plan de pago en 2 cuotas.");load()});
  document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=async()=>{
   if(!confirm("¿Rechazar esta solicitud de acceso?"))return;
   status("Rechazando solicitud en D1…");
@@ -318,9 +342,10 @@ $("burger").onclick=()=>$("shell").classList.toggle("open");
 $("modalClose").onclick=closeModal;$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 $("waBtn").href="https://wa.me/201093486391";
-$("bellBtn").onclick=()=>status(loaded
- ?("Avisos: "+sessions.filter(s=>s.status==="live").length+" sesión(es) en vivo · "+students.length+" alumnos en total.")
- :"Avisos: los datos aún están cargando.");
+$("bellBtn").onclick=()=>{const el=$("solicitudesNuevas")||$("pendingBox");
+ if(el&&el.innerHTML){el.scrollIntoView({behavior:"smooth",block:"start"});
+  status("Avisos: "+unread+" sin leer · "+students.filter(s=>s.d1_id&&s.status==="pending").length+" solicitud(es) por aprobar abajo.");}
+ else status(loaded?"Avisos: sin solicitudes nuevas ahora.":"Avisos: los datos aún están cargando.")};
 $("newGroup").onclick=()=>{
  openModal("+ Nuevo Grupo",`<label>Nombre del grupo</label>
   <input id="ngName" placeholder="Ej.: B1.1 Grupo 2">
@@ -335,6 +360,32 @@ $("newGroup").onclick=()=>{
   if(!r.ok){status("No se pudo crear el grupo: "+r.error);return}
   closeModal();selGroup=String(r.item.id);
   toast("✓ Grupo «"+name+"» creado en D1.");load()}};
+$("manualStudent").onclick=()=>{
+ openModal("+ Registrar alumno en D1",`<label>Nombre completo</label><input id="msName">
+  <label>Correo</label><input id="msEmail" type="email">
+  <label>WhatsApp</label><input id="msPhone" inputmode="tel">
+  <label>Edad</label><input id="msAge" type="number" min="10" max="99">
+  <label>Nivel</label><select id="msLevel">${LEVELS.map(l=>`<option ${l==="B1.1"?"selected":""}>${l}</option>`).join("")}</select>
+  <label>Grupo existente</label><select id="msGroup"><option value="">Sin grupo todavía</option>${groups.map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select>
+  <label>Estado</label><select id="msStatus"><option value="active">Activo</option><option value="pending">Pendiente</option></select>
+  <label>Pago total (2 cuotas: mitad ahora, mitad al final)</label><input id="msTotal" type="number" min="0" step="any" placeholder="Lo escribe Mo">
+  <label>Moneda</label><select id="msCur"><option>EGP</option><option>USD</option><option>EUR</option></select>
+  <label>1ª cuota</label><select id="msFirst"><option>pendiente</option><option>parcial</option><option>pagado</option></select>
+  <label>2ª cuota</label><select id="msSecond"><option>pendiente</option><option>parcial</option><option>pagado</option></select>
+  <div class="row"><button class="btn navy" id="msSave" type="button" style="background:#0B3D6E;color:#fff">Guardar alumno en D1</button></div>`);
+ $("msName").focus();
+ $("msSave").onclick=async()=>{
+  const payload={full_name:$("msName").value.trim(),email:$("msEmail").value.trim(),
+   phone:$("msPhone").value.trim(),age:$("msAge").value||null,level:$("msLevel").value,
+   group_id:$("msGroup").value?Number($("msGroup").value):null,status:$("msStatus").value,
+   payment_total:$("msTotal").value===""?null:Number($("msTotal").value),
+   payment_currency:$("msCur").value,payment_first_status:$("msFirst").value,
+   payment_second_status:$("msSecond").value};
+  if(!payload.full_name||!payload.email){status("⚠ Escribe nombre y correo del alumno.");return}
+  status("Guardando alumno en D1…");
+  const r=await apiD1("POST","/api/students",payload);
+  if(!r.ok){status("No se pudo registrar: "+r.error);return}
+  closeModal();toast("✓ Alumno registrado en D1 y asignado a su grupo.");load()}};
 async function zoomLinks(){
  const r=await apiD1("GET","/api/settings/zoom");
  return r.ok?{z1:r.zoom_url1||"",z2:r.zoom_url2||""}:{error:r.error};
