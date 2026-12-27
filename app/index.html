@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Spanish with Mo</title>
-<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FAF8F3;color:#0F2744;display:grid;place-items:center;min-height:100svh;padding:20px;box-sizing:border-box}main{max-width:420px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:28px}a{color:#0F2744;font-weight:700}@media(prefers-color-scheme:dark){body{background:#000;color:#fff}main{background:#111;border-color:#2b2b2b}a{color:#fff}}</style></head>
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FAF8F3;color:#0F2744;display:grid;place-items:center;min-height:100svh;padding:20px;box-sizing:border-box}main{max-width:420px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:28px}a{color:#0F2744;font-weight:700}html[data-swm-theme=dark] body{background:#000;color:#fff}html[data-swm-theme=dark] main{background:#111;border-color:#2b2b2b}html[data-swm-theme=dark] a{color:#fff}</style></head>
 <body><main><h1>Spanish with Mo</h1><p id="m">Comprobando tu cuenta…</p>
 <p><a href="/login/">Entrar</a> · <a href="/panel/">Mi panel</a></p></main>
 <script>
@@ -12,20 +12,22 @@ if(M[h])location.replace(M[h]);
 <script type="module">
 if(!document.querySelector("main").dataset.done){
 try{
- const [{initializeApp},{getAuth,onAuthStateChanged}]=await Promise.all([
+ if(localStorage.getItem("swm_theme")==="dark")document.documentElement.setAttribute("data-swm-theme","dark");
+ const plazo=p=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("plazo")),3500))]);
+ const [{initializeApp},{getAuth,onAuthStateChanged}]=await plazo(Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]);
- const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
+  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]));
+ const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": location.hostname, "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
  let app;try{app=initializeApp(cfg)}catch(e){}
  const auth=getAuth(app);
- const u=await new Promise(r=>{const off=onAuthStateChanged(auth,x=>{off();r(x)})});
+ const u=await plazo(new Promise(r=>{const off=onAuthStateChanged(auth,x=>{off();r(x)})}));
  if(!u){location.replace("/login/?next=/panel/")}
  else{
-  const t=await u.getIdToken(true);
-  const r=await fetch("/api/access-cookie",{method:"POST",headers:{Authorization:"Bearer "+t}});
+  const t=await plazo(u.getIdToken());
+  const ctl=new AbortController();const corte=setTimeout(()=>ctl.abort(),3500);const r=await fetch("/api/access-cookie",{method:"POST",signal:ctl.signal,headers:{Authorization:"Bearer "+t}}).finally(()=>clearTimeout(corte));
   const j=await r.json().catch(()=>({}));
   location.replace(j.destination||"/panel/");
  }
-}catch(e){document.getElementById("m").textContent="Entra con tu correo asignado."}
+}catch(e){document.getElementById("m").textContent="La comprobación tardó demasiado. Te llevo a Entrar…";setTimeout(()=>location.replace("/login/?next=/panel/"),600)}
 }
 </script></body></html>

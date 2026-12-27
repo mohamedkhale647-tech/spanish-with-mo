@@ -3875,13 +3875,14 @@ function protectedKind(path) {
 }
 function gatePage(request, kind, state) {
   const url = new URL(request.url);
-  const next = encodeURIComponent(url.pathname + url.search);
+  const nextPath = url.pathname + url.search;
+  const next = encodeURIComponent(nextPath);
   const denied = state && state !== "visitor";
   const title = denied ? "Esta parte no es de tu nivel o grupo"
     : "Entra para abrir tu sesión";
   const body = denied
     ? "Tu cuenta está registrada, pero esta página es solo para el profesor o para alumnos B1.1 activos con grupo asignado. Mo activa tu nivel y tu grupo."
-    : "Comprobando tu cuenta… Si ya entraste, tu sesión se abre sola. Si no, entra con tu correo asignado.";
+    : "Comprobando tu cuenta…";
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Spanish with Mo · Acceso</title>
@@ -3891,16 +3892,21 @@ main{min-height:100svh;display:grid;place-items:center;padding:20px;box-sizing:b
 h1{font-size:26px;line-height:1.2}p{line-height:1.65;color:#475569}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;border:1px solid #0F2744;color:#0F2744;text-decoration:none;font-weight:650}
 a.primary{background:#0F2744;color:#fff}.gold{color:#8A6A1F;font-weight:700}
-@media(prefers-color-scheme:dark){body{background:#000;color:#fff}.card{background:#111;border-color:#2b2b2b}p{color:#cbd5e1}a{color:#fff;border-color:#fff}a.primary{background:#fff;color:#000}}
-html[data-theme=dark] body{background:#000;color:#fff}</style></head>
+html[data-swm-theme=dark] body{background:#000;color:#fff}
+html[data-swm-theme=dark] .card{background:#111;border-color:#2b2b2b}
+html[data-swm-theme=dark] p{color:#cbd5e1}
+html[data-swm-theme=dark] a{color:#fff;border-color:#fff}
+html[data-swm-theme=dark] a.primary{background:#fff;color:#000}</style></head>
 <body><main><section class="card"><p class="gold">Spanish with Mo</p>
-<h1 id="t">${title}</h1><p id="m">${body}</p><div class="row">
+<h1 id="t">${title}</h1><p id="m" role="status" aria-live="polite">${body}</p><div class="row">
 <a class="primary" id="loginBtn" href="/login/?next=${next}">Entrar con mi correo</a>
 <a id="panelBtn" href="/panel/">Mi panel</a><a id="levelsBtn" href="/sesiones/">Ver niveles</a></div></section></main>
 <script>
-try{const L=localStorage.getItem("swm_lang")||"es";
-const T={en:["Sign in to open your session","Checking your account… If you already signed in, your session opens by itself. Otherwise sign in with your assigned email.","Sign in with my email","My panel","See levels"],
-ar:["ادخل عشان تفتح جلستك","بنراجع حسابك… لو داخل بالفعل جلستك هتفتح لوحدها. غير كده ادخل بالإيميل المعيّن ليك.","الدخول بالإيميل","لوحتي","شوف المستويات"]}[L];
+try{if(localStorage.getItem("swm_theme")==="dark")
+ document.documentElement.setAttribute("data-swm-theme","dark");
+const L=localStorage.getItem("swm_lang")||"es";
+const T={en:["Sign in to open your session","Checking your account…","Sign in with my email","My panel","See levels"],
+ar:["ادخل عشان تفتح جلستك","بنراجع حسابك…","الدخول بالإيميل","لوحتي","شوف المستويات"]}[L];
 if(T){document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
 document.getElementById("t").textContent=T[0];document.getElementById("m").textContent=T[1];
 document.getElementById("loginBtn").textContent=T[2];
@@ -3909,34 +3915,60 @@ document.getElementById("levelsBtn").textContent=T[4];}}catch(e){}
 </script>
 <script type="module">
 const m=document.getElementById("m");
-const conPlazo=(p,ms)=>Promise.race([p,new Promise((_,rej)=>
- setTimeout(()=>rej(new Error("plazo")),ms))]);
+const KIND=${JSON.stringify(kind)};
+const NEXT=${JSON.stringify(nextPath)};
+const LOGIN="/login/?next="+encodeURIComponent(NEXT);
+const deadline=Date.now()+3500;
+const conPlazo=(p)=>Promise.race([p,new Promise((_,rej)=>
+ setTimeout(()=>rej(new Error("plazo")),Math.max(1,deadline-Date.now())))]);
+const ir=(destino)=>{location.replace(destino)};
 try{
- const [{initializeApp},{getAuth,onAuthStateChanged}]=await conPlazo(Promise.all([
+ const [{initializeApp,getApp},{getAuth,onAuthStateChanged}]=await conPlazo(Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]),6000);
- const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": location.hostname, "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
- let app;try{app=initializeApp(cfg)}catch(e){app=undefined}
+  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]));
+ const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_88", "authDomain": location.hostname, "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
+ let app;try{app=initializeApp(cfg)}catch(e){app=getApp()}
  const auth=getAuth(app);
- const u=await conPlazo(new Promise(r=>{const off=onAuthStateChanged(auth,x=>{off();r(x)})}),6000);
- if(u){
-  const t=await conPlazo(u.getIdToken(true),6000);
-  const ctl=new AbortController();const corte=setTimeout(()=>ctl.abort(),6000);
+ const u=await conPlazo(new Promise(r=>{const off=onAuthStateChanged(auth,x=>{off();r(x)})}));
+ if(!u){m.textContent="No hay sesión abierta. Te llevo a Entrar…";ir(LOGIN)}
+ else{
+  const t=await conPlazo(u.getIdToken());
+  const ctl=new AbortController();
+  const corte=setTimeout(()=>ctl.abort(),Math.max(1,deadline-Date.now()));
   const r=await fetch("/api/access-cookie",{method:"POST",signal:ctl.signal,
    headers:{Authorization:"Bearer "+t}}).finally(()=>clearTimeout(corte));
   const j=await r.json().catch(()=>({}));
-  const last=Number(sessionStorage.getItem("swm_gate_retry")||0);
-  const destino=j.role==="teacher"||(j.access&&j.access.state==="active_b11");
-  if(r.ok&&destino&&Date.now()-last>10000){
-   sessionStorage.setItem("swm_gate_retry",String(Date.now()));location.reload();return}
+  if(!r.ok)throw new Error("access-cookie");
   const estado=j.access&&j.access.state;
-  m.textContent=estado==="unverified"
-   ?"Tu correo no está verificado todavía: abre el enlace de Firebase o entra con Google con el mismo correo asignado."
-   :estado==="teacher"||estado==="active_b11"
-   ?"Tu cuenta sí tiene acceso, pero la cookie de sesión no se guardó. Entra otra vez y volverás a esta página."
-   :"Tu correo no es de profesor ni de alumno B1.1 activo con grupo. Mo debe activarte y asignarte tu grupo.";
- }else m.textContent="No hay sesión abierta. Entra con el correo asignado y volverás a esta página.";
-}catch(e){m.textContent="La comprobación tardó demasiado o falló. Entra otra vez con tu correo asignado y volverás a esta página."}
+  const owner=j.role==="owner"||j.role==="teacher"||estado==="teacher";
+  const activeB11=estado==="active_b11";
+  if(estado==="unverified"){
+   m.textContent="Tu correo no está verificado todavía: abre el enlace de Firebase o entra con Google con el mismo correo asignado.";
+  }else if(owner){
+   // Owner nunca queda en la puerta: panel de profesor, o recarga de la
+   // página pedida ya con la cookie puesta.
+   ir(KIND==="auth"?"/app/profesor/":NEXT);
+  }else if(KIND==="teacher"){
+   ir("/panel/");
+  }else if(KIND==="b11"&&!activeB11){
+   ir("/panel/?acceso=pendiente");
+  }else{
+   // Alumno en su panel/perfil o B1.1 activo en su sesión: la cookie ya
+   // está puesta; recargar abre la página. Una sola recarga por ruta para
+   // no entrar en bucle si el navegador bloquea la cookie.
+   const key="swm_gate_"+NEXT;
+   const last=Number(sessionStorage.getItem(key)||0);
+   if(Date.now()-last>15000){
+    sessionStorage.setItem(key,String(Date.now()));location.reload();
+   }else{
+    m.textContent="Tu cuenta sí tiene acceso, pero el navegador no guardó la cookie de sesión. Entra otra vez y volverás a esta página.";
+   }
+  }
+ }
+}catch(e){
+ m.textContent="La comprobación tardó demasiado o falló. Te llevo a Entrar…";
+ setTimeout(()=>ir(LOGIN),600);
+}
 </script></body></html>`;
   return new Response(html, { status: denied ? 403 : 401, headers: {
     "content-type": "text/html; charset=utf-8",
