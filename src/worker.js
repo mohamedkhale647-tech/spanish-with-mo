@@ -276,15 +276,53 @@ function suggestedMistakes(text) {
 }
 
 
+// ---- Herramientas Workers AI (plan gratuito, con límites diarios) ----
+// Voz, habla, traducción y borradores. Nada se publica ni se envía solo:
+// el alumno practica y Mo revisa cualquier borrador antes de usarlo.
+const AI_LIMITS={tts:30,speak:20,translate:40,draft:30};
+async function ensureAiSchema(env){
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS ai_usage("+
+    "email TEXT NOT NULL,tool TEXT NOT NULL,day TEXT NOT NULL,"+
+    "count INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(email,tool,day))").run();
+}
+async function aiGate(env,email,tool){
+  await ensureAiSchema(env);
+  const day=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+  const row=await env.DB.prepare("SELECT count FROM ai_usage WHERE email=? AND tool=? AND day=?")
+    .bind(email,tool,day).first();
+  const used=row?row.count:0, limit=AI_LIMITS[tool]||20;
+  if(used>=limit) return {ok:false,used,limit,day};
+  await env.DB.prepare("INSERT INTO ai_usage(email,tool,day,count) VALUES(?,?,?,1) "+
+    "ON CONFLICT(email,tool,day) DO UPDATE SET count=count+1").bind(email,tool,day).run();
+  return {ok:true,used:used+1,limit,day,remaining:limit-used-1};
+}
+const normWords=t=>String(t||"").toLowerCase().normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"").replace(/[^a-zñ0-9\s]/g," ")
+  .split(/\s+/).filter(Boolean);
+function compareSpeech(target,heard){
+  const T=normWords(target),H=normWords(heard),bag=new Map();
+  H.forEach(x=>bag.set(x,(bag.get(x)||0)+1));
+  const missing=[];let matched=0;
+  for(const x of T){const n=bag.get(x)||0;if(n){matched++;bag.set(x,n-1)}else missing.push(x)}
+  const extra=[];bag.forEach((n,x)=>{for(let i=0;i<n;i++)extra.push(x)});
+  return {matched,total:T.length,missing,extra};
+}
+async function aiText(env,prompt,maxTokens){
+  const r=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",
+    {messages:[{role:"user",content:prompt}],max_tokens:maxTokens||400});
+  return String(r&&r.response||"").trim();
+}
+
 async function api(request, env, url) {
   if (!env.DB) return json({ ok: false, error: "D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
     await ensureFeatureSchema(env);
     await ensureReviewSchema(env);
     await ensureStudentNotifSchema(env);
+    await ensureAiSchema(env);
     const tables = ["groups", "students", "class_sessions", "attendance",
       "tasks", "task_submissions", "progress_evaluations",
-      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback", "student_notifications"];
+      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback", "student_notifications", "ai_usage"];
     const counts = {};
     for (const t of tables) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
@@ -776,6 +814,114 @@ async function api(request, env, url) {
         return json({ ok: false, error: "settings_no_creada: falta crear la tabla settings en D1" }, 503);
       throw e;
     }
+  }
+
+  if (url.pathname.startsWith("/api/ai/")) {
+    // Alumno activo o profesor. Límites diarios por persona para cuidar
+    // la cuota gratuita de Workers AI; al agotarse, mensaje claro.
+    const teacher=isTeacher(env,payload);
+    const meRow=teacher?null:await env.DB.prepare(
+      "SELECT id,full_name,status,group_id FROM students WHERE lower(email)=lower(?)")
+      .bind(payload.email||"").first();
+    if(!teacher&&(!meRow||meRow.status!=="active"))
+      return json({ok:false,error:"403: las herramientas IA son para alumnos activos"},403);
+    const email=(payload.email||"").toLowerCase();
+    const b=request.method==="POST"?await request.json().catch(()=>({})):{};
+    const txt=(v,max)=>String(v??"").trim().slice(0,max);
+    if(url.pathname==="/api/ai/usage"&&request.method==="GET"){
+      await ensureAiSchema(env);
+      const day=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+      if(teacher&&url.searchParams.get("all")==="1"){
+        const {results}=await env.DB.prepare(
+          "SELECT tool,SUM(count) AS total,COUNT(DISTINCT email) AS personas "+
+          "FROM ai_usage WHERE day=? GROUP BY tool").bind(day).all();
+        const today=await env.DB.prepare(
+          "SELECT email,tool,count FROM ai_usage WHERE day=? ORDER BY count DESC LIMIT 50")
+          .bind(day).all();
+        return json({ok:true,day,limits:AI_LIMITS,by_tool:results,top:today.results});
+      }
+      const {results}=await env.DB.prepare(
+        "SELECT tool,count FROM ai_usage WHERE email=? AND day=?").bind(email,day).all();
+      const used={};results.forEach(r=>used[r.tool]=r.count);
+      return json({ok:true,day,limits:AI_LIMITS,used});
+    }
+    if(!env.AI) return json({ok:false,error:"503: Workers AI no está enlazado todavía"},503);
+    const gate=async tool=>{
+      const g=await aiGate(env,email,tool);
+      return g.ok?g:null;
+    };
+    const quota=tool=>json({ok:false,error:"429: llegaste al límite gratuito de hoy para esta herramienta ("+
+      (AI_LIMITS[tool]||20)+"/día). Vuelve mañana; tu clase con Mo sigue igual."},429);
+    try{
+      if(url.pathname==="/api/ai/tts"&&request.method==="POST"){
+        const text=txt(b.text,300);
+        if(!text) return json({ok:false,error:"Escribe una frase en español"},400);
+        const g=await gate("tts"); if(!g) return quota("tts");
+        const r=await env.AI.run("@cf/myshell-ai/melotts",{prompt:text,lang:"es"});
+        let b64="";
+        if(r&&typeof r.audio==="string") b64=r.audio;
+        else{
+          let buf=null;
+          if(r instanceof ArrayBuffer) buf=new Uint8Array(r);
+          else if(r&&r.getReader){const rd=r.getReader(),parts=[];let n=0;
+            for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length}
+            buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}}
+          else if(r instanceof Uint8Array) buf=r;
+          if(buf){let bin="";for(let i=0;i<buf.length;i+=8192)
+            bin+=String.fromCharCode(...buf.subarray(i,i+8192));b64=btoa(bin)}
+        }
+        if(!b64) return json({ok:false,error:"502: la voz IA no devolvió audio; prueba otra vez"},502);
+        return json({ok:true,audio_base64:b64,mime:"audio/mpeg",remaining:g.remaining,
+          aviso:"Voz automática temporal para practicar: no sustituye la voz de Mo."});
+      }
+      if(url.pathname==="/api/ai/speak-check"&&request.method==="POST"){
+        const target=txt(b.target,300),b64=String(b.audio_base64||"");
+        if(!target) return json({ok:false,error:"Escribe primero la frase objetivo"},400);
+        if(!b64||b64.length>2800000)
+          return json({ok:false,error:"Audio vacío o demasiado grande (graba hasta 1 minuto)"},400);
+        const g=await gate("speak"); if(!g) return quota("speak");
+        let bytes;try{bytes=[...Uint8Array.from(atob(b64),c=>c.charCodeAt(0))]}
+        catch(e){return json({ok:false,error:"Audio no válido"},400)}
+        const tr=await env.AI.run("@cf/openai/whisper",{audio:bytes});
+        const transcript=String(tr&&tr.text||"").trim();
+        if(!transcript) return json({ok:false,error:"422: no se entendió el audio; graba cerca del micrófono"},422);
+        return json({ok:true,target,transcript,...compareSpeech(target,transcript),
+          remaining:g.remaining,
+          aviso:"Ayuda de práctica, sin nota final: la transcripción puede fallar y Mo corrige en clase."});
+      }
+      if(url.pathname==="/api/ai/translate"&&request.method==="POST"){
+        const text=txt(b.text,500),dir=b.direction==="ar-es"?"ar-es":"es-ar";
+        if(!text) return json({ok:false,error:"Escribe una palabra o frase corta"},400);
+        const g=await gate("translate"); if(!g) return quota("translate");
+        const prompt=dir==="es-ar"
+          ?"Traduce al árabe egipcio claro y breve, solo la traducción y, si ayuda, una nota de uso de máximo 8 palabras. Texto en español: "+text
+          :"Traduce al español claro y breve, solo la traducción. Texto en árabe: "+text;
+        const out=await aiText(env,prompt,220);
+        if(!out) return json({ok:false,error:"502: la IA no devolvió traducción"},502);
+        return json({ok:true,translation:out,direction:dir,remaining:g.remaining,
+          aviso:"Traducción de ayuda: el contenido de la clase lo revisa Mo."});
+      }
+      if(url.pathname==="/api/ai/draft"&&request.method==="POST"){
+        if(!teacher) return json({ok:false,error:"403: los borradores son solo para el profesor"},403);
+        const kind=["ejemplos","ejercicio","feedback"].includes(b.kind)?b.kind:"ejemplos";
+        const topic=txt(b.topic,300),level=txt(b.level,20)||"B1.1";
+        if(!topic) return json({ok:false,error:"Escribe el tema o la forma de la sesión"},400);
+        const g=await gate("draft"); if(!g) return quota("draft");
+        const ask={ejemplos:"8 ejemplos vivos y cortos, cada uno con una pregunta para hablar",
+          ejercicio:"un ejercicio corto de 6 ítems con respuestas separadas al final",
+          feedback:"feedback breve y amable con una tarea corta de práctica"}[kind];
+        const out=await aiText(env,"Eres profesor de español para alumnos egipcios, nivel "+level+
+          ". Prepara "+ask+" sobre: "+topic+". Español simple, sin copiar libros, "+
+          "sin inventar datos del alumno. Es un borrador para que Mo lo revise.",650);
+        if(!out) return json({ok:false,error:"502: la IA no devolvió borrador"},502);
+        return json({ok:true,kind,draft:out,remaining:g.remaining,
+          aviso:"Borrador sin publicar ni enviar: revísalo y apruébalo tú."});
+      }
+    }catch(e){
+      return json({ok:false,error:"502: Workers AI no respondió ("+
+        String(e&&e.message||e).slice(0,160)+"). Prueba otra vez en un minuto."},502);
+    }
+    return json({ok:false,error:"404: herramienta IA no existe"},404);
   }
   if (!isTeacher(env, payload))
     return json({ ok: false, error: "403: solo profesor (TEACHER_EMAILS)" }, 403);

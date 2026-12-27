@@ -209,3 +209,15 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   clase en vivo, y aplazar/cancelar/reprogramar con `PATCH /api/sessions/:id`.
 - Límite: es aviso dentro del sitio. Push con el sitio cerrado = otra etapa
   (permiso del alumno + servicio de push); correo = dominio propio.
+
+## Workers AI · herramientas (plan gratuito)
+- Alumno activo en Recursos: voz española temporal (`/api/ai/tts`, MeloTTS),
+  práctica de habla con transcripción y comparación de palabras sin nota
+  (`/api/ai/speak-check`, Whisper), traducción corta es↔ar tras botón
+  (`/api/ai/translate`). La voz automática no sustituye la voz de Mo y el
+  contenido de clase lo revisa Mo.
+- Profesor en su panel: borradores de ejemplos/ejercicio/feedback
+  (`/api/ai/draft`) y consumo del día (`/api/ai/usage?all=1`). Nada se
+  publica ni se envía solo; sin imágenes generadas.
+- Límites por persona/día en D1 `ai_usage` para cuidar la cuota gratuita:
+  voz 30, habla 20, traducción 40, borradores 30. Al agotarse, 429 claro.

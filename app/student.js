@@ -248,7 +248,61 @@ async recursos(u,p){
  <section class="card"><span class="tag">Método</span><h2>Método y repaso</h2><p>Qué puedes hacer en cada sesión y cómo repasarlo en días separados.</p><p><a href="/metodo/">Abrir el método →</a></p></section>
  <section class="card"><span class="tag">Tu nivel</span><h2>Test de nivel</h2><p>Comprueba tu nivel cuando quieras.</p><p><a href="/es/test-nivel.html">Hacer el test →</a></p></section></div>
  <h2 style="margin:28px 0 14px">Material de tus sesiones</h2>
- <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta":" · Aún no"):""}</span><h2>${esc(x.t)}</h2><p class="row"><a class="btn" href="/sesiones/b1/b1-1/0${x.n}/">Abrir sesión</a><a class="btn" href="/mis-tareas/">Tareas</a></p></section>`).join("")}</div>`;
+ <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta":" · Aún no"):""}</span><h2>${esc(x.t)}</h2><p class="row"><a class="btn" href="/sesiones/b1/b1-1/0${x.n}/">Abrir sesión</a><a class="btn" href="/mis-tareas/">Tareas</a></p></section>`).join("")}</div>
+ <h2 style="margin:28px 0 14px">Práctica con IA · plan gratuito</h2>
+ <p id="aiUso" role="status">Cargando tu uso de hoy…</p>
+ <div class="grid">
+ <section class="card"><span class="tag">Escucha</span><h2>Oír una frase en español</h2>
+ <label>Frase</label><textarea id="aiTtsTxt" rows="2" maxlength="300">Quiero que me digas qué tomamos.</textarea>
+ <p class="row"><button class="btn navy" id="aiTtsBtn" type="button">Escuchar</button></p>
+ <audio id="aiTtsAudio" controls style="width:100%"></audio><p id="aiTtsMsg" role="status"></p>
+ <p><small>Voz automática temporal para practicar: no sustituye la voz de Mo.</small></p></section>
+ <section class="card"><span class="tag">Habla</span><h2>Graba y compara</h2>
+ <label>Frase objetivo</label><textarea id="aiSpkTxt" rows="2" maxlength="300">Te recomiendo que descanses hoy.</textarea>
+ <p class="row"><button class="btn navy" id="aiRecBtn" type="button">Grabar</button><button class="btn" id="aiStopBtn" type="button" disabled>Parar y comparar</button></p>
+ <p id="aiSpkMsg" role="status"></p><div id="aiSpkOut"></div>
+ <p><small>Ayuda de práctica, sin nota final: Mo corrige en clase.</small></p></section>
+ <section class="card"><span class="tag">Ayuda</span><h2>Traducción corta</h2>
+ <label>Texto</label><textarea id="aiTrTxt" rows="2" maxlength="500" placeholder="Palabra o frase corta…"></textarea>
+ <p class="row"><select id="aiTrDir" aria-label="Dirección"><option value="es-ar">Español → عربي</option><option value="ar-es">عربي → Español</option></select>
+ <button class="btn navy" id="aiTrBtn" type="button">بالعربي · Traducir</button></p>
+ <div id="aiTrOut" hidden></div><p id="aiTrMsg" role="status"></p>
+ <p><small>Traducción de ayuda: el contenido de la clase lo revisa Mo.</small></p></section></div>`;
+ const uso=async()=>{const r=await apiD1(u,"GET","/api/ai/usage");
+  $("aiUso").textContent=r.ok?`Hoy: voz ${r.used.tts||0}/${r.limits.tts} · habla ${r.used.speak||0}/${r.limits.speak} · traducción ${r.used.translate||0}/${r.limits.translate}. Al llegar al límite, vuelve mañana.`:"Uso IA no disponible ahora."};
+ uso();
+ $("aiTtsBtn").onclick=async()=>{const m=$("aiTtsMsg");m.textContent="Creando la voz…";
+  const r=await apiD1(u,"POST","/api/ai/tts",{text:$("aiTtsTxt").value});
+  if(!r.ok){m.textContent=r.error;return}
+  $("aiTtsAudio").src="data:"+(r.mime||"audio/mpeg")+";base64,"+r.audio_base64;
+  $("aiTtsAudio").play().catch(()=>{});m.textContent=r.aviso+" Te quedan "+r.remaining+" hoy.";uso()};
+ let rec=null,chunks=[];
+ $("aiRecBtn").onclick=async()=>{const m=$("aiSpkMsg");
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
+   rec=new MediaRecorder(st);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);
+   rec.onstop=async()=>{st.getTracks().forEach(t=>t.stop());
+    const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
+    const b64=await new Promise(res=>{const fr=new FileReader();
+     fr.onload=()=>res(String(fr.result).split(",")[1]||"");fr.readAsDataURL(blob)});
+    m.textContent="Escuchando tu grabación…";
+    const r=await apiD1(u,"POST","/api/ai/speak-check",{target:$("aiSpkTxt").value,audio_base64:b64});
+    if(!r.ok){m.textContent=r.error;return}
+    $("aiSpkOut").innerHTML=`<p><b>Se oyó:</b> ${esc(r.transcript)}</p>
+     <p>Palabras que coinciden: <b>${r.matched}/${r.total}</b></p>
+     ${r.missing.length?`<p>Faltan o suenan distinto: <b>${esc(r.missing.join(", "))}</b></p>`:"<p>Se oyó completa. Repítela otra vez con ritmo.</p>"}
+     ${r.extra.length?`<p>Palabras de más: ${esc(r.extra.join(", "))}</p>`:""}`;
+    m.textContent=r.aviso+" Te quedan "+r.remaining+" hoy.";uso()};
+   rec.start();$("aiRecBtn").disabled=true;$("aiStopBtn").disabled=false;
+   m.textContent="Grabando… di la frase y pulsa Parar."}
+  catch(e){m.textContent="No se pudo usar el micrófono: permite el acceso e inténtalo otra vez."}};
+ $("aiStopBtn").onclick=()=>{if(rec&&rec.state!=="inactive")rec.stop();
+  $("aiRecBtn").disabled=false;$("aiStopBtn").disabled=true};
+ $("aiTrBtn").onclick=async()=>{const m=$("aiTrMsg"),out=$("aiTrOut");
+  m.textContent="Traduciendo…";
+  const r=await apiD1(u,"POST","/api/ai/translate",{text:$("aiTrTxt").value,direction:$("aiTrDir").value});
+  if(!r.ok){m.textContent=r.error;return}
+  out.hidden=false;out.innerHTML=`<p dir="${r.direction==="es-ar"?"rtl":"ltr"}"><b>${esc(r.translation)}</b></p>`;
+  m.textContent=r.aviso+" Te quedan "+r.remaining+" hoy.";uso()};
 },
 async historial(u,p){
  const [subs,att,abs]=await Promise.all([all("ent_Submission"),all("ent_Attendance"),all("absences")]);

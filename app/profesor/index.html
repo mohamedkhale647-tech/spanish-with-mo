@@ -146,6 +146,15 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <button class="btn" type="button" id="btnOral">Registrar evaluación oral</button></div>
 <p class="small" id="aoMsg" role="status"></p></section>
 
+<section class="card" id="iaBorradores"><div class="eyebrow">Workers AI · plan gratuito</div><h2>Borradores IA para revisar</h2>
+<p class="small">Ejemplos, ejercicios o feedback. Nada se publica ni se envía solo: lo revisas y lo apruebas tú. Sin imágenes generadas.</p>
+<div class="row2"><div><label>Tipo</label><select id="aiKind"><option value="ejemplos">Ejemplos</option><option value="ejercicio">Ejercicio</option><option value="feedback">Feedback</option></select></div>
+<div><label>Nivel</label><input id="aiLevel" value="B1.1" maxlength="20"></div></div>
+<label>Tema o forma de la sesión</label><input id="aiTopic" maxlength="300" placeholder="Ej.: quiero que + subjuntivo, mudanza">
+<p><button class="btn" type="button" id="aiDraftBtn">Generar borrador</button></p>
+<textarea id="aiDraftOut" rows="8" placeholder="El borrador aparece aquí para editarlo…"></textarea>
+<p class="small" id="aiDraftMsg" role="status"></p>
+<p class="small" id="aiUsoPanel" role="status">Uso IA de hoy: cargando…</p></section>
 <section class="card" id="actividadViva"><div class="eyebrow">Clase en vivo · D1</div><h2>Actividad de las sesiones <span id="actHoy" class="small"></span></h2>
 <div class="row2"><div><label>Grupo</label><select id="actGrupo"><option value="">Todos los grupos</option></select></div>
 <div><label>Sesión</label><select id="actSesion"><option value="">Todas</option><option value="1">Sesión 01</option><option value="2">Sesión 02</option><option value="3">Sesión 03</option><option value="4">Sesión 04</option><option value="5">Sesión 05</option><option value="6">Sesión 06</option><option value="7">Sesión 07</option><option value="8">Sesión 08</option></select></div></div>
@@ -405,6 +414,19 @@ async function apiD1(method,path,body){
   return r.ok&&j.ok!==false?{ok:true,...j}:{ok:false,status:r.status,error:(j.error||("Error "+r.status))+(r.status===403?" · Tu correo de acceso no está en TEACHER_EMAILS.":"")+(r.status===401?" · Vuelve a entrar con tu cuenta de profesor.":"")};
  }catch(e){return{ok:false,error:"Sin conexión con D1"}}
 }
+
+$("aiDraftBtn").onclick=async()=>{const m=$("aiDraftMsg");
+ if(!$("aiTopic").value.trim()){m.textContent="⚠ Escribe el tema primero.";$("aiTopic").focus();return}
+ m.textContent="Generando borrador…";
+ const r=await apiD1("POST","/api/ai/draft",{kind:$("aiKind").value,topic:$("aiTopic").value,level:$("aiLevel").value});
+ if(!r.ok){m.textContent=r.error;showStatus(m.textContent);return}
+ $("aiDraftOut").value=r.draft;m.textContent=r.aviso+" Te quedan "+r.remaining+" hoy.";aiUsoCargar()};
+async function aiUsoCargar(){const r=await apiD1("GET","/api/ai/usage?all=1");
+ $("aiUsoPanel").textContent=r.ok?("Uso IA de hoy ("+r.day+"): "+
+  (r.by_tool.length?r.by_tool.map(x=>x.tool+" "+x.total+" ("+x.personas+" persona/s)").join(" · "):"sin uso todavía")+
+  ". Límites por persona/día: voz "+r.limits.tts+", habla "+r.limits.speak+", traducción "+r.limits.translate+", borradores "+r.limits.draft+".")
+  :"Uso IA no disponible: "+r.error}
+aiUsoCargar();
 const stuRow=x=>`<div class="stu"><b>${esc(x.full_name)}</b> <span class="chip">${esc(x.level||"")}</span><span class="chip">${esc(x.grupo||"Sin grupo")}</span><span class="chip ${x.status==="active"?"act":"pend"}">${esc(x.status||"")}</span> <button class="edit" type="button" data-edit-alumno="${x.id}">Editar en D1</button><div class="mail">${esc(x.email||"")}</div></div>`;
 $("btnBuscar").onclick=async()=>{const q=$("qStu").value.trim(),m=$("qMsg");
  m.textContent="Buscando en D1…";
