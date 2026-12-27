@@ -102,16 +102,18 @@ export function init(page,title,sub){
  const nx=SESSIONS.find(s=>s.d>=today);$("nextLbl").textContent=nx?`Próxima: Sesión 0${nx.n} · ${nx.t} · ${nx.d.slice(8)}/${nx.d.slice(5,7)}`:"";
  const _hang=setTimeout(()=>{const b=$("body");if(b&&b.textContent.includes("Cargando"))b.innerHTML=`<div class="msg">La carga tarda demasiado. Revisa tu conexión y recarga la página. <a class="btn navy" href="/login/">Entrar</a></div>`},12000);
  onAuthStateChanged(auth,async u=>{clearTimeout(_hang);
+  if(!u&&["preguntas","metodo"].includes(page)){
+    $("uName").textContent="Visitante";$("ava").textContent="?";
+    $("uMeta").textContent="Spanish with Mo";
+    try{await PAGES[page]({email:"",displayName:"Visitante"},{});cleanPlaceholders()}catch(e){}
+    return}
   if(!u){$("body").innerHTML=`<div class="msg"><b>Contenido para alumnos.</b> Entra con tu cuenta activada para ver tu panel. <a class="btn navy" href="/login/">Entrar</a> <a class="btn" href="/register/">Crear cuenta</a> <a class="btn" href="https://wa.me/201093486391" target="_blank" rel="noopener">Pedir acceso por WhatsApp</a></div>`;return}
   // Un solo panel por rol: el profesor nunca cae en el panel del estudiante.
   const teacher=isTeacherUser(u);
   const previewAlumno=teacher&&new URLSearchParams(location.search).get("preview")==="alumno";
   if(teacher&&!previewAlumno){
-    const dest={panel:"/app/profesor/",solicitudes:"/app/alumnos/",gestion:"/app/alumnos/"}[page];
-    if(dest){$("body").innerHTML=`<div class="msg">Eres el profesor: te llevo a tu panel…</div>`;location.replace(dest);return}
-    $("teacherSlot").innerHTML=`<a class="btn navy" href="/app/profesor/">Panel del profesor</a> <a class="btn" href="/panel/?preview=alumno">Ver como alumno</a>`;
-    document.querySelector(".side .brand small").textContent="Panel del profesor";
-  }
+    const dest={solicitudes:"/app/alumnos/",gestion:"/app/alumnos/"}[page]||"/app/profesor/";
+    $("body").innerHTML=`<div class="msg">Eres el profesor: te llevo a tu panel…</div>`;location.replace(dest);return}
   if(previewAlumno){
     $("teacherSlot").innerHTML=`<a class="btn navy" href="/app/profesor/">← Volver al panel del profesor</a>`;
     document.querySelector(".side .brand small").textContent="Vista previa de alumno";
@@ -120,7 +122,7 @@ export function init(page,title,sub){
     document.querySelector(".content").prepend(b);
   }
   const prof=await me(u);
-  const ownOnly=["panel","perfil","configuracion"].includes(page);
+  const ownOnly=["panel","perfil","configuracion","preguntas","contacto","metodo"].includes(page);
   if(!teacher&&!ownOnly&&!(prof.access&&prof.access.state==="active_b11")){
     $("body").innerHTML=`<div class="msg"><b>Esta parte es para alumnos B1.1 activos con grupo.</b> Tu cuenta está ${esc(prof.status||"pendiente")} y tu nivel asignado es ${esc(prof.level||"sin asignar")}. Mo activa tu nivel y tu grupo. <a class="btn navy" href="/panel/">Mi panel</a> <a class="btn" href="/sesiones/">Ver niveles</a></div>`;
     $("uMeta").textContent="Cuenta sin acceso B1.1";return}
@@ -674,7 +676,7 @@ async historial(u,p){
 }
 ,async directorio(u,p){
  const grp=String(p.group||p.grupo||"");
- const teacherView=isTeacherUser(u)&&!isStudentFirstUser(u)&&
+ const teacherView=isTeacherUser(u)&&
   new URLSearchParams(location.search).get("preview")!=="alumno";
  const rows=teacherView?await all("students"):await ownAll("students",u,["email","uid"]);
  const students=rows.filter(x=>!/test|prueba|example/i.test(x.email||"")&&(teacherView||mine(x,u)));

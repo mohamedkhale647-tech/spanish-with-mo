@@ -3910,6 +3910,13 @@ export default {
       try { return await protectedAsset(request, env, url, kind); }
       catch (e) { return gatePage(request, kind, "error"); }
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    if (/^\/assets\/swm-(theme|pages|i18n)\.(css|js)$/.test(url.pathname) ||
+        url.pathname === "/app/student.js" || url.pathname === "/app/teacher-shell.js") {
+      const out = new Response(res.body, res);
+      out.headers.set("cache-control", "no-cache");
+      return out;
+    }
+    return res;
   },
 };

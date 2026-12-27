@@ -472,13 +472,17 @@ body.swm-libro-final .flujo-clase .momento{display:block;font-weight:800;color:v
 body.swm-libro-final .flujo-clase .detalle{display:block;color:var(--mut);font-size:.9rem}
 body.swm-libro-final .empieza-aqui{background:#F3D98B;color:var(--navy);border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:850;letter-spacing:.04em}
 /* Dos columnas 65/35 */
-body.swm-libro-final .paso,body.swm-libro-final.paso-ancho #s1{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr)!important;gap:18px!important;align-items:start}
-body.swm-libro-final .paso>*,body.swm-libro-final.paso-ancho #s1>*{min-width:0;margin:0!important;max-width:100%}
-body.swm-libro-final .paso>.paso-head,body.swm-libro-final .paso>.orden,body.swm-libro-final .paso>.paso0,
+body.swm-libro-final section.paso,body.swm-libro-final.paso-ancho #s1.activa{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:18px;align-items:start}
+body.swm-libro-final [hidden]{display:none!important}
+body.swm-libro-final .menu-pasos a.paso{display:block}
+body.swm-libro-final{display:flex;flex-direction:column}
+body.swm-libro-final>header.topbar{order:0}body.swm-libro-final>nav.stepbar{order:1}body.swm-libro-final>.hero{order:2}body.swm-libro-final>main{order:3}
+body.swm-libro-final section.paso>*,body.swm-libro-final.paso-ancho #s1>*{min-width:0;margin:0!important;max-width:100%}
+body.swm-libro-final section.paso>.paso-head,body.swm-libro-final section.paso>.orden,body.swm-libro-final section.paso>.paso0,
 body.swm-libro-final.paso-ancho #s1>.etiqueta,body.swm-libro-final.paso-ancho #s1>h1,
 body.swm-libro-final.paso-ancho #s1>.meta,body.swm-libro-final.paso-ancho #s1>.instrucciones{grid-column:1/-1!important}
-body.swm-libro-final .paso>.bloque{grid-column:1}
-body.swm-libro-final .paso>.bloque.libro-lateral{grid-column:2}
+body.swm-libro-final section.paso>.bloque{grid-column:1}
+body.swm-libro-final section.paso>.bloque.libro-lateral{grid-column:2}
 body.swm-libro-final.paso-ancho #s1>#bloquePrimeraEscucha{grid-column:1!important;grid-row:5}
 body.swm-libro-final.paso-ancho #s1>#bloqueVocabulario{grid-column:1!important;grid-row:6}
 body.swm-libro-final.paso-ancho #s1>#bloquePizarra{grid-column:1!important;grid-row:7}
@@ -521,8 +525,8 @@ body.swm-libro-final table{display:block;max-width:100%;overflow-x:auto}
 .swm-repaso-bar a{background:#fff;color:#0F2744!important}
 /* Móvil: una columna, sin recorte */
 @media(max-width:1024px){
- body.swm-libro-final .paso,body.swm-libro-final.paso-ancho #s1{display:flex;flex-direction:column;width:100%;gap:16px!important}
- body.swm-libro-final .paso>*,body.swm-libro-final.paso-ancho #s1>*{width:100%!important;grid-column:1!important;grid-row:auto!important}
+ body.swm-libro-final section.paso,body.swm-libro-final.paso-ancho #s1.activa{display:flex;flex-direction:column;width:100%;gap:16px}
+ body.swm-libro-final section.paso>*,body.swm-libro-final.paso-ancho #s1>*{width:100%!important;grid-column:1!important;grid-row:auto!important}
  body.swm-libro-final .orden ol,body.swm-libro-final .flujo-clase{grid-template-columns:repeat(2,1fr)!important}
  body.swm-libro-final :where(.vocab-grid,.banco,.grid3),body.swm-libro-final #bloqueVocabulario .colocaciones.cinco{grid-template-columns:minmax(0,1fr)!important}
  body.swm-libro-final .envoltura,body.swm-libro-final .topbar .wrap,body.swm-libro-final .stepbar .wrap,
@@ -553,3 +557,6 @@ html[data-swm-theme="dark"] body.swm-libro-final #botonLibroFinal{background:#0F
 html[data-swm-theme="dark"] .swm-repaso-bar{background:rgba(17,17,17,.97);border-color:#333}
 html[data-swm-theme="dark"] .swm-repaso-bar a{background:#fff;color:#0F2744!important}
 @media(prefers-reduced-motion:reduce){body.swm-libro-final *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* swm-auditoria-total-20261227: menu siempre, una seccion por pagina, sin mezcla */
+@media(max-width:900px){html body .shell.open .side,html body .shell.closed .side,html body .shell.collapsed .side{transform:none!important}}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Calendario y clases</title><meta name="description" content="Spanish with Mo · Calendario y clases — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="../teacher-bi.css?v=20261224-calendario"><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Calendario y clases</title><meta name="description" content="Spanish with Mo · Calendario y clases — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><style>
 .cal-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
 .cal-card{background:#fff;border:1px solid #E5DFD3;border-radius:12px;padding:16px;min-width:0}
 .cal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
@@ -19,7 +19,7 @@
 input[type=date],input[type=time],select{border:1px solid #E5DFD3;border-radius:8px;padding:8px;font-size:12px;font-weight:700;color:#0F2744;background:#fff}
 @media(max-width:1100px){.cal-layout{grid-template-columns:1fr}}
 @media(max-width:760px){.day{min-height:64px;padding:4px}.ev{font-size:9px;padding:2px 4px}.cal-card{padding:10px}}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-escala-errores"><script src="/assets/swm-theme.js?v=20261227-repaso-pdf"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261226-audit"><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261227-rol-profesor"></script></head><body>
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-auditoria-total"><script src="/assets/swm-theme.js?v=20261227-auditoria-total"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261226-audit"><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261227-rol-profesor"></script></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Mohamed</div></div></div>
 <nav class="nav" id="nav"></nav></div>
@@ -60,9 +60,9 @@ import{esc as _esc,clean,ts,nameOf,emailOf,groupKey,isTest,dayKey}from"../teache
 const esc=v=>_esc(clean(v));
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const NAV=[["Inicio","/app/profesor/"],["Panel del profesor","/app/profesor/"],["Gestión de alumnos","/app/alumnos/"],["Rendimiento y notas","/app/rendimiento/"],["Tareas y entregas","/app/tareas/"],["Calendario y clases","/app/calendario/"],["Contenido multimedia","/sesiones/"],["Configuración","/app/herramientas/"]];
+const NAV=[["Inicio","/"],["Panel del profesor","/app/profesor/"],["Gestión de alumnos","/app/alumnos/"],["Rendimiento y notas","/app/rendimiento/"],["Tareas y entregas","/app/tareas/"],["Calendario y clases","/app/calendario/"],["Sesiones","/sesiones/"],["Contenido multimedia","/es/videos/"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"],["Comunidad","/comunidad/"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===5?"on":""}"><span>▦</span><span class="lbl">${n[0]}</span></a>`).join("");
-$("collapse").onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("closed");
+$("collapse").onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("open");
 const SESSIONS=[
 {n:1,t:"Anécdotas: ¡qué me pasó!",d:"2026-11-11",slug:"b11-s01-anecdotas"},
 {n:2,t:"Antes y ahora",d:"2026-11-18",slug:"b11-s02-antes-y-ahora"},
