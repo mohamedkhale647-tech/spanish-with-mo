@@ -24,6 +24,10 @@
 | `GET /api/tasks?group=&status=` | token + profesor | tareas con filtros |
 | `POST /api/tasks` | token + profesor | publicar tarea `{group_id,session_id?,title,description,due_at}` |
 | `GET /api/tasks/:id/submissions` | token + profesor | entregas con nombre/correo del alumno |
+| `GET /api/submissions` | token + profesor | todas las entregas de D1 con alumno, grupo, tarea, nota y comentarios |
+| `POST /api/submissions/import` | token + profesor | importar/sincronizar entregas de Firebase a D1, idempotente por `source_id`, sin borrar el original |
+| `PATCH /api/submissions/:id` | token + profesor | corregir entrega `{status,score,feedback}` |
+| `DELETE /api/submissions/:id` | token + profesor | borrar entrega de D1 y dejar tumba para que no vuelva al sincronizar |
 | `POST /api/attendance` | token + profesor | asistencia `{session_id,student_id,status,notes}` (upsert) |
 | `POST /api/evaluations` | token + profesor | evaluación `{student_id,session_id?,type,score,max_score,notes,audio_url?}` |
 | `GET/PUT /api/settings/zoom` | token / token + profesor | enlaces Zoom fijos Parte 1 y 2, editables en Acceso y Zoom |
@@ -57,8 +61,12 @@ INSERT OR IGNORE INTO groups (name, level) VALUES ('A1.1','A1'),('A1.2','A1'),('
 
 ## TODO pendientes
 
-- // TODO migración Firebase→D1: alumnos, sesiones, entregas, asistencia y
-  errores viejos de Firebase (`students`, `ent_ClassSlot`, `ent_Submission`,
+- Entregas (`ent_Submission`) integradas en D1: Tareas importa/sincroniza
+  sin borrar el original, lee D1 primero con fallback Firebase anunciado,
+  y el profesor corrige, pone nota y borra con confirmación. Las columnas
+  extra y la tabla de tumbas se crean solas desde el Worker; sin SQL manual.
+- // TODO migración Firebase→D1: alumnos, sesiones, asistencia y
+  errores viejos de Firebase (`students`, `ent_ClassSlot`,
   `ent_Attendance`, `ent_Mistake`) aún no están migrados ni borrados. El
   panel fusiona lectura; el aviso al alumno y `group_content` siguen en
   Firebase hasta que el panel del alumno lea de D1.

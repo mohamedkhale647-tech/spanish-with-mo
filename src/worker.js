@@ -388,13 +388,152 @@ async function api(request, env, url) {
         "JOIN students s ON s.id=pe.student_id ORDER BY pe.evaluated_at DESC LIMIT 500").all();
       return json({ ok: true, items: results });
     }
+    // Entregas en D1: lectura completa, importación idempotente desde
+    // Firebase (sin borrar el original), corrección y borrado del profesor.
+    // Columnas extra y tabla de tumbas se crean solas si faltan; si D1 no
+    // permite DDL, se sigue con las columnas base y se avisa en la respuesta.
+    async function ensureSubmissionSchema() {
+      let extra = true;
+      for (const col of ["source_id TEXT", "task_title TEXT", "session TEXT",
+        "type TEXT", "auto_feedback TEXT", "teacher_audio TEXT"]) {
+        try { await env.DB.prepare(
+          "ALTER TABLE task_submissions ADD COLUMN " + col).run(); }
+        catch (e) { if (!/duplicate column/i.test(String(e && e.message || e))) extra = false; }
+      }
+      try {
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS submission_tombstones(" +
+          "source_id TEXT PRIMARY KEY, deleted_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+        await env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS idx_submissions_source " +
+          "ON task_submissions(source_id)").run();
+      } catch (e) { extra = false; }
+      return extra;
+    }
     if (path === "/api/submissions" && method === "GET") {
+      const extra = await ensureSubmissionSchema();
+      const cols = extra
+        ? "ts.source_id,ts.task_title,ts.session,ts.type,ts.auto_feedback,ts.teacher_audio,"
+        : "NULL AS source_id,NULL AS task_title,NULL AS session,NULL AS type," +
+          "NULL AS auto_feedback,NULL AS teacher_audio,";
       const { results } = await env.DB.prepare(
-        "SELECT ts.id,ts.task_id,ts.student_id,ts.status,ts.score,ts.submitted_at," +
-        "s.full_name,t.title AS tarea FROM task_submissions ts " +
-        "JOIN students s ON s.id=ts.student_id LEFT JOIN tasks t ON t.id=ts.task_id " +
+        "SELECT ts.id,ts.task_id,ts.student_id,ts.answer_text,ts.file_url,ts.audio_url," +
+        "ts.status,ts.score,ts.feedback,ts.submitted_at,ts.reviewed_at," + cols +
+        "s.full_name,s.email,s.level,g.name AS grupo,t.title AS tarea " +
+        "FROM task_submissions ts JOIN students s ON s.id=ts.student_id " +
+        "LEFT JOIN groups g ON g.id=s.group_id LEFT JOIN tasks t ON t.id=ts.task_id " +
         "ORDER BY ts.submitted_at DESC LIMIT 500").all();
-      return json({ ok: true, items: results });
+      return json({ ok: true, fuente: "D1", schema_extra: extra, items: results });
+    }
+    if (path === "/api/submissions/import" && method === "POST") {
+      const extra = await ensureSubmissionSchema();
+      const b = await body();
+      const items = Array.isArray(b.items) ? b.items.slice(0, 200) : null;
+      if (!items) return bad("Falta la lista de entregas (items)");
+      let imported = 0, updated = 0, skipped = 0;
+      for (const it of items) {
+        const source_id = str(it.source_id || it.id, 120);
+        const email = str(it.student_email || it.email, 160).toLowerCase();
+        if (!source_id || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { skipped++; continue; }
+        if (extra) {
+          const tomb = await env.DB.prepare(
+            "SELECT source_id FROM submission_tombstones WHERE source_id=?").bind(source_id).first();
+          if (tomb) { skipped++; continue; }
+        }
+        // Alumno: buscar por correo; si no existe, crear pendiente (no se
+        // inventan datos: nombre/nivel vienen de la entrega o quedan vacíos).
+        let stu = await env.DB.prepare("SELECT id FROM students WHERE lower(email)=lower(?)")
+          .bind(email).first();
+        if (!stu) {
+          const lvl = LEVELS.includes(str(it.level, 10).toUpperCase())
+            ? str(it.level, 10).toUpperCase() : "B1.1";
+          const r = await env.DB.prepare(
+            "INSERT INTO students(full_name,email,level,status) VALUES(?,?,?,'pending')")
+            .bind(str(it.student_name, 120) || email.split("@")[0], email, lvl).run();
+          stu = { id: r.meta.last_row_id };
+        }
+        // Tarea: buscar por título (+sesión); si no existe, crear publicada.
+        const title = str(it.task_title || it.title, 200) || "Tarea sin título";
+        const session = str(it.session, 20) || null;
+        const taskKey = session ? title + " · Sesión " + session : title;
+        let task = await env.DB.prepare("SELECT id FROM tasks WHERE title=?").bind(taskKey).first();
+        if (!task) {
+          const r = await env.DB.prepare(
+            "INSERT INTO tasks(title,status,published_at) VALUES(?,'published',CURRENT_TIMESTAMP)")
+            .bind(taskKey).run();
+          task = { id: r.meta.last_row_id };
+        }
+        const status = it.reviewed ? "reviewed" : "pending";
+        const score = it.score === undefined || it.score === null || it.score === ""
+          ? null : Number(it.score);
+        const vals = [task.id, stu.id, str(it.answer_text, 8000) || null,
+          str(it.audio_url, 2000) || null, status,
+          isFinite(score) ? score : null, str(it.feedback, 4000) || null,
+          str(it.submitted_at, 40) || null];
+        let existing = null;
+        if (extra) existing = await env.DB.prepare(
+          "SELECT id FROM task_submissions WHERE source_id=?").bind(source_id).first();
+        if (!existing) existing = await env.DB.prepare(
+          "SELECT id FROM task_submissions WHERE task_id=? AND student_id=?")
+          .bind(task.id, stu.id).first();
+        if (existing) {
+          // No pisar corrección del profesor hecha en D1 con datos viejos.
+          await env.DB.prepare(
+            "UPDATE task_submissions SET answer_text=COALESCE(answer_text,?), " +
+            "audio_url=COALESCE(audio_url,?), submitted_at=COALESCE(submitted_at,?) WHERE id=?")
+            .bind(vals[2], vals[3], vals[7], existing.id).run();
+          updated++;
+        } else if (extra) {
+          await env.DB.prepare(
+            "INSERT INTO task_submissions(task_id,student_id,answer_text,audio_url,status," +
+            "score,feedback,submitted_at,source_id,task_title,session,type,auto_feedback,teacher_audio) " +
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+            .bind(...vals, source_id, title, session, str(it.type, 20) || null,
+              str(it.auto_feedback, 4000) || null, str(it.teacher_audio, 2000) || null).run();
+          imported++;
+        } else {
+          await env.DB.prepare(
+            "INSERT INTO task_submissions(task_id,student_id,answer_text,audio_url,status," +
+            "score,feedback,submitted_at) VALUES(?,?,?,?,?,?,?,?)").bind(...vals).run();
+          imported++;
+        }
+      }
+      return json({ ok: true, fuente: "D1", schema_extra: extra,
+        imported, updated, skipped,
+        aviso: extra ? null : "Faltan columnas extra en D1; se importó con columnas base" });
+    }
+    const subMatch = path.match(/^\/api\/submissions\/(\d+)$/);
+    if (subMatch && method === "PATCH") {
+      const id = Number(subMatch[1]), b = await body();
+      const cur = await env.DB.prepare("SELECT * FROM task_submissions WHERE id=?").bind(id).first();
+      if (!cur) return notFound("La entrega");
+      const status = b.status === undefined ? cur.status
+        : oneOf(str(b.status, 20), ["pending", "reviewed"], null);
+      if (!status) return bad("Estado no válido (pending/reviewed)");
+      const score = b.score === undefined ? cur.score
+        : (b.score === null || b.score === "" ? null : Number(b.score));
+      if (score !== null && (!isFinite(score) || score < 0 || score > 10))
+        return bad("Nota no válida (0–10)");
+      const feedback = b.feedback === undefined ? cur.feedback
+        : (str(b.feedback, 4000) || null);
+      await env.DB.prepare(
+        "UPDATE task_submissions SET status=?,score=?,feedback=?," +
+        "reviewed_at=CASE WHEN ?='reviewed' THEN CURRENT_TIMESTAMP ELSE reviewed_at END " +
+        "WHERE id=?").bind(status, score, feedback, status, id).run();
+      const item = await env.DB.prepare(
+        "SELECT id,task_id,student_id,status,score,feedback,reviewed_at " +
+        "FROM task_submissions WHERE id=?").bind(id).first();
+      return json({ ok: true, item });
+    }
+    if (subMatch && method === "DELETE") {
+      const id = Number(subMatch[1]);
+      const extra = await ensureSubmissionSchema();
+      const cur = await env.DB.prepare("SELECT * FROM task_submissions WHERE id=?").bind(id).first();
+      if (!cur) return notFound("La entrega");
+      if (extra && cur.source_id) await env.DB.prepare(
+        "INSERT OR IGNORE INTO submission_tombstones(source_id) VALUES(?)")
+        .bind(cur.source_id).run();
+      await env.DB.prepare("DELETE FROM task_submissions WHERE id=?").bind(id).run();
+      return json({ ok: true, deleted: id, source_id: cur.source_id || null,
+        tombstone: !!(extra && cur.source_id) });
     }
     if (path === "/api/attendance" && method === "POST") {
       const b = await body();
