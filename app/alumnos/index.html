@@ -97,6 +97,60 @@ html[data-swm-theme="dark"] details.mas-acciones>summary,html[data-swm-theme="da
 html[data-swm-theme="dark"] .empty-state{background:#111;border-color:#554a24}
 html[data-swm-theme="dark"] .empty-state b{color:#fff}
 @media(max-width:640px){.top .search{order:2;flex:1 1 100%}details.mas-acciones .mas-menu{min-width:min(230px,86vw)}#panelStatus{font-size:13.5px}.kpis{grid-template-columns:1fr 1fr!important}.kpi{min-height:96px;padding:12px!important}}
+
+/* alumnos-referencia-mohamed-20261227: diseño enviado por Mohamed, funciones reales D1 */
+:root{--ref-navy:#0F2744;--ref-navy2:#1A3E6C;--ref-gold:#C99A2E;--ref-cream:#FAF8F3;--ref-border:#E2E8F0;--ref-muted:#64748B}
+html body .shell{background:var(--ref-cream)}
+html body .shell .side{width:260px!important;flex:0 0 260px!important;background:var(--ref-navy)!important}
+html body .shell .side .brand img{width:38px;height:38px;object-fit:contain;background:#fff;border:2px solid var(--ref-gold);border-radius:50%;padding:2px;flex:none}
+html body .shell .side .nav a{border-radius:8px!important;padding:11px 14px!important}
+html body .shell .side .nav a.on,html body .shell .side .nav a.active{background:rgba(255,255,255,.12)!important;border-inline-start:4px solid var(--ref-gold)}
+.top{min-height:70px;background:#fff!important;border-bottom:1px solid var(--ref-border);padding:10px 32px!important}
+.top .search{flex:0 1 320px;border-radius:8px;background:#F8FAFC;border-color:var(--ref-border);padding:0 8px 0 14px}
+.top .search input{font-size:14px}
+#clearSearch{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ref-muted);cursor:pointer;font-size:18px}
+.top .btn,.top .logout-top,details.mas-acciones>summary{border-radius:8px!important}
+#manualStudentTop{background:var(--ref-navy);color:#fff;border:1px solid var(--ref-navy);font-weight:700}
+#manualStudentTop:hover{background:var(--ref-navy2)}
+#todayBtn{background:#F1F5F9;color:var(--ref-navy);border:1px solid var(--ref-border);text-decoration:none}
+#bellBtn{border-radius:50%!important;background:#fff;border:1px solid var(--ref-border);color:var(--ref-navy)}
+.top .user{border-inline-start:1px solid var(--ref-border);padding-inline-start:16px}
+.top .ava{background:var(--ref-navy)!important}
+.swm-group-ctrl{max-width:1240px!important;width:100%;margin:0 auto;padding:32px!important;display:flex;flex-direction:column;gap:24px;background:var(--ref-cream)}
+.swm-group-ctrl>*{margin-bottom:0!important}
+.swm-group-ctrl .crumb{font-size:11px;font-weight:600;letter-spacing:.8px;color:var(--ref-muted)}
+.swm-group-ctrl .head{margin:0!important}
+.swm-group-ctrl h1{font-size:26px!important;font-weight:700;color:var(--ref-navy);letter-spacing:-.5px;margin:0}
+.swm-group-ctrl .sub{font-size:14px;color:var(--ref-muted);margin-top:4px}
+#panelStatus{background:#FFFBEB!important;border:1px solid #FDE68A!important;border-inline-start:4px solid var(--ref-gold)!important;border-radius:10px;padding:10px 16px!important;color:#92400E!important}
+#reconnectBtn{background:#fff;border-color:#FDE68A;color:#92400E;border-radius:8px}
+.selbar,.msg,.card{background:#fff;border:1px solid var(--ref-border)!important;border-radius:12px!important;padding:24px!important;box-shadow:0 1px 3px rgba(15,39,68,.03)}
+.selbar{gap:20px}
+.selrow>b{font-size:11px!important;letter-spacing:.8px;color:var(--ref-muted)}
+.chip{border-color:var(--ref-border);color:#1E293B;border-radius:20px;padding:9px 16px;font-size:13px}
+.chip:hover{border-color:var(--ref-gold);background:var(--ref-cream)}
+.chip.on{background:var(--ref-navy);border-color:var(--ref-navy);color:#fff}
+.swm-group-ctrl select{border-radius:8px;border-color:var(--ref-border);min-height:44px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))!important;gap:16px;margin:0}
+.kpi{background:#fff;border:1px solid var(--ref-border);border-radius:12px;padding:20px;min-height:118px}
+.kpi .t{font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ref-muted)}
+.kpi .v{font-size:28px;color:var(--ref-navy);line-height:1}
+.tabs-nav{display:flex;gap:24px;border-bottom:1px solid var(--ref-border);overflow-x:auto;scrollbar-width:thin}
+.tab-btn{background:none;border:0;padding:12px 4px;min-height:44px;font-size:14px;font-weight:600;color:var(--ref-muted);cursor:pointer;position:relative;white-space:nowrap}
+.tab-btn.active{color:var(--ref-navy)}
+.tab-btn.active::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--ref-navy)}
+.empty-state{text-align:center;background:#fff;border:1px solid var(--ref-border);border-radius:12px;padding:48px 32px}
+.empty-state b{font-size:18px;color:var(--ref-navy)}
+.empty-state .row{justify-content:center}
+html[data-swm-theme="dark"] .top,html[data-swm-theme="dark"] .selbar,html[data-swm-theme="dark"] .msg,html[data-swm-theme="dark"] .card,html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .empty-state{background:#000!important;color:#fff!important;border-color:#2b2b2b!important}
+html[data-swm-theme="dark"] .swm-group-ctrl{background:#000;color:#fff}
+html[data-swm-theme="dark"] .swm-group-ctrl h1,html[data-swm-theme="dark"] .kpi .v,html[data-swm-theme="dark"] .empty-state b,html[data-swm-theme="dark"] .tab-btn.active{color:#fff}
+html[data-swm-theme="dark"] #panelStatus{background:#111!important;color:#fff!important;border-color:#554a24!important}
+html[data-swm-theme="dark"] #reconnectBtn,html[data-swm-theme="dark"] #todayBtn,html[data-swm-theme="dark"] #bellBtn{background:#111;color:#fff;border-color:#2b2b2b}
+html[data-swm-theme="dark"] .chip{background:#111;color:#fff;border-color:#2b2b2b}
+html[data-swm-theme="dark"] .chip.on{background:var(--ref-navy);color:#fff}
+@media(max-width:1024px){html body .shell .side{width:min(260px,86vw)!important;flex-basis:min(260px,86vw)!important}.top{padding:10px 16px!important}.swm-group-ctrl{padding:20px!important}}
+@media(max-width:640px){.top{align-items:stretch}.top .search{order:5;flex:1 1 100%}.top .btn,.top details.mas-acciones{flex:1 1 auto}.top .user{border:0;padding:0}.swm-group-ctrl{padding:16px!important;gap:16px}.selbar,.msg,.card{padding:16px!important}.kpis{grid-template-columns:1fr!important}.grid{grid-template-columns:1fr!important}.tabs-nav{gap:16px}.empty-state{padding:32px 16px}}
 </style><script src="/assets/swm-teacher-guard.js?v=20261227-rol-profesor"></script></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Mohamed</div></div></div>
@@ -104,11 +158,12 @@ html[data-swm-theme="dark"] .empty-state b{color:#fff}
 <div class="foot"><button class="logout-btn" type="button">Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo</span></div></aside>
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger" type="button" aria-label="Menú">☰</button>
-<div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiantes, tareas, notas, nivel, asistencia..."></div>
-<button class="btn navy" id="zoomBtn" type="button">Ir a Zoom (En vivo)</button>
-<details class="mas-acciones" id="topMas"><summary aria-haspopup="menu">Más acciones</summary><div class="mas-menu" role="menu">
+<div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar alumno..." aria-label="Buscar alumno"><button id="clearSearch" type="button" aria-label="Limpiar búsqueda">×</button></div>
+<button class="btn" id="manualStudentTop" type="button">+ Registrar alumno</button>
 <a class="btn" href="/app/calendario/" id="todayBtn">Sesión de hoy</a>
-<button class="btn" id="bellBtn" type="button">Avisos</button>
+<button class="btn" id="bellBtn" type="button" aria-label="Avisos">Avisos</button>
+<details class="mas-acciones" id="topMas"><summary aria-haspopup="menu">Más acciones</summary><div class="mas-menu" role="menu">
+<button class="btn navy" id="zoomBtn" type="button">Ir a Zoom (En vivo)</button>
 <a class="btn" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
 <button class="logout-top" type="button">Salir</button>
 </div></details><div class="user"><div class="ava">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
@@ -153,7 +208,8 @@ html[data-swm-theme="dark"] .empty-state b{color:#fff}
 <section class="msg" id="classStart"><b>Inicio de clase · errores de la clase anterior</b>
 <p class="em">Empieza la sesión con esta lista: cada alumno corrige hablando. Marca «resuelto» cuando ya lo diga bien. Solo lo ves tú.</p>
 <div id="classStartBody"><p class="em">Cargando errores abiertos…</p></div></section>
-<section class="kpis" id="kpis"></section>
+<section class="kpis" id="kpis" aria-label="Métricas"></section>
+<nav class="tabs-nav" aria-label="Secciones de gestión"><button class="tab-btn active" type="button" data-tab-target="swm-students-grid">Lista de estudiantes</button><button class="tab-btn" type="button" data-tab-target="placementBox">Tests de nivel</button><button class="tab-btn" type="button" data-tab-target="quickMistake">Registro de errores rápidos</button></nav>
 <section class="card"><div class="sec">Escuela por nivel</div><h2>Resumen por nivel</h2>
 <div class="niveles" id="niveles"></div><p class="fuente" id="nivelesFuente"></p></section>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
@@ -205,6 +261,7 @@ const GUARDS=[
  {id:"waTemplatesBtn",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
  {id:"newGroup",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
  {id:"manualStudent",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
+ {id:"manualStudentTop",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
  {id:"taskGroup",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
  {id:"attAll",ok:()=>PanelState.canD1()&&scoped().some(x=>x.d1_id),why:()=>!PanelState.canD1()?PanelState.reasonD1():"Este grupo no tiene alumnos en D1 para pasar asistencia."},
  {id:"startClassBtn",ok:()=>PanelState.authOk,why:()=>PanelState.reasonD1()},
@@ -487,6 +544,9 @@ $("q").addEventListener("input",()=>{render();clearTimeout(qTimer);
    :("No se pudo buscar en D1: "+r.error))},500)});
 $("swm-filter-level").onchange=render;$("swm-filter-status").onchange=render;
 $("burger").onclick=()=>$("shell").classList.toggle("open");
+$("clearSearch").onclick=()=>{$("q").value="";render();status("Búsqueda limpia: viendo el grupo seleccionado.");$("q").focus()};
+$("manualStudentTop").onclick=()=>$("manualStudent").click();
+document.querySelectorAll("[data-tab-target]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab-target]").forEach(x=>x.classList.toggle("active",x===b));const el=$(b.dataset.tabTarget);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});status("Sección: "+b.textContent)}});
 $("reconnectBtn").onclick=()=>{if(!auth.currentUser){
   status("Sin sesión: entra con tu cuenta de profesor para cargar D1.");return}
  status("Verificando sesión y reconectando con D1…");load()};
