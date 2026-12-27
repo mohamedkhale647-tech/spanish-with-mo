@@ -232,7 +232,7 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
 
-/* swm-libro-final-20261227: cabecera y botones de sesiones B1.1.
+/* swm-menu-siempre-20261227: cabecera, menú siempre visible y botones de sesiones B1.1.
    Una sola capa: Ver índice, Modo noche, idioma y Libro · Repaso
    siempre visibles y funcionando; tarjetas de orden navegan. */
 (function(){if(!/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname))return;
@@ -249,14 +249,20 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
    img.alt='Spanish with Mo';img.width=38;img.height=38;img.decoding='async';
    brand.insertBefore(img,brand.firstChild);
   }
-  /* Ver índice */
-  var indice=document.getElementById('botonIndice');
-  if(!indice){indice=document.createElement('button');indice.id='botonIndice';indice.type='button';
-   indice.textContent='Ver índice';indice.setAttribute('aria-expanded','false');
-   indice.onclick=function(){var o=document.body.classList.toggle('indice-abierto');
-    indice.setAttribute('aria-expanded',o?'true':'false');
-    indice.textContent=o?'Ocultar índice':'Ver índice'};
-   actions.insertBefore(indice,actions.firstChild);}
+  /* swm-menu-siempre-20261227: el menú de pasos 01-07 SIEMPRE visible
+     (como la foto de Mohamed), nunca tras un botón. Marca la sección
+     actual: Escucha es una página, Gramática la siguiente, etc. */
+  var viejo=document.getElementById('botonIndice');if(viejo)viejo.remove();
+  document.body.classList.remove('indice-abierto');
+  function marcarMenu(){
+   var h=location.hash||'',i=0,m=h.match(/^#\/(0[1-7])-/);
+   if(m)i=+m[1]-1;else{m=h.match(/^#s([1-7])$/);if(m)i=+m[1]-1}
+   document.querySelectorAll('.stepbar .step-link,.menu-pasos .paso').forEach(function(a,j){
+    a.classList.toggle('on',j===i);
+    if(j===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  }
+  if(!window.__swmMenuSiempre){window.__swmMenuSiempre=1;addEventListener('hashchange',marcarMenu)}
+  marcarMenu();
   /* Modo noche + idioma dentro de acciones, en orden de la referencia */
   var night=document.getElementById('swm-theme-btn');
   if(night&&night.parentNode!==actions)actions.appendChild(night);
