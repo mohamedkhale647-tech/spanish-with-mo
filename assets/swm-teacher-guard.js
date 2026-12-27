@@ -33,26 +33,46 @@
  }
  function reveal(){var o=document.getElementById("swm-role-guard");if(o)o.remove();
   css.remove();document.documentElement.dataset.swmRole="teacher"}
+ function plazo(p,ms){return Promise.race([p,new Promise(function(_,rej){
+  setTimeout(function(){rej(new Error("plazo"))},ms)})])}
  window.SWMCheckTeacher=async function(u){
-  try{var t=await u.getIdToken();
-   var r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t}});
+  try{var t=await plazo(u.getIdToken(),6000);
+   var ctl=new AbortController();var corte=setTimeout(function(){ctl.abort()},6000);
+   var r=await fetch("/api/me",{signal:ctl.signal,
+    headers:{Authorization:"Bearer "+t}}).finally(function(){clearTimeout(corte)});
    var j=await r.json().catch(function(){return{}});
-   return r.ok&&j.role==="teacher"}catch(e){return false}};
+   window.SWMTeacherState=j.access&&j.access.state||(r.ok?j.role:"error");
+   return r.ok&&j.role==="teacher"}catch(e){
+   window.SWMTeacherState="timeout";return false}};
  async function run(){
   overlay(T[0]);
   try{
-   var appMod=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-   var authMod=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-   var cfg={"apiKey":"AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8","authDomain":"spanish-with-mo.firebaseapp.com",
+   var mods=await plazo(Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]),6000);
+   var appMod=mods[0],authMod=mods[1];
+   var cfg={"apiKey":"AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8","authDomain":location.hostname,
     "projectId":"spanish-with-mo","storageBucket":"spanish-with-mo.firebasestorage.app",
     "messagingSenderId":"85190649792","appId":"1:85190649792:web:e94c558f052ca5ef8bca25"};
    var app;try{app=appMod.initializeApp(cfg)}catch(e){app=appMod.getApp()}
    var auth=authMod.getAuth(app);
-   var u=await new Promise(function(res){var un=authMod.onAuthStateChanged(auth,function(x){un();res(x)})});
-   if(!u){overlay(T[1],["/login/","Entrar"]);location.replace("/login/");return}
+   var u=await plazo(new Promise(function(res){
+    var un=authMod.onAuthStateChanged(auth,function(x){un();res(x)})}),6000);
+   var next=encodeURIComponent(location.pathname+location.search);
+   if(!u){overlay("No hay sesión abierta. Entra con tu correo de profesor.",
+    ["/login/?next="+next,"Entrar"]);return}
    if(await window.SWMCheckTeacher(u)){reveal();return}
-   overlay(T[1],["/panel/","Mi panel"]);location.replace("/panel/");
-  }catch(e){overlay(T[1],["/login/","Entrar"])}
+   var st=window.SWMTeacherState;
+   if(st==="unverified")overlay(
+    "Tu correo no está verificado todavía: abre el enlace de Firebase o entra con Google con el mismo correo de profesor.",
+    ["/login/?next="+next,"Entrar otra vez"]);
+   else if(st==="timeout"||st==="error")overlay(
+    "La comprobación tardó demasiado o falló. Entra otra vez y volverás a esta página.",
+    ["/login/?next="+next,"Entrar otra vez"]);
+   else overlay("Este correo no es de profesor. Entra con tu correo de profesor.",
+    ["/login/?next="+next,"Entrar como profesor"]);
+  }catch(e){overlay("La comprobación tardó demasiado o falló. Entra otra vez y volverás a esta página.",
+   ["/login/?next="+encodeURIComponent(location.pathname+location.search),"Entrar otra vez"])}
  }
  if(document.body)run();else document.addEventListener("DOMContentLoaded",run);
 })();

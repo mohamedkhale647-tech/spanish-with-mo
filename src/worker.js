@@ -3907,27 +3907,34 @@ document.getElementById("levelsBtn").textContent=T[4];}}catch(e){}
 </script>
 <script type="module">
 const m=document.getElementById("m");
+const conPlazo=(p,ms)=>Promise.race([p,new Promise((_,rej)=>
+ setTimeout(()=>rej(new Error("plazo")),ms))]);
 try{
- const [{initializeApp},{getAuth,onAuthStateChanged}]=await Promise.all([
+ const [{initializeApp},{getAuth,onAuthStateChanged}]=await conPlazo(Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]);
- const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
+  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]),6000);
+ const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": location.hostname, "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
  let app;try{app=initializeApp(cfg)}catch(e){app=undefined}
  const auth=getAuth(app);
- const u=await new Promise(r=>{const off=onAuthStateChanged(auth,x=>{off();r(x)})});
+ const u=await conPlazo(new Promise(r=>{const off=onAuthStateChanged(auth,x=>{off();r(x)})}),6000);
  if(u){
-  const t=await u.getIdToken(true);
-  const r=await fetch("/api/access-cookie",{method:"POST",
-   headers:{Authorization:"Bearer "+t}});
+  const t=await conPlazo(u.getIdToken(true),6000);
+  const ctl=new AbortController();const corte=setTimeout(()=>ctl.abort(),6000);
+  const r=await fetch("/api/access-cookie",{method:"POST",signal:ctl.signal,
+   headers:{Authorization:"Bearer "+t}}).finally(()=>clearTimeout(corte));
   const j=await r.json().catch(()=>({}));
   const last=Number(sessionStorage.getItem("swm_gate_retry")||0);
-  if(r.ok&&Date.now()-last>10000){
+  const destino=j.role==="teacher"||(j.access&&j.access.state==="active_b11");
+  if(r.ok&&destino&&Date.now()-last>10000){
    sessionStorage.setItem("swm_gate_retry",String(Date.now()));location.reload();return}
-  m.textContent=j.access&&j.access.state==="unverified"
-   ?"Verifica tu correo primero: abre el enlace de Firebase o entra con Google con el mismo correo asignado."
-   :"Tu correo no tiene acceso a esta parte todavía. Mo debe activarte y asignarte tu grupo B1.1.";
- }else m.textContent="Entra con el correo que Mo asignó a tu grupo.";
-}catch(e){m.textContent="No se pudo comprobar tu cuenta. Entra otra vez con tu correo asignado."}
+  const estado=j.access&&j.access.state;
+  m.textContent=estado==="unverified"
+   ?"Tu correo no está verificado todavía: abre el enlace de Firebase o entra con Google con el mismo correo asignado."
+   :estado==="teacher"||estado==="active_b11"
+   ?"Tu cuenta sí tiene acceso, pero la cookie de sesión no se guardó. Entra otra vez y volverás a esta página."
+   :"Tu correo no es de profesor ni de alumno B1.1 activo con grupo. Mo debe activarte y asignarte tu grupo.";
+ }else m.textContent="No hay sesión abierta. Entra con el correo asignado y volverás a esta página.";
+}catch(e){m.textContent="La comprobación tardó demasiado o falló. Entra otra vez con tu correo asignado y volverás a esta página."}
 </script></body></html>`;
   return new Response(html, { status: denied ? 403 : 401, headers: {
     "content-type": "text/html; charset=utf-8",
