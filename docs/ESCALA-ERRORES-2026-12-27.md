@@ -126,3 +126,6 @@ expresiones `repeat(3,1fr)` `gap:16px`; auditiva 16:9 sin desbordar;
 cronómetro en modo libro; `padding-bottom:80px`; colores
 `#0F2744`/`#FAF8F3`/`#C99A2E`. Detalle en
 `docs/ORGANIZACION-REFERENCIA-SESIONES.md`.
+
+## Libro Digital todas las sesiones (2026-12-27)
+Checklist permanente: sin temporizador/panel/barras en vista alumno; cabecera Ver Índice · Modo noche · idioma · Libro Repaso; Meta de hoy; 1200px y 65/35 en escritorio; móvil una columna sin overflow ni recorte, 16:9, botones táctiles; padding-bottom amplio; colores #0F2744/#FAF8F3/#C99A2E. Detalle en docs/ORGANIZACION-REFERENCIA-SESIONES.md.

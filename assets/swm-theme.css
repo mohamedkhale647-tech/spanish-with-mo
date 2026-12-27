@@ -607,3 +607,49 @@ body.paso-ancho header .swm-lang{margin-inline-start:8px}
 body.paso-ancho #s1>.meta{max-width:none;width:100%;box-sizing:border-box}
 body.paso-ancho .menu-pasos .timer-clase,body.paso-ancho #timerClase{display:none!important}
 @media(max-width:560px){body.paso-ancho #swm-theme-btn{margin-inline-start:auto}}
+
+/* ===== swm-libro-digital-todas-20261227 =====
+   Libro Digital en todas las sesiones (Mohamed): alumno por defecto sin
+   panel de clase, temporizador, barras de minutos ni Iniciar la clase;
+   cabecera compacta Ver Índice · Modo noche · idioma · Libro Repaso;
+   Meta de hoy arriba; dos columnas 65/35 en escritorio, una en móvil;
+   colores #0F2744 · #FAF8F3 · #C99A2E. */
+body:has(>.stepbar),body.paso-ancho{--azul:#0F2744;--crema:#FAF8F3;--oro:#C99A2E;
+ background:#FAF8F3;overflow-x:hidden;padding-bottom:88px}
+body:has(>.stepbar) .wrap{max-width:1200px;margin-inline:auto;padding-inline:24px;box-sizing:border-box}
+body:has(>.stepbar) .reloj,body:has(>.stepbar) #btnReloj,
+body:has(>.stepbar) .libro-timer,body:has(>.stepbar) .timer-fase,
+body:has(>.stepbar) .timer-bloque-etiqueta{display:none!important}
+body:has(>.stepbar) .stepbar{display:none!important}
+body.indice-abierto:has(>.stepbar) .stepbar{display:block!important}
+body:has(>.stepbar) .topbar .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding-block:10px}
+body:has(>.stepbar) .top-actions{margin-inline-start:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+body:has(>.stepbar) .top-actions :where(button,a),body:has(>.stepbar) #swm-theme-btn,
+body:has(>.stepbar) .swm-lang-btn{min-height:44px;border-radius:999px}
+body:has(>.stepbar) .hero .meta{max-width:none;width:100%;box-sizing:border-box;
+ background:#fdf6e0;border-inline-start:4px solid #C99A2E;border-radius:12px;padding:14px 18px}
+body:has(>.stepbar) .hero .meta::before{content:"Meta de hoy: ";font-weight:800;color:#0F2744}
+body:has(>.stepbar) .paso{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);
+ gap:24px;align-items:start;max-width:1200px;margin-inline:auto;padding-inline:24px;box-sizing:border-box}
+body:has(>.stepbar) .paso>*{min-width:0}
+body:has(>.stepbar) .paso>.paso-head,body:has(>.stepbar) .paso>.orden,
+body:has(>.stepbar) .paso>.paso0{grid-column:1/-1}
+body:has(>.stepbar) .paso>.bloque{grid-column:1}
+body:has(>.stepbar) .paso>.bloque.libro-lateral{grid-column:2}
+body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3){display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+body:has(>.stepbar) :where(.video-marco,.video-fachada,.escena){aspect-ratio:16/9;max-width:100%;overflow:hidden}
+body:has(>.stepbar) :where(.controles-video,.controles){display:flex;flex-wrap:wrap;gap:10px;max-width:100%}
+body:has(>.stepbar) .swm-repaso-bar,body.paso-ancho .swm-repaso-bar{margin-bottom:0}
+@media(max-width:900px){
+ body:has(>.stepbar),body.paso-ancho{width:100%;max-width:100%;overflow-x:hidden}
+ body:has(>.stepbar) .wrap,body:has(>.stepbar) .paso{width:100%;max-width:100%;padding-inline:16px}
+ body:has(>.stepbar) .paso{grid-template-columns:minmax(0,1fr)}
+ body:has(>.stepbar) .paso>*{grid-column:1!important}
+ body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3){grid-template-columns:minmax(0,1fr)}
+ body:has(>.stepbar) :where(img,video,iframe){width:100%;max-width:100%;aspect-ratio:16/9;object-fit:cover}
+ body:has(>.stepbar) :where(button,a.btn,.tbtn){min-height:48px}
+ body:has(>.stepbar) .top-actions{width:100%;margin-inline-start:0}
+}
+html[data-swm-theme="dark"] body:has(>.stepbar),html[data-swm-theme="dark"] body.paso-ancho{background:#000}
+html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta{background:#1a1608;color:#fff}
+html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta::before{color:#fff}

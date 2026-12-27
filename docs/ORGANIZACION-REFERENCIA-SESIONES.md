@@ -72,3 +72,23 @@ de A1 a B1+ al generar o actualizar la vista «Libro · Repaso»:
    Firebase Auth, Cloudflare Workers y redirecciones intactos.
 6. Implementación viva en Sesión 6: capa única
    `swm-libro-repaso-paso4-20261227` en `assets/swm-theme.css`.
+
+## Libro Digital en todas las sesiones (Mohamed, 2026-12-27)
+
+Regla permanente y obligatoria para A1/A2/B1+ y sesiones actuales:
+vista de alumno Libro · Repaso por defecto, sin panel de clase,
+temporizador, barras de progreso de minutos ni «Iniciar la clase»;
+cabecera compacta Ver Índice · Modo noche · selector de idioma ·
+Libro · Repaso, panel de profesor separado; Meta de hoy arriba;
+`padding-bottom` amplio para que PDF/WhatsApp no tapen tarjetas ni
+texto. Escritorio: contenedor centrado `max-width:1200px`, dos columnas
+65% principal (vocabulario en fila/rejilla, audio/vídeo 16:9 con
+controles integrados sin desbordar, entrenamiento) y 35% lateral
+«Ahora habla tú» con respuesta esperada y acceso rápido al
+cierre/reto. Móvil primero: una columna, `width:100%`,
+`max-width:100%`, `overflow-x:hidden`, tarjetas e imágenes 16:9,
+botones táctiles con buena separación, sin recorte y barra inferior
+sin tapar el último bloque. Colores `#0F2744` · `#FAF8F3` · `#C99A2E`.
+Capa viva `swm-libro-digital-todas-20261227` en `assets/swm-theme.css`
+y cabecera en `assets/swm-theme.js`; Firebase Auth, Cloudflare Workers
+y redirecciones intactos.

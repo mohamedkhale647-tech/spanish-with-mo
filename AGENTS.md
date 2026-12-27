@@ -190,6 +190,18 @@ informe en vez de seguir ambas.
     `#0F2744`/`#FAF8F3`/`#C99A2E`; Firebase Auth, Workers y
     redirecciones intactos. Capa viva `swm-libro-repaso-paso4-20261227`.
 
+25. **Libro Digital en todas las sesiones (Mohamed, 2026-12-27).**
+    Regla permanente A1/A2/B1+ en
+    `docs/ORGANIZACION-REFERENCIA-SESIONES.md`: alumno Libro · Repaso
+    por defecto sin panel/temporizador/barras de minutos/Iniciar la
+    clase; cabecera compacta Ver Índice · Modo noche · idioma · Libro
+    Repaso; Meta de hoy arriba; contenedor 1200px, columnas 65/35
+    (vocabulario, 16:9 sin desbordar, entrenamiento / Ahora habla tú y
+    reto); móvil una columna `width:100%;max-width:100%;
+    overflow-x:hidden`, 16:9 y botones táctiles sin recorte;
+    `padding-bottom` amplio; colores `#0F2744`/`#FAF8F3`/`#C99A2E`;
+    Auth/Workers/redirecciones intactos.
+
 ## Verificación e informe
 
 19. Antes de decir «hecho»: comprueba en vivo la pantalla que abre Mohamed,

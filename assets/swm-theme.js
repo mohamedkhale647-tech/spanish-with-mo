@@ -238,3 +238,27 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
   document.body.classList.add('libro-repaso-vista');
   var s=document.getElementById('s1');if(s)s.scrollIntoView();}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+
+/* Libro Digital todas las sesiones: cabecera compacta y lateral Ahora habla */
+(function(){if(!/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname))return;
+ function go(){var actions=document.querySelector('.top-actions');
+  if(actions&&!document.getElementById('botonIndice')){
+   var b=document.createElement('button');b.id='botonIndice';b.type='button';
+   b.className='tbtn';b.textContent='Ver Índice';b.setAttribute('aria-expanded','false');
+   b.onclick=function(){var o=document.body.classList.toggle('indice-abierto');
+    b.setAttribute('aria-expanded',o?'true':'false')};
+   actions.insertBefore(b,actions.firstChild);
+   var libro=document.createElement('button');libro.type='button';libro.className='tbtn';
+   libro.textContent='Libro · Repaso';
+   libro.onclick=function(){var bar=document.querySelector('.swm-repaso-bar');
+    if(bar)bar.scrollIntoView({behavior:'smooth'})};
+   actions.appendChild(libro);}
+  var night=document.getElementById('swm-theme-btn');
+  if(actions&&night&&night.parentNode!==actions)actions.appendChild(night);
+  var lang=document.querySelector('.swm-lang');
+  if(actions&&lang&&lang.parentNode!==actions)actions.appendChild(lang);
+  document.querySelectorAll('.paso > .bloque').forEach(function(bl){
+   var h=(bl.querySelector('h2,h3')||{}).textContent||'';
+   if(/ahora habla|habla tú|conversaci|reto|cierre/i.test(h))bl.classList.add('libro-lateral');});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){go();setTimeout(go,700)});
+ else{go();setTimeout(go,700)}})();
