@@ -12,8 +12,8 @@ var css='#swm-app-side{position:fixed;inset-inline-start:0;top:0;width:264px;hei
 +'@media(max-width:900px){#swm-app-side{display:none}body.swm-has-side{padding-inline-start:0}}';
 function teacher(){return !!document.querySelector('[data-testid="left-sidebar"]')||/Profesor\s*·|Panel del Profesor/.test(document.body.innerText.slice(0,3000))}
 function items(){var h=location.hash;
- if(teacher())return [['/','Inicio','home'],['/app/profesor/','Panel del profesor','chart'],['/app/alumnos/','Gestión de Alumnos','users'],['/app/rendimiento/','Rendimiento y Notas','trend'],['/app/tareas/','Tareas y Entregas','clip'],['/app/calendario/','Calendario y Clases','cal'],['/app/#/sessions','Sesiones','cal'],['/es/videos/','Contenido Multimedia','video'],['/app/acceso/','Acceso y Zoom','key'],['/app/herramientas/','Configuración','tool'],['/comunidad/','Comunidad','users']];
- return [['/','Inicio','home'],['/app/#/sessions','Sesiones','cal'],['/perfil/','Mi perfil','users'],['/mis-tareas/','Mis tareas','clip'],['/calendario/','Calendario','cal'],['/asistencia/','Asistencia','trend'],['/comunidad/','Comunidad','users'],['/es/expresiones/','Expresiones','clip'],['/es/videos/','Vídeos','video']]}
+ if(teacher())return [['/','Inicio','home'],['/app/profesor/','Panel del profesor','chart'],['/app/alumnos/','Gestión de Alumnos','users'],['/app/rendimiento/','Rendimiento y Notas','trend'],['/app/tareas/','Tareas y Entregas','clip'],['/app/calendario/','Calendario y Clases','cal'],['/sesiones/','Sesiones','cal'],['/es/videos/','Contenido Multimedia','video'],['/app/acceso/','Acceso y Zoom','key'],['/app/herramientas/','Configuración','tool'],['/comunidad/','Comunidad','users']];
+ return [['/','Inicio','home'],['/sesiones/','Sesiones','cal'],['/perfil/','Mi perfil','users'],['/mis-tareas/','Mis tareas','clip'],['/calendario/','Calendario','cal'],['/asistencia/','Asistencia','trend'],['/comunidad/','Comunidad','users'],['/es/expresiones/','Expresiones','clip'],['/es/videos/','Vídeos','video']]}
 function mount(){
  var h=location.hash||'';
  var show=/^#\/(sessions|dashboard|progress|tasks)/.test(h);

@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-alumnos"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-uipro"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-uipro"><script src="/assets/swm-theme.js?v=20261226-alumnos"></script><meta name="robots" content="noindex,nofollow">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261226-alumnos"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-uipro"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-rutas"><script src="/assets/swm-theme.js?v=20261226-alumnos"></script><meta name="robots" content="noindex,nofollow">
 <style>
 .swm-group-ctrl{background:#FAF8F3;color:#0F2744;padding:20px;overflow-x:clip}
 .swm-group-ctrl .crumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
@@ -32,7 +32,7 @@
 .modal-box input,.modal-box select{width:100%}
 .toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#0B3D6E;color:#fff;border-radius:10px;padding:12px 18px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
 .toast.show{opacity:1}
-:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+:focus-visible{outline:3px solid #0B3D6E;outline-offset:2px}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.swm-group-ctrl{padding:12px}}
 </style></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
@@ -413,8 +413,8 @@ setTimeout(()=>{if(!loaded)status("La carga tarda más de lo normal. "
 onAuthStateChanged(auth,u=>{
  user=u;
  if(!u){loaded=true;$("msg").style.display="block";
-  $("msg").innerHTML='Entra primero con tu cuenta de profesor para ver los datos. <a class="btn navy" href="/app/#/login">Entrar</a>';
+  $("msg").innerHTML='Entra primero con tu cuenta de profesor para ver los datos. <a class="btn navy" href="/login/">Entrar</a>';
   status("Sin sesión: entra con tu cuenta de profesor para cargar D1.");render();return}
  load()});
 render();
-</script><script type="module" src="../teacher-shell.js?v=20261226-alumnos"></script></body></html>
+</script><script type="module" src="../teacher-shell.js?v=20261227-rutas"></script></body></html>
