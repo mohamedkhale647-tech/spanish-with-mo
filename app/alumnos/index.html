@@ -1,286 +1,202 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de alumnos</title><meta name="description" content="Spanish with Mo · Gestión de alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-alumnos-orden"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-auditoria-total"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-rol-profesor"><script src="/assets/swm-theme.js?v=20261227-auditoria-total"></script><meta name="robots" content="noindex,nofollow">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spanish with Mo · Gestión de alumnos</title>
+<meta name="description" content="Spanish with Mo · Gestión de alumnos — Command Center BI/UX: solicitudes, alumnos, niveles, sesiones Zoom y tareas.">
+<link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261227-alumnos-cc">
+<script src="/assets/swm-theme.js?v=20261227-alumnos-cc"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261227-alumnos-cc"></script>
 <style>
-.swm-group-ctrl{background:#FAF8F3;color:#0F2744;padding:20px;overflow-x:clip}
-.swm-group-ctrl .crumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
-.swm-group-ctrl h1{margin:6px 0 2px;font-size:30px}
-.swm-group-ctrl .sub{color:#475569;margin:0 0 14px}
-#panelStatus{display:block;background:#0B3D6E;color:#fff;border-radius:10px;padding:12px 16px;font-weight:700;margin:0 0 14px;min-height:44px}
-.selbar{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:14px}
-.selrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
-.chip{border:1px solid #0B3D6E;background:#fff;color:#0B3D6E;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600}
-.chip.on{background:#0B3D6E;color:#fff}
-.swm-group-ctrl .btn{min-height:44px;border-radius:10px;padding:8px 14px;cursor:pointer}
-.swm-group-ctrl select,.swm-group-ctrl input,.swm-group-ctrl textarea{min-height:44px;border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;max-width:100%}
-.swm-group-ctrl textarea{width:100%;min-height:90px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
-.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px}
-.kpi .t{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
-.kpi .v{font-size:26px;font-weight:800;margin:6px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.stu{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px}
-.stu-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.stu-ava{width:44px;height:44px;border-radius:50%;background:#0B3D6E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
-.em{color:#64748b;font-size:13px;word-break:break-all}
-.badge{margin-inline-start:auto;font-size:12px;font-weight:700;border:1px solid #0B3D6E;color:#0B3D6E;border-radius:999px;padding:4px 10px;white-space:nowrap}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.msg{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:14px}
-.sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
-.modal{display:none;position:fixed;inset:0;background:rgba(8,47,85,.55);z-index:60;align-items:center;justify-content:center;padding:16px}
+:root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--card:#FFFFFF;--line:#E2E8F0;--ink:#243447;--mut:#64748b}
+*{box-sizing:border-box}html,body{overflow-x:hidden;margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.shell{display:flex;min-height:100dvh}
+/* Sidebar fijo: scroll interno, footer siempre visible */
+.side{width:264px;flex:0 0 264px;background:var(--navy);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;z-index:40}
+.side-scroll{flex:1;overflow-y:auto;padding:20px 14px;min-height:0}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 6px 18px}
+.brand img{width:42px;height:42px;object-fit:contain;border-radius:10px;background:#fff}
+.brand b{display:block;font-size:15px}.brand span{font-size:11px;color:#cbd5e1}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a,.nav button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:#dce6f2;text-decoration:none;font-size:14px;font-weight:600;background:none;border:0;text-align:start;width:100%;min-height:44px}
+.nav a:hover,.nav button:hover{background:rgba(255,255,255,.10);color:#fff}
+.nav a.on,.nav button.on{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 4px 0 0 var(--gold)}
+.nav svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav .bdg{margin-inline-start:auto;background:var(--gold);color:var(--navy);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800}
+.side-foot{flex:none;padding:14px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;gap:10px}
+.logout-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;border-radius:12px;border:1px solid #fff;background:#fff;color:var(--navy);font-weight:800}
+.logout-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.foot-t{font-size:11px;color:#cbd5e1;text-align:center}
+/* Main */
+.main{flex:1;min-width:0;overflow-x:hidden}
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 24px;flex-wrap:wrap}
+.search{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--cream)}
+.search input{flex:1;border:0;background:none;min-height:44px;min-width:0;color:inherit}
+.search button{border:0;background:none;font-size:18px;color:var(--mut);min-width:44px;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;text-decoration:none;font-size:14px}
+.btn:hover{border-color:var(--gold)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.sm{min-height:44px;padding:7px 12px;font-size:13px}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.user{display:flex;align-items:center;gap:10px}.ava{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.user small{display:block;color:var(--mut)}
+#burger{display:none}
+.statusbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 24px 0;background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;font-weight:600;font-size:14px}
+.statusbar .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+.statusbar.ok .dot{background:#4ade80}
+.statusbar span{flex:1;min-width:200px}
+.statusbar button{background:#fff;color:var(--navy);border:0;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:800}
+.content{max-width:1280px;margin:0 auto;padding:20px 24px 48px}
+.crumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{margin:4px 0 4px;font-size:30px;color:var(--navy)}
+.sub{color:var(--mut);margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700}
+.tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.tab .bdg{background:var(--gold);color:var(--navy);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi .t{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.kpi .v{font-size:28px;font-weight:800;color:var(--navy);margin:4px 0}
+.kpi .s{font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 6px;font-size:20px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.stu{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stu.dirty{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,154,46,.35)}
+.stu-h{display:flex;gap:10px;align-items:center;margin-bottom:10px;min-width:0}
+.stu-h b{overflow-wrap:anywhere}
+.em{color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.badge{margin-inline-start:auto;font-size:11px;font-weight:800;border:1px solid var(--gold);color:var(--navy);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.row label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut);flex:1;min-width:130px}
+select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%;background:#fff;color:var(--ink)}
+textarea{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-height:44px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:8px 14px;font-weight:700}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.niveles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.nivel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:start;color:var(--ink);min-height:44px}
+.nivel:hover{border-color:var(--gold)}
+.nivel svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nivel b{display:block;font-size:18px;color:var(--navy);margin:6px 0 2px}
+.nivel .n{font-size:26px;font-weight:800;color:var(--navy)}
+.nivel span{font-size:12px;color:var(--mut)}
+.nivel.activo{border-color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.item .grow{flex:1;min-width:200px}
+.empty{background:#fff;border:1px dashed var(--gold);border-radius:12px;padding:22px;text-align:center;color:var(--mut)}
+.empty b{display:block;color:var(--navy);font-size:17px;margin-bottom:6px}
+.modal{position:fixed;inset:0;background:rgba(15,39,68,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;z-index:80;overflow-y:auto}
 .modal.open{display:flex}
-.modal-box{background:#fff;color:#0F2744;border-radius:16px;padding:20px;max-width:860px;width:100%;max-height:90vh;overflow:auto}
-.modal-box label{display:block;margin:10px 0 4px;font-weight:700}
-.modal-box input,.modal-box select{width:100%}
-.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#0B3D6E;color:#fff;border-radius:10px;padding:12px 18px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
+.modal-box{background:#fff;border-radius:12px;border:1px solid var(--line);max-width:680px;width:100%;padding:22px}
+.modal-box h2{margin:0 0 12px;color:var(--navy)}
+.modal-box label{display:block;font-size:12px;font-weight:800;color:var(--mut);margin:12px 0 4px}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:var(--navy);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:90}
 .toast.show{opacity:1}
-:focus-visible{outline:3px solid #0B3D6E;outline-offset:2px}
-.prev-kpis{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.prev-kpis span{border:1px solid #0B3D6E;border-radius:999px;padding:6px 12px;font-weight:700}
-.prev-stu{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:10px 0;background:inherit}
-.prev-stu h3{margin:0 0 6px}.prev-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-html[data-theme="dark"] .prev-stu,html.dark .prev-stu{border-color:#334155}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.swm-group-ctrl{padding:12px}.prev-cols{grid-template-columns:1fr}}
-
-/* alumnos-orden-20261227: ui-ux-pro-max — un CTA, jerarquía, aire, 44px */
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E3E7EC;padding:12px 24px!important}
-.top .search{flex:1 1 260px;min-width:200px;display:flex;align-items:center;gap:8px;border:1px solid #E3E7EC;border-radius:999px;padding:0 16px;background:#F8F7F3}
-.top .search input{flex:1;border:0!important;background:transparent!important;min-height:44px;outline:none;font-size:15px;color:#243447}
-.top .btn,.top .logout-top{min-height:44px;border-radius:999px;white-space:nowrap;text-decoration:none}
-.top .user{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
-.top .ava{width:42px;height:42px;border-radius:50%;background:#0B3D6E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
-.icon-btn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid #E3E7EC;background:#fff;color:#0B3D6E;cursor:pointer}
-.swm-group-ctrl{max-width:1280px;margin:0 auto}
-.swm-group-ctrl .head{margin:4px 0 18px}
-.swm-group-ctrl h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.01em}
-.selbar{display:flex;flex-direction:column;gap:18px}
-.selrow{align-items:center;gap:10px;margin:0}
-.selrow>b{flex:0 0 100%;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7C93AC}
-.selbar .chip,.selbar .btn{min-height:44px;border-radius:999px;text-decoration:none}
-.selbar label{display:inline-flex;align-items:center;gap:8px;margin:0}
-#prevSessionBtn{background:#0B3D6E!important;color:#fff!important;border:1px solid #0B3D6E!important}
-#startClassBtn{background:#fff!important;color:#0B3D6E!important;border:1.5px solid #0B3D6E!important}
-.msg{text-align:start}
-.msg>b,.msg>h2{display:block;font-size:19px;color:#082F55;margin-bottom:6px}
-#panelStatus{border-radius:14px}
-html[data-swm-theme="dark"] .top{background:#000!important;border-color:#2b2b2b}
-html[data-swm-theme="dark"] .top .search{background:#111;border-color:#2b2b2b}
-html[data-swm-theme="dark"] .top .search input{color:#fff}
-html[data-swm-theme="dark"] .msg>b{color:#fff}
-@media(max-width:640px){.top{padding:10px 14px!important}.top .search{order:2;flex:1 1 100%}.top .user{margin-inline-start:0}.top .btn{flex:1 1 auto}.selrow>b{flex-basis:100%}.selbar .chip,.selbar .btn{flex:1 1 auto}}
-
-/* Paso 4 BI/UX 20261227: paleta #0F2744 #FAF8F3 #C99A2E, guards, topbar sobria */
-:root{--swm-navy:#0F2744;--swm-cream:#FAF8F3;--swm-gold:#C99A2E}
-html,body{overflow-x:clip;max-width:100%}
-.shell .side{overflow-y:auto!important;overflow-x:hidden;max-height:100dvh;scrollbar-width:thin}
-.shell .side .foot{position:sticky;bottom:0;background:var(--swm-navy);z-index:2}
-.top{gap:8px}
-.top .search{flex:1 1 280px}
-details.mas-acciones{position:relative}
-details.mas-acciones>summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border:1px solid #E3E7EC;border-radius:999px;background:#fff;color:var(--swm-navy);font-weight:700;white-space:nowrap}
-details.mas-acciones>summary::-webkit-details-marker{display:none}
-details.mas-acciones .mas-menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:40;display:flex;flex-direction:column;gap:6px;min-width:230px;background:#fff;border:1px solid #E3E7EC;border-radius:14px;padding:10px;box-shadow:0 14px 34px rgba(15,39,68,.16)}
-details.mas-acciones .mas-menu .btn,details.mas-acciones .mas-menu .logout-top{width:100%;text-align:start;justify-content:flex-start}
-.selrow details.mas-acciones .mas-menu{inset-inline-start:0;inset-inline-end:auto}
-#panelStatus{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff!important;color:var(--swm-navy)!important;border:1px solid #E3E7EC;border-inline-start:4px solid var(--swm-gold);padding:8px 14px!important;min-height:44px;font-size:14px}
-#panelStatusText{flex:1 1 260px;font-weight:600}
-#reconnectBtn{min-height:44px;border-radius:999px;border:1.5px solid var(--swm-navy);background:var(--swm-cream);color:var(--swm-navy);font-weight:800;padding:8px 16px;cursor:pointer;white-space:nowrap}
-[aria-disabled="true"]{opacity:.48;cursor:not-allowed!important;filter:grayscale(.25)}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))!important}
-.kpi{min-height:118px;display:flex;flex-direction:column;justify-content:center}
-.kpi.kpi-zero{opacity:.62;min-height:88px}
-.kpi.kpi-zero .v{font-size:20px}
-.grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))!important}
-.empty-state{text-align:start;background:var(--swm-cream);border:1px dashed #C9B98A;border-radius:14px;padding:18px}
-.empty-state b{display:block;color:var(--swm-navy);font-size:17px;margin-bottom:6px}
-.empty-state .row{margin-top:12px}
-.nivel{overflow-wrap:anywhere}
-html[data-swm-theme="dark"] #panelStatus{background:#111!important;color:#fff!important;border-color:#2b2b2b}
-html[data-swm-theme="dark"] details.mas-acciones>summary,html[data-swm-theme="dark"] details.mas-acciones .mas-menu{background:#111;color:#fff;border-color:#2b2b2b}
-html[data-swm-theme="dark"] .empty-state{background:#111;border-color:#554a24}
-html[data-swm-theme="dark"] .empty-state b{color:#fff}
-@media(max-width:640px){.top .search{order:2;flex:1 1 100%}details.mas-acciones .mas-menu{min-width:min(230px,86vw)}#panelStatus{font-size:13.5px}.kpis{grid-template-columns:1fr 1fr!important}.kpi{min-height:96px;padding:12px!important}}
-
-/* alumnos-referencia-mohamed-20261227: diseño enviado por Mohamed, funciones reales D1 */
-:root{--ref-navy:#0F2744;--ref-navy2:#1A3E6C;--ref-gold:#C99A2E;--ref-cream:#FAF8F3;--ref-border:#E2E8F0;--ref-muted:#64748B}
-html body .shell{background:var(--ref-cream)}
-html body .shell .side{width:260px!important;flex:0 0 260px!important;background:var(--ref-navy)!important}
-html body .shell .side .brand img{width:38px;height:38px;object-fit:contain;background:#fff;border:2px solid var(--ref-gold);border-radius:50%;padding:2px;flex:none}
-html body .shell .side .nav a{border-radius:8px!important;padding:11px 14px!important}
-html body .shell .side .nav a.on,html body .shell .side .nav a.active{background:rgba(255,255,255,.12)!important;border-inline-start:4px solid var(--ref-gold)}
-.top{min-height:70px;background:#fff!important;border-bottom:1px solid var(--ref-border);padding:10px 32px!important}
-.top .search{flex:0 1 320px;border-radius:8px;background:#F8FAFC;border-color:var(--ref-border);padding:0 8px 0 14px}
-.top .search input{font-size:14px}
-#clearSearch{min-width:44px;min-height:44px;border:0;background:transparent;color:var(--ref-muted);cursor:pointer;font-size:18px}
-.top .btn,.top .logout-top,details.mas-acciones>summary{border-radius:8px!important}
-#manualStudentTop{background:var(--ref-navy);color:#fff;border:1px solid var(--ref-navy);font-weight:700}
-#manualStudentTop:hover{background:var(--ref-navy2)}
-#todayBtn{background:#F1F5F9;color:var(--ref-navy);border:1px solid var(--ref-border);text-decoration:none}
-#bellBtn{border-radius:50%!important;background:#fff;border:1px solid var(--ref-border);color:var(--ref-navy)}
-.top .user{border-inline-start:1px solid var(--ref-border);padding-inline-start:16px}
-.top .ava{background:var(--ref-navy)!important}
-.swm-group-ctrl{max-width:1240px!important;width:100%;margin:0 auto;padding:32px!important;display:flex;flex-direction:column;gap:24px;background:var(--ref-cream)}
-.swm-group-ctrl>*{margin-bottom:0!important}
-.swm-group-ctrl .crumb{font-size:11px;font-weight:600;letter-spacing:.8px;color:var(--ref-muted)}
-.swm-group-ctrl .head{margin:0!important}
-.swm-group-ctrl h1{font-size:26px!important;font-weight:700;color:var(--ref-navy);letter-spacing:-.5px;margin:0}
-.swm-group-ctrl .sub{font-size:14px;color:var(--ref-muted);margin-top:4px}
-#panelStatus{background:#FFFBEB!important;border:1px solid #FDE68A!important;border-inline-start:4px solid var(--ref-gold)!important;border-radius:10px;padding:10px 16px!important;color:#92400E!important}
-#reconnectBtn{background:#fff;border-color:#FDE68A;color:#92400E;border-radius:8px}
-.selbar,.msg,.card{background:#fff;border:1px solid var(--ref-border)!important;border-radius:12px!important;padding:24px!important;box-shadow:0 1px 3px rgba(15,39,68,.03)}
-.selbar{gap:20px}
-.selrow>b{font-size:11px!important;letter-spacing:.8px;color:var(--ref-muted)}
-.chip{border-color:var(--ref-border);color:#1E293B;border-radius:20px;padding:9px 16px;font-size:13px}
-.chip:hover{border-color:var(--ref-gold);background:var(--ref-cream)}
-.chip.on{background:var(--ref-navy);border-color:var(--ref-navy);color:#fff}
-.swm-group-ctrl select{border-radius:8px;border-color:var(--ref-border);min-height:44px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))!important;gap:16px;margin:0}
-.kpi{background:#fff;border:1px solid var(--ref-border);border-radius:12px;padding:20px;min-height:118px}
-.kpi .t{font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ref-muted)}
-.kpi .v{font-size:28px;color:var(--ref-navy);line-height:1}
-.tabs-nav{display:flex;gap:24px;border-bottom:1px solid var(--ref-border);overflow-x:auto;scrollbar-width:thin}
-.tab-btn{background:none;border:0;padding:12px 4px;min-height:44px;font-size:14px;font-weight:600;color:var(--ref-muted);cursor:pointer;position:relative;white-space:nowrap}
-.tab-btn.active{color:var(--ref-navy)}
-.tab-btn.active::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--ref-navy)}
-.empty-state{text-align:center;background:#fff;border:1px solid var(--ref-border);border-radius:12px;padding:48px 32px}
-.empty-state b{font-size:18px;color:var(--ref-navy)}
-.empty-state .row{justify-content:center}
-html[data-swm-theme="dark"] .top,html[data-swm-theme="dark"] .selbar,html[data-swm-theme="dark"] .msg,html[data-swm-theme="dark"] .card,html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .empty-state{background:#000!important;color:#fff!important;border-color:#2b2b2b!important}
-html[data-swm-theme="dark"] .swm-group-ctrl{background:#000;color:#fff}
-html[data-swm-theme="dark"] .swm-group-ctrl h1,html[data-swm-theme="dark"] .kpi .v,html[data-swm-theme="dark"] .empty-state b,html[data-swm-theme="dark"] .tab-btn.active{color:#fff}
-html[data-swm-theme="dark"] #panelStatus{background:#111!important;color:#fff!important;border-color:#554a24!important}
-html[data-swm-theme="dark"] #reconnectBtn,html[data-swm-theme="dark"] #todayBtn,html[data-swm-theme="dark"] #bellBtn{background:#111;color:#fff;border-color:#2b2b2b}
-html[data-swm-theme="dark"] .chip{background:#111;color:#fff;border-color:#2b2b2b}
-html[data-swm-theme="dark"] .chip.on{background:var(--ref-navy);color:#fff}
-@media(max-width:1024px){html body .shell .side{width:min(260px,86vw)!important;flex-basis:min(260px,86vw)!important}.top{padding:10px 16px!important}.swm-group-ctrl{padding:20px!important}}
-@media(max-width:640px){.top{align-items:stretch}.top .search{order:5;flex:1 1 100%}.top .btn,.top details.mas-acciones{flex:1 1 auto}.top .user{border:0;padding:0}.swm-group-ctrl{padding:16px!important;gap:16px}.selbar,.msg,.card{padding:16px!important}.kpis{grid-template-columns:1fr!important}.grid{grid-template-columns:1fr!important}.tabs-nav{gap:16px}.empty-state{padding:32px 16px}}
-</style><script src="/assets/swm-teacher-guard.js?v=20261227-acceso-b11"></script></head><body>
-<div class="shell" id="shell"><aside class="side"><div class="side-top">
-<div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Mohamed</div></div></div>
-<nav class="nav" id="nav"></nav></div>
-<div class="foot"><button class="logout-btn" type="button">Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo</span></div></aside>
-<div class="main"><header class="top">
-<button class="icon-btn" id="burger" type="button" aria-label="Menú">☰</button>
-<div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar alumno..." aria-label="Buscar alumno"><button id="clearSearch" type="button" aria-label="Limpiar búsqueda">×</button></div>
-<button class="btn" id="manualStudentTop" type="button">+ Registrar alumno</button>
-<a class="btn" href="/app/calendario/" id="todayBtn">Sesión de hoy</a>
-<button class="btn" id="bellBtn" type="button" aria-label="Avisos">Avisos</button>
-<details class="mas-acciones" id="topMas"><summary aria-haspopup="menu">Más acciones</summary><div class="mas-menu" role="menu">
-<button class="btn navy" id="zoomBtn" type="button">Ir a Zoom (En vivo)</button>
-<a class="btn" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
-<button class="logout-top" type="button">Salir</button>
-</div></details><div class="user"><div class="ava">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+html[data-swm-theme="dark"] body{background:#000;color:#fff}
+html[data-swm-theme="dark"] .main{background:#000}
+html[data-swm-theme="dark"] .top,html[data-swm-theme="dark"] .card,html[data-swm-theme="dark"] .stu,html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .item,html[data-swm-theme="dark"] .nivel,html[data-swm-theme="dark"] .empty,html[data-swm-theme="dark"] .modal-box{background:#111;color:#fff;border-color:#2b2b2b}
+html[data-swm-theme="dark"] h1,html[data-swm-theme="dark"] .card h2,html[data-swm-theme="dark"] .kpi .v,html[data-swm-theme="dark"] .nivel b,html[data-swm-theme="dark"] .nivel .n,html[data-swm-theme="dark"] .empty b{color:#fff}
+html[data-swm-theme="dark"] .btn,html[data-swm-theme="dark"] .tab,html[data-swm-theme="dark"] .chip{background:#111;color:#fff;border-color:#2b2b2b}
+html[data-swm-theme="dark"] .tab.on,html[data-swm-theme="dark"] .chip.on,html[data-swm-theme="dark"] .btn.navy{background:var(--navy);color:#fff}
+html[data-swm-theme="dark"] select,html[data-swm-theme="dark"] input,html[data-swm-theme="dark"] textarea{background:#000;color:#fff;border-color:#2b2b2b}
+html[data-swm-theme="dark"] .search{background:#111;border-color:#2b2b2b}
+@media(max-width:900px){
+ .side{position:fixed;inset-inline-start:0;top:0;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.4)}
+ [dir=rtl] .side{transform:translateX(105%)}
+ .shell.open .side{transform:none}
+ #burger{display:inline-flex}
+ .content{padding:18px 16px 40px}.top{padding:12px 16px}.statusbar{margin:14px 16px 0}
+ .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="shell" id="shell">
+<aside class="side" aria-label="Menú del profesor">
+ <div class="side-scroll">
+  <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div><b>Spanish with Mo</b><span>Command Center · Mohamed</span></div></div>
+  <nav class="nav" id="sideNav" aria-label="Secciones"></nav>
+ </div>
+ <div class="side-foot">
+  <button class="logout-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Salir · Cerrar sesión</button>
+  <span class="foot-t">Spanish with Mo</span>
+ </div>
+</aside>
+<div class="main">
+<header class="top">
+ <button class="btn sm" id="burger" type="button" aria-label="Abrir menú">☰</button>
+ <div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar alumno, grupo, nivel…" aria-label="Buscar alumno"><button id="clearSearch" type="button" aria-label="Limpiar búsqueda">×</button></div>
+ <button class="btn gold" id="manualStudentTop" type="button">+ Registrar alumno</button>
+ <a class="btn" href="/app/calendario/">Sesión de hoy</a>
+ <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1 · En línea</small></div></div>
 </header>
-<main class="content"><section class="swm-group-ctrl">
-<div class="crumb">Panel del profesor › Gestión de alumnos › <span id="crumbGroup">B1.1</span></div>
-<div class="head"><div><h1 id="title">Control de Estudiantes por Grupo</h1><p class="sub" id="subtitle">Cargando…</p></div></div>
-<div id="panelStatus" role="status"><span id="panelStatusText">Comprobando conexión con D1…</span><button id="reconnectBtn" type="button">Reconectar / Verificar sesión</button></div>
-<section class="selbar" aria-label="Seleccionar grupo y filtros">
-<div class="selrow"><b>Seleccionar Grupo:</b><span id="swm-group-tabs" style="display:contents"></span>
-<button class="chip" id="newGroup" type="button">+ Nuevo Grupo</button>
-<button class="chip" id="manualStudent" type="button">+ Registrar alumno</button>
-<button class="chip" id="waTemplatesBtn" type="button">Plantillas WhatsApp</button>
-<button class="chip" id="sendNotifBtn" type="button">🔔 Enviar notificación</button>
-<span style="flex:1"></span>
-<label>Nivel: <select id="swm-filter-level"><option value="">Todos</option></select></label>
-<label>Estado: <select id="swm-filter-status"><option value="">Todos</option><option value="active">Activo</option><option value="pending">Pendiente</option><option value="suspended">Suspendido</option><option value="finished">Terminado</option></select></label>
-</div>
-<div class="selrow"><b>Acciones para <span id="swm-active-group-name">el grupo</span>:</b>
-<button class="btn sm navy" id="prevSessionBtn" type="button" style="background:#C99A2E;color:#0F2744;border:none;font-weight:800">↩ Sesión anterior</button>
-<button class="btn sm navy" id="startClassBtn" type="button" style="background:#0B3D6E;color:#fff;border:none">▶ Iniciar clase y avisar</button>
-<details class="mas-acciones" id="groupMas"><summary aria-haspopup="menu">Más acciones</summary><div class="mas-menu" role="menu">
-<button class="btn sm" id="attAll" type="button">Pasar asistencia rápida</button>
-<button class="btn sm" id="taskGroup" type="button">Enviar tarea grupal</button>
-<button class="btn sm" id="waGroup" type="button">Enviar aviso WhatsApp</button>
-<a class="btn sm" id="exportBi" href="/app/profesor/?v=20261226-botones">Exportar BI</a>
-</div></details></div>
-</section>
-<div class="msg" id="msg">Cargando datos reales…</div>
-<section id="pendingBox"></section>
-<section class="msg" id="placementBox"><b>Tests de nivel</b><p>Cargando tests de nivel…</p></section>
-<section class="msg" id="quickMistake"><b>Registrar error en clase · rápido</b>
-<div class="row"><label>Alumno <select id="qmStudent" aria-label="Alumno del error"></select></label>
-<label>Categoría <select id="qmCat"><option>gramática</option><option>vocabulario</option><option>pronunciación</option><option>comprensión</option><option>fluidez</option><option>escritura</option><option>ortografía</option><option>otro</option></select></label>
-<label>Sesión <select id="qmSession"><option value="">—</option>${""}</select></label></div>
-<div class="row"><input id="qmNote" placeholder="Nota del error (ej.: dice yo es en vez de yo soy)" style="flex:1;min-width:220px">
-<button class="btn navy" id="qmSave" type="button" style="background:#0B3D6E;color:#fff">Guardar error en D1</button></div>
-<p class="em">Se guarda en el perfil del alumno y alimenta su comentarios. Tú lo revisas antes de enviar nada.</p></section>
-<section class="msg" id="prevSession" hidden><b id="prevSessionTitle">Sesión anterior</b>
-<p class="em">Repaso rápido antes de empezar: tareas, grabaciones, errores abiertos y último comentarios de cada alumno. Solo lo ves tú.</p>
-<div id="prevSessionBody"><p class="em">Elige un grupo y pulsa «Sesión anterior».</p></div></section>
-<section class="msg" id="classStart"><b>Inicio de clase · errores de la clase anterior</b>
-<p class="em">Empieza la sesión con esta lista: cada alumno corrige hablando. Marca «resuelto» cuando ya lo diga bien. Solo lo ves tú.</p>
-<div id="classStartBody"><p class="em">Cargando errores abiertos…</p></div></section>
-<section class="kpis" id="kpis" aria-label="Métricas"></section>
-<nav class="tabs-nav" aria-label="Secciones de gestión"><button class="tab-btn active" type="button" data-tab-target="swm-students-grid">Lista de estudiantes</button><button class="tab-btn" type="button" data-tab-target="placementBox">Tests de nivel</button><button class="tab-btn" type="button" data-tab-target="quickMistake">Registro de errores rápidos</button></nav>
-<section class="card"><div class="sec">Escuela por nivel</div><h2>Resumen por nivel</h2>
-<div class="niveles" id="niveles"></div><p class="fuente" id="nivelesFuente"></p></section>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-<section class="card"><div class="sec">Atención</div><h2>Estudiantes que necesitan atención</h2><div id="atencion"></div></section>
-<section class="card"><div class="sec">Próximas sesiones · Zoom</div><h2>Sesiones programadas</h2><div id="proxSesiones"></div></section>
-<section class="card"><div class="sec">Tareas recientes</div><h2>Tareas y entregas</h2><div id="tareasRecientes"></div></section>
-</div>
-<p class="sec">Tarjetas flexibles por estudiante · datos reales</p>
-<section class="grid" id="swm-students-grid"></section>
-<p class="foot-note" id="footNote"></p>
-</section></main></div></div>
+<div class="statusbar" id="panelStatus" role="status"><span class="dot" aria-hidden="true"></span><span id="panelStatusText">Comprobando conexión con D1…</span><button id="reconnectBtn" type="button">Reconectar / Verificar sesión</button></div>
+<main class="content">
+ <div class="crumb">Panel del profesor › Gestión de alumnos</div>
+ <h1>Gestión de alumnos</h1>
+ <p class="sub" id="subtitle">Cargando datos reales de D1…</p>
+ <nav class="tabs" id="tabs" role="tablist" aria-label="Vistas de gestión"></nav>
+ <section id="view" role="tabpanel" aria-live="polite"></section>
+ <p class="em" id="footNote"></p>
+</main>
+</div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row"><button class="btn" id="modalClose" type="button">Cerrar</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
-// Gestión de alumnos — D1 (spanish-dp) fuente de verdad vía Worker API;
-// Firebase solo login + respaldo de lectura (teléfonos/actividad antiguos).
-// TODO migración Firebase→D1: alumnos viejos de students/allowed_students,
-// ent_Attendance y teléfonos WhatsApp aún no están migrados a D1.
+/* Command Center alumnos: 1 vista activa (render condicional), D1 fuente de
+   verdad vía Worker API; Firebase solo login + respaldo lectura teléfonos. */
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,getDocs,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={"apiKey":"AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8","authDomain":"spanish-with-mo.firebaseapp.com","projectId":"spanish-with-mo","storageBucket":"spanish-with-mo.firebasestorage.app","messagingSenderId":"85190649792","appId":"1:85190649792:web:e94c558f052ca5ef8bca25"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LEVELS=["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
-let user=null,groups=[],students=[],sessions=[],tasks=[],attendance=[],evaluations=[],submissions=[],notifs=[],unread=0,d1ok=false,selGroup="",loaded=false;
-const WA_DEFAULTS={
- bienvenida:{label:"Bienvenida al grupo",text:"¡Hola {nombre}! Bienvenido/a a Spanish with Mo. Tu grupo es {grupo} · nivel {nivel}. Nos vemos en clase por Zoom. Habla desde la primera sesión."},
- aceptado:{label:"Alumno aceptado",text:"¡Hola {nombre}! Tu acceso a Spanish with Mo ya está activo. Grupo: {grupo} · nivel {nivel}. Entra con tu cuenta en el sitio y revisa tus sesiones. ¡Nos vemos en clase!"},
- recordatorio:{label:"Recordatorio de clase",text:"Hola {nombre}, te recuerdo tu clase de Spanish with Mo ({grupo} · {nivel}) el {fecha}. Zoom: {zoom} · Sesión: {sesion}"},
- contenido:{label:"Contenido de la clase",text:"Hola {nombre}, aquí tienes el contenido de tu clase ({grupo} · {nivel}): {sesion} · Zoom: {zoom} · Fecha: {fecha}. Repásalo y trae tus preguntas."},
- tarea:{label:"Tarea / entrega",text:"Hola {nombre}, tu tarea de {nivel}: {tarea}. Entrega: {entrega}. Súbela en Mis tareas del sitio. Si tienes dudas, escríbeme por aquí."},
- evaluacion:{label:"Evaluación / resultado",text:"Hola {nombre}, tu resultado: {resultado}. Nivel actual: {nivel} · grupo {grupo}. Seguimos trabajando paso a paso; en la próxima clase lo repasamos hablando."},
- cuota:{label:"Cuota pendiente",text:"Hola {nombre}, te recuerdo tu cuota de Spanish with Mo: {cuota}. Plan: mitad ahora y mitad al final del curso. Cuando puedas, confírmame por aquí. ¡Gracias!"}};
-let waTemplates=JSON.parse(JSON.stringify(WA_DEFAULTS)),waBusiness="";
-const status=t=>{const el=$("panelStatusText")||$("panelStatus");if(el)el.textContent=t};
-/* Paso 4: estado central del panel — única fuente para guards de botones */
-const PanelState={authOk:false,d1Online:false,selectedGroup:"",selectedStudent:null,
- set(patch){Object.assign(this,patch);applyGuards()},
+const IC={
+ solicitudes:'<path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/>',
+ alumnos:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.5c1.7.7 2.8 2.2 3.2 4.5"/>',
+ niveles:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ sesiones:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M10 14l4 2.5-4 2.5z"/>',
+ tareas:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 11h6M9 15h4"/>',
+ inicio:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+ panel:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ rendimiento:'<path d="M3 20h18M6 16l4-6 4 3 5-8"/>',
+ calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ libro:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+ recursos:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ historial:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+ video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+ llave:'<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3"/>',
+ config:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/>',
+ comunidad:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/>'};
+const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const TABS=[["solicitudes","Solicitudes"],["alumnos","Alumnos"],["niveles","Niveles"],["sesiones","Sesiones"],["tareas","Tareas"]];
+const SIDE=[["/","Inicio","inicio"],["/app/profesor/","Panel del profesor","panel"],["TAB:solicitudes","Solicitudes","solicitudes"],["TAB:alumnos","Gestión de alumnos","alumnos"],["/app/rendimiento/","Rendimiento y notas","rendimiento"],["TAB:tareas","Tareas y entregas","tareas"],["/app/calendario/","Calendario y clases","calendario"],["TAB:sesiones","Sesiones","sesiones"],["/recursos/","Recursos","recursos"],["/historial/","Historial","historial"],["/es/videos/","Contenido multimedia","video"],["/app/acceso/","Acceso y Zoom","llave"],["/app/herramientas/","Configuración","config"],["/comunidad/","Comunidad","comunidad"]];
+let groups=[],students=[],sessions=[],tasks=[],submissions=[],notifs=[],unread=0,loaded=false;
+let waBusiness="",waTemplates={};
+const WA_DEFAULTS={bienvenida:{label:"Bienvenida al grupo",text:"¡Hola {nombre}! Bienvenido/a a Spanish with Mo. Tu grupo es {grupo} · nivel {nivel}. Nos vemos en clase por Zoom."},
+ aceptado:{label:"Alumno aceptado",text:"¡Hola {nombre}! Tu acceso a Spanish with Mo ya está activo. Grupo: {grupo} · nivel {nivel}."},
+ recordatorio:{label:"Recordatorio de clase",text:"Hola {nombre}, te recuerdo tu clase de Spanish with Mo ({grupo} · {nivel}) el {fecha}. Zoom: {zoom}"},
+ tarea:{label:"Tarea / entrega",text:"Hola {nombre}, tu tarea de {nivel}: {tarea}. Entrega: {entrega}. Súbela en Mis tareas del sitio."},
+ cuota:{label:"Cuota pendiente",text:"Hola {nombre}, te recuerdo tu cuota de Spanish with Mo: {cuota}. Plan: mitad ahora y mitad al final del curso."}};
+waTemplates=JSON.parse(JSON.stringify(WA_DEFAULTS));
+/* Estado central único: guards de TODOS los botones leen de aquí */
+const PanelState={authOk:false,d1Online:false,selectedGroup:"",dirtyRow:null,tab:"solicitudes",levelFilter:"",query:"",
+ set(patch){Object.assign(this,patch);render()},
  canD1(){return this.authOk&&this.d1Online},
  reasonD1(){return !this.authOk?"Entra con tu cuenta de profesor para usar esta acción.":"D1 sin conexión: pulsa «Reconectar / Verificar sesión»."}};
-const GUARDS=[
- {id:"qmSave",ok:()=>PanelState.canD1()&&!!($("qmStudent")&&$("qmStudent").value),why:()=>!PanelState.canD1()?PanelState.reasonD1():"Elige primero el alumno del error."},
- {id:"exportBi",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
- {id:"waGroup",ok:()=>PanelState.canD1()&&scoped().some(x=>x.phone),why:()=>!PanelState.canD1()?PanelState.reasonD1():"Sin números WhatsApp registrados en este grupo."},
- {id:"sendNotifBtn",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
- {id:"waTemplatesBtn",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
- {id:"newGroup",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
- {id:"manualStudent",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
- {id:"manualStudentTop",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
- {id:"taskGroup",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
- {id:"attAll",ok:()=>PanelState.canD1()&&scoped().some(x=>x.d1_id),why:()=>!PanelState.canD1()?PanelState.reasonD1():"Este grupo no tiene alumnos en D1 para pasar asistencia."},
- {id:"startClassBtn",ok:()=>PanelState.authOk,why:()=>PanelState.reasonD1()},
- {id:"prevSessionBtn",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
- {id:"bellBtn",ok:()=>PanelState.authOk,why:()=>PanelState.reasonD1()}];
-function applyGuards(){GUARDS.forEach(g=>{const el=$(g.id);if(!el)return;let ok=false;
-  try{ok=!!g.ok()}catch(e){ok=false}
-  el.setAttribute("aria-disabled",ok?"false":"true");
-  el.title=ok?"":g.why();});
- const q=$("q");if(q){q.setAttribute("aria-disabled",PanelState.d1Online?"false":"true");
-  q.title=PanelState.d1Online?"":"Búsqueda en D1 pausada sin conexión; el filtro local sigue funcionando."}}
-document.addEventListener("click",e=>{const t=e.target.closest("[aria-disabled='true']");
- if(!t)return;const g=GUARDS.find(x=>x.id===t.id);if(!g)return;
- e.preventDefault();e.stopPropagation();status("⚠ "+g.why())},true);
+const status=t=>{$("panelStatusText").textContent=t};
 let toastTimer;const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("show");status(m);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),4500)};
 const openModal=(t,h)=>{$("modalTitle").textContent=t;$("modalBody").innerHTML=h;$("modal").classList.add("open")};
 const closeModal=()=>$("modal").classList.remove("open");
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
-
 async function apiD1(method,path,body){
  try{
   if(!auth.currentUser)return{ok:false,error:"Entra con tu cuenta de profesor"};
@@ -317,197 +233,197 @@ function mergeStudents(d1List,fbList){
    suggested_level:s.suggested_level,payment_total:s.payment_total,payment_currency:s.payment_currency,
    payment_plan:s.payment_plan,payment_first_status:s.payment_first_status,
    payment_second_status:s.payment_second_status})});
- return[...byMail.values()].sort((a,b)=>a.name.localeCompare(b.name));
+ return[...byMail.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name)));
 }
 async function load(){
  status("Cargando grupos y estudiantes desde D1…");
- const [dg,ds,dse,dt,da,de,dsub,dn,dwa,fb1,fb2]=await Promise.all([
+ const [dg,ds,dse,dt,dsub,dn,dwa,fb1,fb2]=await Promise.all([
   apiD1("GET","/api/groups"),apiD1("GET","/api/students"),apiD1("GET","/api/sessions"),
-  apiD1("GET","/api/tasks"),apiD1("GET","/api/attendance"),apiD1("GET","/api/evaluations"),
-  apiD1("GET","/api/submissions"),apiD1("GET","/api/notifications"),apiD1("GET","/api/settings/whatsapp"),
-  grabFB("students"),grabFB("allowed_students")]);
+  apiD1("GET","/api/tasks"),apiD1("GET","/api/submissions"),apiD1("GET","/api/notifications"),
+  apiD1("GET","/api/settings/whatsapp"),grabFB("students"),grabFB("allowed_students")]);
  const fb=[...fb1,...fb2];
  if(dg.ok&&ds.ok){
-  d1ok=true;PanelState.set({d1Online:true,selectedGroup:selGroup});groups=dg.items||[];sessions=dse.ok?(dse.items||[]):[];tasks=dt.ok?(dt.items||[]):[];attendance=da.ok?(da.items||[]):[];evaluations=de.ok?(de.items||[]):[];submissions=dsub.ok?(dsub.items||[]):[];
-  students=mergeStudents(ds.items||[],fb);
+  groups=dg.items||[];sessions=dse.ok?(dse.items||[]):[];tasks=dt.ok?(dt.items||[]):[];
+  submissions=dsub.ok?(dsub.items||[]):[];students=mergeStudents(ds.items||[],fb);
   notifs=dn.ok?(dn.items||[]):[];unread=dn.ok?(dn.unread||0):0;
   if(dwa.ok){waBusiness=dwa.whatsapp_business||"";
    if(dwa.whatsapp_templates)Object.keys(WA_DEFAULTS).forEach(k=>{
     if(dwa.whatsapp_templates[k])waTemplates[k].text=dwa.whatsapp_templates[k]});}
-  $("bellBtn").textContent="Avisos"+(unread?" ("+unread+")":"");
-  status("D1 · spanish-dp · conectado · "+groups.length+" grupos · "+(ds.items||[]).length
-   +" alumnos D1"+(fb.length?" · fusionado con Firebase (teléfonos y actividad)":"")+".");
+  PanelState.d1Online=true;
+  status("D1 · spanish-dp · conectado · "+groups.length+" grupos · "+(ds.items||[]).length+" alumnos D1.");
  }else{
-  d1ok=false;PanelState.set({d1Online:false});groups=[];sessions=[];tasks=[];attendance=[];evaluations=[];submissions=[];students=mergeStudents([],fb);
-  const reason=(ds.error||dg.error||"sin respuesta");
-  status("D1 sin conexión: "+reason+" Mostrando Firebase ("+students.length+" alumnos).");
+  groups=[];sessions=[];tasks=[];submissions=[];students=mergeStudents([],fb);
+  PanelState.d1Online=false;
+  status("D1 sin conexión: "+(ds.error||dg.error||"sin respuesta")+" Mostrando Firebase ("+students.length+" alumnos).");
  }
  loaded=true;render();
 }
 const groupOfId=id=>groups.find(g=>String(g.id)===String(id));
-const scoped=()=>students.filter(s=>!selGroup||(selGroup==="__none"?!s.groupName
- :(groupOfId(selGroup)?(String(s.groupId)===String(selGroup)||s.groupName===groupOfId(selGroup).name)
-  :s.groupName===selGroup)));
 const b11Group=()=>groups.find(g=>String(g.level).toUpperCase()==="B1.1"&&/grupo 1/i.test(g.name))
  ||groups.find(g=>String(g.level).toUpperCase()==="B1.1")||null;
 const groupForLevel=l=>String(l).toUpperCase()==="B1"||String(l).toUpperCase()==="B1.1"?b11Group()
  :groups.find(g=>String(g.level).toUpperCase()===String(l).toUpperCase())||null;
-function render(){
- const q=$("q").value.trim().toLowerCase();
- const tabs=[["","Todos ("+students.length+" alumnos)"]]
-  .concat(groups.map(g=>[String(g.id),g.name+" · "+g.level+" ("+(g.alumnos??students.filter(s=>String(s.groupId)===String(g.id)).length)+")"]));
- if(students.some(s=>!s.groupName))tabs.push(["__none","Sin grupo ("+students.filter(s=>!s.groupName).length+")"]);
- $("swm-group-tabs").innerHTML=tabs.map(t=>
-  `<button class="chip ${selGroup===t[0]?"on":""}" type="button" data-g="${esc(t[0])}">${esc(t[1])}</button>`).join("");
- document.querySelectorAll("#swm-group-tabs .chip").forEach(c=>c.onclick=()=>{
-  selGroup=c.dataset.g;PanelState.set({selectedGroup:selGroup});render();status("Grupo seleccionado: "+c.textContent)});
- const levels=[...new Set(students.map(s=>s.level).filter(Boolean))].sort();
- const cur=$("swm-filter-level").value;
- $("swm-filter-level").innerHTML='<option value="">Todos</option>'
-  +levels.map(l=>`<option ${l===cur?"selected":""}>${esc(l)}</option>`).join("");
- const gLabel=selGroup==="__none"?"Sin grupo":(groupOfId(selGroup)?groupOfId(selGroup).name:(selGroup||"Todos los grupos"));
- $("crumbGroup").textContent=gLabel;$("swm-active-group-name").textContent=gLabel;
- const inScope=scoped();
- const fLvl=$("swm-filter-level").value,fSt=$("swm-filter-status").value;
- const rows=inScope.filter(s=>(!q||JSON.stringify(s).toLowerCase().includes(q))
-  &&(!fLvl||s.level===fLvl)&&(!fSt||s.status===fSt));
- $("subtitle").textContent=new Date().toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"})
-  +" · "+gLabel+" · "+inScope.length+" estudiante(s) en el grupo";
- $("msg").style.display="none";
- const d1Count=inScope.filter(s=>s.d1_id).length;
- const phones=inScope.filter(s=>s.phone).length;
- const IC={cap:'<svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>',
-users:'<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/></svg>',
-cal:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg>',
-chart:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-6 4 3 5-8"/></svg>',
-clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 11h6M9 15h4"/></svg>'};
- const activos=inScope.filter(s=>s.status==="active").length;
- const pendientes=students.filter(s=>s.d1_id&&s.status==="pending").length;
- const progSes=sessions.filter(s=>s.status!=="done"&&s.status!=="cancelled").length;
- const pubTasks=tasks.filter(t=>t.status==="published").length;
- const attMedia=attendance.length?Math.round(100*attendance.filter(a=>a.status==="present"||a.status==="late").length/attendance.length)+"%":"—";
- const oral=evaluations.filter(x=>x.type==="oral"&&x.score!=null);
- const notaOral=oral.length?(oral.reduce((a,x)=>a+Number(x.score)/(Number(x.max_score)||10)*10,0)/oral.length).toFixed(1):"—";
- const kpi=(ic,t,v,sub)=>`<div class="kpi${(v===0||v==="0"||v==="—")?" kpi-zero":""}">${ic}<div class="t">${t}</div><div class="v num">${v}</div><div class="sub">${sub}</div></div>`;
- $("kpis").innerHTML=
-  kpi(IC.cap,"Estudiantes · "+esc(gLabel),inScope.length,d1Count+" en D1 · "+(inScope.length-d1Count)+" solo Firebase")
-  +kpi(IC.users,"Activos",activos,"Con acceso en el grupo")
-  +kpi(IC.clip,"Pendientes",pendientes,"Solicitudes por aprobar")
-  +kpi(IC.users,"Grupos",groups.length,d1ok?"Grupos en D1":"D1 sin conexión")
-  +kpi(IC.cal,"Sesiones programadas",d1ok?progSes:"—",sessions.filter(s=>s.status==="live").length+" en vivo ahora")
-  +kpi(IC.clip,"Tareas publicadas",d1ok?pubTasks:"—","En D1")
-  +kpi(IC.clip,"Entregas",submissions.length,"Entregas en D1")
-  +kpi(IC.cal,"Asistencia media",attMedia,attendance.length?attendance.length+" registros D1":"Sin registros D1 todavía")
-  +kpi(IC.chart,"Nota media oral",notaOral,oral.length?oral.length+" evaluaciones orales":"Sin evaluaciones orales todavía")
-  +kpi(IC.users,"Con WhatsApp",phones+" / "+inScope.length,"Teléfonos registrados");
- // Resumen por nivel
- $("niveles").innerHTML=LEVELS.map(l=>{
-  const n=students.filter(s=>String(s.level||"").toUpperCase()===l).length;
-  const g=groups.filter(x=>String(x.level).toUpperCase()===l).length;
-  return `<button type="button" class="nivel ${l==="B1.1"?"activo":""}" data-nivel="${l}" aria-pressed="false" title="Ver alumnos de ${l}"><b>${l}</b><div class="n num">${n}</div><span>alumno(s) · ${g} grupo(s)${l==="B1.1"?" · activo":" · Próximamente"}</span></button>`}).join("");
- document.querySelectorAll("[data-nivel]").forEach(b=>b.onclick=()=>{
-  const l=b.dataset.nivel;status("Procesando: nivel "+l+"…");
-  const gs=groups.filter(x=>String(x.level).toUpperCase()===l);
-  selGroup=gs.length===1?String(gs[0].id):"";
-  render();$("swm-filter-level").value=l;render();
-  document.querySelectorAll("[data-nivel]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.nivel===l)));
-  const n=students.filter(x=>String(x.level||"").toUpperCase()===l).length;
-  status("✓ Nivel "+l+": "+n+" estudiante(s) reales de D1"+(gs.length===1?" · grupo "+gs[0].name:"")+". Abajo ves su rendimiento, asistencia, entregas y errores en Perfil completo.");
-  const grid=$("swm-students-grid");if(grid)grid.scrollIntoView({behavior:"smooth",block:"start"});});
- $("nivelesFuente").textContent="Fuente: alumnos D1 + Firebase fusionados por correo; grupos desde D1. Solo B1.1 tiene sesiones.";
- // Atención con datos reales
- const attBy={},evalBy={},subBy={};
- attendance.forEach(a=>{(attBy[a.student_id]=attBy[a.student_id]||[]).push(a)});
- evaluations.forEach(x=>{if(x.score!=null)(evalBy[x.student_id]=evalBy[x.student_id]||[]).push(x)});
- submissions.forEach(x=>{subBy[x.student_id]=(subBy[x.student_id]||0)+1});
- const attIcon='<svg class="ic" viewBox="0 0 24 24"><path d="M12 3l10 17H2z"/><path d="M12 10v4M12 17.5v.5"/></svg>';
- const attRows=[];
- inScope.filter(s=>s.d1_id&&!/example|test|prueba/i.test(s.email)).forEach(s=>{
-  const why=[];const aus=(attBy[s.d1_id]||[]).filter(a=>a.status==="absent").length;
-  if(aus>=2)why.push(aus+" ausencias en D1");
-  const evs=evalBy[s.d1_id]||[];
-  if(evs.length){const m=evs.reduce((a,e)=>a+Number(e.score)/(Number(e.max_score)||10)*10,0)/evs.length;
-   if(m<6)why.push("nota media "+m.toFixed(1)+"/10")}
-  if(pubTasks>0&&!subBy[s.d1_id]&&s.status==="active")why.push("sin entregas en D1 con tareas publicadas");
-  if(why.length)attRows.push({s,why:why.join(" · ")})});
- $("atencion").innerHTML=attRows.length?attRows.slice(0,8).map(r=>
-  `<div class="att">${attIcon}<div><b>${esc(r.s.name)}</b> <span class="badge">${esc(r.s.level||"")}</span><div class="why">${esc(r.why)}</div></div></div>`).join("")
-  :'<div class="msg">Sin alertas con los datos actuales. '+(d1ok?"Nadie cumple los criterios en D1.":"D1 sin conexión: sin datos para calcular.")+"</div>";
- // Próximas sesiones con Zoom
- const fmtD=v=>{const d=new Date(v);return isNaN(d)?"—":d.toLocaleString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})};
- const prox=[...sessions].filter(s=>s.status!=="done"&&s.status!=="cancelled")
-  .sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)).slice(0,6);
- $("proxSesiones").innerHTML=prox.length?prox.map(s=>
-  `<div class="att">${IC.cal}<div><b>${esc(s.topic||"Sesión")}</b><div class="why">${esc(s.grupo||"")} · ${fmtD(s.starts_at)} · ${esc(s.status||"")}</div>
-   <div class="row"><button class="btn sm navy" type="button" data-zoom-sesion="${s.id}" style="background:#0B3D6E;color:#fff">Iniciar clase · Zoom</button></div></div></div>`).join("")
-  :'<div class="empty-state"><b>Sin sesiones programadas en D1</b>Programa una clase desde el calendario.<div class="row"><a class="btn sm navy" href="/app/calendario/">Abrir calendario</a></div></div>';
- document.querySelectorAll("[data-zoom-sesion]").forEach(b=>b.onclick=async()=>{
-  status("Iniciando clase en D1 y buscando Zoom…");
-  const r=await apiD1("PATCH","/api/sessions/"+b.dataset.zoomSesion+"/start",{part:1});
-  if(!r.ok){status("No se pudo iniciar: "+r.error);return}
-  window.open(r.zoom_url,"_blank","noopener");status("✓ Clase en vivo: Zoom abierto.");load()});
- // Tareas recientes con entregas
- const entBy={};submissions.forEach(x=>{entBy[x.task_id]=(entBy[x.task_id]||0)+1});
- $("tareasRecientes").innerHTML=tasks.length?tasks.slice(0,6).map(t=>
-  `<div class="att">${IC.clip}<div><b>${esc(t.title)}</b><div class="why">${esc(t.grupo||"")} · ${esc(t.status||"")}${t.due_at?" · entrega "+fmtD(t.due_at):""} · ${entBy[t.id]||0} entrega(s)</div></div></div>`).join("")
-  :'<div class="empty-state"><b>Sin tareas en D1 todavía</b>Publica la primera tarea del grupo.<div class="row"><button class="btn sm navy" type="button" data-empty-action="taskGroup">Enviar tarea grupal</button></div></div>';
- $("swm-students-grid").innerHTML=rows.length?rows.map(s=>{
-  const ini=s.name.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
-  return`<article class="stu" data-email="${esc(s.email)}">
-   <div class="stu-h"><div class="stu-ava">${esc(ini)}</div>
+const pending=()=>students.filter(s=>s.d1_id&&s.status==="pending");
+const fmtD=v=>{const d=new Date(v);return isNaN(d)?"—":d.toLocaleString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})};
+/* Guarda: disabled + aria-disabled + tooltip con el motivo */
+const guard=(ok,why)=>ok?"":` disabled aria-disabled="true" title="${esc(why)}"`;
+const d1Guard=()=>guard(PanelState.canD1(),PanelState.reasonD1());
+function kpis(){
+ const act=students.filter(s=>s.status==="active").length;
+ const k=(t,v,s)=>`<div class="kpi"><div class="t">${t}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+ return `<section class="kpis" aria-label="Métricas reales">`
+  +k("Solicitudes pendientes",pending().length,"Por aprobar en D1")
+  +k("Alumnos activos",act,"Con acceso")
+  +k("Grupos",groups.length,PanelState.d1Online?"Grupos en D1":"D1 sin conexión")
+  +k("Sesiones programadas",sessions.filter(s=>s.status!=="done"&&s.status!=="cancelled").length,"En D1")
+  +k("Entregas",submissions.length,"En D1")
+  +k("Avisos sin leer",unread,"Notificaciones del profesor")+`</section>`;
+}
+function viewSolicitudes(){
+ const pend=pending();
+ const paySel=(cls,val)=>`<select class="${cls}" aria-label="Estado de cuota">${["pendiente","parcial","pagado"].map(o=>`<option ${o===val?"selected":""}>${o}</option>`).join("")}</select>`;
+ const notifHtml=notifs.length?`<div class="card"><h2>Avisos nuevos (${unread} sin leer)</h2>`
+  +notifs.slice(0,8).map(n=>`<div class="row"><span>${n.read_at?"":"<b>Nuevo · </b>"}${esc(n.title)} — ${esc(n.body||"")} <span class="em">${esc(String(n.created_at||"").slice(0,16))}</span></span></div>`).join("")
+  +(unread?`<div class="row"><button class="btn sm" type="button" id="readAll"${d1Guard()}>Marcar avisos como leídos</button></div>`:"")+"</div>":"";
+ const cards=pend.length?`<div class="grid">`+pend.map(s=>`<article class="stu" data-pend="${esc(s.email)}">
+   <div class="stu-h"><div class="ava">${esc(String(s.name).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase())}</div>
+   <div><b>${esc(s.name)}</b><div class="em">${esc(s.email)}${s.phone?" · WhatsApp "+esc(s.phone):""}</div></div>
+   <span class="badge">pidió ${esc(s.level||"—")}</span></div>
+   <div class="em">${s.age?esc(s.age)+" años · ":""}${s.program?"Programa: "+esc(s.program)+" · ":""}${s.spanish_level?"Español: "+esc(s.spanish_level)+" · ":""}${s.assessment_level?"Evaluación rápida: <b>"+esc(s.assessment_level)+"</b> ("+esc(s.assessment_score)+"/"+esc(s.assessment_total)+")":"Sin evaluación rápida"}${s.suggested_level?" · <b>Nivel sugerido: "+esc(s.suggested_level)+"</b>":""}</div>
+   <div class="row"><label>Nivel<select class="pendLevel">${LEVELS.map(l=>`<option ${l===(s.suggested_level||s.level)?"selected":""}>${l}</option>`).join("")}</select></label>
+   <label>Grupo<select class="pendGrp"><option value="">Elige grupo…</option>${groups.map(g=>{const auto=groupForLevel(s.suggested_level||s.level);return `<option value="${g.id}" ${auto&&String(auto.id)===String(g.id)?"selected":""}>${esc(g.name)} · ${esc(g.level)}</option>`}).join("")}</select></label></div>
+   <div class="row"><label>Pago total (EGP)<input class="pendTotal" type="number" min="0" step="any" placeholder="Lo escribe Mo" value="${s.payment_total??""}"></label>
+   <label>Moneda<select class="pendCur">${["EGP","USD","EUR"].map(c=>`<option ${c===(s.payment_currency||"EGP")?"selected":""}>${c}</option>`).join("")}</select></label></div>
+   <div class="row"><label>1ª cuota EGP (mitad ahora)${paySel("pendFirst",s.payment_first_status||"pendiente")}</label>
+   <label>2ª cuota EGP (mitad al final)${paySel("pendSecond",s.payment_second_status||"pendiente")}</label></div>
+   <div class="row"><button class="btn navy" type="button" data-approve="${s.d1_id}"${d1Guard()}>Aprobar acceso</button>
+   <button class="btn" type="button" data-reject="${s.d1_id}"${d1Guard()}>Rechazar</button></div>
+  </article>`).join("")+"</div>"
+  :`<div class="empty"><b>Sin solicitudes pendientes</b>Cuando un alumno se registre, aparece aquí para aprobarlo con nivel, grupo y pago.<div class="row" style="justify-content:center"><button class="btn gold" type="button" data-action="manual"${d1Guard()}>+ Registrar alumno</button></div></div>`;
+ return kpis()+notifHtml+`<div class="card"><h2>Solicitudes por aprobar (${pend.length})</h2><p class="em">Aprobación manual: elige nivel y grupo, escribe el pago total y el estado de la 1ª y 2ª cuota en EGP. Nada se aprueba solo.</p></div>`
+  +cards+`<div class="card" id="placementBox"><h2>Tests de nivel</h2><p class="em">Cargando tests de nivel…</p></div>`;
+}
+function viewAlumnos(){
+ const q=PanelState.query.toLowerCase();
+ const chips=[["","Todos ("+students.length+")"]].concat(groups.map(g=>[String(g.id),g.name+" · "+g.level+" ("+students.filter(s=>String(s.groupId)===String(g.id)).length+")"]));
+ if(students.some(s=>!s.groupName))chips.push(["__none","Sin grupo ("+students.filter(s=>!s.groupName).length+")"]);
+ const rows=students.filter(s=>{
+  const inGroup=!PanelState.selectedGroup||(PanelState.selectedGroup==="__none"?!s.groupName:String(s.groupId)===PanelState.selectedGroup);
+  const inLevel=!PanelState.levelFilter||String(s.level||"").toUpperCase()===PanelState.levelFilter;
+  return inGroup&&inLevel&&(!q||JSON.stringify(s).toLowerCase().includes(q))});
+ const cards=rows.length?`<div class="grid">`+rows.map(s=>{
+  const dirty=PanelState.dirtyRow===s.email;
+  return `<article class="stu${dirty?" dirty":""}" data-stu="${esc(s.email)}">
+   <div class="stu-h"><div class="ava">${esc(String(s.name).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase())}</div>
    <div><b>${esc(s.name)}</b><div class="em">${esc(s.email)}${s.groupName?" · "+esc(s.groupName):""}${s.level?" · "+esc(s.level):""}</div></div>
    <span class="badge">${esc(s.fuente)} · ${esc(s.status)}</span></div>
-   <div class="row">
-    <button class="btn sm" type="button" data-profile="${esc(s.email)}">Perfil completo</button>
-    <button class="btn sm" type="button" data-wa-student="${esc(s.email)}">WhatsApp · plantilla</button>
-    <a class="btn sm" href="mailto:${esc(s.email)}">Correo</a>
-    <a class="btn sm" href="/app/tareas/">Ver entregas</a>
-   </div>
-   <div class="row"><label>Grupo <select class="grp" ${s.d1_id?"":"disabled"}>
+   <div class="row"><label>Grupo<select class="grp" ${s.d1_id?"":"disabled aria-disabled=\"true\" title=\"Solo en Firebase: regístralo en D1 para editarlo.\""}>
      <option value="">Sin grupo</option>
-     ${groups.map(g=>`<option value="${g.id}" ${String(s.groupId)===String(g.id)?"selected":""}>${esc(g.name)} · ${esc(g.level)}</option>`).join("")}
-    </select></label>
-    <label>Nivel <select class="lvl" ${s.d1_id?"":"disabled"}>
-     ${LEVELS.map(l=>`<option ${l===s.level?"selected":""}>${l}</option>`).join("")}
-    </select></label></div>
-   ${s.payment_total!=null?`<div class="em">Pago en 2 cuotas: <b>${esc(s.payment_total)} ${esc(s.payment_currency||"")}</b> · mitad ahora (${esc(s.payment_first_status||"pendiente")}) · mitad al final (${esc(s.payment_second_status||"pendiente")})</div>`:""}
-   ${s.d1_id?"":'<div class="em">Solo en Firebase: agrégalo en el panel para editarlo en D1.</div>'}
-  </article>`}).join("")
-  :'<div class="empty-state"><b>Sin estudiantes con este grupo/filtro</b>Los conteos son reales. Crea un grupo, registra un alumno o limpia el filtro.<div class="row"><button class="btn sm navy" type="button" data-empty-action="newGroup">+ Nuevo Grupo</button><button class="btn sm" type="button" data-empty-action="manualStudent">+ Registrar alumno</button><button class="btn sm" type="button" data-empty-action="clearFilter">Limpiar filtro</button></div></div>';
- document.querySelectorAll(".stu").forEach(card=>{
-  const s=students.find(x=>x.email===card.dataset.email);if(!s)return;
-  const waB=card.querySelector("[data-wa-student]");if(waB)waB.onclick=()=>openWaStudent(s);
-  const pfB=card.querySelector("[data-profile]");if(pfB)pfB.onclick=()=>openProfile(s);
-  if(!s.d1_id)return;
-  const save=async(payload,what)=>{status("Guardando "+what+" de "+s.name+" en D1…");
-   const r=await apiD1("PATCH","/api/students/"+s.d1_id,payload);
-   if(!r.ok){toast("No se pudo guardar: "+r.error);render();return}
-   toast("✓ "+what+" de "+s.name+" guardado en D1.");load()};
-  card.querySelector(".grp").onchange=e=>save({group_id:Number(e.target.value)||null},"grupo");
-  card.querySelector(".lvl").onchange=e=>save({level:e.target.value},"nivel");
- });
- const qms=$("qmStudent"); if(qms){const cur=qms.value;
-  qms.onchange=()=>{PanelState.set({selectedStudent:qms.value||null})};
-  qms.innerHTML=students.filter(x=>x.d1_id).map(x=>`<option value="${x.d1_id}">${esc(x.name)} · ${esc(x.groupName||"sin grupo")}</option>`).join("");
-  if(cur)qms.value=cur;PanelState.selectedStudent=qms.value||null;applyGuards();
-  $("qmSession").innerHTML='<option value="">—</option>'+[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Sesión ${n}</option>`).join("");}
- loadClassStart();
- const pend=students.filter(s=>s.d1_id&&s.status==="pending");
- const paySel=(cls,val)=>`<select class="${cls}" aria-label="Estado de cuota">${["pendiente","parcial","pagado"].map(o=>`<option ${o===val?"selected":""}>${o}</option>`).join("")}</select>`;
- const notifHtml=notifs.length?`<div class="msg"><b>Avisos nuevos (${unread} sin leer)</b>`
-  +notifs.slice(0,8).map(n=>`<div class="row"><span>${n.read_at?"":"<b>Nuevo · </b>"}${esc(n.title)} — ${esc(n.body||"")} <span class="em">${esc(String(n.created_at||"").slice(0,16))}</span></span></div>`).join("")
-  +(unread?'<div class="row"><button class="btn sm" type="button" id="readAll">Marcar avisos como leídos</button></div>':"")+"</div>":"";
- $("pendingBox").innerHTML=notifHtml+(pend.length?`<div class="msg pend-destacado" id="solicitudesNuevas"><b>Solicitudes nuevas por aprobar (${pend.length})</b>`
-  +pend.map(s=>`<div class="row" data-pend="${esc(s.email)}"><span><b>${esc(s.name)}</b> · ${esc(s.email)}${s.phone?" · WhatsApp "+esc(s.phone):""} · pidió ${esc(s.level)}${s.age?" · "+esc(s.age)+" años":""}${s.program?" · Programa: "+esc(s.program):""}${s.spanish_level?" · Español: "+esc(s.spanish_level):""}${s.assessment_level?" · Evaluación rápida: <b>"+esc(s.assessment_level)+"</b> ("+esc(s.assessment_score)+"/"+esc(s.assessment_total)+")"+(s.assessment_detail?" · "+esc(s.assessment_detail):""):" · Sin evaluación rápida"}${s.suggested_level?" · <b>Nivel sugerido: "+esc(s.suggested_level)+"</b>":""}${s.requested_at?" · "+esc(String(s.requested_at).slice(0,16)):""}</span>`
-   +`<label>Nivel al aprobar <select class="pendLevel" aria-label="Nivel al aprobar">${LEVELS.map(l=>`<option ${l===(s.suggested_level||s.level)?"selected":""}>${l}</option>`).join("")}</select></label>`
-   +`<select class="pendGrp" aria-label="Grupo del alumno pendiente"><option value="">Elige grupo…</option>${groups.map(g=>{const auto=groupForLevel(s.suggested_level||s.level);return `<option value="${g.id}" ${auto&&String(auto.id)===String(g.id)?"selected":""}>${esc(g.name)} · ${esc(g.level)}</option>`}).join("")}</select>`
-   +`<label>Pago total <input class="pendTotal" type="number" min="0" step="any" placeholder="Lo escribe Mo" style="max-width:130px"></label>`
-   +`<select class="pendCur" aria-label="Moneda"><option>EGP</option><option>USD</option><option>EUR</option></select>`
-   +`<label>1ª cuota (mitad ahora) ${paySel("pendFirst","pendiente")}</label>`
-   +`<label>2ª cuota (mitad al final) ${paySel("pendSecond","pendiente")}</label>`
-   +`<button class="btn sm navy" type="button" data-approve="${s.d1_id}" style="background:#0B3D6E;color:#fff">Aprobar acceso</button>`
-   +`<button class="btn sm" type="button" data-reject="${s.d1_id}">Rechazar</button></div>`).join("")+"</div>":"");
- if($("readAll"))$("readAll").onclick=async()=>{status("Marcando avisos como leídos…");
+     ${groups.map(g=>`<option value="${g.id}" ${String(s.groupId)===String(g.id)?"selected":""}>${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select></label>
+   <label>Nivel<select class="lvl" ${s.d1_id?"":"disabled aria-disabled=\"true\" title=\"Solo en Firebase: regístralo en D1 para editarlo.\""}>
+     ${LEVELS.map(l=>`<option ${l===s.level?"selected":""}>${l}</option>`).join("")}</select></label></div>
+   ${s.payment_total!=null?`<div class="em">Pago en 2 cuotas: <b>${esc(s.payment_total)} ${esc(s.payment_currency||"")}</b> · 1ª (${esc(s.payment_first_status||"pendiente")}) · 2ª (${esc(s.payment_second_status||"pendiente")})</div>`:""}
+   <div class="row">
+    <button class="btn sm gold" type="button" data-save="${esc(s.email)}"${guard(PanelState.canD1()&&!!s.d1_id&&dirty,!PanelState.canD1()?PanelState.reasonD1():!s.d1_id?"Solo en Firebase: regístralo en D1 para editarlo.":"Cambia grupo o nivel primero; luego guarda.")}>Guardar cambio</button>
+    <button class="btn sm" type="button" data-profile="${esc(s.email)}"${guard(!!s.d1_id,"Solo en Firebase: regístralo en D1 para ver su perfil completo.")}>Perfil</button>
+    <button class="btn sm" type="button" data-wa="${esc(s.email)}"${guard(!!s.phone,"Sin número WhatsApp registrado para este alumno.")}>WhatsApp</button>
+    <a class="btn sm" href="mailto:${esc(s.email)}">Correo</a>
+    <a class="btn sm" href="/app/tareas/">Entregas</a>
+   </div></article>`}).join("")+"</div>"
+  :`<div class="empty"><b>Sin alumnos con este filtro</b>Los conteos son reales de D1/Firebase.<div class="row" style="justify-content:center"><button class="btn" type="button" data-action="clearFilter">Limpiar filtro</button><button class="btn gold" type="button" data-action="manual"${d1Guard()}>+ Registrar alumno</button><button class="btn" type="button" data-action="newGroup"${d1Guard()}>+ Nuevo Grupo</button></div></div>`;
+ return kpis()
+  +`<div class="chips" role="group" aria-label="Filtrar por grupo">${chips.map(c=>`<button class="chip ${PanelState.selectedGroup===c[0]?"on":""}" type="button" data-group="${esc(c[0])}" aria-pressed="${PanelState.selectedGroup===c[0]}">${esc(c[1])}</button>`).join("")}
+    <button class="chip" type="button" data-action="newGroup"${d1Guard()}>+ Nuevo Grupo</button>
+    <button class="chip" type="button" data-action="sendNotif"${d1Guard()}>Enviar notificación</button>
+    <button class="chip" type="button" data-action="waTemplates"${d1Guard()}>Plantillas WhatsApp</button></div>`
+  +(PanelState.levelFilter?`<p class="em">Nivel: <b>${esc(PanelState.levelFilter)}</b> · ${rows.length} alumno(s) <button class="btn sm" type="button" data-action="clearFilter">Quitar filtro</button></p>`:"")
+  +cards;
+}
+const LEVEL_ICONS=['<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/>','<path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/>','<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/>','<path d="M12 3l10 17H2z"/><path d="M12 10v4M12 17.5v.5"/>','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>','<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>','<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/>'];
+function viewNiveles(){
+ return kpis()+`<div class="card"><h2>Escuela por nivel</h2><p class="em">Toca un nivel para ver sus alumnos. Solo B1.1 tiene sesiones activas; el resto es Próximamente.</p>
+ <div class="niveles">${LEVELS.map((l,i)=>{
+  const n=students.filter(s=>String(s.level||"").toUpperCase()===l).length;
+  const g=groups.filter(x=>String(x.level).toUpperCase()===l).length;
+  return `<button type="button" class="nivel ${l==="B1.1"?"activo":""}" data-nivel="${l}" title="Ver alumnos de ${l}">${svg(LEVEL_ICONS[i])}<b>${l}</b><div class="n">${n}</div><span>alumno(s) · ${g} grupo(s)${l==="B1.1"?" · activo":" · Próximamente"}</span></button>`}).join("")}</div>
+ <p class="em">Fuente: alumnos D1 + Firebase fusionados por correo; grupos desde D1.</p></div>`;
+}
+function viewSesiones(){
+ const seen=new Set();
+ const prox=[...sessions].filter(s=>s.status!=="done"&&s.status!=="cancelled")
+  .sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))
+  .filter(s=>{const k=s.id+"|"+(s.topic||"")+"|"+(s.starts_at||"");if(seen.has(k))return false;seen.add(k);return true});
+ const list=prox.length?`<div class="list">`+prox.map(s=>`<div class="item"><div class="grow"><b>${esc(s.topic||"Sesión")}</b>
+   <div class="em">${esc(s.grupo||"")} · ${fmtD(s.starts_at)} · ${esc(s.status||"")}</div></div>
+   <button class="btn navy" type="button" data-zoom-sesion="${s.id}"${d1Guard()}>Iniciar clase · Zoom</button></div>`).join("")+"</div>"
+  :`<div class="empty"><b>Sin sesiones programadas en D1</b>Programa una clase desde el calendario.<div class="row" style="justify-content:center"><a class="btn navy" href="/app/calendario/">Abrir calendario</a></div></div>`;
+ return kpis()+`<div class="card"><h2>Sesiones programadas · Zoom</h2><p class="em">Lista sin duplicados de D1. Un solo botón por sesión: inicia la clase, avisa al grupo y abre Zoom.</p>
+  <div class="row"><a class="btn" href="/app/calendario/">Programar en calendario</a>
+  <button class="btn" type="button" data-action="prevSession"${guard(PanelState.canD1()&&!!Number(PanelState.selectedGroup),!PanelState.canD1()?PanelState.reasonD1():"Elige primero un grupo en la vista Alumnos.")}>Sesión anterior</button>
+  <button class="btn" type="button" data-action="attendance"${guard(PanelState.canD1()&&students.some(s=>s.d1_id&&(!PanelState.selectedGroup||String(s.groupId)===PanelState.selectedGroup)),!PanelState.canD1()?PanelState.reasonD1():"Este grupo no tiene alumnos en D1 para pasar asistencia.")}>Pasar asistencia rápida</button></div></div>`+list;
+}
+function viewTareas(){
+ const entBy={};submissions.forEach(x=>{entBy[x.task_id]=(entBy[x.task_id]||0)+1});
+ const recent=[...submissions].sort((a,b)=>String(b.submitted_at||"").localeCompare(String(a.submitted_at||""))).slice(0,10);
+ const taskList=tasks.length?`<div class="list">`+tasks.slice(0,8).map(t=>`<div class="item"><div class="grow"><b>${esc(t.title)}</b>
+   <div class="em">${esc(t.grupo||"")} · ${esc(t.status||"")}${t.due_at?" · entrega "+fmtD(t.due_at):""} · ${entBy[t.id]||0} entrega(s)</div></div>
+   <a class="btn sm" href="/app/tareas/">Revisar</a></div>`).join("")+"</div>"
+  :`<div class="empty"><b>Sin tareas en D1 todavía</b>Publica la primera tarea del grupo.<div class="row" style="justify-content:center"><button class="btn navy" type="button" data-action="taskGroup"${d1Guard()}>Enviar tarea grupal</button></div></div>`;
+ const subList=recent.length?`<div class="list">`+recent.map(x=>`<div class="item"><div class="grow"><b>${esc(x.alumno||x.student_name||"Alumno")}</b> · ${esc(x.tarea||"Tarea")}
+   <div class="em">${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""} · ${esc(String(x.submitted_at||"").slice(0,16))}</div></div>
+   <a class="btn sm" href="/app/tareas/">Abrir entregas</a></div>`).join("")+"</div>"
+  :`<div class="empty"><b>Sin entregas recientes</b>Cuando un alumno entregue, aparece aquí y en Tareas.</div>`;
+ const d1Students=students.filter(s=>s.d1_id);
+ return kpis()
+  +`<div class="card"><h2>Tareas y entregas</h2><p class="em">Acceso rápido a revisión, tarea grupal y registro de errores. Los comentarios IA siempre son borrador: tú apruebas antes de enviar.</p>
+   <div class="row"><a class="btn navy" href="/app/tareas/">Abrir Tareas y entregas</a>
+   <button class="btn" type="button" data-action="taskGroup"${d1Guard()}>Enviar tarea grupal</button>
+   <a class="btn" href="/app/profesor/" id="exportBi"${PanelState.canD1()?"":" aria-disabled=\"true\" title=\""+esc(PanelState.reasonD1())+"\""}>Exportar BI</a></div></div>`
+  +`<div class="card"><h2>Entregas recientes</h2>${subList}</div>`
+  +`<div class="card"><h2>Tareas publicadas</h2>${taskList}</div>`
+  +`<div class="card"><h2>Registrar error en clase · rápido</h2>
+   <div class="row"><label>Alumno<select id="qmStudent">${d1Students.map(x=>`<option value="${x.d1_id}">${esc(x.name)} · ${esc(x.groupName||"sin grupo")}</option>`).join("")}</select></label>
+   <label>Categoría<select id="qmCat"><option>gramática</option><option>vocabulario</option><option>pronunciación</option><option>comprensión</option><option>fluidez</option><option>escritura</option><option>ortografía</option><option>otro</option></select></label>
+   <label>Sesión<select id="qmSession"><option value="">—</option>${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Sesión ${n}</option>`).join("")}</select></label></div>
+   <div class="row"><input id="qmNote" placeholder="Nota del error (ej.: dice yo es en vez de yo soy)" style="flex:1;min-width:220px">
+   <button class="btn navy" type="button" id="qmSave"${guard(PanelState.canD1()&&d1Students.length>0,!PanelState.canD1()?PanelState.reasonD1():"Sin alumnos en D1 para registrar el error.")}>Guardar error en D1</button></div>
+   <p class="em">Se guarda en el perfil del alumno y sale en «Inicio de clase» la próxima sesión.</p></div>`;
+}
+const VIEWS={solicitudes:viewSolicitudes,alumnos:viewAlumnos,niveles:viewNiveles,sesiones:viewSesiones,tareas:viewTareas};
+function render(){
+ $("panelStatus").classList.toggle("ok",PanelState.canD1());
+ $("manualStudentTop").disabled=!PanelState.canD1();
+ $("manualStudentTop").setAttribute("aria-disabled",String(!PanelState.canD1()));
+ $("manualStudentTop").title=PanelState.canD1()?"":PanelState.reasonD1();
+ $("subtitle").textContent=new Date().toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"})
+  +" · "+students.length+" alumno(s) · "+pending().length+" solicitud(es) pendiente(s)";
+ $("tabs").innerHTML=TABS.map(t=>`<button class="tab ${PanelState.tab===t[0]?"on":""}" type="button" role="tab" aria-selected="${PanelState.tab===t[0]}" data-tab="${t[0]}">${svg(IC[t[0]])}${t[1]}${t[0]==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`).join("");
+ $("sideNav").innerHTML=SIDE.map(x=>{
+  if(x[0].startsWith("TAB:")){const tab=x[0].slice(4);
+   return `<button type="button" class="${PanelState.tab===tab?"on":""}" data-tab="${tab}">${svg(IC[x[2]])}<span>${x[1]}</span>${tab==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`}
+  return `<a href="${x[0]}">${svg(IC[x[2]])}<span>${x[1]}</span></a>`}).join("");
+ /* Render condicional: SOLO la vista activa existe en el DOM */
+ const prevPlacement=$("placementBox")?.innerHTML;
+ $("view").innerHTML=(VIEWS[PanelState.tab]||viewSolicitudes)();
+ if(prevPlacement&&$("placementBox")&&!prevPlacement.includes("Cargando tests"))
+  $("placementBox").innerHTML=prevPlacement;
+ $("footNote").textContent="Vista: "+PanelState.tab+" · Fuente: "+(PanelState.d1Online?"D1 (spanish-dp) + Firebase":"Firebase (D1 sin conexión)")
+  +" · Última actualización: "+new Date().toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo"});
+ bindView();
+ if(PanelState.tab==="solicitudes"&&window.SWMPlacementTeacher)window.SWMPlacementTeacher.refresh?.();
+}
+function bindView(){
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  PanelState.tab=b.dataset.tab;$("shell").classList.remove("open");render();
+  status("Vista: "+b.textContent.trim())});
+ document.querySelectorAll("[data-group]").forEach(b=>b.onclick=()=>{
+  PanelState.selectedGroup=b.dataset.group;render();status("Grupo seleccionado: "+b.textContent.trim())});
+ document.querySelectorAll("[data-nivel]").forEach(b=>b.onclick=()=>{
+  PanelState.levelFilter=b.dataset.nivel;PanelState.tab="alumnos";render();
+  status("Nivel "+b.dataset.nivel+": "+students.filter(s=>String(s.level||"").toUpperCase()===b.dataset.nivel).length+" alumno(s) reales.")});
+ document.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>actions[b.dataset.action]?.());
+ const readAll=$("readAll");if(readAll)readAll.onclick=async()=>{
+  status("Marcando avisos como leídos…");
   const r=await apiD1("POST","/api/notifications/read-all",{});
   if(!r.ok){status("No se pudo: "+r.error);return}toast("✓ Avisos leídos.");load()};
  document.querySelectorAll(".pendLevel").forEach(sel=>sel.onchange=()=>{
@@ -531,484 +447,277 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
   const r=await apiD1("PATCH","/api/students/"+b.dataset.reject,{status:"suspended"});
   if(!r.ok){status("No se pudo rechazar: "+r.error);return}
   toast("Solicitud rechazada.");load()});
- $("footNote").textContent="Viendo: "+gLabel+" · "+rows.length+" de "+inScope.length
-  +" alumno(s) · Fuente: "+(d1ok?"D1 (spanish-dp) + Firebase":"Firebase (D1 sin conexión)")
-  +" · Última actualización: "+new Date().toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo"});
+ document.querySelectorAll("[data-stu]").forEach(card=>{
+  const s=students.find(x=>x.email===card.dataset.stu);if(!s)return;
+  const mark=()=>{PanelState.dirtyRow=s.email;render();
+   const c=document.querySelector(`[data-stu="${CSS.escape(s.email)}"]`);
+   if(c){c.querySelector(".grp").value=card.querySelector(".grp").value;
+    c.querySelector(".lvl").value=card.querySelector(".lvl").value;
+    c.querySelector("[data-save]").focus()}
+   status("Cambio sin guardar de "+s.name+": pulsa «Guardar cambio».")};
+  card.querySelector(".grp").onchange=mark;
+  card.querySelector(".lvl").onchange=mark;
+  card.querySelector("[data-profile]").onclick=()=>openProfile(s);
+  card.querySelector("[data-wa]").onclick=()=>openWaStudent(s);
+  card.querySelector("[data-save]").onclick=async()=>{
+   status("Guardando grupo y nivel de "+s.name+" en D1…");
+   const r=await apiD1("PATCH","/api/students/"+s.d1_id,{
+    group_id:Number(card.querySelector(".grp").value)||null,
+    level:card.querySelector(".lvl").value});
+   if(!r.ok){toast("No se pudo guardar: "+r.error);return}
+   PanelState.dirtyRow=null;toast("✓ Grupo y nivel de "+s.name+" guardados en D1.");load()};});
+ document.querySelectorAll("[data-zoom-sesion]").forEach(b=>b.onclick=async()=>{
+  status("Iniciando clase en D1 y buscando Zoom…");
+  const r=await apiD1("PATCH","/api/sessions/"+b.dataset.zoomSesion+"/start",{part:1});
+  if(!r.ok){status("No se pudo iniciar: "+r.error);return}
+  window.open(r.zoom_url,"_blank","noopener");status("✓ Clase en vivo: Zoom abierto.");load()});
+ const qm=$("qmSave");if(qm)qm.onclick=async()=>{
+  const sid=Number($("qmStudent").value),note=$("qmNote").value.trim();
+  if(!sid){status("⚠ Elige el alumno primero.");return}
+  if(!note){status("⚠ Escribe la nota del error.");$("qmNote").focus();return}
+  status("Guardando error en D1…");
+  const r=await apiD1("POST","/api/mistakes",{student_id:sid,category:$("qmCat").value,
+   session_num:$("qmSession").value?Number($("qmSession").value):undefined,note,source:"clase"});
+  if(!r.ok){status("No se pudo guardar el error: "+r.error);return}
+  toast("✓ Error guardado en el perfil del alumno.");render()};
+ const ex=$("exportBi");if(ex)ex.onclick=e=>{
+  if(!PanelState.canD1()){e.preventDefault();status("⚠ "+PanelState.reasonD1())}};
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-empty-action]");if(!b)return;
- const a=b.dataset.emptyAction;
- if(a==="clearFilter"){$("q").value="";$("swm-filter-level").value="";$("swm-filter-status").value="";
-  selGroup="";PanelState.set({selectedGroup:""});render();status("Filtro limpio: viendo todos los grupos.");return}
- const target=$(a);if(target)target.click()});
-// ---- Botones: cada uno responde en la barra de estado, ninguno muerto
-let qTimer;
-$("q").addEventListener("input",()=>{render();clearTimeout(qTimer);
- const q=$("q").value.trim();if(!q)return;
- qTimer=setTimeout(async()=>{if(!PanelState.canD1()){status("⚠ "+PanelState.reasonD1()+" Mostrando solo el filtro local.");return}
-  status("Buscando «"+q+"» en D1…");
-  const r=await apiD1("GET","/api/students?q="+encodeURIComponent(q));
-  status(r.ok?("D1: "+r.items.length+" resultado(s) para «"+q+"».")
-   :("No se pudo buscar en D1: "+r.error))},500)});
-$("swm-filter-level").onchange=render;$("swm-filter-status").onchange=render;
-$("burger").onclick=()=>$("shell").classList.toggle("open");
-$("clearSearch").onclick=()=>{$("q").value="";render();status("Búsqueda limpia: viendo el grupo seleccionado.");$("q").focus()};
-$("manualStudentTop").onclick=()=>$("manualStudent").click();
-document.querySelectorAll("[data-tab-target]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab-target]").forEach(x=>x.classList.toggle("active",x===b));const el=$(b.dataset.tabTarget);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});status("Sección: "+b.textContent)}});
-$("reconnectBtn").onclick=()=>{if(!auth.currentUser){
-  status("Sin sesión: entra con tu cuenta de profesor para cargar D1.");return}
- status("Verificando sesión y reconectando con D1…");load()};
-$("modalClose").onclick=closeModal;$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-$("waBtn").href="https://wa.me/201093486391";
-$("bellBtn").onclick=()=>{const el=$("solicitudesNuevas")||$("pendingBox");
- if(el&&el.innerHTML){el.scrollIntoView({behavior:"smooth",block:"start"});
-  status("Avisos: "+unread+" sin leer · "+students.filter(s=>s.d1_id&&s.status==="pending").length+" solicitud(es) por aprobar abajo.");}
- else status(loaded?"Avisos: sin solicitudes nuevas ahora.":"Avisos: los datos aún están cargando.")};
-$("newGroup").onclick=()=>{
- openModal("+ Nuevo Grupo",`<label>Nombre del grupo</label>
-  <input id="ngName" placeholder="Ej.: B1.1 Grupo 2">
-  <label>Nivel</label><select id="ngLevel">${LEVELS.map(l=>`<option ${l==="B1.1"?"selected":""}>${l}</option>`).join("")}</select>
-  <div class="row"><button class="btn navy" id="ngSave" type="button" style="background:#0B3D6E;color:#fff">Crear grupo en D1</button></div>`);
- $("ngName").focus();
- $("ngSave").onclick=async()=>{
-  const name=$("ngName").value.trim();
-  if(!name){status("⚠ Escribe el nombre del grupo primero.");$("ngName").focus();return}
-  status("Creando grupo «"+name+"» en D1…");
-  const r=await apiD1("POST","/api/groups",{name,level:$("ngLevel").value});
-  if(!r.ok){status("No se pudo crear el grupo: "+r.error);return}
-  closeModal();selGroup=String(r.item.id);PanelState.set({selectedGroup:selGroup});
-  toast("✓ Grupo «"+name+"» creado en D1.");load()}};
-$("manualStudent").onclick=()=>{
- openModal("+ Registrar alumno en D1",`<label>Nombre completo</label><input id="msName">
+const actions={
+ clearFilter(){PanelState.selectedGroup="";PanelState.levelFilter="";PanelState.query="";$("q").value="";render();status("Filtro limpio: viendo todos los grupos y niveles.")},
+ manual(){
+  openModal("+ Registrar alumno en D1",`<label>Nombre completo</label><input id="msName">
   <label>Correo</label><input id="msEmail" type="email">
   <label>WhatsApp</label><input id="msPhone" inputmode="tel">
   <label>Edad</label><input id="msAge" type="number" min="10" max="99">
   <label>Nivel</label><select id="msLevel">${LEVELS.map(l=>`<option ${l==="B1.1"?"selected":""}>${l}</option>`).join("")}</select>
-  <label>Grupo B1.1 (acceso a sesiones y tareas)</label><select id="msGroup"><option value="">Sin grupo todavía</option>${groups.map(g=>{const auto=b11Group();return `<option value="${g.id}" ${auto&&String(auto.id)===String(g.id)?"selected":""}>${esc(g.name)} · ${esc(g.level)}</option>`}).join("")}</select>
+  <label>Grupo</label><select id="msGroup"><option value="">Sin grupo todavía</option>${groups.map(g=>{const auto=b11Group();return `<option value="${g.id}" ${auto&&String(auto.id)===String(g.id)?"selected":""}>${esc(g.name)} · ${esc(g.level)}</option>`}).join("")}</select>
   <label>Estado</label><select id="msStatus"><option value="active">Activo</option><option value="pending">Pendiente</option></select>
-  <label>Pago total (2 cuotas: mitad ahora, mitad al final)</label><input id="msTotal" type="number" min="0" step="any" placeholder="Lo escribe Mo">
+  <label>Pago total EGP (2 cuotas)</label><input id="msTotal" type="number" min="0" step="any" placeholder="Lo escribe Mo">
   <label>Moneda</label><select id="msCur"><option>EGP</option><option>USD</option><option>EUR</option></select>
   <label>1ª cuota</label><select id="msFirst"><option>pendiente</option><option>parcial</option><option>pagado</option></select>
   <label>2ª cuota</label><select id="msSecond"><option>pendiente</option><option>parcial</option><option>pagado</option></select>
-  <div class="row"><button class="btn navy" id="msSave" type="button" style="background:#0B3D6E;color:#fff">Guardar alumno en D1</button></div>`);
- $("msName").focus();
- $("msLevel").onchange=()=>{const g=groupForLevel($("msLevel").value);
-  if(g)$("msGroup").value=String(g.id)};
- $("msSave").onclick=async()=>{
-  const payload={full_name:$("msName").value.trim(),email:$("msEmail").value.trim(),
-   phone:$("msPhone").value.trim(),age:$("msAge").value||null,level:$("msLevel").value,
-   group_id:$("msGroup").value?Number($("msGroup").value):null,status:$("msStatus").value,
-   payment_total:$("msTotal").value===""?null:Number($("msTotal").value),
-   payment_currency:$("msCur").value,payment_first_status:$("msFirst").value,
-   payment_second_status:$("msSecond").value};
-  if(!payload.full_name||!payload.email){status("⚠ Escribe nombre y correo del alumno.");return}
-  if(payload.status==="active"&&!payload.group_id){status("⚠ Alumno activo necesita grupo B1.1.");$("msGroup").focus();return}
-  status("Guardando alumno en D1…");
-  const r=await apiD1("POST","/api/students",payload);
-  if(!r.ok){status("No se pudo registrar: "+r.error);return}
-  closeModal();toast("✓ Alumno registrado en D1 y asignado a su grupo.");load()}};
-async function zoomLinks(){
- const r=await apiD1("GET","/api/settings/zoom");
- return r.ok?{z1:r.zoom_url1||"",z2:r.zoom_url2||""}:{error:r.error};
-}
-async function openZoom(avisar){
- status("Buscando enlaces Zoom guardados en D1…");
- const z=await zoomLinks();
- if(z.error){status("No se pudieron leer los enlaces Zoom: "+z.error);return}
- if(!z.z1&&!z.z2){openModal("Zoom pendiente",
-  '<p>Sin enlace de Zoom guardado. Guárdalo en <b>Acceso y Zoom</b> y vuelve aquí.</p>'
-  +'<div class="row"><a class="btn navy" href="/app/acceso/">Ir a Acceso y Zoom</a></div>');
-  status("Zoom pendiente: falta guardar Enlace 1 / Enlace 2 en Acceso y Zoom.");return}
- if(avisar){try{await addDoc(collection(db,"ent_Signal"),
-   {type:"iniciar_clase",group:selGroup||"todos",created_at:serverTimestamp()})}catch(e){}}
- openModal("Clase en directo (Zoom)",'<div class="row">'
-  +(z.z1?`<a class="btn navy" target="_blank" rel="noopener" href="${esc(z.z1)}">Zoom · Parte 1</a>`:"")
-  +(z.z2?`<a class="btn navy" target="_blank" rel="noopener" href="${esc(z.z2)}">Zoom · Parte 2</a>`:"")
-  +"</div><p>Enlaces fijos guardados en D1. Para cambiarlos: Acceso y Zoom.</p>");
- status("Zoom listo: elige Parte 1 o Parte 2."+(avisar?" Aviso enviado al grupo.":""));
-}
-$("zoomBtn").onclick=()=>openZoom(false);
-$("startClassBtn").onclick=()=>openZoom(true);
-$("prevSessionBtn").onclick=()=>loadPrevSession();
-$("attAll").onclick=async()=>{
- const list=scoped().filter(s=>s.d1_id);
- if(!list.length){status("Sin estudiantes D1 en este grupo para pasar lista. "
-  +"Agrega los alumnos en el panel o elige otro grupo.");return}
- if(!confirm("¿Marcar presentes hoy a los "+list.length+" estudiantes D1 del grupo?"))return;
- status("Pasando asistencia rápida en D1…");
- let ses=sessions.find(s=>String(s.group_id)===String(selGroup))
-  ||sessions[sessions.length-1];
- if(!ses||(selGroup&&String(ses.group_id)!==String(selGroup))){
-  const r=await apiD1("POST","/api/sessions",{
-   group_id:Number(selGroup)||undefined,
-   starts_at:new Date().toISOString(),
-   topic:"Clase de hoy · "+($("swm-active-group-name").textContent)});
-  if(!r.ok){status("No se pudo crear la sesión de hoy: "+r.error);return}
-  ses=r.item}
- let ok=0,fail=0;
- for(const s of list){
-  const r=await apiD1("POST","/api/attendance",
-   {session_id:ses.id,student_id:s.d1_id,status:"present"});
-  r.ok?ok++:fail++}
- toast("✓ Asistencia guardada en D1: "+ok+" presente(s)"+(fail?" · Falló: "+fail:"")+".");
- load()};
-$("taskGroup").onclick=()=>{
- const list=scoped();
- openModal("Enviar tarea grupal",`<p>Grupo: <b>${esc($("swm-active-group-name").textContent)}</b> · ${list.length} alumno(s)</p>
+  <div class="row"><button class="btn navy" id="msSave" type="button">Guardar alumno en D1</button></div>`);
+  $("msName").focus();
+  $("msLevel").onchange=()=>{const g=groupForLevel($("msLevel").value);if(g)$("msGroup").value=String(g.id)};
+  $("msSave").onclick=async()=>{
+   const payload={full_name:$("msName").value.trim(),email:$("msEmail").value.trim(),
+    phone:$("msPhone").value.trim(),age:$("msAge").value||null,level:$("msLevel").value,
+    group_id:$("msGroup").value?Number($("msGroup").value):null,status:$("msStatus").value,
+    payment_total:$("msTotal").value===""?null:Number($("msTotal").value),
+    payment_currency:$("msCur").value,payment_first_status:$("msFirst").value,
+    payment_second_status:$("msSecond").value};
+   if(!payload.full_name||!payload.email){status("⚠ Escribe nombre y correo del alumno.");return}
+   if(payload.status==="active"&&!payload.group_id){status("⚠ Alumno activo necesita grupo.");$("msGroup").focus();return}
+   status("Guardando alumno en D1…");
+   const r=await apiD1("POST","/api/students",payload);
+   if(!r.ok){status("No se pudo registrar: "+r.error);return}
+   closeModal();toast("✓ Alumno registrado en D1 y asignado a su grupo.");load()};},
+ newGroup(){
+  openModal("+ Nuevo Grupo",`<label>Nombre del grupo</label><input id="ngName" placeholder="Ej.: B1.1 Grupo 2">
+  <label>Nivel</label><select id="ngLevel">${LEVELS.map(l=>`<option ${l==="B1.1"?"selected":""}>${l}</option>`).join("")}</select>
+  <div class="row"><button class="btn navy" id="ngSave" type="button">Crear grupo en D1</button></div>`);
+  $("ngName").focus();
+  $("ngSave").onclick=async()=>{
+   const name=$("ngName").value.trim();
+   if(!name){status("⚠ Escribe el nombre del grupo primero.");$("ngName").focus();return}
+   status("Creando grupo «"+name+"» en D1…");
+   const r=await apiD1("POST","/api/groups",{name,level:$("ngLevel").value});
+   if(!r.ok){status("No se pudo crear el grupo: "+r.error);return}
+   closeModal();PanelState.selectedGroup=String(r.item.id);PanelState.tab="alumnos";
+   toast("✓ Grupo «"+name+"» creado en D1.");load()};},
+ sendNotif(){
+  const act=students.filter(x=>x.d1_id&&x.status==="active");
+  openModal("Enviar notificación a alumnos",`<p>Llega a la <b>campana</b> del alumno dentro del sitio y queda guardada en D1.</p>
+  <label>¿A quién?</label><select id="ntAud"><option value="group">Un grupo</option><option value="all">Todos los alumnos activos</option><option value="student">Un alumno</option></select>
+  <label>Grupo</label><select id="ntGroup">${groups.map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select>
+  <label>Alumno activo</label><select id="ntStudent">${act.map(x=>`<option value="${x.d1_id}">${esc(x.name)} · ${esc(x.groupName||"sin grupo")}</option>`).join("")}</select>
+  <label>Título</label><input id="ntTitle" value="Aviso de Mo">
+  <label>Texto</label><textarea id="ntBody" rows="3"></textarea>
+  <label>Enlace al abrir</label><input id="ntLink" value="/panel/">
+  <div class="row"><button class="btn navy" id="ntSend" type="button">Enviar a la campana</button></div>`);
+  $("ntSend").onclick=async()=>{
+   const title=$("ntTitle").value.trim();
+   if(!title){status("⚠ Escribe el título de la notificación.");return}
+   if(!confirm("¿Enviar esta notificación ahora?"))return;
+   status("Enviando notificación a D1…");
+   const aud=$("ntAud").value;
+   const r=await apiD1("POST","/api/student-notifications",{audience_type:aud,
+    group_id:aud==="group"?Number($("ntGroup").value):undefined,
+    student_id:aud==="student"?Number($("ntStudent").value):undefined,
+    type:"aviso",title,body:$("ntBody").value.trim(),link:$("ntLink").value.trim()});
+   if(!r.ok){status("No se pudo enviar: "+r.error);return}
+   closeModal();toast("✓ Notificación enviada a "+r.recipients+" alumno(s) activo(s).");load()};},
+ waTemplates(){
+  openModal("Plantillas WhatsApp y número de negocio",
+   `<label>Número WhatsApp Business (con código de país, solo dígitos)</label>
+   <input id="waBizNum" inputmode="tel" placeholder="Ej.: 20xxxxxxxxxx" value="${esc(waBusiness)}">
+   <p class="em">Al guardarlo, los botones públicos de WhatsApp pasan a este número.</p>`
+   +Object.entries(waTemplates).map(([k,v])=>`<label>${esc(v.label)}</label><textarea data-wa-tpl="${k}" rows="3">${esc(v.text)}</textarea>`).join("")
+   +`<p class="em">Variables: {nombre} {grupo} {nivel} {fecha} {zoom} {tarea} {cuota}</p>
+   <div class="row"><button class="btn navy" id="waTplSave" type="button">Guardar en D1</button></div>`);
+  $("waTplSave").onclick=async()=>{
+   const templates={};document.querySelectorAll("[data-wa-tpl]").forEach(t=>{templates[t.dataset.waTpl]=t.value.trim()});
+   status("Guardando plantillas WhatsApp en D1…");
+   const r=await apiD1("PUT","/api/settings/whatsapp",{whatsapp_business:$("waBizNum").value,whatsapp_templates:templates});
+   if(!r.ok){status("No se pudo guardar: "+r.error);return}
+   waBusiness=r.whatsapp_business||"";
+   Object.keys(templates).forEach(k=>{if(waTemplates[k])waTemplates[k].text=templates[k]});
+   closeModal();toast("✓ Plantillas WhatsApp guardadas en D1.");};},
+ taskGroup(){
+  const gLabel=groupOfId(PanelState.selectedGroup)?.name||"Todos los grupos";
+  openModal("Enviar tarea grupal",`<p>Grupo: <b>${esc(gLabel)}</b></p>
   <label>Título</label><input id="tgTitle" placeholder="Ej.: Graba 1 minuto">
   <label>Entrega</label><select id="tgType"><option value="audio">Grabación de audio · 1 minuto</option><option value="escrita">Escrita</option></select>
-  <p class="em">Audio privado en D1: el alumno graba desde Mis tareas, aparece en su perfil y tú lo escuchas en Tareas. Se borra a los 40 días.</p>
   <label>Tipo</label><select id="tgCat"><option value="grammar">Grammar · gramática</option><option value="vocab">Vocab · vocabulario</option><option value="escucha">Escucha</option><option value="lectura">Lectura</option><option value="conversación">Conversación</option><option value="escritura">Escritura</option><option value="otro">Otro</option></select>
   <label>Sesión B1.1</label><select id="tgSession"><option value="">Sin sesión</option>${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Sesión ${n}</option>`).join("")}</select>
   <label>Descripción</label><textarea id="tgDesc" placeholder="Instrucciones para el grupo…"></textarea>
   <label>Entrega (opcional)</label><input id="tgDue" type="date">
-  <div class="row"><button class="btn navy" id="tgSave" type="button" style="background:#0B3D6E;color:#fff">Publicar tarea en D1</button></div>`);
- $("tgTitle").focus();
- $("tgSave").onclick=async()=>{
-  const title=$("tgTitle").value.trim();
-  if(!title){status("⚠ Escribe el título de la tarea primero.");$("tgTitle").focus();return}
-  status("Publicando tarea en D1…");
-  const r=await apiD1("POST","/api/tasks",{group_id:Number(selGroup)||undefined,
-   title,description:$("tgDesc").value.trim(),due_at:$("tgDue").value||undefined,category:$("tgCat").value,session_num:$("tgSession").value?Number($("tgSession").value):undefined,task_type:$("tgType").value,
-   status:"published"});
-  if(!r.ok){status("No se pudo publicar la tarea: "+r.error);return}
-  closeModal();toast("✓ Tarea «"+title+"» publicada en D1.");load()}};
-
-
-const NOTIF_TEMPLATES={
- recordatorio:{label:"Recordatorio de clase",title:"Recordatorio: hoy tienes clase",
-  body:"Tu clase es hoy. Entra a Zoom a tu hora (El Cairo) y prepárate para hablar.",link:"/calendario/"},
- aplazada:{label:"Clase aplazada",title:"Clase aplazada",
-  body:"La clase se aplaza. Mo te confirma aquí la nueva fecha en cuanto esté.",link:"/calendario/"},
- cancelada:{label:"Clase cancelada",title:"Clase cancelada",
-  body:"La clase de hoy se cancela. Mo te avisa la nueva fecha.",link:"/calendario/"},
- tarea:{label:"Tarea nueva",title:"Tarea nueva para ti",
-  body:"Tienes una tarea nueva en Mis tareas. Hazla y grábate hablando 1 minuto.",link:"/mis-tareas/"},
- aviso:{label:"Aviso libre",title:"Aviso de Mo",body:"",link:"/panel/"}};
-$("sendNotifBtn").onclick=()=>{
- const act=students.filter(x=>x.d1_id&&x.status==="active");
- openModal("Enviar notificación a alumnos",`
-  <p>Llega a la <b>campana 🔔</b> del alumno dentro del sitio y queda guardada en D1.</p>
-  <label>Plantilla rápida</label><select id="ntTpl">${Object.entries(NOTIF_TEMPLATES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("")}</select>
-  <label>¿A quién?</label><select id="ntAud">
-   <option value="group">Un grupo</option><option value="all">Todos los alumnos activos</option>
-   <option value="student">Un alumno</option></select>
-  <label id="ntGroupLbl">Grupo</label><select id="ntGroup">${groups.map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select>
-  <label id="ntStudentLbl" hidden>Alumno activo</label><select id="ntStudent" hidden>${act.map(x=>`<option value="${x.d1_id}">${esc(x.name)} · ${esc(x.groupName||"sin grupo")}</option>`).join("")}</select>
-  <label>Título</label><input id="ntTitle">
-  <label>Texto</label><textarea id="ntBody" rows="3"></textarea>
-  <label>Enlace al abrir (página del sitio)</label><input id="ntLink" placeholder="/calendario/">
-  <div class="msg" id="ntPreview" aria-live="polite"></div>
-  <div class="row"><button class="btn navy" id="ntSend" type="button" style="background:#0B3D6E;color:#fff">Enviar a la campana</button></div>`);
- const apply=()=>{const t=NOTIF_TEMPLATES[$("ntTpl").value];
-  $("ntTitle").value=t.title;$("ntBody").value=t.body;$("ntLink").value=t.link;preview()};
- const preview=()=>{
-  const aud=$("ntAud").value;
-  const who=aud==="all"?"todos los alumnos activos ("+act.length+")"
-   :aud==="group"?"el grupo "+($("ntGroup").selectedOptions[0]?.textContent||"")
-   :"el alumno "+($("ntStudent").selectedOptions[0]?.textContent||"");
-  $("ntGroup").hidden=aud!=="group";$("ntGroupLbl").hidden=aud!=="group";
-  $("ntStudent").hidden=aud!=="student";$("ntStudentLbl").hidden=aud!=="student";
-  $("ntPreview").innerHTML="<b>Vista previa</b> · Para: "+esc(who)
-   +"<br><b>"+esc($("ntTitle").value)+"</b><br>"+esc($("ntBody").value)
-   +($("ntLink").value?"<br>Abre: "+esc($("ntLink").value):"")};
- ["ntTpl"].forEach(id=>$(id).onchange=apply);
- ["ntAud","ntGroup","ntStudent"].forEach(id=>$(id).onchange=preview);
- ["ntTitle","ntBody","ntLink"].forEach(id=>$(id).oninput=preview);
- apply();
- $("ntSend").onclick=async()=>{
-  const title=$("ntTitle").value.trim();
-  if(!title){status("⚠ Escribe el título de la notificación.");$("ntTitle").focus();return}
-  if(!confirm("¿Enviar esta notificación ahora? Llega a la campana del alumno."))return;
-  status("Enviando notificación a D1…");
-  const aud=$("ntAud").value;
-  const r=await apiD1("POST","/api/student-notifications",{audience_type:aud,
-   group_id:aud==="group"?Number($("ntGroup").value):undefined,
-   student_id:aud==="student"?Number($("ntStudent").value):undefined,
-   type:$("ntTpl").value,title,body:$("ntBody").value.trim(),link:$("ntLink").value.trim()});
-  if(!r.ok){status("No se pudo enviar: "+r.error);return}
-  closeModal();toast("✓ Notificación enviada a "+r.recipients+" alumno(s) activo(s).");
-  status("✓ Notificación en la campana de "+r.recipients+" alumno(s).");load()}};
-
-
-
-async function loadPrevSession(){
- const box=$("prevSessionBody"),sec=$("prevSession"); if(!box||!sec)return;
- sec.hidden=false; sec.scrollIntoView({behavior:"smooth",block:"start"});
- const gid=Number(selGroup)||0;
- if(!gid){box.innerHTML='<p class="em">Primero elige un grupo arriba y vuelve a pulsar «Sesión anterior».</p>';return}
- if(!d1ok){box.innerHTML='<p class="em">D1 sin conexión: entra con tu cuenta de profesor.</p>';return}
- box.innerHTML='<p class="em">Cargando la sesión anterior del grupo…</p>';
- const r=await apiD1("GET","/api/groups/"+gid+"/previous-session");
- if(!r.ok){box.innerHTML='<p class="em">No se pudo cargar: '+esc(r.error)+'</p>';return}
- $("prevSessionTitle").textContent="Sesión anterior · "+r.group.name+" · "+(r.group.level||"");
- const sum=r.summary||{};
- const cats=Object.entries(sum.errores_por_categoria||{}).map(([k,v])=>esc(k)+": "+v).join(" · ")||"sin errores abiertos";
- box.innerHTML=`<div class="prev-kpis"><span>${sum.alumnos||0} alumnos</span><span>${sum.tareas||0} tareas</span><span>${sum.entregas||0} entregas</span><span>🎙 ${sum.audios||0} grabaciones</span><span>${sum.errores_abiertos||0} errores abiertos</span></div>
- <p class="em">Errores por categoría: ${cats}</p>
- <h3>Repaso rápido · errores más repetidos del grupo</h3>
- ${r.top_mistakes&&r.top_mistakes.length?r.top_mistakes.map(m=>`<div class="row"><span><b>${esc(m.category)}</b> ×${m.n} · ${esc(m.note||"")}${m.example_wrong?" · «"+esc(m.example_wrong)+"» → «"+esc(m.example_right||"")+"»":""}<br><span class="em">Práctica: ${esc(m.practice)}</span></span></div>`).join(""):'<p class="em">Sin errores repetidos. Registra errores en clase y aparecerán aquí.</p>'}
- <h3>Alumnos del grupo</h3>
- ${r.students.length?r.students.map(st=>`<article class="prev-stu"><h3>${esc(st.full_name)} <span class="em">· ${esc(st.level||"")} · ${esc(st.status||"")}</span></h3>
-  <div class="prev-cols"><div><b>Entregas y grabaciones</b>
-  ${st.submissions.length?st.submissions.map(x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b>${x.category?" · "+esc(x.category):""}${x.session_num?" · Sesión "+x.session_num:""} · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br><span class="em">${esc(String(x.submitted_at||"").slice(0,16))}</span>${Number(x.audio_available)?`<br><button class="btn sm navy" type="button" data-prev-play="${x.id}">🎙 Escuchar (${esc(x.audio_duration||"")} s)</button> <span data-prev-slot="${x.id}"></span>`:""}</span></div>`).join(""):'<p class="em">Sin entregas todavía.</p>'}</div>
-  <div><b>Errores abiertos (${st.mistakes.length})</b>
-  ${st.mistakes.length?st.mistakes.map(m=>`<div class="row"><span><b>${esc(m.category)}</b>${m.session_num?" · Sesión "+m.session_num:""} · ${esc(m.note||"")}${m.example_wrong?" · «"+esc(m.example_wrong)+"» → «"+esc(m.example_right||"")+"»":""}<br><span class="em">Práctica: ${esc(m.practice)}</span></span><button class="btn sm" type="button" data-prev-resolve="${m.id}">Ya lo dice bien</button></div>`).join(""):'<p class="em">Sin errores abiertos. 👏</p>'}</div>
-  <div><b>Último comentarios</b>
-  ${st.last_feedback?`<p>${esc(st.last_feedback.body)}<br><span class="em">${esc(st.last_feedback.status)} · ${esc(st.last_feedback.channel)} · ${esc(String(st.last_feedback.created_at||"").slice(0,16))}</span></p>`:'<p class="em">Sin comentarios todavía.</p>'}
-  <button class="btn sm navy" type="button" data-prev-profile="${st.id}" style="background:#0B3D6E;color:#fff">Escuchar + comentarios AI</button></div></div></article>`).join(""):'<p class="em">Este grupo no tiene alumnos en D1 todavía.</p>'}`;
- box.querySelectorAll("[data-prev-resolve]").forEach(b=>b.onclick=async()=>{
-  const x=await apiD1("PATCH","/api/mistakes/"+b.dataset.prevResolve,{status:"resolved"});
-  if(!x.ok){status("No se pudo: "+x.error);return}
-  toast("✓ Error resuelto en clase.");loadPrevSession();loadClassStart();});
- box.querySelectorAll("[data-prev-profile]").forEach(b=>b.onclick=()=>{
-  const st=students.find(x=>String(x.d1_id)===String(b.dataset.prevProfile));
-  if(st)openProfile(st);else status("Alumno no cargado en la lista; recarga la página.");});
- box.querySelectorAll("[data-prev-play]").forEach(b=>b.onclick=async()=>{
-  const slot=box.querySelector(`[data-prev-slot="${b.dataset.prevPlay}"]`);
-  b.disabled=true;b.textContent="Cargando audio…";
-  try{const t=await auth.currentUser.getIdToken();
-   const rr=await fetch("/api/submissions/"+b.dataset.prevPlay+"/audio",{headers:{Authorization:"Bearer "+t}});
-   if(!rr.ok){const j=await rr.json().catch(()=>({}));throw new Error(j.error||("Error "+rr.status))}
-   const a=document.createElement("audio");a.controls=true;a.style.width="100%";
-   a.src=URL.createObjectURL(await rr.blob());slot.innerHTML="";slot.appendChild(a);
-   b.textContent="🎙 Escuchar";a.play().catch(()=>{});
-  }catch(e){b.textContent="Audio no disponible";slot.textContent=e.message}
-  b.disabled=false;});}
-
-let classStartBusy=false;
-async function loadClassStart(){
- const box=$("classStartBody"); if(!box||classStartBusy||!d1ok)return;
- classStartBusy=true;
- const gid=Number(selGroup)||0;
- const r=await apiD1("GET","/api/class-start"+(gid?"?group_id="+gid:""));
- classStartBusy=false;
- if(!r.ok){box.innerHTML='<p class="em">No se pudo cargar: '+esc(r.error)+'</p>';return}
- if(!r.total){box.innerHTML='<p class="em">Sin errores abiertos'+(gid?" en este grupo":"")+'. Registra errores en clase o al revisar grabaciones y aparecerán aquí la próxima sesión.</p>';return}
- box.innerHTML=r.students.map(st=>`<div style="margin:10px 0"><b>${esc(st.full_name)}</b>${st.grupo?' · '+esc(st.grupo):''} · ${st.mistakes.length} error(es)
-  ${st.mistakes.map(m=>`<div class="row"><span><b>${esc(m.category)}</b>${m.session_num?' · Sesión '+m.session_num:''} · ${esc(m.note||'')}${m.example_wrong?' · «'+esc(m.example_wrong)+'» → «'+esc(m.example_right||'')+'»':''}<br><span class="em">Práctica rápida: ${esc(m.practice)}</span></span>
-  <button class="btn sm" type="button" data-cs-resolve="${m.id}">Ya lo dice bien · resuelto</button></div>`).join("")}</div>`).join("");
- box.querySelectorAll("[data-cs-resolve]").forEach(b=>b.onclick=async()=>{
-  const x=await apiD1("PATCH","/api/mistakes/"+b.dataset.csResolve,{status:"resolved"});
-  if(!x.ok){status("No se pudo: "+x.error);return}
-  toast("✓ Error resuelto. Buen trabajo en clase.");loadClassStart();});}
-
+  <div class="row"><button class="btn navy" id="tgSave" type="button">Publicar tarea en D1</button></div>`);
+  $("tgTitle").focus();
+  $("tgSave").onclick=async()=>{
+   const title=$("tgTitle").value.trim();
+   if(!title){status("⚠ Escribe el título de la tarea primero.");return}
+   status("Publicando tarea en D1…");
+   const r=await apiD1("POST","/api/tasks",{group_id:Number(PanelState.selectedGroup)||undefined,
+    title,description:$("tgDesc").value.trim(),due_at:$("tgDue").value||undefined,category:$("tgCat").value,
+    session_num:$("tgSession").value?Number($("tgSession").value):undefined,task_type:$("tgType").value,status:"published"});
+   if(!r.ok){status("No se pudo publicar la tarea: "+r.error);return}
+   closeModal();toast("✓ Tarea «"+title+"» publicada en D1.");load()};},
+ async prevSession(){
+  const gid=Number(PanelState.selectedGroup)||0;
+  openModal("Sesión anterior","<p>Cargando la sesión anterior del grupo…</p>");
+  const r=await apiD1("GET","/api/groups/"+gid+"/previous-session");
+  if(!r.ok){$("modalBody").innerHTML="<p>No se pudo cargar: "+esc(r.error)+"</p>";return}
+  const sum=r.summary||{};
+  $("modalTitle").textContent="Sesión anterior · "+r.group.name+" · "+(r.group.level||"");
+  $("modalBody").innerHTML=`<p>${sum.alumnos||0} alumnos · ${sum.tareas||0} tareas · ${sum.entregas||0} entregas · ${sum.errores_abiertos||0} errores abiertos</p>`
+   +(r.top_mistakes?.length?`<h3>Errores más repetidos</h3>`+r.top_mistakes.map(m=>`<div class="row"><span><b>${esc(m.category)}</b> ×${m.n} · ${esc(m.note||"")}<br><span class="em">Práctica: ${esc(m.practice)}</span></span></div>`).join(""):'<p class="em">Sin errores repetidos.</p>')
+   +(r.students?.length?`<h3>Alumnos</h3>`+r.students.map(st=>`<div class="row"><span><b>${esc(st.full_name)}</b> · ${esc(st.level||"")} · ${esc(st.status||"")} · ${st.mistakes.length} error(es) abierto(s)</span></div>`).join(""):"");},
+ async attendance(){
+  const list=students.filter(s=>s.d1_id&&(!PanelState.selectedGroup||String(s.groupId)===PanelState.selectedGroup));
+  if(!list.length){status("Sin estudiantes D1 en este grupo para pasar lista.");return}
+  if(!confirm("¿Marcar presentes hoy a los "+list.length+" estudiantes D1 del grupo?"))return;
+  status("Pasando asistencia rápida en D1…");
+  let ses=sessions.find(s=>String(s.group_id)===PanelState.selectedGroup)||sessions[sessions.length-1];
+  if(!ses||(PanelState.selectedGroup&&String(ses.group_id)!==PanelState.selectedGroup)){
+   const r=await apiD1("POST","/api/sessions",{group_id:Number(PanelState.selectedGroup)||undefined,
+    starts_at:new Date().toISOString(),topic:"Clase de hoy"});
+   if(!r.ok){status("No se pudo crear la sesión de hoy: "+r.error);return}
+   ses=r.item}
+  let ok=0,fail=0;
+  for(const s of list){
+   const r=await apiD1("POST","/api/attendance",{session_id:ses.id,student_id:s.d1_id,status:"present"});
+   r.ok?ok++:fail++}
+  toast("✓ Asistencia guardada en D1: "+ok+" presente(s)"+(fail?" · Falló: "+fail:"")+".");load()}
+};
+function openWaStudent(s){
+ const fill=txt=>String(txt||"").replace(/\{nombre\}/g,(s.name||"").split(/\s+/)[0]||"")
+  .replace(/\{grupo\}/g,s.groupName||"tu grupo").replace(/\{nivel\}/g,s.level||"")
+  .replace(/\{fecha\}|\{zoom\}|\{tarea\}/g,"")
+  .replace(/\{cuota\}/g,s.payment_total!=null?Math.round(Number(s.payment_total)*50)/100+" "+(s.payment_currency||""):"").trim();
+ openModal("WhatsApp · "+s.name,`<label>Plantilla</label>
+  <select id="waTpl">${Object.entries(waTemplates).map(([k,v])=>`<option value="${k}">${esc(v.label)}</option>`).join("")}</select>
+  <label>Vista previa (editable)</label><textarea id="waPreview" rows="6"></textarea>
+  <div class="row"><a class="btn navy" id="waSend" target="_blank" rel="noopener">Abrir WhatsApp con este mensaje</a></div>`);
+ const sync=()=>{$("waSend").href="https://wa.me/"+String(s.phone).replace(/\D/g,"")+"?text="+encodeURIComponent($("waPreview").value)};
+ const paint=()=>{$("waPreview").value=fill(waTemplates[$("waTpl").value].text);sync()};
+ $("waTpl").onchange=paint;$("waPreview").oninput=sync;paint();
+ status("Elige plantilla, revisa la vista previa y toca «Abrir WhatsApp». Nada se envía solo.");
+}
 async function openProfile(s){
- if(!s.d1_id){openModal("Perfil de "+s.name,"<p>Este alumno solo está en Firebase. Regístralo en D1 para ver su perfil completo.</p>");return}
  openModal("Perfil de "+s.name,"<p>Cargando perfil desde D1…</p>");
  const r=await apiD1("GET","/api/students/"+s.d1_id+"/profile");
  if(!r.ok){$("modalBody").innerHTML="<p>No se pudo cargar: "+esc(r.error)+"</p>";return}
  const st=r.student,sum=r.summary||{};
  const list=(arr,f,empty)=>arr&&arr.length?arr.map(f).join(""):'<p class="em">'+empty+"</p>";
- const cats=Object.entries(sum.errores_por_categoria||{}).map(([k,v])=>esc(k)+": "+v).join(" · ")||"sin errores registrados";
  openModal("Perfil de "+st.full_name,`
   <p><b>${esc(st.grupo||"Sin grupo")} · ${esc(st.level||"")} · ${esc(st.status||"")}</b>${st.phone?" · WhatsApp "+esc(st.phone):""}</p>
-  <p>Actividad: <b>${sum.eventos||0}</b> eventos · respuestas <b>${sum.aciertos||0}/${sum.respuestas||0}</b> · errores abiertos <b>${sum.errores_abiertos||0}</b><br>Errores por categoría: ${cats}</p>
+  <p>Actividad: <b>${sum.eventos||0}</b> eventos · respuestas <b>${sum.aciertos||0}/${sum.respuestas||0}</b> · errores abiertos <b>${sum.errores_abiertos||0}</b></p>
   ${st.payment_total!=null?`<p>Pago 2 cuotas: <b>${esc(st.payment_total)} ${esc(st.payment_currency||"")}</b> · 1ª ${esc(st.payment_first_status||"pendiente")} · 2ª ${esc(st.payment_second_status||"pendiente")}</p>`:""}
   <h3>Errores clasificados</h3>
-  ${list(r.mistakes,m=>`<div class="row"><span><b>${esc(m.category)}</b>${m.session_num?" · Sesión "+m.session_num:""} · ${esc(m.note||"")}${m.example_wrong?" · «"+esc(m.example_wrong)+"» → «"+esc(m.example_right||"")+"»":""} · ${esc(m.status)}</span>${m.status!=="resolved"?`<button class="btn sm" type="button" data-resolve="${m.id}">Marcar resuelto</button>`:""}</div>`,"Sin errores registrados todavía.")}
-  <h3>Comentarios enviado y borradores</h3>
-  ${list(r.feedback,f=>`<div class="row"><span><b>${esc(f.status)}</b> · ${esc(f.channel)} · ${esc(String(f.created_at||"").slice(0,16))}<br>${esc(f.body)}</span></div>`,"Sin comentarios todavía.")}
+  ${list(r.mistakes,m=>`<div class="row"><span><b>${esc(m.category)}</b>${m.session_num?" · Sesión "+m.session_num:""} · ${esc(m.note||"")} · ${esc(m.status)}</span>${m.status!=="resolved"?`<button class="btn sm" type="button" data-resolve="${m.id}">Marcar resuelto</button>`:""}</div>`,"Sin errores registrados todavía.")}
   <h3>Entregas</h3>
-  ${list(r.submissions,x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b>${x.category?" · "+esc(x.category):""}${x.session_num?" · Sesión "+x.session_num:""} · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br>${esc(String(x.answer_text||"").slice(0,220))}${Number(x.audio_available)?`<br><button class="btn sm navy" type="button" data-play-sub="${x.id}">Escuchar grabación (${esc(x.audio_duration||"")} s)</button> <span data-play-slot="${x.id}"></span> · se borra el ${esc(String(x.audio_expires_at||"").slice(0,10))}`:x.type==="audio"?"<br>Audio borrado a los 40 días":""}</span><button class="btn sm" type="button" data-ai-sub="${x.id}">Escuchar + borrador AI</button></div>`,"Sin entregas en D1.")}
-  <h3>Tareas del grupo (Grammar / Vocab)</h3>
-  ${list(r.group_tasks,t=>`<div class="row"><span><b>${esc(t.title)}</b> · ${esc(t.category||"sin tipo")}${t.session_num?" · Sesión "+t.session_num:""} · ${esc(t.status||"")}</span></div>`,"Sin tareas del grupo.")}
-  <h3>Actividad reciente en sesiones</h3>
-  ${list((r.activity||[]).slice(0,15),a=>`<div class="row"><span>Sesión ${esc(a.session_num||"—")} · ${esc(a.section||"")} · ${esc(a.activity_type)}${a.correct===1?" · ✓":a.correct===0?" · ✗":""} · ${esc(String(a.created_at||"").slice(0,16))}</span></div>`,"Sin actividad registrada.")}
-  <h3>Evaluaciones y asistencia</h3>
-  ${list(r.evaluations,e=>`<div class="row"><span>${esc(e.type||"evaluación")}: ${esc(e.score)}/${esc(e.max_score||10)} · ${esc(e.notes||"")}</span></div>`,"Sin evaluaciones.")}
-  ${list(r.attendance,a=>`<div class="row"><span>Asistencia: ${esc(a.status)} · ${esc(a.topic||"")} · ${esc(String(a.created_at||"").slice(0,10))}</span></div>`,"Sin asistencia.")}
+  ${list(r.submissions,x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b> · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br>${esc(String(x.answer_text||"").slice(0,220))}${Number(x.audio_available)?`<br><button class="btn sm navy" type="button" data-play-sub="${x.id}">Escuchar grabación (${esc(x.audio_duration||"")} s)</button> <span data-play-slot="${x.id}"></span>`:""}</span></div>`,"Sin entregas en D1.")}
   <h3>Comentarios rápido (tú apruebas antes de enviar)</h3>
-  <label>Texto o nota para el borrador</label><textarea id="pfText" rows="3" placeholder="Pega la respuesta del alumno o tu nota…"></textarea>
-  <div class="row"><button class="btn sm" type="button" id="pfDraft">Generar borrador AI</button>
-  <button class="btn sm" type="button" id="pfRecord">Grabar nota de voz · 1 min</button>
-  <span class="em" id="pfRecState"></span></div>
-  <label>1 · Escucha la grabación arriba · 2 · Borrador IA editable</label><textarea id="pfBody" rows="6"></textarea>
-  <label>3 · Errores que añades tú (uno por línea: categoría | nota | mal → bien)</label>
-  <textarea id="pfMistakes" rows="3" placeholder="pronunciación | la r suena suave | pero → perro"></textarea>
-  <p class="em">Categorías: gramática, vocabulario, pronunciación, comprensión, fluidez, escritura, ortografía, otro. Se guardan abiertos y salen en «Inicio de clase» la próxima sesión.</p>
+  <label>Texto o nota para el borrador</label><textarea id="pfText" rows="3"></textarea>
+  <div class="row"><button class="btn sm" type="button" id="pfDraft">Generar borrador AI</button></div>
+  <label>Borrador editable</label><textarea id="pfBody" rows="6"></textarea>
   <p class="em" id="pfNote"></p>
   <div class="row"><button class="btn sm" type="button" id="pfSaveDraft">Guardar borrador</button>
-  <button class="btn sm navy" type="button" id="pfSendSite" style="background:#0B3D6E;color:#fff">Aprobar y enviar en el sitio</button>
+  <button class="btn sm navy" type="button" id="pfSendSite">Aprobar y enviar en el sitio</button>
   <button class="btn sm" type="button" id="pfSendWa">Aprobar y abrir WhatsApp</button></div>`);
- let aiUsed=false,subId=null;
- const draft=async(payload)=>{
+ let aiUsed=false;
+ $("pfDraft").onclick=async()=>{
   status("Generando borrador… nada se envía sin tu aprobación.");
-  const d=await apiD1("POST",payload.audio_base64?"/api/ai/audio-feedback":payload.submission_id?"/api/ai/submission-feedback":"/api/ai/feedback-draft",
-   {student_id:s.d1_id,...payload});
+  const d=await apiD1("POST","/api/ai/feedback-draft",{student_id:s.d1_id,text:$("pfText").value.trim()});
   if(!d.ok){status("No se pudo: "+d.error);return}
   aiUsed=!!d.ai;$("pfBody").value=d.draft||"";
-  $("pfNote").textContent=(d.transcript?"Transcripción: "+d.transcript+" · ":"")
-   +(d.note||"")+" "+(d.aviso||"")
-   +((d.suggested_mistakes||[]).length?" Errores sugeridos: "+d.suggested_mistakes.map(m=>m.category+": "+m.note).join(" · "):"");
-  if((d.suggested_mistakes||[]).length&&$("pfMistakes"))
-   $("pfMistakes").value=d.suggested_mistakes.map(m=>m.category+" | "+m.note).join("\n");
-  status("✓ Borrador listo. Revísalo, edítalo y apruébalo tú."+(d.remaining!=null?" Comentarios IA hoy: "+d.used+"/"+d.limit+" · quedan "+d.remaining+".":""));};
- $("pfDraft").onclick=()=>draft({text:$("pfText").value.trim(),submission_id:subId||undefined});
- document.querySelectorAll("[data-ai-sub]").forEach(b=>b.onclick=()=>{
-  subId=Number(b.dataset.aiSub);draft({submission_id:subId});});
+  $("pfNote").textContent=(d.note||"")+" "+(d.aviso||"");
+  status("✓ Borrador listo. Revísalo, edítalo y apruébalo tú.")};
+ const saveFb=async(statusFb,channel)=>{
+  const text=$("pfBody").value.trim();
+  if(!text){status("⚠ Genera o escribe los comentarios primero.");return null}
+  const x=await apiD1("POST","/api/feedback",{student_id:s.d1_id,body:text,channel,status:statusFb,ai_assisted:aiUsed});
+  if(!x.ok){status("No se pudo guardar: "+x.error);return null}
+  return text};
+ $("pfSaveDraft").onclick=async()=>{if(await saveFb("draft","site"))toast("✓ Borrador guardado en D1, sin enviar.")};
+ $("pfSendSite").onclick=async()=>{if(await saveFb("sent","site")){toast("✓ Comentarios enviado en el sitio.");openProfile(s)}};
+ $("pfSendWa").onclick=async()=>{
+  const text=await saveFb("sent","whatsapp");if(!text)return;
+  if(!phoneOf(s)){status("Comentarios guardado, pero el alumno no tiene WhatsApp registrado.");return}
+  window.open("https://wa.me/"+phoneOf(s)+"?text="+encodeURIComponent(text),"_blank","noopener");
+  toast("✓ Comentarios aprobado: WhatsApp abierto con el mensaje listo.")};
+ document.querySelectorAll("[data-resolve]").forEach(b=>b.onclick=async()=>{
+  const x=await apiD1("PATCH","/api/mistakes/"+b.dataset.resolve,{status:"resolved"});
+  if(!x.ok){status("No se pudo: "+x.error);return}toast("✓ Error marcado resuelto.");openProfile(s)});
  document.querySelectorAll("[data-play-sub]").forEach(b=>b.onclick=async()=>{
   const slot=document.querySelector(`[data-play-slot="${b.dataset.playSub}"]`);
   b.disabled=true;b.textContent="Cargando audio…";
   try{const t=await auth.currentUser.getIdToken();
-   const r=await fetch("/api/submissions/"+b.dataset.playSub+"/audio",
-    {headers:{Authorization:"Bearer "+t}});
-   if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||("Error "+r.status))}
+   const rr=await fetch("/api/submissions/"+b.dataset.playSub+"/audio",{headers:{Authorization:"Bearer "+t}});
+   if(!rr.ok){const j=await rr.json().catch(()=>({}));throw new Error(j.error||("Error "+rr.status))}
    const a=document.createElement("audio");a.controls=true;a.style.width="100%";
-   a.src=URL.createObjectURL(await r.blob());slot.innerHTML="";slot.appendChild(a);
+   a.src=URL.createObjectURL(await rr.blob());slot.innerHTML="";slot.appendChild(a);
    b.textContent="Escuchar grabación";a.play().catch(()=>{});
   }catch(e){b.textContent="Audio no disponible";slot.textContent=e.message}
-  b.disabled=false;});
- document.querySelectorAll("[data-resolve]").forEach(b=>b.onclick=async()=>{
-  const x=await apiD1("PATCH","/api/mistakes/"+b.dataset.resolve,{status:"resolved"});
-  if(!x.ok){status("No se pudo: "+x.error);return}toast("✓ Error marcado resuelto.");openProfile(s);});
- let rec=null,chunks=[],recStarted=0,recTimer=null;
- $("pfRecord").onclick=async()=>{
-  if(rec&&rec.state==="recording"){rec.stop();return}
-  try{
-   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-   const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(x=>{try{return MediaRecorder.isTypeSupported(x)}catch(e){return false}});
-   try{rec=new MediaRecorder(stream,{audioBitsPerSecond:24000,...(mime?{mimeType:mime}:{})})}catch(e){rec=new MediaRecorder(stream)}
-   chunks=[];
-   rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-   rec.onstop=async()=>{clearTimeout(recTimer);stream.getTracks().forEach(t=>t.stop());
-    const duration=Math.max(1,Math.min(60,Math.round((Date.now()-recStarted)/1000)));
-    const blob=new Blob(chunks,{type:rec.mimeType||mime||"audio/webm"});
-    if(!blob.size){$("pfRecState").textContent="Audio vacío: graba de nuevo.";return}
-    $("pfRecState").textContent="Transcribiendo con Workers AI…";
-    const buf=await blob.arrayBuffer();let bin="";
-    new Uint8Array(buf).forEach(c=>bin+=String.fromCharCode(c));
-    await draft({audio_base64:btoa(bin),mime:blob.type,duration_seconds:duration});
-    $("pfRecState").textContent="";};
-   recStarted=Date.now();rec.start(250);
-   $("pfRecState").textContent="Grabando… toca otra vez para parar (máx. 1 minuto).";
-   recTimer=setTimeout(()=>{if(rec&&rec.state==="recording")rec.stop()},60000);
-  }catch(e){status("No se pudo grabar: permite el micrófono o escribe la nota.");}};
- const saveFb=async(statusFb,channel)=>{
-  const text=$("pfBody").value.trim();
-  if(!text){status("⚠ Genera o escribe los comentarios primero.");return null}
-  const mistakes=($("pfMistakes")?$("pfMistakes").value:"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
-   const parts=l.split("|").map(x=>x.trim());
-   const ex=(parts[2]||"").split("→").map(x=>x.trim());
-   return{category:(parts[0]||"otro").toLowerCase(),note:parts[1]||parts[0]||"",
-    example_wrong:ex[0]||"",example_right:ex[1]||""};});
-  const x=await apiD1("POST","/api/feedback",{student_id:s.d1_id,body:text,
-   channel,status:statusFb,ai_assisted:aiUsed,submission_id:subId||undefined,mistakes});
-  if(!x.ok){status("No se pudo guardar: "+x.error);return null}
-  if(x.mistakes_saved)status("✓ "+x.mistakes_saved+" error(es) guardado(s) para el inicio de la próxima clase.");
-  return text;};
- $("pfSaveDraft").onclick=async()=>{if(await saveFb("draft","site"))toast("✓ Borrador guardado en D1, sin enviar.")};
- $("pfSendSite").onclick=async()=>{if(await saveFb("sent","site")){toast("✓ Comentarios enviado en el sitio: aviso en la campana del alumno.");openProfile(s);}};
- $("pfSendWa").onclick=async()=>{
-  const text=await saveFb("sent","whatsapp");if(!text)return;
-  const phone=phoneOf(s);
-  if(!phone){status("Comentarios guardado, pero el alumno no tiene WhatsApp registrado.");return}
-  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(text),"_blank","noopener");
-  toast("✓ Comentarios aprobado: WhatsApp abierto con el mensaje listo.");};
+  b.disabled=false});
 }
-document.addEventListener("click",async e=>{
- if(e.target.id!=="qmSave")return;
- const sid=Number($("qmStudent").value),note=$("qmNote").value.trim();
- if(!sid){status("⚠ Elige el alumno primero.");return}
- if(!note){status("⚠ Escribe la nota del error.");$("qmNote").focus();return}
- status("Guardando error en D1…");
- const r=await apiD1("POST","/api/mistakes",{student_id:sid,category:$("qmCat").value,
-  session_num:$("qmSession").value?Number($("qmSession").value):undefined,note,source:"clase"});
- if(!r.ok){status("No se pudo guardar el error: "+r.error);return}
- $("qmNote").value="";toast("✓ Error guardado en el perfil del alumno.");});
-
-
-function waContext(s){
- const next=[...sessions].filter(x=>x.status!=="done"&&x.status!=="cancelled"
-  &&(!s.groupId||String(x.group_id)===String(s.groupId)||x.grupo===s.groupName))
-  .sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0];
- const task=[...tasks].filter(t=>t.status==="published"
-  &&(!s.groupId||String(t.group_id)===String(s.groupId)||t.grupo===s.groupName))[0];
- const ev=[...evaluations].filter(x=>String(x.student_id)===String(s.d1_id))
-  .sort((a,b)=>String(b.evaluated_at||"").localeCompare(String(a.evaluated_at||"")))[0];
- const fmt=v=>{const d=new Date(v);return isNaN(d)?"":d.toLocaleString("es-ES",
-  {timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})};
- const half=s.payment_total!=null?Math.round(Number(s.payment_total)*50)/100:null;
- const cuotaPend=s.payment_first_status!=="pagado"?"1ª cuota (mitad ahora)"
-  :(s.payment_second_status!=="pagado"?"2ª cuota (mitad al final)":"");
- return {nombre:(s.name||"").split(/\s+/)[0]||s.name||"",grupo:s.groupName||"tu grupo",
-  nivel:s.level||"",fecha:next?fmt(next.starts_at):"",zoom:next?(next.zoom_url||""):"",
-  sesion:next?(next.topic||""):"",tarea:task?task.title:"",
-  entrega:task&&task.due_at?fmt(task.due_at):"",
-  resultado:s.assessment_level?("evaluación rápida "+s.assessment_level+" · "
-   +s.assessment_score+"/"+s.assessment_total)
-   :(ev?((ev.type||"evaluación")+" "+ev.score+"/"+(ev.max_score||10)):""),
-  cuota:half!=null&&cuotaPend?(cuotaPend+": "+half+" "+(s.payment_currency||"")):""};}
-const waFill=(txt,s)=>{const c=waContext(s);
- return String(txt||"").replace(/\{(\w+)\}/g,(m,k)=>c[k]||"")
-  .replace(/[ \t]{2,}/g," ").replace(/[:·]\s*(\n|$)/g,"$1").trim()};
-function openWaStudent(s){
- if(!s.phone){openModal("WhatsApp · "+s.name,
-  `<p><b>Este alumno no tiene número WhatsApp registrado.</b></p>
-   <p>Pídeselo o regístralo en su perfil y vuelve a tocar «WhatsApp · plantilla».</p>`);
-  status("Sin número WhatsApp registrado para "+s.name+".");return}
- openModal("WhatsApp · "+s.name,`<label>Plantilla</label>
-  <select id="waTpl">${Object.entries(waTemplates).map(([k,v])=>
-   `<option value="${k}">${esc(v.label)}</option>`).join("")}</select>
-  <label>Vista previa (puedes editarla antes de enviar)</label>
-  <textarea id="waPreview" rows="6"></textarea>
-  <p class="em">Variables: {nombre} {grupo} {nivel} {fecha} {zoom} {sesion} {tarea} {entrega} {resultado} {cuota}. Se rellenan con datos reales; lo que no exista queda vacío.</p>
-  <div class="row"><a class="btn navy" id="waSend" target="_blank" rel="noopener"
-   style="background:#0B3D6E;color:#fff">Abrir WhatsApp con este mensaje</a></div>`);
- const paint=()=>{const txt=waFill(waTemplates[$("waTpl").value].text,s);
-  $("waPreview").value=txt;sync()};
- const sync=()=>{$("waSend").href="https://wa.me/"+String(s.phone).replace(/\D/g,"")
-  +"?text="+encodeURIComponent($("waPreview").value)};
- $("waTpl").onchange=paint;$("waPreview").oninput=sync;paint();
- status("Elige plantilla, revisa la vista previa y toca «Abrir WhatsApp». Nada se envía solo.");}
-$("waTemplatesBtn").onclick=()=>{
- openModal("Plantillas WhatsApp y número de negocio",
-  `<label>Número WhatsApp Business de Spanish with Mo (con código de país, solo dígitos)</label>
-   <input id="waBizNum" inputmode="tel" placeholder="Ej.: 20xxxxxxxxxx" value="${esc(waBusiness)}">
-   <p class="em">Al guardarlo, los botones públicos de WhatsApp del sitio pasan a este número. Déjalo vacío para seguir con el número actual.</p>`
-  +Object.entries(waTemplates).map(([k,v])=>
-   `<label>${esc(v.label)}</label><textarea data-wa-tpl="${k}" rows="3">${esc(v.text)}</textarea>`).join("")
-  +`<p class="em">Variables: {nombre} {grupo} {nivel} {fecha} {zoom} {sesion} {tarea} {entrega} {resultado} {cuota}</p>
-   <div class="row"><button class="btn navy" id="waTplSave" type="button"
-    style="background:#0B3D6E;color:#fff">Guardar en D1</button></div>`);
- $("waTplSave").onclick=async()=>{
-  const templates={};document.querySelectorAll("[data-wa-tpl]").forEach(t=>{
-   templates[t.dataset.waTpl]=t.value.trim()});
-  status("Guardando plantillas WhatsApp en D1…");
-  const r=await apiD1("PUT","/api/settings/whatsapp",
-   {whatsapp_business:$("waBizNum").value,whatsapp_templates:templates});
-  if(!r.ok){status("No se pudo guardar: "+r.error);return}
-  waBusiness=r.whatsapp_business||"";
-  Object.keys(templates).forEach(k=>{if(waTemplates[k])waTemplates[k].text=templates[k]});
-  closeModal();toast("✓ Plantillas WhatsApp guardadas en D1"
-   +(waBusiness?". Los botones públicos usarán el número de negocio.":"."));};};
-$("waGroup").onclick=()=>{
- const list=scoped(),conTel=list.filter(s=>s.phone);
- if(!conTel.length){status("Sin números WhatsApp registrados en este grupo ("
-  +list.length+" alumno(s), 0 con teléfono). Los teléfonos vienen de Firebase; "
-  +"Falta la columna de WhatsApp en D1.");return}
- openModal("Aviso WhatsApp · "+$("swm-active-group-name").textContent,
-  `<p>${list.length} alumno(s) en el grupo · ${conTel.length} con teléfono registrado.</p>
-   <label>Mensaje</label><textarea id="waTxt" placeholder="Aviso para el grupo…"></textarea>
-   <div id="waLinks" class="row"></div>`);
- const paint=()=>{const txt=$("waTxt").value.trim();
-  $("waLinks").innerHTML=conTel.map(s=>
-   `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(s.phone)}${txt?"?text="+encodeURIComponent(txt):""}">WhatsApp · ${esc(s.name)}</a>`).join("")};
- $("waTxt").oninput=paint;paint();
- status("Escribe el aviso y toca el botón WhatsApp de cada alumno ("+conTel.length+" con teléfono).")};
-// Arranque con tiempo límite: nunca «Cargando» para siempre
-setTimeout(()=>{if(!loaded)status("La carga tarda más de lo normal. "
- +"Revisa tu conexión y entra con tu cuenta de profesor; si sigue así, pulsa Ctrl+Shift+R.")},12000);
+/* Topbar / shell */
+let qTimer;
+$("q").addEventListener("input",()=>{
+ PanelState.query=$("q").value.trim();
+ if(PanelState.tab!=="alumnos")PanelState.tab="alumnos";
+ render();clearTimeout(qTimer);
+ const q=PanelState.query;if(!q)return;
+ qTimer=setTimeout(async()=>{
+  if(!PanelState.canD1()){status("⚠ "+PanelState.reasonD1()+" Mostrando solo el filtro local.");return}
+  status("Buscando «"+q+"» en D1…");
+  const r=await apiD1("GET","/api/students?q="+encodeURIComponent(q));
+  status(r.ok?("D1: "+r.items.length+" resultado(s) para «"+q+"»."):("No se pudo buscar en D1: "+r.error))},500)});
+$("clearSearch").onclick=()=>{$("q").value="";PanelState.query="";render();status("Búsqueda limpia.");$("q").focus()};
+$("burger").onclick=()=>$("shell").classList.toggle("open");
+$("manualStudentTop").onclick=()=>actions.manual();
+$("reconnectBtn").onclick=()=>{
+ if(!auth.currentUser){status("Sin sesión: entra con tu cuenta de profesor para cargar D1.");return}
+ status("Verificando sesión y reconectando con D1…");load()};
+$("modalClose").onclick=closeModal;
+$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+setTimeout(()=>{if(!loaded)status("La carga tarda más de lo normal. Revisa tu conexión y entra con tu cuenta de profesor.")},12000);
 const swmIsTeacher=async u=>{try{const t=await u.getIdToken();
  const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t}});
  const j=await r.json().catch(()=>({}));return r.ok&&j.role==="teacher"}catch(e){return false}};
-const swmStudentOut=()=>{location.replace("/panel/")};
 onAuthStateChanged(auth,async u=>{
- user=u;PanelState.set({authOk:!!u});
- if(u&&!(await swmIsTeacher(u))){loaded=true;status("Este panel es solo para el profesor. Te llevo a tu panel de alumno…");swmStudentOut();return}
- if(!u){loaded=true;$("msg").style.display="block";
-  $("msg").innerHTML='Entra primero con tu cuenta de profesor para ver los datos. <a class="btn navy" href="/login/">Entrar</a>';
-  status("Sin sesión: entra con tu cuenta de profesor para cargar D1.");render();return}
+ PanelState.authOk=!!u;
+ if(u&&!(await swmIsTeacher(u))){loaded=true;status("Este panel es solo para el profesor. Te llevo a tu panel de alumno…");location.replace("/panel/");return}
+ if(!u){loaded=true;PanelState.d1Online=false;render();
+  status("Sin sesión: entra con tu cuenta de profesor para cargar D1.");
+  $("view").innerHTML='<div class="empty"><b>Entra con tu cuenta de profesor</b>Para ver solicitudes, alumnos, sesiones y tareas.<div class="row" style="justify-content:center"><a class="btn navy" href="/login/">Entrar</a></div></div>';
+  return}
  load()});
 render();
-</script><script type="module" src="../teacher-shell.js?v=20261227-rutas"></script><script type="module" src="/assets/swm-placement-teacher.js?v=20261227-lectura-grabada"></script></body></html>
+</script>
+<script type="module" src="../teacher-shell.js?v=20261227-alumnos-cc"></script>
+<script type="module" src="/assets/swm-placement-teacher.js?v=20261227-alumnos-cc"></script>
+</body></html>
