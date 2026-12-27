@@ -747,6 +747,49 @@ async function transcribeCached(env, bytes) {
     await aiCacheStore(env, "transcript", hit.key, { transcript });
   return { transcript, cached: false, hash };
 }
+
+// ---- Test de nivel adaptativo (15 puntos: 14 preguntas + 1 grabación) ----
+// Público con anti-spam: registro con teléfono O Gmail, audio en D1 por
+// trozos (sin R2), transcripción y borrador IA para Mo. La recomendación
+// la confirma Mo en la primera conversación; la IA no promete 100%.
+async function ensurePlacementSchema(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS placement_tests(" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, full_name TEXT NOT NULL," +
+    "contact_type TEXT NOT NULL, phone TEXT, email TEXT," +
+    "chosen_level TEXT, recommended_level TEXT, recommended_sublevel TEXT," +
+    "score INTEGER, total INTEGER, skill_detail TEXT, answers TEXT," +
+    "speaking_prompt TEXT, audio_mime TEXT, audio_size INTEGER," +
+    "audio_duration INTEGER, transcript TEXT, ai_draft TEXT," +
+    "student_id INTEGER, status TEXT DEFAULT 'pending'," +
+    "created_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS placement_audio_chunks(" +
+    "placement_id INTEGER NOT NULL, chunk_index INTEGER NOT NULL," +
+    "data_base64 TEXT NOT NULL, PRIMARY KEY(placement_id, chunk_index))").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_placement_created " +
+    "ON placement_tests(created_at)").run();
+}
+const PLACEMENT_SKILLS = ["Gramática","Vocabulario","Lectura","Escucha","Conversación"];
+function placementResult(answers) {
+  const bands = ["A1","A2","B1"], bySkill = {}, byBand = {};
+  let score = 0;
+  for (const a of answers) {
+    bySkill[a.skill] = bySkill[a.skill] || [0,0];
+    byBand[a.band] = byBand[a.band] || [0,0];
+    bySkill[a.skill][1]++; byBand[a.band][1]++;
+    if (a.correct) { score++; bySkill[a.skill][0]++; byBand[a.band][0]++; }
+  }
+  let level = "A1";
+  for (const b of bands) {
+    const v = byBand[b];
+    if (v && v[1] >= 2 && v[0] / v[1] >= 0.5) level = b;
+  }
+  const v = byBand[level] || [0,1], pct = v[1] ? v[0] / v[1] : 0;
+  const sub = level + "." + (pct < 0.4 ? "1" : pct < 0.8 ? "2" : "3");
+  const detail = PLACEMENT_SKILLS.filter(k => bySkill[k])
+    .map(k => k + ": " + bySkill[k][0] + "/" + bySkill[k][1]).join(" · ");
+  return { score, total: answers.length, level, sublevel: sub, detail, bySkill, byBand };
+}
+
 async function activeStudent(env, payload) {
   const me = await env.DB.prepare(
     "SELECT id,full_name,status,group_id,level FROM students " +
@@ -1160,6 +1203,109 @@ async function api(request, env, url) {
     },86400);
     return json({ ok: true, cache: cached.cache, kv: cached.kv, ...cached.value });
   }
+
+  if (url.pathname === "/api/placement" && request.method === "POST") {
+    const b = await request.json().catch(() => ({}));
+    if (String(b.website || "").trim())
+      return json({ ok: true, message: "Resultado recibido." });
+    const full_name = String(b.full_name || b.name || "").trim().slice(0, 120);
+    const email = String(b.email || "").trim().toLowerCase().slice(0, 160);
+    const phone = String(b.phone || b.whatsapp || "").replace(/[^0-9+]/g, "").slice(0, 20);
+    const contact_type = email ? "gmail" : "phone";
+    const chosen = ["A1","A2","B1","Conversación","No sé"].includes(b.chosen_level)
+      ? b.chosen_level : "No sé";
+    const answers = Array.isArray(b.answers) ? b.answers.slice(0, 14).map(a => ({
+      skill: PLACEMENT_SKILLS.includes(a && a.skill) ? a.skill : null,
+      band: ["A1","A2","B1"].includes(a && a.band) ? a.band : null,
+      correct: !!(a && a.correct),
+    })).filter(a => a.skill && a.band) : [];
+    if (!full_name) return json({ ok:false, error:"Escribe tu nombre" }, 400);
+    if (!email && phone.replace(/\D/g,"").length < 8)
+      return json({ ok:false, error:"Escribe tu teléfono o tu Gmail (uno de los dos)" }, 400);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return json({ ok:false, error:"Gmail no válido; o usa tu teléfono" }, 400);
+    if (answers.length !== 14)
+      return json({ ok:false, error:"Completa las 14 preguntas antes de enviar" }, 400);
+    const audio = validateAiAudio(b.audio_base64, b.audio_mime, b.audio_duration);
+    if (audio.error) return json({ ok:false, error:audio.error }, 400);
+    await ensurePlacementSchema(env);
+    const recent = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM placement_tests WHERE created_at>datetime('now','-1 day') " +
+      "AND ((?<>'' AND lower(email)=lower(?)) OR (?<>'' AND phone=?))")
+      .bind(email, email, phone, phone).first();
+    if (recent && recent.n >= 5)
+      return json({ ok:false, error:"429: ya recibimos tu test hoy; Mo te contacta" }, 429);
+    const res = placementResult(answers);
+    const prompt = String(b.speaking_prompt || "").slice(0, 300);
+    let transcript = "", draft = "";
+    if (env.AI) {
+      try { transcript = (await transcribeCached(env, audio.bytes)).transcript || ""; }
+      catch (e) { transcript = ""; }
+      if (transcript) {
+        try {
+          draft = await aiText(env,
+            "Eres Mo, profesor de español para egipcios. Borrador SOLO para el profesor, " +
+            "sin nota final y sin prometer exactitud. Test adaptativo: nivel recomendado " +
+            res.sublevel + ", aciertos " + res.score + "/" + res.total + ", detalle " +
+            res.detail + ". Transcripción de su grabación (puede tener errores): «" +
+            transcript.slice(0, 1500) + "». Escribe en español simple, máximo 6 líneas: " +
+            "qué se entiende de su habla, 2 errores probables, y qué confirmar en la " +
+            "primera conversación.", 350);
+        } catch (e) { draft = ""; }
+      }
+    }
+    if (!draft) draft = "Borrador IA no disponible: escucha la grabación y confirma el nivel " +
+      res.sublevel + " en la primera conversación. Detalle: " + res.detail + ".";
+    let studentId = null;
+    if (email) {
+      try {
+        await ensureReservaSchema(env);
+        const prev = await env.DB.prepare(
+          "SELECT id FROM students WHERE lower(email)=lower(?)").bind(email).first();
+        if (prev) {
+          studentId = prev.id;
+          await env.DB.prepare(
+            "UPDATE students SET assessment_level=?,assessment_score=?,assessment_total=?," +
+            "assessment_detail=?,suggested_level=? WHERE id=?")
+            .bind(res.level, res.score, res.total, res.detail, res.sublevel, prev.id).run()
+            .catch(() => {});
+        } else {
+          const ins = await env.DB.prepare(
+            "INSERT INTO students(full_name,email,phone,level,status,assessment_level," +
+            "assessment_score,assessment_total,assessment_detail,suggested_level,request_source,requested_at) " +
+            "VALUES(?,?,?,?, 'pending',?,?,?,?,?,'test-nivel',CURRENT_TIMESTAMP)")
+            .bind(full_name, email, phone || null, res.sublevel, res.level,
+              res.score, res.total, res.detail, res.sublevel).run();
+          studentId = ins.meta && ins.meta.last_row_id || null;
+        }
+      } catch (e) { studentId = null; }
+    }
+    const ins = await env.DB.prepare(
+      "INSERT INTO placement_tests(full_name,contact_type,phone,email,chosen_level," +
+      "recommended_level,recommended_sublevel,score,total,skill_detail,answers," +
+      "speaking_prompt,audio_mime,audio_size,audio_duration,transcript,ai_draft,student_id) " +
+      "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+      .bind(full_name, contact_type, phone || null, email || null, chosen,
+        res.level, res.sublevel, res.score, res.total, res.detail,
+        JSON.stringify(answers), prompt, audio.mime, audio.bytes.length,
+        audio.duration, transcript || null, draft, studentId).run();
+    const pid = ins.meta && ins.meta.last_row_id;
+    const CH = 180000;
+    for (let i = 0, k = 0; i < audio.base64.length; i += CH, k++) {
+      await env.DB.prepare(
+        "INSERT INTO placement_audio_chunks(placement_id,chunk_index,data_base64) VALUES(?,?,?)")
+        .bind(pid, k, audio.base64.slice(i, i + CH)).run();
+    }
+    await notifyTeacher(env, "test-nivel", "Nuevo test de nivel: " + full_name,
+      res.sublevel + " · " + res.score + "/" + res.total + " · " + res.detail +
+      " · contacto: " + (email || phone), studentId);
+    try { await track(env, "placement", res.sublevel); } catch (e) {}
+    return json({ ok:true, id:pid, level:res.level, sublevel:res.sublevel,
+      score:res.score, total:res.total, detail:res.detail,
+      transcript: transcript || null,
+      message:"Guardado en D1 ✓ Mo escucha tu grabación y confirma tu nivel en la primera conversación." }, 201);
+  }
+
   if (url.pathname === "/api/access-request" && request.method === "POST") {
     // Solicitud de acceso del alumno: nombre, correo, teléfono, nivel.
     // Se guarda en D1 con estado pending; Mohamed aprueba desde el panel.
@@ -2386,6 +2532,37 @@ async function api(request, env, url) {
           aciertos:answers.filter(a=>a.correct===1).length,
           errores_abiertos:mistakes.filter(m=>m.status!=="resolved").length,
           errores_por_categoria:byCat, actividad_por_sesion:bySession } });
+    }
+
+    // Tests de nivel adaptativos (solo profesor): resultado, detalle por
+    // habilidad, transcripción, borrador IA y grabación guardada en D1.
+    if (path === "/api/placement" && method === "GET") {
+      await ensurePlacementSchema(env);
+      const { results } = await env.DB.prepare(
+        "SELECT id,full_name,contact_type,phone,email,chosen_level," +
+        "recommended_level,recommended_sublevel,score,total,skill_detail," +
+        "speaking_prompt,audio_mime,audio_size,audio_duration,transcript," +
+        "ai_draft,student_id,status,created_at FROM placement_tests " +
+        "ORDER BY id DESC LIMIT 50").all();
+      return json({ ok:true, items: results || [] });
+    }
+    const placementAudio = path.match(/^\/api\/placement\/(\d+)\/audio$/);
+    if (placementAudio && method === "GET") {
+      await ensurePlacementSchema(env);
+      const id = Number(placementAudio[1]);
+      const row = await env.DB.prepare(
+        "SELECT audio_mime FROM placement_tests WHERE id=?").bind(id).first();
+      if (!row) return notFound("El test de nivel");
+      const { results } = await env.DB.prepare(
+        "SELECT data_base64 FROM placement_audio_chunks WHERE placement_id=? " +
+        "ORDER BY chunk_index").bind(id).all();
+      const b64 = (results || []).map(r => r.data_base64).join("");
+      if (!b64) return notFound("La grabación");
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new Response(bytes, { headers: {
+        "content-type": row.audio_mime || "audio/webm",
+        "cache-control": "no-store" } });
     }
     // Registrar error rápido durante la clase.
     if (path === "/api/mistakes" && method === "POST") {
