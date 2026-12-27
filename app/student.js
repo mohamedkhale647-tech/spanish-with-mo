@@ -10,7 +10,9 @@ export const SESSIONS=[{n:1,t:"Anécdotas: ¡qué me pasó!",d:"2026-11-11",slug
 const NAV=[["Inicio","/","<svg viewBox=\"0 0 24 24\"><path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/></svg>"],["Mi panel","/panel/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16\"/></svg>"],["Sesiones","/sesiones/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Mi perfil","/perfil/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4-6 8-6s7 2 8 6\"/></svg>"],["Mis tareas","/mis-tareas/","<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 11h6M9 15h4\"/></svg>"],["Calendario","/calendario/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Asistencia","/asistencia/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 12l5 5L20 6\"/></svg>"],["Comunidad","/comunidad/","<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5\"/></svg>"],["Recursos","/recursos/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5zM9 4v16\"/></svg>"],["Historial","/historial/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h16\"/></svg>"],["Directorio","/directorio/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"],["Progreso","/progreso/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5M4 19h16M8 15l4-5 3 3 5-7\"/></svg>"],["Biblioteca","/biblioteca/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 1-4 15-3-1z\"/></svg>"],["Notificaciones","/notificaciones/","<svg viewBox=\"0 0 24 24\"><path d=\"M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0\"/></svg>"],["Configuración","/configuracion/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z\"/></svg>"],["Preguntas","/preguntas/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5A2.5 2.5 0 1 1 12 12v1.5M12 17h.01\"/></svg>"],["Pagos","/pagos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 10h18M7 15h4\"/></svg>"],["Contacto","/contacto/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>"],["Expresiones","/es/expresiones/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h10\"/></svg>"],["Vídeos","/es/videos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9l5 3-5 3z\"/></svg>"],["Método","/metodo/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5M4 12h16M12 5v14\"/></svg>"]];
 const ts=v=>{if(!v)return null;if(v.toDate)return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
 const fmt=v=>{const d=ts(v);return d?d.toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",year:"numeric"}):"—"};
-const mine=(x,u)=>{const e=(u.email||"").toLowerCase();return [x.student_email,x.email,x.studentEmail].some(v=>String(v||"").toLowerCase()===e)||x.student_id===u.uid||x.studentId===u.uid||x.uid===u.uid};
+const mine=(x,u)=>{const e=String(u&&u.email||"").trim().toLowerCase(),uid=String(u&&u.uid||"");
+ return (!!e&&[x.student_email,x.email,x.studentEmail].some(v=>String(v||"").trim().toLowerCase()===e))||
+ (!!uid&&[x.student_id,x.studentId,x.uid,x.created_by_id].some(v=>String(v||"")===uid))};
 async function apiD1(u,method,path,body){try{const t=await u.getIdToken();
  const r=await fetch(path,{method,headers:{Authorization:"Bearer "+t,"content-type":"application/json"},
  body:body===undefined?undefined:JSON.stringify(body)});
@@ -21,10 +23,10 @@ const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com","
 export const isTeacherUser=u=>TEACHER_EMAILS.includes(String(u&&u.email||"").toLowerCase());
 const STUDENT_FIRST_EMAIL="mohamedkhale647@gmail.com";
 const isStudentFirstUser=u=>String(u&&u.email||"").toLowerCase()===STUDENT_FIRST_EMAIL;
-// Consultas propias: con reglas seguras de Firestore un alumno solo puede
-// listar lo suyo (las reglas no filtran); el profesor lee la colección.
-async function ownAll(name,u,fields=["student_email","email"]){
- if(isTeacherUser(u))return all(name);
+// Consultas propias SIEMPRE: ni el profesor en vista alumno ni la cuenta
+// 647 leen entregas/notas de otros desde páginas de estudiante. Las páginas
+// de gestión del profesor piden la colección explícitamente con all().
+async function ownAll(name,u,fields=["student_email","email","student_id","uid","created_by_id"]){
  const seen=new Map(),email=String(u.email||"").toLowerCase();
  for(const f of fields){
   for(const v of (f==="student_id"||f==="uid"||f==="created_by_id")?[u.uid]:[email,u.email]){
@@ -35,7 +37,9 @@ async function ownAll(name,u,fields=["student_email","email"]){
  return [...seen.values()].filter(x=>mine(x,u));
 }
 async function groupAll(name,u,group){
- if(isTeacherUser(u)||!group)return all(name);
+ // Sin grupo no se lee toda la colección: eso exponía avisos/contenido de
+ // otros grupos. Solo se consulta el grupo propio ya asignado.
+ if(!group)return[];
  const seen=new Map();
  for(const f of ["group","grupo"]){
   try{const s=await getDocs(query(collection(db,name),where(f,"==",String(group))));
@@ -44,7 +48,12 @@ async function groupAll(name,u,group){
  return [...seen.values()];
 }
 async function me(u){
- if(isTeacherUser(u))return{name:u.displayName||"Mo",level:"B1.1",group:"",status:"activo",_teacher:true};
+ // La cuenta 647 entra como alumno: su perfil es SU fila, no un perfil
+ // genérico de profesor. Otros profesores en vista previa tampoco heredan
+ // datos de alumnos: solo ven su propia fila si existe.
+ if(isTeacherUser(u)&&!isStudentFirstUser(u)&&
+   new URLSearchParams(location.search).get("preview")!=="alumno")
+  return{name:u.displayName||"Mo",level:"B1.1",group:"",status:"activo",_teacher:true};
  try{const d=await getDoc(doc(db,"students",u.uid));
   if(d.exists())return{...d.data(),id:d.id,_col:"students"}}catch(e){}
  for(const c of["students","allowed_students"]){
@@ -660,10 +669,12 @@ async historial(u,p){
 }
 ,async directorio(u,p){
  const grp=String(p.group||p.grupo||"");
- const rows=isTeacherUser(u)?await all("students"):(grp?await groupAll("students",u,grp):[]);
- const students=rows.filter(x=>!/test|prueba|example/i.test(x.email||"")&&(isTeacherUser(u)||String(x.group||x.grupo||"")===grp));
+ const teacherView=isTeacherUser(u)&&!isStudentFirstUser(u)&&
+  new URLSearchParams(location.search).get("preview")!=="alumno";
+ const rows=teacherView?await all("students"):await ownAll("students",u,["email","uid"]);
+ const students=rows.filter(x=>!/test|prueba|example/i.test(x.email||"")&&(teacherView||mine(x,u)));
  const card=x=>`<section class="card"><div class="ava">${esc((clean(x.name||x.nombre||x.email||"?")[0]||"?").toUpperCase())}</div><h2>${esc(clean(x.name||x.nombre||"Estudiante"))}</h2><p><span class="tag">${esc(x.level||x.nivel||"B1.1")}</span> <span class="tag">${esc(x.group||x.grupo||"Sin grupo")}</span></p><p><a href="/comunidad/">Ver comunidad →</a></p></section>`;
- $("body").innerHTML=`<section class="kpis">${kpi(students.length,"Estudiantes egipcios")}${kpi(p.group||p.grupo||"—","Tu grupo")}${kpi(p.level||p.nivel||"B1.1","Tu nivel")}</section>
+ $("body").innerHTML=`<section class="kpis">${kpi(students.length,teacherView?"Estudiantes egipcios":"Tu tarjeta")}${kpi(p.group||p.grupo||"—","Tu grupo")}${kpi(p.level||p.nivel||"B1.1","Tu nivel")}</section>
  <section class="card" style="margin-bottom:18px"><label>Buscar compañero</label><input id="q" placeholder="Nombre, nivel o grupo…"></section>
  <div class="grid" id="list">${students.map(card).join("")||'<div class="msg">Aún no hay estudiantes registrados.</div>'}</div>`;
  $("q").oninput=e=>{const q=e.target.value.toLowerCase();$("list").innerHTML=students.filter(x=>JSON.stringify([x.name,x.nombre,x.level,x.nivel,x.group,x.grupo]).toLowerCase().includes(q)).map(card).join("")||'<div class="msg">Sin resultados.</div>'};
@@ -751,7 +762,7 @@ async historial(u,p){
 }
 ,async gestion(u,p){
  if(!isTeacherUser(u)){$("body").innerHTML=`<div class="msg"><b>Solo para el profesor.</b> Entraste con <b>${esc(u.email||"")}</b> y ese correo no está en la lista de profesores.</div>`;return}
- const [students,subs]=await Promise.all([all("students"),ownAll("ent_Submission",u)]);
+ const [students,subs]=await Promise.all([all("students"),all("ent_Submission")]);
  const list=students.filter(x=>!/test|prueba|example/i.test(x.email||""));
  const byEmail={};subs.forEach(x=>{const e=String(x.student_email||x.email||"").toLowerCase();byEmail[e]=(byEmail[e]||0)+1});
  $("body").innerHTML=`<section class="kpis">${kpi(list.length,"Estudiantes")}${kpi(list.filter(x=>/pend/i.test(x.status||x.estado||"")).length,"Pendientes")}${kpi(subs.length,"Entregas totales")}</section>

@@ -74,7 +74,41 @@ html[data-swm-theme="dark"] .top{background:#000;border-bottom-color:#333}
  .stu{padding:18px!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-movil"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-revision-total"><script src="/assets/swm-theme.js?v=20261227-revision-total"></script><meta name="robots" content="noindex,nofollow"></head><body>
+
+/* Tareas fit 2026-12-27: la capa global no debe estrechar las tarjetas.
+   UI/UX Pro Max dentro de la identidad: 2 tarjetas anchas, identidad sin
+   partir nombre/correo, botones 44px+, móvil 390 y noche negra. */
+html body #grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;align-items:stretch}
+html body .head .row{align-items:stretch}
+html body .head .row .btn{min-height:48px;white-space:nowrap}
+html body .stu{min-width:0;overflow:hidden}
+html body .stu-h{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:start;gap:12px}
+html body .stu-ava{width:48px;height:48px;flex:none}
+html body .stu-id{min-width:0}
+html body .stu-name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+html body .stu-meta{display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
+html body .stu-h .badge{margin:0;white-space:nowrap}
+html body .fb-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body .ctrl-row{grid-template-columns:110px minmax(0,1fr) minmax(0,1fr)!important}
+html body .selbar .selrow label{display:inline-flex;align-items:center;gap:8px;min-width:0}
+html body .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:1180px){html body #grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:760px){
+ html body .kpis{grid-template-columns:minmax(0,1fr)!important}
+ html body .head .row,html body .head .row .btn{width:100%}
+ html body .stu-h{grid-template-columns:44px minmax(0,1fr)}
+ html body .stu-ava{width:44px;height:44px}
+ html body .stu-h .badge{grid-column:2;justify-self:start}
+ html body .ctrl-row{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:430px){
+ html body .content{padding:18px 14px 40px!important}
+ html body .stu{padding:18px!important}
+ html body .fb-row{grid-template-columns:minmax(0,1fr)!important}
+ html body .tabs{gap:12px}
+}
+html[data-swm-theme="dark"] body .stu-name,html[data-swm-theme="dark"] body .stu-meta{color:#fff!important}
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-movil"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-privacidad-tareas"><script src="/assets/swm-theme.js?v=20261227-privacidad-tareas"></script><meta name="robots" content="noindex,nofollow"></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
 <nav class="nav" id="nav"></nav></div>
@@ -169,7 +203,7 @@ function render(){
  rows.sort((a,b)=>so==="new"?when(b)-when(a):so==="old"?when(a)-when(b):so==="nombre"?nameOf(stuOf(a)).localeCompare(nameOf(stuOf(b))):(done(a)-done(b))||when(b)-when(a));
  $("grid").innerHTML=rows.length?rows.map(x=>{const s=stuOf(x),ini=nameOf(s).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"?";
   const audio=x.file_uri||x.audio||x.audio_url||"",phone=String(s.phone||s.telefono||s.whatsapp||"").replace(/\D/g,"");
-  return`<article class="stu" data-id="${esc(x.id)}"><div class="stu-h"><div class="stu-ava">${esc(ini)}</div><div><b>${esc(nameOf(s))}</b><div class="em">${esc(x.student_email||emailOf(s))} · ${esc(levelOf(s))}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""} · ${ago(when(x))}</div></div>
+  return`<article class="stu" data-id="${esc(x.id)}"><div class="stu-h"><div class="stu-ava">${esc(ini)}</div><div class="stu-id"><b class="stu-name" title="${esc(nameOf(s))}">${esc(nameOf(s))}</b><span class="em stu-meta" title="${esc(x.student_email||emailOf(s))}">${esc(x.student_email||emailOf(s))} · ${esc(levelOf(s))}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""} · ${ago(when(x))}</span></div>
   <span class="badge ${done(x)?"ok":"late"}">${done(x)?"Corregida ✓":"Pendiente"}</span></div>
   <div class="task"><span>${isOral(x)?"Oral":"Escrita"}${x.session?" · Sesión "+esc(x.session):""} — <b>${esc(titleOf(x))}</b>${x.score!=null?" · Nota: <b>"+esc(x.score)+" / 10</b>":""}</span></div>
   ${Number(x.audio_available)?`<button class="btn sm navy" type="button" data-d1-audio="${esc(x.d1_id)}">Escuchar grabación del estudiante (${esc(x.audio_duration||"")} s)</button><span id="d1audio-${esc(x.id)}"></span><div class="em">Audio privado en D1 · se borra el ${esc(String(x.audio_expires_at||"").slice(0,10))} (40 días)</div>`
