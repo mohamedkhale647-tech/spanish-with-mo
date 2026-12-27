@@ -264,3 +264,31 @@ html[data-swm-theme="dark"] .swm-foot-bottom{border-top-color:#2b2b2b}
 /* swm-sidebar-perf-20261227: la barra lateral no repinta el resto de la pagina */
 .side,.sidebar{contain:layout style}
 .side a,.sidebar a,.nav a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* swm-responsive-fix-20261227: sin recorte horizontal en ningun ancho.
+   Causa: la barra lateral ocupaba media pantalla estrecha y empujaba
+   tarjetas y pie fuera del viewport. */
+html,body{max-width:100%;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+.shell,.main,.content{min-width:0;max-width:100%}
+.card,.course,.scard,.subcard,section,footer,.swm-footer-pro{max-width:100%}
+.swm-foot-grid,.swm-foot-bottom{max-width:100%}
+@media(max-width:900px){
+ .shell{display:block!important}
+ .side,.sidebar{position:fixed!important;inset-inline-start:0;top:0;height:100dvh;
+  width:min(300px,86vw)!important;flex-basis:min(300px,86vw)!important;z-index:80;
+  transform:translateX(-105%);transition:transform .2s ease}
+ html[dir="rtl"] .side,html[dir="rtl"] .sidebar{transform:translateX(105%)}
+ .shell.open .side,.shell.open .sidebar,body.swm-side-open .side,body.swm-side-open .sidebar{transform:none!important}
+ #burger{display:inline-flex!important;min-height:48px}
+ .main{width:100%!important}
+ .content{padding:22px 16px 44px!important;width:100%}
+ .grid,.grid2,.grid3,.sgrid{grid-template-columns:1fr!important}
+ .swm-foot-grid{grid-template-columns:1fr 1fr!important;padding:36px 16px 24px!important;gap:24px!important}
+}
+@media(max-width:560px){
+ .swm-foot-grid{grid-template-columns:1fr!important}
+ .swm-foot-bottom{flex-direction:column!important;padding:16px!important}
+ .row{flex-wrap:wrap!important}
+ .row .btn{flex:1 1 100%}
+}

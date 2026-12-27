@@ -21,7 +21,7 @@ function shell(title,sub,html,active){
  document.body.innerHTML=`<div class="shell" id="shell"><aside class="side"><div class="side-top">
  <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo"><span><b>Spanish with Mo</b><br><small>Habla desde la primera sesión</small></span></a>
  <nav class="nav">${NAV.map(n=>`<a href="${n[1]}" class="${n[1]===active?"on":""}"><svg viewBox="0 0 24 24"><path d="${n[2]}"/></svg>${n[0]}</a>`).join("")}</nav></div>
- <div class="foot"><a class="logout" href="/login/">Entrar</a>© 2026 Spanish with Mo</div></aside>
+ <div class="foot"><a class="logout" href="/login/">Entrar</a></div></aside>
  <main class="main"><div class="content"><button class="btn" id="burger" type="button">☰ Menú</button>
  <div class="crumb">Spanish with Mo</div><h1>${title}</h1><p class="sub">${sub}</p>${html}</div></main></div>`;
  const b=document.getElementById("burger");if(b)b.onclick=()=>document.getElementById("shell").classList.toggle("open");
