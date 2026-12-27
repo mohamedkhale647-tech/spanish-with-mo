@@ -282,7 +282,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
  const pend=students.filter(s=>s.d1_id&&s.status==="pending");
  $("pendingBox").innerHTML=pend.length?`<div class="msg pend-destacado"><b>Solicitudes de acceso pendientes (${pend.length})</b>`
   +pend.map(s=>`<div class="row" data-pend="${esc(s.email)}"><span><b>${esc(s.name)}</b> · ${esc(s.email)}${s.phone?" · "+esc(s.phone):""} · ${esc(s.level)}</span>`
-   +`<select class="pendGrp"><option value="">Elige grupo…</option>${groups.map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select>`
+   +`<select class="pendGrp" aria-label="Grupo del alumno pendiente"><option value="">Elige grupo…</option>${groups.map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select>`
    +`<button class="btn sm navy" type="button" data-approve="${s.d1_id}" style="background:#0B3D6E;color:#fff">Aprobar acceso</button>`
    +`<button class="btn sm" type="button" data-reject="${s.d1_id}">Rechazar</button></div>`).join("")+"</div>":"";
  document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{

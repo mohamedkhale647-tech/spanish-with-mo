@@ -13,7 +13,7 @@
 .foot #collapse{display:none!important}
 .logout-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 14px;border-radius:10px;border:1px solid #0B3D6E;background:#0B3D6E;color:#0F2744;font-size:14px;font-weight:800;cursor:pointer}
 .logout-btn:hover{background:#dbb23a}
-.logout-top{border:1px solid #0B3D6E!important;background:#fff8e6!important;color:#8A6A1F!important;padding:9px 14px!important;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.logout-top{border:1px solid #0B3D6E!important;background:#ffffff!important;color:#0B3D6E!important;padding:9px 14px!important;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
 .main{flex:1;min-width:0}
 .top{padding:14px 24px!important;gap:14px!important}
 .content{padding:28px 32px 44px!important;max-width:1440px;margin:0 auto}
