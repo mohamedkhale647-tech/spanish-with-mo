@@ -125,6 +125,24 @@ informe en vez de seguir ambas.
     nombra en el informe. La evidencia se muestra en pantalla o con
     `tools/check-site.mjs`, nunca solo con una lista.
 
+18c. **Plugins internos en cada sesión y test (orden de Mohamed,
+    2026-12-27).** Antes de construir o rehacer una sesión, un test o una
+    tarea con temporizador, voz, preguntas adaptativas o resultado, usa el
+    registro único `assets/swm-plugins.js` (`window.SWMPlugins`) en vez de
+    reescribir la lógica en cada página: `timer` (cuenta atrás por tarea),
+    `recorder` (micrófono, duración, coincidencia de repetición y estimación
+    de fluidez; transcripción/juicio final de Mo o Workers AI en servidor),
+    `adaptive` (sube con 2 aciertos seguidos, baja con 2 fallos seguidos o
+    5 acumulados, resultado por banda/habilidad), `dashboard` (barras por
+    habilidad con `textContent`, sin HTML inyectado) e `i18n` (etiquetas
+    ES/EN/AR y dirección RTL/LTR; traducción completa en
+    `assets/swm-i18n.js`, identidad en `assets/swm-theme.css`). Sin
+    servicios de pago, sin claves en el navegador y sin datos de alumnos en
+    el plugin: guardar solo vía endpoints propios del Worker/D1. Aplicado
+    en el test de nivel (`es/test-nivel.html` +
+    `assets/swm-placement.js`); cada sesión nueva que necesite estas piezas
+    las reutiliza y lo dice en el informe.
+
 ## Verificación e informe
 
 19. Antes de decir «hecho»: comprueba en vivo la pantalla que abre Mohamed,

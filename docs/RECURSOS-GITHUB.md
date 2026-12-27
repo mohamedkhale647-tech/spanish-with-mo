@@ -29,6 +29,8 @@ contrastar contenido, sin copiarlo en bloque.
 | 14 | html-validate | MIT | Etiquetas rotas (`<div>` sin cerrar) y HTML inválido | Equivalente ligero ya incluido: `node tools/check-site.mjs` (Node built-in, sin dependencias) | Aplicado ahora (versión ligera propia) |
 | 15 | AGENTS.md de este repo | — | Reglas vinculantes para cualquier AI agent: modelo Sesión 6, fuentes, verificación e informe | Es el archivo `AGENTS.md` en la raíz; se lee antes de tocar nada | Aplicado ahora |
 
+| 16 | Plugins internos Spanish with Mo (`assets/swm-plugins.js`) | Propio | Piezas reutilizables para cada sesión y test: temporizador por tarea, grabación/fluidez, preguntas adaptativas, dashboard de resultado y etiquetas ES/EN/AR con RTL/LTR | Registro único `window.SWMPlugins`; sin servicios de pago ni claves; guardar solo vía Worker/D1; regla en `AGENTS.md` 18c | Aplicado ahora (test de nivel, 2026-12-27) |
+
 ## Comprobación ligera incluida
 
 ```bash

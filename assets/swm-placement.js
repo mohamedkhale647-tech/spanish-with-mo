@@ -78,12 +78,13 @@ var PLAN=[["Lectura",5,10,20],["Vocabulario",5,0,30],["Gramática",5,0,30],
  ["Escucha",3,0,45],["Repite",2,0,10]];
 var TOTAL=21,SCORED=20;
 var BANDS=["A1","A2","B1"];
+var P=window.SWMPlugins||null;
 var params=new URLSearchParams(location.search);
 var state={contact:"phone",
  chosen:BANDS.indexOf(params.get("nivel"))>=0?params.get("nivel"):"No sé",
  band:1,sec:0,inSec:0,idx:0,answers:[],used:{},sel:null,cur:null,
  streakUp:0,streakDown:0,wrong:0,blob:null,mime:"",duration:0,
- rec:null,chunks:[],timer:null,started:0,taskTimer:null,phase:"answer",
+ rec:null,engine:null,taskTimer:null,phase:"answer",
  repeatText:""};
 function $(id){return document.getElementById(id)}
 function chips(id,fn){
@@ -110,6 +111,7 @@ chips("chosen",function(v){state.chosen=v});
  var on=x.dataset.v===state.contact;
  x.setAttribute("aria-pressed",String(on));x.classList.toggle("sel",on)});
 function pick(skill){
+ if(P&&state.engine)return state.engine.pick(POOL,skill,state.used);
  var band=BANDS[state.band];
  var pool=POOL.filter(function(q,k){return q.skill===skill&&q.band===band&&!state.used[k]});
  if(!pool.length)pool=POOL.filter(function(q,k){return q.skill===skill&&!state.used[k]});
@@ -120,11 +122,18 @@ function speak(text){try{speechSynthesis.cancel();
  var u=new SpeechSynthesisUtterance(text);u.lang="es-ES";u.rate=.92;
  speechSynthesis.speak(u)}catch(e){}}
 function setTimer(sec,label,done){
- clearInterval(state.taskTimer);
+ stopTimer();
+ if(P){state.taskTimer=P.get("timer").create({seconds:sec,
+  onTick:function(left){$("taskTimer").textContent=label+" · "+left+" s"},
+  onDone:done});state.taskTimer.start();return}
  var left=sec;$("taskTimer").textContent=label+" · "+left+" s";
  state.taskTimer=setInterval(function(){left--;
   $("taskTimer").textContent=label+" · "+Math.max(0,left)+" s";
   if(left<=0){clearInterval(state.taskTimer);done()}},1000);
+}
+function stopTimer(){
+ if(state.taskTimer&&state.taskTimer.stop)state.taskTimer.stop();
+ else clearInterval(state.taskTimer);
 }
 function render(){
  var plan=PLAN[state.sec],skill=plan[0];
@@ -187,8 +196,8 @@ function showRepeat(plan){
    rb.disabled=true;note.textContent="Escuchando… repite la frase.";
    setTimer(10,"Repite",function(){try{r.stop()}catch(e){}advance()});
    r.onresult=function(e){state.repeatText=e.results[0][0].transcript||"";
-    clearInterval(state.taskTimer);advance()};
-   r.onerror=function(){clearInterval(state.taskTimer);
+    stopTimer();advance()};
+   r.onerror=function(){stopTimer();
     note.textContent="No se oyó bien. Elige la frase que escuchaste:";
     repeatFallback(plan)};
    try{r.start()}catch(e){repeatFallback(plan)}
@@ -209,6 +218,7 @@ function repeatFallback(plan){
 }
 function scoreCurrent(){
  if(state.cur.skill==="Repite"&&state.repeatText){
+  if(P)return P.get("recorder").wordMatch(state.cur.stim,state.repeatText)>=0.6;
   var want=norm(state.cur.stim),got=norm(state.repeatText);
   var hit=want.filter(function(w){return got.indexOf(w)>=0}).length;
   return hit/Math.max(1,want.length)>=0.6;
@@ -216,12 +226,13 @@ function scoreCurrent(){
  return state.sel!==null&&state.sel===state.cur.ok;
 }
 function advance(){
- clearInterval(state.taskTimer);
+ stopTimer();
  var correct=scoreCurrent();
  state.answers.push({skill:state.cur.skill==="Repite"?"Conversación":state.cur.skill,
   band:state.cur.band,correct:correct,
   repeat:state.repeatText||undefined});
- if(correct){state.streakUp++;state.streakDown=0;
+ if(P&&state.engine){state.band=state.engine.answer(correct)}
+ else if(correct){state.streakUp++;state.streakDown=0;
   if(state.streakUp>=2&&state.band<2){state.band++;state.streakUp=0}}
  else{state.wrong++;state.streakDown++;state.streakUp=0;
   if((state.streakDown>=2||state.wrong>=5)&&state.band>0){
@@ -253,28 +264,23 @@ $("start").onclick=function(){
  if(!state.chosen){$("introMsg").textContent=
   "Elige tu nivel: A1, A2, B1 o No sé.";return}
  state.band=state.chosen==="A1"?0:state.chosen==="B1"?2:1;
+ if(P)state.engine=P.get("adaptive").create(BANDS,state.band);
  $("intro").hidden=true;$("quiz").hidden=false;render();
 };
 $("next").onclick=function(){if(state.sel!==null)advance()};
 function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-$("recBtn").onclick=async function(){
- if(state.rec&&state.rec.state==="recording"){state.rec.stop();return}
- if(!navigator.mediaDevices||!window.MediaRecorder){
+$("recBtn").onclick=function(){
+ if(state.rec&&state.rec.recording()){state.rec.stop();return}
+ if(!P||!P.get("recorder").supported()){
   $("speakMsg").textContent="Tu navegador no permite grabar aquí. Abre el test en Chrome o Safari actualizado.";
   return}
- try{
-  var stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  var mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"]
-   .find(function(m){return MediaRecorder.isTypeSupported(m)})||"";
-  state.mime=mime.split(";")[0];state.chunks=[];
-  state.rec=new MediaRecorder(stream,
-   mime?{mimeType:mime,audioBitsPerSecond:24000}:undefined);
-  state.rec.ondataavailable=function(e){if(e.data.size)state.chunks.push(e.data)};
-  state.rec.onstop=function(){
-   stream.getTracks().forEach(function(t){t.stop()});
-   clearInterval(state.timer);
-   state.duration=Math.max(1,Math.round((Date.now()-state.started)/1000));
-   state.blob=new Blob(state.chunks,{type:state.mime||"audio/webm"});
+ state.rec=P.get("recorder").create({maxSeconds:60,
+  onStart:function(){$("recBtn").textContent="Parar la grabación";
+   $("send").disabled=true;
+   $("speakMsg").textContent="Grabando… habla en español. Máximo 60 segundos."},
+  onTick:function(sec){$("timer").textContent=fmt(sec)+" / 1:00"},
+  onStop:function(r){state.duration=r.duration;state.blob=r.blob;
+   state.mime=r.mime;
    $("preview").src=URL.createObjectURL(state.blob);$("preview").hidden=false;
    $("recBtn").textContent="Grabar otra vez";
    if(state.duration<5){
@@ -282,39 +288,15 @@ $("recBtn").onclick=async function(){
     $("send").disabled=true}
    else{
     $("speakMsg").textContent="Grabación lista ("+state.duration+" segundos). Escúchala y envíala.";
-    $("send").disabled=false}
-  };
-  state.started=Date.now();state.rec.start();
-  $("recBtn").textContent="Parar la grabación";$("send").disabled=true;
-  $("speakMsg").textContent="Grabando… habla en español. Máximo 60 segundos.";
-  state.timer=setInterval(function(){
-   var s=Math.floor((Date.now()-state.started)/1000);
-   $("timer").textContent=fmt(s)+" / 1:00";
-   if(s>=60&&state.rec.state==="recording")state.rec.stop();
-  },250);
- }catch(e){
-  $("speakMsg").textContent="No se abrió el micrófono. Permite el micrófono en tu navegador y pulsa Grabar otra vez.";
- }
+    $("send").disabled=false}}});
+ state.rec.start().catch(function(){
+  $("speakMsg").textContent="No se abrió el micrófono. Permite el micrófono en tu navegador y pulsa Grabar otra vez."});
 };
 var SKILLS=["Lectura","Vocabulario","Gramática","Escucha","Conversación"];
 function localResult(){
- var byBand={},bySkill={},score=0;
- state.answers.forEach(function(a){
-  byBand[a.band]=byBand[a.band]||[0,0];bySkill[a.skill]=bySkill[a.skill]||[0,0];
-  byBand[a.band][1]++;bySkill[a.skill][1]++;
-  if(a.correct){score++;byBand[a.band][0]++;bySkill[a.skill][0]++}});
- var level="A1";
- BANDS.forEach(function(b){var v=byBand[b];
-  if(v&&v[1]>=2&&v[0]/v[1]>=.5)level=b});
- var v=byBand[level]||[0,1],pct=v[1]?v[0]/v[1]:0;
- var sub=level+"."+(pct<.4?"1":pct<.8?"2":"3");
- var detail=SKILLS.filter(function(k){return bySkill[k]})
-  .map(function(k){return k+": "+bySkill[k][0]+"/"+bySkill[k][1]}).join(" · ");
- var weak=SKILLS.filter(function(k){return bySkill[k]&&
-  bySkill[k][0]/bySkill[k][1]<.6});
- return{level:level,sublevel:sub,score:score,detail:detail,bySkill:bySkill,
-  weak:weak,position:sub.endsWith(".1")?"al principio del nivel":
-   sub.endsWith(".2")?"en la mitad del nivel":"al final del nivel"};
+ if(P)return P.get("adaptive").result(state.answers,BANDS,SKILLS);
+ return{level:"A1",sublevel:"A1.1",score:0,detail:"",bySkill:{},weak:[],
+  position:"al principio del nivel"};
 }
 $("send").onclick=function(){
  if(!state.blob)return;
@@ -359,17 +341,7 @@ function showResult(j,r){
   flu.words+" palabras en "+state.duration+" segundos.":
   "Fluidez al hablar: Mo la confirma escuchando tu grabación de "+
   state.duration+" segundos.";
- var bars=$("skillBars");bars.textContent="";
- SKILLS.forEach(function(k){var v=r.bySkill[k];if(!v)return;
-  var pct=Math.round(v[0]/v[1]*100);
-  var row=document.createElement("div");row.className="skillrow";
-  var lab=document.createElement("span");lab.textContent=k+" "+v[0]+"/"+v[1];
-  var bar=document.createElement("div");bar.className="bar skillbar";
-  var fill=document.createElement("i");fill.style.width=pct+"%";
-  bar.appendChild(fill);
-  var pc=document.createElement("b");pc.textContent=pct+"%";
-  row.appendChild(lab);row.appendChild(bar);row.appendChild(pc);
-  bars.appendChild(row)});
+ if(P)P.get("dashboard").skillBars($("skillBars"),SKILLS,r.bySkill);
  $("weak").textContent=r.weak.length?
   "A reforzar primero: "+r.weak.join(", ")+".":
   "Sin puntos débiles claros en este test: a seguir hablando.";
