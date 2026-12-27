@@ -10,3 +10,60 @@ document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.rel='noope
 document.querySelectorAll('.nav a,.sidebar a,.side a').forEach(function(a){try{var u=new URL(a.href,location.href);if(u.pathname===location.pathname)a.setAttribute('aria-current','page')}catch(e){}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance()})();
 (function(){if(/\/es\/clase\/b11-s(01|02|03|04|05|07|08)-/.test(location.pathname)&&!document.querySelector('script[src*="swm-contenido"]')){var m=document.createElement('script');m.src='/assets/swm-contenido.js?v=20261226-sin-duplicar';m.defer=true;document.head.appendChild(m)}})();
+
+/* swm-header-lang-20261227: idioma ES/EN/AR en todo el sitio (interfaz) + Entrar unico.
+   Solo traduce la interfaz (header, botones, titulos principales conocidos);
+   el contenido de las sesiones no se toca. */
+(function(){
+var KEY='swm_lang';
+var DICT={
+en:{'Niveles':'Levels','Curso B1.1':'B1.1 course','Expresiones':'Expressions','Vídeos':'Videos','Cómo funciona':'How it works','Test de nivel':'Level test','Preguntas':'Questions','Entrar':'Log in','Entrar con mi cuenta':'Log in to my account','Ver el curso B1.1':'See the B1.1 course','Sesiones':'Sessions','Calendario':'Calendar','Mi perfil':'My profile','Mis tareas':'My tasks','Asistencia':'Attendance','Comunidad':'Community','Recursos':'Resources','Historial':'History','Inicio':'Home','Panel del profesor':'Teacher panel','Gestión de Alumnos':'Student management','Rendimiento y Notas':'Performance & grades','Tareas y Entregas':'Tasks & submissions','Calendario y Clases':'Calendar & classes','Contenido Multimedia':'Multimedia content','Acceso y Zoom':'Access & Zoom','Configuración':'Settings','Salir · Cerrar sesión':'Log out','Próximamente':'Coming soon','Publicado':'Published','Solo alumnos':'Students only','Pedir acceso':'Request access','Niveles hasta B1':'Levels up to B1','Sesiones por Zoom':'Zoom sessions','Conversación desde el inicio':'Speaking from day one','Pizarra y comentarios':'Whiteboard & feedback','Modo noche':'Night mode','Modo día':'Day mode','☾ Modo noche':'☾ Night mode','☀ Modo día':'☀ Day mode'},
+ar:{'Niveles':'المستويات','Curso B1.1':'كورس B1.1','Expresiones':'التعبيرات','Vídeos':'الفيديوهات','Cómo funciona':'إزاي بيشتغل','Test de nivel':'اختبار المستوى','Preguntas':'الأسئلة','Entrar':'ادخل','Entrar con mi cuenta':'ادخل بحسابي','Ver el curso B1.1':'شوف كورس B1.1','Sesiones':'الجلسات','Calendario':'التقويم','Mi perfil':'ملفي','Mis tareas':'مهامي','Asistencia':'الحضور','Comunidad':'المجتمع','Recursos':'الموارد','Historial':'السجل','Inicio':'الرئيسية','Panel del profesor':'بانل المدرس','Gestión de Alumnos':'إدارة الطلاب','Rendimiento y Notas':'الأداء والدرجات','Tareas y Entregas':'المهام والتسليمات','Calendario y Clases':'التقويم والحصص','Contenido Multimedia':'المحتوى','Acceso y Zoom':'الوصول وZoom','Configuración':'الإعدادات','Salir · Cerrar sesión':'خروج · اقفل الجلسة','Próximamente':'قريبًا','Publicado':'منشور','Solo alumnos':'للطلاب بس','Pedir acceso':'اطلب الوصول','Niveles hasta B1':'المستويات لحد B1','Sesiones por Zoom':'جلسات Zoom','Conversación desde el inicio':'محادثة من أول يوم','Pizarra y comentarios':'سبورة وتعليقات','Modo noche':'الوضع الليلي','Modo día':'الوضع النهاري','☾ Modo noche':'☾ الوضع الليلي','☀ Modo día':'☀ الوضع النهاري'}};
+var NAMES={es:'Español',en:'English',ar:'العربية'};
+function saved(){try{return localStorage.getItem(KEY)||'es'}catch(e){return 'es'}}
+function translate(lang){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+ var map=DICT[lang]||{};
+ var rev={};Object.keys(DICT.en).forEach(function(k){rev[DICT.en[k]]=k});Object.keys(DICT.ar).forEach(function(k){rev[DICT.ar[k]]=k});
+ var scope=document.querySelectorAll('header,nav,.swm-top,.sidebar,.side,.top,footer,.hero,.hero-card');
+ scope.forEach(function(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+   var t=n.nodeValue.trim();if(!t)return;
+   var es=rev[t]||t;
+   var out=(lang==='es')?es:(map[es]||es);
+   if(out!==t)n.nodeValue=n.nodeValue.replace(t,out);
+  });
+ });
+ var lbl=document.querySelector('.swm-lang-btn .swm-lang-name');if(lbl)lbl.textContent=NAMES[lang];
+ document.querySelectorAll('.swm-lang-menu button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.lang===lang?'true':'false')});
+}
+function build(){
+ if(!document.body||document.querySelector('.swm-lang'))return;
+ /* Entrar unico: cualquier Mi panel del header pasa a Entrar -> login por rol */
+ document.querySelectorAll('header a, .swm-top a').forEach(function(a){
+  if(a.textContent.trim()==='Mi panel'){a.textContent='Entrar';a.href='/login/';a.classList.add('swm-entrar')}
+ });
+ var host=document.querySelector('header .menu,header nav,.swm-menu,.top,header,.sidebar .foot,.side .foot,nav');
+ if(!host)return;
+ var wrap=document.createElement('span');wrap.className='swm-lang';
+ wrap.innerHTML='<button type="button" class="swm-lang-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Idioma / Language / اللغة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span class="swm-lang-name">Español</span><span aria-hidden="true">▾</span></button><span class="swm-lang-menu" role="menu">'
+  +'<button type="button" role="menuitemradio" data-lang="es">Español <span>ES</span></button>'
+  +'<button type="button" role="menuitemradio" data-lang="en">English <span>EN</span></button>'
+  +'<button type="button" role="menuitemradio" data-lang="ar">العربية <span>AR</span></button></span>';
+ var entrar=host.querySelector('.swm-entrar');
+ if(entrar&&entrar.parentNode===host)host.insertBefore(wrap,entrar);else host.appendChild(wrap);
+ var btn=wrap.querySelector('.swm-lang-btn');
+ btn.onclick=function(e){e.stopPropagation();var open=wrap.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false')};
+ document.addEventListener('click',function(e){if(!wrap.contains(e.target)){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+ wrap.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){
+  try{localStorage.setItem(KEY,b.dataset.lang)}catch(e){}
+  wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');translate(b.dataset.lang);
+ }});
+ translate(saved());
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+new MutationObserver(function(){build()}).observe(document.documentElement,{childList:true,subtree:true});
+})();
