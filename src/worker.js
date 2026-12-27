@@ -1575,6 +1575,61 @@ async function api(request, env, url) {
   }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
+  if (url.pathname === "/api/present") {
+    // Presentación en vivo solo dentro de sesiones B1.1: el profesor
+    // activa/desactiva, acerca/aleja y comparte la pizarra; el alumno
+    // activo B1 solo recibe lo activado. Controles nunca para alumnos.
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS presentation_state(" +
+      "id TEXT PRIMARY KEY, active INTEGER DEFAULT 0, session_slug TEXT," +
+      "section TEXT, zoom REAL DEFAULT 1, board_visible INTEGER DEFAULT 0," +
+      "board_text TEXT, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+    const teacher = isTeacher(env, payload);
+    if (request.method === "GET") {
+      if (!teacher) {
+        const me = await env.DB.prepare(
+          "SELECT s.status,s.level,g.level AS group_level FROM students s " +
+          "LEFT JOIN groups g ON g.id=s.group_id WHERE lower(s.email)=lower(?)")
+          .bind(payload.email || "").first();
+        const lvl = String((me && (me.level || me.group_level)) || "");
+        if (!me || me.status !== "active" || !/^B1(\.|$)/.test(lvl))
+          return json({ ok: false, error: "403: presentación solo para alumnos B1 activos" }, 403);
+      }
+      const row = await env.DB.prepare(
+        "SELECT * FROM presentation_state WHERE id='b1-live'").first();
+      const state = row ? { active: !!row.active,
+        session_slug: row.session_slug || "", section: row.section || "01",
+        zoom: Number(row.zoom || 1), board_visible: !!row.board_visible,
+        board_text: row.board_text || "", updated_at: row.updated_at }
+        : { active: false, session_slug: "", section: "01", zoom: 1,
+            board_visible: false, board_text: "" };
+      if (!teacher && !state.active)
+        return json({ ok: true, role: "student", state: { active: false } });
+      return json({ ok: true, role: teacher ? "teacher" : "student", state });
+    }
+    if (request.method === "POST") {
+      if (!teacher)
+        return json({ ok: false, error: "403: solo el profesor controla la presentación" }, 403);
+      const b = await request.json().catch(() => ({}));
+      const slug = String(b.session_slug || "");
+      const section = String(b.section || "01");
+      const zoom = Math.min(1.6, Math.max(0.8, Number(b.zoom || 1)));
+      if (!/^b11-s0[1-8]-[a-z0-9-]+$/.test(slug) || !/^0[1-7]$/.test(section))
+        return json({ ok: false, error: "Sesión o sección no válida" }, 400);
+      await env.DB.prepare(
+        "INSERT INTO presentation_state(id,active,session_slug,section,zoom," +
+        "board_visible,board_text,updated_at) VALUES('b1-live',?,?,?,?,?,?,CURRENT_TIMESTAMP) " +
+        "ON CONFLICT(id) DO UPDATE SET active=excluded.active," +
+        "session_slug=excluded.session_slug,section=excluded.section," +
+        "zoom=excluded.zoom,board_visible=excluded.board_visible," +
+        "board_text=excluded.board_text,updated_at=CURRENT_TIMESTAMP")
+        .bind(b.active ? 1 : 0, slug, section, zoom,
+          b.board_visible ? 1 : 0,
+          String(b.board_text || "").slice(0, 4000)).run();
+      return json({ ok: true, message: b.active ?
+        "Compartiendo la sesión con alumnos B1 ✓" : "Presentación desactivada ✓" });
+    }
+    return json({ ok: false, error: "Método no válido" }, 405);
+  }
   if (url.pathname === "/api/analytics/summary" && request.method === "GET") {
     if (!isTeacher(env, payload))
       return json({ ok: false, error: "403: métricas solo para el profesor" }, 403);
