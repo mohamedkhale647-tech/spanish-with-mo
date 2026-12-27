@@ -716,3 +716,53 @@ body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3,.grid2,.orden ol){gap:16px!
 html[data-swm-theme="dark"] body.paso-ancho,html[data-swm-theme="dark"] body:has(>.stepbar){background:#000!important;color:#fff}
 html[data-swm-theme="dark"] body.paso-ancho .flujo-clase .momento{background:transparent!important;color:#fff!important}
 html[data-swm-theme="dark"] body.paso-ancho .meta,html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta{background:#1a1608!important;color:#fff!important}
+/* ===== swm-libro-layout-20261227 =====
+   Libro · Repaso balanced layout (Mohamed, permanent A1-B1+):
+   .container-libro 1200px, 65/35 desktop, one column <=1024px,
+   padding-bottom 96px, colours #0F2744 #C99A2E #FAF8F3. */
+body.paso-ancho,body:has(>.stepbar){--libro-navy:#0F2744;--libro-gold:#C99A2E;
+ --libro-cream:#FAF8F3;--libro-card:#FFFFFF;--libro-border:#E2E8F0;
+ background:var(--libro-cream);color:#1E293B;overflow-x:hidden;
+ padding-bottom:96px;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.container-libro{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+body.paso-ancho .envoltura.container-libro{width:min(1200px,100%)!important;max-width:1200px!important;margin:0 auto!important;padding:16px 24px 0!important}
+body:has(>.stepbar) :where(.topbar .wrap,.stepbar .wrap,.hero,.paso).container-libro{width:min(1200px,100%)!important;max-width:1200px!important;margin-inline:auto!important;padding-inline:24px!important;box-sizing:border-box}
+body.paso-ancho :where(.carta,.card),body:has(>.stepbar) :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video){
+ background:var(--libro-card);border:1px solid var(--libro-border);border-radius:12px}
+body.paso-ancho :where(h1,h2),body:has(>.stepbar) :where(h1,h2){color:var(--libro-navy)}
+body.paso-ancho .etiqueta,body:has(>.stepbar) .kicker{color:var(--libro-gold);font-weight:700;letter-spacing:.04em}
+/* Student mode: no teacher panel, timer or presentation indicators */
+body.paso-ancho:not(.swm-es-profesor) :where(#panelTablero,.panel-profesor,.timer-clase,.timer-paso,.timer-total,#timerClase,#progresoSesion,.barra-presentar,#btnIniciarClase,.btn-iniciar-clase){display:none!important}
+body:has(>.stepbar):not(.swm-es-profesor) :where(.reloj,#btnReloj,.libro-timer,.timer-fase,.timer-bloque-etiqueta,.panel-profesor){display:none!important}
+body:has(>.stepbar):not(.indice-abierto) .stepbar{display:none!important}
+body.indice-abierto:has(>.stepbar) .stepbar{display:block!important}
+/* Compact header, actions right */
+body.paso-ancho header,body:has(>.stepbar) .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+body.paso-ancho #swm-theme-btn,body:has(>.stepbar) .top-actions{margin-inline-start:auto}
+body.paso-ancho :where(.tbtn,button),body:has(>.stepbar) .top-actions :where(button,a){min-height:44px}
+/* Desktop 65/35 */
+body.paso-ancho #s1{display:grid!important;grid-template-columns:minmax(0,65fr) minmax(0,35fr)!important;gap:24px!important;align-items:start!important}
+body:has(>.stepbar) .paso{display:grid!important;grid-template-columns:minmax(0,65fr) minmax(0,35fr)!important;gap:24px!important;align-items:start!important}
+body.paso-ancho .flujo-clase,body:has(>.stepbar) .orden ol{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:12px!important;list-style:none}
+body.paso-ancho #bloqueVocabulario .colocaciones.cinco,body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3){
+ display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:16px!important}
+body.paso-ancho :where(.escena,.video-marco),body:has(>.stepbar) :where(.escena,.video-marco,.video-fachada){
+ aspect-ratio:16/9;max-width:100%;overflow:hidden;border-radius:12px}
+body.paso-ancho :where(img,video,iframe),body:has(>.stepbar) :where(img,video,iframe){max-width:100%}
+body.paso-ancho .swm-repaso-bar,body:has(>.stepbar) .swm-repaso-bar{position:static!important;margin:24px auto 0!important}
+@media(max-width:1024px){
+ body.paso-ancho,body:has(>.stepbar){width:100%;max-width:100%;overflow-x:hidden;padding-bottom:96px}
+ .container-libro{width:100%;max-width:100%;padding:0 16px}
+ body.paso-ancho .envoltura.container-libro{padding:12px 16px 0!important}
+ body:has(>.stepbar) :where(.topbar .wrap,.stepbar .wrap,.hero,.paso).container-libro{width:100%!important;max-width:100%!important;padding-inline:16px!important}
+ body.paso-ancho #s1,body:has(>.stepbar) .paso{display:flex!important;flex-direction:column!important;width:100%!important;gap:16px!important}
+ body.paso-ancho #s1>*,body:has(>.stepbar) .paso>*{width:100%!important;max-width:100%!important;grid-column:1!important;grid-row:auto!important}
+ body.paso-ancho .flujo-clase,body:has(>.stepbar) .orden ol{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+ body.paso-ancho #bloqueVocabulario .colocaciones.cinco,body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3){grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ body.paso-ancho :where(.carta,.card),body:has(>.stepbar) :where(.bloque,.carta,.card){width:100%;max-width:100%;padding:18px 16px!important}
+ body.paso-ancho :where(img,video,iframe),body:has(>.stepbar) :where(img,video,iframe){width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+}
+html[data-swm-theme="dark"] body.paso-ancho,html[data-swm-theme="dark"] body:has(>.stepbar){background:#000;color:#fff}
+html[data-swm-theme="dark"] body.paso-ancho :where(.carta,.card),html[data-swm-theme="dark"] body:has(>.stepbar) :where(.bloque,.carta,.card){background:#111;border-color:#2b2b2b;color:#fff}
+html[data-swm-theme="dark"] body.paso-ancho :where(h1,h2),html[data-swm-theme="dark"] body:has(>.stepbar) :where(h1,h2){color:#fff}
+

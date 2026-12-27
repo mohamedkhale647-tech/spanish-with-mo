@@ -202,6 +202,17 @@ informe en vez de seguir ambas.
     `padding-bottom` amplio; colores `#0F2744`/`#FAF8F3`/`#C99A2E`;
     Auth/Workers/redirecciones intactos.
 
+26. **Libro · Repaso layout equilibrado (Mohamed, 2026-12-27).**
+    Permanente A1/A2/B1+ en `docs/ORGANIZACION-REFERENCIA-SESIONES.md`:
+    `.container-libro` 1200px centrado `padding:0 24px`; colores
+    `#0F2744`/`#C99A2E`/`#FAF8F3`, tarjetas blancas borde `#E2E8F0`
+    radio 12px, Inter/system sans; cabecera compacta Ver índice ·
+    Modo noche · Español / بالعربية · Libro · Repaso; alumno sin
+    panel/cronómetro/Iniciar la clase/indicadores; escritorio 65/35
+    con orden 6 tarjetas, escucha 16:9, vocabulario 3 tarjetas y
+    lateral 4/5/6 con Ver respuesta esperada; móvil <=1024px una
+    columna sin overflow-x y `padding-bottom:96px`.
+
 ## Verificación e informe
 
 19. Antes de decir «hecho»: comprueba en vivo la pantalla que abre Mohamed,

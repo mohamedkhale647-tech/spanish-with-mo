@@ -92,3 +92,30 @@ sin tapar el último bloque. Colores `#0F2744` · `#FAF8F3` · `#C99A2E`.
 Capa viva `swm-libro-digital-todas-20261227` en `assets/swm-theme.css`
 y cabecera en `assets/swm-theme.js`; Firebase Auth, Cloudflare Workers
 y redirecciones intactos.
+## Libro · Repaso layout equilibrado (Mohamed, 2026-12-27, permanente)
+
+Regla obligatoria A1/A2/B1+ al generar o actualizar sesiones. Capa viva
+`swm-libro-layout-20261227` en `assets/swm-theme.css` y clase
+`.container-libro` aplicada en `assets/swm-theme.js`.
+
+- Colores y tarjetas: navy `#0F2744`, gold `#C99A2E`, cream `#FAF8F3`,
+  tarjeta blanca `#FFFFFF`, borde `#E2E8F0`, radio `12px`; fuente
+  Inter/system sans legible.
+- Contenedor: `.container-libro{max-width:1200px;margin:0 auto;
+  padding:0 24px}`, centrado con márgenes laterales cómodos en
+  escritorio, sin estirar de borde a borde ni huecos muertos.
+- Cabecera compacta: Ver índice · Modo noche · Español / بالعربية ·
+  Libro · Repaso, con metadatos del alumno. En modo alumno se ocultan
+  panel de profesor, cronómetro, Iniciar la clase, «01 · Escucha ·
+  15:00» e indicadores de presentación.
+- Escritorio dos columnas 65/35, `gap:24px`: izquierda «Qué hacemos
+  aquí, en orden» en 6 tarjetas `repeat(6,1fr)` `gap:12px`, Primera
+  escucha 16:9 con controles y notas debajo, Vocabulario clave en 3
+  tarjetas `repeat(3,1fr)` `gap:16px` con foto y frase; derecha
+  tarjetas 4 Pedir con condición 30s, 5 Comprender el mensaje 40s y
+  6 Reaccionar 30s con «Ver respuesta esperada».
+- Móvil `@media (max-width:1024px)`: una columna, `width:100%`,
+  tarjetas/imágenes/audio proporcionales 390-768px, `overflow-x:hidden`
+  y `padding-bottom:96px` para que Repaso PDF + WhatsApp nunca tapen
+  contenido.
+

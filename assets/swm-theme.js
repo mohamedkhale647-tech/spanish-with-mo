@@ -262,3 +262,10 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
    if(/ahora habla|habla tú|conversaci|reto|cierre/i.test(h))bl.classList.add('libro-lateral');});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){go();setTimeout(go,700)});
  else{go();setTimeout(go,700)}})();
+/* Libro layout: .container-libro en todas las sesiones B1.1 */
+(function(){if(!/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname))return;
+ function go(){document.body.classList.add('libro-layout');
+  document.querySelectorAll('.envoltura,.topbar .wrap,.stepbar .wrap,.hero,.paso')
+   .forEach(function(el){el.classList.add('container-libro')});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+
