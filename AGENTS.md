@@ -335,3 +335,13 @@ pointer-events none, translateY(16px).
     sin solaparse); `.is-guarded` y `[aria-disabled="true"]` opacity
     0.5 y cursor not-allowed. Las KPI heredadas `.kpis`/`.kpi`/`.kpi .t`
     reciben las clases `swm-kpi-grid`/`swm-kpi`/`swm-kpi-head`.
+
+32. **Roles database fijos (Mohamed, 2026-12-27).** OWNER solo Spanish
+    with Mo + cuenta 93; cuenta 647 es STUDENT siempre, nunca owner ni por
+    variable de entorno. Owner administra todo; student solo sus datos y
+    sesiones/tareas/comunidad de su grupo activo; visitante solo público.
+    D1 decide estado/grupo/nivel, Firebase identifica con correo verificado,
+    y Worker/Firestore/Storage aplican menor privilegio. Rules completas:
+    `firestore.rules`, `storage.rules`, `docs/RULES-DATABASE-ROLES.md`.
+    Entrada dinámica y profesional: validar campos y explicar cualquier
+    dato incorrecto marcando y enfocando el campo, nunca fallo silencioso.

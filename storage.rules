@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function hasVerifiedEmail() {
+      return request.auth != null && 'email' in request.auth.token &&
+        (request.auth.token.email_verified == true ||
+         request.auth.token.firebase.sign_in_provider == 'google.com');
+    }
+    function isOwner() {
+      return hasVerifiedEmail() &&
+        request.auth.token.email.lower() in [
+          'mohammed.kh01093@gmail.com',
+          'spanishwithmo.egy@gmail.com'
+        ];
+    }
+    match /students/{uid}/{allPaths=**} {
+      allow read: if isOwner() ||
+        (hasVerifiedEmail() && request.auth.uid == uid);
+      allow create, update: if isOwner() || (
+        hasVerifiedEmail() && request.auth.uid == uid &&
+        request.resource.size < 5 * 1024 * 1024 &&
+        (request.resource.contentType.matches('audio/.*') ||
+         request.resource.contentType.matches('image/.*')));
+      allow delete: if isOwner() ||
+        (hasVerifiedEmail() && request.auth.uid == uid);
+    }
+    match /{allPaths=**} { allow read, write: if isOwner(); }
+  }
+}

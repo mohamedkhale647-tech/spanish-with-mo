@@ -19,7 +19,7 @@ async function apiD1(u,method,path,body){try{const t=await u.getIdToken();
  const j=await r.json().catch(()=>({}));return r.ok&&j.ok!==false?{ok:true,...j}:{...j,ok:false,error:j.error||("Error "+r.status)}}
  catch(e){return{ok:false,error:"Sin conexión con D1"}}}
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
-const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];
+const OWNER_EMAILS=["mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];const TEACHER_EMAILS=OWNER_EMAILS;
 export const isTeacherUser=u=>!!u&&(u.emailVerified||
  (u.providerData||[]).some(x=>x.providerId==="google.com"))&&
  TEACHER_EMAILS.includes(String(u.email||"").toLowerCase().replace(/@googlemail\.com$/,"@gmail.com"));

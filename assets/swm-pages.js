@@ -96,7 +96,7 @@ async function fb(){
  const app=initializeApp(CFG);return{auth:getAuth(app),db:fs.getFirestore(app),A:await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),fs};
 }
 const $=id=>document.getElementById(id);
-const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];
+const OWNER_EMAILS=["mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];const TEACHER_EMAILS=OWNER_EMAILS;
 function msg(t,ok){const m=$("m");m.textContent=t;m.className="msg "+(ok?"ok":"err")}
 const next=()=>{const n=new URLSearchParams(location.search).get("next");
  return n&&n.startsWith("/")&&!n.startsWith("//")&&!n.includes("\\")?n:null};
@@ -105,7 +105,7 @@ async function destinoPorRol(u){
  const t=await u.getIdToken(true);
  const j=await(await fetch("/api/access-cookie",{method:"POST",
   headers:{Authorization:"Bearer "+t}})).json().catch(()=>({}));
- const teacher=j.role==="teacher";
+ const teacher=j.role==="owner"||j.role==="teacher";
  const activeB11=j.access&&j.access.state==="active_b11";
  const teacherRoute=n&&/^\/(app\/(profesor|alumnos|rendimiento|tareas|calendario|herramientas|acceso|bi)|profesor|gestion|solicitudes)(\/|$)/.test(n);
  const b11Route=n&&/^\/(es\/clase\/b11-|mis-tareas|notificaciones|comunidad|recursos|biblioteca|calendario|asistencia|directorio|historial|pagos|progreso)(\/|$)/.test(n);
@@ -141,8 +141,30 @@ export async function authPage(kind){
      msg(factors.length?`Verificación activa: ${factors.map(f=>f.displayName||f.factorId).join(", ")}`:"Aún no tienes un segundo paso activo en esta cuenta.",!!factors.length);
    });
  }
+ const fieldError=(id,text)=>{const el=$(id);if(el){el.setAttribute("aria-invalid","true");el.focus();el.addEventListener("input",()=>el.removeAttribute("aria-invalid"),{once:true})}msg(text);return false};
+ const validate=()=>{
+  const email=$("email")?$("email").value.trim():"";
+  if(kind!=="reset"&&kind!=="mfa"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return fieldError("email","Escribe un correo válido, por ejemplo tu@correo.com.");
+  if((kind==="login"||kind==="register"||kind==="reset")&&$("pass").value.length<6)
+    return fieldError("pass",kind==="login"?"Escribe tu contraseña completa.":"La contraseña debe tener al menos 6 caracteres.");
+  if(kind==="register"&&$("name").value.trim().length<3)
+    return fieldError("name","Escribe tu nombre completo.");
+  if(kind==="register"&&!/^[+0-9][0-9\s-]{7,}$/.test($("phone").value.trim()))
+    return fieldError("phone","Escribe un teléfono/WhatsApp válido con código de país.");
+  return true};
+ const friendlyError=e=>{const c=String(e&&e.code||"");
+  if(c.includes("invalid-credential")||c.includes("wrong-password")||c.includes("user-not-found"))
+    return "Correo o contraseña incorrectos. Revisa los datos e inténtalo otra vez; si no recuerdas la contraseña, pulsa «¿Olvidaste tu contraseña?».";
+  if(c.includes("email-already-in-use"))return "Este correo ya tiene cuenta. Entra desde «Ya tengo cuenta».";
+  if(c.includes("weak-password"))return "La contraseña es demasiado corta: usa al menos 6 caracteres.";
+  if(c.includes("invalid-email"))return "El correo no es válido. Escríbelo como tu@correo.com.";
+  if(c.includes("too-many-requests"))return "Demasiados intentos. Espera unos minutos y vuelve a probar.";
+  if(c.includes("network"))return "Sin conexión. Revisa tu internet y vuelve a intentarlo.";
+  return "No se pudo completar. Revisa los datos e inténtalo otra vez. ("+(c||"error")+")"};
  $("go").onclick=async()=>{
-  $("go").disabled=true;
+  if(!validate())return;
+  $("go").disabled=true;msg("Comprobando tus datos…",1);
   try{
    if(kind==="login"){const c=await A.signInWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value);msg("Entraste como "+(c.user.email||"")+". Abriendo tu panel…",1);location.href=await destinoPorRol(c.user)}
    else if(kind==="register"){
@@ -167,7 +189,7 @@ export async function authPage(kind){
      await A.multiFactor(u).enroll(A.TotpMultiFactorGenerator.assertionForEnrollment(secret,code.trim()),"App de códigos");
      msg("Verificación en dos pasos activada ✓",1);
    }
-  }catch(e){msg("No se pudo: "+(e.code||e.message))}
+  }catch(e){msg(friendlyError(e))}
   finally{$("go").disabled=false}
  };
  if(standaloneLogin){

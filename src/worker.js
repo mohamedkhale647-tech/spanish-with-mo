@@ -1,7 +1,7 @@
 // Spanish with Mo · API mínima D1 (spanish-dp).
 // Solo intercepta /api/*; el resto lo sirven los assets estáticos.
 // Firebase sigue siendo el login: los datos exigen token Firebase válido
-// y, para listas completas, email de profesor (var TEACHER_EMAILS).
+// Roles fijos: OWNER = Spanish with Mo + cuenta 93; cuenta 647 = STUDENT.
 const PROJECT = "spanish-with-mo";
 const JWKS_URL =
   "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
@@ -51,17 +51,19 @@ async function verifyFirebaseTokenValue(token) {
   return ok ? payload : null;
 }
 
-const TEACHER_EMAILS_DEFAULT = ["mohamedkhale647@gmail.com",
-  "mohammed.kh01093@gmail.com", "spanishwithmo.egy@gmail.com"];
+const OWNER_EMAILS = ["mohammed.kh01093@gmail.com",
+  "spanishwithmo.egy@gmail.com"];
+const STUDENT_ONLY_EMAILS = ["mohamedkhale647@gmail.com"];
 const normEmail = (v) => String(v || "").trim().toLowerCase()
   .replace(/@googlemail\.com$/, "@gmail.com");
 const identityVerified = (payload) => !!payload &&
   (payload.email_verified === true ||
    (payload.firebase && payload.firebase.sign_in_provider === "google.com"));
-const isTeacher = (env, payload) => identityVerified(payload) && new Set([
-  ...TEACHER_EMAILS_DEFAULT,
-  ...(env.TEACHER_EMAILS || "").split(",").map(normEmail).filter(Boolean),
-]).has(normEmail(payload && payload.email));
+// Ni una variable de entorno puede convertir al STUDENT 647 en owner.
+const isOwner = (env, payload) => identityVerified(payload) &&
+  !STUDENT_ONLY_EMAILS.includes(normEmail(payload && payload.email)) &&
+  OWNER_EMAILS.includes(normEmail(payload && payload.email));
+const isTeacher = isOwner; // compatibilidad interna: teacher == owner
 // B1 sin subnivel = B1.1 (único B1 activo). El grupo manda: si el grupo
 // es B1.1, el alumno queda B1.1 aunque el formulario trajera otro nivel.
 const normLevel = (v) => {
@@ -97,7 +99,7 @@ async function accessFor(env, payload) {
     : activeB11 ? "active_b11"
     : student && student.status === "active" ? "active_other"
     : student ? String(student.status || "pending") : "unassigned";
-  return { teacher, verified, student, level, activeB11, state,
+  return { teacher, owner: teacher, role: teacher ? "owner" : "student", verified, student, level, activeB11, state,
     destination: teacher ? "/app/profesor/" : "/panel/",
     access: teacher ? { level: null, sessions: "all", tasks: "all", state }
       : activeB11 ? { level: "B1.1", group_id: student.group_id,
@@ -1670,7 +1672,7 @@ async function api(request, env, url) {
     const token = (request.headers.get("authorization") || "").slice(7);
     const maxAge = Math.max(60, Math.min(3600,
       Number(payload.exp || 0) - Math.floor(Date.now() / 1000)));
-    const r = json({ ok: true, role: acc.teacher ? "teacher" : "student",
+    const r = json({ ok: true, role: acc.teacher ? "owner" : "student",
       access: acc.access, destination: acc.destination });
     r.headers.append("set-cookie", ACCESS_COOKIE + "=" +
       encodeURIComponent(token) + "; Path=/; Max-Age=" + maxAge +
@@ -1699,7 +1701,7 @@ async function api(request, env, url) {
             board_visible: false, board_text: "" };
       if (!teacher && !state.active)
         return json({ ok: true, role: "student", state: { active: false } });
-      return json({ ok: true, role: teacher ? "teacher" : "student", state });
+      return json({ ok: true, role: teacher ? "owner" : "student", state });
     }
     if (request.method === "POST") {
       if (!teacher)
@@ -1844,7 +1846,7 @@ async function api(request, env, url) {
       .first().catch(() => null);
     const access = acc0.access;
     const studentOut = row ? { ...row, level: acc0.level } : null;
-    return json({ ok: true, role: teacher ? "teacher" : "student", teacher,
+    return json({ ok: true, role: teacher ? "owner" : "student", teacher, owner: teacher,
       email: normEmail(payload.email), access, destination: acc0.destination,
       student: studentOut, placement,
       profile: prof ? { name: prof.full_name, phone: prof.phone,
@@ -2190,7 +2192,7 @@ async function api(request, env, url) {
     // Plantillas WhatsApp + número de negocio en D1 settings. Solo profesor:
     // las plantillas no son públicas y el número se cambia sin tocar código.
     if (!isTeacher(env, payload))
-      return json({ ok: false, error: "403: solo profesor (TEACHER_EMAILS)" }, 403);
+      return json({ ok: false, error: "403: solo owner/profesor" }, 403);
     await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings(" +
       "key TEXT PRIMARY KEY,value TEXT,updated_at TEXT)").run();
     if (request.method === "GET") {
@@ -2254,7 +2256,7 @@ async function api(request, env, url) {
       }
       if (request.method === "PUT" || request.method === "POST") {
         if (!isTeacher(env, payload))
-          return json({ ok: false, error: "403: solo profesor (TEACHER_EMAILS)" }, 403);
+          return json({ ok: false, error: "403: solo owner/profesor" }, 403);
         const body = await request.json().catch(() => ({}));
         const z1 = String(body.zoom_url1 || "").trim();
         const z2 = String(body.zoom_url2 || "").trim();
@@ -2753,7 +2755,7 @@ async function api(request, env, url) {
   }
 
   if (!isTeacher(env, payload))
-    return json({ ok: false, error: "403: solo profesor (TEACHER_EMAILS)" }, 403);
+    return json({ ok: false, error: "403: solo owner/profesor" }, 403);
 
   // ---- CRUD panel del profesor. D1 es la fuente de verdad; Firebase, login.
   // TODO migración Firebase→D1: alumnos/sesiones/tareas viejos de Firebase

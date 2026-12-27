@@ -32,7 +32,7 @@ con `?preview=alumno`. B1 = B1.1. Activo sin grupo no se guarda.
 3. Alumno entra `/login/` y comprueba panel/sesiones/tareas.
 
 ## Verificación paso a paso
-- [ ] Profesor 647/KH93/Spanish with Mo → `/app/profesor/` (no alumno).
+- [ ] Owner KH93/Spanish with Mo → `/app/profesor/`; cuenta 647 → student `/panel/`, nunca owner.
 - [ ] Alumno pending → panel pendiente, sin sesiones completas ni tareas.
 - [ ] Aprobar B1.1 con grupo → `status=active`, `level=B1.1`, grupo B1.1.
 - [ ] Alumno activo → 8 sesiones B1.1, perfil propio, tareas de su grupo.

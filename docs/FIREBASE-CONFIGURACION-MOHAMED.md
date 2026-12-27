@@ -54,7 +54,7 @@ Spanish with Mo
 4. دوس **Publish**.
 5. لو ظهر تحذير، ما تنشرش وابعت صورة التحذير من غير أي كلمة سر.
 
-القواعد دي بتخلي المدرس يشوف ويعدّل كل حاجة، والطالب يشوف ويضيف بتاعه بس، وما يقدرش يفعّل نفسه ولا يغيّر مستواه أو مجموعته أو درجته.
+الأدوار ثابتة: Spanish with Mo وحساب 93 = owner يشوفوا ويعدّلوا كل حاجة. حساب 647 = student بس، يشوف ويضيف بتاعه ومجموعته بس، وما يقدرش يفعّل نفسه ولا يغيّر مستواه أو مجموعته أو درجته. الملفات الجاهزة في الريبو: `firestore.rules` و`storage.rules` و`docs/RULES-DATABASE-ROLES.md`.
 
 ```javascript
 rules_version = '2';
@@ -71,7 +71,6 @@ service cloud.firestore {
     }
     function isTeacher() {
       return hasEmail() && email() in [
-        'mohamedkhale647@gmail.com',
         'mohammed.kh01093@gmail.com',
         'spanishwithmo.egy@gmail.com'
       ];
@@ -264,8 +263,7 @@ service firebase.storage {
       return request.auth != null &&
         'email' in request.auth.token &&
         request.auth.token.email.lower() in [
-          'mohamedkhale647@gmail.com',
-          'mohammed.kh01093@gmail.com',
+            'mohammed.kh01093@gmail.com',
           'spanishwithmo.egy@gmail.com'
         ];
     }

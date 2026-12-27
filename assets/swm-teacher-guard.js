@@ -1,7 +1,7 @@
 // Spanish with Mo · Guard de rol del profesor (fail-closed).
 // Oculta TODO el panel hasta confirmar con /api/me que la cuenta es
 // profesor. Alumno -> /panel/ sin ver datos del profesor. Sin sesión ->
-// /login/. La cuenta 647 es profesor en TEACHER_EMAILS: entra aquí solo
+// /login/. OWNER: Spanish with Mo + 93. La cuenta 647 es STUDENT y no entra aquí.
 // Vista alumno solo con ?preview=alumno explícito.
 (function(){
  var css=document.createElement("style");
@@ -42,7 +42,7 @@
     headers:{Authorization:"Bearer "+t}}).finally(function(){clearTimeout(corte)});
    var j=await r.json().catch(function(){return{}});
    window.SWMTeacherState=j.access&&j.access.state||(r.ok?j.role:"error");
-   return r.ok&&j.role==="teacher"}catch(e){
+   return r.ok&&(j.role==="owner"||j.role==="teacher")}catch(e){
    window.SWMTeacherState="timeout";return false}};
  async function run(){
   overlay(T[0]);
