@@ -75,3 +75,43 @@ INSERT OR IGNORE INTO groups (name, level) VALUES ('A1.1','A1'),('A1.2','A1'),('
   columnas de `tasks`; van en título/descripción hasta decidir campos.
 - // TODO: lista de asistencia de todo el grupo de una vez (hoy alumno a
   alumno en Asistencia/Oral).
+
+## Reserva + evaluación por nivel (guía simple para Mohamed)
+
+No hay que crear otra base de datos: `spanish-dp` ya existe y el Worker
+`spanish-with-mo-site` ya está conectado a ella con el binding `DB`.
+En el plan gratuito de Cloudflare usamos dos piezas: el Worker sirve el
+sitio y la API `/api/*`, y D1 guarda los datos en tablas. Hay límites
+gratuitos de uso; para una escuela pequeña el uso normal cabe, y si algún
+día se supera un límite Cloudflare avisa en el panel antes de cobrar nada
+(no hay cargos sorpresa sin activar un plan de pago).
+
+Flujo del alumno:
+1. En «Reserva tu plaza» elige programa/nivel: A1, A2, B1 o Conversación.
+2. El botón de evaluación cambia solo: «Evaluación rápida A1/A2/B1 · 5
+   minutos» y abre preguntas de ese nivel (Conversación usa el nivel B1).
+3. Al terminar, el resultado vuelve a la reserva y se envía con ella.
+4. «Enviar mi solicitud» guarda en D1, tabla `students`, estado `pending`:
+   nombre, correo, WhatsApp (`phone`), edad, programa, nivel elegido
+   (`level`/`program`), español actual y resultado de la evaluación
+   (`assessment_level`, `assessment_score`, `assessment_total`,
+   `assessment_detail`). Anti-spam: campo trampa invisible y espera de
+   1 minuto entre reenvíos del mismo correo; reenviar actualiza su perfil,
+   no duplica.
+5. Mohamed ve el perfil en el sitio: Panel del profesor → Gestión de
+   Alumnos → Solicitudes de acceso pendientes. Ahí acepta eligiendo grupo
+   (queda `active` con acceso) o rechaza.
+
+Ver los datos directamente en Cloudflare (solo mirar, sin tocar):
+Cloudflare → Workers & Pages → D1 SQL Database → `spanish-dp` →
+Console (o Explore) → tabla `students`. Para ver solo solicitudes
+pendientes, pegar en Console y pulsar Execute:
+
+```sql
+SELECT full_name, email, phone, age, program, level, assessment_level,
+assessment_score, assessment_total, status, requested_at
+FROM students WHERE status='pending' ORDER BY requested_at DESC;
+```
+
+Las columnas de la reserva se crean solas desde el Worker la primera vez;
+Mohamed no tiene que ejecutar SQL para que funcione.
