@@ -240,3 +240,18 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   añade el binding `VECTORIZE` en `wrangler.jsonc`, se redespliega y el
   Worker llena el índice solo en la primera búsqueda. `/api/health`
   muestra `vectorize: true` cuando quede enlazado.
+
+## AI Search · Pregunta a Spanish with Mo
+- En Recursos, alumno activo pregunta en árabe o español (`POST /api/ai/ask`)
+  por sesión, expresión o regla general. Respuesta solo desde el catálogo
+  seguro (títulos/temas/enlaces), con fuentes; sin respuestas ocultas, sin
+  datos de alumnos, sin inventar contenido de sesiones.
+- Binding `ai_search_namespaces` → `AI_SEARCH`, namespace `default` (se crea
+  solo al desplegar; sin claves ni paso manual). La instancia
+  `spanish-with-mo` y el catálogo se crean en la primera pregunta y se marca
+  `ai_search_seeded_v1` en `settings`.
+- Cuota gratuita de la foto del panel: 1k consultas semánticas/mes. Tope del
+  sitio 900/mes y 20 preguntas/día por alumno (`ai_usage` tool `ask`); al
+  agotarse o si AI Search no responde, cae a búsqueda semántica D1/Vectorize
+  y a palabras con aviso claro. Consumo en `/api/ai/usage?all=1`.
+- `/api/health` muestra `ai_search: true` cuando el binding queda enlazado.

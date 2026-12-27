@@ -245,6 +245,10 @@ async recursos(u,p){
  <p>Escribe en árabe o español, por ejemplo «نصيحة» o «quiero que», y te llevo a la sesión o expresión adecuada.</p>
  <p class="row"><input id="srchQ" maxlength="200" placeholder="نصيحة · entrevista de trabajo · quiero que…" aria-label="Buscar en sesiones y recursos" style="flex:1;min-width:180px;min-height:44px;font-size:16px"><button class="btn navy" id="srchBtn" type="button">Buscar</button></p>
  <p id="srchMsg" role="status"></p><div id="srchOut"></div></section>
+ <section class="card" style="margin-bottom:18px"><span class="tag">AI Search · plan gratuito</span><h2>Pregunta a Spanish with Mo</h2>
+ <p>Pregunta en árabe o español por una sesión, una expresión o una regla general. La respuesta sale del contenido seguro del sitio, con fuentes.</p>
+ <p class="row"><input id="askQ" maxlength="300" placeholder="¿Dónde practico consejos? · فين أتدرب على النصيحة؟" aria-label="Pregunta a Spanish with Mo" style="flex:1;min-width:180px;min-height:44px;font-size:16px"><button class="btn navy" id="askBtn" type="button">Preguntar</button></p>
+ <p id="askMsg" role="status"></p><div id="askOut"></div></section>
  <div class="grid">
  <section class="card"><span class="tag">Sesiones</span><h2>Tus sesiones B1.1</h2><p>Las 8 sesiones con escucha, gramática, vídeo, vocabulario, conversación, práctica y cierre.</p><p><a href="/sesiones/b1/b1-1/">Ver sesiones →</a></p></section>
  <section class="card"><span class="tag">Habla real</span><h2>Expresiones</h2><p>Expresiones de la vida diaria para sonar natural.</p><p><a href="/es/expresiones/">Abrir expresiones →</a></p></section>
@@ -273,7 +277,7 @@ async recursos(u,p){
  <div id="aiTrOut" hidden></div><p id="aiTrMsg" role="status"></p>
  <p><small>Traducción de ayuda: el contenido de la clase lo revisa Mo.</small></p></section></div>`;
  const uso=async()=>{const r=await apiD1(u,"GET","/api/ai/usage");
-  $("aiUso").textContent=r.ok?`Hoy: voz ${r.used.tts||0}/${r.limits.tts} · habla ${r.used.speak||0}/${r.limits.speak} · traducción ${r.used.translate||0}/${r.limits.translate}. Al llegar al límite, vuelve mañana.`:"Uso IA no disponible ahora."};
+  $("aiUso").textContent=r.ok?`Hoy: preguntas ${r.used.ask||0}/${r.limits.ask} · voz ${r.used.tts||0}/${r.limits.tts} · habla ${r.used.speak||0}/${r.limits.speak} · traducción ${r.used.translate||0}/${r.limits.translate}. Al llegar al límite, vuelve mañana.`:"Uso IA no disponible ahora."};
  uso();
  const doSearch=async()=>{const q=$("srchQ").value.trim(),m=$("srchMsg"),out=$("srchOut");
   if(q.length<2){m.textContent="Escribe una palabra en árabe o español.";return}
@@ -283,6 +287,16 @@ async recursos(u,p){
    m.textContent=r.aviso+" Te quedan "+r.remaining+" búsquedas hoy.";
    out.innerHTML=r.results.length?r.results.map(x=>`<p style="margin:10px 0"><span class="tag">${esc(x.type)}</span> <a href="${esc(x.url)}"><b>${esc(x.title)}</b></a><br><small>${esc(x.desc)}</small></p>`).join(""):"<p>Sin resultados: prueba otra palabra, por ejemplo «consejo» o «حلم».</p>";
   }catch(e){m.textContent="No se pudo buscar ahora: revisa tu conexión e inténtalo otra vez."}};
+ const doAsk=async()=>{const q=$("askQ").value.trim(),m=$("askMsg"),out=$("askOut");
+  if(q.length<3){m.textContent="Escribe tu pregunta en árabe o español.";return}
+  m.textContent="Buscando en el contenido del sitio…";out.innerHTML="";$("askBtn").disabled=true;
+  const r=await apiD1(u,"POST","/api/ai/ask",{question:q});$("askBtn").disabled=false;
+  if(!r.ok){m.textContent=r.error;return}
+  out.innerHTML=`<p dir="auto" style="white-space:pre-wrap"><b>${esc(r.answer)}</b></p>`+
+   (r.sources&&r.sources.length?`<p><b>Fuentes:</b></p>`+r.sources.map(x=>`<p style="margin:8px 0"><span class="tag">${esc(x.type)}</span> <a href="${esc(x.url)}"><b>${esc(x.title)}</b></a><br><small>${esc(x.desc)}</small></p>`).join(""):"");
+  m.textContent=r.aviso+" Te quedan "+r.remaining+" preguntas hoy.";uso()};
+ $("askBtn").onclick=doAsk;
+ $("askQ").addEventListener("keydown",e=>{if(e.key==="Enter")doAsk()});
  $("srchBtn").onclick=doSearch;
  $("srchQ").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
  $("aiTtsBtn").onclick=async()=>{const m=$("aiTtsMsg");m.textContent="Creando la voz…";

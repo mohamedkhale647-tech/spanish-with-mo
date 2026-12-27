@@ -424,7 +424,7 @@ $("aiDraftBtn").onclick=async()=>{const m=$("aiDraftMsg");
 async function aiUsoCargar(){const r=await apiD1("GET","/api/ai/usage?all=1");
  $("aiUsoPanel").textContent=r.ok?("Uso IA de hoy ("+r.day+"): "+
   (r.by_tool.length?r.by_tool.map(x=>x.tool+" "+x.total+" ("+x.personas+" persona/s)").join(" · "):"sin uso todavía")+
-  ". Límites por persona/día: voz "+r.limits.tts+", habla "+r.limits.speak+", traducción "+r.limits.translate+", borradores "+r.limits.draft+".")
+  ". Límites por persona/día: voz "+r.limits.tts+", habla "+r.limits.speak+", traducción "+r.limits.translate+", borradores "+r.limits.draft+", preguntas AI Search "+(r.limits.ask||20)+"/alumno y tope 900/mes del sitio.")
   :"Uso IA no disponible: "+r.error}
 aiUsoCargar();
 const stuRow=x=>`<div class="stu"><b>${esc(x.full_name)}</b> <span class="chip">${esc(x.level||"")}</span><span class="chip">${esc(x.grupo||"Sin grupo")}</span><span class="chip ${x.status==="active"?"act":"pend"}">${esc(x.status||"")}</span> <button class="edit" type="button" data-edit-alumno="${x.id}">Editar en D1</button><div class="mail">${esc(x.email||"")}</div></div>`;

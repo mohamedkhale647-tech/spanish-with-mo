@@ -46,5 +46,14 @@
   // búsqueda funciona con embeddings en D1 (ver /api/search).
   "ai": {
     "binding": "AI"
-  }
+  },
+  // AI Search (plan gratuito): namespace "default" se crea solo al desplegar;
+  // la instancia "spanish-with-mo" y su catálogo seguro los crea el Worker
+  // en la primera pregunta. Sin claves ni paso manual en el panel.
+  "ai_search_namespaces": [
+    {
+      "binding": "AI_SEARCH",
+      "namespace": "default"
+    }
+  ]
 }

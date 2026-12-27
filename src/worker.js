@@ -279,7 +279,7 @@ function suggestedMistakes(text) {
 // ---- Herramientas Workers AI (plan gratuito, con límites diarios) ----
 // Voz, habla, traducción y borradores. Nada se publica ni se envía solo:
 // el alumno practica y Mo revisa cualquier borrador antes de usarlo.
-const AI_LIMITS={tts:30,speak:20,translate:40,draft:30};
+const AI_LIMITS={tts:30,speak:20,translate:40,draft:30,ask:20};
 async function ensureAiSchema(env){
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS ai_usage("+
     "email TEXT NOT NULL,tool TEXT NOT NULL,day TEXT NOT NULL,"+
@@ -430,6 +430,82 @@ async function semanticSearch(env,q){
   return null;
 }
 
+
+// ---- AI Search: asistente de preguntas sobre el catálogo seguro ----
+// Binding ai_search_namespaces (namespace default, se crea al desplegar).
+// La instancia y el catálogo se crean solos en la primera pregunta; si AI
+// Search no responde o se agota la cuota gratuita mensual (1k consultas
+// semánticas en la foto del panel), cae a la búsqueda semántica D1/Vectorize
+// y a palabras, con aviso claro. Respuesta solo desde fuentes del catálogo.
+const AI_SEARCH_INSTANCE="spanish-with-mo";
+const AI_SEARCH_MONTH_CAP=900; // margen bajo las 1k consultas gratuitas/mes
+async function aiSearchMonthUsed(env){
+  await ensureAiSchema(env);
+  const month=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}).slice(0,7);
+  const row=await env.DB.prepare(
+    "SELECT COALESCE(SUM(count),0) AS n FROM ai_usage WHERE tool='ask' AND substr(day,1,7)=?")
+    .bind(month).first();
+  return row?Number(row.n||0):0;
+}
+async function ensureAiSearchInstance(env){
+  const inst=env.AI_SEARCH.get(AI_SEARCH_INSTANCE);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings("+
+    "key TEXT PRIMARY KEY,value TEXT,updated_at TEXT)").run();
+  const seeded=await env.DB.prepare(
+    "SELECT value FROM settings WHERE key='ai_search_seeded_v1'").first();
+  if(seeded&&seeded.value==="1") return inst;
+  try{ await env.AI_SEARCH.create({id:AI_SEARCH_INSTANCE,
+    index_method:{keyword:true,vector:true}}); }
+  catch(e){ /* ya existe: se sigue con la misma instancia */ }
+  await Promise.all(SEARCH_CATALOG.map(x=>inst.items.uploadAndPoll(
+    x.id+".md",
+    "# "+x.title+"\nTipo: "+x.type+"\nEnlace: "+x.url+"\n"+x.desc+
+    "\nPalabras clave: "+x.kw+"\n",
+    {timeoutMs:60000})));
+  await env.DB.prepare(
+    "INSERT INTO settings(key,value,updated_at) VALUES('ai_search_seeded_v1','1',CURRENT_TIMESTAMP) "+
+    "ON CONFLICT(key) DO UPDATE SET value='1',updated_at=CURRENT_TIMESTAMP").run();
+  return inst;
+}
+async function aiSearchAsk(env,q){
+  if(!env.AI_SEARCH) return null;
+  if(await aiSearchMonthUsed(env)>=AI_SEARCH_MONTH_CAP) return null;
+  const inst=await ensureAiSearchInstance(env);
+  const r=await inst.search({query:q,
+    ai_search_options:{retrieval:{max_num_results:5}}});
+  const chunks=(r&&r.chunks)||[];
+  const seen=new Set(),sources=[];
+  for(const c of chunks){
+    const key=String((c.item&&c.item.key)||"").replace(/\.md$/,"");
+    const hit=SEARCH_CATALOG.find(x=>x.id===key);
+    if(hit&&!seen.has(hit.id)){seen.add(hit.id);
+      sources.push({id:hit.id,type:hit.type,title:hit.title,url:hit.url,desc:hit.desc});}
+  }
+  return sources.length?{mode:"ai-search",results:sources}:null;
+}
+function extractiveAnswer(q,sources){
+  if(!sources.length) return "No encontré eso en el contenido seguro del sitio. "+
+    "Pregúntale a Mo en clase o por WhatsApp.";
+  const top=sources[0];
+  return "Lo más cercano en Spanish with Mo es «"+top.title+"»: "+top.desc+
+    " Abre la fuente de abajo y practica ahí.";
+}
+async function groundedAnswer(env,q,sources){
+  const fallback=extractiveAnswer(q,sources);
+  if(!env.AI||!sources.length) return fallback;
+  try{
+    const ctx=sources.map((x,i)=>(i+1)+". "+x.title+" — "+x.desc+" ("+x.url+")").join("\n");
+    const out=await aiText(env,
+      "Eres el asistente de Spanish with Mo para alumnos egipcios. Responde SOLO con "+
+      "las fuentes numeradas de abajo; no inventes sesiones, reglas ni datos. Si las "+
+      "fuentes no responden, dilo y sugiere preguntar a Mo. Responde en el idioma de "+
+      "la pregunta (árabe egipcio claro si pregunta en árabe, español simple si en "+
+      "español), máximo 90 palabras, y termina indicando la fuente principal por su título.\n"+
+      "Pregunta: "+q+"\nFuentes:\n"+ctx,320);
+    return out||fallback;
+  }catch(e){ return fallback; }
+}
+
 async function api(request, env, url) {
   if (!env.DB) return json({ ok: false, error: "D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
@@ -445,7 +521,7 @@ async function api(request, env, url) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
       counts[t] = row ? row.n : 0;
     }
-    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, counts });
+    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, counts });
   }
   if (url.pathname === "/api/levels") {
     // Estructura de todo el sitio: 12 subniveles A1.1–B2.3, sin C1/C2.
@@ -1037,6 +1113,24 @@ async function api(request, env, url) {
         if(!out) return json({ok:false,error:"502: la IA no devolvió traducción"},502);
         return json({ok:true,translation:out,direction:dir,remaining:g.remaining,
           aviso:"Traducción de ayuda: el contenido de la clase lo revisa Mo."});
+      }
+      if(url.pathname==="/api/ai/ask"&&request.method==="POST"){
+        const q=txt(b.question,300);
+        if(q.length<3) return json({ok:false,error:"Escribe tu pregunta en árabe o español"},400);
+        const g=await gate("ask"); if(!g) return quota("ask");
+        let found=null,mode="palabras-d1";
+        try{ found=await aiSearchAsk(env,q); if(found) mode=found.mode; }catch(e){ found=null; }
+        if(!found){
+          try{ const sem=await semanticSearch(env,q);
+            if(sem){found=sem;mode=sem.mode;} }catch(e){ found=null; }
+        }
+        const sources=found?found.results.slice(0,5):keywordSearch(q).slice(0,5);
+        const answer=await groundedAnswer(env,q,sources);
+        return json({ok:true,question:q,answer,sources,mode,
+          ai_search:!!env.AI_SEARCH,remaining:g.remaining,
+          aviso:mode==="ai-search"
+            ?"Respuesta de AI Search desde el contenido seguro del sitio, con fuentes."
+            :"AI Search aún no respondió o llegó a su cuota gratuita del mes: respuesta desde la búsqueda del sitio (D1/Vectorize) con fuentes. Pregúntale a Mo si necesitas más."});
       }
       if(url.pathname==="/api/ai/draft"&&request.method==="POST"){
         if(!teacher) return json({ok:false,error:"403: los borradores son solo para el profesor"},403);
