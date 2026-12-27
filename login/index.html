@@ -23,7 +23,8 @@
   .login-card input{display:block;width:100%;min-height:50px;margin:0 0 16px;padding:12px 14px;border:1px solid #B9CBDE;border-radius:12px;box-sizing:border-box;font:inherit;background:#fff;color:#243447}
   .login-card button{width:100%;min-height:50px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
   #go{border:0;background:#0B3D6E;color:#fff}
-  #google{margin-top:12px;border:1px solid #B9CBDE;background:#fff;color:#0B3D6E}
+  #google,#googleRedirect{margin-top:12px;border:1px solid #B9CBDE;background:#fff;color:#0B3D6E}
+  #googleRedirect{border-style:dashed;font-size:14px;min-height:46px}
   .login-card button:disabled{opacity:.6;cursor:wait}
   #m{min-height:24px;margin:16px 0 0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;color:#52657A;line-height:1.45;text-align:center}
   #m.err{color:#B91C1C}#m.ok{color:#177245}
@@ -35,7 +36,7 @@
   html[data-swm-theme="dark"] .login-card h1,html[data-swm-theme="dark"] .login-brand,html[data-swm-theme="dark"] .login-links a{color:#fff}
   html[data-swm-theme="dark"] .login-card .sub,html[data-swm-theme="dark"] #m{color:#c9d4e2}
   html[data-swm-theme="dark"] .login-card input{background:#000;color:#fff;border-color:#3a3a3a}
-  html[data-swm-theme="dark"] #google{background:#fff;color:#0B3D6E}
+  html[data-swm-theme="dark"] #google,html[data-swm-theme="dark"] #googleRedirect{background:#fff;color:#0B3D6E}
   @media(max-width:520px){.login-wrap{padding:20px 14px 88px}.login-card{padding:24px 20px}.login-card h1{font-size:30px}.login-links{justify-content:center;text-align:center}}
 </style>
 </head>
@@ -52,6 +53,7 @@
       <input id="pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
       <button id="go" type="submit">Entrar</button>
       <button id="google" type="button">Entrar con Google</button>
+      <button id="googleRedirect" type="button">Google sin ventana emergente</button>
       <p class="msg" id="m" role="status" aria-live="polite">Cargando el acceso seguro…</p>
     </form>
     <div class="login-links">
@@ -64,7 +66,7 @@
 (function(){
   var form=document.getElementById('login-form');
   var msg=document.getElementById('m');
-  document.getElementById('google').onclick=function(){msg.textContent='Cargando el acceso seguro… espera un momento.';msg.className='msg'};
+  document.getElementById('google').onclick=document.getElementById('googleRedirect').onclick=function(){msg.textContent='Cargando el acceso seguro… espera un momento.';msg.className='msg'};
   form.addEventListener('submit',function(e){
     if(!window.__swmLoginReady){
       e.preventDefault();
@@ -72,7 +74,7 @@
       msg.className='msg';
     }
   });
-  import('/assets/swm-pages.js?v=20261227-acceso-final')
+  import('/assets/swm-pages.js?v=20261227-google-redirect')
     .then(function(mod){return mod.authPage('login')})
     .catch(function(){
       msg.textContent='No se pudo cargar el acceso. Revisa tu internet y recarga la página.';

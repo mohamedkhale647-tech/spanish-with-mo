@@ -98,7 +98,8 @@ async function fb(){
 const $=id=>document.getElementById(id);
 const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];
 function msg(t,ok){const m=$("m");m.textContent=t;m.className="msg "+(ok?"ok":"err")}
-const next=()=>{const n=new URLSearchParams(location.search).get("next");return n&&n.startsWith("/")?n:null};
+const next=()=>{const n=new URLSearchParams(location.search).get("next");
+ return n&&n.startsWith("/")&&!n.startsWith("//")&&!n.includes("\\")?n:null};
 async function destinoPorRol(u){
  const n=next();
  const t=await u.getIdToken(true);
@@ -125,7 +126,7 @@ export async function authPage(kind){
  const standaloneLogin=kind==="login"&&document.getElementById("login-form");
  if(!standaloneLogin)shell(T[0],T[1],`<section class="card auth">${fields}${mail}${pass}
   <p style="margin-top:20px"><button class="btn navy" id="go">${btn}</button></p>
-  ${kind==="login"||kind==="register"?`<div class="row"><button class="btn" id="google">Entrar con Google</button></div>`:""}
+  ${kind==="login"||kind==="register"?`<div class="row"><button class="btn" id="google">Entrar con Google</button><button class="btn" id="googleRedirect" type="button">Google sin ventana emergente</button></div>`:""}
   <p class="msg" id="m"></p>
   <div class="links">${kind!=="login"?`<a href="/login/">Ya tengo cuenta · Entrar</a>`:`<a href="/forgot-password/">¿Olvidaste tu contraseña?</a>`}
   ${kind!=="register"?`<a href="/register/">Crear cuenta</a>`:""}</div></section>`,"");
@@ -173,7 +174,38 @@ export async function authPage(kind){
    window.__swmLoginReady=true;
    document.getElementById("login-form").addEventListener("submit",e=>{e.preventDefault();$("go").click()});
  }
- const g=$("google");if(g)g.onclick=async()=>{try{const c=await A.signInWithPopup(auth,new A.GoogleAuthProvider());
-     if(kind==="register"){try{await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:$("name").value.trim()||c.user.displayName||"",email:c.user.email,phone:$("phone").value.trim(),level:$("level").value})})}catch(e){}}
-     msg("Entraste como "+(c.user.email||"")+". Abriendo tu panel…",1);location.href=await destinoPorRol(c.user)}catch(e){msg("No se pudo entrar con Google: "+(e.code||e.message))}};
+ const googleError=e=>{
+   const c=e&&e.code||"";
+   if(c.includes("popup-blocked")||c.includes("popup-closed")||c.includes("cancelled-popup"))
+     return "La ventana de Google no se abrió o se cerró. Pulsa «Google sin ventana emergente» y entrarás en esta misma pestaña.";
+   if(c.includes("unauthorized-domain"))
+     return "Este dominio aún no está autorizado en Firebase. Mo debe añadir "+location.hostname+" en Authentication → Settings → Authorized domains.";
+   if(c.includes("network"))return "Sin conexión con Google. Revisa tu internet y prueba «Google sin ventana emergente».";
+   return "No se pudo entrar con Google ("+(c||"error")+" ). Prueba «Google sin ventana emergente» o entra con tu correo y contraseña.";
+ };
+ const afterGoogle=async(user,reg)=>{
+   if(kind==="register"||reg){const r=reg||{};try{await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:r.full_name||($("name")?$("name").value.trim():"")||user.displayName||"",email:user.email,phone:r.phone||($("phone")?$("phone").value.trim():""),level:r.level||($("level")?$("level").value:"B1.1")})})}catch(e){}}
+   msg("Entraste como "+(user.email||"")+". Abriendo tu panel…",1);
+   location.href=await destinoPorRol(user);
+ };
+ // Resultado del redirect: si la ventana emergente quedó en blanco, este
+ // camino entra en la misma pestaña y vuelve aquí con la sesión.
+ try{
+   const red=await A.getRedirectResult(auth);
+   if(red&&red.user){
+     let reg=null;try{reg=JSON.parse(sessionStorage.getItem("swm_google_reg")||"null");sessionStorage.removeItem("swm_google_reg")}catch(e){}
+     await afterGoogle(red.user,reg);return;
+   }
+ }catch(e){msg(googleError(e))}
+ const g=$("google");if(g)g.onclick=async()=>{
+   g.disabled=true;msg("Abriendo Google… si la ventana queda en blanco, ciérrala y pulsa «Google sin ventana emergente».",1);
+   try{const c=await A.signInWithPopup(auth,new A.GoogleAuthProvider());await afterGoogle(c.user)}
+   catch(e){msg(googleError(e))}
+   finally{g.disabled=false}};
+ const gr=$("googleRedirect");if(gr)gr.onclick=async()=>{
+   gr.disabled=true;msg("Yendo a Google en esta misma pestaña…",1);
+   try{
+     if(kind==="register")try{sessionStorage.setItem("swm_google_reg",JSON.stringify({full_name:$("name").value.trim(),phone:$("phone").value.trim(),level:$("level").value}))}catch(e){}
+     await A.signInWithRedirect(auth,new A.GoogleAuthProvider());
+   }catch(e){msg(googleError(e));gr.disabled=false}};
 }
