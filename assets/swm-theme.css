@@ -467,50 +467,95 @@ html[data-swm-theme="dark"] body:has(>.stepbar) :where(p,li,summary,h1,h2,h3),
 html[data-swm-theme="dark"] body.paso-ancho :where(p,li,summary,h1,h2,h3){color:#fff}
 html[data-swm-theme="dark"] body:has(>.stepbar) a,html[data-swm-theme="dark"] body.paso-ancho a{color:#bcd7f5}
 
-/* swm-calma-20261227: menos densidad, fondos de lectura suaves, 04 como libro */
-body{background:#fbfaf7;color:#26364a}
-:where(.card,.kpi,.panel,.box,.tile,.bloque,.carta,.preg-card,.vocab-card,.carta-video){background:#fff;border:1px solid #e3e9f2;box-shadow:0 10px 30px -24px rgba(14,58,110,.35)}
-:where(p,li){line-height:1.72}
-:where(h1,h2,h3){color:#0e3a6e;letter-spacing:-.01em}
+/* ===== swm-organizacion-referencia-20261227 =====
+   Organización de referencia de Mohamed (captura Sesión 6, 2026-12-27).
+   Sustituye las capas calma/logo/escala-errores: una sola capa limpia,
+   mismos colores blanco/marino, para B1.1 hoy y A1/A2/B1 mañana.
+   Orden fijo: cabecera logo+marca+sesión · acciones · fecha/actualizado ·
+   noche/idioma a la derecha · pasos 01-07 cápsulas con tiempos, activo
+   marino · PASO · título · Meta de hoy · barra marino Qué hacemos aquí ·
+   tarjetas numeradas limpias · Repaso PDF + WhatsApp centrados sin tapar. */
+body:has(>.stepbar),body.paso-ancho{background:#f4f7fb;color:#26364a}
+body:has(>.stepbar) :where(.card,.bloque,.carta,.preg-card,.vocab-card,.carta-video),
+body.paso-ancho :where(.carta,.carta-video,.momento){background:#fff;border:1px solid #dbe5f1;box-shadow:0 12px 32px -26px rgba(14,58,110,.45)}
+body:has(>.stepbar) :where(p,li),body.paso-ancho :where(p,li){line-height:1.72}
+body:has(>.stepbar) :where(h1,h2,h3),body.paso-ancho :where(h1,h2,h3){color:#0e3a6e}
 mark,.hl-que,.lectura mark,.libro-frases mark{background:#e8f0fa!important;color:#0e3a6e!important;border-bottom:2px solid #c9a227;border-radius:4px;padding:0 4px;font-weight:750}
-#s4 .lectura,#s4 .texto-libro,#s4 .libro-texto,section[id*="04"] .lectura{background:#fff;border:1px solid #e3e9f2;border-radius:20px;padding:clamp(22px,4vw,42px);max-width:820px;margin-inline:auto;font-size:1.08rem;line-height:1.9;box-shadow:0 18px 44px -34px rgba(14,58,110,.45)}
+#s4 .lectura,#s4 .texto-libro,#s4 .libro-texto,section[id*="04"] .lectura{background:#fff;border:1px solid #dbe5f1;border-radius:20px;padding:clamp(22px,4vw,42px);max-width:820px;margin-inline:auto;font-size:1.08rem;line-height:1.9;box-shadow:0 18px 44px -34px rgba(14,58,110,.45)}
 #s4 .lectura p{margin:0 0 1.1em}
 #s4 :where(.banco,.vocab-grid,.libro-vocab){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.swm-repaso-bar{position:sticky;bottom:14px;z-index:40;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px auto;max-width:760px;padding:12px;background:rgba(255,255,255,.96);border:1px solid #dbe5f1;border-radius:18px;box-shadow:0 18px 40px -28px rgba(14,58,110,.55)}
-.swm-repaso-bar button,.swm-repaso-bar a{min-height:48px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid #0e3a6e;background:#0e3a6e;color:#fff;font-weight:750;text-decoration:none;cursor:pointer}
-.swm-repaso-bar a{background:#fff;color:#0e3a6e}
-html[data-swm-theme="dark"] body{background:#000;color:#fff}
+/* Cabecera */
+body:has(>.stepbar) .topbar,body.paso-ancho header{background:#fff;border-bottom:1px solid #dbe5f1}
+body:has(>.stepbar) .topbar .wrap,body.paso-ancho .cabecera{width:min(1180px,calc(100% - 32px));margin-inline:auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding-block:14px}
+body:has(>.stepbar) .brand,body.paso-ancho .logo{display:flex;align-items:center;gap:12px;min-width:0;color:#0e3a6e;font-weight:800}
+body:has(>.stepbar) .brand span,body.paso-ancho .logo .sesion{display:block;color:#5b6b7f;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+body.paso-ancho .logo .nombre{color:#0e3a6e;font-size:1.25rem;font-weight:800}
+body:has(>.stepbar) .brand img,body.paso-ancho .logo img,header .brand img,.swm-brand img{width:52px!important;height:52px!important;flex:0 0 52px;object-fit:contain!important;object-position:center;padding:0!important;background:#fff;border:1px solid #d8e2ee;border-radius:14px;box-sizing:border-box}
+body:has(>.stepbar) .top-actions,body.paso-ancho .derecha{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
+body:has(>.stepbar) .top-actions :where(button,a),body.paso-ancho .derecha :where(button,a){min-height:44px;border-radius:999px;border:1px solid #c9d6e8;background:#fff;color:#0e3a6e;font-weight:750;padding:0 18px}
+body:has(>.stepbar) .top-actions :where(button:first-of-type),body.paso-ancho .derecha :where(button:first-of-type){background:#0e3a6e;color:#fff;border-color:#0e3a6e}
+body.paso-ancho .fechas-sesion{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:6px;color:#5b6b7f;font-size:.85rem}
+body.paso-ancho .fechas-sesion time{color:#0e3a6e;font-weight:800}
+/* Pasos 01-07 cápsulas */
+body:has(>.stepbar) .stepbar{background:#eef3fa;border-block:1px solid #dbe5f1}
+body:has(>.stepbar) .stepbar .wrap{display:flex;gap:10px;overflow-x:auto;padding-block:12px;scrollbar-width:thin}
+body:has(>.stepbar) .step-link{flex:1 0 132px;background:#fff;border:1px solid #dbe5f1;border-radius:14px;color:#26364a;text-decoration:none;padding:10px 12px;line-height:1.3}
+body:has(>.stepbar) .step-link small{display:block;color:#8a6a1f;font-weight:700}
+body:has(>.stepbar) .step-link.act,body:has(>.stepbar) .step-link.activo,body:has(>.stepbar) .step-link[aria-current]{background:#0e3a6e;color:#fff;border-color:#0e3a6e;box-shadow:inset 0 -3px 0 #c9a227}
+body:has(>.stepbar) .step-link.act small,body:has(>.stepbar) .step-link.activo small{color:#e9d9ae}
+body.paso-ancho .menu-pasos{width:min(1180px,calc(100% - 32px));margin:16px auto;background:#fff;border:1px solid #dbe5f1;border-radius:18px;padding:14px}
+body.paso-ancho .menu-pasos .pasos{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+body.paso-ancho .menu-pasos .paso{flex:1 0 132px;background:#fff;border:1px solid #dbe5f1;border-radius:14px;color:#26364a;text-decoration:none;padding:10px 12px;line-height:1.3}
+body.paso-ancho .menu-pasos .paso .num{font-weight:800;color:#8a6a1f;margin-inline-end:6px}
+body.paso-ancho .menu-pasos .paso .min{display:block;color:#5b6b7f;font-size:.85rem}
+body.paso-ancho .menu-pasos .paso.activo{background:#0e3a6e;color:#fff;border-color:#0e3a6e;box-shadow:inset 0 -3px 0 #c9a227}
+body.paso-ancho .menu-pasos .paso.activo .num,body.paso-ancho .menu-pasos .paso.activo .min{color:#e9d9ae}
+body.paso-ancho .timer-clase{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;color:#26364a}
+body.paso-ancho .timer-lectura,body.paso-ancho .timer-paso,body.paso-ancho .timer-total,body.paso-ancho .reloj-grande{color:#0e3a6e;font-weight:750}
+/* PASO, título, Meta de hoy */
+body:has(>.stepbar) .kicker,body.paso-ancho .etiqueta{color:#8a6a1f;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+body:has(>.stepbar) .hero .meta,body.paso-ancho .meta{background:#fdf6e0;border-inline-start:4px solid #c9a227;border-radius:12px;padding:14px 18px;color:#26364a;line-height:1.65}
+body:has(>.stepbar) .paso-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+body:has(>.stepbar) .paso-num{background:#0e3a6e;color:#fff;border-radius:999px;padding:4px 12px;font-weight:800}
+body:has(>.stepbar) .paso-min{color:#5b6b7f;font-weight:700}
+/* Barra marino + tarjetas numeradas */
+body:has(>.stepbar) .orden,body.paso-ancho .instrucciones{background:transparent;border:0;padding:0;margin-block:22px}
+body:has(>.stepbar) .orden>p,body.paso-ancho .instrucciones-titulo{background:#0e3a6e;color:#fff;border-radius:14px;padding:16px 20px;font-weight:800;font-size:1.1rem;margin:0 0 14px}
+body.paso-ancho .instrucciones-titulo span{display:block;font-weight:500;font-size:.95rem;color:#cfe0f2;margin-top:2px}
+body:has(>.stepbar) .orden ol,body.paso-ancho .flujo-clase{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;list-style:none;margin:0;padding:0;counter-reset:orden}
+body:has(>.stepbar) .orden li,body.paso-ancho .flujo-clase li{background:#fff;border:1px solid #dbe5f1;border-radius:16px;padding:16px;min-width:0}
+body:has(>.stepbar) .orden li a,body.paso-ancho .flujo-clase li>button{display:block;width:100%;text-align:start;background:transparent;border:0;color:#26364a;text-decoration:none;line-height:1.55;padding:0;cursor:pointer}
+body:has(>.stepbar) .orden li::before{counter-increment:orden;content:counter(orden);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0e3a6e;color:#fff;font-weight:800;margin-bottom:10px}
+body.paso-ancho .flujo-clase .momento,body.paso-ancho .flujo-clase .detalle{display:block;color:#26364a;background:transparent}
+body.paso-ancho .flujo-clase .momento{font-weight:800;color:#0e3a6e;margin-block:8px 4px}
+/* Repaso centrado, nunca tapa contenido */
+.swm-repaso-bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:32px auto;max-width:760px;width:calc(100% - 32px);padding:0;background:transparent;border:0;box-shadow:none}
+.swm-repaso-bar button,.swm-repaso-bar a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border-radius:999px;border:1px solid #0e3a6e;background:#0e3a6e;color:#fff!important;font-weight:750;text-decoration:none;cursor:pointer}
+.swm-repaso-bar a{background:#fff;color:#0e3a6e!important}
+@media(max-width:560px){
+ body:has(>.stepbar) .topbar .wrap,body.paso-ancho .cabecera{width:calc(100% - 24px)}
+ body:has(>.stepbar) .top-actions,body.paso-ancho .derecha{width:100%;margin-inline-start:0}
+ body:has(>.stepbar) .top-actions :where(button,a),body.paso-ancho .derecha :where(button,a){flex:1 1 auto}
+ body:has(>.stepbar) .orden ol,body.paso-ancho .flujo-clase{grid-template-columns:1fr}
+ .swm-repaso-bar button,.swm-repaso-bar a{flex:1 1 100%}
+}
+/* Noche negra legible, sin blanco sobre blanco */
+html[data-swm-theme="dark"] body:has(>.stepbar),html[data-swm-theme="dark"] body.paso-ancho{background:#000;color:#fff}
+html[data-swm-theme="dark"] body:has(>.stepbar) .topbar,html[data-swm-theme="dark"] body.paso-ancho header,
+html[data-swm-theme="dark"] body:has(>.stepbar) .stepbar{background:#000;border-color:#2b2b2b}
+html[data-swm-theme="dark"] body:has(>.stepbar) :where(.brand,h1,h2,h3),html[data-swm-theme="dark"] body.paso-ancho :where(.logo .nombre,h1,h2,h3){color:#fff}
+html[data-swm-theme="dark"] body:has(>.stepbar) .brand span,html[data-swm-theme="dark"] body.paso-ancho .logo .sesion,
+html[data-swm-theme="dark"] body.paso-ancho .fechas-sesion{color:#c9d4e2}
+html[data-swm-theme="dark"] body:has(>.stepbar) .step-link,html[data-swm-theme="dark"] body.paso-ancho .menu-pasos,
+html[data-swm-theme="dark"] body.paso-ancho .menu-pasos .paso,html[data-swm-theme="dark"] body:has(>.stepbar) .orden li,
+html[data-swm-theme="dark"] body.paso-ancho .flujo-clase li{background:#111;border-color:#2b2b2b;color:#fff}
+html[data-swm-theme="dark"] body:has(>.stepbar) .step-link.act,html[data-swm-theme="dark"] body.paso-ancho .menu-pasos .paso.activo{background:#0e3a6e;color:#fff}
+html[data-swm-theme="dark"] body:has(>.stepbar) .orden li a,html[data-swm-theme="dark"] body.paso-ancho .flujo-clase li>button,
+html[data-swm-theme="dark"] body.paso-ancho .flujo-clase .momento,html[data-swm-theme="dark"] body.paso-ancho .flujo-clase .detalle{color:#fff;background:transparent}
+html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta,html[data-swm-theme="dark"] body.paso-ancho .meta{background:#1a1608;color:#fff}
+html[data-swm-theme="dark"] body.paso-ancho .timer-clase,html[data-swm-theme="dark"] body.paso-ancho .timer-lectura,
+html[data-swm-theme="dark"] body.paso-ancho .timer-paso,html[data-swm-theme="dark"] body.paso-ancho .timer-total,
+html[data-swm-theme="dark"] body.paso-ancho .reloj-grande{color:#fff}
 html[data-swm-theme="dark"] mark{background:#17365d!important;color:#fff!important}
-html[data-swm-theme="dark"] .swm-repaso-bar{background:#111;border-color:#2b2b2b}
-@media(max-width:560px){.swm-repaso-bar{bottom:8px}.swm-repaso-bar button,.swm-repaso-bar a{flex:1 1 100%;justify-content:center}}
-
-/* swm-logo-encaje-20261227: logo original encajado, sin recorte ni
-   deformación, junto a Spanish with Mo en header y test de nivel */
-header .brand,.swm-brand{min-width:0;flex:0 1 auto}
-header .brand img,.swm-brand img{width:44px!important;height:44px!important;flex:0 0 44px;object-fit:contain!important;object-position:center;padding:0!important;background:#fff;border:1px solid #D8E2EE;border-radius:13px;box-sizing:border-box}
-header .nav{flex-wrap:wrap;row-gap:10px;max-width:100%}
-header .menu{flex-wrap:wrap;min-width:0}
-header #swm-theme-btn{min-height:44px;flex:0 0 auto}
-@media(max-width:768px){
- header .brand img,.swm-brand img{width:42px!important;height:42px!important;flex-basis:42px}
- header .menu{order:3;width:100%;margin-inline-start:0;justify-content:flex-start}
-}
-@media(max-width:480px){
- header .brand{font-size:17px!important}
- header .brand img,.swm-brand img{width:40px!important;height:40px!important;flex-basis:40px;border-radius:12px}
-}
-
-/* swm-escala-errores-20261227: noche legible en pasos/temporizador/
-   tarjetas de orden y barra Repaso sin tapar contenido (captura S6) */
-.swm-repaso-bar{position:relative!important;bottom:auto!important}
-.swm-repaso-bar a{background:#fff!important;color:#0e3a6e!important}
-.swm-repaso-bar button{background:#0e3a6e!important;color:#fff!important}
-html[data-swm-theme="dark"] .menu-pasos{background:#111!important;border-color:#2b2b2b!important}
-html[data-swm-theme="dark"] .menu-pasos .paso{color:#cfe0f2!important;background:transparent}
-html[data-swm-theme="dark"] .menu-pasos .paso:hover{background:#1b2f4a!important;color:#fff!important}
-html[data-swm-theme="dark"] .menu-pasos .paso.activo{background:#0e3a6e!important;color:#fff!important}
-html[data-swm-theme="dark"] .timer-lectura,html[data-swm-theme="dark"] .timer-paso,html[data-swm-theme="dark"] .timer-total,html[data-swm-theme="dark"] .reloj-grande{color:#fff!important}
-html[data-swm-theme="dark"] .flujo-clase li>button{background:#111!important;color:#fff!important;border-color:#2b2b2b!important}
-html[data-swm-theme="dark"] .flujo-clase .momento,html[data-swm-theme="dark"] .flujo-clase .detalle,html[data-swm-theme="dark"] .flujo-clase .ir-bloque{color:#fff!important;background:transparent!important}
-html[data-swm-theme="dark"] .swm-repaso-bar{background:#111!important;border-color:#2b2b2b!important}
-html[data-swm-theme="dark"] .swm-repaso-bar a{background:#fff!important;color:#0e3a6e!important}
+html[data-swm-theme="dark"] .swm-repaso-bar{background:transparent;border:0}
+html[data-swm-theme="dark"] .swm-repaso-bar a{background:#fff;color:#0e3a6e!important}

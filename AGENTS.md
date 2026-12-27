@@ -162,6 +162,21 @@ informe en vez de seguir ambas.
     cuenta, botones del test conectados y validación real de
     teléfono/Gmail en cliente y servidor.
 
+23. **Organización de referencia de sesiones (orden de Mohamed,
+    2026-12-27, captura Sesión 6).** Toda sesión nueva A1/A2/B1 se construye
+    con la organización de `docs/ORGANIZACION-REFERENCIA-SESIONES.md`, igual
+    o mejor: cabecera logo encajado + Spanish with Mo + nivel·sesión·título;
+    acciones Presentar/Panel/بالعربي/Libro·Repaso; cápsulas Fecha y
+    Actualizado reales; Modo noche e idioma a la derecha; pasos 01–07 en
+    cápsulas con tiempos y activo marino; línea PASO; título de sección;
+    cápsula Meta de hoy; barra marino «Qué hacemos aquí, en orden»;
+    tarjetas numeradas limpias; y abajo centrados Repaso PDF (PDF real) +
+    Compartir con Mo por WhatsApp sin tapar contenido. Implementación:
+    capa única `swm-organizacion-referencia-20261227` en
+    `assets/swm-theme.css`; al renovar se quita la capa anterior, nunca
+    old+new pegado. Noche negra legible, móvil 390 sin recorte, árabe tras
+    botón, footer intacto.
+
 ## Verificación e informe
 
 19. Antes de decir «hecho»: comprueba en vivo la pantalla que abre Mohamed,
