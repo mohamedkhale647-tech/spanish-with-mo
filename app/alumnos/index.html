@@ -57,6 +57,7 @@
 <button class="chip" id="newGroup" type="button">+ Nuevo Grupo</button>
 <button class="chip" id="manualStudent" type="button">+ Registrar alumno</button>
 <button class="chip" id="waTemplatesBtn" type="button">Plantillas WhatsApp</button>
+<button class="chip" id="sendNotifBtn" type="button">🔔 Enviar notificación</button>
 <span style="flex:1"></span>
 <label>Nivel: <select id="swm-filter-level"><option value="">Todos</option></select></label>
 <label>Estado: <select id="swm-filter-status"><option value="">Todos</option><option value="active">Activo</option><option value="pending">Pendiente</option><option value="suspended">Suspendido</option><option value="finished">Terminado</option></select></label>
@@ -477,6 +478,62 @@ $("taskGroup").onclick=()=>{
    status:"published"});
   if(!r.ok){status("No se pudo publicar la tarea: "+r.error);return}
   closeModal();toast("✓ Tarea «"+title+"» publicada en D1.");load()}};
+
+
+const NOTIF_TEMPLATES={
+ recordatorio:{label:"Recordatorio de clase",title:"Recordatorio: hoy tienes clase",
+  body:"Tu clase es hoy. Entra a Zoom a tu hora (El Cairo) y prepárate para hablar.",link:"/calendario/"},
+ aplazada:{label:"Clase aplazada",title:"Clase aplazada",
+  body:"La clase se aplaza. Mo te confirma aquí la nueva fecha en cuanto esté.",link:"/calendario/"},
+ cancelada:{label:"Clase cancelada",title:"Clase cancelada",
+  body:"La clase de hoy se cancela. Mo te avisa la nueva fecha.",link:"/calendario/"},
+ tarea:{label:"Tarea nueva",title:"Tarea nueva para ti",
+  body:"Tienes una tarea nueva en Mis tareas. Hazla y grábate hablando 1 minuto.",link:"/mis-tareas/"},
+ aviso:{label:"Aviso libre",title:"Aviso de Mo",body:"",link:"/panel/"}};
+$("sendNotifBtn").onclick=()=>{
+ const act=students.filter(x=>x.d1_id&&x.status==="active");
+ openModal("Enviar notificación a alumnos",`
+  <p>Llega a la <b>campana 🔔</b> del alumno dentro del sitio y queda guardada en D1.</p>
+  <label>Plantilla rápida</label><select id="ntTpl">${Object.entries(NOTIF_TEMPLATES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("")}</select>
+  <label>¿A quién?</label><select id="ntAud">
+   <option value="group">Un grupo</option><option value="all">Todos los alumnos activos</option>
+   <option value="student">Un alumno</option></select>
+  <label id="ntGroupLbl">Grupo</label><select id="ntGroup">${groups.map(g=>`<option value="${g.id}">${esc(g.name)} · ${esc(g.level)}</option>`).join("")}</select>
+  <label id="ntStudentLbl" hidden>Alumno activo</label><select id="ntStudent" hidden>${act.map(x=>`<option value="${x.d1_id}">${esc(x.name)} · ${esc(x.groupName||"sin grupo")}</option>`).join("")}</select>
+  <label>Título</label><input id="ntTitle">
+  <label>Texto</label><textarea id="ntBody" rows="3"></textarea>
+  <label>Enlace al abrir (página del sitio)</label><input id="ntLink" placeholder="/calendario/">
+  <div class="msg" id="ntPreview" aria-live="polite"></div>
+  <div class="row"><button class="btn navy" id="ntSend" type="button" style="background:#0B3D6E;color:#fff">Enviar a la campana</button></div>`);
+ const apply=()=>{const t=NOTIF_TEMPLATES[$("ntTpl").value];
+  $("ntTitle").value=t.title;$("ntBody").value=t.body;$("ntLink").value=t.link;preview()};
+ const preview=()=>{
+  const aud=$("ntAud").value;
+  const who=aud==="all"?"todos los alumnos activos ("+act.length+")"
+   :aud==="group"?"el grupo "+($("ntGroup").selectedOptions[0]?.textContent||"")
+   :"el alumno "+($("ntStudent").selectedOptions[0]?.textContent||"");
+  $("ntGroup").hidden=aud!=="group";$("ntGroupLbl").hidden=aud!=="group";
+  $("ntStudent").hidden=aud!=="student";$("ntStudentLbl").hidden=aud!=="student";
+  $("ntPreview").innerHTML="<b>Vista previa</b> · Para: "+esc(who)
+   +"<br><b>"+esc($("ntTitle").value)+"</b><br>"+esc($("ntBody").value)
+   +($("ntLink").value?"<br>Abre: "+esc($("ntLink").value):"")};
+ ["ntTpl"].forEach(id=>$(id).onchange=apply);
+ ["ntAud","ntGroup","ntStudent"].forEach(id=>$(id).onchange=preview);
+ ["ntTitle","ntBody","ntLink"].forEach(id=>$(id).oninput=preview);
+ apply();
+ $("ntSend").onclick=async()=>{
+  const title=$("ntTitle").value.trim();
+  if(!title){status("⚠ Escribe el título de la notificación.");$("ntTitle").focus();return}
+  if(!confirm("¿Enviar esta notificación ahora? Llega a la campana del alumno."))return;
+  status("Enviando notificación a D1…");
+  const aud=$("ntAud").value;
+  const r=await apiD1("POST","/api/student-notifications",{audience_type:aud,
+   group_id:aud==="group"?Number($("ntGroup").value):undefined,
+   student_id:aud==="student"?Number($("ntStudent").value):undefined,
+   type:$("ntTpl").value,title,body:$("ntBody").value.trim(),link:$("ntLink").value.trim()});
+  if(!r.ok){status("No se pudo enviar: "+r.error);return}
+  closeModal();toast("✓ Notificación enviada a "+r.recipients+" alumno(s) activo(s).");
+  status("✓ Notificación en la campana de "+r.recipients+" alumno(s).");load()}};
 
 async function openProfile(s){
  if(!s.d1_id){openModal("Perfil de "+s.name,"<p>Este alumno solo está en Firebase. Regístralo en D1 para ver su perfil completo.</p>");return}

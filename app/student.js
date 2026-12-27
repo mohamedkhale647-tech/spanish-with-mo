@@ -18,13 +18,35 @@ async function apiD1(u,method,path,body){try{const t=await u.getIdToken();
  catch(e){return{ok:false,error:"Sin conexión con D1"}}}
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
 async function me(u){for(const c of["students","allowed_students"]){const rows=await all(c);const r=rows.find(x=>mine(x,u));if(r)return{...r,_col:c}}return{}}
+
+let bellTimer=null;
+async function bellRefresh(u){
+ const r=await apiD1(u,"GET","/api/my-notifications");
+ const badge=$("bellBadge"),list=$("bellList");if(!badge||!list)return;
+ if(!r.ok){badge.hidden=true;list.innerHTML="<p>Tus notificaciones aparecen aquí cuando Mo te avise.</p>";return}
+ const unread=Number(r.unread||0);
+ badge.hidden=!unread;badge.textContent=unread>9?"9+":String(unread);
+ const items=r.items||[];
+ list.innerHTML=items.length?items.map(n=>`<div class="bellitem${n.read_at?"":" unread"}"><b>${esc(n.title)}</b>${n.body?`<p>${esc(n.body)}</p>`:""}<small>${fmt(n.created_at)}</small>${n.link?` <a href="${esc(n.link)}" data-bellread="${n.id}">Abrir</a>`:""}</div>`).join(""):"<p>Sin notificaciones todavía.</p>";
+ list.querySelectorAll("[data-bellread]").forEach(a=>a.onclick=()=>{apiD1(u,"PATCH","/api/my-notifications/"+a.dataset.bellread+"/read",{})});
+}
+function bellInit(u){
+ const btn=$("bellBtn"),panel=$("bellPanel");if(!btn||!panel)return;
+ btn.onclick=e=>{e.stopPropagation();panel.hidden=!panel.hidden;if(!panel.hidden)bellRefresh(u)};
+ document.addEventListener("click",e=>{if(!panel.hidden&&!panel.contains(e.target))panel.hidden=true});
+ $("bellReadAll").onclick=async()=>{await apiD1(u,"POST","/api/my-notifications/read-all",{});bellRefresh(u)};
+ bellRefresh(u);
+ if(bellTimer)clearInterval(bellTimer);
+ bellTimer=setInterval(()=>{if(!document.hidden)bellRefresh(u)},60000);
+}
+
 export function init(page,title,sub){
  document.title="Spanish with Mo · "+title;
  document.body.innerHTML=`<div class="shell" id="shell"><aside class="side"><div class="side-top">
  <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo"><span><b>Spanish with Mo</b><br><small style="color:#cbd5e1">Panel del estudiante</small></span></a>
  <nav class="nav">${NAV.map(n=>`<a href="${n[1]}" class="${n[1]==="/"+page+"/"?"on":""}">${n[2]}${n[0]}</a>`).join("")}</nav></div>
  <div class="foot"><button class="logout" id="logout">⏻ Salir · Cerrar sesión</button>Spanish with Mo</div></aside>
- <div class="main"><header class="top"><button class="btn" id="burger">☰</button><a class="btn" href="/sesiones/">Sesiones</a><a class="btn" href="/calendario/">Calendario</a><span class="sp"></span><span id="nextLbl" class="tag"></span><div class="ava" id="ava">?</div><div><b id="uName">…</b><div style="color:#64748b;font-size:12px" id="uMeta">Estudiante</div></div></header>
+ <div class="main"><header class="top"><button class="btn" id="burger">☰</button><a class="btn" href="/sesiones/">Sesiones</a><a class="btn" href="/calendario/">Calendario</a><span class="sp"></span><span id="nextLbl" class="tag"></span><span class="bellwrap"><button class="btn bell" id="bellBtn" type="button" aria-label="Notificaciones" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0"/></svg><span class="bellbadge" id="bellBadge" hidden>0</span></button><div class="bellpanel" id="bellPanel" hidden><div class="bellhead"><b>Notificaciones</b><button class="btn" id="bellReadAll" type="button">Marcar leídas</button></div><div id="bellList"><p>Sin notificaciones todavía.</p></div><p><a href="/notificaciones/">Ver todas</a></p></div></span><div class="ava" id="ava">?</div><div><b id="uName">…</b><div style="color:#64748b;font-size:12px" id="uMeta">Estudiante</div></div></header>
  <main class="content"><div class="crumb">Panel del estudiante › ${esc(title)}</div><div class="head"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div id="body"><div class="msg">Cargando tus datos reales…</div></div></main></div></div>`;
  $("burger").onclick=()=>$("shell").classList.toggle("open");
  $("logout").onclick=async()=>{await signOut(auth);location.href="/"};
@@ -46,6 +68,7 @@ export function init(page,title,sub){
   }const name=clean(prof.name||prof.nombre||u.displayName||u.email);
   $("uName").textContent=name;$("ava").textContent=(name||"?").trim()[0].toUpperCase();
   $("uMeta").textContent=`${prof.level||prof.nivel||"B1.1"} · ${prof.group||prof.grupo||"Sin grupo"}`;
+  bellInit(u);
   try{await PAGES[page](u,prof)}catch(e){$("body").innerHTML=`<div class="msg">No se pudieron cargar los datos (${esc(e.code||e.message)}). Si es un permiso de Firestore, avisa a Mo.</div>`}
  });
 }
@@ -272,6 +295,8 @@ async historial(u,p){
  <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta para tu grupo":" · Aún no"):""}</span><h2>${esc(x.t)}</h2><p class="row"><a class="btn" href="/sesiones/b1/b1-1/0${x.n}/">Abrir material</a><a class="btn" href="/mis-tareas/">Tareas</a></p></section>`).join("")}</div>`;
 }
 ,async notificaciones(u,p){
+ const d1n=await apiD1(u,"GET","/api/my-notifications");
+ const d1items=d1n.ok?(d1n.items||[]):[];
  const [sig,subs]=await Promise.all([all("ent_Signal"),all("ent_Submission")]);
  const grp=String(p.group||p.grupo||"");
  const avisos=sig.filter(x=>!x.group&&!x.grupo||String(x.group||x.grupo)===grp||mine(x,u))
@@ -279,13 +304,17 @@ async historial(u,p){
  const graded=subs.filter(x=>mine(x,u)&&x.score!=null).sort((a,b)=>(ts(b.created_at||b.submitted_at)||0)-(ts(a.created_at||a.submitted_at)||0)).slice(0,10);
  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
  const nx=SESSIONS.find(x=>x.d>=today);
- $("body").innerHTML=`<section class="kpis">${kpi(avisos.length,"Avisos de clase")}${kpi(graded.length,"Tareas con nota")}${kpi(nx?"Sesión 0"+nx.n:"—","Próxima sesión")}</section>
+ $("body").innerHTML=`<section class="card" style="margin-bottom:18px"><h2>Avisos de Mo</h2>
+ ${d1items.length?d1items.map(n=>`<p><span class="tag${n.read_at?"":" ok"}">${n.read_at?fmt(n.created_at):"Nuevo"}</span> <b>${esc(n.title)}</b>${n.body?"<br>"+esc(n.body):""}${n.link?` <a href="${esc(n.link)}">Abrir</a>`:""}</p>`).join(""):"<p>Aún no hay avisos de Mo. Cuando te avise de una clase o tarea, aparece aquí y en la campana.</p>"}
+ ${d1n.ok&&d1n.unread?`<p><button class="btn navy" id="nReadAll" type="button">Marcar todo como leído</button></p>`:""}</section>
+ <section class="kpis">${kpi(avisos.length,"Avisos de clase")}${kpi(graded.length,"Tareas con nota")}${kpi(nx?"Sesión 0"+nx.n:"—","Próxima sesión")}</section>
  ${nx?`<section class="card" style="margin-bottom:18px"><span class="tag">Sesión nueva · ${nx.d.slice(8)}/${nx.d.slice(5,7)}</span><h2>Sesión 0${nx.n} · ${esc(nx.t)}</h2><p class="row"><a class="btn navy" href="/sesiones/b1/b1-1/0${nx.n}/">Abrir sesión</a><a class="btn" href="/calendario/">Calendario</a></p></section>`:""}
  <section class="card" style="margin-bottom:18px"><h2>Alertas sobre tareas y sesiones</h2>
  ${avisos.length?avisos.map(x=>`<p><span class="tag">${fmt(x.created_at)}</span> ${esc(clean(x.message||x.mensaje||x.text||x.type||"Aviso de clase"))}</p>`).join(""):"<p>Aún no hay avisos. Cuando Mo asigne una sesión o una tarea, aparece aquí.</p>"}</section>
  <section class="card"><h2>Tus tareas revisadas</h2>
  ${graded.length?graded.map(x=>`<p><span class="tag ok">${esc(x.score)} / 10</span> <b>${esc(x.task_title||x.title||x.tarea||"Tarea")}</b> · ${fmt(x.created_at||x.submitted_at)}<br><small>${esc(clean(x.teacher_feedback||x.auto_feedback||""))}</small></p>`).join(""):"<p>Aún no tienes tareas con nota.</p>"}
  <p class="row"><a class="btn navy" href="/mis-tareas/">Ir a mis tareas</a><a class="btn" href="/historial/">Historial</a></p></section>`;
+ const rb=$("nReadAll");if(rb)rb.onclick=async()=>{await apiD1(u,"POST","/api/my-notifications/read-all",{});location.reload()};
 }
 ,async metodo(u,p){
  const puedo=["Contar una anécdota con sorpresa y final.","Comparar antes y ahora.","Hablar de mis metas y mi primer paso.","Dar un consejo suave: Yo que tú…","Contar una oportunidad y mi decisión.","Pedir que otra persona haga algo: Quiero que…","Recomendar: Te recomiendo que…","Usar todo B1.1 hablando 3 minutos."];

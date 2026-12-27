@@ -92,6 +92,36 @@ async function ensureFeatureSchema(env) {
     "author_name TEXT, author_email TEXT, body TEXT," +
     "created_at TEXT DEFAULT CURRENT_TIMESTAMP, deleted_at TEXT)").run();
 }
+
+// Notificaciones a alumnos (campana dentro del sitio): audiencia alumno,
+// grupo o todos; lectura por alumno. D1 + Worker bastan, sin activar nada.
+async function ensureStudentNotifSchema(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS student_notifications(" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, audience_type TEXT NOT NULL," +
+    "student_id INTEGER, group_id INTEGER, type TEXT, title TEXT NOT NULL," +
+    "body TEXT, link TEXT, dedupe_key TEXT UNIQUE," +
+    "created_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS student_notification_reads(" +
+    "notification_id INTEGER NOT NULL, student_id INTEGER NOT NULL," +
+    "read_at TEXT DEFAULT CURRENT_TIMESTAMP," +
+    "PRIMARY KEY(notification_id, student_id))").run();
+}
+async function notifyStudents(env, n) {
+  try {
+    await ensureStudentNotifSchema(env);
+    const r = await env.DB.prepare(
+      "INSERT OR IGNORE INTO student_notifications" +
+      "(audience_type,student_id,group_id,type,title,body,link,dedupe_key) " +
+      "VALUES(?,?,?,?,?,?,?,?)").bind(
+      n.audience_type, n.student_id || null, n.group_id || null,
+      String(n.type || "aviso").slice(0, 40), String(n.title || "").slice(0, 160),
+      String(n.body || "").slice(0, 1000) || null,
+      String(n.link || "").slice(0, 500) || null,
+      n.dedupe_key ? String(n.dedupe_key).slice(0, 120) : null).run();
+    return r.meta && r.meta.changes ? 1 : 0;
+  } catch (e) { return 0; }
+}
+
 async function notifyTeacher(env, type, title, body, studentId) {
   try {
     await ensureFeatureSchema(env);
@@ -251,9 +281,10 @@ async function api(request, env, url) {
   if (url.pathname === "/api/health") {
     await ensureFeatureSchema(env);
     await ensureReviewSchema(env);
+    await ensureStudentNotifSchema(env);
     const tables = ["groups", "students", "class_sessions", "attendance",
       "tasks", "task_submissions", "progress_evaluations",
-      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback"];
+      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback", "student_notifications"];
     const counts = {};
     for (const t of tables) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
@@ -559,6 +590,46 @@ async function api(request, env, url) {
         acc.teacher ? 1 : 0, Date.now() + 90000).run();
     return json({ ok: true, ticket, room: { id: room.id, name: room.name } });
   }
+
+  if (url.pathname.startsWith("/api/my-notifications")) {
+    // Campana del alumno: solo ve lo suyo, lo de su grupo y lo de todos.
+    await ensureStudentNotifSchema(env);
+    const meRow = await env.DB.prepare(
+      "SELECT id,full_name,status,group_id FROM students WHERE lower(email)=lower(?)")
+      .bind(payload.email || "").first();
+    if (!meRow || meRow.status !== "active")
+      return json({ ok: false, error: "403: las notificaciones son para alumnos activos" }, 403);
+    const visible = "(n.audience_type='all' OR n.student_id=? OR " +
+      "(n.audience_type='group' AND n.group_id=?))";
+    if (url.pathname === "/api/my-notifications" && request.method === "GET") {
+      const { results } = await env.DB.prepare(
+        "SELECT n.id,n.type,n.title,n.body,n.link,n.created_at,r.read_at " +
+        "FROM student_notifications n LEFT JOIN student_notification_reads r " +
+        "ON r.notification_id=n.id AND r.student_id=? WHERE " + visible +
+        " ORDER BY n.id DESC LIMIT 50").bind(meRow.id, meRow.id, meRow.group_id).all();
+      const unread = results.filter((n) => !n.read_at).length;
+      return json({ ok: true, items: results, unread });
+    }
+    if (url.pathname === "/api/my-notifications/read-all" && request.method === "POST") {
+      await env.DB.prepare(
+        "INSERT OR IGNORE INTO student_notification_reads(notification_id,student_id) " +
+        "SELECT n.id,? FROM student_notifications n WHERE " + visible)
+        .bind(meRow.id, meRow.id, meRow.group_id).run();
+      return json({ ok: true, unread: 0 });
+    }
+    const m = url.pathname.match(/^\/api\/my-notifications\/(\d+)\/read$/);
+    if (m && (request.method === "PATCH" || request.method === "POST")) {
+      const row = await env.DB.prepare(
+        "SELECT n.id FROM student_notifications n WHERE n.id=? AND " + visible)
+        .bind(Number(m[1]), meRow.id, meRow.group_id).first();
+      if (!row) return json({ ok: false, error: "404: la notificación no existe" }, 404);
+      await env.DB.prepare(
+        "INSERT OR IGNORE INTO student_notification_reads(notification_id,student_id) VALUES(?,?)")
+        .bind(row.id, meRow.id).run();
+      return json({ ok: true, id: row.id });
+    }
+    return json({ ok: false, error: "404: ruta de notificaciones no existe" }, 404);
+  }
   if (url.pathname.startsWith("/api/community")) {
     // Comunidad en D1: solo profesor o alumno activo. Nada público.
     await ensureFeatureSchema(env);
@@ -856,6 +927,41 @@ async function api(request, env, url) {
         suggested_mistakes:suggestedMistakes(transcript),
         aviso:"Transcripción y borrador sin enviar: revísalos y apruébalos tú." });
     }
+
+    // Enviar notificación a alumnos: uno, un grupo o todos (solo profesor).
+    if (path === "/api/student-notifications" && method === "POST") {
+      await ensureStudentNotifSchema(env);
+      const b = await body();
+      const audience = oneOf(str(b.audience_type, 20), ["student", "group", "all"], null);
+      const title = str(b.title, 160), text = str(b.body, 1000);
+      const link = str(b.link, 500);
+      if (!audience) return bad("Elige a quién va: alumno, grupo o todos");
+      if (!title) return bad("Falta el título de la notificación");
+      if (link && !(/^\/(?!\/)/.test(link) || /^https:\/\//.test(link)))
+        return bad("El enlace debe ser una página del sitio (/…) o https://…");
+      const student_id = audience === "student" ? posInt(b.student_id) : null;
+      const group_id = audience === "group" ? posInt(b.group_id) : null;
+      if (audience === "student" && (!student_id || !(await exists("students", student_id))))
+        return bad("El alumno no existe en D1");
+      if (audience === "group" && (!group_id || !(await exists("groups", group_id))))
+        return bad("El grupo no existe en D1");
+      const recent = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM student_notifications " +
+        "WHERE created_at > datetime('now','-1 minute')").first();
+      if (recent && recent.n >= 20)
+        return json({ ok: false, error: "429: demasiadas notificaciones seguidas, espera un minuto" }, 429);
+      const created = await notifyStudents(env, { audience_type: audience,
+        student_id, group_id, type: str(b.type, 40) || "aviso",
+        title, body: text, link: link || null });
+      if (!created) return json({ ok: false, error: "No se pudo guardar la notificación en D1" }, 500);
+      const where = audience === "all" ? "status='active'"
+        : audience === "group" ? "status='active' AND group_id=?" : "id=?";
+      const cnt = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM students WHERE " + where)
+        .bind(...(audience === "all" ? [] : [audience === "group" ? group_id : student_id])).first();
+      return json({ ok: true, audience_type: audience,
+        recipients: cnt ? cnt.n : 0 }, 201);
+    }
     // Notificaciones del profesor: solicitudes y evaluaciones nuevas.
     if (path === "/api/notifications" && method === "GET") {
       const { results } = await env.DB.prepare(
@@ -1038,10 +1144,46 @@ async function api(request, env, url) {
       const r = await env.DB.prepare(
         "INSERT INTO class_sessions(group_id,starts_at,ends_at,topic,zoom_url,status) VALUES(?,?,?,?,?,?)")
         .bind(g.id, starts_at, str(b.ends_at, 40) || null, topic, str(b.zoom_url, 500) || null, status).run();
+      if (g.id && status === "scheduled")
+        await notifyStudents(env, { audience_type: "group", group_id: g.id,
+          type: "clase_programada", title: "Clase programada: " + topic,
+          body: "Tu clase es el " + starts_at.slice(0, 16).replace("T", " ") +
+            " (hora de El Cairo). Prepárate para hablar.",
+          link: "/calendario/", dedupe_key: "session-" + r.meta.last_row_id + "-scheduled" });
       const item = await env.DB.prepare(
         "SELECT cs.id,cs.group_id,cs.starts_at,cs.ends_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
         "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id WHERE cs.id=?").bind(r.meta.last_row_id).first();
       return json({ ok: true, item }, 201);
+    }
+
+    const sesPatch = path.match(/^\/api\/sessions\/(\d+)$/);
+    if (sesPatch && method === "PATCH") {
+      // Aplazar / cancelar / reprogramar: avisa al grupo en la campana.
+      const id = Number(sesPatch[1]), b = await body();
+      const ses = await env.DB.prepare("SELECT * FROM class_sessions WHERE id=?").bind(id).first();
+      if (!ses) return notFound("La sesión");
+      const status = b.status === undefined ? ses.status
+        : oneOf(str(b.status, 20), ["scheduled", "live", "done", "cancelled", "postponed"], null);
+      if (!status) return bad("Estado no válido");
+      const starts_at = b.starts_at === undefined ? ses.starts_at : str(b.starts_at, 40);
+      if (!starts_at || isNaN(Date.parse(starts_at))) return bad("Fecha y hora no válidas");
+      await env.DB.prepare("UPDATE class_sessions SET status=?,starts_at=? WHERE id=?")
+        .bind(status, starts_at, id).run();
+      if (ses.group_id && (status !== ses.status || starts_at !== ses.starts_at)) {
+        const titles = { postponed: "Clase aplazada: ", cancelled: "Clase cancelada: ",
+          scheduled: "Clase reprogramada: " };
+        await notifyStudents(env, { audience_type: "group", group_id: ses.group_id,
+          type: "clase_" + status,
+          title: (titles[status] || "Cambio de clase: ") + (ses.topic || ""),
+          body: status === "cancelled" ? "Esta clase no se hace. Mo te avisa la nueva fecha."
+            : "Nueva fecha: " + starts_at.slice(0, 16).replace("T", " ") + " (hora de El Cairo).",
+          link: "/calendario/",
+          dedupe_key: "session-" + id + "-" + status + "-" + starts_at });
+      }
+      const item = await env.DB.prepare(
+        "SELECT cs.id,cs.group_id,cs.starts_at,cs.ends_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
+        "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id WHERE cs.id=?").bind(id).first();
+      return json({ ok: true, item });
     }
     const startMatch = path.match(/^\/api\/sessions\/(\d+)\/start$/);
     if (startMatch && method === "PATCH") {
@@ -1059,6 +1201,11 @@ async function api(request, env, url) {
       zoom = zoom || ses.zoom_url || "";
       if (!zoom) return json({ ok: false, error: "409: no hay enlace Zoom fijo guardado (Acceso y Zoom)" }, 409);
       await env.DB.prepare("UPDATE class_sessions SET status='live',zoom_url=? WHERE id=?").bind(zoom, id).run();
+      if (ses.group_id)
+        await notifyStudents(env, { audience_type: "group", group_id: ses.group_id,
+          type: "clase_en_vivo", title: "La clase empieza ahora: " + (ses.topic || ""),
+          body: "Entra a Zoom con Mo y prepárate para hablar.",
+          link: "/calendario/", dedupe_key: "session-" + id + "-live" });
       const item = await env.DB.prepare(
         "SELECT cs.id,cs.group_id,cs.starts_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
         "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id WHERE cs.id=?").bind(id).first();
@@ -1099,6 +1246,12 @@ async function api(request, env, url) {
       const item = await env.DB.prepare(
         "SELECT t.id,t.group_id,t.session_id,t.title,t.description,t.due_at,t.status,t.published_at,t.category,t.session_num,t.task_type,g.name AS grupo " +
         "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id WHERE t.id=?").bind(r.meta.last_row_id).first();
+      if (g.id && status === "published")
+        await notifyStudents(env, { audience_type: "group", group_id: g.id,
+          type: "tarea_nueva", title: "Tarea nueva: " + title,
+          body: (str(b.description || b.instructions || b.descripcion, 300) || "Ábrela en Mis tareas.") +
+            (str(b.due_at || b.due, 40) ? " · Entrega: " + str(b.due_at || b.due, 40).slice(0, 10) : ""),
+          link: "/mis-tareas/", dedupe_key: "task-" + r.meta.last_row_id });
       return json({ ok: true, item }, 201);
     }
     const subsMatch = path.match(/^\/api\/tasks\/(\d+)\/submissions$/);

@@ -195,3 +195,17 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   (binding `AI`, Whisper + Llama) propone transcripción/borrador; si AI no
   responde, borrador por reglas desde errores guardados. Mo revisa y aprueba.
 - Tareas con `category` (grammar/vocab/…), `session_num` y `task_type`.
+
+## Notificaciones a alumnos (campana) — 2026-12-27
+- Tablas `student_notifications` (audiencia alumno/grupo/todos, título, texto,
+  enlace, `dedupe_key`) y `student_notification_reads` (lectura por alumno),
+  creadas solas por el Worker. No hay que activar nada en Cloudflare:
+  D1 + Worker bastan para la campana dentro del sitio.
+- Alumno activo: `GET /api/my-notifications`, `POST /api/my-notifications/read-all`,
+  `PATCH /api/my-notifications/:id/read`. Solo ve lo suyo, su grupo y todos.
+- Profesor: `POST /api/student-notifications` desde Gestión de Alumnos →
+  «Enviar notificación» (plantillas: recordatorio, aplazada, cancelada, tarea).
+- Automáticas sin duplicar (`dedupe_key`): tarea publicada, clase programada,
+  clase en vivo, y aplazar/cancelar/reprogramar con `PATCH /api/sessions/:id`.
+- Límite: es aviso dentro del sitio. Push con el sitio cerrado = otra etapa
+  (permiso del alumno + servicio de push); correo = dominio propio.

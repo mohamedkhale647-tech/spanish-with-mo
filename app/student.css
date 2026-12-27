@@ -80,3 +80,19 @@ html[data-swm-theme="dark"] input,html[data-swm-theme="dark"] select,html[data-s
  input,select,textarea{font-size:16px;min-height:48px;width:100%}
  .cal{gap:4px}.day{min-height:52px;padding:4px}
 }
+
+/* Campana de notificaciones del alumno 2026-12-27 */
+.bellwrap{position:relative;display:inline-flex}
+.bell{position:relative;min-width:44px;min-height:44px;justify-content:center;padding:9px}
+.bell svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bellbadge{position:absolute;top:-6px;inset-inline-end:-6px;background:#B42318;color:#fff;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px;font-weight:800;padding:0 5px}
+.bellpanel{position:absolute;top:52px;inset-inline-end:0;width:min(360px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#fff;color:#0B3D6E;border:1px solid #E3E7EC;border-radius:14px;box-shadow:0 16px 40px rgba(11,61,110,.18);padding:14px;z-index:60;text-align:start}
+.bellhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.bellitem{border-top:1px solid #E3E7EC;padding:10px 2px}
+.bellitem.unread{background:#EAF1F8;border-radius:10px;padding-inline:10px}
+.bellitem p{margin:4px 0;color:#33404F}
+html[data-swm-theme="dark"] .bellpanel{background:#111;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] .bellitem{border-color:#333}
+html[data-swm-theme="dark"] .bellitem.unread{background:#1c2b3a}
+html[data-swm-theme="dark"] .bellitem p{color:#e5e7eb}
+@media(max-width:640px){.bellpanel{position:fixed;top:76px;inset-inline:16px;width:auto}}
