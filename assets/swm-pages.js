@@ -17,6 +17,15 @@ const SUBDESC={"a1-1":"Primeras palabras y frases: saludar, presentarte y hablar
 "b1-1":"Activo ahora: 8 sesiones en vivo por Zoom para hablar de tu vida, tus metas y tus decisiones, con escucha, vídeo real, conversación y repaso.",
 "b1-2":"Próximamente: se construye sesión a sesión con el mismo método de B1.1.","b1-3":"Próximamente: cierre de B1 con más conversación y fluidez.",
 "b2-1":"Próximamente: se abrirá más adelante, tras B1.","b2-2":"Próximamente: se abrirá más adelante, tras B1.","b2-3":"Próximamente: se abrirá más adelante, tras B1."};
+function shell(title,sub,html,active){
+ document.body.innerHTML=`<div class="shell" id="shell"><aside class="side"><div class="side-top">
+ <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo"><span><b>Spanish with Mo</b><br><small>Habla desde la primera sesión</small></span></a>
+ <nav class="nav">${NAV.map(n=>`<a href="${n[1]}" class="${n[1]===active?"on":""}"><svg viewBox="0 0 24 24"><path d="${n[2]}"/></svg>${n[0]}</a>`).join("")}</nav></div>
+ <div class="foot"><a class="logout" href="/login/">Entrar</a>© 2026 Spanish with Mo</div></aside>
+ <main class="main"><div class="content"><button class="btn" id="burger" type="button">☰ Menú</button>
+ <div class="crumb">Spanish with Mo</div><h1>${title}</h1><p class="sub">${sub}</p>${html}</div></main></div>`;
+ const b=document.getElementById("burger");if(b)b.onclick=()=>document.getElementById("shell").classList.toggle("open");
+}
 const WA=t=>`https://wa.me/201093486391?text=${encodeURIComponent(t)}`;
 const METODO=`<p><b>Cómo es la clase:</b> 120 minutos en vivo por Zoom · escucha, gramática simple, vídeo real, vocabulario y lectura, conversación y práctica. Hablas desde la primera sesión y repasas después con tu material.</p>`;
 const lockTag=`<span class="tag lock" data-lock>🔒 Bloqueado · solo alumnos</span>`;
@@ -27,7 +36,8 @@ function sessionCard(s){return `<section class="card">${lockTag}<div class="num"
 // abriendo; la protección total exige servir el contenido tras verificación.
 async function estadoAcceso(){
  try{
-  const {auth,db,A,fs}=await fb();
+  let auth,db,A,fs;
+ try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
   const u=await new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();r(x)});setTimeout(()=>r(auth.currentUser),4000)});
   if(!u)return"visitante";
   if((u.email||"").toLowerCase()==="mohamedkhale647@gmail.com")return"activo";
@@ -105,7 +115,8 @@ export async function authPage(kind){
   <p class="msg" id="m"></p>
   <div class="links">${kind!=="login"?`<a href="/login/">Ya tengo cuenta · Entrar</a>`:`<a href="/forgot-password/">¿Olvidaste tu contraseña?</a>`}
   ${kind!=="register"?`<a href="/register/">Crear cuenta</a>`:""}</div></section>`,"");
- const {auth,db,A,fs}=await fb();
+ let auth,db,A,fs;
+ try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
  if(new URLSearchParams(location.search).get("salir")){await A.signOut(auth).catch(()=>{});msg("Sesión cerrada. Hasta pronto.",1)}
  if(kind==="mfa"){
    A.onAuthStateChanged(auth,u=>{
