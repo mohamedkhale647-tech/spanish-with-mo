@@ -25,7 +25,8 @@ export function init(page,title,sub){
  $("logout").onclick=async()=>{await signOut(auth);location.href="/"};
  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
  const nx=SESSIONS.find(s=>s.d>=today);$("nextLbl").textContent=nx?`Próxima: Sesión 0${nx.n} · ${nx.t} · ${nx.d.slice(8)}/${nx.d.slice(5,7)}`:"";
- onAuthStateChanged(auth,async u=>{
+ const _hang=setTimeout(()=>{const b=$("body");if(b&&b.textContent.includes("Cargando"))b.innerHTML=`<div class="msg">La carga tarda demasiado. Revisa tu conexión y recarga la página. <a class="btn navy" href="/login/">Entrar</a></div>`},12000);
+ onAuthStateChanged(auth,async u=>{clearTimeout(_hang);
   if(!u){$("body").innerHTML=`<div class="msg">Entra con tu cuenta para ver esta página. <a class="btn navy" href="/login/">Entrar</a></div>`;return}
   const prof=await me(u);const name=clean(prof.name||prof.nombre||u.displayName||u.email);
   $("uName").textContent=name;$("ava").textContent=(name||"?").trim()[0].toUpperCase();

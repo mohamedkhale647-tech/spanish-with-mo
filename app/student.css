@@ -49,3 +49,14 @@ h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;color:#0B3D6E}
 .shell .side .nav a.on{background:rgba(255,255,255,.16)!important;color:#fff!important;border-inline-start:none!important}
 .shell .side .logout{min-height:44px;border-radius:12px!important;border:1px solid #fff!important;background:#fff!important;color:#0B3D6E!important;font-weight:700}
 .shell .side .logout:hover{background:#EAF1F8!important}
+
+/* Resto de páginas 2026-12-27: blanco/marine, botones 44px, móvil sin scroll */
+.crumb{color:#0B3D6E}.tag{background:#EAF1F8;color:#0B3D6E}
+.day{background:#fff;border-color:#E3E7EC}.day.today{background:#EAF1F8}
+.ev.done{background:#EAF1F8;color:#0B3D6E}.bar{background:#EAF1F8}
+.btn{min-height:44px}input,select,textarea{font-size:16px;min-height:44px}
+.content table{display:block;overflow-x:auto;max-width:100%}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+html[data-swm-theme="dark"] body{background:#000;color:#fff}
+html[data-swm-theme="dark"] .top,html[data-swm-theme="dark"] .card,html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .msg{background:#111!important;color:#fff!important;border-color:#333}
+html[data-swm-theme="dark"] input,html[data-swm-theme="dark"] select,html[data-swm-theme="dark"] textarea{background:#111;color:#fff;border-color:#444}
