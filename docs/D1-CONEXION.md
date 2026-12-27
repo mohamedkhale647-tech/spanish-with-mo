@@ -260,3 +260,23 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   Consumo en `/api/ai/usage?all=1`.
 - `/api/health` muestra `ai_search: true`, `ai_search_namespace` y
   `ai_search_instance` cuando el binding queda enlazado.
+
+## Agente de Mo (Cloudflare Agents, limitado)
+- En el panel del profesor, tarjeta **Agente de Mo**: lee D1 en varios
+  pasos (alumnos, asistencia, entregas, errores, actividad), clasifica
+  quién necesita seguimiento y redacta borradores: informe semanal,
+  seguimiento con motivos, mensajes de ausencia/tareas y errores por grupo.
+  `POST /api/ai/agent` y `GET /api/ai/agent/runs`, solo profesor.
+- Nada se envía ni se modifica solo: Mo revisa, edita y copia el borrador.
+  Los nombres no van al modelo IA (solo cifras agregadas para el resumen)
+  ni salen del panel.
+- Trazado: Agent tracing de Cloudflare exige una app construida con
+  Agents SDK instrumentada; este Worker no lo es. El trazado vive en D1
+  `agent_runs` (tarea, pasos, uso IA, estado, hora, sin datos de alumnos)
+  y se muestra en la tarjeta. No hay paso obligatorio de Mo en el panel
+  de Cloudflare para esto.
+- Límite gratuito: 20 ejecuciones/día del profesor (`ai_usage` tool
+  `agent`); al agotarse, 429 claro. Si Workers AI no responde, el
+  borrador sale por reglas desde D1 y se dice en los pasos.
+- `/api/health` muestra `agent: true`, `agent_tracing: "d1"` y el conteo
+  de `agent_runs`.

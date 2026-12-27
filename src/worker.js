@@ -279,7 +279,7 @@ function suggestedMistakes(text) {
 // ---- Herramientas Workers AI (plan gratuito, con límites diarios) ----
 // Voz, habla, traducción y borradores. Nada se publica ni se envía solo:
 // el alumno practica y Mo revisa cualquier borrador antes de usarlo.
-const AI_LIMITS={tts:30,speak:20,translate:40,draft:30,ask:20};
+const AI_LIMITS={tts:30,speak:20,translate:40,draft:30,ask:20,agent:20};
 async function ensureAiSchema(env){
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS ai_usage("+
     "email TEXT NOT NULL,tool TEXT NOT NULL,day TEXT NOT NULL,"+
@@ -311,6 +311,147 @@ async function aiText(env,prompt,maxTokens){
   const r=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",
     {messages:[{role:"user",content:prompt}],max_tokens:maxTokens||400});
   return String(r&&r.response||"").trim();
+}
+
+// ---- Agente de Mo (limitado, solo profesor, solo borradores) ----
+// Varios pasos sobre D1: leer alumnos/asistencia/tareas/errores/actividad,
+// clasificar quién necesita seguimiento y redactar. Nada se envía ni se
+// modifica solo: Mo revisa cada borrador. Los nombres NO van al modelo IA
+// (solo cifras agregadas); la lista con nombres se arma en el Worker y solo
+// se ve en el panel del profesor. Agent tracing de Cloudflare exige una app
+// construida con Agents SDK instrumentada; este Worker no lo es, así que el
+// trazado vive en D1 (agent_runs: tarea, pasos, uso IA, estado, hora) y se
+// muestra en el panel. Sin datos de alumnos en el registro.
+async function ensureAgentSchema(env){
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS agent_runs("+
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, teacher_email TEXT, task TEXT,"+
+    "group_id INTEGER, steps TEXT, ai_used INTEGER DEFAULT 0,"+
+    "status TEXT DEFAULT 'ok', summary TEXT,"+
+    "created_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+}
+async function agentData(env,groupId){
+  const q=async(sql,...bind)=>{try{
+    const r=bind.length?await env.DB.prepare(sql).bind(...bind).all()
+      :await env.DB.prepare(sql).all(); return r.results||[];
+  }catch(e){return[]}};
+  const gw=groupId?" AND s.group_id=?":"";
+  const gb=groupId?[groupId]:[];
+  const students=await q("SELECT s.id,s.full_name,s.level,s.status,s.group_id,"+
+    "g.name AS grupo FROM students s LEFT JOIN groups g ON g.id=s.group_id "+
+    "WHERE s.status='active'"+gw+" ORDER BY s.full_name",...gb);
+  const pending=await q("SELECT COUNT(*) AS n FROM students WHERE status='pending'");
+  const att=await q("SELECT a.student_id,a.status,COUNT(*) AS n FROM attendance a "+
+    "JOIN students s ON s.id=a.student_id WHERE a.created_at>=datetime('now','-14 days')"+
+    gw+" GROUP BY a.student_id,a.status",...gb);
+  const subs=await q("SELECT ts.student_id,COUNT(*) AS n,AVG(ts.score) AS nota "+
+    "FROM task_submissions ts JOIN students s ON s.id=ts.student_id "+
+    "WHERE ts.submitted_at>=datetime('now','-14 days')"+gw+" GROUP BY ts.student_id",...gb);
+  const subsWeek=await q("SELECT COUNT(*) AS n FROM task_submissions ts "+
+    "JOIN students s ON s.id=ts.student_id WHERE ts.submitted_at>=datetime('now','-7 days')"+gw,...gb);
+  const mistakes=await q("SELECT m.student_id,m.category,COUNT(*) AS n "+
+    "FROM student_mistakes m JOIN students s ON s.id=m.student_id "+
+    "WHERE (m.status IS NULL OR m.status='open')"+gw+
+    " GROUP BY m.student_id,m.category",...gb);
+  const act=await q("SELECT sa.student_id,COUNT(*) AS n,SUM(CASE WHEN sa.correct=1 "+
+    "THEN 1 ELSE 0 END) AS ok,MAX(sa.created_at) AS last_at FROM session_activity sa "+
+    "JOIN students s ON s.id=sa.student_id WHERE sa.created_at>=datetime('now','-14 days')"+
+    gw+" GROUP BY sa.student_id",...gb);
+  const tasks=await q("SELECT COUNT(*) AS n FROM tasks t WHERE "+
+    "t.created_at>=datetime('now','-7 days')"+(groupId?" AND t.group_id=?":""),...gb);
+  const drafts=await q("SELECT COUNT(*) AS n FROM student_feedback WHERE status='draft'");
+  return {students,pending:pending[0]?.n||0,att,subs,
+    subsWeek:subsWeek[0]?.n||0,mistakes,act,tasksWeek:tasks[0]?.n||0,
+    feedbackDrafts:drafts[0]?.n||0};
+}
+function agentAttention(d){
+  const byId=new Map(d.students.map(x=>[x.id,{...x,reasons:[],score:0}]));
+  for(const a of d.att){const x=byId.get(a.student_id);if(!x)continue;
+    if(a.status==="absent"&&a.n>=1){x.reasons.push("ausente "+a.n+" vez/veces en 14 días");x.score+=3*a.n}
+    if(a.status==="late"&&a.n>=2){x.reasons.push("llegó tarde "+a.n+" veces");x.score+=a.n}}
+  const subBy=new Map(d.subs.map(x=>[x.student_id,x]));
+  const actBy=new Map(d.act.map(x=>[x.student_id,x]));
+  const misBy=new Map();
+  for(const m of d.mistakes){const cur=misBy.get(m.student_id)||{n:0,cats:{}};
+    cur.n+=m.n;cur.cats[m.category||"otro"]=(cur.cats[m.category||"otro"]||0)+m.n;
+    misBy.set(m.student_id,cur)}
+  for(const x of byId.values()){
+    const sub=subBy.get(x.id),act=actBy.get(x.id),mis=misBy.get(x.id);
+    if(!sub){x.reasons.push("sin entregas en 14 días");x.score+=2}
+    else if(sub.nota!=null&&sub.nota<60){x.reasons.push("nota media baja ("+Math.round(sub.nota)+")");x.score+=2}
+    if(!act){x.reasons.push("sin actividad en sesiones en 14 días");x.score+=2}
+    if(mis&&mis.n>=3){x.reasons.push(mis.n+" errores abiertos ("+
+      Object.entries(mis.cats).sort((a,b)=>b[1]-a[1]).slice(0,2)
+      .map(([c,n])=>c+" "+n).join(", ")+")");x.score+=Math.min(mis.n,5)}
+  }
+  return [...byId.values()].filter(x=>x.reasons.length)
+    .sort((a,b)=>b.score-a.score);
+}
+function agentDraft(task,d,attention,groupName){
+  const scope=groupName?("grupo "+groupName):"todos los grupos";
+  const cats={};d.mistakes.forEach(m=>cats[m.category||"otro"]=
+    (cats[m.category||"otro"]||0)+m.n);
+  const catLines=Object.entries(cats).sort((a,b)=>b[1]-a[1])
+    .map(([c,n])=>"- "+c+": "+n);
+  const attLines=attention.slice(0,15).map(x=>"- "+(x.full_name||"Alumno")+
+    " ("+(x.grupo||"sin grupo")+"): "+x.reasons.join("; "));
+  if(task==="weekly")return ["BORRADOR · Informe semanal ("+scope+")",
+    "Alumnos activos: "+d.students.length+" · Solicitudes pendientes: "+d.pending,
+    "Entregas últimos 7 días: "+d.subsWeek+" · Tareas publicadas (7 días): "+d.tasksWeek,
+    "Feedback en borrador sin enviar: "+d.feedbackDrafts,
+    "Alumnos que necesitan seguimiento: "+attention.length,
+    ...(attLines.length?["","Seguimiento sugerido:",...attLines]:[]),
+    ...(catLines.length?["","Errores abiertos por tipo:",...catLines]:[]),
+    "","Revisa este borrador: nada se ha enviado ni modificado."].join("\n");
+  if(task==="attention")return ["BORRADOR · Alumnos que necesitan seguimiento ("+scope+")",
+    ...(attLines.length?attLines:["- Ninguno con las señales actuales (asistencia, entregas, actividad, errores)."]),
+    "","Señales de 14 días. Revisa antes de escribir a nadie."].join("\n");
+  if(task==="followup"){
+    const msgs=attention.slice(0,10).map(x=>{
+      const absence=x.reasons.some(r=>r.startsWith("ausente"));
+      const noTask=x.reasons.some(r=>r.includes("sin entregas"));
+      const body=absence?"Hola "+(x.full_name||"")+", te echamos de menos en clase. ¿Todo bien? Cuando puedas, dime si vienes a la próxima sesión y te mando el repaso corto."
+        :noTask?"Hola "+(x.full_name||"")+", ¿cómo vas con la tarea? Si algo no se entiende, escríbeme y lo vemos en 5 minutos antes de la clase."
+        :"Hola "+(x.full_name||"")+", buen trabajo. Esta semana practica un poco más y grábate 1 minuto hablando; lo revisamos juntos en clase.";
+      return "Para "+(x.full_name||"Alumno")+" ("+x.reasons.join("; ")+"):\n"+body});
+    return ["BORRADOR · Mensajes de seguimiento ("+scope+")",
+      ...(msgs.length?msgs:["Sin alumnos con señales de seguimiento ahora."]),
+      "","Copia y envía tú el que apruebes: el agente no envía nada."].join("\n\n");}
+  return ["BORRADOR · Errores del "+scope,
+    ...(catLines.length?catLines:["- Sin errores abiertos registrados."]),
+    "","Alumnos con más errores abiertos:",
+    ...attention.filter(x=>x.reasons.some(r=>r.includes("errores abiertos")))
+      .slice(0,10).map(x=>"- "+(x.full_name||"Alumno")+": "+
+        x.reasons.filter(r=>r.includes("errores abiertos")).join("; ")),
+    "","Úsalo para decidir el repaso de la próxima clase. Borrador para tu revisión."].join("\n");
+}
+async function runAgent(env,task,groupId){
+  const steps=[];
+  let groupName=null;
+  if(groupId){const g=await env.DB.prepare("SELECT name FROM groups WHERE id=?")
+    .bind(groupId).first();groupName=g?g.name:null}
+  steps.push("1. Leer alumnos activos, asistencia, entregas, errores y actividad de D1");
+  const d=await agentData(env,groupId);
+  steps.push("2. Clasificar seguimiento: "+d.students.length+" alumnos activos revisados");
+  const attention=agentAttention(d);
+  steps.push("3. Detectar señales: "+attention.length+" alumno(s) con motivo de seguimiento");
+  let draft=agentDraft(task,d,attention,groupName);
+  let aiUsed=false;
+  steps.push("4. Redactar borrador (sin enviar ni modificar nada)");
+  if(env.AI){try{
+    const facts={alumnos_activos:d.students.length,pendientes:d.pending,
+      entregas_7d:d.subsWeek,tareas_7d:d.tasksWeek,
+      necesitan_seguimiento:attention.length,
+      feedback_borrador:d.feedbackDrafts};
+    const intro=await aiText(env,"Eres el asistente del profesor Mo (Spanish with Mo). "+
+      "Con SOLO estas cifras agregadas, escribe 2-3 líneas de resumen en español simple "+
+      "para abrir un borrador interno. No inventes nombres ni datos. Cifras: "+
+      JSON.stringify(facts),220);
+    if(intro){draft=intro+"\n\n"+draft;aiUsed=true;
+      steps.push("5. Resumen con Workers AI desde cifras agregadas (sin nombres)");}
+  }catch(e){steps.push("5. Workers AI no respondió: borrador por reglas desde D1")}}
+  else steps.push("5. Sin Workers AI enlazado: borrador por reglas desde D1");
+  return {draft,steps,aiUsed,attention:attention.length,
+    students:d.students.length,groupName};
 }
 
 // ---- Búsqueda semántica (Vectorize) con alternativa en D1 ----
@@ -501,15 +642,16 @@ async function api(request, env, url) {
     await ensureReviewSchema(env);
     await ensureStudentNotifSchema(env);
     await ensureAiSchema(env);
+    await ensureAgentSchema(env);
     const tables = ["groups", "students", "class_sessions", "attendance",
       "tasks", "task_submissions", "progress_evaluations",
-      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback", "student_notifications", "ai_usage"];
+      "notifications", "community_posts", "session_activity", "student_mistakes", "student_feedback", "student_notifications", "ai_usage", "agent_runs"];
     const counts = {};
     for (const t of tables) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
       counts[t] = row ? row.n : 0;
     }
-    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, ai_search_namespace: AI_SEARCH_NAMESPACE, ai_search_instance: AI_SEARCH_INSTANCE, counts });
+    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, ai_search_namespace: AI_SEARCH_NAMESPACE, ai_search_instance: AI_SEARCH_INSTANCE, agent: true, agent_tracing: "d1", counts });
   }
   if (url.pathname === "/api/levels") {
     // Estructura de todo el sitio: 12 subniveles A1.1–B2.3, sin C1/C2.
@@ -1046,7 +1188,6 @@ async function api(request, env, url) {
       const used={};results.forEach(r=>used[r.tool]=r.count);
       return json({ok:true,day,limits:AI_LIMITS,used});
     }
-    if(!env.AI) return json({ok:false,error:"503: Workers AI no está enlazado todavía"},503);
     const gate=async tool=>{
       const g=await aiGate(env,email,tool);
       return g.ok?g:null;
@@ -1054,6 +1195,35 @@ async function api(request, env, url) {
     const quota=tool=>json({ok:false,error:"429: llegaste al límite gratuito de hoy para esta herramienta ("+
       (AI_LIMITS[tool]||20)+"/día). Vuelve mañana; tu clase con Mo sigue igual."},429);
     try{
+    if(url.pathname==="/api/ai/agent"&&request.method==="POST"){
+      if(!teacher) return json({ok:false,error:"403: el agente es solo para el profesor"},403);
+      const task=["weekly","attention","followup","group_errors"].includes(b.task)?b.task:"weekly";
+      const groupId=Number(b.group_id)>0?Number(b.group_id):null;
+      const g=await gate("agent"); if(!g) return quota("agent");
+      const r=await runAgent(env,task,groupId);
+      await ensureAgentSchema(env);
+      await env.DB.prepare("INSERT INTO agent_runs(teacher_email,task,group_id,steps,ai_used,status,summary) VALUES(?,?,?,?,?,'ok',?)")
+        .bind(email,task,groupId,JSON.stringify(r.steps),r.aiUsed?1:0,
+          r.students+" alumnos · "+r.attention+" seguimiento").run();
+      return json({ok:true,task,group_id:groupId,group:r.groupName,draft:r.draft,
+        steps:r.steps,ai_used:r.aiUsed,remaining:g.remaining,
+        aviso:"Borrador del agente: revísalo tú. Nada se envió ni se modificó."});
+    }
+    if(url.pathname==="/api/ai/agent/runs"&&request.method==="GET"){
+      if(!teacher) return json({ok:false,error:"403: el agente es solo para el profesor"},403);
+      await ensureAgentSchema(env);
+      const {results}=await env.DB.prepare(
+        "SELECT id,task,group_id,steps,ai_used,status,summary,created_at "+
+        "FROM agent_runs ORDER BY id DESC LIMIT 20").all();
+      const day=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+      const u=await env.DB.prepare("SELECT count FROM ai_usage WHERE email=? AND tool='agent' AND day=?")
+        .bind(email,day).first();
+      return json({ok:true,runs:(results||[]).map(x=>({...x,
+        steps:(()=>{try{return JSON.parse(x.steps||"[]")}catch(e){return[]}})()})),
+        used_today:u?u.count:0,limit:AI_LIMITS.agent,
+        tracing:"d1",aviso:"Trazado en D1 (agent_runs). Agent tracing de Cloudflare exige una app Agents SDK instrumentada."});
+    }
+      if(!env.AI) return json({ok:false,error:"503: Workers AI no está enlazado todavía"},503);
       if(url.pathname==="/api/ai/tts"&&request.method==="POST"){
         const text=txt(b.text,300);
         if(!text) return json({ok:false,error:"Escribe una frase en español"},400);
