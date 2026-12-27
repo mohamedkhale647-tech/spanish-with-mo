@@ -1799,7 +1799,31 @@ async function api(request, env, url) {
       }
       const item = await env.DB.prepare("SELECT * FROM student_feedback WHERE id=?")
         .bind(r.meta.last_row_id).first();
-      return json({ ok:true, item }, 201);
+      // Errores que Mo añade a mano al revisar: quedan abiertos para el
+      // inicio de la próxima clase. Nunca los inventa ni los envía el AI.
+      let mistakesSaved=0;
+      if (Array.isArray(b.mistakes)) {
+        const stu2 = await env.DB.prepare("SELECT group_id FROM students WHERE id=?").bind(sid).first();
+        for (const m of b.mistakes.slice(0,10)) {
+          const cat=str(m&&m.category,40).toLowerCase(), note=str(m&&m.note,500);
+          const wrong=str(m&&m.example_wrong,300), right=str(m&&m.example_right,300);
+          if (!MISTAKE_CATS.includes(cat) || (!note && !wrong)) continue;
+          await env.DB.prepare(
+            "INSERT INTO student_mistakes(student_id,group_id,session_num,category,note,example_wrong,example_right,source) VALUES(?,?,?,?,?,?,?,?)")
+            .bind(sid, stu2?stu2.group_id:null, posInt(b.session_num), cat,
+              note||null, wrong||null, right||null, "feedback").run();
+          mistakesSaved++;
+        }
+      }
+      // Aprobado y enviado en el sitio = aviso en la campana del alumno.
+      let notified=0;
+      if (status==="sent" && channel==="site") {
+        notified = await notifyStudents(env, { audience_type:"student",
+          student_id:sid, type:"feedback", title:"Feedback nuevo de Mo",
+          body:text.slice(0,300), link:"/mis-tareas/",
+          dedupe_key:"feedback-"+r.meta.last_row_id });
+      }
+      return json({ ok:true, item, mistakes_saved:mistakesSaved, notified }, 201);
     }
     // Borrador AI/reglas: propone, Mo revisa y aprueba. No envía nada.
     if (path === "/api/ai/feedback-draft" && method === "POST") {
@@ -1844,6 +1868,102 @@ async function api(request, env, url) {
         aviso:"Transcripción y borrador sin enviar: revísalos y apruébalos tú." });
     }
 
+    // Revisar la grabación DEL ALUMNO: Mo la escucha, Workers AI la
+    // transcribe y propone borrador y errores. Nada se envía sin su OK.
+    if (path === "/api/ai/submission-feedback" && method === "POST") {
+      const b = await body(), subId = posInt(b.submission_id);
+      if (!subId) return bad("Elige la entrega de audio");
+      const sub = await env.DB.prepare(
+        "SELECT ts.id,ts.student_id,ts.answer_text,ts.type,s.full_name " +
+        "FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE ts.id=?")
+        .bind(subId).first();
+      if (!sub) return notFound("La entrega");
+      let transcript = String(sub.answer_text || "").trim();
+      const chunks = (await env.DB.prepare(
+        "SELECT data_base64 FROM submission_audio_chunks WHERE submission_id=? ORDER BY chunk_index")
+        .bind(subId).all()).results || [];
+      if (chunks.length) {
+        if (!env.AI) return json({ ok:false, error:"Workers AI no está enlazado: escucha la grabación y escribe tus errores a mano." }, 503);
+        const decoded = decodeAudioBase64(chunks.map(c=>c.data_base64).join(""));
+        if (!decoded) return bad("Audio guardado no válido");
+        try {
+          const tr = await env.AI.run("@cf/openai/whisper", { audio:[...decoded.bytes] });
+          transcript = String(tr && tr.text || "").trim();
+        } catch(e) { return json({ ok:false, error:"No se pudo transcribir: "+String(e&&e.message||e).slice(0,160) }, 502); }
+        if (!transcript) return json({ ok:false, error:"No se entendió la grabación: escúchala tú y escribe el feedback." }, 422);
+      }
+      if (!transcript) return bad("La entrega no tiene audio ni texto para revisar");
+      const { results: mistakes } = await env.DB.prepare(
+        "SELECT category,note,example_wrong,example_right FROM student_mistakes WHERE student_id=? AND status='open' ORDER BY id DESC LIMIT 8")
+        .bind(sub.student_id).all();
+      const out = await aiDraft(env, sub.full_name, mistakes, transcript);
+      return json({ ok:true, student_id:sub.student_id, transcript, ...out,
+        suggested_mistakes:suggestedMistakes(transcript),
+        aviso:"Escucha la grabación, revisa la transcripción y el borrador, añade tus errores y aprueba tú. Nada se envía solo." });
+    }
+    // Inicio de clase: errores abiertos de la clase anterior por alumno,
+    // con pregunta rápida de práctica para corregir hablando.
+    if (path === "/api/class-start" && method === "GET") {
+      await ensureReviewSchema(env);
+      const gid = posInt(url.searchParams.get("group_id"));
+      const where = gid ? "AND COALESCE(m.group_id,s.group_id)=?" : "";
+      const { results } = await env.DB.prepare(
+        "SELECT m.id,m.student_id,m.session_num,m.category,m.note," +
+        "m.example_wrong,m.example_right,m.created_at,s.full_name,g.name AS grupo " +
+        "FROM student_mistakes m JOIN students s ON s.id=m.student_id " +
+        "LEFT JOIN groups g ON g.id=COALESCE(m.group_id,s.group_id) " +
+        "WHERE m.status='open' " + where +
+        " ORDER BY s.full_name,m.id DESC LIMIT 80")
+        .bind(...(gid?[gid]:[])).all();
+      const practice = (m) => m.example_right
+        ? "Di una frase nueva como esta: «"+m.example_right+"». Ahora cámbiala con tu vida."
+        : "Habla 30 segundos cuidando: "+(m.note||m.category)+". Empieza así: «En mi caso…».";
+      const byStudent = {};
+      for (const m of results || []) {
+        (byStudent[m.student_id] ||= { student_id:m.student_id,
+          full_name:m.full_name, grupo:m.grupo, mistakes:[] })
+          .mistakes.push({ ...m, practice:practice(m) });
+      }
+      return json({ ok:true, group_id:gid, total:(results||[]).length,
+        students:Object.values(byStudent) });
+    }
+    // Sesión anterior del grupo (solo profesor): alumnos, tareas,
+    // entregas con audio, errores abiertos y último feedback para
+    // abrir la clase repasando rápido y corregir hablando.
+    const prevMatch = path.match(/^\/api\/groups\/(\d+)\/previous-session$/);
+    if (prevMatch && method === "GET") {
+      await ensureReviewSchema(env);
+      const gid = Number(prevMatch[1]);
+      const group = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?").bind(gid).first();
+      if (!group) return notFound("El grupo");
+      const q = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results || [];
+      const [stu, tasksG, subs, mistakes, feedback] = await Promise.all([
+        q("SELECT id,full_name,email,level,status FROM students WHERE group_id=? ORDER BY full_name", gid),
+        q("SELECT id,title,category,session_num,task_type,due_at,status FROM tasks WHERE group_id=? ORDER BY id DESC LIMIT 30", gid),
+        q("SELECT ts.id,ts.student_id,ts.task_id,ts.status,ts.score,ts.type,ts.audio_duration,ts.submitted_at,t.title AS tarea,t.category,t.session_num,EXISTS(SELECT 1 FROM submission_audio_chunks c WHERE c.submission_id=ts.id) AS audio_available FROM task_submissions ts JOIN students s ON s.id=ts.student_id LEFT JOIN tasks t ON t.id=ts.task_id WHERE s.group_id=? ORDER BY ts.id DESC LIMIT 120", gid),
+        q("SELECT m.id,m.student_id,m.session_num,m.category,m.note,m.example_wrong,m.example_right,m.created_at FROM student_mistakes m JOIN students s ON s.id=m.student_id WHERE s.group_id=? AND m.status='open' ORDER BY m.id DESC LIMIT 160", gid),
+        q("SELECT f.id,f.student_id,f.body,f.channel,f.status,f.created_at FROM student_feedback f JOIN students s ON s.id=f.student_id WHERE s.group_id=? ORDER BY f.id DESC LIMIT 80", gid),
+      ]);
+      const practice = (m) => m.example_right
+        ? "Di una frase nueva como esta: «"+m.example_right+"». Ahora cámbiala con tu vida."
+        : "Habla 30 segundos cuidando: "+(m.note||m.category)+". Empieza así: «En mi caso…».";
+      const students = stu.map(st => ({
+        ...st,
+        submissions: subs.filter(x=>x.student_id===st.id).slice(0,8),
+        mistakes: mistakes.filter(m=>m.student_id===st.id).map(m=>({...m,practice:practice(m)})),
+        last_feedback: feedback.find(f=>f.student_id===st.id) || null,
+      }));
+      const byCat = {}, byNote = {};
+      mistakes.forEach(m=>{ byCat[m.category||"otro"]=(byCat[m.category||"otro"]||0)+1;
+        const k=(m.category||"otro")+"|"+(m.note||m.example_wrong||"");
+        (byNote[k] ||= {category:m.category,note:m.note,example_wrong:m.example_wrong,example_right:m.example_right,n:0,practice:practice(m)}).n++; });
+      const top = Object.values(byNote).sort((a,b)=>b.n-a.n).slice(0,6);
+      return json({ ok:true, group, students, tasks:tasksG,
+        summary:{ alumnos:stu.length, tareas:tasksG.length,
+          entregas:subs.length, audios:subs.filter(x=>Number(x.audio_available)).length,
+          errores_abiertos:mistakes.length, errores_por_categoria:byCat },
+        top_mistakes:top });
+    }
     // Enviar notificación a alumnos: uno, un grupo o todos (solo profesor).
     if (path === "/api/student-notifications" && method === "POST") {
       await ensureStudentNotifSchema(env);

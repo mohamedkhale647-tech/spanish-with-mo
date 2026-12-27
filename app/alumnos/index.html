@@ -33,7 +33,11 @@
 .toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:#0B3D6E;color:#fff;border-radius:10px;padding:12px 18px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
 .toast.show{opacity:1}
 :focus-visible{outline:3px solid #0B3D6E;outline-offset:2px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.swm-group-ctrl{padding:12px}}
+.prev-kpis{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.prev-kpis span{border:1px solid #0B3D6E;border-radius:999px;padding:6px 12px;font-weight:700}
+.prev-stu{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:10px 0;background:inherit}
+.prev-stu h3{margin:0 0 6px}.prev-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+html[data-theme="dark"] .prev-stu,html.dark .prev-stu{border-color:#334155}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.swm-group-ctrl{padding:12px}.prev-cols{grid-template-columns:1fr}}
 </style></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Muhammad</div></div></div>
@@ -63,6 +67,7 @@
 <label>Estado: <select id="swm-filter-status"><option value="">Todos</option><option value="active">Activo</option><option value="pending">Pendiente</option><option value="suspended">Suspendido</option><option value="finished">Terminado</option></select></label>
 </div>
 <div class="selrow"><b>Acciones para <span id="swm-active-group-name">el grupo</span>:</b>
+<button class="btn sm navy" id="prevSessionBtn" type="button" style="background:#C99A2E;color:#0F2744;border:none;font-weight:800">↩ Sesión anterior</button>
 <button class="btn sm navy" id="startClassBtn" type="button" style="background:#0B3D6E;color:#fff;border:none">▶ Iniciar clase y avisar</button>
 <button class="btn sm" id="attAll" type="button">Pasar asistencia rápida</button>
 <button class="btn sm" id="taskGroup" type="button">Enviar tarea grupal</button>
@@ -78,6 +83,12 @@
 <div class="row"><input id="qmNote" placeholder="Nota del error (ej.: dice yo es en vez de yo soy)" style="flex:1;min-width:220px">
 <button class="btn navy" id="qmSave" type="button" style="background:#0B3D6E;color:#fff">Guardar error en D1</button></div>
 <p class="em">Se guarda en el perfil del alumno y alimenta su feedback. Tú lo revisas antes de enviar nada.</p></section>
+<section class="msg" id="prevSession" hidden><b id="prevSessionTitle">Sesión anterior</b>
+<p class="em">Repaso rápido antes de empezar: tareas, grabaciones, errores abiertos y último feedback de cada alumno. Solo lo ves tú.</p>
+<div id="prevSessionBody"><p class="em">Elige un grupo y pulsa «Sesión anterior».</p></div></section>
+<section class="msg" id="classStart"><b>Inicio de clase · errores de la clase anterior</b>
+<p class="em">Empieza la sesión con esta lista: cada alumno corrige hablando. Marca «resuelto» cuando ya lo diga bien. Solo lo ves tú.</p>
+<div id="classStartBody"><p class="em">Cargando errores abiertos…</p></div></section>
 <section class="kpis" id="kpis"></section>
 <section class="card"><div class="sec">Escuela por nivel</div><h2>Resumen por nivel</h2>
 <div class="niveles" id="niveles"></div><p class="fuente" id="nivelesFuente"></p></section>
@@ -318,6 +329,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
   qms.innerHTML=students.filter(x=>x.d1_id).map(x=>`<option value="${x.d1_id}">${esc(x.name)} · ${esc(x.groupName||"sin grupo")}</option>`).join("");
   if(cur)qms.value=cur;
   $("qmSession").innerHTML='<option value="">—</option>'+[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Sesión ${n}</option>`).join("");}
+ loadClassStart();
  const pend=students.filter(s=>s.d1_id&&s.status==="pending");
  const paySel=(cls,val)=>`<select class="${cls}" aria-label="Estado de cuota">${["pendiente","parcial","pagado"].map(o=>`<option ${o===val?"selected":""}>${o}</option>`).join("")}</select>`;
  const notifHtml=notifs.length?`<div class="msg"><b>Avisos nuevos (${unread} sin leer)</b>`
@@ -437,6 +449,7 @@ async function openZoom(avisar){
 }
 $("zoomBtn").onclick=()=>openZoom(false);
 $("startClassBtn").onclick=()=>openZoom(true);
+$("prevSessionBtn").onclick=()=>loadPrevSession();
 $("attAll").onclick=async()=>{
  const list=scoped().filter(s=>s.d1_id);
  if(!list.length){status("Sin estudiantes D1 en este grupo para pasar lista. "
@@ -537,6 +550,69 @@ $("sendNotifBtn").onclick=()=>{
   closeModal();toast("✓ Notificación enviada a "+r.recipients+" alumno(s) activo(s).");
   status("✓ Notificación en la campana de "+r.recipients+" alumno(s).");load()}};
 
+
+
+async function loadPrevSession(){
+ const box=$("prevSessionBody"),sec=$("prevSession"); if(!box||!sec)return;
+ sec.hidden=false; sec.scrollIntoView({behavior:"smooth",block:"start"});
+ const gid=Number(selGroup)||0;
+ if(!gid){box.innerHTML='<p class="em">Primero elige un grupo arriba y vuelve a pulsar «Sesión anterior».</p>';return}
+ if(!d1ok){box.innerHTML='<p class="em">D1 sin conexión: entra con tu cuenta de profesor.</p>';return}
+ box.innerHTML='<p class="em">Cargando la sesión anterior del grupo…</p>';
+ const r=await apiD1("GET","/api/groups/"+gid+"/previous-session");
+ if(!r.ok){box.innerHTML='<p class="em">No se pudo cargar: '+esc(r.error)+'</p>';return}
+ $("prevSessionTitle").textContent="Sesión anterior · "+r.group.name+" · "+(r.group.level||"");
+ const sum=r.summary||{};
+ const cats=Object.entries(sum.errores_por_categoria||{}).map(([k,v])=>esc(k)+": "+v).join(" · ")||"sin errores abiertos";
+ box.innerHTML=`<div class="prev-kpis"><span>${sum.alumnos||0} alumnos</span><span>${sum.tareas||0} tareas</span><span>${sum.entregas||0} entregas</span><span>🎙 ${sum.audios||0} grabaciones</span><span>${sum.errores_abiertos||0} errores abiertos</span></div>
+ <p class="em">Errores por categoría: ${cats}</p>
+ <h3>Repaso rápido · errores más repetidos del grupo</h3>
+ ${r.top_mistakes&&r.top_mistakes.length?r.top_mistakes.map(m=>`<div class="row"><span><b>${esc(m.category)}</b> ×${m.n} · ${esc(m.note||"")}${m.example_wrong?" · «"+esc(m.example_wrong)+"» → «"+esc(m.example_right||"")+"»":""}<br><span class="em">Práctica: ${esc(m.practice)}</span></span></div>`).join(""):'<p class="em">Sin errores repetidos. Registra errores en clase y aparecerán aquí.</p>'}
+ <h3>Alumnos del grupo</h3>
+ ${r.students.length?r.students.map(st=>`<article class="prev-stu"><h3>${esc(st.full_name)} <span class="em">· ${esc(st.level||"")} · ${esc(st.status||"")}</span></h3>
+  <div class="prev-cols"><div><b>Entregas y grabaciones</b>
+  ${st.submissions.length?st.submissions.map(x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b>${x.category?" · "+esc(x.category):""}${x.session_num?" · Sesión "+x.session_num:""} · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br><span class="em">${esc(String(x.submitted_at||"").slice(0,16))}</span>${Number(x.audio_available)?`<br><button class="btn sm navy" type="button" data-prev-play="${x.id}">🎙 Escuchar (${esc(x.audio_duration||"")} s)</button> <span data-prev-slot="${x.id}"></span>`:""}</span></div>`).join(""):'<p class="em">Sin entregas todavía.</p>'}</div>
+  <div><b>Errores abiertos (${st.mistakes.length})</b>
+  ${st.mistakes.length?st.mistakes.map(m=>`<div class="row"><span><b>${esc(m.category)}</b>${m.session_num?" · Sesión "+m.session_num:""} · ${esc(m.note||"")}${m.example_wrong?" · «"+esc(m.example_wrong)+"» → «"+esc(m.example_right||"")+"»":""}<br><span class="em">Práctica: ${esc(m.practice)}</span></span><button class="btn sm" type="button" data-prev-resolve="${m.id}">Ya lo dice bien</button></div>`).join(""):'<p class="em">Sin errores abiertos. 👏</p>'}</div>
+  <div><b>Último feedback</b>
+  ${st.last_feedback?`<p>${esc(st.last_feedback.body)}<br><span class="em">${esc(st.last_feedback.status)} · ${esc(st.last_feedback.channel)} · ${esc(String(st.last_feedback.created_at||"").slice(0,16))}</span></p>`:'<p class="em">Sin feedback todavía.</p>'}
+  <button class="btn sm navy" type="button" data-prev-profile="${st.id}" style="background:#0B3D6E;color:#fff">Escuchar + feedback AI</button></div></div></article>`).join(""):'<p class="em">Este grupo no tiene alumnos en D1 todavía.</p>'}`;
+ box.querySelectorAll("[data-prev-resolve]").forEach(b=>b.onclick=async()=>{
+  const x=await apiD1("PATCH","/api/mistakes/"+b.dataset.prevResolve,{status:"resolved"});
+  if(!x.ok){status("No se pudo: "+x.error);return}
+  toast("✓ Error resuelto en clase.");loadPrevSession();loadClassStart();});
+ box.querySelectorAll("[data-prev-profile]").forEach(b=>b.onclick=()=>{
+  const st=students.find(x=>String(x.d1_id)===String(b.dataset.prevProfile));
+  if(st)openProfile(st);else status("Alumno no cargado en la lista; recarga la página.");});
+ box.querySelectorAll("[data-prev-play]").forEach(b=>b.onclick=async()=>{
+  const slot=box.querySelector(`[data-prev-slot="${b.dataset.prevPlay}"]`);
+  b.disabled=true;b.textContent="Cargando audio…";
+  try{const t=await auth.currentUser.getIdToken();
+   const rr=await fetch("/api/submissions/"+b.dataset.prevPlay+"/audio",{headers:{Authorization:"Bearer "+t}});
+   if(!rr.ok){const j=await rr.json().catch(()=>({}));throw new Error(j.error||("Error "+rr.status))}
+   const a=document.createElement("audio");a.controls=true;a.style.width="100%";
+   a.src=URL.createObjectURL(await rr.blob());slot.innerHTML="";slot.appendChild(a);
+   b.textContent="🎙 Escuchar";a.play().catch(()=>{});
+  }catch(e){b.textContent="Audio no disponible";slot.textContent=e.message}
+  b.disabled=false;});}
+
+let classStartBusy=false;
+async function loadClassStart(){
+ const box=$("classStartBody"); if(!box||classStartBusy||!d1ok)return;
+ classStartBusy=true;
+ const gid=Number(selGroup)||0;
+ const r=await apiD1("GET","/api/class-start"+(gid?"?group_id="+gid:""));
+ classStartBusy=false;
+ if(!r.ok){box.innerHTML='<p class="em">No se pudo cargar: '+esc(r.error)+'</p>';return}
+ if(!r.total){box.innerHTML='<p class="em">Sin errores abiertos'+(gid?" en este grupo":"")+'. Registra errores en clase o al revisar grabaciones y aparecerán aquí la próxima sesión.</p>';return}
+ box.innerHTML=r.students.map(st=>`<div style="margin:10px 0"><b>${esc(st.full_name)}</b>${st.grupo?' · '+esc(st.grupo):''} · ${st.mistakes.length} error(es)
+  ${st.mistakes.map(m=>`<div class="row"><span><b>${esc(m.category)}</b>${m.session_num?' · Sesión '+m.session_num:''} · ${esc(m.note||'')}${m.example_wrong?' · «'+esc(m.example_wrong)+'» → «'+esc(m.example_right||'')+'»':''}<br><span class="em">Práctica rápida: ${esc(m.practice)}</span></span>
+  <button class="btn sm" type="button" data-cs-resolve="${m.id}">Ya lo dice bien · resuelto</button></div>`).join("")}</div>`).join("");
+ box.querySelectorAll("[data-cs-resolve]").forEach(b=>b.onclick=async()=>{
+  const x=await apiD1("PATCH","/api/mistakes/"+b.dataset.csResolve,{status:"resolved"});
+  if(!x.ok){status("No se pudo: "+x.error);return}
+  toast("✓ Error resuelto. Buen trabajo en clase.");loadClassStart();});}
+
 async function openProfile(s){
  if(!s.d1_id){openModal("Perfil de "+s.name,"<p>Este alumno solo está en Firebase. Regístralo en D1 para ver su perfil completo.</p>");return}
  openModal("Perfil de "+s.name,"<p>Cargando perfil desde D1…</p>");
@@ -554,7 +630,7 @@ async function openProfile(s){
   <h3>Feedback enviado y borradores</h3>
   ${list(r.feedback,f=>`<div class="row"><span><b>${esc(f.status)}</b> · ${esc(f.channel)} · ${esc(String(f.created_at||"").slice(0,16))}<br>${esc(f.body)}</span></div>`,"Sin feedback todavía.")}
   <h3>Entregas</h3>
-  ${list(r.submissions,x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b>${x.category?" · "+esc(x.category):""}${x.session_num?" · Sesión "+x.session_num:""} · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br>${esc(String(x.answer_text||"").slice(0,220))}${Number(x.audio_available)?`<br><button class="btn sm navy" type="button" data-play-sub="${x.id}">Escuchar grabación (${esc(x.audio_duration||"")} s)</button> <span data-play-slot="${x.id}"></span> · se borra el ${esc(String(x.audio_expires_at||"").slice(0,10))}`:x.type==="audio"?"<br>Audio borrado a los 40 días":""}</span><button class="btn sm" type="button" data-ai-sub="${x.id}">Borrador AI</button></div>`,"Sin entregas en D1.")}
+  ${list(r.submissions,x=>`<div class="row"><span><b>${esc(x.tarea||"Tarea")}</b>${x.category?" · "+esc(x.category):""}${x.session_num?" · Sesión "+x.session_num:""} · ${esc(x.status||"")}${x.score!=null?" · nota "+esc(x.score):""}<br>${esc(String(x.answer_text||"").slice(0,220))}${Number(x.audio_available)?`<br><button class="btn sm navy" type="button" data-play-sub="${x.id}">Escuchar grabación (${esc(x.audio_duration||"")} s)</button> <span data-play-slot="${x.id}"></span> · se borra el ${esc(String(x.audio_expires_at||"").slice(0,10))}`:x.type==="audio"?"<br>Audio borrado a los 40 días":""}</span><button class="btn sm" type="button" data-ai-sub="${x.id}">Escuchar + borrador AI</button></div>`,"Sin entregas en D1.")}
   <h3>Tareas del grupo (Grammar / Vocab)</h3>
   ${list(r.group_tasks,t=>`<div class="row"><span><b>${esc(t.title)}</b> · ${esc(t.category||"sin tipo")}${t.session_num?" · Sesión "+t.session_num:""} · ${esc(t.status||"")}</span></div>`,"Sin tareas del grupo.")}
   <h3>Actividad reciente en sesiones</h3>
@@ -567,7 +643,10 @@ async function openProfile(s){
   <div class="row"><button class="btn sm" type="button" id="pfDraft">Generar borrador AI</button>
   <button class="btn sm" type="button" id="pfRecord">Grabar nota de voz · 1 min</button>
   <span class="em" id="pfRecState"></span></div>
-  <label>Borrador editable</label><textarea id="pfBody" rows="6"></textarea>
+  <label>1 · Escucha la grabación arriba · 2 · Borrador AI editable</label><textarea id="pfBody" rows="6"></textarea>
+  <label>3 · Errores que añades tú (uno por línea: categoría | nota | mal → bien)</label>
+  <textarea id="pfMistakes" rows="3" placeholder="pronunciación | la r suena suave | pero → perro"></textarea>
+  <p class="em">Categorías: gramática, vocabulario, pronunciación, comprensión, fluidez, escritura, ortografía, otro. Se guardan abiertos y salen en «Inicio de clase» la próxima sesión.</p>
   <p class="em" id="pfNote"></p>
   <div class="row"><button class="btn sm" type="button" id="pfSaveDraft">Guardar borrador</button>
   <button class="btn sm navy" type="button" id="pfSendSite" style="background:#0B3D6E;color:#fff">Aprobar y enviar en el sitio</button>
@@ -575,13 +654,15 @@ async function openProfile(s){
  let aiUsed=false,subId=null;
  const draft=async(payload)=>{
   status("Generando borrador… nada se envía sin tu aprobación.");
-  const d=await apiD1("POST",payload.audio_base64?"/api/ai/audio-feedback":"/api/ai/feedback-draft",
+  const d=await apiD1("POST",payload.audio_base64?"/api/ai/audio-feedback":payload.submission_id?"/api/ai/submission-feedback":"/api/ai/feedback-draft",
    {student_id:s.d1_id,...payload});
   if(!d.ok){status("No se pudo: "+d.error);return}
   aiUsed=!!d.ai;$("pfBody").value=d.draft||"";
   $("pfNote").textContent=(d.transcript?"Transcripción: "+d.transcript+" · ":"")
    +(d.note||"")+" "+(d.aviso||"")
    +((d.suggested_mistakes||[]).length?" Errores sugeridos: "+d.suggested_mistakes.map(m=>m.category+": "+m.note).join(" · "):"");
+  if((d.suggested_mistakes||[]).length&&$("pfMistakes"))
+   $("pfMistakes").value=d.suggested_mistakes.map(m=>m.category+" | "+m.note).join("\n");
   status("✓ Borrador listo. Revísalo, edítalo y apruébalo tú.");};
  $("pfDraft").onclick=()=>draft({text:$("pfText").value.trim(),submission_id:subId||undefined});
  document.querySelectorAll("[data-ai-sub]").forEach(b=>b.onclick=()=>{
@@ -620,12 +701,18 @@ async function openProfile(s){
  const saveFb=async(statusFb,channel)=>{
   const text=$("pfBody").value.trim();
   if(!text){status("⚠ Genera o escribe el feedback primero.");return null}
+  const mistakes=($("pfMistakes")?$("pfMistakes").value:"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+   const parts=l.split("|").map(x=>x.trim());
+   const ex=(parts[2]||"").split("→").map(x=>x.trim());
+   return{category:(parts[0]||"otro").toLowerCase(),note:parts[1]||parts[0]||"",
+    example_wrong:ex[0]||"",example_right:ex[1]||""};});
   const x=await apiD1("POST","/api/feedback",{student_id:s.d1_id,body:text,
-   channel,status:statusFb,ai_assisted:aiUsed,submission_id:subId||undefined});
+   channel,status:statusFb,ai_assisted:aiUsed,submission_id:subId||undefined,mistakes});
   if(!x.ok){status("No se pudo guardar: "+x.error);return null}
+  if(x.mistakes_saved)status("✓ "+x.mistakes_saved+" error(es) guardado(s) para el inicio de la próxima clase.");
   return text;};
  $("pfSaveDraft").onclick=async()=>{if(await saveFb("draft","site"))toast("✓ Borrador guardado en D1, sin enviar.")};
- $("pfSendSite").onclick=async()=>{if(await saveFb("sent","site")){toast("✓ Feedback aprobado y enviado en el sitio.");openProfile(s);}};
+ $("pfSendSite").onclick=async()=>{if(await saveFb("sent","site")){toast("✓ Feedback enviado en el sitio: aviso en la campana del alumno.");openProfile(s);}};
  $("pfSendWa").onclick=async()=>{
   const text=await saveFb("sent","whatsapp");if(!text)return;
   const phone=phoneOf(s);
