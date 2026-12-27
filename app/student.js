@@ -1,13 +1,13 @@
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,getDocs,doc,getDoc,setDoc,addDoc,updateDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,getDocs,doc,getDoc,setDoc,addDoc,updateDoc,serverTimestamp,query,where}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 export const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clean=v=>String(v??"").replace(/�/g,"").replace(/«ل\/ل»/g,"");
 export const SESSIONS=[{n:1,t:"Anécdotas: ¡qué me pasó!",d:"2026-11-11",slug:"b11-s01-anecdotas"},{n:2,t:"Antes y ahora",d:"2026-11-18",slug:"b11-s02-antes-y-ahora"},{n:3,t:"Metas y sueños",d:"2026-11-25",slug:"b11-s03-metas-y-suenos"},{n:4,t:"¿Qué harías tú?",d:"2026-12-02",slug:"b11-s04-harias-tu"},{n:5,t:"Una oportunidad inesperada",d:"2026-12-09",slug:"b11-s05-oportunidad"},{n:6,t:"Quiero que…",d:"2026-12-16",slug:"b11-s06-quiero-que"},{n:7,t:"Te recomiendo que…",d:"2026-12-23",slug:"b11-s07-te-recomiendo-que"},{n:8,t:"Mi evaluación B1.1",d:"2026-12-30",slug:"b11-s08-evaluacion"}];
-const NAV=[["Inicio","/","<svg viewBox=\"0 0 24 24\"><path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/></svg>"],["Mi panel","/panel/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16\"/></svg>"],["Sesiones","/sesiones/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Mi perfil","/perfil/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4-6 8-6s7 2 8 6\"/></svg>"],["Mis tareas","/mis-tareas/","<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 11h6M9 15h4\"/></svg>"],["Calendario","/calendario/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Asistencia","/asistencia/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 12l5 5L20 6\"/></svg>"],["Comunidad","/comunidad/","<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5\"/></svg>"],["Recursos","/recursos/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5zM9 4v16\"/></svg>"],["Historial","/historial/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h16\"/></svg>"],["Directorio","/directorio/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"],["Progreso","/progreso/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5M4 19h16M8 15l4-5 3 3 5-7\"/></svg>"],["Biblioteca","/biblioteca/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 1-4 15-3-1z\"/></svg>"],["Notificaciones","/notificaciones/","<svg viewBox=\"0 0 24 24\"><path d=\"M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0\"/></svg>"],["__REMOVE_SOL__","/solicitudes/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 8l9 6 9-6\"/></svg>"],["Configuración","/configuracion/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z\"/></svg>"],["Preguntas","/preguntas/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5A2.5 2.5 0 1 1 12 12v1.5M12 17h.01\"/></svg>"],["Pagos","/pagos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 10h18M7 15h4\"/></svg>"],["Contacto","/contacto/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>"],["Expresiones","/es/expresiones/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h10\"/></svg>"],["Vídeos","/es/videos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9l5 3-5 3z\"/></svg>"],["Método","/metodo/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5M4 12h16M12 5v14\"/></svg>"]];
+const NAV=[["Inicio","/","<svg viewBox=\"0 0 24 24\"><path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/></svg>"],["Mi panel","/panel/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16\"/></svg>"],["Sesiones","/sesiones/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Mi perfil","/perfil/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4-6 8-6s7 2 8 6\"/></svg>"],["Mis tareas","/mis-tareas/","<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 11h6M9 15h4\"/></svg>"],["Calendario","/calendario/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Asistencia","/asistencia/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 12l5 5L20 6\"/></svg>"],["Comunidad","/comunidad/","<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5\"/></svg>"],["Recursos","/recursos/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5zM9 4v16\"/></svg>"],["Historial","/historial/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h16\"/></svg>"],["Directorio","/directorio/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"],["Progreso","/progreso/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5M4 19h16M8 15l4-5 3 3 5-7\"/></svg>"],["Biblioteca","/biblioteca/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 1-4 15-3-1z\"/></svg>"],["Notificaciones","/notificaciones/","<svg viewBox=\"0 0 24 24\"><path d=\"M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0\"/></svg>"],["Configuración","/configuracion/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z\"/></svg>"],["Preguntas","/preguntas/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5A2.5 2.5 0 1 1 12 12v1.5M12 17h.01\"/></svg>"],["Pagos","/pagos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 10h18M7 15h4\"/></svg>"],["Contacto","/contacto/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>"],["Expresiones","/es/expresiones/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h10\"/></svg>"],["Vídeos","/es/videos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9l5 3-5 3z\"/></svg>"],["Método","/metodo/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5M4 12h16M12 5v14\"/></svg>"]];
 const ts=v=>{if(!v)return null;if(v.toDate)return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
 const fmt=v=>{const d=ts(v);return d?d.toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",year:"numeric"}):"—"};
 const mine=(x,u)=>{const e=(u.email||"").toLowerCase();return [x.student_email,x.email,x.studentEmail].some(v=>String(v||"").toLowerCase()===e)||x.student_id===u.uid||x.studentId===u.uid||x.uid===u.uid};
@@ -17,7 +17,40 @@ async function apiD1(u,method,path,body){try{const t=await u.getIdToken();
  const j=await r.json().catch(()=>({}));return r.ok&&j.ok!==false?{ok:true,...j}:{...j,ok:false,error:j.error||("Error "+r.status)}}
  catch(e){return{ok:false,error:"Sin conexión con D1"}}}
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
-async function me(u){for(const c of["students","allowed_students"]){const rows=await all(c);const r=rows.find(x=>mine(x,u));if(r)return{...r,_col:c}}return{}}
+const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com"];
+export const isTeacherUser=u=>TEACHER_EMAILS.includes(String(u&&u.email||"").toLowerCase());
+// Consultas propias: con reglas seguras de Firestore un alumno solo puede
+// listar lo suyo (las reglas no filtran); el profesor lee la colección.
+async function ownAll(name,u,fields=["student_email","email"]){
+ if(isTeacherUser(u))return all(name);
+ const seen=new Map(),email=String(u.email||"").toLowerCase();
+ for(const f of fields){
+  for(const v of (f==="student_id"||f==="uid"||f==="created_by_id")?[u.uid]:[email,u.email]){
+   try{const s=await getDocs(query(collection(db,name),where(f,"==",v)));
+    s.docs.forEach(d=>seen.set(d.id,{id:d.id,...d.data()}))}catch(e){}
+  }
+ }
+ return [...seen.values()].filter(x=>mine(x,u));
+}
+async function groupAll(name,u,group){
+ if(isTeacherUser(u)||!group)return all(name);
+ const seen=new Map();
+ for(const f of ["group","grupo"]){
+  try{const s=await getDocs(query(collection(db,name),where(f,"==",String(group))));
+   s.docs.forEach(d=>seen.set(d.id,{id:d.id,...d.data()}))}catch(e){}
+ }
+ return [...seen.values()];
+}
+async function me(u){
+ if(isTeacherUser(u))return{name:u.displayName||"Mo",level:"B1.1",group:"",status:"activo",_teacher:true};
+ try{const d=await getDoc(doc(db,"students",u.uid));
+  if(d.exists())return{...d.data(),id:d.id,_col:"students"}}catch(e){}
+ for(const c of["students","allowed_students"]){
+  const rows=await ownAll(c,u,["email","uid"]);
+  const r=rows.find(x=>mine(x,u));if(r)return{...r,_col:c};
+ }
+ return{};
+}
 
 let bellTimer=null;
 async function bellRefresh(u){
@@ -40,14 +73,21 @@ function bellInit(u){
  bellTimer=setInterval(()=>{if(!document.hidden)bellRefresh(u)},60000);
 }
 
+// Ningun placeholder tecnico visible: si una capa vieja inyecta un
+// elemento tipo __REMOVE_SOL__ en el menu, se quita al momento.
+function cleanPlaceholders(){
+ document.querySelectorAll(".nav a,.sidebar a,.side a,nav a").forEach(a=>{
+  if(/^__[A-Z][A-Z_]*__$/.test(a.textContent.trim()))a.remove()});
+}
 export function init(page,title,sub){
  document.title="Spanish with Mo · "+title;
  document.body.innerHTML=`<div class="shell" id="shell"><aside class="side"><div class="side-top">
  <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo"><span><b>Spanish with Mo</b><br><small style="color:#cbd5e1">Panel del estudiante</small></span></a>
  <nav class="nav">${NAV.map(n=>`<a href="${n[1]}" class="${n[1]==="/"+page+"/"?"on":""}">${n[2]}${n[0]}</a>`).join("")}</nav></div>
  <div class="foot"><button class="logout" id="logout">⏻ Salir · Cerrar sesión</button>Spanish with Mo</div></aside>
- <div class="main"><header class="top"><button class="btn" id="burger">☰</button><a class="btn" href="/sesiones/">Sesiones</a><a class="btn" href="/calendario/">Calendario</a><span class="sp"></span><span id="nextLbl" class="tag"></span><span class="bellwrap"><button class="btn bell" id="bellBtn" type="button" aria-label="Notificaciones" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0"/></svg><span class="bellbadge" id="bellBadge" hidden>0</span></button><div class="bellpanel" id="bellPanel" hidden><div class="bellhead"><b>Notificaciones</b><button class="btn" id="bellReadAll" type="button">Marcar leídas</button></div><div id="bellList"><p>Sin notificaciones todavía.</p></div><p><a href="/notificaciones/">Ver todas</a></p></div></span><div class="ava" id="ava">?</div><div><b id="uName">…</b><div style="color:#64748b;font-size:12px" id="uMeta">Estudiante</div></div></header>
+ <div class="main"><header class="top"><button class="btn" id="burger">☰</button><a class="btn" href="/sesiones/">Sesiones</a><a class="btn" href="/calendario/">Calendario</a><span id="teacherSlot"></span><span class="sp"></span><span id="nextLbl" class="tag"></span><span class="bellwrap"><button class="btn bell" id="bellBtn" type="button" aria-label="Notificaciones" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0"/></svg><span class="bellbadge" id="bellBadge" hidden>0</span></button><div class="bellpanel" id="bellPanel" hidden><div class="bellhead"><b>Notificaciones</b><button class="btn" id="bellReadAll" type="button">Marcar leídas</button></div><div id="bellList"><p>Sin notificaciones todavía.</p></div><p><a href="/notificaciones/">Ver todas</a></p></div></span><div class="ava" id="ava">?</div><div><b id="uName">…</b><div style="color:#64748b;font-size:12px" id="uMeta">Estudiante</div></div></header>
  <main class="content"><div class="crumb">Panel del estudiante › ${esc(title)}</div><div class="head"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div id="body"><div class="msg">Cargando tus datos reales…</div></div></main></div></div>`;
+ cleanPlaceholders();
  $("burger").onclick=()=>$("shell").classList.toggle("open");
  $("logout").onclick=async()=>{await signOut(auth);location.href="/"};
  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
@@ -56,9 +96,20 @@ export function init(page,title,sub){
  onAuthStateChanged(auth,async u=>{clearTimeout(_hang);
   if(!u){$("body").innerHTML=`<div class="msg"><b>Contenido para alumnos.</b> Entra con tu cuenta activada para ver tu panel. <a class="btn navy" href="/login/">Entrar</a> <a class="btn" href="/register/">Crear cuenta</a> <a class="btn" href="https://wa.me/201093486391" target="_blank" rel="noopener">Pedir acceso por WhatsApp</a></div>`;return}
   // Un solo panel por rol: el profesor nunca cae en el panel del estudiante.
-  if((u.email||"").toLowerCase()==="mohamedkhale647@gmail.com"){
-    const dest={panel:"/app/profesor/",solicitudes:"/app/alumnos/",gestion:"/app/alumnos/",directorio:"/app/alumnos/"}[page];
+  const teacher=isTeacherUser(u);
+  const previewAlumno=teacher&&new URLSearchParams(location.search).get("preview")==="alumno";
+  if(teacher&&!previewAlumno){
+    const dest={panel:"/app/profesor/",solicitudes:"/app/alumnos/",gestion:"/app/alumnos/"}[page];
     if(dest){$("body").innerHTML=`<div class="msg">Eres el profesor: te llevo a tu panel…</div>`;location.replace(dest);return}
+    $("teacherSlot").innerHTML=`<a class="btn navy" href="/app/profesor/">Panel del profesor</a> <a class="btn" href="/panel/?preview=alumno">Ver como alumno</a>`;
+    document.querySelector(".side .brand small").textContent="Panel del profesor";
+  }
+  if(previewAlumno){
+    $("teacherSlot").innerHTML=`<a class="btn navy" href="/app/profesor/">← Volver al panel del profesor</a>`;
+    document.querySelector(".side .brand small").textContent="Vista previa de alumno";
+    const b=document.createElement("div");b.className="msg";b.setAttribute("role","status");
+    b.innerHTML="<b>Vista previa de alumno.</b> Estás viendo la pantalla del estudiante con tu cuenta de profesor; no se cambia ningún dato de alumnos.";
+    document.querySelector(".content").prepend(b);
   }
   const prof=await me(u);
   if(page==="panel"){
@@ -67,9 +118,9 @@ export function init(page,title,sub){
     if(!/activ/i.test(st)){$("body").innerHTML=`<div class="msg"><b>Tu cuenta está pendiente de activación.</b> Mo activa tu nivel y tu grupo; cuando esté activa, aquí verás tus sesiones, tu calendario y tus tareas. <a class="btn navy" href="https://wa.me/201093486391" target="_blank" rel="noopener">Hablar con Mo por WhatsApp</a> <a class="btn" href="/sesiones/">Ver los niveles</a></div>`;$("uMeta").textContent="Cuenta pendiente de activación";return}
   }const name=clean(prof.name||prof.nombre||u.displayName||u.email);
   $("uName").textContent=name;$("ava").textContent=(name||"?").trim()[0].toUpperCase();
-  $("uMeta").textContent=`${prof.level||prof.nivel||"B1.1"} · ${prof.group||prof.grupo||"Sin grupo"}`;
+  $("uMeta").textContent=teacher?"Profesor":`${prof.level||prof.nivel||"B1.1"} · ${prof.group||prof.grupo||"Sin grupo"}`;
   bellInit(u);
-  try{await PAGES[page](u,prof)}catch(e){$("body").innerHTML=`<div class="msg">No se pudieron cargar los datos (${esc(e.code||e.message)}). Si es un permiso de Firestore, avisa a Mo.</div>`}
+  try{await PAGES[page](u,prof);cleanPlaceholders()}catch(e){$("body").innerHTML=`<div class="msg">No se pudieron cargar los datos (${esc(e.code||e.message)}). Si es un permiso de Firestore, avisa a Mo.</div>`}
  });
 }
 const kpi=(v,l,bar)=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span>${bar!=null?`<div class="bar"><i style="width:${Math.min(100,bar)}%"></i></div>`:""}</div>`;
@@ -128,12 +179,16 @@ function bindD1Submissions(u){
 }
 const PAGES={
 async perfil(u,p){
- const subs=(await all("ent_Submission")).filter(x=>mine(x,u));
+ const subs=(await ownAll("ent_Submission",u)).filter(x=>mine(x,u));
  const d1=await apiD1(u,"GET","/api/my-tasks");
  const d1Subs=d1.ok?(d1.submissions||[]):[];
  const scores=subs.map(x=>Number(x.score)).filter(x=>!isNaN(x));
  const avg=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):"—";
- const prefs=p.prefs||{};
+ const meD1=await apiD1(u,"GET","/api/me");
+ const dp=(meD1.ok&&meD1.profile)||{};
+ if(dp.name)p.name=dp.name;
+ if(dp.phone)p.phone=dp.phone;
+ const prefs={...(p.prefs||{}),...(dp.prefs||{})};
  $("body").innerHTML=`<section class="kpis">${kpi(p.level||p.nivel||"B1.1","Nivel actual asignado")}${kpi(p.group||p.grupo||"—","Grupo")}${kpi(subs.length,"Entregas")}${kpi(avg+" / 10","Nota media")}</section>
  <div class="grid"><section class="card"><h2>Mis datos</h2>
  <label>Nombre</label><input id="fName" value="${esc(clean(p.name||p.nombre||u.displayName||""))}">
@@ -146,21 +201,25 @@ async perfil(u,p){
  <label>Avisos de clase y tareas</label><select id="pNotif"><option value="si">Sí, avísame</option><option value="no">No</option></select>
  <label>Meta personal</label><textarea id="pGoal" placeholder="Quiero hablar de…">${esc(clean(prefs.goal||""))}</textarea>
  <p><button class="btn gold" id="saveP">Guardar preferencias</button></p><p id="mp"></p></section></div>
+ <section class="card" style="margin-top:18px"><h2>Tu acceso</h2>
+ ${isTeacherUser(u)?`<p><b>Cuenta de profesor ✓</b> Este correo está en la lista de profesores.</p><p class="row"><a class="btn navy" href="/app/profesor/">Panel del profesor</a><a class="btn" href="/app/alumnos/">Gestión de Alumnos</a></p>`
+ :`<p><b>Cuenta de estudiante.</b> Entraste con <b>${esc(u.email||"")}</b> y ese correo no está en la lista de profesores, por eso ves el panel del estudiante. Si eres Mo, entra con tu correo de profesor o pide que se añada este correo a la lista.</p>`}</section>
  <section class="card" style="margin-top:18px"><h2>Mis grabaciones y entregas</h2>
  <p style="color:#64748b">Tu audio es privado: solo tú y Mo. Se guarda 40 días; después quedan tu nota y los comentarios.</p>
  ${d1.ok?d1SubmissionsHTML(d1Subs):`<p>${esc(d1.error||"Tus entregas aparecen cuando Mo activa tu grupo.")}</p>`}
  <p class="row"><a class="btn navy" href="/mis-tareas/">Ir a Mis tareas</a></p></section>`;
  bindD1Submissions(u);
  $("pLang").value=prefs.lang||"ar";$("pNotif").value=prefs.notif||"si";
- const save=async(data,el)=>{try{
-   if(p.id)await updateDoc(doc(db,p._col,p.id),data);
-   else await setDoc(doc(db,"students",u.uid),{email:u.email,uid:u.uid,...data},{merge:true});
-   el.textContent="Guardado ✓"}catch(e){el.textContent="No se pudo guardar (reglas de Firestore): "+(e.code||e.message)}};
- $("save").onclick=async()=>{await updateProfile(u,{displayName:$("fName").value}).catch(()=>{});save({name:$("fName").value,phone:$("fPhone").value,updated_at:serverTimestamp()},$("m"))};
- $("saveP").onclick=()=>save({prefs:{lang:$("pLang").value,notif:$("pNotif").value,goal:$("pGoal").value}},$("mp"));
+ // Guardado en D1 via Worker con token Firebase: sin reglas de Firestore.
+ const save=async(data,el,btn)=>{btn.disabled=true;el.textContent="Guardando en D1…";
+  const r=await apiD1(u,"PATCH","/api/me/profile",data);btn.disabled=false;
+  el.textContent=r.ok?"Guardado en D1 ✓":"No se pudo guardar: "+(r.error||"inténtalo otra vez")};
+ $("save").onclick=async()=>{await updateProfile(u,{displayName:$("fName").value}).catch(()=>{});
+  save({name:$("fName").value,phone:$("fPhone").value},$("m"),$("save"))};
+ $("saveP").onclick=()=>save({prefs:{lang:$("pLang").value,notif:$("pNotif").value,goal:$("pGoal").value}},$("mp"),$("saveP"));
 },
 async "mis-tareas"(u,p){
- const subs=(await all("ent_Submission")).filter(x=>mine(x,u));
+ const subs=(await ownAll("ent_Submission",u)).filter(x=>mine(x,u));
  const done=new Set(subs.map(x=>`${x.session||x.sesion||""}-${x.tarea||x.task||""}`));
  const legacy=SESSIONS.flatMap(s=>[1,2].map(t=>({s,t,title:t===1?"Vocabulario en voz alta":"Gramática en voz alta",done:done.has(`${s.n}-${t}`)})));
  const pendLegacy=legacy.filter(t=>!t.done);
@@ -240,7 +299,7 @@ async "mis-tareas"(u,p){
   catch(e){b.disabled=false;m.textContent="No se pudo enviar (reglas de Firestore): "+(e.code||e.message)}});
 },
 async calendario(u,p){
- const slots=(await all("ent_ClassSlot")).filter(x=>!x.group&&!x.grupo||String(x.group||x.grupo)===String(p.group||p.grupo||""));
+ const slots=(await groupAll("ent_ClassSlot",u,p.group||p.grupo)).filter(x=>!x.group&&!x.grupo||String(x.group||x.grupo)===String(p.group||p.grupo||""));
  let cur=new Date();cur.setDate(1);
  const draw=()=>{const y=cur.getFullYear(),mo=cur.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
@@ -257,8 +316,8 @@ async calendario(u,p){
  draw();
 },
 async asistencia(u,p){
- const att=(await all("ent_Attendance")).filter(x=>mine(x,u));
- const abs=(await all("absences")).filter(x=>mine(x,u));
+ const att=(await ownAll("ent_Attendance",u)).filter(x=>mine(x,u));
+ const abs=(await ownAll("absences",u)).filter(x=>mine(x,u));
  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
  const rows=SESSIONS.map(s=>{const a=att.find(x=>Number(x.session||x.sesion)===s.n||String(x.date||x.fecha||"").slice(0,10)===s.d);
   const ab=abs.find(x=>Number(x.session||x.sesion)===s.n||String(x.date||x.fecha||"").slice(0,10)===s.d);
@@ -335,7 +394,7 @@ async comunidad(u,p){
   if(!rr.ok){$("mm"+id).textContent="No se pudo comentar: "+rr.error;return}location.reload()});
 },
 async panel(u,p){
- const [subs,gc]=await Promise.all([all("ent_Submission"),all("group_content")]);
+ const [subs,gc]=await Promise.all([ownAll("ent_Submission",u),groupAll("group_content",u,p.group||p.grupo)]);
  const mineSubs=subs.filter(x=>mine(x,u));
  const scores=mineSubs.map(x=>Number(x.score)).filter(x=>!isNaN(x));
  const avg=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):"—";
@@ -349,7 +408,7 @@ async panel(u,p){
  <div class="grid">${SESSIONS.map(x=>`<section class="card"><span class="tag${open.size&&!open.has(x.n)?"":" ok"}">Sesión 0${x.n}${open.size?(open.has(x.n)?" · Abierta para tu grupo":" · Aún no"):""}</span><h2>${esc(x.t)}</h2><p><a href="/sesiones/b1/b1-1/0${x.n}/">Abrir sesión →</a></p></section>`).join("")}</div>`;
 },
 async recursos(u,p){
- const gc=await all("group_content");const grp=String(p.group||p.grupo||"");
+ const gc=await groupAll("group_content",u,p.group||p.grupo);const grp=String(p.group||p.grupo||"");
  const open=new Set(gc.filter(x=>String(x.group||x.grupo||"")===grp&&(x.visible!==false)).map(x=>Number(x.session||x.sesion)));
  $("body").innerHTML=`<section class="card" style="margin-bottom:18px"><span class="tag">Busca por significado</span><h2>¿Qué quieres practicar hoy?</h2>
  <p>Escribe en árabe o español, por ejemplo «نصيحة» o «quiero que», y te llevo a la sesión o expresión adecuada.</p>
@@ -448,7 +507,7 @@ async recursos(u,p){
   m.textContent=r.aviso+" Te quedan "+r.remaining+" hoy.";uso()};
 },
 async historial(u,p){
- const [subs,att,abs]=await Promise.all([all("ent_Submission"),all("ent_Attendance"),all("absences")]);
+ const [subs,att,abs]=await Promise.all([ownAll("ent_Submission",u),ownAll("ent_Attendance",u),ownAll("absences",u)]);
  const mineSubs=subs.filter(x=>mine(x,u)).sort((a,b)=>(ts(b.created_at||b.submitted_at)||0)-(ts(a.created_at||a.submitted_at)||0));
  const scores=mineSubs.map(x=>Number(x.score)).filter(x=>!isNaN(x));
  const avg=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):"—";
@@ -467,7 +526,7 @@ async historial(u,p){
  $("q").oninput=e=>{const q=e.target.value.toLowerCase();$("list").innerHTML=students.filter(x=>JSON.stringify([x.name,x.nombre,x.level,x.nivel,x.group,x.grupo]).toLowerCase().includes(q)).map(card).join("")||'<div class="msg">Sin resultados.</div>'};
 }
 ,async progreso(u,p){
- const [subs,att,abs,gc]=await Promise.all([all("ent_Submission"),all("ent_Attendance"),all("absences"),all("group_content")]);
+ const [subs,att,abs,gc]=await Promise.all([ownAll("ent_Submission",u),ownAll("ent_Attendance",u),ownAll("absences",u),groupAll("group_content",u,p.group||p.grupo)]);
  const my=subs.filter(x=>mine(x,u));const scores=my.map(x=>Number(x.score)).filter(x=>!isNaN(x));
  const avg=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):"—";
  const pres=att.filter(x=>mine(x,u)).length,aus=abs.filter(x=>mine(x,u)).length;
@@ -481,7 +540,7 @@ async historial(u,p){
  <p class="row"><a class="btn navy" href="/historial/">Historial de calificaciones</a><a class="btn" href="/mis-tareas/">Mis tareas</a></p></section>`;
 }
 ,async biblioteca(u,p){
- const gc=await all("group_content");const grp=String(p.group||p.grupo||"");
+ const gc=await groupAll("group_content",u,p.group||p.grupo);const grp=String(p.group||p.grupo||"");
  const open=new Set(gc.filter(x=>String(x.group||x.grupo||"")===grp&&x.visible!==false).map(x=>Number(x.session||x.sesion)));
  $("body").innerHTML=`<div class="grid">
  <section class="card"><span class="tag">Documentos</span><h2>Sesiones B1.1</h2><p>Material de las 8 sesiones: escucha, gramática, vídeo, vocabulario, conversación, práctica y cierre.</p><p><a href="/sesiones/b1/b1-1/">Abrir sesiones →</a></p></section>
@@ -494,7 +553,7 @@ async historial(u,p){
 ,async notificaciones(u,p){
  const d1n=await apiD1(u,"GET","/api/my-notifications");
  const d1items=d1n.ok?(d1n.items||[]):[];
- const [sig,subs]=await Promise.all([all("ent_Signal"),all("ent_Submission")]);
+ const [sig,subs]=await Promise.all([groupAll("ent_Signal",u,p.group||p.grupo),ownAll("ent_Submission",u)]);
  const grp=String(p.group||p.grupo||"");
  const avisos=sig.filter(x=>!x.group&&!x.grupo||String(x.group||x.grupo)===grp||mine(x,u))
   .sort((a,b)=>(ts(b.created_at)||0)-(ts(a.created_at)||0)).slice(0,20);
@@ -547,7 +606,7 @@ async historial(u,p){
   catch(e){$("m").textContent="No se pudo activar (reglas de Firestore para students): "+(e.code||e.message)}}});
 }
 ,async gestion(u,p){
- const [students,subs]=await Promise.all([all("students"),all("ent_Submission")]);
+ const [students,subs]=await Promise.all([all("students"),ownAll("ent_Submission",u)]);
  const list=students.filter(x=>!/test|prueba|example/i.test(x.email||""));
  const byEmail={};subs.forEach(x=>{const e=String(x.student_email||x.email||"").toLowerCase();byEmail[e]=(byEmail[e]||0)+1});
  $("body").innerHTML=`<section class="kpis">${kpi(list.length,"Estudiantes")}${kpi(list.filter(x=>/pend/i.test(x.status||x.estado||"")).length,"Pendientes")}${kpi(subs.length,"Entregas totales")}</section>
@@ -600,7 +659,7 @@ async historial(u,p){
 ,async pagos(u,p){
  const d1pay=await apiD1(u,"GET","/api/my-payments");
  const pay=d1pay.ok?d1pay.payment:null;
- const rows=(await all("pagos")).filter(x=>mine(x,u)).sort((a,b)=>(ts(b.created_at||b.fecha)||0)-(ts(a.created_at||a.fecha)||0));
+ const rows=(await ownAll("pagos",u)).filter(x=>mine(x,u)).sort((a,b)=>(ts(b.created_at||b.fecha)||0)-(ts(a.created_at||a.fecha)||0));
  const estado=p.estado_pago||p.payment_status||p.pago||(rows.length?"Registrado":"Sin registro todavía");
  $("body").innerHTML=`<section class="kpis">${kpi(estado,"Estado de pago")}${kpi(p.plan||p.nivel||p.level||"B1.1","Plan / nivel")}${kpi(p.group||p.grupo||"—","Grupo")}${kpi(rows.length,"Pagos registrados")}</section>
  ${pay&&pay.payment_total!=null?`<section class="card" style="margin-bottom:18px"><h2>Tu plan en 2 cuotas</h2>
