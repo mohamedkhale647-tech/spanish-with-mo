@@ -93,6 +93,13 @@ async function ensureFeatureSchema(env) {
     "created_at TEXT DEFAULT CURRENT_TIMESTAMP, deleted_at TEXT)").run();
 }
 
+async function ensureProfileSchema(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS user_profiles(" +
+    "email TEXT PRIMARY KEY, firebase_uid TEXT, full_name TEXT, phone TEXT," +
+    "prefs_lang TEXT DEFAULT 'ar', prefs_notif TEXT DEFAULT 'si'," +
+    "prefs_goal TEXT, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+}
+
 // Notificaciones a alumnos (campana dentro del sitio): audiencia alumno,
 // grupo o todos; lectura por alumno. D1 + Worker bastan, sin activar nada.
 async function ensureStudentNotifSchema(env) {
@@ -1378,6 +1385,60 @@ async function api(request, env, url) {
         "⚠ " + q.label + " al " + q.pct + "% del cupo gratuito (" +
         q.used + "/" + q.cap + ")") });
   }
+  if (url.pathname === "/api/me/profile" &&
+      (request.method === "PATCH" || request.method === "POST")) {
+    // Perfil propio en D1 con token Firebase: sin reglas de Firestore.
+    // user_profiles guarda datos+preferencias de cualquier cuenta;
+    // si hay fila en students se sincronizan nombre y WhatsApp.
+    const email = (payload.email || "").toLowerCase();
+    if (!email) return json({ ok: false, error: "Tu cuenta no tiene correo; entra otra vez" }, 400);
+    const b = await request.json().catch(() => ({}));
+    const name = b.name === undefined ? null : String(b.name || "").trim().slice(0, 120);
+    const phone = b.phone === undefined ? null
+      : (String(b.phone || "").replace(/[^+0-9 ]/g, "").trim().slice(0, 24) || null);
+    if (name !== null && name.length < 2)
+      return json({ ok: false, error: "Escribe tu nombre completo" }, 400);
+    const prefs = b.prefs && typeof b.prefs === "object" ? {
+      lang: ["ar", "es", "en"].includes(b.prefs.lang) ? b.prefs.lang : "ar",
+      notif: b.prefs.notif === "no" ? "no" : "si",
+      goal: String(b.prefs.goal || "").trim().slice(0, 500),
+    } : null;
+    if (name === null && phone === null && !prefs)
+      return json({ ok: false, error: "No hay cambios para guardar" }, 400);
+    await ensureProfileSchema(env);
+    const cur = await env.DB.prepare(
+      "SELECT * FROM user_profiles WHERE email=?").bind(email).first();
+    const next = {
+      full_name: name !== null ? name : (cur ? cur.full_name : (payload.name || "")),
+      phone: phone !== null ? phone : (cur ? cur.phone : null),
+      prefs_lang: prefs ? prefs.lang : (cur ? cur.prefs_lang : "ar"),
+      prefs_notif: prefs ? prefs.notif : (cur ? cur.prefs_notif : "si"),
+      prefs_goal: prefs ? prefs.goal : (cur ? cur.prefs_goal : ""),
+    };
+    await env.DB.prepare(
+      "INSERT INTO user_profiles(email,firebase_uid,full_name,phone," +
+      "prefs_lang,prefs_notif,prefs_goal,updated_at) VALUES(?,?,?,?,?,?,?,CURRENT_TIMESTAMP) " +
+      "ON CONFLICT(email) DO UPDATE SET firebase_uid=excluded.firebase_uid," +
+      "full_name=excluded.full_name,phone=excluded.phone," +
+      "prefs_lang=excluded.prefs_lang,prefs_notif=excluded.prefs_notif," +
+      "prefs_goal=excluded.prefs_goal,updated_at=CURRENT_TIMESTAMP")
+      .bind(email, payload.sub || null, next.full_name, next.phone,
+        next.prefs_lang, next.prefs_notif, next.prefs_goal).run();
+    let synced = 0;
+    if (name !== null || phone !== null) {
+      await ensureReservaSchema(env);
+      const r = await env.DB.prepare(
+        "UPDATE students SET full_name=COALESCE(?,full_name)," +
+        "phone=COALESCE(?,phone) WHERE lower(email)=lower(?)")
+        .bind(name, phone, email).run();
+      synced = r.meta && r.meta.changes ? 1 : 0;
+    }
+    return json({ ok: true, saved: "d1", student_synced: !!synced,
+      profile: { name: next.full_name, phone: next.phone,
+        prefs: { lang: next.prefs_lang, notif: next.prefs_notif,
+          goal: next.prefs_goal } },
+      message: "Guardado en D1 ✓" });
+  }
   if (url.pathname === "/api/me" || url.pathname === "/api/my-payments") {
     await ensureFeatureSchema(env);
     const row = await env.DB.prepare(
@@ -1392,7 +1453,18 @@ async function api(request, env, url) {
         ? Math.round(row.payment_total * 50) / 100 : null;
       return json({ ok: true, payment: { ...row, cuota: half } });
     }
-    return json({ ok: true, student: row || null });
+    const teacher = isTeacher(env, payload);
+    await ensureProfileSchema(env);
+    const prof = await env.DB.prepare(
+      "SELECT full_name,phone,prefs_lang,prefs_notif,prefs_goal " +
+      "FROM user_profiles WHERE email=?")
+      .bind((payload.email || "").toLowerCase()).first();
+    return json({ ok: true, role: teacher ? "teacher" : "student", teacher,
+      email: (payload.email || "").toLowerCase(), student: row || null,
+      profile: prof ? { name: prof.full_name, phone: prof.phone,
+        prefs: { lang: prof.prefs_lang || "ar",
+          notif: prof.prefs_notif || "si", goal: prof.prefs_goal || "" } }
+        : null });
   }
 
 
