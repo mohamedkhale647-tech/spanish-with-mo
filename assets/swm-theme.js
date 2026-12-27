@@ -231,3 +231,10 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
+
+/* Libro · Repaso Paso 4: enlace directo de un clic ?libro=1#s1 */
+(function(){function go(){if(!document.body||!document.body.classList.contains('paso-ancho'))return;
+ if(/[?&]libro=1\b/.test(location.search)||location.hash==='#libro'){
+  document.body.classList.add('libro-repaso-vista');
+  var s=document.getElementById('s1');if(s)s.scrollIntoView();}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
