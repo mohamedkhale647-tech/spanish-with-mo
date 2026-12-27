@@ -65,6 +65,38 @@ html[data-swm-theme="dark"] .top .search{background:#111;border-color:#2b2b2b}
 html[data-swm-theme="dark"] .top .search input{color:#fff}
 html[data-swm-theme="dark"] .msg>b{color:#fff}
 @media(max-width:640px){.top{padding:10px 14px!important}.top .search{order:2;flex:1 1 100%}.top .user{margin-inline-start:0}.top .btn{flex:1 1 auto}.selrow>b{flex-basis:100%}.selbar .chip,.selbar .btn{flex:1 1 auto}}
+
+/* Paso 4 BI/UX 20261227: paleta #0F2744 #FAF8F3 #C99A2E, guards, topbar sobria */
+:root{--swm-navy:#0F2744;--swm-cream:#FAF8F3;--swm-gold:#C99A2E}
+html,body{overflow-x:clip;max-width:100%}
+.shell .side{overflow-y:auto!important;overflow-x:hidden;max-height:100dvh;scrollbar-width:thin}
+.shell .side .foot{position:sticky;bottom:0;background:var(--swm-navy);z-index:2}
+.top{gap:8px}
+.top .search{flex:1 1 280px}
+details.mas-acciones{position:relative}
+details.mas-acciones>summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border:1px solid #E3E7EC;border-radius:999px;background:#fff;color:var(--swm-navy);font-weight:700;white-space:nowrap}
+details.mas-acciones>summary::-webkit-details-marker{display:none}
+details.mas-acciones .mas-menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:40;display:flex;flex-direction:column;gap:6px;min-width:230px;background:#fff;border:1px solid #E3E7EC;border-radius:14px;padding:10px;box-shadow:0 14px 34px rgba(15,39,68,.16)}
+details.mas-acciones .mas-menu .btn,details.mas-acciones .mas-menu .logout-top{width:100%;text-align:start;justify-content:flex-start}
+.selrow details.mas-acciones .mas-menu{inset-inline-start:0;inset-inline-end:auto}
+#panelStatus{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff!important;color:var(--swm-navy)!important;border:1px solid #E3E7EC;border-inline-start:4px solid var(--swm-gold);padding:8px 14px!important;min-height:44px;font-size:14px}
+#panelStatusText{flex:1 1 260px;font-weight:600}
+#reconnectBtn{min-height:44px;border-radius:999px;border:1.5px solid var(--swm-navy);background:var(--swm-cream);color:var(--swm-navy);font-weight:800;padding:8px 16px;cursor:pointer;white-space:nowrap}
+[aria-disabled="true"]{opacity:.48;cursor:not-allowed!important;filter:grayscale(.25)}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))!important}
+.kpi{min-height:118px;display:flex;flex-direction:column;justify-content:center}
+.kpi.kpi-zero{opacity:.62;min-height:88px}
+.kpi.kpi-zero .v{font-size:20px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))!important}
+.empty-state{text-align:start;background:var(--swm-cream);border:1px dashed #C9B98A;border-radius:14px;padding:18px}
+.empty-state b{display:block;color:var(--swm-navy);font-size:17px;margin-bottom:6px}
+.empty-state .row{margin-top:12px}
+.nivel{overflow-wrap:anywhere}
+html[data-swm-theme="dark"] #panelStatus{background:#111!important;color:#fff!important;border-color:#2b2b2b}
+html[data-swm-theme="dark"] details.mas-acciones>summary,html[data-swm-theme="dark"] details.mas-acciones .mas-menu{background:#111;color:#fff;border-color:#2b2b2b}
+html[data-swm-theme="dark"] .empty-state{background:#111;border-color:#554a24}
+html[data-swm-theme="dark"] .empty-state b{color:#fff}
+@media(max-width:640px){.top .search{order:2;flex:1 1 100%}details.mas-acciones .mas-menu{min-width:min(230px,86vw)}#panelStatus{font-size:13.5px}.kpis{grid-template-columns:1fr 1fr!important}.kpi{min-height:96px;padding:12px!important}}
 </style><script src="/assets/swm-teacher-guard.js?v=20261227-rol-profesor"></script></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Mohamed</div></div></div>
@@ -73,16 +105,18 @@ html[data-swm-theme="dark"] .msg>b{color:#fff}
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger" type="button" aria-label="Menú">☰</button>
 <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Buscar estudiantes, tareas, notas, nivel, asistencia..."></div>
+<button class="btn navy" id="zoomBtn" type="button">Ir a Zoom (En vivo)</button>
+<details class="mas-acciones" id="topMas"><summary aria-haspopup="menu">Más acciones</summary><div class="mas-menu" role="menu">
 <a class="btn" href="/app/calendario/" id="todayBtn">Sesión de hoy</a>
 <button class="btn" id="bellBtn" type="button">Avisos</button>
-<button class="btn navy" id="zoomBtn" type="button">Ir a Zoom (En vivo)</button>
 <a class="btn" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
-<button class="logout-top" type="button">Salir</button><div class="user"><div class="ava">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+<button class="logout-top" type="button">Salir</button>
+</div></details><div class="user"><div class="ava">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
 <main class="content"><section class="swm-group-ctrl">
 <div class="crumb">Panel del profesor › Gestión de alumnos › <span id="crumbGroup">B1.1</span></div>
 <div class="head"><div><h1 id="title">Control de Estudiantes por Grupo</h1><p class="sub" id="subtitle">Cargando…</p></div></div>
-<div id="panelStatus" role="status">Comprobando conexión con D1…</div>
+<div id="panelStatus" role="status"><span id="panelStatusText">Comprobando conexión con D1…</span><button id="reconnectBtn" type="button">Reconectar / Verificar sesión</button></div>
 <section class="selbar" aria-label="Seleccionar grupo y filtros">
 <div class="selrow"><b>Seleccionar Grupo:</b><span id="swm-group-tabs" style="display:contents"></span>
 <button class="chip" id="newGroup" type="button">+ Nuevo Grupo</button>
@@ -96,10 +130,12 @@ html[data-swm-theme="dark"] .msg>b{color:#fff}
 <div class="selrow"><b>Acciones para <span id="swm-active-group-name">el grupo</span>:</b>
 <button class="btn sm navy" id="prevSessionBtn" type="button" style="background:#C99A2E;color:#0F2744;border:none;font-weight:800">↩ Sesión anterior</button>
 <button class="btn sm navy" id="startClassBtn" type="button" style="background:#0B3D6E;color:#fff;border:none">▶ Iniciar clase y avisar</button>
+<details class="mas-acciones" id="groupMas"><summary aria-haspopup="menu">Más acciones</summary><div class="mas-menu" role="menu">
 <button class="btn sm" id="attAll" type="button">Pasar asistencia rápida</button>
 <button class="btn sm" id="taskGroup" type="button">Enviar tarea grupal</button>
 <button class="btn sm" id="waGroup" type="button">Enviar aviso WhatsApp</button>
-<a class="btn sm" href="/app/profesor/?v=20261226-botones">Exportar BI</a></div>
+<a class="btn sm" id="exportBi" href="/app/profesor/?v=20261226-botones">Exportar BI</a>
+</div></details></div>
 </section>
 <div class="msg" id="msg">Cargando datos reales…</div>
 <section id="pendingBox"></section>
@@ -155,7 +191,34 @@ const WA_DEFAULTS={
  evaluacion:{label:"Evaluación / resultado",text:"Hola {nombre}, tu resultado: {resultado}. Nivel actual: {nivel} · grupo {grupo}. Seguimos trabajando paso a paso; en la próxima clase lo repasamos hablando."},
  cuota:{label:"Cuota pendiente",text:"Hola {nombre}, te recuerdo tu cuota de Spanish with Mo: {cuota}. Plan: mitad ahora y mitad al final del curso. Cuando puedas, confírmame por aquí. ¡Gracias!"}};
 let waTemplates=JSON.parse(JSON.stringify(WA_DEFAULTS)),waBusiness="";
-const status=t=>{$("panelStatus").textContent=t};
+const status=t=>{const el=$("panelStatusText")||$("panelStatus");if(el)el.textContent=t};
+/* Paso 4: estado central del panel — única fuente para guards de botones */
+const PanelState={authOk:false,d1Online:false,selectedGroup:"",selectedStudent:null,
+ set(patch){Object.assign(this,patch);applyGuards()},
+ canD1(){return this.authOk&&this.d1Online},
+ reasonD1(){return !this.authOk?"Entra con tu cuenta de profesor para usar esta acción.":"D1 sin conexión: pulsa «Reconectar / Verificar sesión»."}};
+const GUARDS=[
+ {id:"qmSave",ok:()=>PanelState.canD1()&&!!($("qmStudent")&&$("qmStudent").value),why:()=>!PanelState.canD1()?PanelState.reasonD1():"Elige primero el alumno del error."},
+ {id:"exportBi",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
+ {id:"waGroup",ok:()=>PanelState.canD1()&&scoped().some(x=>x.phone),why:()=>!PanelState.canD1()?PanelState.reasonD1():"Sin números WhatsApp registrados en este grupo."},
+ {id:"sendNotifBtn",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
+ {id:"waTemplatesBtn",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
+ {id:"newGroup",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
+ {id:"manualStudent",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
+ {id:"taskGroup",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
+ {id:"attAll",ok:()=>PanelState.canD1()&&scoped().some(x=>x.d1_id),why:()=>!PanelState.canD1()?PanelState.reasonD1():"Este grupo no tiene alumnos en D1 para pasar asistencia."},
+ {id:"startClassBtn",ok:()=>PanelState.authOk,why:()=>PanelState.reasonD1()},
+ {id:"prevSessionBtn",ok:()=>PanelState.canD1(),why:()=>PanelState.reasonD1()},
+ {id:"bellBtn",ok:()=>PanelState.authOk,why:()=>PanelState.reasonD1()}];
+function applyGuards(){GUARDS.forEach(g=>{const el=$(g.id);if(!el)return;let ok=false;
+  try{ok=!!g.ok()}catch(e){ok=false}
+  el.setAttribute("aria-disabled",ok?"false":"true");
+  el.title=ok?"":g.why();});
+ const q=$("q");if(q){q.setAttribute("aria-disabled",PanelState.d1Online?"false":"true");
+  q.title=PanelState.d1Online?"":"Búsqueda en D1 pausada sin conexión; el filtro local sigue funcionando."}}
+document.addEventListener("click",e=>{const t=e.target.closest("[aria-disabled='true']");
+ if(!t)return;const g=GUARDS.find(x=>x.id===t.id);if(!g)return;
+ e.preventDefault();e.stopPropagation();status("⚠ "+g.why())},true);
 let toastTimer;const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("show");status(m);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),4500)};
 const openModal=(t,h)=>{$("modalTitle").textContent=t;$("modalBody").innerHTML=h;$("modal").classList.add("open")};
 const closeModal=()=>$("modal").classList.remove("open");
@@ -208,7 +271,7 @@ async function load(){
   grabFB("students"),grabFB("allowed_students")]);
  const fb=[...fb1,...fb2];
  if(dg.ok&&ds.ok){
-  d1ok=true;groups=dg.items||[];sessions=dse.ok?(dse.items||[]):[];tasks=dt.ok?(dt.items||[]):[];attendance=da.ok?(da.items||[]):[];evaluations=de.ok?(de.items||[]):[];submissions=dsub.ok?(dsub.items||[]):[];
+  d1ok=true;PanelState.set({d1Online:true,selectedGroup:selGroup});groups=dg.items||[];sessions=dse.ok?(dse.items||[]):[];tasks=dt.ok?(dt.items||[]):[];attendance=da.ok?(da.items||[]):[];evaluations=de.ok?(de.items||[]):[];submissions=dsub.ok?(dsub.items||[]):[];
   students=mergeStudents(ds.items||[],fb);
   notifs=dn.ok?(dn.items||[]):[];unread=dn.ok?(dn.unread||0):0;
   if(dwa.ok){waBusiness=dwa.whatsapp_business||"";
@@ -218,7 +281,7 @@ async function load(){
   status("D1 · spanish-dp · conectado · "+groups.length+" grupos · "+(ds.items||[]).length
    +" alumnos D1"+(fb.length?" · fusionado con Firebase (teléfonos y actividad)":"")+".");
  }else{
-  d1ok=false;groups=[];sessions=[];tasks=[];attendance=[];evaluations=[];submissions=[];students=mergeStudents([],fb);
+  d1ok=false;PanelState.set({d1Online:false});groups=[];sessions=[];tasks=[];attendance=[];evaluations=[];submissions=[];students=mergeStudents([],fb);
   const reason=(ds.error||dg.error||"sin respuesta");
   status("D1 sin conexión: "+reason+" Mostrando Firebase ("+students.length+" alumnos).");
  }
@@ -236,7 +299,7 @@ function render(){
  $("swm-group-tabs").innerHTML=tabs.map(t=>
   `<button class="chip ${selGroup===t[0]?"on":""}" type="button" data-g="${esc(t[0])}">${esc(t[1])}</button>`).join("");
  document.querySelectorAll("#swm-group-tabs .chip").forEach(c=>c.onclick=()=>{
-  selGroup=c.dataset.g;render();status("Grupo seleccionado: "+c.textContent)});
+  selGroup=c.dataset.g;PanelState.set({selectedGroup:selGroup});render();status("Grupo seleccionado: "+c.textContent)});
  const levels=[...new Set(students.map(s=>s.level).filter(Boolean))].sort();
  const cur=$("swm-filter-level").value;
  $("swm-filter-level").innerHTML='<option value="">Todos</option>'
@@ -264,7 +327,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
  const attMedia=attendance.length?Math.round(100*attendance.filter(a=>a.status==="present"||a.status==="late").length/attendance.length)+"%":"—";
  const oral=evaluations.filter(x=>x.type==="oral"&&x.score!=null);
  const notaOral=oral.length?(oral.reduce((a,x)=>a+Number(x.score)/(Number(x.max_score)||10)*10,0)/oral.length).toFixed(1):"—";
- const kpi=(ic,t,v,sub)=>`<div class="kpi">${ic}<div class="t">${t}</div><div class="v num">${v}</div><div class="sub">${sub}</div></div>`;
+ const kpi=(ic,t,v,sub)=>`<div class="kpi${(v===0||v==="0"||v==="—")?" kpi-zero":""}">${ic}<div class="t">${t}</div><div class="v num">${v}</div><div class="sub">${sub}</div></div>`;
  $("kpis").innerHTML=
   kpi(IC.cap,"Estudiantes · "+esc(gLabel),inScope.length,d1Count+" en D1 · "+(inScope.length-d1Count)+" solo Firebase")
   +kpi(IC.users,"Activos",activos,"Con acceso en el grupo")
@@ -316,7 +379,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
  $("proxSesiones").innerHTML=prox.length?prox.map(s=>
   `<div class="att">${IC.cal}<div><b>${esc(s.topic||"Sesión")}</b><div class="why">${esc(s.grupo||"")} · ${fmtD(s.starts_at)} · ${esc(s.status||"")}</div>
    <div class="row"><button class="btn sm navy" type="button" data-zoom-sesion="${s.id}" style="background:#0B3D6E;color:#fff">Iniciar clase · Zoom</button></div></div></div>`).join("")
-  :'<div class="msg">Sin sesiones programadas en D1. Programa una clase desde el panel.</div>';
+  :'<div class="empty-state"><b>Sin sesiones programadas en D1</b>Programa una clase desde el calendario.<div class="row"><a class="btn sm navy" href="/app/calendario/">Abrir calendario</a></div></div>';
  document.querySelectorAll("[data-zoom-sesion]").forEach(b=>b.onclick=async()=>{
   status("Iniciando clase en D1 y buscando Zoom…");
   const r=await apiD1("PATCH","/api/sessions/"+b.dataset.zoomSesion+"/start",{part:1});
@@ -326,7 +389,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
  const entBy={};submissions.forEach(x=>{entBy[x.task_id]=(entBy[x.task_id]||0)+1});
  $("tareasRecientes").innerHTML=tasks.length?tasks.slice(0,6).map(t=>
   `<div class="att">${IC.clip}<div><b>${esc(t.title)}</b><div class="why">${esc(t.grupo||"")} · ${esc(t.status||"")}${t.due_at?" · entrega "+fmtD(t.due_at):""} · ${entBy[t.id]||0} entrega(s)</div></div></div>`).join("")
-  :'<div class="msg">Sin tareas en D1 todavía. Publica una desde el panel o «Enviar tarea grupal».</div>';
+  :'<div class="empty-state"><b>Sin tareas en D1 todavía</b>Publica la primera tarea del grupo.<div class="row"><button class="btn sm navy" type="button" data-empty-action="taskGroup">Enviar tarea grupal</button></div></div>';
  $("swm-students-grid").innerHTML=rows.length?rows.map(s=>{
   const ini=s.name.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
   return`<article class="stu" data-email="${esc(s.email)}">
@@ -349,7 +412,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
    ${s.payment_total!=null?`<div class="em">Pago en 2 cuotas: <b>${esc(s.payment_total)} ${esc(s.payment_currency||"")}</b> · mitad ahora (${esc(s.payment_first_status||"pendiente")}) · mitad al final (${esc(s.payment_second_status||"pendiente")})</div>`:""}
    ${s.d1_id?"":'<div class="em">Solo en Firebase: agrégalo en el panel para editarlo en D1.</div>'}
   </article>`}).join("")
-  :'<div class="msg">Sin estudiantes con este grupo/filtro. Los conteos son reales; cambia el grupo o la búsqueda.</div>';
+  :'<div class="empty-state"><b>Sin estudiantes con este grupo/filtro</b>Los conteos son reales. Crea un grupo, registra un alumno o limpia el filtro.<div class="row"><button class="btn sm navy" type="button" data-empty-action="newGroup">+ Nuevo Grupo</button><button class="btn sm" type="button" data-empty-action="manualStudent">+ Registrar alumno</button><button class="btn sm" type="button" data-empty-action="clearFilter">Limpiar filtro</button></div></div>';
  document.querySelectorAll(".stu").forEach(card=>{
   const s=students.find(x=>x.email===card.dataset.email);if(!s)return;
   const waB=card.querySelector("[data-wa-student]");if(waB)waB.onclick=()=>openWaStudent(s);
@@ -363,8 +426,9 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
   card.querySelector(".lvl").onchange=e=>save({level:e.target.value},"nivel");
  });
  const qms=$("qmStudent"); if(qms){const cur=qms.value;
+  qms.onchange=()=>{PanelState.set({selectedStudent:qms.value||null})};
   qms.innerHTML=students.filter(x=>x.d1_id).map(x=>`<option value="${x.d1_id}">${esc(x.name)} · ${esc(x.groupName||"sin grupo")}</option>`).join("");
-  if(cur)qms.value=cur;
+  if(cur)qms.value=cur;PanelState.selectedStudent=qms.value||null;applyGuards();
   $("qmSession").innerHTML='<option value="">—</option>'+[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Sesión ${n}</option>`).join("");}
  loadClassStart();
  const pend=students.filter(s=>s.d1_id&&s.status==="pending");
@@ -407,16 +471,25 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
   +" alumno(s) · Fuente: "+(d1ok?"D1 (spanish-dp) + Firebase":"Firebase (D1 sin conexión)")
   +" · Última actualización: "+new Date().toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo"});
 }
+document.addEventListener("click",e=>{const b=e.target.closest("[data-empty-action]");if(!b)return;
+ const a=b.dataset.emptyAction;
+ if(a==="clearFilter"){$("q").value="";$("swm-filter-level").value="";$("swm-filter-status").value="";
+  selGroup="";PanelState.set({selectedGroup:""});render();status("Filtro limpio: viendo todos los grupos.");return}
+ const target=$(a);if(target)target.click()});
 // ---- Botones: cada uno responde en la barra de estado, ninguno muerto
 let qTimer;
 $("q").addEventListener("input",()=>{render();clearTimeout(qTimer);
  const q=$("q").value.trim();if(!q)return;
- qTimer=setTimeout(async()=>{status("Buscando «"+q+"» en D1…");
+ qTimer=setTimeout(async()=>{if(!PanelState.canD1()){status("⚠ "+PanelState.reasonD1()+" Mostrando solo el filtro local.");return}
+  status("Buscando «"+q+"» en D1…");
   const r=await apiD1("GET","/api/students?q="+encodeURIComponent(q));
   status(r.ok?("D1: "+r.items.length+" resultado(s) para «"+q+"».")
    :("No se pudo buscar en D1: "+r.error))},500)});
 $("swm-filter-level").onchange=render;$("swm-filter-status").onchange=render;
 $("burger").onclick=()=>$("shell").classList.toggle("open");
+$("reconnectBtn").onclick=()=>{if(!auth.currentUser){
+  status("Sin sesión: entra con tu cuenta de profesor para cargar D1.");return}
+ status("Verificando sesión y reconectando con D1…");load()};
 $("modalClose").onclick=closeModal;$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 $("waBtn").href="https://wa.me/201093486391";
@@ -436,7 +509,7 @@ $("newGroup").onclick=()=>{
   status("Creando grupo «"+name+"» en D1…");
   const r=await apiD1("POST","/api/groups",{name,level:$("ngLevel").value});
   if(!r.ok){status("No se pudo crear el grupo: "+r.error);return}
-  closeModal();selGroup=String(r.item.id);
+  closeModal();selGroup=String(r.item.id);PanelState.set({selectedGroup:selGroup});
   toast("✓ Grupo «"+name+"» creado en D1.");load()}};
 $("manualStudent").onclick=()=>{
  openModal("+ Registrar alumno en D1",`<label>Nombre completo</label><input id="msName">
@@ -861,7 +934,7 @@ const swmIsTeacher=async u=>{try{const t=await u.getIdToken();
  const j=await r.json().catch(()=>({}));return r.ok&&j.role==="teacher"}catch(e){return false}};
 const swmStudentOut=()=>{location.replace("/panel/")};
 onAuthStateChanged(auth,async u=>{
- user=u;
+ user=u;PanelState.set({authOk:!!u});
  if(u&&!(await swmIsTeacher(u))){loaded=true;status("Este panel es solo para el profesor. Te llevo a tu panel de alumno…");swmStudentOut();return}
  if(!u){loaded=true;$("msg").style.display="block";
   $("msg").innerHTML='Entra primero con tu cuenta de profesor para ver los datos. <a class="btn navy" href="/login/">Entrar</a>';
