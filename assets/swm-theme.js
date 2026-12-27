@@ -359,3 +359,34 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){go();setTimeout(go,700);setTimeout(go,1600)});
  else{go();setTimeout(go,700);setTimeout(go,1600)}
 })();
+
+/* swm-site-guards-20261227: core/site-guards.css exacto de Mohamed en todo
+   el sitio (KPI anti-solapamiento + estados bloqueados). */
+(function(){
+ if(!document.querySelector('link[href*="core/site-guards.css"]')){
+  var l=document.createElement('link');l.rel='stylesheet';
+  l.href='/core/site-guards.css?v=20261227-site-guards';
+  (document.head||document.documentElement).appendChild(l);
+ }
+ function conectar(){
+  document.querySelectorAll('.kpis:not(.swm-kpi-grid)').forEach(function(e){e.classList.add('swm-kpi-grid')});
+  document.querySelectorAll('.kpi:not(.swm-kpi)').forEach(function(e){e.classList.add('swm-kpi')});
+  document.querySelectorAll('.kpi .t:not(.swm-kpi-head),.swm-kpi .t:not(.swm-kpi-head)').forEach(function(e){e.classList.add('swm-kpi-head')});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',conectar);else conectar();
+ if(window.MutationObserver&&document.body){
+  var pendiente=false;
+  new MutationObserver(function(){
+   if(pendiente)return;pendiente=true;
+   requestAnimationFrame(function(){pendiente=false;conectar()});
+  }).observe(document.body,{childList:true,subtree:true});
+ }else if(window.MutationObserver){
+  document.addEventListener('DOMContentLoaded',function(){
+   var pendiente=false;
+   new MutationObserver(function(){
+    if(pendiente)return;pendiente=true;
+    requestAnimationFrame(function(){pendiente=false;conectar()});
+   }).observe(document.body,{childList:true,subtree:true});
+  });
+ }
+})();

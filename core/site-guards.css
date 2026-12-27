@@ -1,0 +1,33 @@
+/* core/site-guards.css — Anti-solapamiento y estados bloqueados */
+.swm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.swm-kpi {
+  min-width: 0;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.swm-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.swm-kpi-head button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.is-guarded,
+[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

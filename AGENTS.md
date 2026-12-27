@@ -324,3 +324,14 @@ pointer-events none, translateY(16px).
     canMutate (d1Online+authOk+busy+total+grupo) y vacío
     «Sin sesiones registradas». Mutaciones reales del host contra D1
     (`/api/group-content`), nunca comentarios ni datos inventados.
+
+32. **core/site-guards.css (Mohamed, 2026-12-27).** CSS exacto de
+    Mohamed, cargado en todo el sitio desde `assets/swm-theme.js` y
+    directo en Calendario: `.swm-kpi-grid`
+    `repeat(auto-fit,minmax(220px,1fr))` gap 16px; `.swm-kpi`
+    min-width 0, blanco, borde `#E2E8F0`, radio 12px, padding 18px;
+    `.swm-kpi-head` flex center/space-between gap 12px min-width 0 y
+    su botón `flex-shrink:0` + `white-space:nowrap` (ZOOM/Configurar
+    sin solaparse); `.is-guarded` y `[aria-disabled="true"]` opacity
+    0.5 y cursor not-allowed. Las KPI heredadas `.kpis`/`.kpi`/`.kpi .t`
+    reciben las clases `swm-kpi-grid`/`swm-kpi`/`swm-kpi-head`.
