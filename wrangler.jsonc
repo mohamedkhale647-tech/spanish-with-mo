@@ -47,13 +47,14 @@
   "ai": {
     "binding": "AI"
   },
-  // AI Search (plan gratuito): namespace "default" se crea solo al desplegar;
-  // la instancia "spanish-with-mo" y su catálogo seguro los crea el Worker
-  // en la primera pregunta. Sin claves ni paso manual en el panel.
+  // AI Search (plan gratuito): namespace creado por Mo "spanish-with-mo",
+  // instancia "broken-art-8512". El binding no necesita clave: Mo sube
+  // docs/ai-search-catalogo-seguro.md con Upload files y el Worker busca
+  // en esa instancia. Hasta que Indexed > 0, responde la búsqueda D1.
   "ai_search_namespaces": [
     {
       "binding": "AI_SEARCH",
-      "namespace": "default"
+      "namespace": "spanish-with-mo"
     }
   ]
 }

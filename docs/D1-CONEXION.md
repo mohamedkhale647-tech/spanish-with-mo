@@ -246,12 +246,17 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   por sesión, expresión o regla general. Respuesta solo desde el catálogo
   seguro (títulos/temas/enlaces), con fuentes; sin respuestas ocultas, sin
   datos de alumnos, sin inventar contenido de sesiones.
-- Binding `ai_search_namespaces` → `AI_SEARCH`, namespace `default` (se crea
-  solo al desplegar; sin claves ni paso manual). La instancia
-  `spanish-with-mo` y el catálogo se crean en la primera pregunta y se marca
-  `ai_search_seeded_v1` en `settings`.
+- Binding `ai_search_namespaces` → `AI_SEARCH`, namespace `spanish-with-mo`
+  creado por Mo en el panel; instancia `broken-art-8512`. El binding no
+  necesita clave ni Public endpoint: el Worker busca directo en la instancia.
+- Paso de Mo: descargar `docs/ai-search-catalogo-seguro.md` (22 entradas:
+  8 sesiones B1.1, expresiones y recursos) y subirlo en la instancia con
+  **Upload files**. Hasta que `Indexed` deje de ser 0, AI Search no devuelve
+  fuentes y la respuesta cae a búsqueda semántica D1/Vectorize y a palabras
+  con aviso claro. No pegar ninguna clave en el chat.
 - Cuota gratuita de la foto del panel: 1k consultas semánticas/mes. Tope del
   sitio 900/mes y 20 preguntas/día por alumno (`ai_usage` tool `ask`); al
-  agotarse o si AI Search no responde, cae a búsqueda semántica D1/Vectorize
-  y a palabras con aviso claro. Consumo en `/api/ai/usage?all=1`.
-- `/api/health` muestra `ai_search: true` cuando el binding queda enlazado.
+  agotarse o si AI Search no responde, cae a la búsqueda del sitio.
+  Consumo en `/api/ai/usage?all=1`.
+- `/api/health` muestra `ai_search: true`, `ai_search_namespace` y
+  `ai_search_instance` cuando el binding queda enlazado.

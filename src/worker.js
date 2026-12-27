@@ -432,12 +432,15 @@ async function semanticSearch(env,q){
 
 
 // ---- AI Search: asistente de preguntas sobre el catálogo seguro ----
-// Binding ai_search_namespaces (namespace default, se crea al desplegar).
-// La instancia y el catálogo se crean solos en la primera pregunta; si AI
-// Search no responde o se agota la cuota gratuita mensual (1k consultas
-// semánticas en la foto del panel), cae a la búsqueda semántica D1/Vectorize
-// y a palabras, con aviso claro. Respuesta solo desde fuentes del catálogo.
-const AI_SEARCH_INSTANCE="spanish-with-mo";
+// Binding ai_search_namespaces al namespace de Mo "spanish-with-mo";
+// instancia "broken-art-8512" creada por Mo en el panel. Sin clave: el
+// binding basta. Mo sube docs/ai-search-catalogo-seguro.md con el botón
+// Upload files; mientras Indexed sea 0 o se agote la cuota gratuita
+// mensual (1k consultas semánticas en la foto del panel), cae a la
+// búsqueda semántica D1/Vectorize y a palabras, con aviso claro.
+// Respuesta solo desde fuentes del catálogo seguro.
+const AI_SEARCH_NAMESPACE="spanish-with-mo";
+const AI_SEARCH_INSTANCE="broken-art-8512";
 const AI_SEARCH_MONTH_CAP=900; // margen bajo las 1k consultas gratuitas/mes
 async function aiSearchMonthUsed(env){
   await ensureAiSchema(env);
@@ -447,37 +450,22 @@ async function aiSearchMonthUsed(env){
     .bind(month).first();
   return row?Number(row.n||0):0;
 }
-async function ensureAiSearchInstance(env){
-  const inst=env.AI_SEARCH.get(AI_SEARCH_INSTANCE);
-  await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings("+
-    "key TEXT PRIMARY KEY,value TEXT,updated_at TEXT)").run();
-  const seeded=await env.DB.prepare(
-    "SELECT value FROM settings WHERE key='ai_search_seeded_v1'").first();
-  if(seeded&&seeded.value==="1") return inst;
-  try{ await env.AI_SEARCH.create({id:AI_SEARCH_INSTANCE,
-    index_method:{keyword:true,vector:true}}); }
-  catch(e){ /* ya existe: se sigue con la misma instancia */ }
-  await Promise.all(SEARCH_CATALOG.map(x=>inst.items.uploadAndPoll(
-    x.id+".md",
-    "# "+x.title+"\nTipo: "+x.type+"\nEnlace: "+x.url+"\n"+x.desc+
-    "\nPalabras clave: "+x.kw+"\n",
-    {timeoutMs:60000})));
-  await env.DB.prepare(
-    "INSERT INTO settings(key,value,updated_at) VALUES('ai_search_seeded_v1','1',CURRENT_TIMESTAMP) "+
-    "ON CONFLICT(key) DO UPDATE SET value='1',updated_at=CURRENT_TIMESTAMP").run();
-  return inst;
-}
 async function aiSearchAsk(env,q){
   if(!env.AI_SEARCH) return null;
   if(await aiSearchMonthUsed(env)>=AI_SEARCH_MONTH_CAP) return null;
-  const inst=await ensureAiSearchInstance(env);
+  const inst=env.AI_SEARCH.get(AI_SEARCH_INSTANCE);
   const r=await inst.search({query:q,
     ai_search_options:{retrieval:{max_num_results:5}}});
   const chunks=(r&&r.chunks)||[];
   const seen=new Set(),sources=[];
   for(const c of chunks){
-    const key=String((c.item&&c.item.key)||"").replace(/\.md$/,"");
-    const hit=SEARCH_CATALOG.find(x=>x.id===key);
+    const text=String((c&&c.text)||"");
+    const key=String((c&&c.item&&c.item.key)||"").replace(/\.md$/,"");
+    const idMatch=text.match(/\bID:\s*([a-z0-9-]+)/i);
+    const hit=SEARCH_CATALOG.find(x=>x.id===key)||
+      SEARCH_CATALOG.find(x=>idMatch&&x.id===idMatch[1].toLowerCase())||
+      SEARCH_CATALOG.find(x=>text.includes(x.url))||
+      SEARCH_CATALOG.find(x=>text.includes(x.title));
     if(hit&&!seen.has(hit.id)){seen.add(hit.id);
       sources.push({id:hit.id,type:hit.type,title:hit.title,url:hit.url,desc:hit.desc});}
   }
@@ -521,7 +509,7 @@ async function api(request, env, url) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
       counts[t] = row ? row.n : 0;
     }
-    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, counts });
+    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, ai_search_namespace: AI_SEARCH_NAMESPACE, ai_search_instance: AI_SEARCH_INSTANCE, counts });
   }
   if (url.pathname === "/api/levels") {
     // Estructura de todo el sitio: 12 subniveles A1.1–B2.3, sin C1/C2.
