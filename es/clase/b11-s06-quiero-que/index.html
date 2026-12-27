@@ -2492,7 +2492,43 @@
   #s1 .etiqueta .num-seccion{ width:30px; height:30px; font-size:15px;
     margin-right:10px; }
 </style>
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-libro-repaso-paso4b"><script src="/assets/swm-theme.js?v=20261227-libro-repaso-paso4b"></script></head>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261224-type-group"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-libro-repaso-paso4b"><script src="/assets/swm-theme.js?v=20261227-libro-repaso-paso4b"></script><style id="swm-libro-paso4-s6">
+/* Paso 4 S6 solo: Libro Repaso alumno, colores #0F2744 #FAF8F3 #C99A2E */
+body.paso-ancho{--azul:#0F2744;--crema:#FAF8F3;--oro:#C99A2E;background:#FAF8F3}
+body.paso-ancho .envoltura{max-width:1200px;margin:0 auto;padding:0 24px 88px;box-sizing:border-box}
+body.paso-ancho #panelTablero,body.paso-ancho .timer-clase,body.paso-ancho #timerClase,
+body.paso-ancho #progresoSesion,body.paso-ancho .barra-presentar,
+body.paso-ancho #botonPresentar,body.paso-ancho #botonTablero,
+body.paso-ancho .fechas-sesion,body.paso-ancho .modo-arabe{display:none!important}
+body.paso-ancho .menu-pasos{display:none!important}
+body.paso-ancho.indice-abierto .menu-pasos{display:block!important}
+body.paso-ancho header{display:flex;flex-wrap:wrap;align-items:center}
+body.paso-ancho header .cabecera{flex:1 1 100%;padding-block:10px}
+body.paso-ancho #swm-theme-btn{margin-inline-start:auto}
+body.paso-ancho header .swm-lang{margin-inline-start:8px}
+body.paso-ancho #botonIndice{min-height:44px;border-radius:999px;border:1px solid #c9d6e8;background:#fff;color:#0F2744;font-weight:750;padding:0 18px;cursor:pointer}
+body.paso-ancho #s1{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:24px;align-items:start;padding-bottom:88px}
+body.paso-ancho #s1>*{min-width:0;margin-bottom:0}
+body.paso-ancho #s1>.etiqueta,body.paso-ancho #s1>h1,body.paso-ancho #s1>.meta,
+body.paso-ancho #s1>.instrucciones,body.paso-ancho #s1>#bloqueRetoApertura,
+body.paso-ancho #s1>.carta-cierre,body.paso-ancho #s1>#pvS1{grid-column:1/-1}
+body.paso-ancho #s1>.meta{max-width:none;width:100%;box-sizing:border-box}
+body.paso-ancho #s1>#bloqueVocabulario{grid-column:1;grid-row:6}
+body.paso-ancho #s1>#bloquePrimeraEscucha{grid-column:1;grid-row:7}
+body.paso-ancho #s1>#bloquePizarra{grid-column:1;grid-row:8}
+body.paso-ancho #s1>#bloqueSegundaEscucha{grid-column:1;grid-row:9}
+body.paso-ancho #s1>#bloquePreguntas{grid-column:2;grid-row:6/span 2}
+body.paso-ancho #s1>section.carta:last-of-type{grid-column:2;grid-row:8/span 2}
+body.paso-ancho #bloqueVocabulario .colocaciones.cinco{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+body.paso-ancho #bloqueVocabulario .colocaciones.cinco .colocacion{grid-column:auto;min-width:0}
+body.paso-ancho #bloquePrimeraEscucha .escena{aspect-ratio:16/9;max-width:100%;overflow:hidden}
+body.paso-ancho #bloquePrimeraEscucha .controles{display:flex;flex-wrap:wrap;gap:10px;max-width:100%}
+@media(max-width:900px){body.paso-ancho #s1{grid-template-columns:minmax(0,1fr)}
+ body.paso-ancho #s1>*{grid-column:1!important;grid-row:auto!important}
+ body.paso-ancho #bloqueVocabulario .colocaciones.cinco{grid-template-columns:minmax(0,1fr)}}
+html[data-swm-theme="dark"] body.paso-ancho{background:#000}
+</style>
+</head>
 <body class="paso-ancho">
 
 <div class="envoltura">
@@ -6395,6 +6431,18 @@
     });
   });
 })();
+</script>
+<script id="swm-libro-paso4-s6-js">
+(function(){function go(){var d=document.querySelector('.cabecera .derecha');
+ if(d&&!document.getElementById('botonIndice')){var b=document.createElement('button');
+  b.id='botonIndice';b.type='button';b.textContent='Ver Índice';
+  b.setAttribute('aria-expanded','false');
+  b.onclick=function(){var o=document.body.classList.toggle('indice-abierto');
+   b.setAttribute('aria-expanded',o?'true':'false')};
+  d.insertBefore(b,d.firstChild);}
+ var l=document.querySelector('.swm-lang-name');
+ if(l&&l.textContent.trim()==='Español')l.textContent='Español / العربية';}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){go();setTimeout(go,600)});else{go();setTimeout(go,600)}})();
 </script>
 </body>
 </html>
