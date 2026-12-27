@@ -402,367 +402,155 @@ html[data-swm-theme="dark"] body label{color:#fff}
 html[data-swm-theme="dark"] body .sub,html[data-swm-theme="dark"] body .muted,html[data-swm-theme="dark"] body .small{color:#c9d4e2}
 html[data-swm-theme="dark"] body .side,html[data-swm-theme="dark"] body .sidebar{background:#000!important;border-inline-end:1px solid #2b2b2b}
 
-/* ===== swm-uipro-sesiones-20261227: UI/UX Pro Max en sesiones B1.1 =====
-   Referencia: nextlevelbuilder/ui-ux-pro-max-skill (MIT), aplicada dentro
-   de la identidad de Mohamed (blanco, marine, Newsreader/Archivo).
-   Alcance: S1-S5/S7/S8 llevan .stepbar; S6 modelo lleva body.paso-ancho.
-   No toca textos fijados, SWM_KEY ni off(); solo presentación. */
-body:has(>.stepbar),body:has(>main .paso),body.paso-ancho{overflow-x:clip}
-body:has(>.stepbar) :where(img,video,iframe,svg),body.paso-ancho :where(img,video,iframe,svg){max-width:100%}
-body:has(>.stepbar) :where(img,video),body.paso-ancho :where(img,video){height:auto}
-body:has(>.stepbar) :where(p,li,td,th,summary,button,a),body.paso-ancho :where(p,li,td,th,summary,button,a){overflow-wrap:anywhere}
-body:has(>.stepbar) :where(button,summary,.tbtn,.btn,.step-link,.opcion,.pv-convertir,.boton-repetir),
-body.paso-ancho :where(button,summary,.boton-texto,.boton-esperada,.boton-pizarra,.boton-reproducir,.opcion,.paso){
- min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-body:has(>.stepbar) :where(button,summary,a,input,select,textarea):focus-visible,
-body.paso-ancho :where(button,summary,a,input,select,textarea):focus-visible{
- outline:3px solid rgba(11,61,110,.45);outline-offset:2px}
-body:has(>.stepbar) :where(.wrap),body.paso-ancho :where(.envoltura){
- width:min(1180px,calc(100% - 32px));margin-inline:auto;min-width:0}
-body:has(>.stepbar) .topbar .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px}
-body:has(>.stepbar) .top-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
-body:has(>.stepbar) .hero{padding-top:clamp(28px,5vw,52px)}
-body:has(>.stepbar) .hero h1,body.paso-ancho h1{font-size:clamp(32px,4.6vw,52px);line-height:1.1}
-body:has(>.stepbar) .paso{scroll-margin-top:96px;margin-block:clamp(28px,5vw,52px)}
-body:has(>.stepbar) .paso-head,body.paso-ancho .cabecera{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;min-width:0}
-body:has(>.stepbar) :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video,.orden,.reto),
-body.paso-ancho :where(.carta,.carta-video,.instrucciones,.momento){
- min-width:0;max-width:100%;border-radius:18px}
-body:has(>.stepbar) :where(.bloque,.carta,.preg-card,.vocab-card,.carta-video),
-body.paso-ancho :where(.carta,.carta-video){padding:clamp(18px,3vw,30px)}
-body:has(>.stepbar) :where(.grid2,.grid3,.pv-grid,.uso-grid,.banco,.vocab-grid,.pausas,.orden ol),
-body.paso-ancho :where(.rejilla,.papeles,.libro-uso,.libro-vocab,.tarjetas-rapidas,.flujo-clase,.vocab-previo){
- gap:clamp(12px,2vw,20px);min-width:0}
-body:has(>.stepbar) :where(.banco,.vocab-grid,.pausas){grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-body:has(>.stepbar) .stepbar{position:sticky;top:0;z-index:35}
-body:has(>.stepbar) .step-link{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 12px;border-radius:12px;line-height:1.25}
-body:has(>.stepbar) table,body.paso-ancho table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-body:has(>.stepbar) pre,body.paso-ancho pre{max-width:100%;overflow-x:auto;white-space:pre-wrap}
-@media(max-width:900px){
- body:has(>.stepbar) :where(.grid2,.grid3,.pv-grid,.uso-grid,.resumen-video,.carta-video,.preg-card),
- body.paso-ancho :where(.rejilla,.papeles,.libro-uso,.libro-vocab,.tarjetas-rapidas,.carta-video,.resumen-video,.flujo-clase,.vocab-previo){
-  grid-template-columns:1fr!important}
- body:has(>.stepbar) .brief-video,body.paso-ancho .brief-video{grid-template-columns:1fr!important;gap:6px}
- body:has(>.stepbar) .stepbar .wrap{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
- body:has(>.stepbar) .step-link{flex:0 0 auto;min-width:132px;scroll-snap-align:start}
-}
-@media(max-width:560px){
- body:has(>.stepbar) :where(.wrap),body.paso-ancho :where(.envoltura){width:calc(100% - 24px)}
- body:has(>.stepbar) body,body:has(>.stepbar) p,body:has(>.stepbar) li,
- body.paso-ancho p,body.paso-ancho li{font-size:max(16px,1em);line-height:1.6}
- body:has(>.stepbar) :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video,.orden,.reto),
- body.paso-ancho :where(.carta,.carta-video,.instrucciones,.momento){padding:18px 16px;border-radius:16px}
- body:has(>.stepbar) .top-actions{width:100%;margin-inline-start:0}
- body:has(>.stepbar) .top-actions :where(button,.tbtn){flex:1 1 auto;min-height:48px}
- body:has(>.stepbar) :where(button,summary,.opcion),body.paso-ancho :where(button,summary,.opcion){min-height:48px}
-}
-@media(prefers-reduced-motion:reduce){
- body:has(>.stepbar) *,body.paso-ancho *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-}
-html[data-swm-theme="dark"] body:has(>.stepbar),html[data-swm-theme="dark"] body.paso-ancho{background:#000;color:#fff}
-html[data-swm-theme="dark"] body:has(>.stepbar) :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video,.orden,.reto,.stepbar .wrap),
-html[data-swm-theme="dark"] body.paso-ancho :where(.carta,.carta-video,.instrucciones,.momento){
- background:#111!important;color:#fff!important;border-color:#2b2b2b!important;box-shadow:none!important}
-html[data-swm-theme="dark"] body:has(>.stepbar) :where(p,li,summary,h1,h2,h3),
-html[data-swm-theme="dark"] body.paso-ancho :where(p,li,summary,h1,h2,h3){color:#fff}
-html[data-swm-theme="dark"] body:has(>.stepbar) a,html[data-swm-theme="dark"] body.paso-ancho a{color:#bcd7f5}
-
-/* ===== swm-organizacion-referencia-20261227 =====
-   Organización de referencia de Mohamed (captura Sesión 6, 2026-12-27).
-   Sustituye las capas calma/logo/escala-errores: una sola capa limpia,
-   mismos colores blanco/marino, para B1.1 hoy y A1/A2/B1 mañana.
-   Orden fijo: cabecera logo+marca+sesión · acciones · fecha/actualizado ·
-   noche/idioma a la derecha · pasos 01-07 cápsulas con tiempos, activo
-   marino · PASO · título · Meta de hoy · barra marino Qué hacemos aquí ·
-   tarjetas numeradas limpias · Repaso PDF + WhatsApp centrados sin tapar. */
-body:has(>.stepbar),body.paso-ancho{background:#f4f7fb;color:#26364a}
-body:has(>.stepbar) :where(.card,.bloque,.carta,.preg-card,.vocab-card,.carta-video),
-body.paso-ancho :where(.carta,.carta-video,.momento){background:#fff;border:1px solid #dbe5f1;box-shadow:0 12px 32px -26px rgba(14,58,110,.45)}
-body:has(>.stepbar) :where(p,li),body.paso-ancho :where(p,li){line-height:1.72}
-body:has(>.stepbar) :where(h1,h2,h3),body.paso-ancho :where(h1,h2,h3){color:#0e3a6e}
-mark,.hl-que,.lectura mark,.libro-frases mark{background:#e8f0fa!important;color:#0e3a6e!important;border-bottom:2px solid #c9a227;border-radius:4px;padding:0 4px;font-weight:750}
-#s4 .lectura,#s4 .texto-libro,#s4 .libro-texto,section[id*="04"] .lectura{background:#fff;border:1px solid #dbe5f1;border-radius:20px;padding:clamp(22px,4vw,42px);max-width:820px;margin-inline:auto;font-size:1.08rem;line-height:1.9;box-shadow:0 18px 44px -34px rgba(14,58,110,.45)}
-#s4 .lectura p{margin:0 0 1.1em}
-#s4 :where(.banco,.vocab-grid,.libro-vocab){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-/* Cabecera */
-body:has(>.stepbar) .topbar,body.paso-ancho header{background:#fff;border-bottom:1px solid #dbe5f1}
-body:has(>.stepbar) .topbar .wrap,body.paso-ancho .cabecera{width:min(1180px,calc(100% - 32px));margin-inline:auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding-block:14px}
-body:has(>.stepbar) .brand,body.paso-ancho .logo{display:flex;align-items:center;gap:12px;min-width:0;color:#0e3a6e;font-weight:800}
-body:has(>.stepbar) .brand span,body.paso-ancho .logo .sesion{display:block;color:#5b6b7f;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-body.paso-ancho .logo .nombre{color:#0e3a6e;font-size:1.25rem;font-weight:800}
-body:has(>.stepbar) .brand img,body.paso-ancho .logo img,header .brand img,.swm-brand img{width:52px!important;height:52px!important;flex:0 0 52px;object-fit:contain!important;object-position:center;padding:0!important;background:#fff;border:1px solid #d8e2ee;border-radius:14px;box-sizing:border-box}
-body:has(>.stepbar) .top-actions,body.paso-ancho .derecha{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
-body:has(>.stepbar) .top-actions :where(button,a),body.paso-ancho .derecha :where(button,a){min-height:44px;border-radius:999px;border:1px solid #c9d6e8;background:#fff;color:#0e3a6e;font-weight:750;padding:0 18px}
-body:has(>.stepbar) .top-actions :where(button:first-of-type),body.paso-ancho .derecha :where(button:first-of-type){background:#0e3a6e;color:#fff;border-color:#0e3a6e}
-body.paso-ancho .fechas-sesion{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:6px;color:#5b6b7f;font-size:.85rem}
-body.paso-ancho .fechas-sesion time{color:#0e3a6e;font-weight:800}
-/* Pasos 01-07 cápsulas */
-body:has(>.stepbar) .stepbar{background:#eef3fa;border-block:1px solid #dbe5f1}
-body:has(>.stepbar) .stepbar .wrap{display:flex;gap:10px;overflow-x:auto;padding-block:12px;scrollbar-width:thin}
-body:has(>.stepbar) .step-link{flex:1 0 132px;background:#fff;border:1px solid #dbe5f1;border-radius:14px;color:#26364a;text-decoration:none;padding:10px 12px;line-height:1.3}
-body:has(>.stepbar) .step-link small{display:block;color:#8a6a1f;font-weight:700}
-body:has(>.stepbar) .step-link.act,body:has(>.stepbar) .step-link.activo,body:has(>.stepbar) .step-link[aria-current]{background:#0e3a6e;color:#fff;border-color:#0e3a6e;box-shadow:inset 0 -3px 0 #c9a227}
-body:has(>.stepbar) .step-link.act small,body:has(>.stepbar) .step-link.activo small{color:#e9d9ae}
-body.paso-ancho .menu-pasos{width:min(1180px,calc(100% - 32px));margin:16px auto;background:#fff;border:1px solid #dbe5f1;border-radius:18px;padding:14px}
-body.paso-ancho .menu-pasos .pasos{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-body.paso-ancho .menu-pasos .paso{flex:1 0 132px;background:#fff;border:1px solid #dbe5f1;border-radius:14px;color:#26364a;text-decoration:none;padding:10px 12px;line-height:1.3}
-body.paso-ancho .menu-pasos .paso .num{font-weight:800;color:#8a6a1f;margin-inline-end:6px}
-body.paso-ancho .menu-pasos .paso .min{display:block;color:#5b6b7f;font-size:.85rem}
-body.paso-ancho .menu-pasos .paso.activo{background:#0e3a6e;color:#fff;border-color:#0e3a6e;box-shadow:inset 0 -3px 0 #c9a227}
-body.paso-ancho .menu-pasos .paso.activo .num,body.paso-ancho .menu-pasos .paso.activo .min{color:#e9d9ae}
-body.paso-ancho .timer-clase{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;color:#26364a}
-body.paso-ancho .timer-lectura,body.paso-ancho .timer-paso,body.paso-ancho .timer-total,body.paso-ancho .reloj-grande{color:#0e3a6e;font-weight:750}
-/* PASO, título, Meta de hoy */
-body:has(>.stepbar) .kicker,body.paso-ancho .etiqueta{color:#8a6a1f;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
-body:has(>.stepbar) .hero .meta,body.paso-ancho .meta{background:#fdf6e0;border-inline-start:4px solid #c9a227;border-radius:12px;padding:14px 18px;color:#26364a;line-height:1.65}
-body:has(>.stepbar) .paso-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
-body:has(>.stepbar) .paso-num{background:#0e3a6e;color:#fff;border-radius:999px;padding:4px 12px;font-weight:800}
-body:has(>.stepbar) .paso-min{color:#5b6b7f;font-weight:700}
-/* Barra marino + tarjetas numeradas */
-body:has(>.stepbar) .orden,body.paso-ancho .instrucciones{background:transparent;border:0;padding:0;margin-block:22px}
-body:has(>.stepbar) .orden>p,body.paso-ancho .instrucciones-titulo{background:#0e3a6e;color:#fff;border-radius:14px;padding:16px 20px;font-weight:800;font-size:1.1rem;margin:0 0 14px}
-body.paso-ancho .instrucciones-titulo span{display:block;font-weight:500;font-size:.95rem;color:#cfe0f2;margin-top:2px}
-body:has(>.stepbar) .orden ol,body.paso-ancho .flujo-clase{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;list-style:none;margin:0;padding:0;counter-reset:orden}
-body:has(>.stepbar) .orden li,body.paso-ancho .flujo-clase li{background:#fff;border:1px solid #dbe5f1;border-radius:16px;padding:16px;min-width:0}
-body:has(>.stepbar) .orden li a,body.paso-ancho .flujo-clase li>button{display:block;width:100%;text-align:start;background:transparent;border:0;color:#26364a;text-decoration:none;line-height:1.55;padding:0;cursor:pointer}
-body:has(>.stepbar) .orden li::before{counter-increment:orden;content:counter(orden);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0e3a6e;color:#fff;font-weight:800;margin-bottom:10px}
-body.paso-ancho .flujo-clase .momento,body.paso-ancho .flujo-clase .detalle{display:block;color:#26364a;background:transparent}
-body.paso-ancho .flujo-clase .momento{font-weight:800;color:#0e3a6e;margin-block:8px 4px}
-/* Repaso centrado, nunca tapa contenido */
-.swm-repaso-bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:32px auto;max-width:760px;width:calc(100% - 32px);padding:0;background:transparent;border:0;box-shadow:none}
-.swm-repaso-bar button,.swm-repaso-bar a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border-radius:999px;border:1px solid #0e3a6e;background:#0e3a6e;color:#fff!important;font-weight:750;text-decoration:none;cursor:pointer}
-.swm-repaso-bar a{background:#fff;color:#0e3a6e!important}
-@media(max-width:560px){
- body:has(>.stepbar) .topbar .wrap,body.paso-ancho .cabecera{width:calc(100% - 24px)}
- body:has(>.stepbar) .top-actions,body.paso-ancho .derecha{width:100%;margin-inline-start:0}
- body:has(>.stepbar) .top-actions :where(button,a),body.paso-ancho .derecha :where(button,a){flex:1 1 auto}
- body:has(>.stepbar) .orden ol,body.paso-ancho .flujo-clase{grid-template-columns:1fr}
- .swm-repaso-bar button,.swm-repaso-bar a{flex:1 1 100%}
-}
-/* Noche negra legible, sin blanco sobre blanco */
-html[data-swm-theme="dark"] body:has(>.stepbar),html[data-swm-theme="dark"] body.paso-ancho{background:#000;color:#fff}
-html[data-swm-theme="dark"] body:has(>.stepbar) .topbar,html[data-swm-theme="dark"] body.paso-ancho header,
-html[data-swm-theme="dark"] body:has(>.stepbar) .stepbar{background:#000;border-color:#2b2b2b}
-html[data-swm-theme="dark"] body:has(>.stepbar) :where(.brand,h1,h2,h3),html[data-swm-theme="dark"] body.paso-ancho :where(.logo .nombre,h1,h2,h3){color:#fff}
-html[data-swm-theme="dark"] body:has(>.stepbar) .brand span,html[data-swm-theme="dark"] body.paso-ancho .logo .sesion,
-html[data-swm-theme="dark"] body.paso-ancho .fechas-sesion{color:#c9d4e2}
-html[data-swm-theme="dark"] body:has(>.stepbar) .step-link,html[data-swm-theme="dark"] body.paso-ancho .menu-pasos,
-html[data-swm-theme="dark"] body.paso-ancho .menu-pasos .paso,html[data-swm-theme="dark"] body:has(>.stepbar) .orden li,
-html[data-swm-theme="dark"] body.paso-ancho .flujo-clase li{background:#111;border-color:#2b2b2b;color:#fff}
-html[data-swm-theme="dark"] body:has(>.stepbar) .step-link.act,html[data-swm-theme="dark"] body.paso-ancho .menu-pasos .paso.activo{background:#0e3a6e;color:#fff}
-html[data-swm-theme="dark"] body:has(>.stepbar) .orden li a,html[data-swm-theme="dark"] body.paso-ancho .flujo-clase li>button,
-html[data-swm-theme="dark"] body.paso-ancho .flujo-clase .momento,html[data-swm-theme="dark"] body.paso-ancho .flujo-clase .detalle{color:#fff;background:transparent}
-html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta,html[data-swm-theme="dark"] body.paso-ancho .meta{background:#1a1608;color:#fff}
-html[data-swm-theme="dark"] body.paso-ancho .timer-clase,html[data-swm-theme="dark"] body.paso-ancho .timer-lectura,
-html[data-swm-theme="dark"] body.paso-ancho .timer-paso,html[data-swm-theme="dark"] body.paso-ancho .timer-total,
-html[data-swm-theme="dark"] body.paso-ancho .reloj-grande{color:#fff}
-html[data-swm-theme="dark"] mark{background:#17365d!important;color:#fff!important}
-html[data-swm-theme="dark"] .swm-repaso-bar{background:transparent;border:0}
-html[data-swm-theme="dark"] .swm-repaso-bar a{background:#fff;color:#0e3a6e!important}
-
-/* ===== swm-libro-repaso-paso4-20261227 =====
-   Paso 4 de Mohamed: vista Libro · Repaso de Sesión 6 y estándar
-   permanente A1/A2/B1+. Contenedor 1200px, dos columnas 65/35 que
-   colapsan a una en móvil, gap 24px, sin panel de profesor ni
-   cronómetro en modo libro, padding-bottom 80px para Repaso PDF +
-   WhatsApp. Colores de marca: #0F2744 · #FAF8F3 · #C99A2E. */
-body.paso-ancho{--azul:#0F2744;--crema:#FAF8F3;--oro:#C99A2E;background:#FAF8F3}
-body.paso-ancho .envoltura{max-width:1200px;margin:0 auto;padding:0 24px 80px;box-sizing:border-box}
-body.paso-ancho #panelTablero,body.paso-ancho .timer-clase,
-body.paso-ancho #progresoSesion,body.paso-ancho .barra-presentar{display:none!important}
-body.paso-ancho #s1{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);
- gap:24px;align-items:start;padding-bottom:80px}
-body.paso-ancho #s1>*{min-width:0;margin-bottom:0}
-body.paso-ancho #s1>.etiqueta,body.paso-ancho #s1>h1,body.paso-ancho #s1>.meta,
-body.paso-ancho #s1>.instrucciones,body.paso-ancho #s1>#bloqueRetoApertura,
-body.paso-ancho #s1>.carta-cierre,body.paso-ancho #s1>#pvS1{grid-column:1/-1}
-body.paso-ancho #s1>#bloqueVocabulario{grid-column:1;grid-row:6}
-body.paso-ancho #s1>#bloquePrimeraEscucha{grid-column:1;grid-row:7}
-body.paso-ancho #s1>#bloquePizarra{grid-column:1;grid-row:8}
-body.paso-ancho #s1>#bloqueSegundaEscucha{grid-column:1;grid-row:9}
-body.paso-ancho #s1>#bloquePreguntas{grid-column:2;grid-row:6/span 2}
-body.paso-ancho #s1>section.carta:last-of-type{grid-column:2;grid-row:8/span 2}
-body.paso-ancho #s1 .carta{margin-bottom:0}
-body.paso-ancho #bloqueVocabulario .colocaciones.cinco{display:grid;
- grid-template-columns:repeat(3,1fr);gap:16px}
-body.paso-ancho #bloqueVocabulario .colocaciones.cinco .colocacion{grid-column:auto;min-width:0}
-body.paso-ancho #bloquePrimeraEscucha .escena{aspect-ratio:16/9;max-width:100%;overflow:hidden}
-body.paso-ancho #bloquePrimeraEscucha .controles{display:flex;flex-wrap:wrap;gap:10px;max-width:100%}
-body.paso-ancho #bloquePreguntas .foto-pregunta{float:none;width:100%;max-width:220px;margin:0 0 12px}
-body.paso-ancho #bloquePreguntas .foto-pregunta img{width:100%;height:auto;object-fit:cover}
-body.paso-ancho .swm-repaso-bar{margin-bottom:0}
-@media(max-width:900px){
- body.paso-ancho #s1{grid-template-columns:minmax(0,1fr)}
- body.paso-ancho #s1>*{grid-column:1!important;grid-row:auto!important}
- body.paso-ancho #bloqueVocabulario .colocaciones.cinco{grid-template-columns:minmax(0,1fr)}
-}
-html[data-swm-theme="dark"] body.paso-ancho{background:#000}
-
-/* Paso 4 corrección captura Mohamed: noche/idioma a la derecha,
-   Meta a todo el ancho, temporizador fuera en Libro · Repaso. */
-body.paso-ancho header{display:flex;flex-wrap:wrap;align-items:center}
-body.paso-ancho header .cabecera{flex:1 1 100%}
-body.paso-ancho #swm-theme-btn{margin-inline-start:auto}
-body.paso-ancho header .swm-lang{margin-inline-start:8px}
-body.paso-ancho #s1>.meta{max-width:none;width:100%;box-sizing:border-box}
-body.paso-ancho .menu-pasos .timer-clase,body.paso-ancho #timerClase{display:none!important}
-@media(max-width:560px){body.paso-ancho #swm-theme-btn{margin-inline-start:auto}}
-
-/* ===== swm-libro-digital-todas-20261227 =====
-   Libro Digital en todas las sesiones (Mohamed): alumno por defecto sin
-   panel de clase, temporizador, barras de minutos ni Iniciar la clase;
-   cabecera compacta Ver Índice · Modo noche · idioma · Libro Repaso;
-   Meta de hoy arriba; dos columnas 65/35 en escritorio, una en móvil;
-   colores #0F2744 · #FAF8F3 · #C99A2E. */
-body:has(>.stepbar),body.paso-ancho{--azul:#0F2744;--crema:#FAF8F3;--oro:#C99A2E;
- background:#FAF8F3;overflow-x:hidden;padding-bottom:88px}
-body:has(>.stepbar) .wrap{max-width:1200px;margin-inline:auto;padding-inline:24px;box-sizing:border-box}
-body:has(>.stepbar) .reloj,body:has(>.stepbar) #btnReloj,
-body:has(>.stepbar) .libro-timer,body:has(>.stepbar) .timer-fase,
-body:has(>.stepbar) .timer-bloque-etiqueta{display:none!important}
-body:has(>.stepbar) .stepbar{display:none!important}
-body.indice-abierto:has(>.stepbar) .stepbar{display:block!important}
-body:has(>.stepbar) .topbar .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding-block:10px}
-body:has(>.stepbar) .top-actions{margin-inline-start:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-body:has(>.stepbar) .top-actions :where(button,a),body:has(>.stepbar) #swm-theme-btn,
-body:has(>.stepbar) .swm-lang-btn{min-height:44px;border-radius:999px}
-body:has(>.stepbar) .hero .meta{max-width:none;width:100%;box-sizing:border-box;
- background:#fdf6e0;border-inline-start:4px solid #C99A2E;border-radius:12px;padding:14px 18px}
-body:has(>.stepbar) .hero .meta::before{content:"Meta de hoy: ";font-weight:800;color:#0F2744}
-body:has(>.stepbar) .paso{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);
- gap:24px;align-items:start;max-width:1200px;margin-inline:auto;padding-inline:24px;box-sizing:border-box}
-body:has(>.stepbar) .paso>*{min-width:0}
-body:has(>.stepbar) .paso>.paso-head,body:has(>.stepbar) .paso>.orden,
-body:has(>.stepbar) .paso>.paso0{grid-column:1/-1}
-body:has(>.stepbar) .paso>.bloque{grid-column:1}
-body:has(>.stepbar) .paso>.bloque.libro-lateral{grid-column:2}
-body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3){display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-body:has(>.stepbar) :where(.video-marco,.video-fachada,.escena){aspect-ratio:16/9;max-width:100%;overflow:hidden}
-body:has(>.stepbar) :where(.controles-video,.controles){display:flex;flex-wrap:wrap;gap:10px;max-width:100%}
-body:has(>.stepbar) .swm-repaso-bar,body.paso-ancho .swm-repaso-bar{margin-bottom:0}
-@media(max-width:900px){
- body:has(>.stepbar),body.paso-ancho{width:100%;max-width:100%;overflow-x:hidden}
- body:has(>.stepbar) .wrap,body:has(>.stepbar) .paso{width:100%;max-width:100%;padding-inline:16px}
- body:has(>.stepbar) .paso{grid-template-columns:minmax(0,1fr)}
- body:has(>.stepbar) .paso>*{grid-column:1!important}
- body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3){grid-template-columns:minmax(0,1fr)}
- body:has(>.stepbar) :where(img,video,iframe){width:100%;max-width:100%;aspect-ratio:16/9;object-fit:cover}
- body:has(>.stepbar) :where(button,a.btn,.tbtn){min-height:48px}
- body:has(>.stepbar) .top-actions{width:100%;margin-inline-start:0}
-}
-html[data-swm-theme="dark"] body:has(>.stepbar),html[data-swm-theme="dark"] body.paso-ancho{background:#000}
-html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta{background:#1a1608;color:#fff}
-html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta::before{color:#fff}
-
-/* ===== swm-espacios-20261227 =====
-   Mohamed: espacios muy malos. Una sola escala de espacios para
-   S6 y B1.1: contenedor 1200px, gap 24px, sin doble padding,
-   sin huecos enormes ni elementos pegados. Colores #0F2744 ·
-   #FAF8F3 · #C99A2E. Repaso al final, nunca tapando contenido. */
-body.paso-ancho,body:has(>.stepbar){direction:ltr!important;overflow-x:hidden;margin:0;padding-bottom:88px;background:#FAF8F3}
-body.paso-ancho *,body:has(>.stepbar) *{box-sizing:border-box}
-/* S6: un solo contenedor, sin padding duplicado en main */
-body.paso-ancho .envoltura{width:min(1200px,100%)!important;max-width:1200px!important;margin:0 auto!important;padding:16px 24px 0!important}
-body.paso-ancho header{margin:0!important;padding:0!important}
-body.paso-ancho .cabecera{width:100%!important;margin:0!important;padding:14px 18px!important;gap:10px 16px!important}
-body.paso-ancho .menu-pasos{width:100%!important;margin:16px 0 0!important;padding:12px!important}
-body.paso-ancho main{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
-body.paso-ancho main>section{width:100%!important;max-width:100%!important;margin:0!important;padding:24px 0 0!important}
-body.paso-ancho #s1{display:grid!important;grid-template-columns:minmax(0,65fr) minmax(0,35fr)!important;gap:24px!important;align-items:start!important;direction:ltr!important}
-body.paso-ancho #s1>*{min-width:0!important;width:auto!important;max-width:100%!important;margin:0!important}
-body.paso-ancho #s1>.etiqueta,body.paso-ancho #s1>h1,body.paso-ancho #s1>.meta,body.paso-ancho #s1>.instrucciones,body.paso-ancho #s1>#bloqueRetoApertura,body.paso-ancho #s1>.carta-cierre,body.paso-ancho #s1>#pvS1{grid-column:1/-1!important}
-body.paso-ancho #s1>#bloqueVocabulario,body.paso-ancho #s1>#bloquePrimeraEscucha,body.paso-ancho #s1>#bloquePizarra,body.paso-ancho #s1>#bloqueSegundaEscucha{grid-column:1!important}
-body.paso-ancho #s1>#bloquePreguntas,body.paso-ancho #s1>section.carta:last-of-type{grid-column:2!important}
-body.paso-ancho :where(#s2,#s3,#s4,#s5,#s6,#s7)>*{margin:0 0 24px!important}
-body.paso-ancho :where(#s2,#s3,#s4,#s5,#s6,#s7)>*:last-child{margin-bottom:0!important}
-/* Escala única: etiqueta -> título -> meta -> barra -> tarjetas */
-body.paso-ancho .etiqueta,body:has(>.stepbar) .kicker{margin:0!important;line-height:1.4}
-body.paso-ancho h1,body:has(>.stepbar) .hero h1{margin:8px 0 16px!important;line-height:1.08}
-body.paso-ancho .meta,body:has(>.stepbar) .hero .meta{margin:0!important;padding:16px 20px!important;width:100%!important;max-width:100%!important}
-body.paso-ancho .instrucciones,body:has(>.stepbar) .orden{margin:0!important;padding:0!important}
-body.paso-ancho .instrucciones-titulo,body:has(>.stepbar) .orden>p{margin:0 0 16px!important;padding:16px 20px!important}
-body.paso-ancho .flujo-clase,body:has(>.stepbar) .orden ol{gap:16px!important;margin:0!important;padding:0!important}
-body.paso-ancho .flujo-clase li,body:has(>.stepbar) .orden li{margin:0!important;padding:18px!important}
-body.paso-ancho .flujo-clase .momento,body:has(>.stepbar) .orden .momento{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important;margin:8px 0 4px!important}
-body.paso-ancho .flujo-clase button{text-align:left!important}
-body.paso-ancho .carta,body:has(>.stepbar) :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video){margin:0!important;padding:24px!important}
-body.paso-ancho .carta :where(h2,h3),body:has(>.stepbar) :where(.bloque,.carta) :where(h2,h3){margin:0 0 12px!important;line-height:1.25}
-body.paso-ancho .carta p,body:has(>.stepbar) :where(.bloque,.carta) p{margin:0 0 12px!important;line-height:1.65}
-body.paso-ancho .carta p:last-child,body:has(>.stepbar) :where(.bloque,.carta) p:last-child{margin-bottom:0!important}
-body.paso-ancho #botonPresentar,body.paso-ancho #botonTablero{display:none!important}
-body.paso-ancho.swm-es-profesor #botonPresentar,body.paso-ancho.swm-es-profesor #botonTablero{display:inline-flex!important;align-items:center;justify-content:center}
-/* B1.1 con stepbar: mismo ritmo */
-body:has(>.stepbar) .topbar .wrap{width:min(1200px,100%)!important;margin-inline:auto!important;padding:12px 24px!important;gap:8px 14px!important}
-body:has(>.stepbar) .stepbar .wrap{width:min(1200px,100%)!important;margin-inline:auto!important;padding:12px 24px!important;gap:10px!important}
-body:has(>.stepbar) .hero{width:min(1200px,100%)!important;margin-inline:auto!important;padding:24px 24px 0!important}
-body:has(>.stepbar) .paso{width:min(1200px,100%)!important;max-width:1200px!important;margin:0 auto!important;padding:24px!important;gap:24px!important;direction:ltr!important}
-body:has(>.stepbar) .paso>*{min-width:0!important;margin:0!important}
-body:has(>.stepbar) .paso-head{margin:0!important;gap:8px 14px!important}
-body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3,.grid2,.orden ol){gap:16px!important}
-/* Repaso: estático al final, con aire, sin tapar nada */
-.swm-repaso-bar{position:static!important;margin:24px auto 0!important;width:min(760px,calc(100% - 32px))!important}
-@media(max-width:900px){
- body.paso-ancho .envoltura{padding:12px 16px 0!important}
- body.paso-ancho main>section{padding-top:16px!important}
- body.paso-ancho #s1{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
- body.paso-ancho #s1>*{grid-column:1!important;grid-row:auto!important}
- body.paso-ancho .carta,body:has(>.stepbar) :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video){padding:18px 16px!important}
- body:has(>.stepbar) .topbar .wrap,body:has(>.stepbar) .stepbar .wrap{padding-inline:16px!important}
- body:has(>.stepbar) .hero{padding:16px 16px 0!important}
- body:has(>.stepbar) .paso{padding:16px!important;gap:16px!important;grid-template-columns:minmax(0,1fr)!important}
- body:has(>.stepbar) .paso>*{grid-column:1!important}
- .swm-repaso-bar{width:calc(100% - 32px)!important}
-}
-html[data-swm-theme="dark"] body.paso-ancho,html[data-swm-theme="dark"] body:has(>.stepbar){background:#000!important;color:#fff}
-html[data-swm-theme="dark"] body.paso-ancho .flujo-clase .momento{background:transparent!important;color:#fff!important}
-html[data-swm-theme="dark"] body.paso-ancho .meta,html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta{background:#1a1608!important;color:#fff!important}
-/* ===== swm-libro-layout-20261227 =====
-   Libro · Repaso balanced layout (Mohamed, permanent A1-B1+):
-   .container-libro 1200px, 65/35 desktop, one column <=1024px,
-   padding-bottom 96px, colours #0F2744 #C99A2E #FAF8F3. */
-body.paso-ancho,body:has(>.stepbar){--libro-navy:#0F2744;--libro-gold:#C99A2E;
- --libro-cream:#FAF8F3;--libro-card:#FFFFFF;--libro-border:#E2E8F0;
- background:var(--libro-cream);color:#1E293B;overflow-x:hidden;
- padding-bottom:96px;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-.container-libro{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-body.paso-ancho .envoltura.container-libro{width:min(1200px,100%)!important;max-width:1200px!important;margin:0 auto!important;padding:16px 24px 0!important}
-body:has(>.stepbar) :where(.topbar .wrap,.stepbar .wrap,.hero,.paso).container-libro{width:min(1200px,100%)!important;max-width:1200px!important;margin-inline:auto!important;padding-inline:24px!important;box-sizing:border-box}
-body.paso-ancho :where(.carta,.card),body:has(>.stepbar) :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video){
- background:var(--libro-card);border:1px solid var(--libro-border);border-radius:12px}
-body.paso-ancho :where(h1,h2),body:has(>.stepbar) :where(h1,h2){color:var(--libro-navy)}
-body.paso-ancho .etiqueta,body:has(>.stepbar) .kicker{color:var(--libro-gold);font-weight:700;letter-spacing:.04em}
-/* Student mode: no teacher panel, timer or presentation indicators */
-body.paso-ancho:not(.swm-es-profesor) :where(#panelTablero,.panel-profesor,.timer-clase,.timer-paso,.timer-total,#timerClase,#progresoSesion,.barra-presentar,#btnIniciarClase,.btn-iniciar-clase){display:none!important}
-body:has(>.stepbar):not(.swm-es-profesor) :where(.reloj,#btnReloj,.libro-timer,.timer-fase,.timer-bloque-etiqueta,.panel-profesor){display:none!important}
-body:has(>.stepbar):not(.indice-abierto) .stepbar{display:none!important}
-body.indice-abierto:has(>.stepbar) .stepbar{display:block!important}
-/* Compact header, actions right */
-body.paso-ancho header,body:has(>.stepbar) .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-body.paso-ancho #swm-theme-btn,body:has(>.stepbar) .top-actions{margin-inline-start:auto}
-body.paso-ancho :where(.tbtn,button),body:has(>.stepbar) .top-actions :where(button,a){min-height:44px}
-/* Desktop 65/35 */
-body.paso-ancho #s1{display:grid!important;grid-template-columns:minmax(0,65fr) minmax(0,35fr)!important;gap:24px!important;align-items:start!important}
-body:has(>.stepbar) .paso{display:grid!important;grid-template-columns:minmax(0,65fr) minmax(0,35fr)!important;gap:24px!important;align-items:start!important}
-body.paso-ancho .flujo-clase,body:has(>.stepbar) .orden ol{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:12px!important;list-style:none}
-body.paso-ancho #bloqueVocabulario .colocaciones.cinco,body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3){
- display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:16px!important}
-body.paso-ancho :where(.escena,.video-marco),body:has(>.stepbar) :where(.escena,.video-marco,.video-fachada){
- aspect-ratio:16/9;max-width:100%;overflow:hidden;border-radius:12px}
-body.paso-ancho :where(img,video,iframe),body:has(>.stepbar) :where(img,video,iframe){max-width:100%}
-body.paso-ancho .swm-repaso-bar,body:has(>.stepbar) .swm-repaso-bar{position:static!important;margin:24px auto 0!important}
+/* ===== swm-libro-final-20261227: UNA sola capa de sesiones =====
+   Referencia de Mohamed (captura Libro Digital Sesión 6): cabecera
+   compacta, PASO, 01 Escucha, Meta de hoy, barra marino Qué hacemos,
+   6 tarjetas, izquierda escucha+vocabulario, derecha habla 4/5/6,
+   Repaso PDF + WhatsApp abajo. Sustituye TODAS las capas de sesión
+   anteriores (uipro/organización/paso4/digital/espacios/layout). */
+body.swm-libro-final{--navy:#0F2744;--gold:#C99A2E;--cream:#FAF8F3;--ink:#1E293B;--mut:#64748B;--line:#E2E8F0;
+ background:var(--cream)!important;color:var(--ink);margin:0;padding-bottom:96px;overflow-x:hidden;
+ font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;direction:ltr}
+body.swm-libro-final *{box-sizing:border-box}
+body.swm-libro-final :where(img,video,iframe){max-width:100%}
+body.swm-libro-final :where(button,a,summary){cursor:pointer;touch-action:manipulation}
+body.swm-libro-final :where(button,a,summary):focus-visible{outline:3px solid rgba(201,154,46,.55);outline-offset:2px}
+/* Contenedor */
+body.swm-libro-final .envoltura,body.swm-libro-final .topbar .wrap,body.swm-libro-final .stepbar .wrap,
+body.swm-libro-final .hero,body.swm-libro-final main.wrap{width:min(1200px,100%)!important;max-width:1200px!important;margin-inline:auto!important;padding-inline:24px!important}
+body.swm-libro-final main{width:100%;margin:0;padding:0}
+body.swm-libro-final main>section,body.swm-libro-final .paso{margin:0 auto;padding-top:18px}
+/* Cabecera compacta */
+body.swm-libro-final header.topbar,body.swm-libro-final.paso-ancho header{background:#fff!important;border-bottom:1px solid var(--line);margin:0;padding:0}
+body.swm-libro-final .topbar .wrap,body.swm-libro-final .cabecera{display:flex!important;align-items:center;flex-wrap:wrap;gap:8px 14px;padding-block:10px!important;width:100%!important}
+body.swm-libro-final .brand,body.swm-libro-final .logo{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;font-size:1rem;line-height:1.25;min-width:0}
+body.swm-libro-final .brand span,body.swm-libro-final .logo .sesion{display:block;color:var(--mut);font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+body.swm-libro-final .logo .nombre{color:var(--navy);font-size:1rem;font-weight:800}
+body.swm-libro-final .brand img,body.swm-libro-final .logo img{width:38px!important;height:38px!important;flex:0 0 38px;object-fit:contain!important;padding:0!important;background:#fff;border:1px solid var(--line);border-radius:50%}
+body.swm-libro-final .fechas-sesion{display:none!important}
+body.swm-libro-final .top-actions,body.swm-libro-final .derecha{display:flex!important;align-items:center;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
+body.swm-libro-final .top-actions :where(button,a),body.swm-libro-final .derecha :where(button,a),
+body.swm-libro-final #swm-theme-btn,body.swm-libro-final .swm-lang-btn{min-height:38px!important;border-radius:8px!important;border:1px solid var(--line)!important;background:#fff!important;color:var(--navy)!important;font-weight:650;font-size:.86rem;padding:0 14px!important;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+body.swm-libro-final #botonLibroFinal{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important}
+body.swm-libro-final .swm-lang{position:relative}
+body.swm-libro-final .swm-lang-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 40px -18px rgba(15,39,68,.45);padding:6px;display:none;min-width:170px}
+body.swm-libro-final .swm-lang.open .swm-lang-menu{display:block}
+body.swm-libro-final .swm-lang-menu button{display:flex;width:100%;justify-content:space-between;border:0;background:transparent;padding:9px 10px;border-radius:7px;color:var(--ink);font:inherit}
+body.swm-libro-final .swm-lang-menu button:hover{background:var(--cream)}
+/* Alumno: sin panel profesor, reloj ni indicadores de presentación */
+body.swm-libro-final:not(.swm-es-profesor) :where(#botonPresentar,#botonTablero,#panelTablero,.timer-clase,#timerClase,#progresoSesion,.barra-presentar,.reloj,#btnReloj,.timer-fase){display:none!important}
+body.swm-libro-final .stepbar,body.swm-libro-final .menu-pasos{display:none!important}
+body.swm-libro-final.indice-abierto .stepbar,body.swm-libro-final.indice-abierto .menu-pasos{display:block!important}
+body.swm-libro-final .stepbar{background:#fff;border-bottom:1px solid var(--line)}
+body.swm-libro-final .stepbar .wrap,body.swm-libro-final .menu-pasos .pasos{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+body.swm-libro-final .step-link,body.swm-libro-final .menu-pasos .paso{flex:1 0 132px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;padding:9px 12px;line-height:1.3;font-weight:700}
+body.swm-libro-final .step-link small,body.swm-libro-final .menu-pasos .min{display:block;color:var(--mut);font-weight:600;font-size:.8rem}
+body.swm-libro-final .step-link.act,body.swm-libro-final .menu-pasos .paso.activo{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+/* Hero de sesión (S1-S5,S7,S8) compacto, como cabecera del libro */
+body.swm-libro-final .hero{padding-top:22px!important}
+body.swm-libro-final .hero h1{font-size:1.65rem!important;line-height:1.15;color:var(--navy);margin:4px 0 12px}
+body.swm-libro-final .kicker,body.swm-libro-final .etiqueta{color:#9A7418!important;font-weight:750;letter-spacing:.07em;text-transform:uppercase;font-size:.78rem;margin:0}
+body.swm-libro-final .hero .meta,body.swm-libro-final #s1>.meta{background:#FFF6DE!important;border:1px solid #F0DFAE;border-inline-start:4px solid var(--gold);border-radius:10px;padding:11px 16px!important;color:var(--ink);line-height:1.55;margin:0 0 16px!important;width:100%;max-width:none}
+body.swm-libro-final .hero .meta::before{content:"Meta de hoy: ";font-weight:800;color:var(--navy)}
+body.swm-libro-final .palabras-simples{background:#fff!important;border:1px solid var(--line)!important;border-radius:12px!important;margin:0 0 16px!important;padding:13px 16px!important}
+/* PASO + título de sección */
+body.swm-libro-final .paso-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+body.swm-libro-final .paso-head h2,body.swm-libro-final.paso-ancho #s1>h1{font-size:1.65rem!important;line-height:1.15;color:var(--navy);margin:0}
+body.swm-libro-final .paso-num{color:var(--navy);font-weight:850;font-size:1.65rem}
+body.swm-libro-final .paso-num::after{content:" ·"}
+body.swm-libro-final .paso-min{color:var(--mut);font-weight:650;font-size:.86rem}
+body.swm-libro-final.paso-ancho #s1>h1::before{content:"01 · "}
+body.swm-libro-final :where(h2,h3){color:var(--navy);line-height:1.25}
+/* Barra marino Qué hacemos + 6 tarjetas */
+body.swm-libro-final .orden,body.swm-libro-final .instrucciones{background:transparent!important;border:0!important;padding:0!important;margin:0!important}
+body.swm-libro-final .orden>p,body.swm-libro-final .instrucciones-titulo{background:var(--navy)!important;color:#fff!important;border-radius:10px;padding:13px 18px!important;font-weight:800;font-size:1rem;margin:0 0 14px!important;line-height:1.4}
+body.swm-libro-final .instrucciones-titulo span{display:block;font-weight:500;font-size:.88rem;color:#CBD8E8;margin-top:1px}
+body.swm-libro-final .orden ol,body.swm-libro-final .flujo-clase{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:12px!important;list-style:none;margin:0!important;padding:0!important;counter-reset:orden}
+body.swm-libro-final .orden li,body.swm-libro-final .flujo-clase li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;margin:0!important}
+body.swm-libro-final .orden li a,body.swm-libro-final .flujo-clase li>button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);text-decoration:none;line-height:1.5;padding:0;font:inherit}
+body.swm-libro-final .orden li::before{counter-increment:orden;content:counter(orden);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:8px;font-size:.9rem}
+body.swm-libro-final .flujo-clase .momento{display:block;font-weight:800;color:var(--navy);background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:6px 0 3px}
+body.swm-libro-final .flujo-clase .detalle{display:block;color:var(--mut);font-size:.9rem}
+body.swm-libro-final .empieza-aqui{background:#F3D98B;color:var(--navy);border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:850;letter-spacing:.04em}
+/* Dos columnas 65/35 */
+body.swm-libro-final .paso,body.swm-libro-final.paso-ancho #s1{display:grid!important;grid-template-columns:minmax(0,65fr) minmax(0,35fr)!important;gap:18px!important;align-items:start}
+body.swm-libro-final .paso>*,body.swm-libro-final.paso-ancho #s1>*{min-width:0;margin:0!important;max-width:100%}
+body.swm-libro-final .paso>.paso-head,body.swm-libro-final .paso>.orden,body.swm-libro-final .paso>.paso0,
+body.swm-libro-final.paso-ancho #s1>.etiqueta,body.swm-libro-final.paso-ancho #s1>h1,
+body.swm-libro-final.paso-ancho #s1>.meta,body.swm-libro-final.paso-ancho #s1>.instrucciones{grid-column:1/-1!important}
+body.swm-libro-final .paso>.bloque{grid-column:1}
+body.swm-libro-final .paso>.bloque.libro-lateral{grid-column:2}
+body.swm-libro-final.paso-ancho #s1>#bloquePrimeraEscucha{grid-column:1!important;grid-row:5}
+body.swm-libro-final.paso-ancho #s1>#bloqueVocabulario{grid-column:1!important;grid-row:6}
+body.swm-libro-final.paso-ancho #s1>#bloquePizarra{grid-column:1!important;grid-row:7}
+body.swm-libro-final.paso-ancho #s1>#bloqueSegundaEscucha{grid-column:1!important;grid-row:8}
+body.swm-libro-final.paso-ancho #s1>#bloquePreguntas{grid-column:2!important;grid-row:5/span 4}
+body.swm-libro-final.paso-ancho #s1>#bloqueRetoApertura,body.swm-libro-final.paso-ancho #s1>.carta-cierre,
+body.swm-libro-final.paso-ancho #s1>#pvS1{grid-column:1/-1!important}
+body.swm-libro-final :where(#s2,#s3,#s4,#s5,#s6,#s7){display:block}
+body.swm-libro-final :where(#s2,#s3,#s4,#s5,#s6,#s7)>*{margin:0 0 18px!important}
+/* Tarjetas */
+body.swm-libro-final :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video,.reto,.paso0){
+ background:#fff!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:18px!important;box-shadow:none!important;min-width:0}
+body.swm-libro-final :where(.bloque,.carta) :where(h2,h3){margin:0 0 10px}
+body.swm-libro-final :where(.bloque,.carta) p{line-height:1.62;margin:0 0 10px}
+body.swm-libro-final .etiqueta{color:#9A7418!important}
+body.swm-libro-final .num-seccion,body.swm-libro-final .bloque-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:850;margin-right:9px;vertical-align:middle;flex:none}
+body.swm-libro-final :where(.vocab-grid,.banco,.grid3){display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:14px!important}
+body.swm-libro-final #bloqueVocabulario .colocaciones.cinco{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:14px!important}
+body.swm-libro-final #bloqueVocabulario .colocacion{border:1px solid var(--line);border-radius:12px;padding:0 0 12px;overflow:hidden;background:#fff;min-width:0}
+body.swm-libro-final #bloqueVocabulario .colocacion img{width:100%;height:118px;object-fit:cover;display:block}
+body.swm-libro-final #bloqueVocabulario .colocacion :where(.palabra,.frase-modelo,.mini-credito){margin-inline:13px}
+body.swm-libro-final :where(.escena,.video-marco,.video-fachada){aspect-ratio:16/9;max-width:100%;overflow:hidden;border-radius:12px;position:relative}
+body.swm-libro-final .escena img,body.swm-libro-final .video-marco img{width:100%;height:100%;object-fit:cover;display:block}
+body.swm-libro-final :where(.controles,.controles-video){display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+body.swm-libro-final :where(.boton-reproducir,.boton-esperada,.boton-texto,.boton-pizarra,.btn,.tbtn,summary){
+ min-height:42px;border-radius:9px}
+body.swm-libro-final .boton-reproducir{background:var(--navy)!important;color:#fff!important;border:1px solid var(--navy)!important;padding:0 18px;font-weight:750}
+body.swm-libro-final :where(details.resp,details.respuesta-esperada){margin-top:10px}
+body.swm-libro-final :where(details.resp>summary,.boton-esperada){display:inline-flex;align-items:center;background:#FFF3D6!important;color:#7A5A10!important;border:1px solid #EAD9A8!important;padding:0 16px;font-weight:750;list-style:none}
+body.swm-libro-final #bloquePreguntas .foto-pregunta{float:none;width:100%;max-width:100%;margin:0 0 12px}
+body.swm-libro-final #bloquePreguntas .foto-pregunta img{width:100%;height:auto;object-fit:cover;border-radius:12px}
+mark,.hl-que{background:#EAF0F8!important;color:var(--navy,#0F2744)!important;border-bottom:2px solid #C99A2E;border-radius:4px;padding:0 4px;font-weight:750}
+body.swm-libro-final table{display:block;max-width:100%;overflow-x:auto}
+/* Barra inferior flotante, sin tapar: padding-bottom del body */
+.swm-repaso-bar{position:fixed!important;left:50%;transform:translateX(-50%);bottom:14px;z-index:80;
+ display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:max-content;max-width:calc(100% - 24px);
+ background:rgba(255,255,255,.96);border:1px solid var(--line,#E2E8F0);border-radius:999px;
+ padding:8px;box-shadow:0 18px 44px -20px rgba(15,39,68,.5);margin:0!important}
+.swm-repaso-bar button,.swm-repaso-bar a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border-radius:999px;border:1px solid #0F2744;background:#0F2744;color:#fff!important;font-weight:750;text-decoration:none;cursor:pointer;font:inherit}
+.swm-repaso-bar a{background:#fff;color:#0F2744!important}
+/* Móvil: una columna, sin recorte */
 @media(max-width:1024px){
- body.paso-ancho,body:has(>.stepbar){width:100%;max-width:100%;overflow-x:hidden;padding-bottom:96px}
- .container-libro{width:100%;max-width:100%;padding:0 16px}
- body.paso-ancho .envoltura.container-libro{padding:12px 16px 0!important}
- body:has(>.stepbar) :where(.topbar .wrap,.stepbar .wrap,.hero,.paso).container-libro{width:100%!important;max-width:100%!important;padding-inline:16px!important}
- body.paso-ancho #s1,body:has(>.stepbar) .paso{display:flex!important;flex-direction:column!important;width:100%!important;gap:16px!important}
- body.paso-ancho #s1>*,body:has(>.stepbar) .paso>*{width:100%!important;max-width:100%!important;grid-column:1!important;grid-row:auto!important}
- body.paso-ancho .flujo-clase,body:has(>.stepbar) .orden ol{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
- body.paso-ancho #bloqueVocabulario .colocaciones.cinco,body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3){grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
- body.paso-ancho :where(.carta,.card),body:has(>.stepbar) :where(.bloque,.carta,.card){width:100%;max-width:100%;padding:18px 16px!important}
- body.paso-ancho :where(img,video,iframe),body:has(>.stepbar) :where(img,video,iframe){width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+ body.swm-libro-final .paso,body.swm-libro-final.paso-ancho #s1{display:flex!important;flex-direction:column!important;width:100%;gap:16px!important}
+ body.swm-libro-final .paso>*,body.swm-libro-final.paso-ancho #s1>*{width:100%!important;grid-column:1!important;grid-row:auto!important}
+ body.swm-libro-final .orden ol,body.swm-libro-final .flujo-clase{grid-template-columns:repeat(2,1fr)!important}
+ body.swm-libro-final :where(.vocab-grid,.banco,.grid3),body.swm-libro-final #bloqueVocabulario .colocaciones.cinco{grid-template-columns:minmax(0,1fr)!important}
+ body.swm-libro-final .envoltura,body.swm-libro-final .topbar .wrap,body.swm-libro-final .stepbar .wrap,
+ body.swm-libro-final .hero,body.swm-libro-final main.wrap{padding-inline:16px!important}
+ body.swm-libro-final .top-actions,body.swm-libro-final .derecha{width:100%;margin-inline-start:0}
+ body.swm-libro-final :where(img,video,iframe){width:100%;height:auto}
 }
-html[data-swm-theme="dark"] body.paso-ancho,html[data-swm-theme="dark"] body:has(>.stepbar){background:#000;color:#fff}
-html[data-swm-theme="dark"] body.paso-ancho :where(.carta,.card),html[data-swm-theme="dark"] body:has(>.stepbar) :where(.bloque,.carta,.card){background:#111;border-color:#2b2b2b;color:#fff}
-html[data-swm-theme="dark"] body.paso-ancho :where(h1,h2),html[data-swm-theme="dark"] body:has(>.stepbar) :where(h1,h2){color:#fff}
-
+@media(max-width:560px){
+ body.swm-libro-final .orden ol,body.swm-libro-final .flujo-clase{grid-template-columns:minmax(0,1fr)!important}
+ body.swm-libro-final .top-actions :where(button,a),body.swm-libro-final .derecha :where(button,a){flex:1 1 auto}
+ .swm-repaso-bar{width:calc(100% - 20px);border-radius:18px}
+ .swm-repaso-bar button,.swm-repaso-bar a{flex:1 1 100%}
+ body.swm-libro-final{padding-bottom:150px}
+}
+/* Noche negra legible */
+html[data-swm-theme="dark"] body.swm-libro-final{background:#000!important;color:#fff}
+html[data-swm-theme="dark"] body.swm-libro-final header.topbar,html[data-swm-theme="dark"] body.swm-libro-final.paso-ancho header,
+html[data-swm-theme="dark"] body.swm-libro-final .stepbar{background:#000!important;border-color:#2b2b2b}
+html[data-swm-theme="dark"] body.swm-libro-final :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video,.reto,.paso0,.orden li,.flujo-clase li,.palabras-simples){
+ background:#111!important;border-color:#2b2b2b!important;color:#fff!important}
+html[data-swm-theme="dark"] body.swm-libro-final :where(h1,h2,h3,.brand,.logo .nombre,.paso-num,.flujo-clase .momento){color:#fff!important}
+html[data-swm-theme="dark"] body.swm-libro-final :where(p,li,.detalle,.brand span,.logo .sesion){color:#E6EDF5}
+html[data-swm-theme="dark"] body.swm-libro-final .hero .meta,html[data-swm-theme="dark"] body.swm-libro-final #s1>.meta{background:#1A1608!important;border-color:#4A3D14;color:#fff}
+html[data-swm-theme="dark"] body.swm-libro-final .hero .meta::before{color:#fff}
+html[data-swm-theme="dark"] body.swm-libro-final .top-actions :where(button,a),html[data-swm-theme="dark"] body.swm-libro-final .derecha :where(button,a),
+html[data-swm-theme="dark"] body.swm-libro-final #swm-theme-btn,html[data-swm-theme="dark"] body.swm-libro-final .swm-lang-btn{background:#111!important;color:#fff!important;border-color:#3a3a3a!important}
+html[data-swm-theme="dark"] body.swm-libro-final #botonLibroFinal{background:#0F2744!important;color:#fff!important}
+html[data-swm-theme="dark"] .swm-repaso-bar{background:rgba(17,17,17,.97);border-color:#333}
+html[data-swm-theme="dark"] .swm-repaso-bar a{background:#fff;color:#0F2744!important}
+@media(prefers-reduced-motion:reduce){body.swm-libro-final *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

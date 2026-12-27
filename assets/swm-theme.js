@@ -232,40 +232,63 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
 
-/* Libro · Repaso Paso 4: enlace directo de un clic ?libro=1#s1 */
-(function(){function go(){if(!document.body||!document.body.classList.contains('paso-ancho'))return;
- if(/[?&]libro=1\b/.test(location.search)||location.hash==='#libro'){
-  document.body.classList.add('libro-repaso-vista');
-  var s=document.getElementById('s1');if(s)s.scrollIntoView();}}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
-
-/* Libro Digital todas las sesiones: cabecera compacta y lateral Ahora habla */
+/* swm-libro-final-20261227: cabecera y botones de sesiones B1.1.
+   Una sola capa: Ver índice, Modo noche, idioma y Libro · Repaso
+   siempre visibles y funcionando; tarjetas de orden navegan. */
 (function(){if(!/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname))return;
- function go(){var actions=document.querySelector('.top-actions');
-  if(actions&&!document.getElementById('botonIndice')){
-   var b=document.createElement('button');b.id='botonIndice';b.type='button';
-   b.className='tbtn';b.textContent='Ver Índice';b.setAttribute('aria-expanded','false');
-   b.onclick=function(){var o=document.body.classList.toggle('indice-abierto');
-    b.setAttribute('aria-expanded',o?'true':'false')};
-   actions.insertBefore(b,actions.firstChild);
-   var libro=document.createElement('button');libro.type='button';libro.className='tbtn';
-   libro.textContent='Libro · Repaso';
-   libro.onclick=function(){var bar=document.querySelector('.swm-repaso-bar');
-    if(bar)bar.scrollIntoView({behavior:'smooth'})};
-   actions.appendChild(libro);}
+ function go(){
+  if(!document.body)return;
+  document.body.classList.add('swm-libro-final');
+  var actions=document.querySelector('.top-actions,.derecha');
+  if(!actions)return;
+  /* Logo original si la sesión no lo trae */
+  var brand=document.querySelector('.brand,.logo');
+  if(brand&&!brand.querySelector('img')){
+   var img=document.createElement('img');
+   img.src='https://spanishwithmo.surge.sh/favicon-mo.png';
+   img.alt='Spanish with Mo';img.width=38;img.height=38;img.decoding='async';
+   brand.insertBefore(img,brand.firstChild);
+  }
+  /* Ver índice */
+  var indice=document.getElementById('botonIndice');
+  if(!indice){indice=document.createElement('button');indice.id='botonIndice';indice.type='button';
+   indice.textContent='Ver índice';indice.setAttribute('aria-expanded','false');
+   indice.onclick=function(){var o=document.body.classList.toggle('indice-abierto');
+    indice.setAttribute('aria-expanded',o?'true':'false');
+    indice.textContent=o?'Ocultar índice':'Ver índice'};
+   actions.insertBefore(indice,actions.firstChild);}
+  /* Modo noche + idioma dentro de acciones, en orden de la referencia */
   var night=document.getElementById('swm-theme-btn');
-  if(actions&&night&&night.parentNode!==actions)actions.appendChild(night);
+  if(night&&night.parentNode!==actions)actions.appendChild(night);
   var lang=document.querySelector('.swm-lang');
-  if(actions&&lang&&lang.parentNode!==actions)actions.appendChild(lang);
+  if(lang&&lang.parentNode!==actions)actions.appendChild(lang);
+  var lbl=document.querySelector('.swm-lang-name');
+  var cur='es';try{cur=localStorage.getItem('swm_lang')||'es'}catch(e){}
+  if(lbl&&cur==='es')lbl.textContent='Español / العربية';
+  /* Libro · Repaso */
+  var libro=document.getElementById('botonLibroFinal');
+  if(!libro){libro=document.createElement('button');libro.id='botonLibroFinal';libro.type='button';
+   libro.textContent='Libro · Repaso';
+   libro.onclick=function(){document.body.classList.add('libro-repaso-vista');
+    var bar=document.querySelector('.swm-repaso-bar');
+    if(bar)bar.scrollIntoView({behavior:'smooth',block:'center'});
+    else window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};
+   actions.appendChild(libro);}
+  /* Lateral derecho: habla / preguntas / reto / cierre */
   document.querySelectorAll('.paso > .bloque').forEach(function(bl){
    var h=(bl.querySelector('h2,h3')||{}).textContent||'';
-   if(/ahora habla|habla tú|conversaci|reto|cierre/i.test(h))bl.classList.add('libro-lateral');});}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){go();setTimeout(go,700)});
- else{go();setTimeout(go,700)}})();
-/* Libro layout: .container-libro en todas las sesiones B1.1 */
-(function(){if(!/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname))return;
- function go(){document.body.classList.add('libro-layout');
-  document.querySelectorAll('.envoltura,.topbar .wrap,.stepbar .wrap,.hero,.paso')
-   .forEach(function(el){el.classList.add('container-libro')});}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
-
+   if(/ahora habla|habla tú|preguntas para hablar|conversaci|reto|cierre/i.test(h))bl.classList.add('libro-lateral');});
+  /* Tarjetas de orden sin enlace: navegan a su bloque por orden */
+  document.querySelectorAll('.orden li,.flujo-clase li').forEach(function(li,i){
+   if(li.querySelector('a,button'))return;
+   var sec=li.closest('section');if(!sec)return;
+   var targets=sec.querySelectorAll(':scope > .bloque,:scope > section.carta,:scope > .carta');
+   var t=targets[Math.min(i,targets.length-1)];if(!t)return;
+   li.style.cursor='pointer';li.setAttribute('role','button');li.tabIndex=0;
+   function nav(){t.scrollIntoView({behavior:'smooth',block:'start'})}
+   li.onclick=nav;li.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nav()}};
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){go();setTimeout(go,700);setTimeout(go,1600)});
+ else{go();setTimeout(go,700);setTimeout(go,1600)}
+})();
