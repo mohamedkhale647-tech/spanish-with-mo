@@ -564,3 +564,33 @@ html[data-swm-theme="dark"] .swm-repaso-bar a{background:#fff;color:#0F2744!impo
 /* swm-login-centrado-20261227: mensaje de acceso sin caja vacia */
 html body form .msg,html body .auth .msg{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 .swm-theme-float{max-width:calc(100vw - 32px);min-height:44px}
+
+/* swm-sesion-viva-audit-20261227: topbar sin duplicados, tablist 01-07,
+   .libro-shell 1200px, Qué hacemos auto-fit y barra que no tapa #s3.
+   Paleta Mohamed: #0F2744 / #FAF8F3 / #C99A2E. */
+body.swm-libro-final .libro-shell{max-width:1200px;margin:0 auto;padding:24px 24px 112px;width:100%}
+body.swm-libro-final .swm-controles-topbar{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}
+body.swm-libro-final .swm-controles-topbar :where(button,a){white-space:nowrap}
+body.swm-libro-final .libro-cta-activo{background:#0F2744!important;color:#fff!important;border-color:#0F2744!important;box-shadow:inset 0 -3px 0 #C99A2E}
+body.swm-libro-final [role="tablist"]{display:flex;gap:8px;overflow-x:auto}
+body.swm-libro-final [role="tab"][aria-current="step"]{background:#0F2744!important;color:#fff!important;border-color:#0F2744!important;box-shadow:inset 0 -3px 0 #C99A2E}
+body.swm-libro-final [role="tab"][aria-current="step"] :where(small,.min,.num){color:#fff!important}
+body.swm-libro-final .orden ol,body.swm-libro-final .flujo-clase{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}
+body.swm-libro-final .empieza-aqui{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+body.swm-libro-final :where(section[id^="s"],[role="tabpanel"]){scroll-margin-top:96px;scroll-margin-bottom:128px}
+.swm-repaso-bar .swm-repaso-estado{flex:1 1 100%;text-align:center;font-size:.85rem;font-weight:650;color:#0F2744}
+.swm-repaso-bar .swm-repaso-estado:empty{display:none}
+.swm-repaso-bar button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.swm-repaso-bar.compacta{padding:5px;gap:6px;opacity:.94;transform:translateX(-50%) scale(.92);transform-origin:bottom center}
+.swm-repaso-bar.compacta :where(button,a){min-height:38px;padding:0 14px;font-size:.9rem}
+@media(min-width:1024px){
+ body.swm-libro-final section.paso,body.swm-libro-final.paso-ancho #s1.activa{grid-template-columns:minmax(0,65fr) minmax(0,35fr)}
+}
+@media(max-width:1023px){
+ body.swm-libro-final{overflow-x:hidden}
+ body.swm-libro-final .libro-shell{padding:16px 16px 132px}
+ body.swm-libro-final section.paso,body.swm-libro-final.paso-ancho #s1.activa{display:flex;flex-direction:column;width:100%}
+ body.swm-libro-final .orden ol,body.swm-libro-final .flujo-clase{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}
+}
+html[data-swm-theme="dark"] body.swm-libro-final [role="tab"][aria-current="step"]{background:#0F2744!important;color:#fff!important}
+html[data-swm-theme="dark"] .swm-repaso-bar .swm-repaso-estado{color:#fff}

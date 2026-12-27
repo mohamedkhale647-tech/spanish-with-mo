@@ -119,3 +119,31 @@ Regla obligatoria A1/A2/B1+ al generar o actualizar sesiones. Capa viva
   y `padding-bottom:96px` para que Repaso PDF + WhatsApp nunca tapen
   contenido.
 
+
+## Auditoría sesión en vivo (Mohamed, 2026-12-27, permanente)
+
+Capa viva `swm-sesion-viva-audit-20261227` en `assets/swm-theme.css`
+y `assets/swm-theme.js`, heredada por Sesión 6 y todas las sesiones
+A1/A2/B1+; paleta `#0F2744` · `#FAF8F3` · `#C99A2E`; Firebase Auth,
+Cloudflare Workers y rutas intactos.
+
+- Topbar sin duplicados: un solo CTA «Libro · Repaso» con estado
+  activo (`aria-pressed="true"`); si la sesión trae el suyo
+  (`#botonPdf`), el inyectado se elimina. Idioma
+  «Español / بالعربية» y «Modo noche» en un grupo
+  `.swm-controles-topbar` con `aria-pressed`, sin saltos de línea.
+- Selector 01 Escucha–07 Cierre: `role="tablist"`, enlaces
+  `role="tab"` con `data-step="s1..s7"`, sincronizados con
+  `IntersectionObserver` y `hashchange`; `aria-current="step"` y
+  fondo `#0F2744` solo en el paso visible. Cada sección es su propia
+  página y el menú siempre visible.
+- Cuerpo en `.libro-shell{max-width:1200px;margin:0 auto;
+  padding:24px 24px 112px}`. «Qué hacemos aquí, en orden» en 6
+  tarjetas `repeat(auto-fit,minmax(170px,1fr))`; badge
+  «EMPIEZA AQUÍ» con `overflow:hidden`, nunca invade el título.
+  Escritorio >=1024px dos columnas 65/35; móvil una columna con
+  `overflow-x:hidden`.
+- Guardas: «Repaso PDF» valida blob/URL antes de habilitarse; si
+  falla, `aria-disabled="true"` y mensaje visible, nunca fallo
+  silencioso. `padding-bottom` suficiente y barra flotante compacta
+  si tapa el destino al hacer scroll a `#s3`.

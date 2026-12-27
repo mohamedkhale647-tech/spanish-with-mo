@@ -268,3 +268,18 @@ informe en vez de seguir ambas.
     datos personales. Asignar un correo normaliza Gmail/googlemail,
     rechaza duplicados y sincroniza nivel desde el grupo. Formularios
     públicos nunca actualizan ni revelan el estado de una cuenta existente.
+
+29. **Auditoría sesión en vivo (Mohamed, 2026-12-27).** Permanente
+    A1/A2/B1+ en `docs/ORGANIZACION-REFERENCIA-SESIONES.md`, capa
+    `swm-sesion-viva-audit-20261227`: un solo CTA Libro · Repaso
+    activo (si existe `#botonPdf`, el inyectado se elimina); idioma y
+    Modo noche en `.swm-controles-topbar` con `aria-pressed` sin
+    saltos; pasos 01-07 `role="tablist"`/`data-step="s1..s7"` con
+    IntersectionObserver + hashchange y `aria-current="step"` solo en
+    el visible; `.libro-shell` 1200px `padding:24px 24px 112px`;
+    Qué hacemos `repeat(auto-fit,minmax(170px,1fr))` y badge
+    EMPIEZA AQUÍ `overflow:hidden`; escritorio >=1024px 65/35, móvil
+    una columna `overflow-x:hidden`; Repaso PDF valida blob/URL o
+    `aria-disabled` con mensaje, y barra flotante compacta si tapa
+    `#s3`. Paleta `#0F2744`/`#FAF8F3`/`#C99A2E`; Auth/Workers/rutas
+    intactos.

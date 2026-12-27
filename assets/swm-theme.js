@@ -189,7 +189,7 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
   var title=(document.querySelector('h1')||{}).textContent||document.title||'Spanish with Mo';
   title=title.trim().replace(/\s+/g,' ');
   var bar=document.createElement('div');bar.className='swm-repaso-bar';
-  bar.innerHTML='<button type="button">⬇ Repaso: descargar actividades</button><a target="_blank" rel="noopener">Compartir con Mo por WhatsApp</a>';
+  bar.innerHTML='<button type="button" aria-disabled="true">⬇ Repaso: descargar actividades</button><a target="_blank" rel="noopener">Compartir con Mo por WhatsApp</a><span class="swm-repaso-estado" role="status" aria-live="polite"></span>';
   bar.querySelector('button').textContent='⬇ Repaso PDF: descargar actividades';
   function pdfBytes(){
    function esc(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x00-\xFF]/g,function(c){return {'—':'-','–':'-','“':'"','”':'"','‘':"'",'’':"'",'…':'...'}[c]||''})}
@@ -221,18 +221,35 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
    out+='trailer\n<< /Size '+(objs.length+1)+' /Root '+catalog+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
    var bytes=new Uint8Array(out.length);for(var i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;return bytes;
   }
-  bar.querySelector('button').onclick=function(){
-   var slug=(location.pathname.match(/b11-s0[1-8]-[a-z-]+/)||['spanish-with-mo'])[0];
-   var blob=new Blob([pdfBytes()],{type:'application/pdf'});var a=document.createElement('a');
-   a.href=URL.createObjectURL(blob);a.download='repaso-'+slug+'.pdf';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  var btnPdf=bar.querySelector('button'),estadoPdf=bar.querySelector('.swm-repaso-estado');
+  function pdfListo(){try{var b=new Blob([pdfBytes()],{type:'application/pdf'});return b.size>0&&b.type==='application/pdf'}catch(e){return false}}
+  if(pdfListo()){btnPdf.removeAttribute('aria-disabled');estadoPdf.textContent=''}
+  else{btnPdf.setAttribute('aria-disabled','true');estadoPdf.textContent='Repaso PDF no disponible ahora. Inténtalo otra vez.'}
+  btnPdf.onclick=function(){
+   if(btnPdf.getAttribute('aria-disabled')==='true'){estadoPdf.textContent='Repaso PDF no disponible ahora. Inténtalo otra vez.';return}
+   try{
+    var slug=(location.pathname.match(/b11-s0[1-8]-[a-z-]+/)||['spanish-with-mo'])[0];
+    var blob=new Blob([pdfBytes()],{type:'application/pdf'});
+    if(!blob||!blob.size)throw new Error('pdf vacio');
+    var url=URL.createObjectURL(blob);
+    if(!url||url.indexOf('blob:')!==0)throw new Error('sin blob');
+    var a=document.createElement('a');a.href=url;a.download='repaso-'+slug+'.pdf';a.click();
+    estadoPdf.textContent='Repaso PDF descargado.';setTimeout(function(){URL.revokeObjectURL(url)},1000);
+   }catch(e){btnPdf.setAttribute('aria-disabled','true');estadoPdf.textContent='No se pudo crear el Repaso PDF. Inténtalo otra vez.'}
   };
+  function compactarBarra(){
+   var t=document.getElementById('s3');if(!t||location.hash!=='#s3'){bar.classList.remove('compacta');return}
+   var r=t.getBoundingClientRect(),b=bar.getBoundingClientRect();
+   bar.classList.toggle('compacta',r.top<b.bottom&&r.bottom>b.top);
+  }
+  addEventListener('scroll',compactarBarra,{passive:true});addEventListener('hashchange',compactarBarra);compactarBarra();
   bar.querySelector('a').href='https://wa.me/201093486391?text='+encodeURIComponent('Hola Mo, te comparto mi repaso de '+title);
   document.body.appendChild(bar);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
 
-/* swm-menu-siempre-20261227: cabecera, menú siempre visible y botones de sesiones B1.1.
+/* swm-sesion-viva-audit-20261227: cabecera, menú siempre visible y botones de sesiones B1.1.
    Una sola capa: Ver índice, Modo noche, idioma y Libro · Repaso
    siempre visibles y funcionando; tarjetas de orden navegan. */
 (function(){if(!/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname))return;
@@ -254,25 +271,60 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
      actual: Escucha es una página, Gramática la siguiente, etc. */
   var viejo=document.getElementById('botonIndice');if(viejo)viejo.remove();
   document.body.classList.remove('indice-abierto');
-  function marcarMenu(){
-   var h=location.hash||'',i=0,m=h.match(/^#\/(0[1-7])-/);
-   if(m)i=+m[1]-1;else{m=h.match(/^#s([1-7])$/);if(m)i=+m[1]-1}
-   document.querySelectorAll('.stepbar .step-link,.menu-pasos .paso').forEach(function(a,j){
-    a.classList.toggle('on',j===i);
-    if(j===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  var main=document.querySelector('main');if(main)main.classList.add('libro-shell');
+  var listaPasos=document.querySelector('.stepbar .wrap,.menu-pasos .pasos,.stepbar,.menu-pasos');
+  if(listaPasos)listaPasos.setAttribute('role','tablist');
+  var enlacesPasos=[].slice.call(document.querySelectorAll('.stepbar .step-link,.menu-pasos .paso')).slice(0,7);
+  enlacesPasos.forEach(function(a,j){
+   a.setAttribute('role','tab');a.dataset.step='s'+(j+1);a.id=a.id||('paso-s'+(j+1));
+   a.setAttribute('aria-controls','s'+(j+1));
+   var sec=document.getElementById('s'+(j+1));
+   if(sec){sec.setAttribute('role','tabpanel');sec.setAttribute('aria-labelledby',a.id)}
+  });
+  function marcarMenu(indice){
+   var i=indice;
+   if(typeof i!=='number'){var h=location.hash||'',m=h.match(/^#\/(0[1-7])-/);
+    i=0;if(m)i=+m[1]-1;else{m=h.match(/^#s([1-7])$/);if(m)i=+m[1]-1}}
+   enlacesPasos.forEach(function(a,j){
+    a.classList.toggle('on',j===i);a.classList.toggle('act',j===i);
+    a.setAttribute('aria-selected',j===i?'true':'false');
+    if(j===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
   }
-  if(!window.__swmMenuSiempre){window.__swmMenuSiempre=1;addEventListener('hashchange',marcarMenu)}
+  if(!window.__swmMenuSiempre){window.__swmMenuSiempre=1;
+   addEventListener('hashchange',function(){marcarMenu()});
+   if('IntersectionObserver' in window){
+    var observador=new IntersectionObserver(function(entradas){
+     entradas.forEach(function(en){
+      if(en.isIntersecting&&en.intersectionRatio>0){
+       var m=(en.target.id||'').match(/^s([1-7])$/);if(m)marcarMenu(+m[1]-1)}});
+    },{rootMargin:'-25% 0px -55% 0px',threshold:[0,.1,.35]});
+    for(var k=1;k<=7;k++){var secObs=document.getElementById('s'+k);if(secObs)observador.observe(secObs)}
+   }
+  }
   marcarMenu();
-  /* Modo noche + idioma dentro de acciones, en orden de la referencia */
+  /* Modo noche + idioma: un solo grupo, sin saltos de línea */
+  var grupo=document.querySelector('.swm-controles-topbar');
+  if(!grupo){grupo=document.createElement('span');grupo.className='swm-controles-topbar';
+   grupo.setAttribute('role','group');grupo.setAttribute('aria-label','Idioma y modo noche');actions.appendChild(grupo)}
   var night=document.getElementById('swm-theme-btn');
-  if(night&&night.parentNode!==actions)actions.appendChild(night);
+  if(night){grupo.appendChild(night);
+   night.setAttribute('aria-pressed',document.documentElement.getAttribute('data-swm-theme')==='dark'?'true':'false')}
   var lang=document.querySelector('.swm-lang');
-  if(lang&&lang.parentNode!==actions)actions.appendChild(lang);
+  if(lang){grupo.appendChild(lang);
+   var langBtn=lang.querySelector('.swm-lang-btn');
+   if(langBtn){langBtn.setAttribute('aria-pressed',lang.classList.contains('open')?'true':'false');
+    if(!langBtn.__swmPressed){langBtn.__swmPressed=1;
+     langBtn.addEventListener('click',function(){setTimeout(function(){
+      langBtn.setAttribute('aria-pressed',lang.classList.contains('open')?'true':'false')},0)})}}}
   var lbl=document.querySelector('.swm-lang-name');
   var cur='es';try{cur=localStorage.getItem('swm_lang')||'es'}catch(e){}
   if(lbl&&cur==='es')lbl.textContent='Español / العربية';
-  /* Libro · Repaso */
-  var libro=document.getElementById('botonLibroFinal');
+  /* Libro · Repaso: un solo CTA. Si la sesión ya trae el suyo
+     (#botonPdf en Sesión 6), ese manda y el inyectado se elimina. */
+  var libros=[].slice.call(actions.querySelectorAll('button,a')).filter(function(el){
+   return el.id==='botonPdf'||el.id==='botonLibroFinal'||el.textContent.trim()==='Libro · Repaso'});
+  var libro=document.getElementById('botonPdf')||libros[0];
+  libros.forEach(function(el){if(el!==libro)el.remove()});
   if(!libro){libro=document.createElement('button');libro.id='botonLibroFinal';libro.type='button';
    libro.textContent='Libro · Repaso';
    libro.onclick=function(){document.body.classList.add('libro-repaso-vista');
@@ -280,6 +332,7 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
     if(bar)bar.scrollIntoView({behavior:'smooth',block:'center'});
     else window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};
    actions.appendChild(libro);}
+  libro.classList.add('libro-cta-activo');libro.setAttribute('aria-pressed','true');
   /* Lateral derecho: habla / preguntas / reto / cierre */
   document.querySelectorAll('.paso > .bloque').forEach(function(bl){
    var h=(bl.querySelector('h2,h3')||{}).textContent||'';
