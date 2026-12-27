@@ -35,6 +35,15 @@
       ]
     }
   ],
+  // Vectorize (búsqueda semántica): el índice debe existir ANTES de enlazarlo
+  // o el despliegue falla. Paso de Mo en el panel: AI → Vectorize →
+  // Create index → nombre "spanish-with-mo-search", dimensions 1024,
+  // metric cosine. O por CLI: npx wrangler vectorize create
+  // spanish-with-mo-search --dimensions=1024 --metric=cosine
+  // Después se añade aquí: "vectorize":[{"binding":"VECTORIZE",
+  // "index_name":"spanish-with-mo-search"}] y se redespliega; el Worker
+  // llena el índice solo en la primera búsqueda. Mientras tanto la
+  // búsqueda funciona con embeddings en D1 (ver /api/search).
   "ai": {
     "binding": "AI"
   }

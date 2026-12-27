@@ -313,6 +313,123 @@ async function aiText(env,prompt,maxTokens){
   return String(r&&r.response||"").trim();
 }
 
+// ---- Búsqueda semántica (Vectorize) con alternativa en D1 ----
+// Catálogo seguro: títulos y temas públicos de sesiones, expresiones y
+// recursos. Sin respuestas ocultas, sin datos de alumnos, sin textos de
+// libros. Si env.VECTORIZE existe (índice creado y enlazado), busca por
+// significado con embeddings bge-m3 (multilingüe, 1024 dims, cosine).
+// Si no, usa embeddings guardados en D1 (coseno en el Worker) y, si la
+// cuota IA se agotó, búsqueda por palabras en D1. Nunca se rompe.
+const SEARCH_CATALOG=[
+ {id:"s1",type:"Sesión B1.1",title:"Sesión 1 · Anécdotas: ¡qué me pasó!",url:"/sesiones/b1/b1-1/01/",desc:"Contar una anécdota: qué pasó, sorpresa, pretérito y había + participio.",kw:"anécdota historia pasado sorpresa accidente cuento حكاية قصة ماضي مفاجأة حصل"},
+ {id:"s2",type:"Sesión B1.1",title:"Sesión 2 · Antes y ahora",url:"/sesiones/b1/b1-1/02/",desc:"Comparar antes y ahora: barrio, infancia, imperfecto y cambios.",kw:"antes ahora barrio infancia imperfecto cambio مقارنة زمان دلوقتي حي طفولة تغير"},
+ {id:"s3",type:"Sesión B1.1",title:"Sesión 3 · Metas y sueños",url:"/sesiones/b1/b1-1/03/",desc:"Metas, sueños y planes: futuro, pienso, me gustaría, viajar y trabajar.",kw:"metas sueños futuro planes viaje trabajo objetivo حلم هدف مستقبل سفر شغل خطة"},
+ {id:"s4",type:"Sesión B1.1",title:"Sesión 4 · ¿Qué harías tú?",url:"/sesiones/b1/b1-1/04/",desc:"Condicional: qué harías en una situación difícil, decisiones e hipótesis.",kw:"condicional haría decisión hipótesis situación لو كنت قرار افتراض ماذا تفعل"},
+ {id:"s5",type:"Sesión B1.1",title:"Sesión 5 · Una oportunidad inesperada",url:"/sesiones/b1/b1-1/05/",desc:"Oportunidad de trabajo, entrevista y reacción ante una noticia inesperada.",kw:"oportunidad trabajo entrevista empleo noticia فرصة شغل مقابلة عمل خبر"},
+ {id:"s6",type:"Sesión B1.1",title:"Sesión 6 · Quiero que…",url:"/sesiones/b1/b1-1/06/",desc:"Subjuntivo de deseo, petición y consejo: quiero que, pido que, dejo que.",kw:"quiero que subjuntivo deseo petición mudanza عايز اطلب رغبة نقل سكن"},
+ {id:"s7",type:"Sesión B1.1",title:"Sesión 7 · Te recomiendo que…",url:"/sesiones/b1/b1-1/07/",desc:"Recomendar y aconsejar con subjuntivo: salud, estudio y vida diaria.",kw:"recomiendo aconsejo consejo salud médico نصيحة انصح صحة دكتور"},
+ {id:"s8",type:"Sesión B1.1",title:"Sesión 8 · Mi evaluación B1.1",url:"/sesiones/b1/b1-1/08/",desc:"Evaluación del nivel B1.1: escucha, gramática, lectura y habla.",kw:"evaluación examen prueba nivel nota امتحان تقييم اختبار مستوى"},
+ {id:"expr",type:"Expresiones",title:"Expresiones de la vida diaria",url:"/es/expresiones/",desc:"Expresiones reales para sonar natural: acuerdo, sorpresa, saludo y despedida.",kw:"expresiones frases acuerdo sorpresa saludo despedida تعبيرات كلام طبيعي موافقة سلام وداع"},
+ {id:"expr-acuerdo",type:"Expresiones",title:"Expresiones · الموافقة والإعجاب",url:"/es/expresiones/",desc:"Decir que sí, estar de acuerdo y mostrar que algo te gusta.",kw:"acuerdo vale me gusta encanta موافقة إعجاب يعجبني تمام"},
+ {id:"expr-sorpresa",type:"Expresiones",title:"Expresiones · التعجب والتطييب",url:"/es/expresiones/",desc:"Sorpresa, ánimo y consuelo en conversación real.",kw:"sorpresa ánimo consuelo vaya تعجب تطييب تشجيع مواساة"},
+ {id:"expr-saludo",type:"Expresiones",title:"Expresiones · السؤال عن الحال والوداع",url:"/es/expresiones/",desc:"Saludar, preguntar cómo estás, invitar y despedirse.",kw:"saludo hola cómo estás invitación adiós سلام ازيك دعوة وداع"},
+ {id:"videos",type:"Vídeos",title:"Vídeos · entrevistas reales",url:"/es/videos/",desc:"Entrevistas y conversaciones reales en español para escuchar y repetir.",kw:"vídeos entrevistas escucha conversación real فيديو مقابلة استماع محادثة"},
+ {id:"metodo",type:"Método",title:"Método y repaso",url:"/metodo/",desc:"Cómo estudiar cada sesión y repasar en días separados para no olvidar.",kw:"método repaso estudiar memoria طريقة مذاكرة مراجعة نسيان"},
+ {id:"test",type:"Nivel",title:"Test de nivel",url:"/es/test-nivel.html",desc:"Comprueba tu nivel A1, A2 o B1 con gramática, vocabulario, lectura y escucha.",kw:"test nivel examen a1 a2 b1 اختبار مستوى تحديد"},
+ {id:"niveles",type:"Niveles",title:"Niveles A1 · A2 · B1",url:"/sesiones/",desc:"Nueve subniveles de A1.1 a B1.3; B1.1 publicado con 8 sesiones.",kw:"niveles curso a1 a2 b1 sesiones مستويات كورس جلسات"},
+ {id:"recursos",type:"Recursos",title:"Centro de Recursos",url:"/recursos/",desc:"Material de sesiones, expresiones, vídeos y práctica con IA gratuita.",kw:"recursos material práctica ia موارد مواد تدريب"},
+ {id:"biblioteca",type:"Recursos",title:"Biblioteca de Materiales",url:"/biblioteca/",desc:"Sesiones, recursos, expresiones y vídeos de tu grupo.",kw:"biblioteca materiales libros مكتبة مواد كتب"},
+ {id:"comunidad",type:"Comunidad",title:"Comunidad y sala de grupo",url:"/comunidad/",desc:"Publica, comenta y habla en vivo con tu grupo.",kw:"comunidad grupo chat hablar مجتمع مجموعة محادثة"},
+ {id:"preguntas",type:"Ayuda",title:"Preguntas frecuentes",url:"/preguntas/",desc:"Clases por Zoom de 120 minutos, acceso, tareas y pagos.",kw:"preguntas zoom clase pago acceso أسئلة حصة دفع دخول"},
+ {id:"tareas",type:"Tareas",title:"Mis tareas",url:"/mis-tareas/",desc:"Tus tareas de gramática y vocabulario, entregas y comentarios de Mo.",kw:"tareas gramática vocabulario entrega واجب مهام قواعد مفردات"},
+ {id:"progreso",type:"Progreso",title:"Mi progreso",url:"/progreso/",desc:"Tu actividad, respuestas, notas y qué repasar.",kw:"progreso notas actividad errores تقدم درجات أخطاء نشاط"},
+];
+async function ensureSearchSchema(env){
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS search_catalog("+
+    "id TEXT PRIMARY KEY,type TEXT,title TEXT,url TEXT,desc TEXT,kw TEXT)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS search_embeddings("+
+    "id TEXT PRIMARY KEY,vec TEXT,updated_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS search_usage("+
+    "who TEXT NOT NULL,day TEXT NOT NULL,count INTEGER NOT NULL DEFAULT 0,"+
+    "PRIMARY KEY(who,day))").run();
+  const stmt=env.DB.prepare("INSERT INTO search_catalog(id,type,title,url,desc,kw) "+
+    "VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET type=excluded.type,"+
+    "title=excluded.title,url=excluded.url,desc=excluded.desc,kw=excluded.kw");
+  await env.DB.batch(SEARCH_CATALOG.map(x=>stmt.bind(x.id,x.type,x.title,x.url,x.desc,x.kw)));
+}
+const SEARCH_LIMIT=60;
+async function searchGate(env,who){
+  await ensureSearchSchema(env);
+  const day=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+  const row=await env.DB.prepare("SELECT count FROM search_usage WHERE who=? AND day=?")
+    .bind(who,day).first();
+  const used=row?row.count:0;
+  if(used>=SEARCH_LIMIT) return {ok:false,used,limit:SEARCH_LIMIT};
+  await env.DB.prepare("INSERT INTO search_usage(who,day,count) VALUES(?,?,1) "+
+    "ON CONFLICT(who,day) DO UPDATE SET count=count+1").bind(who,day).run();
+  return {ok:true,used:used+1,limit:SEARCH_LIMIT,remaining:SEARCH_LIMIT-used-1};
+}
+async function embedTexts(env,texts){
+  const r=await env.AI.run("@cf/baai/bge-m3",{text:texts});
+  const data=(r&&r.data)||[];
+  return data;
+}
+const cosine=(a,b)=>{let d=0,na=0,nb=0;const n=Math.min(a.length,b.length);
+  for(let i=0;i<n;i++){d+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}
+  return na&&nb?d/Math.sqrt(na*nb):0};
+function keywordSearch(q){
+  const norm=s=>String(s||"").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}\s]/gu," ");
+  const toks=norm(q).split(/\s+/).filter(t=>t.length>1);
+  return SEARCH_CATALOG.map(x=>{
+    const hay=norm(x.title+" "+x.desc+" "+x.kw+" "+x.type);
+    let score=0;for(const t of toks){if(hay.includes(t))score+=hay.split(t).length-1}
+    return {...x,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8)
+    .map(({kw,score,...rest})=>rest);
+}
+async function semanticSearch(env,q){
+  // 1) Vectorize real si el índice está creado y enlazado.
+  if(env.VECTORIZE&&env.AI){
+    const qv=(await embedTexts(env,[q]))[0];
+    if(qv){
+      let hits=await env.VECTORIZE.query(qv,{topK:8,returnMetadata:"all"});
+      if(!hits||!hits.matches||!hits.matches.length){
+        // Índice vacío: se llena una vez con el catálogo seguro.
+        const vecs=await embedTexts(env,SEARCH_CATALOG.map(x=>x.title+". "+x.desc+" "+x.kw));
+        await env.VECTORIZE.upsert(SEARCH_CATALOG.map((x,i)=>({id:x.id,values:vecs[i],
+          metadata:{type:x.type,title:x.title,url:x.url,desc:x.desc}})));
+        hits=await env.VECTORIZE.query(qv,{topK:8,returnMetadata:"all"});
+      }
+      const out=(hits.matches||[]).filter(m=>m.metadata&&m.metadata.url)
+        .map(m=>({id:m.id,type:m.metadata.type,title:m.metadata.title,
+          url:m.metadata.url,desc:m.metadata.desc}));
+      if(out.length) return {mode:"vectorize",results:out};
+    }
+  }
+  // 2) Alternativa semántica en D1: embeddings del catálogo guardados una
+  // vez; coseno en el Worker. Mismo significado, sin índice Vectorize.
+  if(env.AI){
+    const {results:rows}=await env.DB.prepare("SELECT id,vec FROM search_embeddings").all();
+    let stored=new Map((rows||[]).map(r=>[r.id,JSON.parse(r.vec)]));
+    if(stored.size<SEARCH_CATALOG.length){
+      const vecs=await embedTexts(env,SEARCH_CATALOG.map(x=>x.title+". "+x.desc+" "+x.kw));
+      const stmt=env.DB.prepare("INSERT INTO search_embeddings(id,vec) VALUES(?,?) "+
+        "ON CONFLICT(id) DO UPDATE SET vec=excluded.vec,updated_at=CURRENT_TIMESTAMP");
+      await env.DB.batch(SEARCH_CATALOG.map((x,i)=>stmt.bind(x.id,JSON.stringify(vecs[i]))));
+      stored=new Map(SEARCH_CATALOG.map((x,i)=>[x.id,vecs[i]]));
+    }
+    const qv=(await embedTexts(env,[q]))[0];
+    if(qv){
+      const out=SEARCH_CATALOG.map(x=>({x,s:cosine(qv,stored.get(x.id)||[])}))
+        .sort((a,b)=>b.s-a.s).slice(0,8)
+        .map(({x})=>({id:x.id,type:x.type,title:x.title,url:x.url,desc:x.desc}));
+      return {mode:"semantica-d1",results:out};
+    }
+  }
+  return null;
+}
+
 async function api(request, env, url) {
   if (!env.DB) return json({ ok: false, error: "D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
@@ -328,7 +445,7 @@ async function api(request, env, url) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
       counts[t] = row ? row.n : 0;
     }
-    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, counts });
+    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, counts });
   }
   if (url.pathname === "/api/levels") {
     // Estructura de todo el sitio: 12 subniveles A1.1–B2.3, sin C1/C2.
@@ -495,6 +612,26 @@ async function api(request, env, url) {
         "SELECT value FROM settings WHERE key='whatsapp_business'").first();
       return json({ ok: true, whatsapp_business: row ? row.value || "" : "" });
     } catch { return json({ ok: true, whatsapp_business: "" }); }
+  }
+  if (url.pathname === "/api/search" && request.method === "GET") {
+    // Búsqueda en sesiones/expresiones/recursos (catálogo seguro, público).
+    // Vectorize si está enlazado; si no, semántica en D1; si la cuota IA
+    // se agotó, palabras en D1 con aviso claro. Límite diario por persona.
+    const q=String(url.searchParams.get("q")||"").trim().slice(0,200);
+    if(q.length<2) return json({ok:false,error:"Escribe una palabra en árabe o español"},400);
+    const who=(request.headers.get("cf-connecting-ip")||"anon").slice(0,60);
+    const gate=await searchGate(env,who);
+    if(!gate.ok) return json({ok:false,error:"429: llegaste al límite gratuito de búsqueda de hoy ("+SEARCH_LIMIT+"/día). Vuelve mañana."},429);
+    try{
+      const sem=await semanticSearch(env,q);
+      if(sem) return json({ok:true,q,mode:sem.mode,vectorize:!!env.VECTORIZE,
+        remaining:gate.remaining,results:sem.results,
+        aviso:sem.mode==="vectorize"?"Búsqueda por significado con Vectorize.":
+          "Búsqueda por significado en D1: el índice Vectorize aún no está enlazado."});
+    }catch(e){/* cae a palabras */}
+    return json({ok:true,q,mode:"palabras-d1",vectorize:!!env.VECTORIZE,
+      remaining:gate.remaining,results:keywordSearch(q),
+      aviso:"Búsqueda por palabras en D1 (la cuota IA de hoy no respondió)."});
   }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);

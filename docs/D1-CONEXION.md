@@ -221,3 +221,22 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   publica ni se envía solo; sin imágenes generadas.
 - Límites por persona/día en D1 `ai_usage` para cuidar la cuota gratuita:
   voz 30, habla 20, traducción 40, borradores 30. Al agotarse, 429 claro.
+
+## Búsqueda semántica · Vectorize
+- En Recursos el alumno busca en árabe o español («نصيحة», «quiero que»)
+  y llega a la sesión/expresión adecuada: `GET /api/search?q=`.
+- Catálogo seguro en D1 `search_catalog`: títulos y temas de sesiones,
+  expresiones y recursos. Sin respuestas ocultas, sin datos de alumnos,
+  sin textos de libros. Límite 60 búsquedas/día por persona (`search_usage`).
+- Estado: el índice Vectorize aún no existe en la cuenta, así que el
+  binding no va en `wrangler.jsonc` todavía (enlazar un índice inexistente
+  rompe el despliegue). La búsqueda ya funciona por significado con
+  embeddings bge-m3 guardados en D1 `search_embeddings` y coseno en el
+  Worker; si la cuota IA se agota, cae a palabras en D1 con aviso.
+- Paso de Mo para activar Vectorize real: Cloudflare → AI → Vectorize →
+  Create index → nombre `spanish-with-mo-search`, dimensions `1024`,
+  metric `cosine` (o CLI: `npx wrangler vectorize create
+  spanish-with-mo-search --dimensions=1024 --metric=cosine`). Después se
+  añade el binding `VECTORIZE` en `wrangler.jsonc`, se redespliega y el
+  Worker llena el índice solo en la primera búsqueda. `/api/health`
+  muestra `vectorize: true` cuando quede enlazado.

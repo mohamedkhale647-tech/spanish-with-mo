@@ -241,7 +241,11 @@ async panel(u,p){
 async recursos(u,p){
  const gc=await all("group_content");const grp=String(p.group||p.grupo||"");
  const open=new Set(gc.filter(x=>String(x.group||x.grupo||"")===grp&&(x.visible!==false)).map(x=>Number(x.session||x.sesion)));
- $("body").innerHTML=`<div class="grid">
+ $("body").innerHTML=`<section class="card" style="margin-bottom:18px"><span class="tag">Busca por significado</span><h2>¿Qué quieres practicar hoy?</h2>
+ <p>Escribe en árabe o español, por ejemplo «نصيحة» o «quiero que», y te llevo a la sesión o expresión adecuada.</p>
+ <p class="row"><input id="srchQ" maxlength="200" placeholder="نصيحة · entrevista de trabajo · quiero que…" aria-label="Buscar en sesiones y recursos" style="flex:1;min-width:180px;min-height:44px;font-size:16px"><button class="btn navy" id="srchBtn" type="button">Buscar</button></p>
+ <p id="srchMsg" role="status"></p><div id="srchOut"></div></section>
+ <div class="grid">
  <section class="card"><span class="tag">Sesiones</span><h2>Tus sesiones B1.1</h2><p>Las 8 sesiones con escucha, gramática, vídeo, vocabulario, conversación, práctica y cierre.</p><p><a href="/sesiones/b1/b1-1/">Ver sesiones →</a></p></section>
  <section class="card"><span class="tag">Habla real</span><h2>Expresiones</h2><p>Expresiones de la vida diaria para sonar natural.</p><p><a href="/es/expresiones/">Abrir expresiones →</a></p></section>
  <section class="card"><span class="tag">Escucha</span><h2>Vídeos</h2><p>Entrevistas y conversaciones reales en español.</p><p><a href="/es/videos/">Ver vídeos →</a></p></section>
@@ -271,6 +275,16 @@ async recursos(u,p){
  const uso=async()=>{const r=await apiD1(u,"GET","/api/ai/usage");
   $("aiUso").textContent=r.ok?`Hoy: voz ${r.used.tts||0}/${r.limits.tts} · habla ${r.used.speak||0}/${r.limits.speak} · traducción ${r.used.translate||0}/${r.limits.translate}. Al llegar al límite, vuelve mañana.`:"Uso IA no disponible ahora."};
  uso();
+ const doSearch=async()=>{const q=$("srchQ").value.trim(),m=$("srchMsg"),out=$("srchOut");
+  if(q.length<2){m.textContent="Escribe una palabra en árabe o español.";return}
+  m.textContent="Buscando…";out.innerHTML="";
+  try{const r=await fetch("/api/search?q="+encodeURIComponent(q)).then(x=>x.json());
+   if(!r.ok){m.textContent=r.error||"No se pudo buscar ahora.";return}
+   m.textContent=r.aviso+" Te quedan "+r.remaining+" búsquedas hoy.";
+   out.innerHTML=r.results.length?r.results.map(x=>`<p style="margin:10px 0"><span class="tag">${esc(x.type)}</span> <a href="${esc(x.url)}"><b>${esc(x.title)}</b></a><br><small>${esc(x.desc)}</small></p>`).join(""):"<p>Sin resultados: prueba otra palabra, por ejemplo «consejo» o «حلم».</p>";
+  }catch(e){m.textContent="No se pudo buscar ahora: revisa tu conexión e inténtalo otra vez."}};
+ $("srchBtn").onclick=doSearch;
+ $("srchQ").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
  $("aiTtsBtn").onclick=async()=>{const m=$("aiTtsMsg");m.textContent="Creando la voz…";
   const r=await apiD1(u,"POST","/api/ai/tts",{text:$("aiTtsTxt").value});
   if(!r.ok){m.textContent=r.error;return}
