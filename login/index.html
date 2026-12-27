@@ -1,1 +1,76 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Entrar</title><meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-pages.css?v=20261226-menu"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-profesor-idioma"><script src="/assets/swm-theme.js?v=20261227-i18n-total"></script><meta name="robots" content="noindex,nofollow"></head><body><main style="max-width:460px;margin:40px auto;padding:24px;font-family:system-ui"><h1>Entrar</h1><p>Entra con tu cuenta para ver tus sesiones, tareas y calendario.</p><section><label>Correo</label><input type="email" autocomplete="email" placeholder="tu@correo.com" style="width:100%;padding:12px;margin:6px 0 14px"><label>Contraseña</label><input type="password" autocomplete="current-password" placeholder="••••••••" style="width:100%;padding:12px;margin:6px 0 14px"><button type="button" style="width:100%;min-height:48px;background:#0B3D6E;color:#fff;border:0;border-radius:10px;font-weight:700">Entrar</button><p><button type="button" style="width:100%;min-height:48px;border-radius:10px;font-weight:700">Entrar con Google</button></p><p>Cargando el acceso seguro… Si este aviso no desaparece, recarga la página.</p><p><a href="/forgot-password/">¿Olvidaste tu contraseña?</a> · <a href="/register/">Crear cuenta</a></p></section></main><script type="module">import{authPage}from"/assets/swm-pages.js?v=20261227-roles";authPage("login");</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spanish with Mo · Entrar</title>
+<meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
+<link rel="stylesheet" href="/assets/swm-pages.css?v=20261227-login-directo">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-login-directo">
+<script src="/assets/swm-theme.js?v=20261227-login-directo"></script>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  body{margin:0;background:#F8F6EF;color:#243447}
+  .login-wrap{min-height:100svh;display:grid;place-items:center;padding:24px 16px;box-sizing:border-box}
+  .login-card{width:min(100%,460px);background:#fff;border:1px solid #D8E2EE;border-radius:20px;padding:30px;box-sizing:border-box;box-shadow:0 18px 44px rgba(8,47,85,.10)}
+  .login-brand{display:flex;align-items:center;gap:12px;color:#0B3D6E;text-decoration:none;font-weight:800;margin-bottom:26px}
+  .login-brand img{width:44px;height:44px;object-fit:contain}
+  .login-card h1{margin:0 0 8px;color:#0B3D6E;font-size:34px;line-height:1.1}
+  .login-card .sub{margin:0 0 24px;color:#52657A;line-height:1.5}
+  .login-card label{display:block;font-weight:700;margin:0 0 7px}
+  .login-card input{display:block;width:100%;min-height:50px;margin:0 0 16px;padding:12px 14px;border:1px solid #B9CBDE;border-radius:12px;box-sizing:border-box;font:inherit;background:#fff;color:#243447}
+  .login-card button{width:100%;min-height:50px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
+  #go{border:0;background:#0B3D6E;color:#fff}
+  #google{margin-top:12px;border:1px solid #B9CBDE;background:#fff;color:#0B3D6E}
+  .login-card button:disabled{opacity:.6;cursor:wait}
+  #m{min-height:24px;margin:16px 0 0;color:#52657A;line-height:1.45}
+  #m.err{color:#B91C1C}#m.ok{color:#177245}
+  .login-links{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px}
+  .login-links a{color:#0B3D6E;font-weight:700}
+  @media(max-width:520px){.login-wrap{padding:14px}.login-card{padding:24px 20px}.login-card h1{font-size:30px}}
+</style>
+</head>
+<body>
+<main class="login-wrap">
+  <section class="login-card" aria-labelledby="login-title">
+    <a class="login-brand" href="/"><img src="/favicon.svg" alt=""><span>Spanish with Mo</span></a>
+    <h1 id="login-title">Entrar</h1>
+    <p class="sub">Entra con tu cuenta para ver tus sesiones, tareas y calendario.</p>
+    <form id="login-form" novalidate>
+      <label for="email">Correo</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required>
+      <label for="pass">Contraseña</label>
+      <input id="pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      <button id="go" type="submit">Entrar</button>
+      <button id="google" type="button">Entrar con Google</button>
+      <p class="msg" id="m" role="status" aria-live="polite">Cargando el acceso seguro…</p>
+    </form>
+    <div class="login-links">
+      <a href="/forgot-password/">¿Olvidaste tu contraseña?</a>
+      <a href="/register/">Crear cuenta</a>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var form=document.getElementById('login-form');
+  var msg=document.getElementById('m');
+  form.addEventListener('submit',function(e){
+    if(!window.__swmLoginReady){
+      e.preventDefault();
+      msg.textContent='Cargando el acceso seguro… espera un momento.';
+      msg.className='msg';
+    }
+  });
+  import('/assets/swm-pages.js?v=20261227-login-directo')
+    .then(function(mod){return mod.authPage('login')})
+    .catch(function(){
+      msg.textContent='No se pudo cargar el acceso. Revisa tu internet y recarga la página.';
+      msg.className='msg err';
+    });
+})();
+</script>
+</body>
+</html>

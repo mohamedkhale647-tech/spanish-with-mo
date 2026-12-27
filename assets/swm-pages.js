@@ -121,7 +121,8 @@ export async function authPage(kind){
  const mail=kind!=="reset"&&kind!=="mfa"?`<label>Correo</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com">`:"";
  const pass=kind==="login"||kind==="register"||kind==="reset"?`<label>${kind==="reset"?"Contraseña nueva":"Contraseña"}</label><input id="pass" type="password" autocomplete="${kind==="login"?"current-password":"new-password"}" placeholder="••••••••">`:"";
  const btn={login:"Entrar",register:"Crear mi cuenta",forgot:"Enviar enlace",reset:"Guardar contraseña",mfa:"Activar verificación"}[kind];
- shell(T[0],T[1],`<section class="card auth">${fields}${mail}${pass}
+ const standaloneLogin=kind==="login"&&document.getElementById("login-form");
+ if(!standaloneLogin)shell(T[0],T[1],`<section class="card auth">${fields}${mail}${pass}
   <p style="margin-top:20px"><button class="btn navy" id="go">${btn}</button></p>
   ${kind==="login"||kind==="register"?`<div class="row"><button class="btn" id="google">Entrar con Google</button></div>`:""}
   <p class="msg" id="m"></p>
@@ -130,6 +131,7 @@ export async function authPage(kind){
  let auth,db,A,fs;
  try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
  if(new URLSearchParams(location.search).get("salir")){await A.signOut(auth).catch(()=>{});msg("Sesión cerrada. Hasta pronto.",1)}
+ else if(standaloneLogin)msg("");
  if(kind==="mfa"){
    A.onAuthStateChanged(auth,u=>{
      if(!u){msg("Entra primero con tu cuenta.");$("go").textContent="Entrar";$("go").onclick=()=>location.href="/login/?next=/mfa/";return}
@@ -167,6 +169,10 @@ export async function authPage(kind){
   }catch(e){msg("No se pudo: "+(e.code||e.message))}
   finally{$("go").disabled=false}
  };
+ if(standaloneLogin){
+   window.__swmLoginReady=true;
+   document.getElementById("login-form").addEventListener("submit",e=>{e.preventDefault();$("go").click()});
+ }
  const g=$("google");if(g)g.onclick=async()=>{try{const c=await A.signInWithPopup(auth,new A.GoogleAuthProvider());
      if(kind==="register"){try{await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:$("name").value.trim()||c.user.displayName||"",email:c.user.email,phone:$("phone").value.trim(),level:$("level").value})})}catch(e){}}
      msg("Entraste como "+(c.user.email||"")+". Abriendo tu panel…",1);location.href=await destinoPorRol(c.user)}catch(e){msg("No se pudo entrar con Google: "+(e.code||e.message))}};
