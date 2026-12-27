@@ -18,5 +18,21 @@
   "name": "spanish-with-mo-site",
   "vars": {
     "TEACHER_EMAILS": "mohamedkhale647@gmail.com"
-  }
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CHAT_ROOMS",
+        "class_name": "GroupChatRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "GroupChatRoom"
+      ]
+    }
+  ]
 }

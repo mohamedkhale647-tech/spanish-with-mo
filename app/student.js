@@ -130,11 +130,55 @@ async comunidad(u,p){
  const posts=r.items||[],comments=r.comments||[];
  const byPost={};comments.forEach(c=>{(byPost[c.post_id]=byPost[c.post_id]||[]).push(c)});
  $("body").innerHTML=`<section class="kpis">${kpi(posts.length,"Avances publicados")}${kpi(p.group||p.grupo||"—","Tu grupo")}${kpi("D1","Guardado en Cloudflare")}</section>
+ <section class="card" style="margin-bottom:18px"><h2>Sala de chat de tu grupo · en vivo</h2>
+ <p class="row" style="align-items:center"><label for="chatRoom" style="margin:0">Sala</label><select id="chatRoom" style="flex:1;min-width:180px"></select><span class="tag" id="chatState">Conectando…</span></p>
+ <p id="chatPresence" style="color:#64748b;margin:8px 0"></p>
+ <div id="chatMsgs" aria-live="polite" style="border:1px solid #CBD5E1;border-radius:12px;padding:12px;height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div>
+ <p class="row" style="margin-top:10px"><input id="chatInput" maxlength="500" placeholder="Escribe en español…" aria-label="Tu mensaje" style="flex:1;min-width:160px"><button class="btn navy" id="chatSend">Enviar</button></p>
+ <p id="chatErr" style="min-height:1.2em"></p></section>
  <section class="card"><h2>Comparte tu avance</h2><textarea id="post" maxlength="1000" placeholder="Hoy aprendí a decir…"></textarea>
  <p><button class="btn navy" id="send">Publicar para la comunidad</button></p><p id="m"></p></section>
  <div class="grid" style="margin-top:18px">${posts.map(x=>`<section class="card"><span class="tag">${fmt(x.created_at)}</span><p><b>${esc(clean(x.author_name||"Estudiante"))}</b></p><p>${esc(clean(x.body))}</p>
  ${(byPost[x.id]||[]).map(c=>`<p style="border-top:1px solid #E3E7EC;padding-top:8px"><b>${esc(clean(c.author_name||"Estudiante"))}</b> · ${esc(clean(c.body))}</p>`).join("")}
  <p class="row"><input id="cm${x.id}" maxlength="500" placeholder="Comenta…" aria-label="Tu comentario" style="flex:1;min-width:160px"><button class="btn" data-comment="${x.id}">Comentar</button></p><p id="mm${x.id}"></p></section>`).join("")||'<div class="msg">Aún no hay avances publicados. ¡Sé el primero!</div>'}</div>`;
+
+ // Sala en vivo por grupo (Durable Objects): entrada de un solo uso,
+ // presencia, mensajes al instante y reconexión automática.
+ (async()=>{const state=$("chatState"),box=$("chatMsgs"),sel=$("chatRoom"),
+  pres=$("chatPresence"),inp=$("chatInput"),err=$("chatErr");
+  const rr=await apiD1(u,"GET","/api/chat/rooms");
+  if(!rr.ok||!(rr.rooms||[]).length){state.textContent="Sin sala";
+   pres.textContent=(rr&&rr.message)||("No se pudo abrir tu sala: "+(rr.error||""));
+   inp.disabled=true;$("chatSend").disabled=true;return}
+  sel.innerHTML=rr.rooms.map(g=>`<option value="${g.id}">${esc(g.name)}${g.level?" · "+esc(g.level):""}</option>`).join("");
+  let ws=null,gen=0,wait=1000;
+  const line=m=>{const d=document.createElement("div");
+   const hora=new Date(m.ts).toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
+   d.innerHTML=`<b>${esc(m.name)}${m.teacher?" · Profesor":""}</b> <small style="color:#64748b">${hora}</small><br>${esc(m.text)}`;
+   box.appendChild(d);box.scrollTop=box.scrollHeight};
+  const connect=async()=>{const my=++gen;state.textContent="Conectando…";
+   const t=await apiD1(u,"POST","/api/chat/ticket",{group_id:Number(sel.value)});
+   if(my!==gen)return;
+   if(!t.ok){state.textContent="Sin acceso";err.textContent=t.error;return}
+   ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+
+     "/api/chat/ws?ticket="+encodeURIComponent(t.ticket));
+   ws.onopen=()=>{if(my!==gen)return;wait=1000;state.textContent="En vivo ●";err.textContent=""};
+   ws.onmessage=e=>{if(my!==gen)return;let d;try{d=JSON.parse(e.data)}catch(_){return}
+    if(d.type==="history"){box.innerHTML="";(d.messages||[]).forEach(line);
+     if(!(d.messages||[]).length)box.innerHTML="<p>Saluda a tu grupo en español.</p>";
+     pres.textContent="En la sala: "+((d.users||[]).join(", ")||"—")}
+    else if(d.type==="msg")line(d);
+    else if(d.type==="presence")pres.textContent="En la sala: "+((d.users||[]).join(", ")||"—");
+    else if(d.type==="error")err.textContent=d.error};
+   ws.onclose=()=>{if(my!==gen)return;state.textContent="Reconectando…";
+    setTimeout(()=>{if(my===gen)connect()},wait);wait=Math.min(15000,wait*2)}};
+  sel.onchange=()=>{gen++;if(ws)try{ws.close()}catch(_){}connect()};
+  const send=()=>{const text=inp.value.trim();if(!text)return;
+   if(!ws||ws.readyState!==1){err.textContent="Espera a que la sala conecte.";return}
+   ws.send(JSON.stringify({type:"msg",text}));inp.value="";err.textContent=""};
+  $("chatSend").onclick=send;
+  inp.onkeydown=e=>{if(e.key==="Enter")send()};
+  connect()})();
  $("send").onclick=async()=>{const t=$("post").value.trim();if(!t){$("m").textContent="Escribe tu avance primero.";return}
   $("m").textContent="Publicando en D1…";const rr=await apiD1(u,"POST","/api/community/posts",{body:t});
   if(!rr.ok){$("m").textContent="No se pudo publicar: "+rr.error;return}location.reload()};

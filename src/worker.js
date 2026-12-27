@@ -127,6 +127,36 @@ function paymentFields(b, cur) {
       : (String(b.payment_notes || "").trim().slice(0, 500) || null) };
 }
 
+// ---- Salas de chat en vivo por grupo (Durable Objects) ----
+// El navegador no puede mandar Authorization en WebSocket: se pide una
+// entrada de un solo uso (90 s) con token Firebase y se canjea al conectar.
+async function ensureChatSchema(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS chat_tickets(" +
+    "hash TEXT PRIMARY KEY, group_id INTEGER, group_name TEXT," +
+    "display_name TEXT, is_teacher INTEGER, expires_at INTEGER)").run();
+}
+async function sha256hex(text) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function chatAccess(env, payload) {
+  const teacher = isTeacher(env, payload);
+  if (teacher) {
+    const { results } = await env.DB.prepare(
+      "SELECT id,name,level FROM groups ORDER BY level,name").all();
+    return { teacher, name: "Mo · Profesor", rooms: results || [] };
+  }
+  const me = await env.DB.prepare(
+    "SELECT id,full_name,status,group_id FROM students WHERE lower(email)=lower(?)")
+    .bind(payload.email || "").first();
+  if (!me || me.status !== "active" || !me.group_id)
+    return { teacher, name: null, rooms: [], me };
+  const g = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?")
+    .bind(me.group_id).first();
+  return { teacher, name: me.full_name || payload.name || "Estudiante",
+    rooms: g ? [g] : [], me };
+}
+
 async function api(request, env, url) {
   if (!env.DB) return json({ ok: false, error: "D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
@@ -139,7 +169,7 @@ async function api(request, env, url) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
       counts[t] = row ? row.n : 0;
     }
-    return json({ ok: true, db: "spanish-dp", counts });
+    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, counts });
   }
   if (url.pathname === "/api/levels") {
     // Estructura de todo el sitio: 12 subniveles A1.1–B2.3, sin C1/C2.
@@ -274,6 +304,28 @@ async function api(request, env, url) {
     return json({ ok: true, status: "pending", suggested_level: suggested,
       message: "Solicitud enviada. Mo revisa tu perfil y te activa el acceso a tu grupo." }, 201);
   }
+
+  if (url.pathname === "/api/chat/ws") {
+    if ((request.headers.get("upgrade") || "").toLowerCase() !== "websocket")
+      return json({ ok: false, error: "426: esta ruta es WebSocket" }, 426);
+    if (!env.CHAT_ROOMS)
+      return json({ ok: false, error: "503: salas de chat no activadas (binding CHAT_ROOMS)" }, 503);
+    await ensureChatSchema(env);
+    const ticket = url.searchParams.get("ticket") || "";
+    if (!ticket) return json({ ok: false, error: "401: falta la entrada de la sala" }, 401);
+    const hash = await sha256hex(ticket);
+    const row = await env.DB.prepare("SELECT * FROM chat_tickets WHERE hash=?")
+      .bind(hash).first();
+    await env.DB.prepare("DELETE FROM chat_tickets WHERE hash=?").bind(hash).run();
+    if (!row || row.expires_at < Date.now())
+      return json({ ok: false, error: "401: entrada caducada; vuelve a entrar a la sala" }, 401);
+    const stub = env.CHAT_ROOMS.get(env.CHAT_ROOMS.idFromName("grupo-" + row.group_id));
+    const headers = new Headers(request.headers);
+    headers.set("x-chat-name", encodeURIComponent(row.display_name || "Estudiante"));
+    headers.set("x-chat-teacher", row.is_teacher ? "1" : "0");
+    headers.set("x-chat-room", encodeURIComponent(row.group_name || "Tu grupo"));
+    return stub.fetch(new Request(request.url, { headers }));
+  }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
   if (url.pathname === "/api/me" || url.pathname === "/api/my-payments") {
@@ -291,6 +343,30 @@ async function api(request, env, url) {
       return json({ ok: true, payment: { ...row, cuota: half } });
     }
     return json({ ok: true, student: row || null });
+  }
+
+  if (url.pathname === "/api/chat/rooms" && request.method === "GET") {
+    const acc = await chatAccess(env, payload);
+    return json({ ok: true, teacher: acc.teacher, rooms: acc.rooms,
+      message: acc.rooms.length ? null
+        : "Tu cuenta activa aún no tiene grupo; Mo te asigna uno y entras a su sala." });
+  }
+  if (url.pathname === "/api/chat/ticket" && request.method === "POST") {
+    const b = await request.json().catch(() => ({}));
+    const acc = await chatAccess(env, payload);
+    const room = acc.rooms.find((g) => g.id === Number(b.group_id));
+    if (!room)
+      return json({ ok: false, error: "403: solo entras a la sala de tu grupo" }, 403);
+    await ensureChatSchema(env);
+    await env.DB.prepare("DELETE FROM chat_tickets WHERE expires_at<?")
+      .bind(Date.now()).run();
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    const ticket = [...bytes].map((x) => x.toString(16).padStart(2, "0")).join("");
+    await env.DB.prepare("INSERT INTO chat_tickets(hash,group_id,group_name," +
+      "display_name,is_teacher,expires_at) VALUES(?,?,?,?,?,?)")
+      .bind(await sha256hex(ticket), room.id, room.name, acc.name,
+        acc.teacher ? 1 : 0, Date.now() + 90000).run();
+    return json({ ok: true, ticket, room: { id: room.id, name: room.name } });
   }
   if (url.pathname.startsWith("/api/community")) {
     // Comunidad en D1: solo profesor o alumno activo. Nada público.
@@ -872,6 +948,73 @@ async function api(request, env, url) {
     throw e;
   }
 
+}
+
+// Una sala por grupo: presencia en vivo, mensajes al instante y últimos
+// 50 mensajes guardados en el almacenamiento de la propia sala.
+export class GroupChatRoom {
+  constructor(state, env) { this.state = state; this.env = env; }
+  presence() {
+    const names = new Set();
+    for (const ws of this.state.getWebSockets()) {
+      const a = ws.deserializeAttachment() || {};
+      if (a.name) names.add(a.name);
+    }
+    return [...names];
+  }
+  broadcast(data) {
+    const text = JSON.stringify(data);
+    for (const ws of this.state.getWebSockets()) {
+      try { ws.send(text); } catch (e) { /* conexión muerta */ }
+    }
+  }
+  async fetch(request) {
+    if ((request.headers.get("upgrade") || "").toLowerCase() !== "websocket")
+      return new Response("WebSocket requerido", { status: 426 });
+    const pair = new WebSocketPair();
+    const [client, server] = Object.values(pair);
+    const name = decodeURIComponent(request.headers.get("x-chat-name") || "Estudiante")
+      .slice(0, 60);
+    const teacher = request.headers.get("x-chat-teacher") === "1";
+    const room = decodeURIComponent(request.headers.get("x-chat-room") || "Tu grupo")
+      .slice(0, 80);
+    this.state.acceptWebSocket(server);
+    server.serializeAttachment({ name, teacher, times: [] });
+    const history = (await this.state.storage.get("history")) || [];
+    server.send(JSON.stringify({ type: "history", room, messages: history,
+      users: this.presence() }));
+    this.broadcast({ type: "presence", users: this.presence() });
+    return new Response(null, { status: 101, webSocket: client });
+  }
+  async webSocketMessage(ws, raw) {
+    let data; try { data = JSON.parse(String(raw)); } catch { return; }
+    if (data.type === "ping") { try { ws.send('{"type":"pong"}'); } catch {} return; }
+    if (data.type !== "msg") return;
+    const text = String(data.text || "").trim();
+    if (!text) return;
+    if (text.length > 500) {
+      try { ws.send(JSON.stringify({ type: "error",
+        error: "Mensaje muy largo (máximo 500 letras)" })); } catch {}
+      return;
+    }
+    const att = ws.deserializeAttachment() || {};
+    const now = Date.now();
+    att.times = (att.times || []).filter((t) => now - t < 60000);
+    if (att.times.length >= 10) {
+      try { ws.send(JSON.stringify({ type: "error",
+        error: "Vas muy rápido; espera un minuto" })); } catch {}
+      return;
+    }
+    att.times.push(now); ws.serializeAttachment(att);
+    const msg = { type: "msg", name: att.name || "Estudiante",
+      teacher: !!att.teacher, text, ts: now };
+    const history = (await this.state.storage.get("history")) || [];
+    history.push({ name: msg.name, teacher: msg.teacher, text, ts: now });
+    await this.state.storage.put("history", history.slice(-50));
+    this.broadcast(msg);
+  }
+  webSocketClose() { this.broadcast({ type: "presence", users: this.presence() }); }
+  webSocketError() { this.broadcast({ type: "presence", users: this.presence() }); }
 }
 
 export default {

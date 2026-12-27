@@ -157,3 +157,11 @@ Mohamed no tiene que ejecutar SQL para que funcione.
 - **Access / Zero Trust**: proteger páginas internas extra.
 - Correo transaccional y WhatsApp automático NO son gratis de Cloudflare:
   necesitan un servicio externo; hoy el aviso es dentro del panel.
+
+## Salas de chat en vivo por grupo (Durable Objects)
+
+- Una sala por grupo (`GroupChatRoom`, binding `CHAT_ROOMS`, migración SQLite `v1` en `wrangler.jsonc`).
+- `GET /api/chat/rooms`: profesor ve todos los grupos; alumno activo solo su grupo.
+- `POST /api/chat/ticket`: entrada de un solo uso (90 s) tras token Firebase; el WebSocket `/api/chat/ws?ticket=…` la canjea y se borra.
+- Presencia en vivo, últimos 50 mensajes en el almacenamiento de la sala, máximo 500 letras y 10 mensajes/minuto por persona.
+- La sala está en `/comunidad/`; reconecta sola si se corta la conexión.
