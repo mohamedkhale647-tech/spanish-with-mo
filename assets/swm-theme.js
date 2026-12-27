@@ -1,6 +1,5 @@
 (function(){var KEY='swm_theme';function saved(){try{return localStorage.getItem(KEY)}catch(e){return null}}function apply(t){document.documentElement.setAttribute('data-swm-theme',t);var b=document.getElementById('swm-theme-btn');if(b){b.textContent=t==='dark'?'☀ Modo día':'☾ Modo noche';b.setAttribute('aria-pressed',t==='dark'?'true':'false');b.title=t==='dark'?'Cambiar a modo día':'Cambiar a modo noche'}}var initial=saved()==='dark'?'dark':'light';apply(initial);function insert(){if(document.getElementById('swm-theme-btn')||!document.body)return;var b=document.createElement('button');b.id='swm-theme-btn';b.type='button';b.className='swm-theme-btn';b.onclick=function(){var next=document.documentElement.getAttribute('data-swm-theme')==='dark'?'light':'dark';try{localStorage.setItem(KEY,next)}catch(e){}apply(next)};var host=document.querySelector('header .wrap.nav,header .nav,.top,header,.header,nav,.side .foot,.sidebar .foot');if(host){host.appendChild(b)}else{b.classList.add('swm-theme-float');document.body.appendChild(b)}apply(document.documentElement.getAttribute('data-swm-theme')||initial)}var tries=0;function attempt(){if(document.getElementById('swm-theme-btn'))return;var host=document.body&&document.querySelector('header .wrap.nav,header .nav,.top,header,.header,nav,.side .foot,.sidebar .foot');if(host||tries>=40){insert();return}tries++;setTimeout(attempt,100)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attempt);else attempt()})();
 /* Método completo: solo en sesiones B1.1 (la Sesión 6 modelo no se toca) */
-(function(){if(/\/es\/clase\/b11-s(01|02|03|04|05|07|08)-/.test(location.pathname)&&!document.querySelector('script[src*="swm-metodo"]')){var m=document.createElement('script');m.src='/assets/swm-metodo.js?v=20261226-metodos';m.defer=true;document.head.appendChild(m)}})();
 
 /* swm-review-20261226: accesibilidad y rendimiento en todo el sitio */
 (function(){function enhance(){if(!document.body||document.getElementById('swm-skip'))return;var main=document.querySelector('main,.main,.content,#app,#root')||document.querySelector('h1');if(main){if(!main.id)main.id='contenido';main.setAttribute('tabindex','-1');var a=document.createElement('a');a.id='swm-skip';a.className='swm-skip';a.href='#'+main.id;a.textContent='Saltar al contenido';document.body.insertBefore(a,document.body.firstChild)}
@@ -9,7 +8,6 @@ document.querySelectorAll('iframe').forEach(function(f){if(!f.hasAttribute('load
 document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.rel='noopener noreferrer'});
 document.querySelectorAll('.nav a,.sidebar a,.side a').forEach(function(a){try{var u=new URL(a.href,location.href);if(u.pathname===location.pathname)a.setAttribute('aria-current','page')}catch(e){}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance()})();
-(function(){if(/\/es\/clase\/b11-s(01|02|03|04|05|07|08)-/.test(location.pathname)&&!document.querySelector('script[src*="swm-contenido"]')){var m=document.createElement('script');m.src='/assets/swm-contenido.js?v=20261226-sin-duplicar';m.defer=true;document.head.appendChild(m)}})();
 
 /* swm-header-lang-20261227: idioma ES/EN/AR en todo el sitio (interfaz) + Entrar unico.
    Solo traduce la interfaz (header, botones, titulos principales conocidos);
@@ -55,7 +53,7 @@ function translate(lang){
  cleanTech(document);
  var inSession=/\/es\/clase\//.test(location.pathname);
  var roots=inSession?document.querySelectorAll('header,nav,.swm-top,.sidebar,.side,.top,footer'): [document.body];
- document.querySelectorAll('.ar,[data-lang-only="ar"]').forEach(function(el){el.hidden=(lang!=='ar')});
+ document.querySelectorAll('[data-lang-only="ar"],header .ar,nav .ar,.swm-top .ar,footer .ar').forEach(function(el){if(!el.closest('details'))el.hidden=(lang!=='ar')});document.querySelectorAll('details .ar').forEach(function(el){el.hidden=false});
  roots.forEach(function(root){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
    var p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
