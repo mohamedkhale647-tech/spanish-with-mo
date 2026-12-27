@@ -179,7 +179,7 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
 (function(){if(/\/es\/clase\/b11-s07-te-recomiendo-que\/?$/.test(location.pathname)&&!document.querySelector('script[src*="swm-grammar-context"]')){var s=document.createElement('script');s.src='/assets/swm-grammar-context.js?v=20261227-gramatica-contexto';s.defer=true;document.head.appendChild(s)}})();
 
 /* swm-present-20261227: control de presentación del profesor, solo sesiones B1.1 */
-(function(){if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)&&!document.querySelector('script[src*="swm-present"]')){var s=document.createElement('script');s.src='/assets/swm-present.js?v=20261227-present-live';s.defer=true;document.head.appendChild(s)}})();
+(function(){if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)&&!document.querySelector('script[src*="swm-present"]')){var s=document.createElement('script');s.src='/assets/swm-present.js?v=20261227-urgente-clase';s.defer=true;document.head.appendChild(s)}})();
 
 /* swm-repaso-20261227: descargar actividades y compartirlas con Mo */
 (function(){
