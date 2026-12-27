@@ -30,6 +30,7 @@ if(box&&getApps().length){
  async function load(){
   try{
    const j=await api("/api/placement"),items=j.items||[];
+   const mistakes=x=>{try{return JSON.parse(x.answers||"[]").filter(a=>!a.correct)}catch(e){return[]}};
    box.innerHTML="<b>Tests de nivel nuevos ("+items.length+")</b>"+
     '<p class="placement-msg"></p>'+
     (items.length?items.map(x=>
@@ -41,10 +42,27 @@ if(box&&getApps().length){
      (x.speaking_prompt?"<br><span>Tema: "+esc(x.speaking_prompt)+"</span>":"")+
      (x.transcript?"<br><span>Transcripción IA: «"+esc(x.transcript)+"»</span>":"")+
      (x.ai_draft?"<br><span>Borrador IA para Mo: "+esc(x.ai_draft)+"</span>":"")+
+     (mistakes(x).length?'<details style="margin-top:8px"><summary>Errores y puntos ('+
+      mistakes(x).length+" errores · "+esc(x.score)+"/"+esc(x.total)+' puntos)</summary>'+
+      mistakes(x).map(a=>"<p><b>Tarea "+esc(a.task||"")+" · "+esc(a.skill||"")+
+       " · "+esc(a.band||"")+"</b><br>"+esc(a.question||a.stimulus||"")+
+       "<br>Respondió: "+esc(a.selected||"Sin respuesta")+
+       "<br>Correcta: "+esc(a.correct_answer||"")+"</p>").join("")+"</details>":
+      "<p>Sin errores en las tareas puntuables.</p>")+
      '<div class="row"><button class="btn sm navy" type="button" data-placement-audio="'+
      x.id+'">Escuchar grabación ('+esc(x.audio_duration||"?")+' s)</button>'+
      (x.phone?'<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/'+
-      esc(String(x.phone).replace(/\D/g,""))+'">WhatsApp</a>':"")+
+      esc(String(x.phone).replace(/\D/g,""))+"?text="+encodeURIComponent(
+       "Hola "+x.full_name+", soy Mo. Vi tu test de nivel: "+(x.recommended_sublevel||"")+
+       " ("+x.score+"/"+x.total+"). ¿Hablamos para confirmar tu nivel?")+
+      '">WhatsApp de seguimiento</a>':"")+
+     (x.email?'<a class="btn sm" href="mailto:'+esc(x.email)+"?subject="+
+      encodeURIComponent("Tu test de nivel · Spanish with Mo")+"&body="+
+      encodeURIComponent("Hola "+x.full_name+", soy Mo. Vi tu test de nivel: "+
+       (x.recommended_sublevel||"")+" ("+x.score+"/"+x.total+"). ¿Hablamos para confirmar tu nivel?")+
+      '">Correo de seguimiento</a>':"")+
+     (x.student_id?'<a class="btn sm" href="/app/alumnos/?student='+esc(x.student_id)+
+      '">Ver perfil en D1</a>':"")+
      "</div></div>").join("")
      :"<p>Todavía no hay tests de nivel. Comparte el enlace del test con tus alumnos.</p>");
    box.querySelectorAll("[data-placement-audio]").forEach(b=>{

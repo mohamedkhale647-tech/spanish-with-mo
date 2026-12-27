@@ -5,7 +5,7 @@
 <meta name="description" content="Test de nivel adaptativo de 21 tareas con temporizador: lectura, vocabulario, gramática, escucha, repetición y conversación grabada. Mo confirma tu nivel en la primera conversación.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-plugins-v1">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-placement-db-v3">
 <style>
 :root{--navy:#0E3A6E;--hover:#1A5FA0;--cream:#F8F6EF;--text:#33404F;--line:#E6DFD6;--card:#fff;--muted:#66788c}
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
@@ -27,6 +27,7 @@ h2{color:var(--navy);margin:0 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(14,58,110,.07);margin-top:22px}
 label{font-weight:700;color:var(--navy);display:block;margin:16px 0 6px}
 [data-swm-theme="dark"] label{color:#fff}
+input[aria-invalid="true"]{border-color:#b3261e;outline:2px solid #b3261e;outline-offset:1px}
 input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--text);min-height:52px}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:12px 18px;cursor:pointer;font:inherit;min-height:48px;display:inline-flex;align-items:center}
@@ -82,9 +83,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
 <button type="button" class="chip" data-v="gmail" aria-pressed="false">Mi Gmail</button>
 </div>
 <div id="phoneBox"><label for="phone">Teléfono / WhatsApp</label>
-<input id="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+<input id="phone" inputmode="tel" autocomplete="tel" placeholder="01012345678" pattern="01[0125][0-9]{8}|\+[1-9][0-9]{7,14}" title="Móvil egipcio 01xxxxxxxxx o internacional con +"></div>
 <div id="gmailBox" hidden><label for="gmail">Gmail</label>
-<input id="gmail" type="email" autocomplete="email" placeholder="tu@gmail.com"></div>
+<input id="gmail" type="email" autocomplete="email" placeholder="tunombre@gmail.com" pattern="[A-Za-z0-9._%+\-]+@gmail\.com" title="Debe terminar en @gmail.com"></div>
 <label>¿Qué nivel crees que tienes?</label>
 <div class="chips" id="chosen">
 <button type="button" class="chip" data-v="A1" aria-pressed="false">A1 · Empiezo</button>
@@ -133,8 +134,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
 </section>
 </div></main>
 <footer><div class="wrap">© 2026 Spanish with Mo</div></footer>
-<script src="/assets/swm-plugins.js?v=20261227-plugins-v1" defer></script>
-<script src="/assets/swm-placement.js?v=20261227-plugins-v1" defer></script>
-<script src="/assets/swm-theme.js?v=20261227-plugins-v1" defer></script>
+<script src="/assets/swm-plugins.js?v=20261227-placement-db-v3" defer></script>
+<script src="/assets/swm-placement.js?v=20261227-placement-db-v3" defer></script>
+<script src="/assets/swm-theme.js?v=20261227-placement-db-v3" defer></script>
 <script src="/assets/visitas.js" defer></script>
 </body></html>

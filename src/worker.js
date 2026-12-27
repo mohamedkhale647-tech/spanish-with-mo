@@ -769,6 +769,24 @@ async function ensurePlacementSchema(env) {
     "ON placement_tests(created_at)").run();
 }
 const PLACEMENT_SKILLS = ["Lectura","Vocabulario","Gramática","Escucha","Conversación"];
+function placementName(v) {
+  const name = String(v || "").trim().replace(/\s+/g, " ").slice(0, 80);
+  return name.length >= 3 && /^[\p{L}][\p{L} .'-]*$/u.test(name) &&
+    (name.match(/\p{L}/gu) || []).length >= 3 ? name : "";
+}
+function placementPhone(v) {
+  const x = String(v || "").trim().replace(/[\s().-]/g, "");
+  if (/^01[0125]\d{8}$/.test(x)) return "+20" + x.slice(1);
+  if (/^\+201[0125]\d{8}$/.test(x)) return x;
+  if (/^00201[0125]\d{8}$/.test(x)) return "+" + x.slice(2);
+  if (/^\+[1-9]\d{7,14}$/.test(x)) return x;
+  return "";
+}
+function placementGmail(v) {
+  const email = String(v || "").trim().toLowerCase().slice(0, 160);
+  return /^[a-z0-9](?:[a-z0-9._%+-]{4,62}[a-z0-9])?@(?:gmail|googlemail)\.com$/.test(email) &&
+    !email.includes("..") ? email : "";
+}
 function placementResult(answers) {
   const bands = ["A1","A2","B1"], bySkill = {}, byBand = {};
   let score = 0;
@@ -1211,22 +1229,33 @@ async function api(request, env, url) {
     const b = await request.json().catch(() => ({}));
     if (String(b.website || "").trim())
       return json({ ok: true, message: "Resultado recibido." });
-    const full_name = String(b.full_name || b.name || "").trim().slice(0, 120);
-    const email = String(b.email || "").trim().toLowerCase().slice(0, 160);
-    const phone = String(b.phone || b.whatsapp || "").replace(/[^0-9+]/g, "").slice(0, 20);
-    const contact_type = email ? "gmail" : "phone";
+    const full_name = placementName(b.full_name || b.name);
+    const rawEmail = String(b.email || "").trim();
+    const rawPhone = String(b.phone || b.whatsapp || "").trim();
+    const email = rawEmail ? placementGmail(rawEmail) : "";
+    const phone = rawPhone ? placementPhone(rawPhone) : "";
+    const contact_type = rawEmail ? "gmail" : "phone";
     const chosen = ["A1","A2","B1","Conversación","No sé"].includes(b.chosen_level)
       ? b.chosen_level : "No sé";
-    const answers = Array.isArray(b.answers) ? b.answers.slice(0, 25).map(a => ({
+    const answers = Array.isArray(b.answers) ? b.answers.slice(0, 25).map((a, i) => ({
+      task: Math.max(1, Math.min(25, Number(a && a.task) || i + 1)),
       skill: PLACEMENT_SKILLS.includes(a && a.skill) ? a.skill : null,
       band: ["A1","A2","B1"].includes(a && a.band) ? a.band : null,
-      correct: !!(a && a.correct),
+      correct: !!(a && a.correct), points: a && a.correct ? 1 : 0,
+      question: String(a && a.question || "").slice(0, 300),
+      stimulus: String(a && a.stimulus || "").slice(0, 500),
+      selected: String(a && a.selected || "Sin respuesta").slice(0, 500),
+      correct_answer: String(a && a.correct_answer || "").slice(0, 500),
+      repeat: String(a && a.repeat || "").slice(0, 500) || undefined,
     })).filter(a => a.skill && a.band) : [];
-    if (!full_name) return json({ ok:false, error:"Escribe tu nombre" }, 400);
-    if (!email && phone.replace(/\D/g,"").length < 8)
-      return json({ ok:false, error:"Escribe tu teléfono o tu Gmail (uno de los dos)" }, 400);
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      return json({ ok:false, error:"Gmail no válido; o usa tu teléfono" }, 400);
+    if (!full_name) return json({ ok:false, field:"name",
+      error:"Error: escribe tu nombre real con letras (mínimo 3 letras)." }, 400);
+    if (!rawEmail && !rawPhone) return json({ ok:false, field:"phone",
+      error:"Error: escribe tu teléfono o tu Gmail (uno de los dos)." }, 400);
+    if (rawPhone && !phone) return json({ ok:false, field:"phone",
+      error:"Error: teléfono no válido. Escribe un móvil egipcio correcto, por ejemplo 01012345678, o un número internacional con + y código de país." }, 400);
+    if (rawEmail && !email) return json({ ok:false, field:"gmail",
+      error:"Error: Gmail no válido. Debe terminar en @gmail.com; revisa cada letra o elige teléfono." }, 400);
     if (answers.length < 18 || answers.length > 24)
       return json({ ok:false, error:"Completa las 20 tareas antes de enviar" }, 400);
     const audio = validateAiAudio(b.audio_base64, b.audio_mime, b.audio_duration);
@@ -1266,30 +1295,33 @@ async function api(request, env, url) {
         : fluWpm < 130 ? "fluida para tu nivel" : "muy fluida" } : null;
     if (fluency) res.detail += " · Fluidez: " + fluency.label + " (" + fluWpm + " ppm)";
     if (res.weak && res.weak.length) res.detail += " · A reforzar: " + res.weak.join(", ");
-    let studentId = null;
-    if (email) {
-      try {
-        await ensureReservaSchema(env);
-        const prev = await env.DB.prepare(
-          "SELECT id FROM students WHERE lower(email)=lower(?)").bind(email).first();
-        if (prev) {
-          studentId = prev.id;
-          await env.DB.prepare(
-            "UPDATE students SET assessment_level=?,assessment_score=?,assessment_total=?," +
-            "assessment_detail=?,suggested_level=? WHERE id=?")
-            .bind(res.level, res.score, res.total, res.detail, res.sublevel, prev.id).run()
-            .catch(() => {});
-        } else {
-          const ins = await env.DB.prepare(
-            "INSERT INTO students(full_name,email,phone,level,status,assessment_level," +
-            "assessment_score,assessment_total,assessment_detail,suggested_level,request_source,requested_at) " +
-            "VALUES(?,?,?,?, 'pending',?,?,?,?,?,'test-nivel',CURRENT_TIMESTAMP)")
-            .bind(full_name, email, phone || null, res.sublevel, res.level,
-              res.score, res.total, res.detail, res.sublevel).run();
-          studentId = ins.meta && ins.meta.last_row_id || null;
-        }
-      } catch (e) { studentId = null; }
-    }
+    let studentId = null, studentCreated = false;
+    try {
+      await ensureFeatureSchema(env);
+      const prev = email ? await env.DB.prepare(
+        "SELECT id FROM students WHERE lower(email)=lower(?)").bind(email).first()
+        : await env.DB.prepare(
+          "SELECT id FROM students WHERE replace(replace(replace(phone,' ',''),'-',''),'(','') IN (?,?,?) ORDER BY id DESC")
+          .bind(phone, phone.replace(/^\+20/, "0"), phone.replace(/^\+/, "00")).first();
+      if (prev) {
+        studentId = prev.id;
+        await env.DB.prepare(
+          "UPDATE students SET full_name=?,phone=COALESCE(?,phone)," +
+          "assessment_level=?,assessment_score=?,assessment_total=?," +
+          "assessment_detail=?,suggested_level=? WHERE id=?")
+          .bind(full_name, phone || null, res.level, res.score, res.total,
+            res.detail, res.sublevel, prev.id).run();
+      } else {
+        const ins = await env.DB.prepare(
+          "INSERT INTO students(full_name,email,phone,level,status,assessment_level," +
+          "assessment_score,assessment_total,assessment_detail,suggested_level,request_source,requested_at) " +
+          "VALUES(?,?,?,?, 'pending',?,?,?,?,?,'test-nivel',CURRENT_TIMESTAMP)")
+          .bind(full_name, email || null, phone || null, res.sublevel, res.level,
+            res.score, res.total, res.detail, res.sublevel).run();
+        studentId = ins.meta && ins.meta.last_row_id || null;
+        studentCreated = !!studentId;
+      }
+    } catch (e) { studentId = null; }
     const ins = await env.DB.prepare(
       "INSERT INTO placement_tests(full_name,contact_type,phone,email,chosen_level," +
       "recommended_level,recommended_sublevel,score,total,skill_detail,answers," +
@@ -1306,11 +1338,14 @@ async function api(request, env, url) {
         "INSERT INTO placement_audio_chunks(placement_id,chunk_index,data_base64) VALUES(?,?,?)")
         .bind(pid, k, audio.base64.slice(i, i + CH)).run();
     }
-    await notifyTeacher(env, "test-nivel", "Nuevo test de nivel: " + full_name,
-      res.sublevel + " · " + res.score + "/" + res.total + " · " + res.detail +
-      " · contacto: " + (email || phone), studentId);
+    const wrongCount = answers.filter(a => !a.correct).length;
+    await notifyTeacher(env, "test-nivel",
+      (studentCreated ? "Nuevo alumno registrado: " : "Nuevo test de nivel: ") + full_name,
+      res.sublevel + " · " + res.score + "/" + res.total + " puntos · " +
+      wrongCount + " errores · " + res.detail + " · contacto: " + (email || phone) +
+      " · seguimiento en Gestión de alumnos → Tests de nivel", studentId);
     try { await track(env, "placement", res.sublevel); } catch (e) {}
-    return json({ ok:true, id:pid, level:res.level, sublevel:res.sublevel,
+    return json({ ok:true, id:pid, student_id:studentId, student_created:studentCreated, level:res.level, sublevel:res.sublevel,
       score:res.score, total:res.total, detail:res.detail,
       position:res.position, weak:res.weak, fluency,
       transcript: transcript || null,
@@ -1656,8 +1691,13 @@ async function api(request, env, url) {
       "SELECT full_name,phone,prefs_lang,prefs_notif,prefs_goal " +
       "FROM user_profiles WHERE email=?")
       .bind((payload.email || "").toLowerCase()).first();
+    await ensurePlacementSchema(env).catch(() => {});
+    const placement = await env.DB.prepare(
+      "SELECT id,recommended_level,recommended_sublevel,score,total,skill_detail,answers,audio_duration,transcript,created_at FROM placement_tests WHERE lower(email)=lower(?) OR (? IS NOT NULL AND student_id=?) ORDER BY id DESC LIMIT 1")
+      .bind((payload.email || "").toLowerCase(), row ? row.id : null, row ? row.id : null)
+      .first().catch(() => null);
     return json({ ok: true, role: teacher ? "teacher" : "student", teacher,
-      email: (payload.email || "").toLowerCase(), student: row || null,
+      email: (payload.email || "").toLowerCase(), student: row || null, placement,
       profile: prof ? { name: prof.full_name, phone: prof.phone,
         prefs: { lang: prof.prefs_lang || "ar",
           notif: prof.prefs_notif || "si", goal: prof.prefs_goal || "" } }
@@ -2523,7 +2563,8 @@ async function api(request, env, url) {
         .bind(id).first();
       if (!student) return notFound("El alumno");
       const q = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results || [];
-      const [activity, mistakes, feedback, subs, evals, att, tasksG] = await Promise.all([
+      await ensurePlacementSchema(env).catch(() => {});
+      const [activity, mistakes, feedback, subs, evals, att, tasksG, placements] = await Promise.all([
         q("SELECT session_num,section,activity_type,correct,score,detail,created_at FROM session_activity WHERE student_id=? ORDER BY id DESC LIMIT 80", id),
         q("SELECT * FROM student_mistakes WHERE student_id=? ORDER BY id DESC LIMIT 100", id),
         q("SELECT * FROM student_feedback WHERE student_id=? ORDER BY id DESC LIMIT 50", id),
@@ -2531,6 +2572,7 @@ async function api(request, env, url) {
         q("SELECT type,score,max_score,notes,evaluated_at FROM progress_evaluations WHERE student_id=? ORDER BY id DESC LIMIT 50", id),
         q("SELECT a.status,a.notes,a.created_at,cs.topic FROM attendance a LEFT JOIN class_sessions cs ON cs.id=a.session_id WHERE a.student_id=? ORDER BY a.id DESC LIMIT 50", id),
         student.group_id ? q("SELECT id,title,description,category,session_num,task_type,due_at,status FROM tasks WHERE group_id=? ORDER BY id DESC LIMIT 50", student.group_id) : Promise.resolve([]),
+        q("SELECT id,full_name,contact_type,phone,email,chosen_level,recommended_level,recommended_sublevel,score,total,skill_detail,answers,speaking_prompt,audio_duration,transcript,ai_draft,status,created_at FROM placement_tests WHERE student_id=? OR (?<>'' AND lower(email)=lower(?)) OR (?<>'' AND phone=?) ORDER BY id DESC LIMIT 20", id, student.email || "", student.email || "", student.phone || "", student.phone || "").catch(() => []),
       ]);
       const answers = activity.filter(a=>a.activity_type==="answer");
       const byCat = {};
@@ -2538,7 +2580,7 @@ async function api(request, env, url) {
       const bySession = {};
       activity.forEach(a=>{ const k=a.session_num||0; bySession[k]=(bySession[k]||0)+1; });
       return json({ ok:true, student, activity, mistakes, feedback,
-        submissions:subs, evaluations:evals, attendance:att, group_tasks:tasksG,
+        submissions:subs, evaluations:evals, attendance:att, group_tasks:tasksG, placements,
         summary:{ eventos:activity.length, respuestas:answers.length,
           aciertos:answers.filter(a=>a.correct===1).length,
           errores_abiertos:mistakes.filter(m=>m.status!=="resolved").length,
@@ -2552,7 +2594,7 @@ async function api(request, env, url) {
       const { results } = await env.DB.prepare(
         "SELECT id,full_name,contact_type,phone,email,chosen_level," +
         "recommended_level,recommended_sublevel,score,total,skill_detail," +
-        "speaking_prompt,audio_mime,audio_size,audio_duration,transcript," +
+        "answers,speaking_prompt,audio_mime,audio_size,audio_duration,transcript," +
         "ai_draft,student_id,status,created_at FROM placement_tests " +
         "ORDER BY id DESC LIMIT 50").all();
       return json({ ok:true, items: results || [] });

@@ -228,8 +228,12 @@ function scoreCurrent(){
 function advance(){
  stopTimer();
  var correct=scoreCurrent();
- state.answers.push({skill:state.cur.skill==="Repite"?"Conversación":state.cur.skill,
-  band:state.cur.band,correct:correct,
+ state.answers.push({task:state.idx+1,
+  skill:state.cur.skill==="Repite"?"Conversación":state.cur.skill,
+  band:state.cur.band,correct:correct,points:correct?1:0,
+  question:state.cur.q||"",stimulus:state.cur.stim||"",
+  selected:state.repeatText||(state.sel===null?"Sin respuesta":state.cur.opts[state.sel]),
+  correct_answer:state.cur.skill==="Repite"?state.cur.stim:state.cur.opts[state.cur.ok],
   repeat:state.repeatText||undefined});
  if(P&&state.engine){state.band=state.engine.answer(correct)}
  else if(correct){state.streakUp++;state.streakDown=0;
@@ -249,18 +253,33 @@ function advance(){
   :"Cuenta una meta importante para ti y qué quieres que pase en tu trabajo o tu vida. Da tu opinión.";
  window.scrollTo({top:0,behavior:"smooth"});
 }
+function fieldError(id,msg){var el=$(id);["name","phone","gmail"].forEach(function(x){
+  $(x).removeAttribute("aria-invalid")});el.setAttribute("aria-invalid","true");
+ $("introMsg").textContent=msg;el.focus();el.select&&el.select()}
+function validName(v){return v.length>=3&&v.length<=80&&
+ /^[\p{L}][\p{L} .'-]*$/u.test(v)&&(v.match(/\p{L}/gu)||[]).length>=3}
+function normalizePhone(v){var x=v.trim().replace(/[\s().-]/g,"");
+ if(/^01[0125]\d{8}$/.test(x))return "+20"+x.slice(1);
+ if(/^\+201[0125]\d{8}$/.test(x))return x;
+ if(/^00201[0125]\d{8}$/.test(x))return "+"+x.slice(2);
+ if(/^\+[1-9]\d{7,14}$/.test(x))return x;
+ return ""}
+function validGmail(v){return /^[A-Za-z0-9](?:[A-Za-z0-9._%+-]{4,62}[A-Za-z0-9])?@(?:gmail|googlemail)\.com$/i.test(v)&&
+ !v.includes("..")}
+["name","phone","gmail"].forEach(function(id){$(id).addEventListener("input",function(){
+ this.removeAttribute("aria-invalid");$("introMsg").textContent=""})});
 $("start").onclick=function(){
- var name=$("name").value.trim(),
-     phone=$("phone").value.replace(/[^0-9+]/g,""),
-     gmail=$("gmail").value.trim();
- if(!name){$("introMsg").textContent="Escribe tu nombre para empezar.";
-  $("name").focus();return}
- if(state.contact==="phone"&&phone.replace(/\D/g,"").length<8){
-  $("introMsg").textContent="Escribe tu teléfono o elige Gmail.";
-  $("phone").focus();return}
- if(state.contact==="gmail"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gmail)){
-  $("introMsg").textContent="Escribe tu Gmail o elige teléfono.";
-  $("gmail").focus();return}
+ var name=$("name").value.trim().replace(/\s+/g," "),
+     phone=normalizePhone($("phone").value),
+     gmail=$("gmail").value.trim().toLowerCase();
+ if(!validName(name)){fieldError("name",
+  "Error: escribe tu nombre real con letras (mínimo 3 letras).");return}
+ if(state.contact==="phone"&&!phone){fieldError("phone",
+  "Error: teléfono no válido. Escribe un móvil egipcio correcto, por ejemplo 01012345678, o un número internacional con + y código de país.");return}
+ if(state.contact==="gmail"&&!validGmail(gmail)){fieldError("gmail",
+  "Error: Gmail no válido. Debe terminar en @gmail.com; revisa cada letra o elige teléfono.");return}
+ $("name").value=name;
+ if(state.contact==="phone")$("phone").value=phone;else $("gmail").value=gmail;
  if(!state.chosen){$("introMsg").textContent=
   "Elige tu nivel: A1, A2, B1 o No sé.";return}
  state.band=state.chosen==="A1"?0:state.chosen==="B1"?2:1;
@@ -310,8 +329,8 @@ $("send").onclick=function(){
    audio_base64:String(reader.result),
    audio_mime:state.mime||state.blob.type,
    audio_duration:state.duration,website:$("website").value};
-  if(state.contact==="phone")payload.phone=$("phone").value.trim();
-  else payload.email=$("gmail").value.trim();
+  if(state.contact==="phone")payload.phone=normalizePhone($("phone").value);
+  else payload.email=$("gmail").value.trim().toLowerCase();
   try{
    var resp=await fetch("/api/placement",{method:"POST",
     headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
