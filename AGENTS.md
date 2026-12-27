@@ -310,3 +310,17 @@ gap 6px, fondo `#C99A2E`, texto `#0F2744`, 11px/700, padding
 2px 8px, radio 999px, margin-bottom 8px; móvil <=1024px steps y
 order en 2 columnas; `.floating-dock.is-hidden` opacity 0,
 pointer-events none, translateY(16px).
+
+31. **core/site-state.js (Mohamed, 2026-12-27).** `BRAND_PALETTE`
+    navy `#0F2744`, cream `#FAF8F3`, gold `#C99A2E`.
+    `createSiteStore` clave `swm:state:v1`: URL level/group →
+    sessionStorage → initial → B1.1/all; estado `levelCode`, `groupId`,
+    `d1Online`, `authOk`, `busy`, `sessionsByLevel`; persistencia
+    sessionStorage + `replaceState`; `getState`/`setState`/`subscribe`.
+    `bindOnce` con `dataset.bound_<evento>`, `applyActionGuard`
+    disabled/aria-disabled/is-guarded/title. `renderLevelCalendar`
+    reemplaza hijos limpio: KPI SESIONES HECHAS nivel, ZOOM/Configurar,
+    Control de contenido nivel/grupo, bulk y tarjetas con guarda
+    canMutate (d1Online+authOk+busy+total+grupo) y vacío
+    «Sin sesiones registradas». Mutaciones reales del host contra D1
+    (`/api/group-content`), nunca comentarios ni datos inventados.
