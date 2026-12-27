@@ -86,15 +86,29 @@ var state={contact:"phone",
  rec:null,chunks:[],timer:null,started:0,taskTimer:null,phase:"answer",
  repeatText:""};
 function $(id){return document.getElementById(id)}
-function chips(id,fn){$(id).addEventListener("click",function(e){
- var b=e.target.closest("button");if(!b)return;
- [].forEach.call($(id).children,function(x){x.setAttribute("aria-pressed",String(x===b))});
- fn(b.dataset.v)})}
+function chips(id,fn){
+ var box=$(id);if(!box)return;
+ function choose(b){
+  [].forEach.call(box.querySelectorAll("button"),function(x){
+   var on=x===b;x.setAttribute("aria-pressed",String(on));
+   x.classList.toggle("sel",on)});
+  fn(b.dataset.v);
+  var msg=$("introMsg");if(msg)msg.textContent="";
+ }
+ [].forEach.call(box.querySelectorAll("button"),function(b){
+  b.addEventListener("click",function(e){e.preventDefault();choose(b)});
+  b.addEventListener("touchend",function(e){e.preventDefault();choose(b)},{passive:false});
+ });
+}
 chips("contactType",function(v){state.contact=v;
  $("phoneBox").hidden=v!=="phone";$("gmailBox").hidden=v!=="gmail"});
 chips("chosen",function(v){state.chosen=v});
 [].forEach.call($("chosen").children,function(x){
- x.setAttribute("aria-pressed",String(x.dataset.v===state.chosen))});
+ var on=x.dataset.v===state.chosen;
+ x.setAttribute("aria-pressed",String(on));x.classList.toggle("sel",on)});
+[].forEach.call($("contactType").children,function(x){
+ var on=x.dataset.v===state.contact;
+ x.setAttribute("aria-pressed",String(on));x.classList.toggle("sel",on)});
 function pick(skill){
  var band=BANDS[state.band];
  var pool=POOL.filter(function(q,k){return q.skill===skill&&q.band===band&&!state.used[k]});
@@ -228,11 +242,16 @@ $("start").onclick=function(){
  var name=$("name").value.trim(),
      phone=$("phone").value.replace(/[^0-9+]/g,""),
      gmail=$("gmail").value.trim();
- if(!name){$("introMsg").textContent="Escribe tu nombre para empezar.";return}
+ if(!name){$("introMsg").textContent="Escribe tu nombre para empezar.";
+  $("name").focus();return}
  if(state.contact==="phone"&&phone.replace(/\D/g,"").length<8){
-  $("introMsg").textContent="Escribe tu teléfono o elige Gmail.";return}
+  $("introMsg").textContent="Escribe tu teléfono o elige Gmail.";
+  $("phone").focus();return}
  if(state.contact==="gmail"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gmail)){
-  $("introMsg").textContent="Escribe tu Gmail o elige teléfono.";return}
+  $("introMsg").textContent="Escribe tu Gmail o elige teléfono.";
+  $("gmail").focus();return}
+ if(!state.chosen){$("introMsg").textContent=
+  "Elige tu nivel: A1, A2, B1 o No sé.";return}
  state.band=state.chosen==="A1"?0:state.chosen==="B1"?2:1;
  $("intro").hidden=true;$("quiz").hidden=false;render();
 };
