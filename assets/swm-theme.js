@@ -174,3 +174,6 @@ fetch('/api/settings/contact').then(function(r){return r.json()}).then(function(
 (function(){var done={};function pre(a){try{var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||done[u.pathname])return;done[u.pathname]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u.pathname;document.head.appendChild(l)}catch(e){}}
 function on(e){var a=e.target.closest&&e.target.closest('.side a,.sidebar a,.nav a,header a');if(a)pre(a)}
 document.addEventListener('pointerover',on,{passive:true});document.addEventListener('touchstart',on,{passive:true})})();
+
+/* swm-gramatica-contexto-20261227: consejo en contexto, solo Sesión 7 */
+(function(){if(/\/es\/clase\/b11-s07-te-recomiendo-que\/?$/.test(location.pathname)&&!document.querySelector('script[src*="swm-grammar-context"]')){var s=document.createElement('script');s.src='/assets/swm-grammar-context.js?v=20261227-gramatica-contexto';s.defer=true;document.head.appendChild(s)}})();
