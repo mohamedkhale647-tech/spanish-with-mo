@@ -2,7 +2,7 @@
 // Oculta TODO el panel hasta confirmar con /api/me que la cuenta es
 // profesor. Alumno -> /panel/ sin ver datos del profesor. Sin sesión ->
 // /login/. La cuenta 647 es profesor en TEACHER_EMAILS: entra aquí solo
-// cuando pulsa «Cambiar a profesor» desde su vista de alumno.
+// Vista alumno solo con ?preview=alumno explícito.
 (function(){
  var css=document.createElement("style");
  css.textContent="body{visibility:hidden!important}"+

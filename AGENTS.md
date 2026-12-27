@@ -241,3 +241,17 @@ informe en vez de seguir ambas.
   herramienta de comprobación o fuente de verificación según
   `docs/RECURSOS-GITHUB.md`, respetando su licencia.
 - No rompas Firebase Auth, los endpoints del Worker ni la navegación.
+
+27. **Acceso determinista B1.1 (Mohamed, 2026-12-27).** Firebase es solo
+    login; D1 (`spanish-dp`) es la fuente de verdad de rol, nivel, grupo,
+    estado, sesiones y tareas. Toda cuenta en `TEACHER_EMAILS` entra
+    siempre como profesor a `/app/profesor/`; vista alumno solo con
+    `?preview=alumno` explícito, nunca por un correo «alumno primero».
+    Elegir B1 significa B1.1: alumno `active` exige grupo, el nivel del
+    grupo manda sobre el formulario, y solo B1.1 activo con grupo abre
+    sesiones B1.1 y tareas de su grupo. Registro, aprobación y entrega
+    escrita/audio crean aviso al profesor en D1. Menú alumno mínimo:
+    Inicio, Mi panel, Sesiones, Mi perfil, Mis tareas, Notificaciones y
+    Configuración. Procedimiento y checklist:
+    `docs/ACCESO-B11-ALUMNOS.md`. Sin contraseñas en chat ni en el repo:
+    cada alumno crea/recupera su contraseña por el flujo oficial Firebase.

@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id);
 export const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clean=v=>String(v??"").replace(/�/g,"").replace(/«ل\/ل»/g,"");
 export const SESSIONS=[{n:1,t:"Anécdotas: ¡qué me pasó!",d:"2026-11-11",slug:"b11-s01-anecdotas"},{n:2,t:"Antes y ahora",d:"2026-11-18",slug:"b11-s02-antes-y-ahora"},{n:3,t:"Metas y sueños",d:"2026-11-25",slug:"b11-s03-metas-y-suenos"},{n:4,t:"¿Qué harías tú?",d:"2026-12-02",slug:"b11-s04-harias-tu"},{n:5,t:"Una oportunidad inesperada",d:"2026-12-09",slug:"b11-s05-oportunidad"},{n:6,t:"Quiero que…",d:"2026-12-16",slug:"b11-s06-quiero-que"},{n:7,t:"Te recomiendo que…",d:"2026-12-23",slug:"b11-s07-te-recomiendo-que"},{n:8,t:"Mi evaluación B1.1",d:"2026-12-30",slug:"b11-s08-evaluacion"}];
-const NAV=[["Inicio","/","<svg viewBox=\"0 0 24 24\"><path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/></svg>"],["Mi panel","/panel/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16\"/></svg>"],["Sesiones","/sesiones/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Mi perfil","/perfil/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4-6 8-6s7 2 8 6\"/></svg>"],["Mis tareas","/mis-tareas/","<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 11h6M9 15h4\"/></svg>"],["Calendario","/calendario/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Asistencia","/asistencia/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 12l5 5L20 6\"/></svg>"],["Comunidad","/comunidad/","<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5\"/></svg>"],["Recursos","/recursos/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h14v16H5zM9 4v16\"/></svg>"],["Historial","/historial/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h16\"/></svg>"],["Directorio","/directorio/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"],["Progreso","/progreso/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5M4 19h16M8 15l4-5 3 3 5-7\"/></svg>"],["Biblioteca","/biblioteca/","<svg viewBox=\"0 0 24 24\"><path d=\"M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 1-4 15-3-1z\"/></svg>"],["Notificaciones","/notificaciones/","<svg viewBox=\"0 0 24 24\"><path d=\"M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0\"/></svg>"],["Configuración","/configuracion/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z\"/></svg>"],["Preguntas","/preguntas/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5A2.5 2.5 0 1 1 12 12v1.5M12 17h.01\"/></svg>"],["Pagos","/pagos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M3 10h18M7 15h4\"/></svg>"],["Contacto","/contacto/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>"],["Expresiones","/es/expresiones/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16M4 12h16M4 19h10\"/></svg>"],["Vídeos","/es/videos/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9l5 3-5 3z\"/></svg>"],["Método","/metodo/","<svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5M4 12h16M12 5v14\"/></svg>"]];
+const NAV=[["Inicio","/","<svg viewBox=\"0 0 24 24\"><path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/></svg>"],["Mi panel","/panel/","<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16\"/></svg>"],["Sesiones","/sesiones/","<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg>"],["Mi perfil","/perfil/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4-6 8-6s7 2 8 6\"/></svg>"],["Mis tareas","/mis-tareas/","<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 11h6M9 15h4\"/></svg>"],["Notificaciones","/notificaciones/","<svg viewBox=\"0 0 24 24\"><path d=\"M6 16v-5a6 6 0 0 1 12 0v5l2 3H4z\"/><path d=\"M10 21a2 2 0 0 0 4 0\"/></svg>"],["Configuración","/configuracion/","<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>"]];
 const ts=v=>{if(!v)return null;if(v.toDate)return v.toDate();const d=new Date(v);return isNaN(d)?null:d};
 const fmt=v=>{const d=ts(v);return d?d.toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",day:"2-digit",month:"2-digit",year:"numeric"}):"—"};
 const mine=(x,u)=>{const e=String(u&&u.email||"").trim().toLowerCase(),uid=String(u&&u.uid||"");
@@ -21,10 +21,8 @@ async function apiD1(u,method,path,body){try{const t=await u.getIdToken();
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
 const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];
 export const isTeacherUser=u=>TEACHER_EMAILS.includes(String(u&&u.email||"").toLowerCase());
-const STUDENT_FIRST_EMAIL="mohamedkhale647@gmail.com";
-const isStudentFirstUser=u=>String(u&&u.email||"").toLowerCase()===STUDENT_FIRST_EMAIL;
-// Consultas propias SIEMPRE: ni el profesor en vista alumno ni la cuenta
-// 647 leen entregas/notas de otros desde páginas de estudiante. Las páginas
+// Consultas propias SIEMPRE: ni el profesor en vista alumno lee
+// entregas/notas de otros desde páginas de estudiante. Las páginas
 // de gestión del profesor piden la colección explícitamente con all().
 async function ownAll(name,u,fields=["student_email","email","student_id","uid","created_by_id"]){
  const seen=new Map(),email=String(u.email||"").toLowerCase();
@@ -48,19 +46,15 @@ async function groupAll(name,u,group){
  return [...seen.values()];
 }
 async function me(u){
- // La cuenta 647 entra como alumno: su perfil es SU fila, no un perfil
- // genérico de profesor. Otros profesores en vista previa tampoco heredan
- // datos de alumnos: solo ven su propia fila si existe.
- if(isTeacherUser(u)&&!isStudentFirstUser(u)&&
+ // D1 es la fuente de verdad; Firebase solo identifica (login).
+ if(isTeacherUser(u)&&
    new URLSearchParams(location.search).get("preview")!=="alumno")
-  return{name:u.displayName||"Mo",level:"B1.1",group:"",status:"activo",_teacher:true};
- try{const d=await getDoc(doc(db,"students",u.uid));
-  if(d.exists())return{...d.data(),id:d.id,_col:"students"}}catch(e){}
- for(const c of["students","allowed_students"]){
-  const rows=await ownAll(c,u,["email","uid"]);
-  const r=rows.find(x=>mine(x,u));if(r)return{...r,_col:c};
- }
- return{};
+  return{name:u.displayName||"Mo",level:"B1.1",group:"",status:"active",_teacher:true};
+ const r=await apiD1(u,"GET","/api/me");
+ if(r.ok&&r.student)return{name:r.student.full_name||u.displayName||"",
+  email:r.student.email,level:r.student.level,group:r.student.grupo||"",
+  status:r.student.status,phone:r.profile&&r.profile.phone||"",_d1:true};
+ return{name:u.displayName||"",status:"pending"};
 }
 
 let bellTimer=null;
@@ -108,18 +102,14 @@ export function init(page,title,sub){
   if(!u){$("body").innerHTML=`<div class="msg"><b>Contenido para alumnos.</b> Entra con tu cuenta activada para ver tu panel. <a class="btn navy" href="/login/">Entrar</a> <a class="btn" href="/register/">Crear cuenta</a> <a class="btn" href="https://wa.me/201093486391" target="_blank" rel="noopener">Pedir acceso por WhatsApp</a></div>`;return}
   // Un solo panel por rol: el profesor nunca cae en el panel del estudiante.
   const teacher=isTeacherUser(u);
-  const studentFirst=isStudentFirstUser(u);
-  const previewAlumno=teacher&&(studentFirst||new URLSearchParams(location.search).get("preview")==="alumno");
-  if(studentFirst){
-    $("teacherSlot").innerHTML=`<span class="tag ok">Vista alumno</span> <a class="btn navy" href="/app/profesor/">Cambiar a profesor</a>`;
-    document.querySelector(".side .brand small").textContent="Panel del estudiante · también profesor";
-  }else if(teacher&&!previewAlumno){
+  const previewAlumno=teacher&&new URLSearchParams(location.search).get("preview")==="alumno";
+  if(teacher&&!previewAlumno){
     const dest={panel:"/app/profesor/",solicitudes:"/app/alumnos/",gestion:"/app/alumnos/"}[page];
     if(dest){$("body").innerHTML=`<div class="msg">Eres el profesor: te llevo a tu panel…</div>`;location.replace(dest);return}
     $("teacherSlot").innerHTML=`<a class="btn navy" href="/app/profesor/">Panel del profesor</a> <a class="btn" href="/panel/?preview=alumno">Ver como alumno</a>`;
     document.querySelector(".side .brand small").textContent="Panel del profesor";
   }
-  if(previewAlumno&&!studentFirst){
+  if(previewAlumno){
     $("teacherSlot").innerHTML=`<a class="btn navy" href="/app/profesor/">← Volver al panel del profesor</a>`;
     document.querySelector(".side .brand small").textContent="Vista previa de alumno";
     const b=document.createElement("div");b.className="msg";b.setAttribute("role","status");
@@ -128,12 +118,12 @@ export function init(page,title,sub){
   }
   const prof=await me(u);
   if(page==="panel"){
-    let st=String(prof.status||prof.estado||"");
-    if(!/activ/i.test(st)){try{const t=await u.getIdToken();const j=await(await fetch("/api/me",{headers:{Authorization:"Bearer "+t}})).json();if(j.student)st=String(j.student.status||"")}catch(e){}}
-    if(!/activ/i.test(st)){$("body").innerHTML=`<div class="msg"><b>Tu cuenta está pendiente de activación.</b> Mo activa tu nivel y tu grupo; cuando esté activa, aquí verás tus sesiones, tu calendario y tus tareas. <a class="btn navy" href="https://wa.me/201093486391" target="_blank" rel="noopener">Hablar con Mo por WhatsApp</a> <a class="btn" href="/sesiones/">Ver los niveles</a></div>`;$("uMeta").textContent="Cuenta pendiente de activación";return}
+    let st=String(prof.status||"");
+    if(teacher&&previewAlumno)st="active";
+    if(st!=="active"){$("body").innerHTML=`<div class="msg"><b>Tu cuenta está pendiente de activación.</b> Mo activa tu nivel y tu grupo; cuando esté activa, aquí verás tus sesiones, tu calendario y tus tareas. <a class="btn navy" href="https://wa.me/201093486391" target="_blank" rel="noopener">Hablar con Mo por WhatsApp</a> <a class="btn" href="/sesiones/">Ver los niveles</a></div>`;$("uMeta").textContent="Cuenta pendiente de activación";return}
   }const name=clean(prof.name||prof.nombre||u.displayName||u.email);
   $("uName").textContent=name;$("ava").textContent=(name||"?").trim()[0].toUpperCase();
-  $("uMeta").textContent=studentFirst?"Alumno · también profesor":teacher?"Profesor":`${prof.level||prof.nivel||"B1.1"} · ${prof.group||prof.grupo||"Sin grupo"}`;
+  $("uMeta").textContent=teacher?"Profesor":`${prof.level||prof.nivel||"B1.1"} · ${prof.group||prof.grupo||"Sin grupo"}`;
   bellInit(u);
   try{await PAGES[page](u,prof);cleanPlaceholders()}catch(e){$("body").innerHTML=`<div class="msg">No se pudieron cargar los datos (${esc(e.code||e.message)}). Si es un permiso de Firestore, avisa a Mo.</div>`}
  });
@@ -259,7 +249,7 @@ async "mis-tareas"(u,p){
  <button class="btn" type="button" data-send-audio="${t.id}" disabled>Enviar grabación</button></p>
  <div id="preview-${t.id}"></div><p id="msg-${t.id}" role="status"></p>
  </section>`}).join("")||"<p>Aún no tienes tareas de grabación de tu grupo. Cuando Mo publique una, aparece aquí.</p>"}</div></section>
- ${otherTasks.length?`<section class="card" style="margin-bottom:18px"><h2>Otras tareas de tu grupo</h2>${otherTasks.map(t=>`<p><b>${esc(t.title)}</b>${t.category?" · "+esc(t.category):""}${t.session_num?" · Sesión "+esc(t.session_num):""}${t.description?"<br>"+esc(t.description):""}</p>`).join("")}</section>`:""}
+ ${otherTasks.length?`<section class="card" style="margin-bottom:18px"><h2>Otras tareas de tu grupo</h2><div class="grid">${otherTasks.map(t=>{const sub=subByTask[t.id];return `<section class="card" style="margin:0"><span class="tag${sub?" ok":""}">${t.session_num?"Sesión "+esc(t.session_num)+" · ":""}${esc(t.category||"escrita")} · ${sub?"Entregada ✓":"Pendiente"}</span><h3 style="margin:10px 0">${esc(t.title)}</h3>${t.description?`<p>${esc(t.description)}</p>`:""}<textarea id="written-${t.id}" maxlength="8000" placeholder="Escribe tu respuesta en español…">${sub?esc(sub.answer_text||""):""}</textarea><p class="row"><button class="btn navy" type="button" data-send-written="${t.id}">Enviar tarea</button></p><p id="wmsg-${t.id}" role="status"></p></section>`}).join("")}</div></section>`:""}
  <section class="card" style="margin-bottom:18px"><h2>Mis entregas y grabaciones</h2>${d1SubmissionsHTML(d1Subs)}</section>
  <section class="card"><h2>Tareas de sesión</h2><div class="grid">${pendLegacy.map((t,i)=>`<section class="card" style="margin:0"><span class="tag">Sesión 0${t.s.n} · Tarea ${t.t}</span><h3 style="margin:10px 0">${esc(t.title)}</h3>
  <p style="color:#64748b">${esc(t.s.t)} — escribe tu respuesta y envíala para revisión.</p>
@@ -307,11 +297,19 @@ async "mis-tareas"(u,p){
   if(!r.ok){btn.disabled=false;msg.textContent="No se pudo enviar: "+r.error;return}
   msg.textContent="Enviada ✓ "+(r.message||"Mo la revisará.");
   setTimeout(()=>location.reload(),1000)});
+ document.querySelectorAll("[data-send-written]").forEach(btn=>btn.onclick=async()=>{
+  const id=btn.dataset.sendWritten,msg=$("wmsg-"+id),txt=$("written-"+id).value.trim();
+  if(!txt){msg.textContent="Escribe tu respuesta primero.";return}
+  btn.disabled=true;msg.textContent="Enviando tu tarea a D1…";
+  const r=await apiD1(u,"POST","/api/my-tasks/"+id+"/submission",{answer_text:txt});
+  if(!r.ok){btn.disabled=false;msg.textContent="No se pudo enviar: "+r.error;return}
+  msg.textContent="Enviada ✓ Mo recibió el aviso.";setTimeout(()=>location.reload(),900)});
  document.querySelectorAll("[data-send]").forEach(b=>b.onclick=async()=>{const t=pendLegacy[+b.dataset.send],txt=$("a"+b.dataset.send).value.trim(),m=$("m"+b.dataset.send);
   if(!txt){m.textContent="Escribe tu respuesta primero.";return}b.disabled=true;
-  try{await addDoc(collection(db,"ent_Submission"),{student_email:u.email,student_id:u.uid,session:t.s.n,tarea:t.t,task_title:t.title,type:"escrita",response:txt,reviewed:false,created_at:serverTimestamp(),submitted_at:new Date().toISOString(),expires_at:new Date(Date.now()+40*864e5).toISOString()});
-  m.textContent="Enviada ✓ Mo la revisará.";setTimeout(()=>location.reload(),900)}
-  catch(e){b.disabled=false;m.textContent="No se pudo enviar (reglas de Firestore): "+(e.code||e.message)}});
+  const r=await apiD1(u,"POST","/api/my-session-submission",
+   {session_num:t.s.n,task_num:t.t,task_title:t.title,answer_text:txt});
+  if(!r.ok){b.disabled=false;m.textContent="No se pudo enviar: "+r.error;return}
+  m.textContent="Enviada ✓ Mo recibió el aviso.";setTimeout(()=>location.reload(),900)});
 },
 async calendario(u,p){
  const slots=(await groupAll("ent_ClassSlot",u,p.group||p.grupo)).filter(x=>!x.group&&!x.grupo||String(x.group||x.grupo)===String(p.group||p.grupo||""));

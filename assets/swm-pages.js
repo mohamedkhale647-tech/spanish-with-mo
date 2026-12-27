@@ -1,5 +1,5 @@
 
-const NAV=[["Inicio","/","M3 11l9-8 9 8M5 10v10h14V10"],["Mi panel","/panel/","M4 5h16v14H4zM4 10h16"],["Sesiones","/sesiones/","M4 6h16M4 12h16M4 18h10"],["Mi perfil","/perfil/","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c1-4 4-6 8-6s7 2 8 6"],["Mis tareas","/mis-tareas/","M6 3h12v18H6zM9 11h6M9 15h4"],["Calendario","/calendario/","M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"],["Asistencia","/asistencia/","M4 12l5 5L20 6"],["Comunidad","/comunidad/","M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"],["Recursos","/recursos/","M5 4h14v16H5zM9 4v16"],["Historial","/historial/","M4 5h16M4 12h16M4 19h16"],["Directorio","/directorio/","M4 3h16v18H4zM8 8h8M8 12h8"],["Progreso","/progreso/","M4 19V5M4 19h16M8 15l4-5 3 3 5-7"],["Biblioteca","/biblioteca/","M5 4h4v16H5zM11 4h4v16h-4z"],["Notificaciones","/notificaciones/","M6 16v-5a6 6 0 0 1 12 0v5l2 3H4z"],["Expresiones","/es/expresiones/","M4 5h16M4 12h16M4 19h10"],["Vídeos","/es/videos/","M3 5h18v14H3zM10 9l5 3-5 3z"]];
+const NAV=[["Inicio","/","M3 11l9-8 9 8M5 10v10h14V10"],["Mi panel","/panel/","M4 5h16v14H4zM4 10h16"],["Sesiones","/sesiones/","M4 6h16M4 12h16M4 18h10"],["Mi perfil","/perfil/","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c1-4 4-6 8-6s7 2 8 6"],["Mis tareas","/mis-tareas/","M6 3h12v18H6zM9 11h6M9 15h4"],["Notificaciones","/notificaciones/","M6 16v-5a6 6 0 0 1 12 0v5l2 3H4z"]];
 const S8=[["01","Anécdotas: ¡qué me pasó!","b11-s01-anecdotas","Cuenta una anécdota real en pasado: qué te pasó, en qué orden y cómo terminó. Escucha, gramática, vídeo real y conversación para contarlo con tus palabras."],
 ["02","Antes y ahora","b11-s02-antes-y-ahora","Compara tu vida de antes con la de ahora: hábitos, barrio, trabajo y cambios. Habla de cómo era todo y de cómo es hoy."],
 ["03","Metas y sueños","b11-s03-metas-y-suenos","Habla de tus metas y sueños: qué quieres conseguir, qué piensas hacer y qué te gustaría lograr en español."],
@@ -42,10 +42,8 @@ async function estadoAcceso(){
   if(!u)return"visitante";
   if(TEACHER_EMAILS.includes((u.email||"").toLowerCase()))return"activo";
   try{const t=await u.getIdToken();const j=await(await fetch("/api/me",{headers:{Authorization:"Bearer "+t}})).json();
-   if(j.student&&/activ/i.test(j.student.status||""))return"activo";
+   if(j.teacher||(j.access&&j.access.sessions==="b1-1"))return"activo";
    if(j.student)return"pendiente";}catch(e){}
-  try{const d=await fs.getDoc(fs.doc(db,"students",u.uid));
-   if(d.exists())return/activ/i.test(d.data().status||d.data().estado||"")?"activo":"pendiente";}catch(e){}
   return"pendiente";
  }catch(e){return"visitante"}
 }
@@ -98,7 +96,6 @@ async function fb(){
 }
 const $=id=>document.getElementById(id);
 const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];
-const STUDENT_FIRST_EMAIL="mohamedkhale647@gmail.com";
 function msg(t,ok){const m=$("m");m.textContent=t;m.className="msg "+(ok?"ok":"err")}
 const next=()=>{const n=new URLSearchParams(location.search).get("next");return n&&n.startsWith("/")?n:null};
 async function destinoPorRol(u){
@@ -107,8 +104,7 @@ async function destinoPorRol(u){
  try{const t=await u.getIdToken();
   const j=await(await fetch("/api/me",{headers:{Authorization:"Bearer "+t}})).json();
   if(j&&typeof j.teacher==="boolean")teacher=j.teacher;}catch(e){}
- if(String(u&&u.email||"").toLowerCase()===STUDENT_FIRST_EMAIL)return n||"/panel/";
- if(teacher)return(!n||n==="/panel/"||n==="/perfil/")?"/app/profesor/":n;
+ if(teacher)return(!n||n==="/panel/"||n==="/perfil/"||n==="/mis-tareas/")?"/app/profesor/":n;
  return n||"/panel/";
 }
 export async function authPage(kind){
@@ -146,7 +142,6 @@ export async function authPage(kind){
    else if(kind==="register"){
      const c=await A.createUserWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value);
      await A.updateProfile(c.user,{displayName:$("name").value.trim()}).catch(()=>{});
-     try{await fs.setDoc(fs.doc(db,"students",c.user.uid),{name:$("name").value.trim(),email:c.user.email,uid:c.user.uid,level:"B1.1",status:"pendiente",created_at:fs.serverTimestamp()},{merge:true})}catch(e){}
      try{const r=await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:$("name").value.trim(),email:c.user.email,phone:$("phone").value.trim(),level:$("level").value})});const j=await r.json().catch(()=>({}));msg(r.ok?"Cuenta creada ✓ Solicitud guardada en D1: Mo activa tu nivel y tu grupo.":"Cuenta creada ✓ Mo activa tu nivel y tu grupo. ("+(j.error||"solicitud no guardada")+")",1)}catch(e){msg("Cuenta creada ✓ Mo activa tu nivel y tu grupo.",1)}
      setTimeout(()=>location.href="/panel/",1400);
    }

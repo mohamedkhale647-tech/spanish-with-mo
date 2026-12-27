@@ -49,9 +49,20 @@ async function verifyFirebaseToken(request) {
   return ok ? payload : null;
 }
 
-const isTeacher = (env, payload) =>
-  (env.TEACHER_EMAILS || "").split(",").map((e) => e.trim().toLowerCase())
-    .includes((payload.email || "").toLowerCase());
+const TEACHER_EMAILS_DEFAULT = ["mohamedkhale647@gmail.com",
+  "mohammed.kh01093@gmail.com", "spanishwithmo.egy@gmail.com"];
+const normEmail = (v) => String(v || "").trim().toLowerCase()
+  .replace(/@googlemail\.com$/, "@gmail.com");
+const isTeacher = (env, payload) => new Set([
+  ...TEACHER_EMAILS_DEFAULT,
+  ...(env.TEACHER_EMAILS || "").split(",").map(normEmail).filter(Boolean),
+]).has(normEmail(payload && payload.email));
+// B1 sin subnivel = B1.1 (único B1 activo). El grupo manda: si el grupo
+// es B1.1, el alumno queda B1.1 aunque el formulario trajera otro nivel.
+const normLevel = (v) => {
+  const x = String(v || "").trim().toUpperCase();
+  return { A1: "A1.1", A2: "A2.1", B1: "B1.1", B2: "B2.1" }[x] || x;
+};
 
 
 // Reserva de plaza: columnas de perfil en students, creadas solas si faltan
@@ -825,8 +836,9 @@ function placementResult(answers) {
 async function activeStudent(env, payload) {
   const me = await env.DB.prepare(
     "SELECT id,full_name,status,group_id,level FROM students " +
-    "WHERE lower(email)=lower(?)").bind(payload.email || "").first();
-  return me && me.status === "active" ? me : null;
+    "WHERE lower(email)=lower(?)").bind(normEmail(payload.email)).first();
+  return me && me.status === "active" && me.group_id &&
+    normLevel(me.level) === "B1.1" ? me : null;
 }
 
 // ---- Búsqueda semántica (Vectorize) con alternativa en D1 ----
@@ -1408,7 +1420,7 @@ async function api(request, env, url) {
     const full_name = String(b.full_name || b.name || "").trim().slice(0, 120);
     const email = String(b.email || "").trim().toLowerCase().slice(0, 160);
     const phone = String(b.phone || b.telefono || "").replace(/[^0-9+]/g, "").slice(0, 20);
-    const level = String(b.level || "B1.1").trim().toUpperCase().slice(0, 10);
+    const level = normLevel(b.level || "B1.1").slice(0, 10);
     const LEVELS = ["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
     if (!full_name) return json({ ok: false, error: "Falta tu nombre" }, 400);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
@@ -1417,24 +1429,27 @@ async function api(request, env, url) {
       return json({ ok: false, error: "Teléfono no válido (mínimo 8 números)" }, 400);
     if (!LEVELS.includes(level))
       return json({ ok: false, error: "Nivel no válido (A1.1–B2.3)" }, 400);
+    await ensureReservaSchema(env);
     const cols = await env.DB.prepare("PRAGMA table_info(students)").all();
     const hasPhone = (cols.results || []).some((c) => c.name === "phone");
     const prev = await env.DB.prepare(
       "SELECT id,status FROM students WHERE lower(email)=lower(?)").bind(email).first();
-    if (prev) return json({ ok: true, already: true, status: prev.status,
-      message: "Ya hay una solicitud con este correo (" + prev.status + ")." });
-    if (hasPhone) {
-      await env.DB.prepare(
+    if (prev) {
+      if (prev.status === "pending")
+        await notifyTeacher(env, "solicitud", "Solicitud de acceso (recordatorio)",
+          full_name + " · " + level, prev.id);
+      return json({ ok: true, already: true, status: prev.status,
+        message: "Ya hay una solicitud con este correo (" + prev.status + ")." });
+    }
+    const ins = hasPhone
+      ? await env.DB.prepare(
         "INSERT INTO students(full_name,email,phone,level,status) VALUES(?,?,?,?,'pending')")
-        .bind(full_name, email, phone, level).run();
-    } else {
-      // TODO: falta columna phone en D1; Mohamed ejecuta el ALTER TABLE dado.
-      await env.DB.prepare(
+        .bind(full_name, email, phone, level).run()
+      : await env.DB.prepare(
         "INSERT INTO students(full_name,email,level,status) VALUES(?,?,?,'pending')")
         .bind(full_name, email, level).run();
-    }
     await notifyTeacher(env, "solicitud", "Nueva solicitud de acceso",
-      full_name + " · " + level, null);
+      full_name + " · " + level, ins.meta.last_row_id);
     return json({ ok: true, status: "pending", phone_saved: hasPhone,
       message: "Solicitud guardada. Mo revisa tu acceso y te activa el grupo." }, 201);
   }
@@ -1800,8 +1815,12 @@ async function api(request, env, url) {
       "SELECT id,recommended_level,recommended_sublevel,score,total,skill_detail,answers,audio_duration,transcript,created_at FROM placement_tests WHERE lower(email)=lower(?) OR (? IS NOT NULL AND student_id=?) ORDER BY id DESC LIMIT 1")
       .bind((payload.email || "").toLowerCase(), row ? row.id : null, row ? row.id : null)
       .first().catch(() => null);
+    const access = teacher ? { level: null, sessions: "all", tasks: "all" }
+      : row && row.status === "active" && normLevel(row.level) === "B1.1" && row.grupo
+        ? { level: "B1.1", sessions: "b1-1", tasks: "group" }
+        : { level: row ? normLevel(row.level) : null, sessions: null, tasks: null };
     return json({ ok: true, role: teacher ? "teacher" : "student", teacher,
-      email: (payload.email || "").toLowerCase(), student: row || null, placement,
+      email: normEmail(payload.email), access, student: row || null, placement,
       profile: prof ? { name: prof.full_name, phone: prof.phone,
         prefs: { lang: prof.prefs_lang || "ar",
           notif: prof.prefs_notif || "si", goal: prof.prefs_goal || "" } }
@@ -2477,6 +2496,79 @@ async function api(request, env, url) {
         active: active ? active.n : 0, active_bytes: active ? active.bytes : 0,
         retention_days: 40 } });
   }
+  const writtenMatch = url.pathname.match(
+    /^\/api\/my-tasks\/(\d+)\/submission$/);
+  if (writtenMatch && request.method === "POST") {
+    await ensureAudioTaskSchema(env);
+    const me = await activeStudent(env, payload);
+    if (!me) return json({ ok: false,
+      error: "403: solo alumnos B1.1 activos con grupo entregan tareas" }, 403);
+    const task = await env.DB.prepare(
+      "SELECT id,group_id,title,status FROM tasks WHERE id=?")
+      .bind(Number(writtenMatch[1])).first();
+    if (!task || task.status !== "published" || task.group_id !== me.group_id)
+      return json({ ok: false,
+        error: "404: esta tarea no está publicada para tu grupo" }, 404);
+    const b = await request.json().catch(() => ({}));
+    const answer = String(b.answer_text || "").trim().slice(0, 8000);
+    if (!answer) return json({ ok: false, error: "Escribe tu respuesta primero" }, 400);
+    const existing = await env.DB.prepare(
+      "SELECT id FROM task_submissions WHERE task_id=? AND student_id=?")
+      .bind(task.id, me.id).first();
+    let submissionId;
+    if (existing) {
+      submissionId = existing.id;
+      await env.DB.prepare(
+        "UPDATE task_submissions SET answer_text=?,type='escrita',task_title=?," +
+        "status='submitted',submitted_at=CURRENT_TIMESTAMP WHERE id=?")
+        .bind(answer, task.title, submissionId).run();
+    } else {
+      const r = await env.DB.prepare(
+        "INSERT INTO task_submissions(task_id,student_id,answer_text,status,type,task_title) " +
+        "VALUES(?,?,?,'submitted','escrita',?)")
+        .bind(task.id, me.id, answer, task.title).run();
+      submissionId = r.meta.last_row_id;
+    }
+    await notifyTeacher(env, "task_submission", "Tarea entregada",
+      me.full_name + " · " + task.title, me.id);
+    return json({ ok: true, submission_id: submissionId,
+      message: "Entregada ✓ Mo la revisará." }, 201);
+  }
+  if (url.pathname === "/api/my-session-submission" && request.method === "POST") {
+    await ensureAudioTaskSchema(env);
+    const me = await activeStudent(env, payload);
+    if (!me) return json({ ok: false,
+      error: "403: solo alumnos B1.1 activos con grupo entregan tareas" }, 403);
+    const b = await request.json().catch(() => ({}));
+    const sessionNum = Number(b.session_num), taskNum = Number(b.task_num);
+    const answer = String(b.answer_text || "").trim().slice(0, 8000);
+    const title = String(b.task_title || "").trim().slice(0, 200);
+    if (!Number.isInteger(sessionNum) || sessionNum < 1 || sessionNum > 8 ||
+        !Number.isInteger(taskNum) || taskNum < 1 || taskNum > 2 || !title)
+      return json({ ok: false, error: "Tarea de sesión no válida" }, 400);
+    if (!answer) return json({ ok: false, error: "Escribe tu respuesta primero" }, 400);
+    const sourceId = "b11-s" + sessionNum + "-t" + taskNum + "-u" + me.id;
+    const existing = await env.DB.prepare(
+      "SELECT id FROM task_submissions WHERE source_id=?").bind(sourceId).first();
+    let submissionId;
+    if (existing) {
+      submissionId = existing.id;
+      await env.DB.prepare(
+        "UPDATE task_submissions SET answer_text=?,status='submitted'," +
+        "submitted_at=CURRENT_TIMESTAMP WHERE id=?")
+        .bind(answer, submissionId).run();
+    } else {
+      const r = await env.DB.prepare(
+        "INSERT INTO task_submissions(task_id,student_id,answer_text,status,source_id,task_title,session,type) " +
+        "VALUES(NULL,?,?,'submitted',?,?,?,'escrita')")
+        .bind(me.id, answer, sourceId, title, String(sessionNum)).run();
+      submissionId = r.meta.last_row_id;
+    }
+    await notifyTeacher(env, "task_submission", "Tarea entregada",
+      me.full_name + " · Sesión " + sessionNum + " · " + title, me.id);
+    return json({ ok: true, submission_id: submissionId,
+      message: "Entregada ✓ Mo la revisará." }, 201);
+  }
   const audioUploadMatch = url.pathname.match(
     /^\/api\/my-tasks\/(\d+)\/audio-submission$/);
   if (audioUploadMatch && request.method === "POST") {
@@ -2645,12 +2737,14 @@ async function api(request, env, url) {
     const id = posInt(b.group_id);
     if (id) {
       const g = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?").bind(id).first();
-      return g ? { id: g.id } : { error: "El grupo no existe en D1" };
+      return g ? { id: g.id, name: g.name, level: normLevel(g.level) }
+        : { error: "El grupo no existe en D1" };
     }
     const name = str(b.group || b.grupo, 80);
     if (!name) return { id: null };
-    const g = await env.DB.prepare("SELECT id FROM groups WHERE name=?").bind(name).first();
-    return g ? { id: g.id } : { error: "El grupo «" + name + "» no existe en D1; créalo con + Grupo" };
+    const g = await env.DB.prepare("SELECT id,name,level FROM groups WHERE name=?").bind(name).first();
+    return g ? { id: g.id, name: g.name, level: normLevel(g.level) }
+      : { error: "El grupo «" + name + "» no existe en D1; créalo con + Grupo" };
   }
   async function exists(table, id) {
     return !!(await env.DB.prepare(`SELECT id FROM ${table} WHERE id=?`).bind(id).first());
@@ -3090,7 +3184,7 @@ async function api(request, env, url) {
       return json({ ok: true, items: results });
     }
     if (path === "/api/groups" && method === "POST") {
-      const b = await body(), name = str(b.name || b.nombre, 80), level = str(b.level || b.nivel, 10).toUpperCase();
+      const b = await body(), name = str(b.name || b.nombre, 80), level = normLevel(b.level || b.nivel);
       if (!name) return bad("Falta el nombre del grupo");
       if (!LEVELS.includes(level)) return bad("Nivel no válido (A1.1–B2.3, sin C1/C2)");
       const r = await env.DB.prepare("INSERT INTO groups(name,level) VALUES(?,?)").bind(name, level).run();
@@ -3127,13 +3221,16 @@ async function api(request, env, url) {
       const b = await body();
       const full_name = str(b.full_name || b.name || b.nombre, 120);
       const email = str(b.email || b.correo, 160).toLowerCase();
-      const level = str(b.level || b.nivel, 10).toUpperCase();
+      let level = normLevel(b.level || b.nivel || "B1.1");
       const status = oneOf(str(b.status, 20), ["pending","active","suspended","finished"], "pending");
       if (!full_name) return bad("Falta el nombre del estudiante");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad("Correo no válido");
       if (!LEVELS.includes(level)) return bad("Nivel no válido (A1.1–B2.3, sin C1/C2)");
       if (!status) return bad("Estado no válido");
       const g = await resolveGroup(b); if (g.error) return bad(g.error);
+      if (g.level) level = g.level;
+      if (status === "active" && !g.id)
+        return bad("Alumno activo necesita grupo: elige el grupo B1.1");
       const dup = await env.DB.prepare(
         "SELECT id,status FROM students WHERE lower(email)=lower(?)").bind(email).first();
       if (dup) return json({ ok: false, error: "409: ya existe un alumno con este correo (" +
@@ -3155,6 +3252,8 @@ async function api(request, env, url) {
       const item = await env.DB.prepare(
         "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,g.name AS grupo " +
         "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE s.id=?").bind(r.meta.last_row_id).first();
+      await notifyTeacher(env, "alumno_manual", "Alumno añadido por Mo",
+        full_name + " · " + level + (g.name ? " · " + g.name : ""), r.meta.last_row_id);
       return json({ ok: true, item }, 201);
     }
     const stuPatch = path.match(/^\/api\/students\/(\d+)$/);
@@ -3168,7 +3267,7 @@ async function api(request, env, url) {
       const next = {
         full_name: full_name === undefined ? cur.full_name : str(full_name, 120),
         email: email === undefined ? cur.email : str(email, 160).toLowerCase(),
-        level: level === undefined ? cur.level : str(level, 10).toUpperCase(),
+        level: level === undefined ? normLevel(cur.level) : normLevel(level),
         title: (b.title ?? b.titulo) === undefined ? cur.title : (str(b.title ?? b.titulo, 80) || null),
         status: b.status === undefined ? cur.status : oneOf(str(b.status, 20), ["pending","active","suspended","finished"], null),
         group_id: cur.group_id,
@@ -3180,7 +3279,14 @@ async function api(request, env, url) {
       if (b.group_id !== undefined || b.group !== undefined || b.grupo !== undefined) {
         const g = await resolveGroup(b); if (g.error) return bad(g.error);
         next.group_id = g.id;
+        if (g.level) next.level = g.level;
+      } else if (next.group_id) {
+        const g = await env.DB.prepare("SELECT level FROM groups WHERE id=?")
+          .bind(next.group_id).first();
+        if (g) next.level = normLevel(g.level);
       }
+      if (next.status === "active" && !next.group_id)
+        return bad("Alumno activo necesita grupo: elige el grupo B1.1");
       const pay = paymentFields(b, cur); if (pay.error) return bad(pay.error);
       await env.DB.prepare(
         "UPDATE students SET full_name=?,email=?,level=?,group_id=?,title=?,status=?," +
@@ -3192,6 +3298,9 @@ async function api(request, env, url) {
       const item = await env.DB.prepare(
         "SELECT s.id,s.full_name,s.email,s.level,s.group_id,s.title,s.status,g.name AS grupo " +
         "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE s.id=?").bind(id).first();
+      if (cur.status !== "active" && next.status === "active")
+        await notifyTeacher(env, "acceso_aprobado", "Acceso activado",
+          next.full_name + " · " + next.level + (item.grupo ? " · " + item.grupo : ""), id);
       return json({ ok: true, item });
     }
     // Sesiones: programar / iniciar (devuelve Zoom fijo según parte)
