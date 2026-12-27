@@ -190,10 +190,41 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
   title=title.trim().replace(/\s+/g,' ');
   var bar=document.createElement('div');bar.className='swm-repaso-bar';
   bar.innerHTML='<button type="button">⬇ Repaso: descargar actividades</button><a target="_blank" rel="noopener">Compartir con Mo por WhatsApp</a>';
-  var text='Spanish with Mo · Repaso\n'+title+'\n\n1) Escribe 5 frases con la gramática de la sesión.\n2) Elige 10 palabras del banco y haz una frase de trabajo/call center con cada una.\n3) Graba 1 minuto hablando del tema.\n4) Escribe 3 preguntas para tu compañero.\n5) Comparte este repaso con Mo.\n\nMis respuestas:\n';
+  bar.querySelector('button').textContent='⬇ Repaso PDF: descargar actividades';
+  function pdfBytes(){
+   function esc(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x00-\xFF]/g,function(c){return {'—':'-','–':'-','“':'"','”':'"','‘':"'",'’':"'",'…':'...'}[c]||''})}
+   var pages=[],ops=[],y=0;
+   function page(){ops=[];pages.push(ops);ops.push('0.06 0.23 0.43 rg 0 762 595 80 re f');ops.push('1 1 1 rg BT /F2 20 Tf 48 806 Td (Spanish with Mo) Tj ET');ops.push('1 1 1 rg BT /F1 12 Tf 48 784 Td (Repaso PDF) Tj ET');y=724}
+   function line(s,size,bold,navy){if(y<64)page();ops.push((navy?'0.06 0.23 0.43':'0.13 0.17 0.22')+' rg BT /'+(bold?'F2':'F1')+' '+size+' Tf 48 '+y+' Td ('+esc(s)+') Tj ET');y-=size+9}
+   function wrap(s,size,bold,navy){var words=s.split(' '),cur='',max=size>14?52:88;words.forEach(function(w){if((cur+' '+w).trim().length>max){line(cur.trim(),size,bold,navy);cur=w}else cur+=' '+w});if(cur.trim())line(cur.trim(),size,bold,navy)}
+   function rule(n){for(var i=0;i<n;i++){if(y<64)page();ops.push('0.75 0.80 0.86 RG 1 w 48 '+(y+4)+' m 547 '+(y+4)+' l S');y-=26}}
+   function gap(n){y-=n}
+   page();wrap(title,17,true,true);gap(8);
+   line('Nombre: ________________________________     Fecha: ________________',12,false,false);gap(14);
+   line('1) Gramática de la sesión',14,true,true);wrap('Escribe 5 frases tuyas con la gramática de hoy. Frases de tu vida real, no del libro.',12,false,false);rule(5);gap(8);
+   line('2) Palabras para trabajar',14,true,true);wrap('Elige 10 palabras del banco. Con cada palabra, escribe una frase de trabajo o call center.',12,false,false);rule(10);gap(8);
+   line('3) Habla 1 minuto',14,true,true);wrap('Graba un audio de 1 minuto hablando del tema de la sesión. Usa la gramática de hoy y 5 palabras del banco. Escúchate una vez y graba otra vez si quieres mejorar.',12,false,false);line('[ ] Grabé mi audio de 1 minuto',12,false,false);gap(14);
+   line('4) Preguntas para tu compañero',14,true,true);wrap('Escribe 3 preguntas para preguntar a tu compañero en la próxima clase.',12,false,false);rule(3);gap(8);
+   line('5) Comparte tu repaso',14,true,true);wrap('Envía este repaso y tu audio a Mo por WhatsApp. En clase corregimos juntos, sin miedo a equivocarte.',12,false,false);
+   var objs=[],offsets=[];
+   function obj(s){objs.push(s);return objs.length}
+   var font1=obj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+   var font2=obj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+   var pageIds=pages.map(function(p){var stream=p.join('\n');var content=obj('<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');return obj('<< /Type /Page /Parent PAGES /MediaBox [0 0 595 842] /Resources << /Font << /F1 '+font1+' 0 R /F2 '+font2+' 0 R >> >> /Contents '+content+' 0 R >>')});
+   var pagesId=obj('<< /Type /Pages /Kids ['+pageIds.map(function(id){return id+' 0 R'}).join(' ')+'] /Count '+pageIds.length+' >>');
+   objs=objs.map(function(o){return o.replace('PAGES',pagesId+' 0 R')});
+   var catalog=obj('<< /Type /Catalog /Pages '+pagesId+' 0 R >>');
+   var out='%PDF-1.4\n';
+   objs.forEach(function(o,i){offsets[i]=out.length;out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+   var xref=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+   offsets.forEach(function(o){out+=('0000000000'+o).slice(-10)+' 00000 n \n'});
+   out+='trailer\n<< /Size '+(objs.length+1)+' /Root '+catalog+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+   var bytes=new Uint8Array(out.length);for(var i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;return bytes;
+  }
   bar.querySelector('button').onclick=function(){
-   var blob=new Blob([text],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');
-   a.href=URL.createObjectURL(blob);a.download='repaso-spanish-with-mo.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+   var slug=(location.pathname.match(/b11-s0[1-8]-[a-z-]+/)||['spanish-with-mo'])[0];
+   var blob=new Blob([pdfBytes()],{type:'application/pdf'});var a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='repaso-'+slug+'.pdf';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
   };
   bar.querySelector('a').href='https://wa.me/201093486391?text='+encodeURIComponent('Hola Mo, te comparto mi repaso de '+title);
   document.body.appendChild(bar);
