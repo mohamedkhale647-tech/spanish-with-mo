@@ -5845,19 +5845,9 @@
     auto.appendChild(listaAuto);
     cont.appendChild(auto);
 
-    var creditos = seccionLibro("Créditos de las fotos");
-    var vistos = {};
-    FRASES.concat([{credito:"Foto: Ivan S · Pexels",enlace:"https://www.pexels.com/photo/black-backpack-on-yellow-couch-beside-boxes-8962864/"}]).forEach(function(f){
-      if (vistos[f.enlace]) return;
-      vistos[f.enlace] = true;
-      var pc = el("p","mini-credito");
-      var a = el("a",null,f.credito);
-      a.href = f.enlace; a.target = "_blank"; a.rel = "noopener";
-      pc.appendChild(a);
-      creditos.appendChild(pc);
-    });
-    creditos.appendChild(el("p",null,"Lectura y palabras de viaje: Viva el Vocabulario B1-B2, Unidad 10B, p. 60. Forma y usos: progresión B1 del Plan Curricular del Instituto Cervantes; ejemplos de trabajo de Gramática de uso del español, unidades 84 y 90."));
-    cont.appendChild(creditos);
+    /* Sin lista de créditos al final (orden de Mohamed): cada foto lleva
+       su crédito pequeño debajo. Solo queda la línea de fuentes. */
+    auto.appendChild(el("p","mini-credito","Fuentes: Viva el Vocabulario B1-B2, Unidad 10B, p. 60 · Plan Curricular del Instituto Cervantes (B1) · Gramática de uso del español, unidades 84 y 90."));
   }
   function abrirLibro(){
     construirLibro();
@@ -6244,15 +6234,8 @@
       y -= 10;
     });
 
-    /* ---------- Créditos ---------- */
-    seccion("Créditos de las fotos");
-    var vistos = {};
-    FRASES.concat([{credito:"Foto: Ivan S · Pexels",enlace:"https://www.pexels.com/photo/black-backpack-on-yellow-couch-beside-boxes-8962864/"}]).forEach(function(f){
-      if (vistos[f.enlace]) return;
-      vistos[f.enlace] = true;
-      parrafo(f.credito + " — " + f.enlace, { tam:9.5, color:SUAVE, inter:14 });
-    });
-    parrafo("Lectura y palabras de viaje: Viva el Vocabulario B1-B2, Unidad 10B, p. 60. Forma y usos: progresión B1 del Plan Curricular del Instituto Cervantes; ejemplos de trabajo de Gramática de uso del español, unidades 84 y 90.",
+    /* ---------- Fuentes (sin lista de créditos: va bajo cada foto) ---------- */
+    parrafo("Fuentes: Viva el Vocabulario B1-B2, Unidad 10B, p. 60 · Plan Curricular del Instituto Cervantes (B1) · Gramática de uso del español, unidades 84 y 90.",
       { tam:9.5, color:SUAVE, inter:14, despues:6 });
 
     /* ---------- Pie de cada página y montaje ---------- */
