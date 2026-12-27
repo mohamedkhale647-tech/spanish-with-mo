@@ -18,7 +18,7 @@
   "main": "src/worker.js",
   "name": "spanish-with-mo-site",
   "vars": {
-    "TEACHER_EMAILS": "mohamedkhale647@gmail.com"
+    "TEACHER_EMAILS": "mohamedkhale647@gmail.com,mohammed.kh01093@gmail.com"
   },
   "durable_objects": {
     "bindings": [

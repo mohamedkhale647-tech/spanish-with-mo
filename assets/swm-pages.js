@@ -40,7 +40,7 @@ async function estadoAcceso(){
  try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
   const u=await new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();r(x)});setTimeout(()=>r(auth.currentUser),4000)});
   if(!u)return"visitante";
-  if((u.email||"").toLowerCase()==="mohamedkhale647@gmail.com")return"activo";
+  if(TEACHER_EMAILS.includes((u.email||"").toLowerCase()))return"activo";
   try{const t=await u.getIdToken();const j=await(await fetch("/api/me",{headers:{Authorization:"Bearer "+t}})).json();
    if(j.student&&/activ/i.test(j.student.status||""))return"activo";
    if(j.student)return"pendiente";}catch(e){}
@@ -97,8 +97,18 @@ async function fb(){
  const app=initializeApp(CFG);return{auth:getAuth(app),db:fs.getFirestore(app),A:await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),fs};
 }
 const $=id=>document.getElementById(id);
+const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com"];
 function msg(t,ok){const m=$("m");m.textContent=t;m.className="msg "+(ok?"ok":"err")}
-const next=()=>{const n=new URLSearchParams(location.search).get("next");return n&&n.startsWith("/")?n:"/panel/"};
+const next=()=>{const n=new URLSearchParams(location.search).get("next");return n&&n.startsWith("/")?n:null};
+async function destinoPorRol(u){
+ const n=next();
+ let teacher=TEACHER_EMAILS.includes(String(u&&u.email||"").toLowerCase());
+ try{const t=await u.getIdToken();
+  const j=await(await fetch("/api/me",{headers:{Authorization:"Bearer "+t}})).json();
+  if(j&&typeof j.teacher==="boolean")teacher=j.teacher;}catch(e){}
+ if(teacher)return(!n||n==="/panel/"||n==="/perfil/")?"/app/profesor/":n;
+ return n||"/panel/";
+}
 export async function authPage(kind){
  const T={login:["Entrar","Entra con tu cuenta para ver tus sesiones, tareas y calendario."],
   register:["Crear cuenta","Crea tu cuenta de estudiante. Mo activa tu nivel y tu grupo."],
@@ -128,7 +138,7 @@ export async function authPage(kind){
  $("go").onclick=async()=>{
   $("go").disabled=true;
   try{
-   if(kind==="login"){await A.signInWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value);location.href=next()}
+   if(kind==="login"){const c=await A.signInWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value);msg("Entraste como "+(c.user.email||"")+". Abriendo tu panel…",1);location.href=await destinoPorRol(c.user)}
    else if(kind==="register"){
      const c=await A.createUserWithEmailAndPassword(auth,$("email").value.trim(),$("pass").value);
      await A.updateProfile(c.user,{displayName:$("name").value.trim()}).catch(()=>{});
@@ -157,5 +167,5 @@ export async function authPage(kind){
  };
  const g=$("google");if(g)g.onclick=async()=>{try{const c=await A.signInWithPopup(auth,new A.GoogleAuthProvider());
      if(kind==="register"){try{await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:$("name").value.trim()||c.user.displayName||"",email:c.user.email,phone:$("phone").value.trim(),level:$("level").value})})}catch(e){}}
-     location.href=next()}catch(e){msg("No se pudo entrar con Google: "+(e.code||e.message))}};
+     msg("Entraste como "+(c.user.email||"")+". Abriendo tu panel…",1);location.href=await destinoPorRol(c.user)}catch(e){msg("No se pudo entrar con Google: "+(e.code||e.message))}};
 }

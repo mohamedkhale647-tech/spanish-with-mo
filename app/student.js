@@ -74,7 +74,7 @@ function bellInit(u){
 }
 
 // Ningun placeholder tecnico visible: si una capa vieja inyecta un
-// elemento tipo __REMOVE_SOL__ en el menu, se quita al momento.
+// elemento tecnico en el menu, se quita al momento.
 function cleanPlaceholders(){
  document.querySelectorAll(".nav a,.sidebar a,.side a,nav a").forEach(a=>{
   if(/^__[A-Z][A-Z_]*__$/.test(a.textContent.trim()))a.remove()});
@@ -518,7 +518,9 @@ async historial(u,p){
  <p class="row"><a class="btn navy" href="/mis-tareas/">Ir a mis tareas</a><a class="btn" href="/asistencia/">Ver asistencia</a></p></section>`;
 }
 ,async directorio(u,p){
- const students=(await all("students")).filter(x=>!/test|prueba|example/i.test(x.email||""));
+ const grp=String(p.group||p.grupo||"");
+ const rows=isTeacherUser(u)?await all("students"):(grp?await groupAll("students",u,grp):[]);
+ const students=rows.filter(x=>!/test|prueba|example/i.test(x.email||"")&&(isTeacherUser(u)||String(x.group||x.grupo||"")===grp));
  const card=x=>`<section class="card"><div class="ava">${esc((clean(x.name||x.nombre||x.email||"?")[0]||"?").toUpperCase())}</div><h2>${esc(clean(x.name||x.nombre||"Estudiante"))}</h2><p><span class="tag">${esc(x.level||x.nivel||"B1.1")}</span> <span class="tag">${esc(x.group||x.grupo||"Sin grupo")}</span></p><p><a href="/comunidad/">Ver comunidad →</a></p></section>`;
  $("body").innerHTML=`<section class="kpis">${kpi(students.length,"Estudiantes egipcios")}${kpi(p.group||p.grupo||"—","Tu grupo")}${kpi(p.level||p.nivel||"B1.1","Tu nivel")}</section>
  <section class="card" style="margin-bottom:18px"><label>Buscar compañero</label><input id="q" placeholder="Nombre, nivel o grupo…"></section>
@@ -594,6 +596,7 @@ async historial(u,p){
 }
 
 ,async solicitudes(u,p){
+ if(!isTeacherUser(u)){$("body").innerHTML=`<div class="msg"><b>Solo para el profesor.</b> Entraste con <b>${esc(u.email||"")}</b> y ese correo no está en la lista de profesores.</div>`;return}
  const students=(await all("students")).filter(x=>!/test|prueba|example/i.test(x.email||""));
  const pend=students.filter(x=>/pend/i.test(x.status||x.estado||"")||!(x.level||x.nivel)||!(x.group||x.grupo));
  $("body").innerHTML=`<section class="kpis">${kpi(pend.length,"Solicitudes pendientes")}${kpi(students.length,"Estudiantes registrados")}</section>
@@ -606,6 +609,7 @@ async historial(u,p){
   catch(e){$("m").textContent="No se pudo activar (reglas de Firestore para students): "+(e.code||e.message)}}});
 }
 ,async gestion(u,p){
+ if(!isTeacherUser(u)){$("body").innerHTML=`<div class="msg"><b>Solo para el profesor.</b> Entraste con <b>${esc(u.email||"")}</b> y ese correo no está en la lista de profesores.</div>`;return}
  const [students,subs]=await Promise.all([all("students"),ownAll("ent_Submission",u)]);
  const list=students.filter(x=>!/test|prueba|example/i.test(x.email||""));
  const byEmail={};subs.forEach(x=>{const e=String(x.student_email||x.email||"").toLowerCase();byEmail[e]=(byEmail[e]||0)+1});
