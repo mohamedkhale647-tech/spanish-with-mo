@@ -48,6 +48,16 @@
   "ai": {
     "binding": "AI"
   },
+  // Workers KV (plan gratuito): binding sin id = Cloudflare aprovisiona el
+  // namespace solo al desplegar desde GitHub; Mo no tiene que crearlo en el
+  // panel ni pegar ninguna clave. Caché SOLO de datos públicos (catálogo
+  // seguro, niveles, WhatsApp Business público); D1 es la fuente de verdad
+  // y si KV no responde el Worker cae a memoria + D1 con aviso en /api/health.
+  "kv_namespaces": [
+    {
+      "binding": "PUBLIC_CACHE"
+    }
+  ],
   // AI Search (plan gratuito): namespace creado por Mo "spanish-with-mo",
   // instancia "broken-art-8512". El binding no necesita clave y el Worker
   // sube/indexa solo el catálogo seguro con items.upload; Mo no tiene que

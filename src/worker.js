@@ -567,6 +567,74 @@ const SEARCH_CATALOG=[
  {id:"tareas",type:"Tareas",title:"Mis tareas",url:"/mis-tareas/",desc:"Tus tareas de gramática y vocabulario, entregas y comentarios de Mo.",kw:"tareas gramática vocabulario entrega واجب مهام قواعد مفردات"},
  {id:"progreso",type:"Progreso",title:"Mi progreso",url:"/progreso/",desc:"Tu actividad, respuestas, notas y qué repasar.",kw:"progreso notas actividad errores تقدم درجات أخطاء نشاط"},
 ];
+
+// ---- Workers KV: caché rápido SOLO de datos públicos ----
+// Binding PUBLIC_CACHE (kv_namespaces sin id: Cloudflare lo aprovisiona
+// solo al desplegar desde GitHub, sin paso de Mo en el panel y sin clave).
+// Guarda únicamente: catálogo seguro de sesiones/expresiones/recursos,
+// estructura pública de niveles y el número WhatsApp Business público.
+// Nunca datos de alumnos, secretos, enlaces Zoom, plantillas ni respuestas
+// ocultas. D1 sigue siendo la fuente de verdad: KV es solo caché con TTL
+// y se invalida al cambiar el ajuste público. Si KV no está enlazado o no
+// responde, cae a memoria del Worker (60 s) y después a D1/código, con el
+// origen declarado en la respuesta (cache: "kv" | "memoria" | "d1").
+const publicCacheMemory=new Map();
+const PUBLIC_CACHE_MEMORY_MS=60*1000;
+function publicCacheHash(text){
+  let h=2166136261;
+  for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}
+  return (h>>>0).toString(16);
+}
+async function publicCacheGet(env,key,producer,ttlSeconds){
+  const now=Date.now();
+  const mem=publicCacheMemory.get(key);
+  if(mem&&mem.exp>now) return {value:mem.value,cache:"memoria",kv:!!env.PUBLIC_CACHE};
+  if(env.PUBLIC_CACHE){
+    try{
+      const hit=await env.PUBLIC_CACHE.get(key,"json");
+      if(hit&&Object.prototype.hasOwnProperty.call(hit,"value")){
+        publicCacheMemory.set(key,{value:hit.value,exp:now+PUBLIC_CACHE_MEMORY_MS});
+        return {value:hit.value,cache:"kv",kv:true,updated_at:hit.updated_at||null};
+      }
+    }catch(e){/* cae a D1/código */}
+  }
+  const value=await producer();
+  publicCacheMemory.set(key,{value,exp:now+PUBLIC_CACHE_MEMORY_MS});
+  if(env.PUBLIC_CACHE){
+    try{
+      await env.PUBLIC_CACHE.put(key,JSON.stringify({value,
+        updated_at:new Date(now).toISOString()}),
+        {expirationTtl:Math.max(60,ttlSeconds||3600)});
+      return {value,cache:"kv",kv:true,filled:true};
+    }catch(e){/* memoria + D1 siguen sirviendo */}
+  }
+  return {value,cache:"d1",kv:!!env.PUBLIC_CACHE,
+    aviso:"Workers KV aún no responde: caché de memoria del Worker y D1 como fuente."};
+}
+async function publicCachePut(env,key,value,ttlSeconds){
+  publicCacheMemory.set(key,{value,exp:Date.now()+PUBLIC_CACHE_MEMORY_MS});
+  if(!env.PUBLIC_CACHE) return false;
+  try{
+    await env.PUBLIC_CACHE.put(key,JSON.stringify({value,
+      updated_at:new Date().toISOString()}),
+      {expirationTtl:Math.max(60,ttlSeconds||3600)});
+    return true;
+  }catch(e){ return false; }
+}
+function publicCatalogValue(){
+  return {entries:SEARCH_CATALOG.map(({kw,...rest})=>rest),
+    sessions:SEARCH_CATALOG.filter(x=>x.type==="Sesión B1.1")
+      .map(({kw,...rest})=>rest),
+    expressions:SEARCH_CATALOG.filter(x=>x.type==="Expresiones")
+      .map(({kw,...rest})=>rest)};
+}
+async function publicCatalogCache(env){
+  const key="public:catalog:v1:"+publicCacheHash(JSON.stringify(SEARCH_CATALOG));
+  return publicCacheGet(env,key,async()=>publicCatalogValue(),86400);
+}
+const PUBLIC_CONTACT_KEY="public:settings:contact:v1";
+const PUBLIC_LEVELS_KEY="public:levels:v1";
+
 async function ensureSearchSchema(env){
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS search_catalog("+
     "id TEXT PRIMARY KEY,type TEXT,title TEXT,url TEXT,desc TEXT,kw TEXT)").run();
@@ -834,7 +902,12 @@ async function api(request, env, url) {
       counts[t] = row ? row.n : 0;
     }
     const aiSearchCatalog=await ensureAiSearchCatalog(env);
+    const publicCache=await publicCatalogCache(env).catch(e=>({cache:"d1",kv:!!env.PUBLIC_CACHE,error:String(e&&e.message||e).slice(0,160)}));
     return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, ai_search_namespace: AI_SEARCH_NAMESPACE, ai_search_instance: AI_SEARCH_INSTANCE, ai_search_catalog: aiSearchCatalog, agent: true, agent_tracing: "d1", audio_storage: "d1-chunks",
+      workers_kv: !!env.PUBLIC_CACHE,
+      public_cache: { binding: "PUBLIC_CACHE", cache: publicCache.cache,
+        kv: !!publicCache.kv, catalog_entries: SEARCH_CATALOG.length,
+        aviso: publicCache.aviso||null, error: publicCache.error||null },
       audio_limits: { seconds: AUDIO_MAX_SECONDS, bytes: AUDIO_MAX_BYTES,
         daily: AUDIO_DAILY_LIMIT, retention_days: 40 },
       audio_expired_deleted: audioExpiredDeleted, counts });
@@ -843,12 +916,15 @@ async function api(request, env, url) {
     // Estructura de todo el sitio: 12 subniveles A1.1–B2.3, sin C1/C2.
     // Solo B1.1 está activo; el resto sigue Próximamente hasta construirlo
     // uno a uno con recursos y medición contra la Sesión 6. Marketing hasta B1.
-    const subs = ["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3",
-      "B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
-    return json({ ok: true, marketing_hasta: "B1", subniveles: subs.map((s) => ({
-      subnivel: s, nivel: s.slice(0, 2),
-      estado: s === "B1.1" ? "activo" : "proximamente",
-    })) });
+    const cached=await publicCacheGet(env,PUBLIC_LEVELS_KEY,async()=>{
+      const subs = ["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3",
+        "B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
+      return { marketing_hasta: "B1", subniveles: subs.map((s) => ({
+        subnivel: s, nivel: s.slice(0, 2),
+        estado: s === "B1.1" ? "activo" : "proximamente",
+      })) };
+    },86400);
+    return json({ ok: true, cache: cached.cache, kv: cached.kv, ...cached.value });
   }
   if (url.pathname === "/api/access-request" && request.method === "POST") {
     // Solicitud de acceso del alumno: nombre, correo, teléfono, nivel.
@@ -994,16 +1070,27 @@ async function api(request, env, url) {
     headers.set("x-chat-room", encodeURIComponent(row.group_name || "Tu grupo"));
     return stub.fetch(new Request(request.url, { headers }));
   }
+  if (url.pathname === "/api/public/catalog" && request.method === "GET") {
+    // Catálogo público seguro (sesiones, expresiones, recursos) servido
+    // desde Workers KV; sin respuestas ocultas ni datos de alumnos.
+    const cached=await publicCatalogCache(env);
+    return json({ ok: true, cache: cached.cache, kv: cached.kv,
+      aviso: cached.aviso||null, ...cached.value });
+  }
   if (url.pathname === "/api/settings/contact" && request.method === "GET") {
     // Número WhatsApp de negocio público para botones del sitio. Si Mo aún no
     // guardó el número Business, el front usa el número actual de reserva.
     try {
-      await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings(" +
-        "key TEXT PRIMARY KEY,value TEXT,updated_at TEXT)").run();
-      const row = await env.DB.prepare(
-        "SELECT value FROM settings WHERE key='whatsapp_business'").first();
-      return json({ ok: true, whatsapp_business: row ? row.value || "" : "" });
-    } catch { return json({ ok: true, whatsapp_business: "" }); }
+      const cached=await publicCacheGet(env,PUBLIC_CONTACT_KEY,async()=>{
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings(" +
+          "key TEXT PRIMARY KEY,value TEXT,updated_at TEXT)").run();
+        const row = await env.DB.prepare(
+          "SELECT value FROM settings WHERE key='whatsapp_business'").first();
+        return { whatsapp_business: row ? row.value || "" : "" };
+      },3600);
+      return json({ ok: true, cache: cached.cache, kv: cached.kv,
+        aviso: cached.aviso||null, ...cached.value });
+    } catch { return json({ ok: true, cache: "d1", kv: !!env.PUBLIC_CACHE, whatsapp_business: "" }); }
   }
   if (url.pathname === "/api/search" && request.method === "GET") {
     // Búsqueda en sesiones/expresiones/recursos (catálogo seguro, público).
@@ -1299,7 +1386,11 @@ async function api(request, env, url) {
       const batch = [stmt.bind("whatsapp_business", num)];
       if (templates) batch.push(stmt.bind("whatsapp_templates", JSON.stringify(templates)));
       await env.DB.batch(batch);
-      return json({ ok: true, fuente: "D1", whatsapp_business: num,
+      // Solo el número público va a KV; las plantillas nunca salen de D1.
+      const kvUpdated=await publicCachePut(env,PUBLIC_CONTACT_KEY,
+        { whatsapp_business: num },3600);
+      return json({ ok: true, fuente: "D1", kv: !!env.PUBLIC_CACHE,
+        kv_updated: kvUpdated, whatsapp_business: num,
         whatsapp_templates: templates });
     }
     return json({ ok: false, error: "405: método no permitido" }, 405);

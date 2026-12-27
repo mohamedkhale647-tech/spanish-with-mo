@@ -306,3 +306,27 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   Al eliminar la entrega se borra también el audio al momento.
 - R2 queda como etapa posterior si el volumen crece; el límite total
   interno actual es 500 MB de audios activos para proteger el plan gratis.
+
+
+## Workers KV — caché público (2026-12-27)
+- Binding `kv_namespaces` → `PUBLIC_CACHE`, **sin id**: Cloudflare
+  aprovisiona el namespace automáticamente al desplegar desde GitHub
+  (automatic provisioning). Mo no tiene que pulsar **Create a KV
+  namespace** ni pegar ninguna clave; el id no vuelve al repo, se ve en
+  el panel si hace falta.
+- Qué guarda, solo datos públicos: catálogo seguro de sesiones B1.1,
+  expresiones y recursos (`GET /api/public/catalog`, clave con hash del
+  catálogo, TTL 24 h), estructura pública de niveles (`GET /api/levels`,
+  TTL 24 h) y número WhatsApp Business público
+  (`GET /api/settings/contact`, TTL 1 h; al guardarlo el profesor se
+  actualiza KV en el mismo momento).
+- Qué **nunca** guarda: datos de alumnos, secretos, enlaces Zoom,
+  plantillas WhatsApp, respuestas ocultas ni consultas de búsqueda.
+  D1 sigue siendo la fuente de verdad; KV es solo caché.
+- Respaldo: memoria del Worker (60 s) y después D1/código. Cada respuesta
+  declara su origen (`cache: "kv" | "memoria" | "d1"`) y `/api/health`
+  muestra `workers_kv` y `public_cache` con aviso si KV aún no responde.
+  Si tras el despliegue `workers_kv` saliera `false`, el paso de Mo sería:
+  Cloudflare → **Workers KV** → **Create a KV namespace** → nombre
+  `spanish-with-mo-site-PUBLIC_CACHE` y avisar; mientras tanto el sitio
+  funciona igual con memoria + D1.
