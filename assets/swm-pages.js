@@ -40,7 +40,8 @@ async function estadoAcceso(){
  try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
   const u=await new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();r(x)});setTimeout(()=>r(auth.currentUser),4000)});
   if(!u)return"visitante";
-  if(TEACHER_EMAILS.includes((u.email||"").toLowerCase()))return"activo";
+  if((u.emailVerified||(u.providerData||[]).some(x=>x.providerId==="google.com"))&&
+   TEACHER_EMAILS.includes((u.email||"").toLowerCase()))return"activo";
   try{const t=await u.getIdToken();const j=await(await fetch("/api/me",{headers:{Authorization:"Bearer "+t}})).json();
    if(j.teacher||(j.access&&j.access.sessions==="b1-1"))return"activo";
    if(j.student)return"pendiente";}catch(e){}
@@ -100,12 +101,16 @@ function msg(t,ok){const m=$("m");m.textContent=t;m.className="msg "+(ok?"ok":"e
 const next=()=>{const n=new URLSearchParams(location.search).get("next");return n&&n.startsWith("/")?n:null};
 async function destinoPorRol(u){
  const n=next();
- let teacher=TEACHER_EMAILS.includes(String(u&&u.email||"").toLowerCase());
- try{const t=await u.getIdToken();
-  const j=await(await fetch("/api/me",{headers:{Authorization:"Bearer "+t}})).json();
-  if(j&&typeof j.teacher==="boolean")teacher=j.teacher;}catch(e){}
+ const t=await u.getIdToken(true);
+ const j=await(await fetch("/api/access-cookie",{method:"POST",
+  headers:{Authorization:"Bearer "+t}})).json().catch(()=>({}));
+ const teacher=j.role==="teacher";
+ const activeB11=j.access&&j.access.state==="active_b11";
+ const teacherRoute=n&&/^\/(app\/(profesor|alumnos|rendimiento|tareas|calendario|herramientas|acceso|bi)|profesor|gestion|solicitudes)(\/|$)/.test(n);
+ const b11Route=n&&/^\/(es\/clase\/b11-|mis-tareas|notificaciones|comunidad|recursos|biblioteca|calendario|asistencia|directorio|historial|pagos|progreso)(\/|$)/.test(n);
  if(teacher)return(!n||n==="/panel/"||n==="/perfil/"||n==="/mis-tareas/")?"/app/profesor/":n;
- return n||"/panel/";
+ if(teacherRoute||(b11Route&&!activeB11))return"/panel/";
+ return n||j.destination||"/panel/";
 }
 export async function authPage(kind){
  const T={login:["Entrar","Entra con tu cuenta para ver tus sesiones, tareas y calendario."],
@@ -126,7 +131,7 @@ export async function authPage(kind){
   ${kind!=="register"?`<a href="/register/">Crear cuenta</a>`:""}</div></section>`,"");
  let auth,db,A,fs;
  try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
- if(new URLSearchParams(location.search).get("salir")){await A.signOut(auth).catch(()=>{});msg("Sesión cerrada. Hasta pronto.",1)}
+ if(new URLSearchParams(location.search).get("salir")){await fetch("/api/access-cookie",{method:"DELETE"}).catch(()=>{});await A.signOut(auth).catch(()=>{});msg("Sesión cerrada. Hasta pronto.",1)}
  else if(standaloneLogin)msg("");
  if(kind==="mfa"){
    A.onAuthStateChanged(auth,u=>{

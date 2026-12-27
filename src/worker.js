@@ -21,7 +21,9 @@ const b64url = (s) => {
 
 async function verifyFirebaseToken(request) {
   const auth = request.headers.get("authorization") || "";
-  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  return verifyFirebaseTokenValue(auth.startsWith("Bearer ") ? auth.slice(7) : "");
+}
+async function verifyFirebaseTokenValue(token) {
   const parts = token.split(".");
   if (parts.length !== 3) return null;
   let header, payload;
@@ -53,7 +55,10 @@ const TEACHER_EMAILS_DEFAULT = ["mohamedkhale647@gmail.com",
   "mohammed.kh01093@gmail.com", "spanishwithmo.egy@gmail.com"];
 const normEmail = (v) => String(v || "").trim().toLowerCase()
   .replace(/@googlemail\.com$/, "@gmail.com");
-const isTeacher = (env, payload) => new Set([
+const identityVerified = (payload) => !!payload &&
+  (payload.email_verified === true ||
+   (payload.firebase && payload.firebase.sign_in_provider === "google.com"));
+const isTeacher = (env, payload) => identityVerified(payload) && new Set([
   ...TEACHER_EMAILS_DEFAULT,
   ...(env.TEACHER_EMAILS || "").split(",").map(normEmail).filter(Boolean),
 ]).has(normEmail(payload && payload.email));
@@ -63,6 +68,53 @@ const normLevel = (v) => {
   const x = String(v || "").trim().toUpperCase();
   return { A1: "A1.1", A2: "A2.1", B1: "B1.1", B2: "B2.1" }[x] || x;
 };
+// Acceso determinista: Firebase identifica; D1 decide rol, estado, grupo y
+// nivel. El nivel efectivo es el del grupo asignado, nunca un nivel suelto.
+const emailVariants = (email) => {
+  const e = normEmail(email);
+  return e.endsWith("@gmail.com")
+    ? [e, e.replace(/@gmail\.com$/, "@googlemail.com")] : [e, e];
+};
+async function studentByEmail(env, email) {
+  const [a, b] = emailVariants(email);
+  return env.DB.prepare(
+    "SELECT s.id,s.full_name,s.email,s.level,s.title,s.status,s.group_id," +
+    "s.suggested_level,s.payment_total,s.payment_currency,s.payment_plan," +
+    "s.payment_first_status,s.payment_second_status,g.name AS grupo," +
+    "g.level AS group_level FROM students s " +
+    "LEFT JOIN groups g ON g.id=s.group_id " +
+    "WHERE lower(s.email) IN (?,?) ORDER BY s.id DESC")
+    .bind(a, b).first().catch(() => null);
+}
+async function accessFor(env, payload) {
+  const verified = identityVerified(payload);
+  const teacher = verified && isTeacher(env, payload);
+  const student = teacher ? null : await studentByEmail(env, payload && payload.email);
+  const level = student ? normLevel(student.group_id ? student.group_level : student.level) : null;
+  const activeB11 = !!(verified && student && student.status === "active" &&
+    student.group_id && level === "B1.1");
+  const state = teacher ? "teacher" : !verified ? "unverified"
+    : activeB11 ? "active_b11"
+    : student && student.status === "active" ? "active_other"
+    : student ? String(student.status || "pending") : "unassigned";
+  return { teacher, verified, student, level, activeB11, state,
+    destination: teacher ? "/app/profesor/" : "/panel/",
+    access: teacher ? { level: null, sessions: "all", tasks: "all", state }
+      : activeB11 ? { level: "B1.1", group_id: student.group_id,
+          group: student.grupo, sessions: "b1-1", tasks: "group", state }
+      : { level, group_id: student ? student.group_id : null,
+          group: student ? student.grupo : null, sessions: null, tasks: null, state } };
+}
+const ACCESS_COOKIE = "swm_access";
+function cookieValue(request, name) {
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(";")) {
+    const i = part.indexOf("=");
+    if (i > 0 && part.slice(0, i).trim() === name)
+      return decodeURIComponent(part.slice(i + 1).trim());
+  }
+  return "";
+}
 
 
 // Reserva de plaza: columnas de perfil en students, creadas solas si faltan
@@ -220,7 +272,7 @@ function decodeChatImage(value, mime) {
 }
 function chatMessageView(r) {
   return { id: r.id, group_id: r.group_id, name: r.author_name,
-    author_email: r.author_email, teacher: !!r.is_teacher,
+    teacher: !!r.is_teacher,
     text: r.body || "", image_mime: r.image_mime || null,
     image_size: r.image_size || null, image_name: r.image_name || null,
     created_at: r.created_at };
@@ -230,16 +282,15 @@ async function sha256hex(text) {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 async function chatAccess(env, payload) {
-  const teacher = isTeacher(env, payload);
+  const teacher = identityVerified(payload) && isTeacher(env, payload);
   if (teacher) {
     const { results } = await env.DB.prepare(
       "SELECT id,name,level FROM groups ORDER BY level,name").all();
     return { teacher, name: "Mo · Profesor", rooms: results || [] };
   }
-  const me = await env.DB.prepare(
-    "SELECT id,full_name,status,group_id FROM students WHERE lower(email)=lower(?)")
-    .bind(payload.email || "").first();
-  if (!me || me.status !== "active" || !me.group_id)
+  const acc = await accessFor(env, payload);
+  const me = acc.student;
+  if (!acc.activeB11)
     return { teacher, name: null, rooms: [], me };
   const g = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?")
     .bind(me.group_id).first();
@@ -834,11 +885,8 @@ function placementResult(answers) {
 }
 
 async function activeStudent(env, payload) {
-  const me = await env.DB.prepare(
-    "SELECT id,full_name,status,group_id,level FROM students " +
-    "WHERE lower(email)=lower(?)").bind(normEmail(payload.email)).first();
-  return me && me.status === "active" && me.group_id &&
-    normLevel(me.level) === "B1.1" ? me : null;
+  const acc = await accessFor(env, payload);
+  return acc.activeB11 ? { ...acc.student, level: "B1.1" } : null;
 }
 
 // ---- Búsqueda semántica (Vectorize) con alternativa en D1 ----
@@ -1204,6 +1252,9 @@ async function groundedAnswer(env,q,sources){
 async function api(request, env, url) {
   if (!env.DB) return json({ ok: false, error: "D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
+    const hp = await verifyFirebaseToken(request);
+    if (!hp || !identityVerified(hp) || !isTeacher(env, hp))
+      return json({ ok: true, service: "Spanish with Mo" });
     await ensureFeatureSchema(env);
     await ensureReviewSchema(env);
     await ensureStudentNotifSchema(env);
@@ -1343,19 +1394,13 @@ async function api(request, env, url) {
     let studentId = null, studentCreated = false;
     try {
       await ensureFeatureSchema(env);
-      const prev = email ? await env.DB.prepare(
-        "SELECT id FROM students WHERE lower(email)=lower(?)").bind(email).first()
+      const prev = email ? await studentByEmail(env, email)
         : await env.DB.prepare(
           "SELECT id FROM students WHERE replace(replace(replace(phone,' ',''),'-',''),'(','') IN (?,?,?) ORDER BY id DESC")
           .bind(phone, phone.replace(/^\+20/, "0"), phone.replace(/^\+/, "00")).first();
       if (prev) {
-        studentId = prev.id;
-        await env.DB.prepare(
-          "UPDATE students SET full_name=?,phone=COALESCE(?,phone)," +
-          "assessment_level=?,assessment_score=?,assessment_total=?," +
-          "assessment_detail=?,suggested_level=? WHERE id=?")
-          .bind(full_name, phone || null, res.level, res.score, res.total,
-            res.detail, res.sublevel, prev.id).run();
+        // Público sin verificar: no se toca ni se enlaza una cuenta existente.
+        studentId = null;
       } else {
         const ins = await env.DB.prepare(
           "INSERT INTO students(full_name,email,phone,level,status,assessment_level," +
@@ -1418,7 +1463,7 @@ async function api(request, env, url) {
     // Se guarda en D1 con estado pending; Mohamed aprueba desde el panel.
     const b = await request.json().catch(() => ({}));
     const full_name = String(b.full_name || b.name || "").trim().slice(0, 120);
-    const email = String(b.email || "").trim().toLowerCase().slice(0, 160);
+    const email = normEmail(String(b.email || "").trim().slice(0, 160));
     const phone = String(b.phone || b.telefono || "").replace(/[^0-9+]/g, "").slice(0, 20);
     const level = normLevel(b.level || "B1.1").slice(0, 10);
     const LEVELS = ["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
@@ -1432,15 +1477,10 @@ async function api(request, env, url) {
     await ensureReservaSchema(env);
     const cols = await env.DB.prepare("PRAGMA table_info(students)").all();
     const hasPhone = (cols.results || []).some((c) => c.name === "phone");
-    const prev = await env.DB.prepare(
-      "SELECT id,status FROM students WHERE lower(email)=lower(?)").bind(email).first();
-    if (prev) {
-      if (prev.status === "pending")
-        await notifyTeacher(env, "solicitud", "Solicitud de acceso (recordatorio)",
-          full_name + " · " + level, prev.id);
-      return json({ ok: true, already: true, status: prev.status,
-        message: "Ya hay una solicitud con este correo (" + prev.status + ")." });
-    }
+    const prev = await studentByEmail(env, email);
+    if (prev)
+      return json({ ok: true, status: "pending",
+        message: "Solicitud recibida. Mo revisa tu acceso y te activa el grupo." });
     const ins = hasPhone
       ? await env.DB.prepare(
         "INSERT INTO students(full_name,email,phone,level,status) VALUES(?,?,?,?,'pending')")
@@ -1463,7 +1503,7 @@ async function api(request, env, url) {
     if (String(b.website || "").trim())
       return json({ ok: true, status: "pending", message: "Solicitud recibida." });
     const full_name = String(b.full_name || b.nombre || "").trim().slice(0, 120);
-    const email = String(b.email || b.correo || "").trim().toLowerCase().slice(0, 160);
+    const email = normEmail(String(b.email || b.correo || "").trim().slice(0, 160));
     const phone = String(b.whatsapp || b.phone || "").replace(/[^0-9+]/g, "").slice(0, 20);
     const age = b.age === undefined || b.age === "" || b.age === null ? null : Number(b.age);
     const PROGRAMS = { "A1 Principiante": "A1.1", "A2 Básico": "A2.1",
@@ -1494,34 +1534,12 @@ async function api(request, env, url) {
       "ALTER TABLE students ADD COLUMN age INTEGER; (y program, spanish_level, " +
       "assessment_level, assessment_score, assessment_total, assessment_detail, " +
       "request_source, requested_at, phone)" }, 503);
-    const prev = await env.DB.prepare(
-      "SELECT id,status,requested_at FROM students WHERE lower(email)=lower(?)")
-      .bind(email).first();
+    const prev = await studentByEmail(env, email);
     const vals = [full_name, phone, age, program, spanish_level,
       aLevel, aScore, aTotal, aDetail];
-    if (prev) {
-      const recent = prev.requested_at &&
-        (Date.now() - Date.parse(prev.requested_at)) < 60 * 1000;
-      if (recent && prev.status === "pending")
-        return json({ ok: false, error: "429: espera un minuto y vuelve a enviar" }, 429);
-      await env.DB.prepare(
-        "UPDATE students SET full_name=?,phone=?,age=?,program=?,spanish_level=?," +
-        "assessment_level=COALESCE(?,assessment_level)," +
-        "assessment_score=COALESCE(?,assessment_score)," +
-        "assessment_total=COALESCE(?,assessment_total)," +
-        "assessment_detail=COALESCE(?,assessment_detail),suggested_level=?," +
-        "request_source='reserva',requested_at=CURRENT_TIMESTAMP," +
-        "updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(...vals, suggested, prev.id).run();
-      await notifyTeacher(env, aLevel ? "evaluacion" : "solicitud",
-        aLevel ? "Alumno hizo la evaluación rápida" : "Solicitud actualizada",
-        full_name + " · " + program + (aLevel
-          ? " · " + aScore + "/" + aTotal + " · sugerido " + suggested : ""), prev.id);
-      return json({ ok: true, already: true, status: prev.status,
-        suggested_level: suggested,
-        message: prev.status === "active"
-          ? "Ya tienes acceso activo con este correo."
-          : "Tu solicitud ya estaba registrada y quedó actualizada. Mo la revisa y te activa el grupo." });
-    }
+    if (prev)
+      return json({ ok: true, status: "pending", suggested_level: suggested,
+        message: "Solicitud recibida. Mo revisa tu perfil y te activa el acceso a tu grupo." });
     await env.DB.prepare(
       "INSERT INTO students(full_name,email,phone,age,program,spanish_level," +
       "assessment_level,assessment_score,assessment_total,assessment_detail," +
@@ -1639,6 +1657,26 @@ async function api(request, env, url) {
   }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
+  if (url.pathname === "/api/access-cookie") {
+    const acc = await accessFor(env, payload);
+    if (request.method === "DELETE") {
+      const r = json({ ok: true, cleared: true });
+      r.headers.append("set-cookie", ACCESS_COOKIE +
+        "=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
+      return r;
+    }
+    if (request.method !== "POST")
+      return json({ ok: false, error: "405: método no permitido" }, 405);
+    const token = (request.headers.get("authorization") || "").slice(7);
+    const maxAge = Math.max(60, Math.min(3600,
+      Number(payload.exp || 0) - Math.floor(Date.now() / 1000)));
+    const r = json({ ok: true, role: acc.teacher ? "teacher" : "student",
+      access: acc.access, destination: acc.destination });
+    r.headers.append("set-cookie", ACCESS_COOKIE + "=" +
+      encodeURIComponent(token) + "; Path=/; Max-Age=" + maxAge +
+      "; HttpOnly; Secure; SameSite=Lax");
+    return r;
+  }
   if (url.pathname === "/api/present") {
     // Presentación en vivo solo dentro de sesiones B1.1: el profesor
     // activa/desactiva, acerca/aleja y comparte la pizarra; el alumno
@@ -1649,15 +1687,8 @@ async function api(request, env, url) {
       "board_text TEXT, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
     const teacher = isTeacher(env, payload);
     if (request.method === "GET") {
-      if (!teacher) {
-        const me = await env.DB.prepare(
-          "SELECT s.status,s.level,g.level AS group_level FROM students s " +
-          "LEFT JOIN groups g ON g.id=s.group_id WHERE lower(s.email)=lower(?)")
-          .bind(payload.email || "").first();
-        const lvl = String((me && (me.level || me.group_level)) || "");
-        if (!me || me.status !== "active" || !/^B1(\.|$)/.test(lvl))
-          return json({ ok: false, error: "403: presentación solo para alumnos B1 activos" }, 403);
-      }
+      if (!teacher && !(await accessFor(env, payload)).activeB11)
+        return json({ ok: false, error: "403: presentación solo para alumnos B1.1 activos con grupo" }, 403);
       const row = await env.DB.prepare(
         "SELECT * FROM presentation_state WHERE id='b1-live'").first();
       const state = row ? { active: !!row.active,
@@ -1792,19 +1823,15 @@ async function api(request, env, url) {
   }
   if (url.pathname === "/api/me" || url.pathname === "/api/my-payments") {
     await ensureFeatureSchema(env);
-    const row = await env.DB.prepare(
-      "SELECT s.id,s.full_name,s.email,s.level,s.title,s.status,s.suggested_level," +
-      "s.payment_total,s.payment_currency,s.payment_plan,s.payment_first_status," +
-      "s.payment_second_status,g.name AS grupo " +
-      "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE lower(s.email)=lower(?)")
-      .bind(payload.email || "").first();
+    const acc0 = await accessFor(env, payload);
+    const row = acc0.student;
     if (url.pathname === "/api/my-payments") {
       if (!row) return json({ ok: true, payment: null });
       const half = row.payment_total !== null && row.payment_total !== undefined
         ? Math.round(row.payment_total * 50) / 100 : null;
       return json({ ok: true, payment: { ...row, cuota: half } });
     }
-    const teacher = isTeacher(env, payload);
+    const teacher = acc0.teacher;
     await ensureProfileSchema(env);
     const prof = await env.DB.prepare(
       "SELECT full_name,phone,prefs_lang,prefs_notif,prefs_goal " +
@@ -1815,12 +1842,11 @@ async function api(request, env, url) {
       "SELECT id,recommended_level,recommended_sublevel,score,total,skill_detail,answers,audio_duration,transcript,created_at FROM placement_tests WHERE lower(email)=lower(?) OR (? IS NOT NULL AND student_id=?) ORDER BY id DESC LIMIT 1")
       .bind((payload.email || "").toLowerCase(), row ? row.id : null, row ? row.id : null)
       .first().catch(() => null);
-    const access = teacher ? { level: null, sessions: "all", tasks: "all" }
-      : row && row.status === "active" && normLevel(row.level) === "B1.1" && row.grupo
-        ? { level: "B1.1", sessions: "b1-1", tasks: "group" }
-        : { level: row ? normLevel(row.level) : null, sessions: null, tasks: null };
+    const access = acc0.access;
+    const studentOut = row ? { ...row, level: acc0.level } : null;
     return json({ ok: true, role: teacher ? "teacher" : "student", teacher,
-      email: normEmail(payload.email), access, student: row || null, placement,
+      email: normEmail(payload.email), access, destination: acc0.destination,
+      student: studentOut, placement,
       profile: prof ? { name: prof.full_name, phone: prof.phone,
         prefs: { lang: prof.prefs_lang || "ar",
           notif: prof.prefs_notif || "si", goal: prof.prefs_goal || "" } }
@@ -1831,12 +1857,10 @@ async function api(request, env, url) {
   if (url.pathname === "/api/activity" && request.method === "POST") {
     // Alumno activo (o profesor probando) registra su actividad. Lote máx 20.
     await ensureActivitySchema(env);
-    const teacher = isTeacher(env, payload);
-    const meRow = teacher ? null : await env.DB.prepare(
-      "SELECT id,full_name,status,group_id FROM students WHERE lower(email)=lower(?)")
-      .bind(payload.email || "").first();
-    if (!teacher && (!meRow || meRow.status !== "active"))
-      return json({ ok: false, error: "403: la actividad es para alumnos activos" }, 403);
+    const acc = await accessFor(env, payload);
+    const teacher = acc.teacher, meRow = acc.student;
+    if (!teacher && !acc.activeB11)
+      return json({ ok: false, error: "403: la actividad es para alumnos B1.1 activos con grupo" }, 403);
     const email = (payload.email || "").toLowerCase();
     const recent = await env.DB.prepare(
       "SELECT COUNT(*) AS n FROM session_activity WHERE author_email=? " +
@@ -2051,11 +2075,9 @@ async function api(request, env, url) {
   if (url.pathname.startsWith("/api/my-notifications")) {
     // Campana del alumno: solo ve lo suyo, lo de su grupo y lo de todos.
     await ensureStudentNotifSchema(env);
-    const meRow = await env.DB.prepare(
-      "SELECT id,full_name,status,group_id FROM students WHERE lower(email)=lower(?)")
-      .bind(payload.email || "").first();
-    if (!meRow || meRow.status !== "active")
-      return json({ ok: false, error: "403: las notificaciones son para alumnos activos" }, 403);
+    const meRow = await activeStudent(env, payload);
+    if (!meRow)
+      return json({ ok: false, error: "403: las notificaciones son para alumnos B1.1 activos con grupo" }, 403);
     const visible = "(n.audience_type='all' OR n.student_id=? OR " +
       "(n.audience_type='group' AND n.group_id=?))";
     if (url.pathname === "/api/my-notifications" && request.method === "GET") {
@@ -2090,22 +2112,31 @@ async function api(request, env, url) {
   if (url.pathname.startsWith("/api/community")) {
     // Comunidad en D1: solo profesor o alumno activo. Nada público.
     await ensureFeatureSchema(env);
-    const teacher = isTeacher(env, payload);
-    const meRow = await env.DB.prepare(
-      "SELECT id,full_name,status,level FROM students WHERE lower(email)=lower(?)")
-      .bind(payload.email || "").first();
-    if (!teacher && (!meRow || meRow.status !== "active"))
-      return json({ ok: false, error: "403: la comunidad es para alumnos activos" }, 403);
+    const acc = await accessFor(env, payload);
+    const teacher = acc.teacher, meRow = acc.student;
+    if (!teacher && !acc.activeB11)
+      return json({ ok: false, error: "403: la comunidad es para alumnos B1.1 activos con grupo" }, 403);
+    try { await env.DB.prepare(
+      "ALTER TABLE community_posts ADD COLUMN group_id INTEGER").run(); } catch (e) {}
+    try { await env.DB.prepare(
+      "ALTER TABLE community_posts ADD COLUMN is_teacher INTEGER DEFAULT 0").run(); } catch (e) {}
     const author = teacher ? "Mo · Profesor"
       : (meRow.full_name || payload.name || "Estudiante");
     if (url.pathname === "/api/community/posts" && request.method === "GET") {
       const { results } = await env.DB.prepare(
         "SELECT p.id,p.author_name,p.body,p.created_at," +
         "(SELECT COUNT(*) FROM community_comments c WHERE c.post_id=p.id AND c.deleted_at IS NULL) AS comments_count " +
-        "FROM community_posts p WHERE p.deleted_at IS NULL ORDER BY p.id DESC LIMIT 100").all();
+        "FROM community_posts p WHERE p.deleted_at IS NULL" +
+        (teacher ? "" : " AND (p.group_id=? OR p.is_teacher=1)") +
+        " ORDER BY p.id DESC LIMIT 100")
+        .bind(...(teacher ? [] : [meRow.group_id])).all();
       const comments = await env.DB.prepare(
-        "SELECT id,post_id,author_name,body,created_at FROM community_comments " +
-        "WHERE deleted_at IS NULL ORDER BY id ASC LIMIT 500").all();
+        "SELECT c.id,c.post_id,c.author_name,c.body,c.created_at " +
+        "FROM community_comments c JOIN community_posts p ON p.id=c.post_id " +
+        "WHERE c.deleted_at IS NULL AND p.deleted_at IS NULL" +
+        (teacher ? "" : " AND (p.group_id=? OR p.is_teacher=1)") +
+        " ORDER BY c.id ASC LIMIT 500")
+        .bind(...(teacher ? [] : [meRow.group_id])).all();
       return json({ ok: true, items: results, comments: comments.results });
     }
     if (url.pathname === "/api/community/posts" && request.method === "POST") {
@@ -2119,16 +2150,18 @@ async function api(request, env, url) {
       if (recent && recent.n >= 5)
         return json({ ok: false, error: "429: espera un minuto para publicar otra vez" }, 429);
       const r = await env.DB.prepare(
-        "INSERT INTO community_posts(student_id,author_name,author_email,body) VALUES(?,?,?,?)")
-        .bind(meRow ? meRow.id : null, author, (payload.email || "").toLowerCase(), text).run();
+        "INSERT INTO community_posts(student_id,author_name,author_email,body,group_id,is_teacher) VALUES(?,?,?,?,?,?)")
+        .bind(meRow ? meRow.id : null, author, normEmail(payload.email), text,
+          teacher ? null : meRow.group_id, teacher ? 1 : 0).run();
       return json({ ok: true, id: r.meta.last_row_id }, 201);
     }
     const comMatch = url.pathname.match(/^\/api\/community\/posts\/(\d+)\/comments$/);
     if (comMatch && request.method === "POST") {
       const post = await env.DB.prepare(
-        "SELECT id FROM community_posts WHERE id=? AND deleted_at IS NULL")
+        "SELECT id,group_id,is_teacher FROM community_posts WHERE id=? AND deleted_at IS NULL")
         .bind(Number(comMatch[1])).first();
-      if (!post) return json({ ok: false, error: "404: la publicación no existe" }, 404);
+      if (!post || (!teacher && !post.is_teacher && post.group_id !== meRow.group_id))
+        return json({ ok: false, error: "404: la publicación no existe" }, 404);
       const b = await request.json().catch(() => ({}));
       const text = String(b.body || b.text || "").trim().slice(0, 500);
       if (!text) return json({ ok: false, error: "Escribe tu comentario primero" }, 400);
@@ -2200,7 +2233,7 @@ async function api(request, env, url) {
   }
   if (url.pathname === "/api/settings/zoom") {
     // Enlaces fijos de Zoom (Parte 1 y 2) en D1 tabla de ajustes clave/valor.
-    // Lectura: cualquier alumno/profesor con token Firebase válido.
+    // Lectura: profesor o alumno B1.1 activo con grupo.
     // Escritura: solo profesor. Los enlaces nunca van en el repo.
     const validZoom = (v) => {
       if (!v) return true;
@@ -2210,6 +2243,9 @@ async function api(request, env, url) {
     };
     try {
       if (request.method === "GET") {
+        const acc = await accessFor(env, payload);
+        if (!acc.teacher && !acc.activeB11)
+          return json({ ok: false, error: "403: Zoom es para alumnos B1.1 activos con grupo" }, 403);
         const { results } = await env.DB.prepare(
           "SELECT key,value FROM settings WHERE key IN ('zoom_url1','zoom_url2')").all();
         const out = { zoom_url1: "", zoom_url2: "" };
@@ -2242,12 +2278,10 @@ async function api(request, env, url) {
   if (url.pathname.startsWith("/api/ai/")) {
     // Alumno activo o profesor. Límites diarios por persona para cuidar
     // la cuota gratuita de Workers AI; al agotarse, mensaje claro.
-    const teacher=isTeacher(env,payload);
-    const meRow=teacher?null:await env.DB.prepare(
-      "SELECT id,full_name,status,group_id FROM students WHERE lower(email)=lower(?)")
-      .bind(payload.email||"").first();
-    if(!teacher&&(!meRow||meRow.status!=="active"))
-      return json({ok:false,error:"403: las herramientas IA son para alumnos activos"},403);
+    const acc=await accessFor(env,payload);
+    const teacher=acc.teacher, meRow=acc.student;
+    if(!teacher&&!acc.activeB11)
+      return json({ok:false,error:"403: las herramientas IA son para alumnos B1.1 activos con grupo"},403);
     const email=(payload.email||"").toLowerCase();
     const b=request.method==="POST"?await request.json().catch(()=>({})):{};
     const txt=(v,max)=>String(v??"").trim().slice(0,max);
@@ -3123,7 +3157,8 @@ async function api(request, env, url) {
         student_id, group_id, type: str(b.type, 40) || "aviso",
         title, body: text, link: link || null });
       if (!created) return json({ ok: false, error: "No se pudo guardar la notificación en D1" }, 500);
-      const where = audience === "all" ? "status='active'"
+      const where = audience === "all"
+        ? "status='active' AND group_id IN (SELECT id FROM groups WHERE upper(level) IN ('B1.1','B1'))"
         : audience === "group" ? "status='active' AND group_id=?" : "id=?";
       const cnt = await env.DB.prepare(
         "SELECT COUNT(*) AS n FROM students WHERE " + where)
@@ -3220,7 +3255,7 @@ async function api(request, env, url) {
     if (path === "/api/students" && method === "POST") {
       const b = await body();
       const full_name = str(b.full_name || b.name || b.nombre, 120);
-      const email = str(b.email || b.correo, 160).toLowerCase();
+      const email = normEmail(str(b.email || b.correo, 160));
       let level = normLevel(b.level || b.nivel || "B1.1");
       const status = oneOf(str(b.status, 20), ["pending","active","suspended","finished"], "pending");
       if (!full_name) return bad("Falta el nombre del estudiante");
@@ -3231,8 +3266,7 @@ async function api(request, env, url) {
       if (g.level) level = g.level;
       if (status === "active" && !g.id)
         return bad("Alumno activo necesita grupo: elige el grupo B1.1");
-      const dup = await env.DB.prepare(
-        "SELECT id,status FROM students WHERE lower(email)=lower(?)").bind(email).first();
+      const dup = await studentByEmail(env, email);
       if (dup) return json({ ok: false, error: "409: ya existe un alumno con este correo (" +
         dup.status + "); edítalo en su tarjeta" }, 409);
       const pay = paymentFields(b, null); if (pay.error) return bad(pay.error);
@@ -3266,7 +3300,7 @@ async function api(request, env, url) {
       const level = b.level ?? b.nivel;
       const next = {
         full_name: full_name === undefined ? cur.full_name : str(full_name, 120),
-        email: email === undefined ? cur.email : str(email, 160).toLowerCase(),
+        email: email === undefined ? normEmail(cur.email) : normEmail(str(email, 160)),
         level: level === undefined ? normLevel(cur.level) : normLevel(level),
         title: (b.title ?? b.titulo) === undefined ? cur.title : (str(b.title ?? b.titulo, 80) || null),
         status: b.status === undefined ? cur.status : oneOf(str(b.status, 20), ["pending","active","suspended","finished"], null),
@@ -3287,6 +3321,9 @@ async function api(request, env, url) {
       }
       if (next.status === "active" && !next.group_id)
         return bad("Alumno activo necesita grupo: elige el grupo B1.1");
+      const dup = await studentByEmail(env, next.email);
+      if (dup && dup.id !== id)
+        return json({ ok: false, error: "409: ya existe un alumno con este correo; edítalo en su tarjeta" }, 409);
       const pay = paymentFields(b, cur); if (pay.error) return bad(pay.error);
       await env.DB.prepare(
         "UPDATE students SET full_name=?,email=?,level=?,group_id=?,title=?,status=?," +
@@ -3720,7 +3757,6 @@ export class GroupChatRoom {
       this.broadcast({ type: "saved", message: {
         id: Number(m.id), group_id: Number(m.group_id) || null,
         name: String(m.name || att0.name || "Estudiante").slice(0, 80),
-        author_email: String(m.author_email || "").slice(0, 160),
         teacher: !!att0.teacher, text: String(m.text || "").slice(0, 1000),
         image_mime: m.image_mime || null, image_size: m.image_size || null,
         image_name: m.image_name || null, created_at: m.created_at || null } });
@@ -3757,6 +3793,95 @@ export class GroupChatRoom {
   webSocketError() { this.broadcast({ type: "presence", users: this.presence() }); }
 }
 
+// ---- Puerta de servidor para páginas privadas y sesiones B1.1 ----
+// La sesión completa nunca se sirve a visitante/pendiente/otro nivel: el
+// Worker comprueba cookie HttpOnly (token Firebase) + D1 antes del asset.
+const TEACHER_PREFIXES = ["/app/profesor/", "/app/alumnos/",
+  "/app/rendimiento/", "/app/tareas/", "/app/calendario/",
+  "/app/herramientas/", "/app/acceso/", "/app/bi/", "/profesor/",
+  "/gestion/", "/solicitudes/"];
+const B11_PREFIXES = ["/mis-tareas/", "/notificaciones/", "/comunidad/",
+  "/recursos/", "/biblioteca/", "/calendario/", "/asistencia/",
+  "/directorio/", "/historial/", "/pagos/", "/progreso/"];
+const AUTH_PREFIXES = ["/panel/", "/perfil/", "/configuracion/"];
+function protectedKind(path) {
+  if (/^\/es\/clase\/b11-s0[1-8]-[^/]+\/?$/.test(path)) return "b11";
+  if (TEACHER_PREFIXES.some((x) => path === x.slice(0, -1) || path.startsWith(x)))
+    return "teacher";
+  if (B11_PREFIXES.some((x) => path === x.slice(0, -1) || path.startsWith(x)))
+    return "b11";
+  if (AUTH_PREFIXES.some((x) => path === x.slice(0, -1) || path.startsWith(x)))
+    return "auth";
+  return null;
+}
+function gatePage(request, kind, state) {
+  const url = new URL(request.url);
+  const next = encodeURIComponent(url.pathname + url.search);
+  const denied = state && state !== "visitor";
+  const title = denied ? "Esta parte no es de tu nivel o grupo"
+    : "Entra para abrir tu sesión";
+  const body = denied
+    ? "Tu cuenta está registrada, pero esta página es solo para el profesor o para alumnos B1.1 activos con grupo asignado. Mo activa tu nivel y tu grupo."
+    : "Comprobando tu cuenta… Si ya entraste, tu sesión se abre sola. Si no, entra con tu correo asignado.";
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Spanish with Mo · Acceso</title>
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FAF8F3;color:#0F2744}
+main{min-height:100svh;display:grid;place-items:center;padding:20px;box-sizing:border-box}
+.card{max-width:460px;width:100%;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:28px;box-sizing:border-box}
+h1{font-size:26px;line-height:1.2}p{line-height:1.65;color:#475569}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;border:1px solid #0F2744;color:#0F2744;text-decoration:none;font-weight:650}
+a.primary{background:#0F2744;color:#fff}.gold{color:#8A6A1F;font-weight:700}
+@media(prefers-color-scheme:dark){body{background:#000;color:#fff}.card{background:#111;border-color:#2b2b2b}p{color:#cbd5e1}a{color:#fff;border-color:#fff}a.primary{background:#fff;color:#000}}
+html[data-theme=dark] body{background:#000;color:#fff}</style></head>
+<body><main><section class="card"><p class="gold">Spanish with Mo</p>
+<h1>${title}</h1><p id="m">${body}</p><div class="row">
+<a class="primary" href="/login/?next=${next}">Entrar con mi correo</a>
+<a href="/panel/">Mi panel</a><a href="/sesiones/">Ver niveles</a></div></section></main>
+<script type="module">
+const m=document.getElementById("m");
+try{
+ const [{initializeApp},{getAuth,onAuthStateChanged}]=await Promise.all([
+  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]);
+ const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
+ let app;try{app=initializeApp(cfg)}catch(e){app=undefined}
+ const auth=getAuth(app);
+ const u=await new Promise(r=>{const off=onAuthStateChanged(auth,x=>{off();r(x)})});
+ if(u){
+  const t=await u.getIdToken(true);
+  const r=await fetch("/api/access-cookie",{method:"POST",
+   headers:{Authorization:"Bearer "+t}});
+  const j=await r.json().catch(()=>({}));
+  const last=Number(sessionStorage.getItem("swm_gate_retry")||0);
+  if(r.ok&&Date.now()-last>10000){
+   sessionStorage.setItem("swm_gate_retry",String(Date.now()));location.reload();return}
+  m.textContent=j.access&&j.access.state==="unverified"
+   ?"Verifica tu correo primero: abre el enlace de Firebase o entra con Google con el mismo correo asignado."
+   :"Tu correo no tiene acceso a esta parte todavía. Mo debe activarte y asignarte tu grupo B1.1.";
+ }else m.textContent="Entra con el correo que Mo asignó a tu grupo.";
+}catch(e){m.textContent="No se pudo comprobar tu cuenta. Entra otra vez con tu correo asignado."}
+</script></body></html>`;
+  return new Response(html, { status: denied ? 403 : 401, headers: {
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "private, no-store", "vary": "Cookie" } });
+}
+async function protectedAsset(request, env, url, kind) {
+  const token = cookieValue(request, ACCESS_COOKIE);
+  const payload = token ? await verifyFirebaseTokenValue(token) : null;
+  if (!payload) return gatePage(request, kind, "visitor");
+  const acc = await accessFor(env, payload);
+  const allowed = kind === "auth" || acc.teacher ||
+    (kind === "b11" && acc.activeB11);
+  if (!allowed) return gatePage(request, kind, acc.state);
+  const res = await env.ASSETS.fetch(request);
+  const out = new Response(res.body, res);
+  out.headers.set("cache-control", "private, no-store");
+  out.headers.set("vary", "Cookie");
+  out.headers.set("x-swm-access", acc.state);
+  return out;
+}
+
 export default {
   async scheduled(event, env, ctx) {
     // Cron diario: borra audios de más de 40 días aunque nadie entre.
@@ -3768,7 +3893,12 @@ export default {
       try { return await api(request, env, url); }
       catch (e) { await track(env, "error",
           url.pathname.split("/").slice(0, 3).join("/"));
-        return json({ ok: false, error: String(e && e.message || e) }, 500); }
+        return json({ ok: false, error: "500: error interno; inténtalo otra vez" }, 500); }
+    }
+    const kind = protectedKind(url.pathname);
+    if (kind) {
+      try { return await protectedAsset(request, env, url, kind); }
+      catch (e) { return gatePage(request, kind, "error"); }
     }
     return env.ASSETS.fetch(request);
   },

@@ -255,3 +255,16 @@ informe en vez de seguir ambas.
     Configuración. Procedimiento y checklist:
     `docs/ACCESO-B11-ALUMNOS.md`. Sin contraseñas en chat ni en el repo:
     cada alumno crea/recupera su contraseña por el flujo oficial Firebase.
+
+28. **Puerta de servidor y menor privilegio (Mohamed, 2026-12-27).**
+    Las 8 sesiones B1.1 y las páginas privadas no son HTML público:
+    `assets.run_worker_first` manda esas rutas al Worker, que exige cookie
+    HttpOnly con token Firebase verificado + fila D1 antes de servir el
+    asset. Profesor verificado abre todo; alumno solo abre sesiones,
+    tareas, Zoom, comunidad, chat, IA y avisos si está `active`, con
+    `group_id` y nivel efectivo del grupo exactamente B1.1. Pending,
+    suspendido, otro nivel o correo sin verificar solo abre su panel,
+    perfil y configuración. Visitante no recibe contenido privado ni
+    datos personales. Asignar un correo normaliza Gmail/googlemail,
+    rechaza duplicados y sincroniza nivel desde el grupo. Formularios
+    públicos nunca actualizan ni revelan el estado de una cuenta existente.

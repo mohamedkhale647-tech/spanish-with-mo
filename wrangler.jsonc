@@ -3,7 +3,12 @@
     "binding": "ASSETS",
     "directory": "./",
     "run_worker_first": [
-      "/api/*"
+      "/api/*", "/es/clase/*", "/app/*", "/panel/*", "/perfil/*",
+      "/configuracion/*", "/mis-tareas/*", "/notificaciones/*",
+      "/comunidad/*", "/recursos/*", "/biblioteca/*", "/calendario/*",
+      "/asistencia/*", "/directorio/*", "/historial/*", "/pagos/*",
+      "/progreso/*", "/profesor/*", "/gestion/*",
+      "/solicitudes/*"
     ]
   },
   "compatibility_date": "2026-12-22",

@@ -20,7 +20,9 @@ async function apiD1(u,method,path,body){try{const t=await u.getIdToken();
  catch(e){return{ok:false,error:"Sin conexión con D1"}}}
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
 const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];
-export const isTeacherUser=u=>TEACHER_EMAILS.includes(String(u&&u.email||"").toLowerCase());
+export const isTeacherUser=u=>!!u&&(u.emailVerified||
+ (u.providerData||[]).some(x=>x.providerId==="google.com"))&&
+ TEACHER_EMAILS.includes(String(u.email||"").toLowerCase().replace(/@googlemail\.com$/,"@gmail.com"));
 // Consultas propias SIEMPRE: ni el profesor en vista alumno lee
 // entregas/notas de otros desde páginas de estudiante. Las páginas
 // de gestión del profesor piden la colección explícitamente con all().
@@ -52,9 +54,10 @@ async function me(u){
   return{name:u.displayName||"Mo",level:"B1.1",group:"",status:"active",_teacher:true};
  const r=await apiD1(u,"GET","/api/me");
  if(r.ok&&r.student)return{name:r.student.full_name||u.displayName||"",
-  email:r.student.email,level:r.student.level,group:r.student.grupo||"",
-  status:r.student.status,phone:r.profile&&r.profile.phone||"",_d1:true};
- return{name:u.displayName||"",status:"pending"};
+  email:r.student.email,level:r.access&&r.access.level||r.student.level,
+  group:r.student.grupo||"",group_id:r.student.group_id,
+  status:r.student.status,access:r.access,phone:r.profile&&r.profile.phone||"",_d1:true};
+ return{name:u.displayName||"",status:"pending",access:r.access||{state:"unassigned"}};
 }
 
 let bellTimer=null;
@@ -94,7 +97,7 @@ export function init(page,title,sub){
  <main class="content"><div class="crumb">Panel del estudiante › ${esc(title)}</div><div class="head"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div id="body"><div class="msg">Cargando tus datos reales…</div></div></main></div></div>`;
  cleanPlaceholders();
  $("burger").onclick=()=>$("shell").classList.toggle("open");
- $("logout").onclick=async()=>{await signOut(auth);location.href="/"};
+ $("logout").onclick=async()=>{await fetch("/api/access-cookie",{method:"DELETE"}).catch(()=>{});await signOut(auth);location.href="/"};
  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
  const nx=SESSIONS.find(s=>s.d>=today);$("nextLbl").textContent=nx?`Próxima: Sesión 0${nx.n} · ${nx.t} · ${nx.d.slice(8)}/${nx.d.slice(5,7)}`:"";
  const _hang=setTimeout(()=>{const b=$("body");if(b&&b.textContent.includes("Cargando"))b.innerHTML=`<div class="msg">La carga tarda demasiado. Revisa tu conexión y recarga la página. <a class="btn navy" href="/login/">Entrar</a></div>`},12000);
@@ -117,6 +120,10 @@ export function init(page,title,sub){
     document.querySelector(".content").prepend(b);
   }
   const prof=await me(u);
+  const ownOnly=["panel","perfil","configuracion"].includes(page);
+  if(!teacher&&!ownOnly&&!(prof.access&&prof.access.state==="active_b11")){
+    $("body").innerHTML=`<div class="msg"><b>Esta parte es para alumnos B1.1 activos con grupo.</b> Tu cuenta está ${esc(prof.status||"pendiente")} y tu nivel asignado es ${esc(prof.level||"sin asignar")}. Mo activa tu nivel y tu grupo. <a class="btn navy" href="/panel/">Mi panel</a> <a class="btn" href="/sesiones/">Ver niveles</a></div>`;
+    $("uMeta").textContent="Cuenta sin acceso B1.1";return}
   if(page==="panel"){
     let st=String(prof.status||"");
     if(teacher&&previewAlumno)st="active";
