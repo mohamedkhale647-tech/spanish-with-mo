@@ -326,6 +326,17 @@ async function api(request, env, url) {
     headers.set("x-chat-room", encodeURIComponent(row.group_name || "Tu grupo"));
     return stub.fetch(new Request(request.url, { headers }));
   }
+  if (url.pathname === "/api/settings/contact" && request.method === "GET") {
+    // Número WhatsApp de negocio público para botones del sitio. Si Mo aún no
+    // guardó el número Business, el front usa el número actual de reserva.
+    try {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings(" +
+        "key TEXT PRIMARY KEY,value TEXT,updated_at TEXT)").run();
+      const row = await env.DB.prepare(
+        "SELECT value FROM settings WHERE key='whatsapp_business'").first();
+      return json({ ok: true, whatsapp_business: row ? row.value || "" : "" });
+    } catch { return json({ ok: true, whatsapp_business: "" }); }
+  }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
   if (url.pathname === "/api/me" || url.pathname === "/api/my-payments") {
@@ -433,6 +444,47 @@ async function api(request, env, url) {
       return json({ ok: true, deleted: post.id });
     }
     return json({ ok: false, error: "404: ruta de comunidad no existe" }, 404);
+  }
+  if (url.pathname === "/api/settings/whatsapp") {
+    // Plantillas WhatsApp + número de negocio en D1 settings. Solo profesor:
+    // las plantillas no son públicas y el número se cambia sin tocar código.
+    if (!isTeacher(env, payload))
+      return json({ ok: false, error: "403: solo profesor (TEACHER_EMAILS)" }, 403);
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings(" +
+      "key TEXT PRIMARY KEY,value TEXT,updated_at TEXT)").run();
+    if (request.method === "GET") {
+      const { results } = await env.DB.prepare(
+        "SELECT key,value FROM settings WHERE key IN " +
+        "('whatsapp_business','whatsapp_templates')").all();
+      const out = { whatsapp_business: "", whatsapp_templates: null };
+      for (const r of results) {
+        if (r.key === "whatsapp_templates") {
+          try { out.whatsapp_templates = JSON.parse(r.value || "null"); } catch {}
+        } else out[r.key] = r.value || "";
+      }
+      return json({ ok: true, fuente: "D1", ...out });
+    }
+    if (request.method === "PUT" || request.method === "POST") {
+      const body = await request.json().catch(() => ({}));
+      const num = String(body.whatsapp_business || "").replace(/\D/g, "").slice(0, 15);
+      if (num && (num.length < 8 || num.length > 15))
+        return json({ ok: false, error: "Número WhatsApp no válido (8–15 dígitos con código de país)" }, 400);
+      let templates = null;
+      if (body.whatsapp_templates && typeof body.whatsapp_templates === "object") {
+        templates = {};
+        for (const [k, v] of Object.entries(body.whatsapp_templates).slice(0, 20))
+          templates[String(k).slice(0, 40)] = String(v || "").slice(0, 2000);
+      }
+      const stmt = env.DB.prepare(
+        "INSERT INTO settings(key,value,updated_at) VALUES(?,?,CURRENT_TIMESTAMP) " +
+        "ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP");
+      const batch = [stmt.bind("whatsapp_business", num)];
+      if (templates) batch.push(stmt.bind("whatsapp_templates", JSON.stringify(templates)));
+      await env.DB.batch(batch);
+      return json({ ok: true, fuente: "D1", whatsapp_business: num,
+        whatsapp_templates: templates });
+    }
+    return json({ ok: false, error: "405: método no permitido" }, 405);
   }
   if (url.pathname === "/api/settings/zoom") {
     // Enlaces fijos de Zoom (Parte 1 y 2) en D1 tabla settings clave/valor.

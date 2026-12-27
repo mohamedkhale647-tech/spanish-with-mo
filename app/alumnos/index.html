@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-movil"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-footer"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-movil"><script src="/assets/swm-theme.js?v=20261227-footer"></script><meta name="robots" content="noindex,nofollow">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Gestión de Alumnos</title><meta name="description" content="Spanish with Mo · Gestión de Alumnos — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-alumnos"><link rel="stylesheet" href="../teacher-shell.css?v=20261227-movil"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-footer"><link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-movil"><script src="/assets/swm-theme.js?v=20261227-wa-templates"></script><meta name="robots" content="noindex,nofollow">
 <style>
 .swm-group-ctrl{background:#FAF8F3;color:#0F2744;padding:20px;overflow-x:clip}
 .swm-group-ctrl .crumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
@@ -56,6 +56,7 @@
 <div class="selrow"><b>Seleccionar Grupo:</b><span id="swm-group-tabs" style="display:contents"></span>
 <button class="chip" id="newGroup" type="button">+ Nuevo Grupo</button>
 <button class="chip" id="manualStudent" type="button">+ Registrar alumno</button>
+<button class="chip" id="waTemplatesBtn" type="button">Plantillas WhatsApp</button>
 <span style="flex:1"></span>
 <label>Nivel: <select id="swm-filter-level"><option value="">Todos</option></select></label>
 <label>Estado: <select id="swm-filter-status"><option value="">Todos</option><option value="active">Activo</option><option value="pending">Pendiente</option><option value="suspended">Suspendido</option><option value="finished">Terminado</option></select></label>
@@ -98,6 +99,15 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LEVELS=["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
 let user=null,groups=[],students=[],sessions=[],tasks=[],attendance=[],evaluations=[],submissions=[],notifs=[],unread=0,d1ok=false,selGroup="",loaded=false;
+const WA_DEFAULTS={
+ bienvenida:{label:"Bienvenida al grupo",text:"¡Hola {nombre}! Bienvenido/a a Spanish with Mo. Tu grupo es {grupo} · nivel {nivel}. Nos vemos en clase por Zoom. Habla desde la primera sesión."},
+ aceptado:{label:"Alumno aceptado",text:"¡Hola {nombre}! Tu acceso a Spanish with Mo ya está activo. Grupo: {grupo} · nivel {nivel}. Entra con tu cuenta en el sitio y revisa tus sesiones. ¡Nos vemos en clase!"},
+ recordatorio:{label:"Recordatorio de clase",text:"Hola {nombre}, te recuerdo tu clase de Spanish with Mo ({grupo} · {nivel}) el {fecha}. Zoom: {zoom} · Sesión: {sesion}"},
+ contenido:{label:"Contenido de la clase",text:"Hola {nombre}, aquí tienes el contenido de tu clase ({grupo} · {nivel}): {sesion} · Zoom: {zoom} · Fecha: {fecha}. Repásalo y trae tus preguntas."},
+ tarea:{label:"Tarea / entrega",text:"Hola {nombre}, tu tarea de {nivel}: {tarea}. Entrega: {entrega}. Súbela en Mis tareas del sitio. Si tienes dudas, escríbeme por aquí."},
+ evaluacion:{label:"Evaluación / resultado",text:"Hola {nombre}, tu resultado: {resultado}. Nivel actual: {nivel} · grupo {grupo}. Seguimos trabajando paso a paso; en la próxima clase lo repasamos hablando."},
+ cuota:{label:"Cuota pendiente",text:"Hola {nombre}, te recuerdo tu cuota de Spanish with Mo: {cuota}. Plan: mitad ahora y mitad al final del curso. Cuando puedas, confírmame por aquí. ¡Gracias!"}};
+let waTemplates=JSON.parse(JSON.stringify(WA_DEFAULTS)),waBusiness="";
 const status=t=>{$("panelStatus").textContent=t};
 let toastTimer;const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("show");status(m);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),4500)};
 const openModal=(t,h)=>{$("modalTitle").textContent=t;$("modalBody").innerHTML=h;$("modal").classList.add("open")};
@@ -144,16 +154,19 @@ function mergeStudents(d1List,fbList){
 }
 async function load(){
  status("Cargando grupos y estudiantes desde D1…");
- const [dg,ds,dse,dt,da,de,dsub,dn,fb1,fb2]=await Promise.all([
+ const [dg,ds,dse,dt,da,de,dsub,dn,dwa,fb1,fb2]=await Promise.all([
   apiD1("GET","/api/groups"),apiD1("GET","/api/students"),apiD1("GET","/api/sessions"),
   apiD1("GET","/api/tasks"),apiD1("GET","/api/attendance"),apiD1("GET","/api/evaluations"),
-  apiD1("GET","/api/submissions"),apiD1("GET","/api/notifications"),
+  apiD1("GET","/api/submissions"),apiD1("GET","/api/notifications"),apiD1("GET","/api/settings/whatsapp"),
   grabFB("students"),grabFB("allowed_students")]);
  const fb=[...fb1,...fb2];
  if(dg.ok&&ds.ok){
   d1ok=true;groups=dg.items||[];sessions=dse.ok?(dse.items||[]):[];tasks=dt.ok?(dt.items||[]):[];attendance=da.ok?(da.items||[]):[];evaluations=de.ok?(de.items||[]):[];submissions=dsub.ok?(dsub.items||[]):[];
   students=mergeStudents(ds.items||[],fb);
   notifs=dn.ok?(dn.items||[]):[];unread=dn.ok?(dn.unread||0):0;
+  if(dwa.ok){waBusiness=dwa.whatsapp_business||"";
+   if(dwa.whatsapp_templates)Object.keys(WA_DEFAULTS).forEach(k=>{
+    if(dwa.whatsapp_templates[k])waTemplates[k].text=dwa.whatsapp_templates[k]});}
   $("bellBtn").textContent="Avisos"+(unread?" ("+unread+")":"");
   status("D1 · spanish-dp · conectado · "+groups.length+" grupos · "+(ds.items||[]).length
    +" alumnos D1"+(fb.length?" · fusionado con Firebase (teléfonos y actividad)":"")+".");
@@ -265,7 +278,7 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
    <div><b>${esc(s.name)}</b><div class="em">${esc(s.email)}${s.groupName?" · "+esc(s.groupName):""}${s.level?" · "+esc(s.level):""}</div></div>
    <span class="badge">${esc(s.fuente)} · ${esc(s.status)}</span></div>
    <div class="row">
-    ${s.phone?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(s.phone)}">WhatsApp</a>`:""}
+    <button class="btn sm" type="button" data-wa-student="${esc(s.email)}">WhatsApp · plantilla</button>
     <a class="btn sm" href="mailto:${esc(s.email)}">Correo</a>
     <a class="btn sm" href="/app/tareas/">Ver entregas</a>
    </div>
@@ -281,7 +294,9 @@ clip:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="1
   </article>`}).join("")
   :'<div class="msg">Sin estudiantes con este grupo/filtro. Los conteos son reales; cambia el grupo o la búsqueda.</div>';
  document.querySelectorAll(".stu").forEach(card=>{
-  const s=students.find(x=>x.email===card.dataset.email);if(!s||!s.d1_id)return;
+  const s=students.find(x=>x.email===card.dataset.email);if(!s)return;
+  const waB=card.querySelector("[data-wa-student]");if(waB)waB.onclick=()=>openWaStudent(s);
+  if(!s.d1_id)return;
   const save=async(payload,what)=>{status("Guardando "+what+" de "+s.name+" en D1…");
    const r=await apiD1("PATCH","/api/students/"+s.d1_id,payload);
    if(!r.ok){toast("No se pudo guardar: "+r.error);render();return}
@@ -447,6 +462,71 @@ $("taskGroup").onclick=()=>{
    status:"published"});
   if(!r.ok){status("No se pudo publicar la tarea: "+r.error);return}
   closeModal();toast("✓ Tarea «"+title+"» publicada en D1.");load()}};
+
+function waContext(s){
+ const next=[...sessions].filter(x=>x.status!=="done"&&x.status!=="cancelled"
+  &&(!s.groupId||String(x.group_id)===String(s.groupId)||x.grupo===s.groupName))
+  .sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0];
+ const task=[...tasks].filter(t=>t.status==="published"
+  &&(!s.groupId||String(t.group_id)===String(s.groupId)||t.grupo===s.groupName))[0];
+ const ev=[...evaluations].filter(x=>String(x.student_id)===String(s.d1_id))
+  .sort((a,b)=>String(b.evaluated_at||"").localeCompare(String(a.evaluated_at||"")))[0];
+ const fmt=v=>{const d=new Date(v);return isNaN(d)?"":d.toLocaleString("es-ES",
+  {timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})};
+ const half=s.payment_total!=null?Math.round(Number(s.payment_total)*50)/100:null;
+ const cuotaPend=s.payment_first_status!=="pagado"?"1ª cuota (mitad ahora)"
+  :(s.payment_second_status!=="pagado"?"2ª cuota (mitad al final)":"");
+ return {nombre:(s.name||"").split(/\s+/)[0]||s.name||"",grupo:s.groupName||"tu grupo",
+  nivel:s.level||"",fecha:next?fmt(next.starts_at):"",zoom:next?(next.zoom_url||""):"",
+  sesion:next?(next.topic||""):"",tarea:task?task.title:"",
+  entrega:task&&task.due_at?fmt(task.due_at):"",
+  resultado:s.assessment_level?("evaluación rápida "+s.assessment_level+" · "
+   +s.assessment_score+"/"+s.assessment_total)
+   :(ev?((ev.type||"evaluación")+" "+ev.score+"/"+(ev.max_score||10)):""),
+  cuota:half!=null&&cuotaPend?(cuotaPend+": "+half+" "+(s.payment_currency||"")):""};}
+const waFill=(txt,s)=>{const c=waContext(s);
+ return String(txt||"").replace(/\{(\w+)\}/g,(m,k)=>c[k]||"")
+  .replace(/[ \t]{2,}/g," ").replace(/[:·]\s*(\n|$)/g,"$1").trim()};
+function openWaStudent(s){
+ if(!s.phone){openModal("WhatsApp · "+s.name,
+  `<p><b>Este alumno no tiene número WhatsApp registrado.</b></p>
+   <p>Pídeselo o regístralo en su perfil y vuelve a tocar «WhatsApp · plantilla».</p>`);
+  status("Sin número WhatsApp registrado para "+s.name+".");return}
+ openModal("WhatsApp · "+s.name,`<label>Plantilla</label>
+  <select id="waTpl">${Object.entries(waTemplates).map(([k,v])=>
+   `<option value="${k}">${esc(v.label)}</option>`).join("")}</select>
+  <label>Vista previa (puedes editarla antes de enviar)</label>
+  <textarea id="waPreview" rows="6"></textarea>
+  <p class="em">Variables: {nombre} {grupo} {nivel} {fecha} {zoom} {sesion} {tarea} {entrega} {resultado} {cuota}. Se rellenan con datos reales; lo que no exista queda vacío.</p>
+  <div class="row"><a class="btn navy" id="waSend" target="_blank" rel="noopener"
+   style="background:#0B3D6E;color:#fff">Abrir WhatsApp con este mensaje</a></div>`);
+ const paint=()=>{const txt=waFill(waTemplates[$("waTpl").value].text,s);
+  $("waPreview").value=txt;sync()};
+ const sync=()=>{$("waSend").href="https://wa.me/"+String(s.phone).replace(/\D/g,"")
+  +"?text="+encodeURIComponent($("waPreview").value)};
+ $("waTpl").onchange=paint;$("waPreview").oninput=sync;paint();
+ status("Elige plantilla, revisa la vista previa y toca «Abrir WhatsApp». Nada se envía solo.");}
+$("waTemplatesBtn").onclick=()=>{
+ openModal("Plantillas WhatsApp y número de negocio",
+  `<label>Número WhatsApp Business de Spanish with Mo (con código de país, solo dígitos)</label>
+   <input id="waBizNum" inputmode="tel" placeholder="Ej.: 20xxxxxxxxxx" value="${esc(waBusiness)}">
+   <p class="em">Al guardarlo, los botones públicos de WhatsApp del sitio pasan a este número. Déjalo vacío para seguir con el número actual.</p>`
+  +Object.entries(waTemplates).map(([k,v])=>
+   `<label>${esc(v.label)}</label><textarea data-wa-tpl="${k}" rows="3">${esc(v.text)}</textarea>`).join("")
+  +`<p class="em">Variables: {nombre} {grupo} {nivel} {fecha} {zoom} {sesion} {tarea} {entrega} {resultado} {cuota}</p>
+   <div class="row"><button class="btn navy" id="waTplSave" type="button"
+    style="background:#0B3D6E;color:#fff">Guardar en D1</button></div>`);
+ $("waTplSave").onclick=async()=>{
+  const templates={};document.querySelectorAll("[data-wa-tpl]").forEach(t=>{
+   templates[t.dataset.waTpl]=t.value.trim()});
+  status("Guardando plantillas WhatsApp en D1…");
+  const r=await apiD1("PUT","/api/settings/whatsapp",
+   {whatsapp_business:$("waBizNum").value,whatsapp_templates:templates});
+  if(!r.ok){status("No se pudo guardar: "+r.error);return}
+  waBusiness=r.whatsapp_business||"";
+  Object.keys(templates).forEach(k=>{if(waTemplates[k])waTemplates[k].text=templates[k]});
+  closeModal();toast("✓ Plantillas WhatsApp guardadas en D1"
+   +(waBusiness?". Los botones públicos usarán el número de negocio.":"."));};};
 $("waGroup").onclick=()=>{
  const list=scoped(),conTel=list.filter(s=>s.phone);
  if(!conTel.length){status("Sin números WhatsApp registrados en este grupo ("

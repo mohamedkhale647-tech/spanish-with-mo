@@ -100,3 +100,22 @@ function build(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
+
+/* swm-whatsapp-business-20261227: numero de negocio desde D1 settings.
+   Si Mo guarda su WhatsApp Business en el panel, todos los botones publicos
+   wa.me del numero anterior pasan al nuevo sin tocar codigo. */
+(function(){
+function swap(num){
+ if(!num)return;
+ document.querySelectorAll('a[href*="wa.me/201093486391"]').forEach(function(a){
+  a.href=a.href.replace('wa.me/201093486391','wa.me/'+num);
+ });
+ document.querySelectorAll('.swm-foot-contact b').forEach(function(b){
+  if(b.textContent.indexOf('109 348 6391')>=0)b.textContent='+'+num;
+ });
+}
+fetch('/api/settings/contact').then(function(r){return r.json()}).then(function(j){
+ var num=String(j.whatsapp_business||'').replace(/\D/g,'');
+ if(num){swap(num);new MutationObserver(function(){swap(num)}).observe(document.documentElement,{childList:true,subtree:true})}
+}).catch(function(){});
+})();
