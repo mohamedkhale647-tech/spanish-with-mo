@@ -1,34 +1,82 @@
 
 const NAV=[["Inicio","/","M3 11l9-8 9 8M5 10v10h14V10"],["Mi panel","/panel/","M4 5h16v14H4zM4 10h16"],["Sesiones","/sesiones/","M4 6h16M4 12h16M4 18h10"],["Mi perfil","/perfil/","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c1-4 4-6 8-6s7 2 8 6"],["Mis tareas","/mis-tareas/","M6 3h12v18H6zM9 11h6M9 15h4"],["Calendario","/calendario/","M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"],["Asistencia","/asistencia/","M4 12l5 5L20 6"],["Comunidad","/comunidad/","M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"],["Recursos","/recursos/","M5 4h14v16H5zM9 4v16"],["Historial","/historial/","M4 5h16M4 12h16M4 19h16"],["Directorio","/directorio/","M4 3h16v18H4zM8 8h8M8 12h8"],["Progreso","/progreso/","M4 19V5M4 19h16M8 15l4-5 3 3 5-7"],["Biblioteca","/biblioteca/","M5 4h4v16H5zM11 4h4v16h-4z"],["Notificaciones","/notificaciones/","M6 16v-5a6 6 0 0 1 12 0v5l2 3H4z"],["Solicitudes","/solicitudes/","M3 6h18v13H3zM3 8l9 6 9-6"],["Gestión","/gestion/","M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"],["Expresiones","/es/expresiones/","M4 5h16M4 12h16M4 19h10"],["Vídeos","/es/videos/","M3 5h18v14H3zM10 9l5 3-5 3z"]];
-const S8=[["01","Anécdotas: ¡qué me pasó!","b11-s01-anecdotas"],["02","Antes y ahora","b11-s02-antes-y-ahora"],["03","Metas y sueños","b11-s03-metas-y-suenos"],["04","¿Qué harías tú?","b11-s04-harias-tu"],["05","Una oportunidad inesperada","b11-s05-oportunidad"],["06","Quiero que…","b11-s06-quiero-que"],["07","Te recomiendo que…","b11-s07-te-recomiendo-que"],["08","Mi evaluación B1.1","b11-s08-evaluacion"]];
-const LEVELS=[["a1","A1","Principiante"],["a2","A2","Elemental"],["b1","B1","Intermedio"],["b2","B2","Avanzado"]];
-function shell(title,sub,body,active){
- document.title="Spanish with Mo · "+title;
- document.body.innerHTML=`<div class="shell" id="shell"><aside class="side"><div class="side-top">
- <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo"><span><b>Spanish with Mo</b><br><small>Habla desde la primera sesión</small></span></a>
- <nav class="nav">${NAV.map(n=>`<a href="${n[1]}" class="${n[1]===active?"on":""}"><svg viewBox="0 0 24 24"><path d="${n[2]}"/></svg>${n[0]}</a>`).join("")}</nav></div>
- <div class="foot"><a class="logout" href="/login/?salir=1">⏻ Salir · Cerrar sesión</a>Spanish with Mo</div></aside>
- <div class="main"><main class="content"><button class="btn" id="burger">☰ Menú</button>
- <div class="crumb">Spanish with Mo › ${title}</div><h1>${title}</h1><p class="sub">${sub}</p>${body}</main></div></div>`;
- document.getElementById("burger").onclick=()=>document.getElementById("shell").classList.toggle("open");
+const S8=[["01","Anécdotas: ¡qué me pasó!","b11-s01-anecdotas","Cuenta una anécdota real en pasado: qué te pasó, en qué orden y cómo terminó. Escucha, gramática, vídeo real y conversación para contarlo con tus palabras."],
+["02","Antes y ahora","b11-s02-antes-y-ahora","Compara tu vida de antes con la de ahora: hábitos, barrio, trabajo y cambios. Habla de cómo era todo y de cómo es hoy."],
+["03","Metas y sueños","b11-s03-metas-y-suenos","Habla de tus metas y sueños: qué quieres conseguir, qué piensas hacer y qué te gustaría lograr en español."],
+["04","¿Qué harías tú?","b11-s04-harias-tu","Situaciones imaginarias y decisiones: qué harías tú, qué aconsejarías y por qué. Condicional para opinar y decidir hablando."],
+["05","Una oportunidad inesperada","b11-s05-oportunidad","Una oportunidad llega de repente: aceptarla o no, ventajas, riesgos y tu decisión final, contada y defendida en voz alta."],
+["06","Quiero que…","b11-s06-quiero-que","Pide, desea y aconseja a otros: quiero que…, te pido que…, es importante que…. El subjuntivo de influencia, paso a paso y hablando."],
+["07","Te recomiendo que…","b11-s07-te-recomiendo-que","Recomienda y aconseja como en la vida real: te recomiendo que…, es mejor que…. Consejos para estudiar, trabajar y vivir en español."],
+["08","Mi evaluación B1.1","b11-s08-evaluacion","Cierre del nivel: compruebas todo lo aprendido en B1.1 hablando, escuchando, leyendo y escribiendo, con tu nota y tus próximos pasos."]];
+const LEVELS=[["a1","A1","Principiante","Empiezas desde cero: presentarte, tu familia, tu día y tus primeras conversaciones cortas."],
+["a2","A2","Elemental","Ya te defiendes: compras, viajes, rutinas y planes, con frases más completas y seguras."],
+["b1","B1","Intermedio","Hablas de tu vida, tus metas y tus opiniones. Ahora está activo B1.1 con sus 8 sesiones en vivo por Zoom."],
+["b2","B2","Avanzado","Se abrirá más adelante. Ahora el curso activo llega hasta B1: empieza por tu nivel y sube paso a paso."]];
+const SUBDESC={"a1-1":"Primeras palabras y frases: saludar, presentarte y hablar de ti.","a1-2":"Tu familia, tu casa y tu rutina diaria en frases simples.","a1-3":"Compras, comida y planes cercanos: te defiendes en lo básico.",
+"a2-1":"Pasado y experiencias: qué hiciste y cómo te fue.","a2-2":"Viajes, ciudad y servicios: moverte en español sin miedo.","a2-3":"Planes, gustos y opiniones cortas con más seguridad.",
+"b1-1":"Activo ahora: 8 sesiones en vivo por Zoom para hablar de tu vida, tus metas y tus decisiones, con escucha, vídeo real, conversación y repaso.",
+"b1-2":"Próximamente: se construye sesión a sesión con el mismo método de B1.1.","b1-3":"Próximamente: cierre de B1 con más conversación y fluidez.",
+"b2-1":"Próximamente: se abrirá más adelante, tras B1.","b2-2":"Próximamente: se abrirá más adelante, tras B1.","b2-3":"Próximamente: se abrirá más adelante, tras B1."};
+const WA=t=>`https://wa.me/201093486391?text=${encodeURIComponent(t)}`;
+const METODO=`<p><b>Cómo es la clase:</b> 120 minutos en vivo por Zoom · escucha, gramática simple, vídeo real, vocabulario y lectura, conversación y práctica. Hablas desde la primera sesión y repasas después con tu material.</p>`;
+const lockTag=`<span class="tag lock" data-lock>🔒 Bloqueado · solo alumnos</span>`;
+function sessionCard(s){return `<section class="card">${lockTag}<div class="num">${s[0]}</div><h2>${s[1]}</h2><p>${s[3]}</p><p><a href="/sesiones/b1/b1-1/${s[0]}/">Ver la sesión →</a></p></section>`}
+// Candado de interfaz: el contenido completo solo se abre desde aquí con cuenta
+// activada por Mo (D1 /api/me o Firestore students). Visitante o pendiente ve
+// la vista breve. Ojo: en sitio estático una URL directa a /es/clase/… sigue
+// abriendo; la protección total exige servir el contenido tras verificación.
+async function estadoAcceso(){
+ try{
+  const {auth,db,A,fs}=await fb();
+  const u=await new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();r(x)});setTimeout(()=>r(auth.currentUser),4000)});
+  if(!u)return"visitante";
+  if((u.email||"").toLowerCase()==="mohamedkhale647@gmail.com")return"activo";
+  try{const t=await u.getIdToken();const j=await(await fetch("/api/me",{headers:{Authorization:"Bearer "+t}})).json();
+   if(j.student&&/activ/i.test(j.student.status||""))return"activo";
+   if(j.student)return"pendiente";}catch(e){}
+  try{const d=await fs.getDoc(fs.doc(db,"students",u.uid));
+   if(d.exists())return/activ/i.test(d.data().status||d.data().estado||"")?"activo":"pendiente";}catch(e){}
+  return"pendiente";
+ }catch(e){return"visitante"}
 }
+function marcaAbierto(){document.querySelectorAll("[data-lock]").forEach(el=>{el.className="tag";el.textContent="Abierta para ti ✓"})}
 export function sesiones(){
  const p=location.pathname.replace(/\/+$/,"").split("/").filter(Boolean); // sesiones[,level[,sub[,n]]]
  const lv=LEVELS.find(l=>l[0]===p[1]);
- if(p.length>=4&&lv&&p[2]==="b1-1"){const s=S8[parseInt(p[3],10)-1];if(s){location.replace("/es/clase/"+s[2]+"/");return}}
+ if(p.length>=4&&lv&&p[2]==="b1-1"){const s=S8[parseInt(p[3],10)-1];
+  if(s){shell(`Sesión ${s[0]} · ${s[1]}`,`B1.1 · Sesión ${s[0]} de 8 · vista breve`,
+   `<section class="card" style="max-width:760px">${lockTag}<h2>${s[1]}</h2><p>${s[3]}</p>${METODO}
+    <p id="accmsg"><b>Comprobando tu acceso…</b> El contenido completo es solo para alumnos con cuenta activada por Mo.</p>
+    <p class="row"><a class="btn navy" style="width:auto" href="${WA("Hola Mo, quiero acceso al curso B1.1 de Spanish with Mo")}" target="_blank" rel="noopener">Pedir acceso por WhatsApp</a>
+    <a class="btn" href="/register/">Crear cuenta</a><a class="btn" href="/login/?next=/sesiones/b1/b1-1/${s[0]}/">Ya tengo cuenta · Entrar</a></p>
+    <p><a href="/sesiones/b1/b1-1/">← Ver las 8 sesiones de B1.1</a></p></section>`,"/sesiones/");
+   estadoAcceso().then(st=>{const m=document.getElementById("accmsg");if(!m)return;
+    if(st==="activo"){m.innerHTML="<b>Acceso activo ✓</b> Abriendo tu sesión…";marcaAbierto();location.replace("/es/clase/"+s[2]+"/")}
+    else if(st==="pendiente")m.innerHTML="<b>Tu cuenta está pendiente de activación.</b> Mo activa tu nivel y tu grupo; mientras tanto ves esta vista breve. Si ya pagaste o hablaste con Mo, escríbele por WhatsApp.";
+    else m.innerHTML="<b>Contenido bloqueado.</b> Esto es una vista breve: la sesión completa (escucha, gramática, vídeo, conversación y práctica) es solo para alumnos con cuenta activada por Mo."});
+   return}}
  if(p.length>=3&&lv){
    const sub=p[2],label=sub.toUpperCase().replace("-",".");
-   if(sub==="b1-1"){shell("Sesiones B1.1","Las 8 sesiones de B1.1. Cada sesión abre su página.",
-     `<div class="grid">${S8.map(s=>`<section class="card"><span class="tag">Sesión ${s[0]}</span><div class="num">${s[0]}</div><h2>${s[1]}</h2><p><a href="/sesiones/b1/b1-1/${s[0]}/">Abrir sesión →</a></p></section>`).join("")}</div>`,"/sesiones/");return}
-   shell("Sesiones "+label,"Este subnivel se construye sesión a sesión con Mo.",
-     `<section class="card"><span class="tag lock">Próximamente</span><h2>${label} · Próximamente</h2><p>Ahora está activo <b>B1.1</b> con sus 8 sesiones.</p><p><a href="/sesiones/b1/b1-1/">Ver B1.1 →</a></p></section>`,"/sesiones/");return}
- if(lv){shell("Nivel "+lv[1],lv[2]+" · 3 subniveles.",
-   `<div class="grid">${[1,2,3].map(i=>{const id=lv[0]+"-"+i,lab=lv[1]+"."+i,on=id==="b1-1",cnt=8;
-     return `<section class="card"><span class="tag${on?"":" lock"}">${on?"Activo · "+cnt+" sesiones":"Próximamente"}</span><h2>${lab}</h2><p><a href="/sesiones/${lv[0]}/${id}/">${on?"Ver sesiones":"Ver subnivel"} →</a></p></section>`}).join("")}</div>`,"/sesiones/");return}
- shell("Niveles y sesiones","12 subniveles · A1.1 a B2.3. Activo ahora: B1.1 con sus 8 sesiones.",
-  `<div class="grid">${LEVELS.map(l=>`<section class="card"><span class="tag${l[0]==="b1"?"":" lock"}">${l[0]==="b1"?"Activo · B1.1":"Próximamente"}</span><div class="num">${l[1]}</div><h2>${l[2]}</h2><p>${l[1]}.1 · ${l[1]}.2 · ${l[1]}.3</p><p><a href="/sesiones/${l[0]}/">Ver nivel →</a></p></section>`).join("")}</div>
+   if(sub==="b1-1"){shell("Sesiones B1.1","Activo ahora · 8 sesiones en vivo por Zoom. Vista breve para todos; contenido completo solo con cuenta activada por Mo.",
+     `<div class="grid">${S8.map(sessionCard).join("")}</div>
+      <section class="card" style="margin-top:18px"><h2>¿Quieres entrar?</h2><p>Pide tu acceso y Mo activa tu cuenta y tu grupo. En esta página no se paga nada: el precio y el pago se hablan con Mo por WhatsApp.</p>
+      <p class="row"><a class="btn navy" style="width:auto" href="${WA("Hola Mo, quiero acceso al curso B1.1 de Spanish with Mo")}" target="_blank" rel="noopener">Pedir acceso por WhatsApp</a><a class="btn" href="/register/">Crear cuenta</a><a class="btn" href="/login/?next=/sesiones/b1/b1-1/">Ya tengo cuenta · Entrar</a></p></section>`,"/sesiones/");
+     estadoAcceso().then(st=>{if(st==="activo")marcaAbierto()});return}
+   shell("Sesiones "+label,SUBDESC[sub]||"Este subnivel se construye sesión a sesión con Mo.",
+     `<section class="card" style="max-width:760px"><span class="tag lock">Próximamente</span><h2>${label} · Próximamente</h2><p>${SUBDESC[sub]||""}</p>${METODO}
+      <p>Ahora está activo <b>B1.1</b> con sus 8 sesiones. Déjanos tu interés y te avisamos cuando ${label} se abra.</p>
+      <p class="row"><a class="btn navy" style="width:auto" href="${WA("Hola Mo, quiero que me avises cuando se abra "+label+" en Spanish with Mo")}" target="_blank" rel="noopener">Avísame por WhatsApp</a>
+      <a class="btn" href="/sesiones/b1/b1-1/">Ver B1.1 activo →</a><a class="btn" href="/es/test-nivel.html">Test de nivel</a></p></section>`,"/sesiones/");return}
+ if(lv){shell("Nivel "+lv[1],lv[3],
+   `<div class="grid">${[1,2,3].map(i=>{const id=lv[0]+"-"+i,lab=lv[1]+"."+i,on=id==="b1-1";
+     return `<section class="card"><span class="tag${on?"":" lock"}">${on?"Activo · 8 sesiones":"Próximamente"}</span><h2>${lab}</h2><p>${SUBDESC[id]||""}</p><p><a href="/sesiones/${lv[0]}/${id}/">${on?"Ver las 8 sesiones":"Ver vista breve"} →</a></p></section>`}).join("")}</div>`,"/sesiones/");return}
+ shell("Niveles y sesiones","12 subniveles · A1.1 a B2.3. Activo ahora: B1.1 con sus 8 sesiones. Vista breve para todos; contenido completo solo con cuenta activada por Mo.",
+  `<div class="grid">${LEVELS.map(l=>`<section class="card"><span class="tag${l[0]==="b1"?"":" lock"}">${l[0]==="b1"?"Activo · B1.1":"Próximamente"}</span><div class="num">${l[1]}</div><h2>${l[2]}</h2><p>${l[3]}</p><p>${l[1]}.1 · ${l[1]}.2 · ${l[1]}.3</p><p><a href="/sesiones/${l[0]}/">Ver nivel →</a></p></section>`).join("")}</div>
    <h2 style="margin:32px 0 14px">B1.1 · Las 8 sesiones</h2>
-   <div class="grid">${S8.map(s=>`<section class="card"><span class="tag">Sesión ${s[0]}</span><h2>${s[1]}</h2><p><a href="/sesiones/b1/b1-1/${s[0]}/">Abrir sesión →</a></p></section>`).join("")}</div>`,"/sesiones/");
+   <div class="grid">${S8.map(sessionCard).join("")}</div>
+   <section class="card" style="margin-top:18px"><h2>¿Quieres entrar a B1.1?</h2><p>Pide tu acceso y Mo activa tu cuenta y tu grupo. En esta página no se paga nada.</p>
+   <p class="row"><a class="btn navy" style="width:auto" href="${WA("Hola Mo, quiero acceso al curso B1.1 de Spanish with Mo")}" target="_blank" rel="noopener">Pedir acceso por WhatsApp</a><a class="btn" href="/register/">Crear cuenta</a><a class="btn" href="/login/?next=/sesiones/b1/b1-1/">Ya tengo cuenta · Entrar</a></p></section>`,"/sesiones/");
+ estadoAcceso().then(st=>{if(st==="activo")marcaAbierto()});
 }
 const CFG={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
 async function fb(){
