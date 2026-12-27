@@ -154,7 +154,12 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 <p><button class="btn" type="button" id="aiDraftBtn">Generar borrador</button></p>
 <textarea id="aiDraftOut" rows="8" placeholder="El borrador aparece aquí para editarlo…"></textarea>
 <p class="small" id="aiDraftMsg" role="status"></p>
-<p class="small" id="aiUsoPanel" role="status">Uso IA de hoy: cargando…</p></section>
+<p class="small" id="aiUsoPanel" role="status">Uso IA de hoy: cargando…</p>
+<hr><h3>AI Search · catálogo seguro</h3>
+<p class="small">El sitio sube e indexa solo las sesiones, expresiones y recursos seguros. No tienes que subir ningún archivo en Cloudflare.</p>
+<p><button class="btn" type="button" id="aiSearchIndexBtn">Indexar catálogo ahora</button>
+<button class="btn" type="button" id="aiSearchStatusBtn">Ver estado</button></p>
+<p class="small" id="aiSearchIndexMsg" role="status">Estado de indexación: cargando…</p></section>
 <section class="card" id="agenteMo"><div class="eyebrow">Cloudflare Agents · limitado · solo profesor</div><h2>Agente de Mo</h2>
 <p class="small">Lee D1 en varios pasos y prepara borradores: informe semanal, alumnos que necesitan seguimiento, mensajes de seguimiento y errores por grupo. Nada se envía ni se modifica solo: lo revisas y lo apruebas tú. Los nombres no salen del panel ni van al modelo IA.</p>
 <div class="row2"><div><label>Tarea del agente</label><select id="agentTask"><option value="weekly">Informe semanal (borrador)</option><option value="attention">Alumnos que necesitan seguimiento</option><option value="followup">Mensajes de seguimiento (borrador)</option><option value="group_errors">Errores abiertos por grupo</option></select></div>
@@ -434,9 +439,20 @@ $("aiDraftBtn").onclick=async()=>{const m=$("aiDraftMsg");
 async function aiUsoCargar(){const r=await apiD1("GET","/api/ai/usage?all=1");
  $("aiUsoPanel").textContent=r.ok?("Uso IA de hoy ("+r.day+"): "+
   (r.by_tool.length?r.by_tool.map(x=>x.tool+" "+x.total+" ("+x.personas+" persona/s)").join(" · "):"sin uso todavía")+
-  ". Límites por persona/día: voz "+r.limits.tts+", habla "+r.limits.speak+", traducción "+r.limits.translate+", borradores "+r.limits.draft+", preguntas AI Search "+(r.limits.ask||20)+"/alumno, agente "+(r.limits.agent||20) y tope 900/mes del sitio.")
+  ". Límites por persona/día: voz "+r.limits.tts+", habla "+r.limits.speak+", traducción "+r.limits.translate+", borradores "+r.limits.draft+", preguntas AI Search "+(r.limits.ask||20)+"/alumno, agente "+(r.limits.agent||20)+" y tope 900/mes del sitio.")
   :"Uso IA no disponible: "+r.error}
 aiUsoCargar();
+function aiSearchIndexText(r){return r.ok?("AI Search: "+r.indexed_items+"/"+r.catalog_entries+
+ " entradas indexadas · "+(r.indexed_chunks||0)+" fragmentos · estado "+r.status+
+ ". "+(r.aviso||"")):("AI Search no indexó: "+r.error)}
+async function aiSearchEstado(){const m=$("aiSearchIndexMsg");
+ const r=await apiD1("GET","/api/ai/search/index");m.textContent=aiSearchIndexText(r)}
+$("aiSearchStatusBtn").onclick=aiSearchEstado;
+$("aiSearchIndexBtn").onclick=async()=>{const m=$("aiSearchIndexMsg"),b=$("aiSearchIndexBtn");
+ b.disabled=true;m.textContent="Subiendo e indexando el catálogo seguro desde el sitio…";
+ const r=await apiD1("POST","/api/ai/search/index",{force:true});b.disabled=false;
+ m.textContent=aiSearchIndexText(r);showStatus(m.textContent)};
+aiSearchEstado();
 
 async function agentCargar(){
  const g=await apiD1("GET","/api/groups");

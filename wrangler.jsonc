@@ -48,9 +48,9 @@
     "binding": "AI"
   },
   // AI Search (plan gratuito): namespace creado por Mo "spanish-with-mo",
-  // instancia "broken-art-8512". El binding no necesita clave: Mo sube
-  // docs/ai-search-catalogo-seguro.md con Upload files y el Worker busca
-  // en esa instancia. Hasta que Indexed > 0, responde la búsqueda D1.
+  // instancia "broken-art-8512". El binding no necesita clave y el Worker
+  // sube/indexa solo el catálogo seguro con items.upload; Mo no tiene que
+  // usar Upload files. Mientras procesa, responde la búsqueda D1.
   "ai_search_namespaces": [
     {
       "binding": "AI_SEARCH",

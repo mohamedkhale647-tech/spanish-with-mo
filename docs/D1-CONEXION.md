@@ -249,11 +249,14 @@ Mohamed no tiene que ejecutar SQL para que funcione.
 - Binding `ai_search_namespaces` → `AI_SEARCH`, namespace `spanish-with-mo`
   creado por Mo en el panel; instancia `broken-art-8512`. El binding no
   necesita clave ni Public endpoint: el Worker busca directo en la instancia.
-- Paso de Mo: descargar `docs/ai-search-catalogo-seguro.md` (22 entradas:
-  8 sesiones B1.1, expresiones y recursos) y subirlo en la instancia con
-  **Upload files**. Hasta que `Indexed` deje de ser 0, AI Search no devuelve
-  fuentes y la respuesta cae a búsqueda semántica D1/Vectorize y a palabras
-  con aviso claro. No pegar ninguna clave en el chat.
+- Indexación automática: el Worker sube las 22 entradas seguras
+  (8 sesiones B1.1, expresiones y recursos) a la instancia con la Items API
+  (`items.upload`) en `/api/health`, en la primera pregunta o desde el botón
+  **Indexar catálogo ahora** del panel. Mo no tiene que descargar ni subir
+  ningún archivo ni pegar ninguna clave. Mientras AI Search procesa, la
+  respuesta cae a búsqueda semántica D1/Vectorize y a palabras con aviso.
+  Estado: `/api/health` → `ai_search_catalog` o `GET /api/ai/search/index`
+  (profesor). `docs/ai-search-catalogo-seguro.md` queda solo como referencia.
 - Cuota gratuita de la foto del panel: 1k consultas semánticas/mes. Tope del
   sitio 900/mes y 20 preguntas/día por alumno (`ai_usage` tool `ask`); al
   agotarse o si AI Search no responde, cae a la búsqueda del sitio.

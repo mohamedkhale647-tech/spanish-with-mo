@@ -575,14 +575,112 @@ async function semanticSearch(env,q){
 // ---- AI Search: asistente de preguntas sobre el catálogo seguro ----
 // Binding ai_search_namespaces al namespace de Mo "spanish-with-mo";
 // instancia "broken-art-8512" creada por Mo en el panel. Sin clave: el
-// binding basta. Mo sube docs/ai-search-catalogo-seguro.md con el botón
-// Upload files; mientras Indexed sea 0 o se agote la cuota gratuita
-// mensual (1k consultas semánticas en la foto del panel), cae a la
-// búsqueda semántica D1/Vectorize y a palabras, con aviso claro.
+// binding basta y el Worker sube/indexa solo el catálogo seguro con la
+// Items API (items.upload), sin que Mo tenga que usar Upload files.
+// Si AI Search aún procesa o se agota la cuota gratuita mensual (1k
+// consultas semánticas en la foto del panel), cae a la búsqueda
+// semántica D1/Vectorize y a palabras, con aviso claro.
 // Respuesta solo desde fuentes del catálogo seguro.
 const AI_SEARCH_NAMESPACE="spanish-with-mo";
 const AI_SEARCH_INSTANCE="broken-art-8512";
 const AI_SEARCH_MONTH_CAP=900; // margen bajo las 1k consultas gratuitas/mes
+const AI_SEARCH_CATALOG_KEY="ai_search_catalog_v1";
+function aiSearchCatalogHash(){
+  const text=JSON.stringify(SEARCH_CATALOG);let h=2166136261;
+  for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}
+  return (h>>>0).toString(16);
+}
+function aiSearchCatalogMarkdown(x){
+  return "# "+x.title+"\n\nID: "+x.id+"\nTipo: "+x.type+
+    "\nRuta: "+x.url+"\n\n"+x.desc+"\n\nPalabras clave: "+x.kw+"\n";
+}
+async function aiSearchCatalogMarker(env){
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS settings("+
+    "key TEXT PRIMARY KEY,value TEXT,updated_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+  const row=await env.DB.prepare("SELECT value FROM settings WHERE key=?")
+    .bind(AI_SEARCH_CATALOG_KEY).first();
+  try{return row?JSON.parse(row.value||"{}"):null}catch(e){return null}
+}
+async function saveAiSearchCatalogMarker(env,marker){
+  await env.DB.prepare("INSERT INTO settings(key,value,updated_at) VALUES(?,?,CURRENT_TIMESTAMP) "+
+    "ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP")
+    .bind(AI_SEARCH_CATALOG_KEY,JSON.stringify(marker)).run();
+}
+function aiSearchCatalogSummary(items,marker){
+  const counts={};let chunks=0;
+  for(const item of items||[]){
+    const st=String(item.status||"unknown");counts[st]=(counts[st]||0)+1;
+    chunks+=Number(item.chunks_count||0);
+  }
+  const completed=counts.completed||0;
+  return {namespace:AI_SEARCH_NAMESPACE,instance:AI_SEARCH_INSTANCE,
+    catalog_entries:SEARCH_CATALOG.length,indexed_items:completed,
+    indexed_chunks:chunks,total_items:(items||[]).length,counts,
+    status:completed>=SEARCH_CATALOG.length?"completed":
+      ((counts.queued||0)+(counts.running||0)>0?"processing":
+      (completed>0?"partial":"pending")),
+    hash:aiSearchCatalogHash(),marker:marker||null};
+}
+async function ensureAiSearchCatalog(env,force=false){
+  if(!env.AI_SEARCH) return {ok:false,error:"AI Search no está enlazado",
+    namespace:AI_SEARCH_NAMESPACE,instance:AI_SEARCH_INSTANCE,
+    catalog_entries:SEARCH_CATALOG.length,indexed_items:0,status:"unavailable"};
+  const hash=aiSearchCatalogHash();
+  let marker=await aiSearchCatalogMarker(env);
+  const now=Date.now();
+  // Idempotente: si esta versión ya terminó, no se vuelve a subir en cada
+  // health/pregunta. Si falló hace poco, se espera para no martillar la API.
+  if(!force&&marker&&marker.hash===hash&&marker.status==="completed")
+    return {ok:true,namespace:AI_SEARCH_NAMESPACE,instance:AI_SEARCH_INSTANCE,
+      catalog_entries:SEARCH_CATALOG.length,
+      indexed_items:marker.indexed_items||SEARCH_CATALOG.length,
+      indexed_chunks:marker.indexed_chunks||0,
+      total_items:marker.total_items||SEARCH_CATALOG.length,
+      counts:marker.counts||{completed:SEARCH_CATALOG.length},
+      status:"completed",hash,marker,cached:true};
+  if(!force&&marker&&marker.hash===hash&&marker.status==="error"&&
+      now-Number(marker.attempted_at||0)<10*60*1000)
+    return {ok:false,error:marker.error||"AI Search no respondió",
+      namespace:AI_SEARCH_NAMESPACE,instance:AI_SEARCH_INSTANCE,
+      catalog_entries:SEARCH_CATALOG.length,indexed_items:marker.indexed_items||0,
+      status:"error",cached:true,marker};
+  const inst=env.AI_SEARCH.get(AI_SEARCH_INSTANCE);
+  try{
+    const listed=await inst.items.list({page:1,per_page:50,search:"swm-catalog-"});
+    let items=(listed&&listed.result)||[];
+    const byKey=new Map(items.map(x=>[String(x.key||""),x]));
+    const needsUpload=SEARCH_CATALOG.filter(x=>{
+      const item=byKey.get("swm-catalog-"+x.id+".md");
+      return force||!marker||marker.hash!==hash||!item||
+        ["error","skipped","outdated"].includes(String(item.status||""));
+    });
+    if(needsUpload.length){
+      const uploads=await Promise.allSettled(needsUpload.map(x=>
+        inst.items.upload("swm-catalog-"+x.id+".md",aiSearchCatalogMarkdown(x))));
+      const failed=uploads.filter(x=>x.status==="rejected");
+      if(failed.length===uploads.length)
+        throw new Error(String(failed[0].reason&&failed[0].reason.message||
+          failed[0].reason||"upload rechazado").slice(0,240));
+      const relisted=await inst.items.list({page:1,per_page:50,search:"swm-catalog-"});
+      items=(relisted&&relisted.result)||items;
+    }
+    const summary=aiSearchCatalogSummary(items,marker);
+    marker={hash,status:summary.status,indexed_items:summary.indexed_items,
+      indexed_chunks:summary.indexed_chunks,total_items:summary.total_items,
+      counts:summary.counts,attempted_at:now,updated_at:new Date(now).toISOString()};
+    await saveAiSearchCatalogMarker(env,marker);
+    return {ok:summary.status!=="error",...summary,marker,
+      uploaded:needsUpload.length};
+  }catch(e){
+    const error=String(e&&e.message||e).slice(0,240);
+    marker={hash,status:"error",error,indexed_items:marker&&marker.indexed_items||0,
+      attempted_at:now,updated_at:new Date(now).toISOString()};
+    try{await saveAiSearchCatalogMarker(env,marker)}catch(_e){}
+    return {ok:false,error,namespace:AI_SEARCH_NAMESPACE,
+      instance:AI_SEARCH_INSTANCE,catalog_entries:SEARCH_CATALOG.length,
+      indexed_items:marker.indexed_items,status:"error",marker};
+  }
+}
 async function aiSearchMonthUsed(env){
   await ensureAiSchema(env);
   const month=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}).slice(0,7);
@@ -594,6 +692,7 @@ async function aiSearchMonthUsed(env){
 async function aiSearchAsk(env,q){
   if(!env.AI_SEARCH) return null;
   if(await aiSearchMonthUsed(env)>=AI_SEARCH_MONTH_CAP) return null;
+  await ensureAiSearchCatalog(env);
   const inst=env.AI_SEARCH.get(AI_SEARCH_INSTANCE);
   const r=await inst.search({query:q,
     ai_search_options:{retrieval:{max_num_results:5}}});
@@ -601,7 +700,7 @@ async function aiSearchAsk(env,q){
   const seen=new Set(),sources=[];
   for(const c of chunks){
     const text=String((c&&c.text)||"");
-    const key=String((c&&c.item&&c.item.key)||"").replace(/\.md$/,"");
+    const key=String((c&&c.item&&c.item.key)||"").replace(/^swm-catalog-/,"").replace(/\.md$/,"");
     const idMatch=text.match(/\bID:\s*([a-z0-9-]+)/i);
     const hit=SEARCH_CATALOG.find(x=>x.id===key)||
       SEARCH_CATALOG.find(x=>idMatch&&x.id===idMatch[1].toLowerCase())||
@@ -651,7 +750,8 @@ async function api(request, env, url) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first();
       counts[t] = row ? row.n : 0;
     }
-    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, ai_search_namespace: AI_SEARCH_NAMESPACE, ai_search_instance: AI_SEARCH_INSTANCE, agent: true, agent_tracing: "d1", counts });
+    const aiSearchCatalog=await ensureAiSearchCatalog(env);
+    return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, ai_search_namespace: AI_SEARCH_NAMESPACE, ai_search_instance: AI_SEARCH_INSTANCE, ai_search_catalog: aiSearchCatalog, agent: true, agent_tracing: "d1", counts });
   }
   if (url.pathname === "/api/levels") {
     // Estructura de todo el sitio: 12 subniveles A1.1–B2.3, sin C1/C2.
@@ -1222,6 +1322,15 @@ async function api(request, env, url) {
         steps:(()=>{try{return JSON.parse(x.steps||"[]")}catch(e){return[]}})()})),
         used_today:u?u.count:0,limit:AI_LIMITS.agent,
         tracing:"d1",aviso:"Trazado en D1 (agent_runs). Agent tracing de Cloudflare exige una app Agents SDK instrumentada."});
+    }
+    if(url.pathname==="/api/ai/search/index"&&
+        (request.method==="GET"||request.method==="POST")){
+      if(!teacher) return json({ok:false,error:"403: la indexación es solo para el profesor"},403);
+      const r=await ensureAiSearchCatalog(env,request.method==="POST"&&b.force===true);
+      return json({...r,aviso:r.status==="completed"
+        ?"Catálogo seguro indexado en AI Search. No necesitas subir ningún archivo."
+        :"Catálogo enviado a AI Search y en proceso. No necesitas subir ningún archivo; vuelve a consultar el estado en un minuto."},
+        r.ok?200:502);
     }
       if(!env.AI) return json({ok:false,error:"503: Workers AI no está enlazado todavía"},503);
       if(url.pathname==="/api/ai/tts"&&request.method==="POST"){

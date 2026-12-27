@@ -2,7 +2,7 @@
 
 Este archivo contiene solo títulos, temas y enlaces públicos de Spanish with Mo. No contiene respuestas ocultas, datos de alumnos ni textos de libros.
 
-Uso: subir este archivo en Cloudflare AI Search, namespace spanish-with-mo, instancia broken-art-8512, con el botón Upload files. Cuando Indexed deje de ser 0, el sitio podrá responder desde este catálogo.
+Uso: referencia. El Worker sube e indexa este catálogo automáticamente en Cloudflare AI Search, namespace spanish-with-mo, instancia broken-art-8512; no hace falta Upload files.
 
 ---
 
