@@ -72,6 +72,16 @@
       "dataset": "spanish_with_mo_events"
     }
   ],
+  // Images Transformations (plan gratuito 5.000 únicas/mes): sin zona ni
+  // dominio propio, la interfaz URL se activa a nivel Worker para
+  // workers.dev. Solo se permiten miniaturas de YouTube como origen
+  // externo; las fotos de sesiones ya van WebP incrustadas con crédito.
+  "images": {
+    "url_transformations": {
+      "enabled": true,
+      "allowed_origins": ["i.ytimg.com"]
+    }
+  },
   "ai_search_namespaces": [
     {
       "binding": "AI_SEARCH",

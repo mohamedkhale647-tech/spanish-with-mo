@@ -1089,7 +1089,7 @@ async function api(request, env, url) {
     const publicCache=await publicCatalogCache(env).catch(e=>({cache:"d1",kv:!!env.PUBLIC_CACHE,error:String(e&&e.message||e).slice(0,160)}));
     return json({ ok: true, db: "spanish-dp", chat_rooms: !!env.CHAT_ROOMS, workers_ai: !!env.AI, vectorize: !!env.VECTORIZE, ai_search: !!env.AI_SEARCH, ai_search_namespace: AI_SEARCH_NAMESPACE, ai_search_instance: AI_SEARCH_INSTANCE, ai_search_catalog: aiSearchCatalog, agent: true, agent_tracing: "d1", audio_storage: "d1-chunks",
       analytics_engine: !!env.ANALYTICS, analytics_dataset: ANALYTICS_DATASET,
-      workers_kv: !!env.PUBLIC_CACHE,
+      workers_kv: !!env.PUBLIC_CACHE, image_transformations: "workers.dev-url", image_transformations_free_month: 5000, image_transformations_origins: ["i.ytimg.com"],
       public_cache: { binding: "PUBLIC_CACHE", cache: publicCache.cache,
         kv: !!publicCache.kv, catalog_entries: SEARCH_CATALOG.length,
         aviso: publicCache.aviso||null, error: publicCache.error||null },

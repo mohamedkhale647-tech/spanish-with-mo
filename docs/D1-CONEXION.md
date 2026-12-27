@@ -367,3 +367,17 @@ Mohamed no tiene que ejecutar SQL para que funcione.
   Mo sería: Cloudflare → **Analytics Engine** → **Create Dataset** →
   nombre `spanish_with_mo_events` y avisar; mientras tanto las métricas
   del panel siguen saliendo de D1.
+
+## Images Transformations (sin dominio)
+
+- Activado a nivel Worker en `wrangler.jsonc` (`images.url_transformations`)
+  para servir `/cdn-cgi/image/...` desde `workers.dev`; no hace falta zona ni
+  dominio propio para esta interfaz. Plan gratuito: 5.000 transformaciones
+  únicas/mes.
+- Origen externo permitido: solo `i.ytimg.com` (miniaturas de Vídeos, con
+  `srcset` 320/480, `format=auto`, `quality=75`, lazy y dimensiones).
+- Las fotos de sesiones ya viajan WebP incrustadas con su crédito visible;
+  no pasan por Transformations. Inicio y Sesión 6 llevan dimensiones,
+  `decoding="async"` y lazy salvo el logo.
+- Si Mo compra dominio: conectar el dominio al Worker y, si quiere, activar
+  también Transformations en la zona; las URLs actuales seguirán valiendo.
