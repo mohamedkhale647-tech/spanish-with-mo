@@ -180,3 +180,23 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
 
 /* swm-present-20261227: control de presentación del profesor, solo sesiones B1.1 */
 (function(){if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)&&!document.querySelector('script[src*="swm-present"]')){var s=document.createElement('script');s.src='/assets/swm-present.js?v=20261227-present-live';s.defer=true;document.head.appendChild(s)}})();
+
+/* swm-repaso-20261227: descargar actividades y compartirlas con Mo */
+(function(){
+ if(!/\/es\/clase\/b11-s0[1-8]-|\/sesiones\//.test(location.pathname))return;
+ function build(){
+  if(!document.body||document.querySelector('.swm-repaso-bar'))return;
+  var title=(document.querySelector('h1')||{}).textContent||document.title||'Spanish with Mo';
+  title=title.trim().replace(/\s+/g,' ');
+  var bar=document.createElement('div');bar.className='swm-repaso-bar';
+  bar.innerHTML='<button type="button">⬇ Repaso: descargar actividades</button><a target="_blank" rel="noopener">Compartir con Mo por WhatsApp</a>';
+  var text='Spanish with Mo · Repaso\n'+title+'\n\n1) Escribe 5 frases con la gramática de la sesión.\n2) Elige 10 palabras del banco y haz una frase de trabajo/call center con cada una.\n3) Graba 1 minuto hablando del tema.\n4) Escribe 3 preguntas para tu compañero.\n5) Comparte este repaso con Mo.\n\nMis respuestas:\n';
+  bar.querySelector('button').onclick=function(){
+   var blob=new Blob([text],{type:'text/plain;charset=utf-8'});var a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='repaso-spanish-with-mo.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+  };
+  bar.querySelector('a').href='https://wa.me/201093486391?text='+encodeURIComponent('Hola Mo, te comparto mi repaso de '+title);
+  document.body.appendChild(bar);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();

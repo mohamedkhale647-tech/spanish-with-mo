@@ -466,3 +466,20 @@ html[data-swm-theme="dark"] body.paso-ancho :where(.carta,.carta-video,.instrucc
 html[data-swm-theme="dark"] body:has(>.stepbar) :where(p,li,summary,h1,h2,h3),
 html[data-swm-theme="dark"] body.paso-ancho :where(p,li,summary,h1,h2,h3){color:#fff}
 html[data-swm-theme="dark"] body:has(>.stepbar) a,html[data-swm-theme="dark"] body.paso-ancho a{color:#bcd7f5}
+
+/* swm-calma-20261227: menos densidad, fondos de lectura suaves, 04 como libro */
+body{background:#fbfaf7;color:#26364a}
+:where(.card,.kpi,.panel,.box,.tile,.bloque,.carta,.preg-card,.vocab-card,.carta-video){background:#fff;border:1px solid #e3e9f2;box-shadow:0 10px 30px -24px rgba(14,58,110,.35)}
+:where(p,li){line-height:1.72}
+:where(h1,h2,h3){color:#0e3a6e;letter-spacing:-.01em}
+mark,.hl-que,.lectura mark,.libro-frases mark{background:#e8f0fa!important;color:#0e3a6e!important;border-bottom:2px solid #c9a227;border-radius:4px;padding:0 4px;font-weight:750}
+#s4 .lectura,#s4 .texto-libro,#s4 .libro-texto,section[id*="04"] .lectura{background:#fff;border:1px solid #e3e9f2;border-radius:20px;padding:clamp(22px,4vw,42px);max-width:820px;margin-inline:auto;font-size:1.08rem;line-height:1.9;box-shadow:0 18px 44px -34px rgba(14,58,110,.45)}
+#s4 .lectura p{margin:0 0 1.1em}
+#s4 :where(.banco,.vocab-grid,.libro-vocab){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.swm-repaso-bar{position:sticky;bottom:14px;z-index:40;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px auto;max-width:760px;padding:12px;background:rgba(255,255,255,.96);border:1px solid #dbe5f1;border-radius:18px;box-shadow:0 18px 40px -28px rgba(14,58,110,.55)}
+.swm-repaso-bar button,.swm-repaso-bar a{min-height:48px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid #0e3a6e;background:#0e3a6e;color:#fff;font-weight:750;text-decoration:none;cursor:pointer}
+.swm-repaso-bar a{background:#fff;color:#0e3a6e}
+html[data-swm-theme="dark"] body{background:#000;color:#fff}
+html[data-swm-theme="dark"] mark{background:#17365d!important;color:#fff!important}
+html[data-swm-theme="dark"] .swm-repaso-bar{background:#111;border-color:#2b2b2b}
+@media(max-width:560px){.swm-repaso-bar{bottom:8px}.swm-repaso-bar button,.swm-repaso-bar a{flex:1 1 100%;justify-content:center}}
