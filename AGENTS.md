@@ -143,6 +143,25 @@ informe en vez de seguir ambas.
     `assets/swm-placement.js`); cada sesión nueva que necesite estas piezas
     las reutiliza y lo dice en el informe.
 
+22. **Escala de errores 2026-12-27 (orden de Mohamed).** Antes de construir
+    cualquier sesión nueva se lee entera `docs/ESCALA-ERRORES-2026-12-27.md`
+    (32 reglas E1–E32 de todos los errores que Mohamed señaló ese día) y
+    después de construir se comprueba su checklist punto por punto diciendo
+    qué coincide y qué no. Resumen vinculante: nada pegado ni capas
+    duplicadas; noche sin blanco sobre blanco en pasos/temporizador/
+    tarjetas; ninguna barra sticky tapa contenido y ningún botón vacío;
+    Repaso = PDF real, nunca `.txt`; sin bloque de créditos al final
+    (crédito bajo cada foto); lectura del test grabada y guardada en D1;
+    logo encajado y sin recorte ni scroll horizontal; vídeos variados de
+    canales distintos y contenido distinto por sesión; Gramática en
+    contexto con Fragmento; Escucha por escenas; Zoom en su cuadrado sin
+    fingir SDK; 04 solo texto/preguntas/banco con highlight legible;
+    árabe tras botón que abre en ES/EN/AR; sin notas del profesor en
+    pantalla del alumno; minutos/frases pendientes sin inventar;
+    traducción completa, cero placeholders, login vivo, privacidad por
+    cuenta, botones del test conectados y validación real de
+    teléfono/Gmail en cliente y servidor.
+
 ## Verificación e informe
 
 19. Antes de decir «hecho»: comprueba en vivo la pantalla que abre Mohamed,
