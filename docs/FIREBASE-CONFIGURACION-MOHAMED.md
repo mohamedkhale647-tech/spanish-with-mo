@@ -72,7 +72,8 @@ service cloud.firestore {
     function isTeacher() {
       return hasEmail() && email() in [
         'mohamedkhale647@gmail.com',
-        'mohammed.kh01093@gmail.com'
+        'mohammed.kh01093@gmail.com',
+        'spanishwithmo.egy@gmail.com'
       ];
     }
     function ownDoc(data) {
@@ -264,7 +265,8 @@ service firebase.storage {
         'email' in request.auth.token &&
         request.auth.token.email.lower() in [
           'mohamedkhale647@gmail.com',
-          'mohammed.kh01093@gmail.com'
+          'mohammed.kh01093@gmail.com',
+          'spanishwithmo.egy@gmail.com'
         ];
     }
     match /students/{uid}/{allPaths=**} {

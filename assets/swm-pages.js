@@ -97,7 +97,8 @@ async function fb(){
  const app=initializeApp(CFG);return{auth:getAuth(app),db:fs.getFirestore(app),A:await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),fs};
 }
 const $=id=>document.getElementById(id);
-const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com"];
+const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];
+const STUDENT_FIRST_EMAIL="mohamedkhale647@gmail.com";
 function msg(t,ok){const m=$("m");m.textContent=t;m.className="msg "+(ok?"ok":"err")}
 const next=()=>{const n=new URLSearchParams(location.search).get("next");return n&&n.startsWith("/")?n:null};
 async function destinoPorRol(u){
@@ -106,6 +107,7 @@ async function destinoPorRol(u){
  try{const t=await u.getIdToken();
   const j=await(await fetch("/api/me",{headers:{Authorization:"Bearer "+t}})).json();
   if(j&&typeof j.teacher==="boolean")teacher=j.teacher;}catch(e){}
+ if(String(u&&u.email||"").toLowerCase()===STUDENT_FIRST_EMAIL)return n||"/panel/";
  if(teacher)return(!n||n==="/panel/"||n==="/perfil/")?"/app/profesor/":n;
  return n||"/panel/";
 }

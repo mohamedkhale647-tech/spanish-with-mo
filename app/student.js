@@ -17,8 +17,10 @@ async function apiD1(u,method,path,body){try{const t=await u.getIdToken();
  const j=await r.json().catch(()=>({}));return r.ok&&j.ok!==false?{ok:true,...j}:{...j,ok:false,error:j.error||("Error "+r.status)}}
  catch(e){return{ok:false,error:"Sin conexión con D1"}}}
 async function all(name){try{const s=await getDocs(collection(db,name));return s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){return[]}}
-const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com"];
+const TEACHER_EMAILS=["mohamedkhale647@gmail.com","mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];
 export const isTeacherUser=u=>TEACHER_EMAILS.includes(String(u&&u.email||"").toLowerCase());
+const STUDENT_FIRST_EMAIL="mohamedkhale647@gmail.com";
+const isStudentFirstUser=u=>String(u&&u.email||"").toLowerCase()===STUDENT_FIRST_EMAIL;
 // Consultas propias: con reglas seguras de Firestore un alumno solo puede
 // listar lo suyo (las reglas no filtran); el profesor lee la colección.
 async function ownAll(name,u,fields=["student_email","email"]){
@@ -97,14 +99,18 @@ export function init(page,title,sub){
   if(!u){$("body").innerHTML=`<div class="msg"><b>Contenido para alumnos.</b> Entra con tu cuenta activada para ver tu panel. <a class="btn navy" href="/login/">Entrar</a> <a class="btn" href="/register/">Crear cuenta</a> <a class="btn" href="https://wa.me/201093486391" target="_blank" rel="noopener">Pedir acceso por WhatsApp</a></div>`;return}
   // Un solo panel por rol: el profesor nunca cae en el panel del estudiante.
   const teacher=isTeacherUser(u);
-  const previewAlumno=teacher&&new URLSearchParams(location.search).get("preview")==="alumno";
-  if(teacher&&!previewAlumno){
+  const studentFirst=isStudentFirstUser(u);
+  const previewAlumno=teacher&&(studentFirst||new URLSearchParams(location.search).get("preview")==="alumno");
+  if(studentFirst){
+    $("teacherSlot").innerHTML=`<span class="tag ok">Vista alumno</span> <a class="btn navy" href="/app/profesor/">Cambiar a profesor</a>`;
+    document.querySelector(".side .brand small").textContent="Panel del estudiante · también profesor";
+  }else if(teacher&&!previewAlumno){
     const dest={panel:"/app/profesor/",solicitudes:"/app/alumnos/",gestion:"/app/alumnos/"}[page];
     if(dest){$("body").innerHTML=`<div class="msg">Eres el profesor: te llevo a tu panel…</div>`;location.replace(dest);return}
     $("teacherSlot").innerHTML=`<a class="btn navy" href="/app/profesor/">Panel del profesor</a> <a class="btn" href="/panel/?preview=alumno">Ver como alumno</a>`;
     document.querySelector(".side .brand small").textContent="Panel del profesor";
   }
-  if(previewAlumno){
+  if(previewAlumno&&!studentFirst){
     $("teacherSlot").innerHTML=`<a class="btn navy" href="/app/profesor/">← Volver al panel del profesor</a>`;
     document.querySelector(".side .brand small").textContent="Vista previa de alumno";
     const b=document.createElement("div");b.className="msg";b.setAttribute("role","status");
@@ -118,7 +124,7 @@ export function init(page,title,sub){
     if(!/activ/i.test(st)){$("body").innerHTML=`<div class="msg"><b>Tu cuenta está pendiente de activación.</b> Mo activa tu nivel y tu grupo; cuando esté activa, aquí verás tus sesiones, tu calendario y tus tareas. <a class="btn navy" href="https://wa.me/201093486391" target="_blank" rel="noopener">Hablar con Mo por WhatsApp</a> <a class="btn" href="/sesiones/">Ver los niveles</a></div>`;$("uMeta").textContent="Cuenta pendiente de activación";return}
   }const name=clean(prof.name||prof.nombre||u.displayName||u.email);
   $("uName").textContent=name;$("ava").textContent=(name||"?").trim()[0].toUpperCase();
-  $("uMeta").textContent=teacher?"Profesor":`${prof.level||prof.nivel||"B1.1"} · ${prof.group||prof.grupo||"Sin grupo"}`;
+  $("uMeta").textContent=studentFirst?"Alumno · también profesor":teacher?"Profesor":`${prof.level||prof.nivel||"B1.1"} · ${prof.group||prof.grupo||"Sin grupo"}`;
   bellInit(u);
   try{await PAGES[page](u,prof);cleanPlaceholders()}catch(e){$("body").innerHTML=`<div class="msg">No se pudieron cargar los datos (${esc(e.code||e.message)}). Si es un permiso de Firestore, avisa a Mo.</div>`}
  });
