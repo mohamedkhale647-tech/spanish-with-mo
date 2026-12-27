@@ -3227,6 +3227,47 @@ async function api(request, env, url) {
         .bind(r.meta.last_row_id).first();
       return json({ ok: true, item }, 201);
     }
+    // Control de contenido por grupo (Calendario BI/UX): D1 es la verdad.
+    if (path === "/api/group-content" && (method === "GET" || method === "POST" || method === "PATCH")) {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS group_content (" +
+        "group_id INTEGER NOT NULL, session_num INTEGER NOT NULL, " +
+        "assigned INTEGER NOT NULL DEFAULT 0, visible INTEGER NOT NULL DEFAULT 0, " +
+        "locked INTEGER NOT NULL DEFAULT 1, updated_at TEXT DEFAULT CURRENT_TIMESTAMP, " +
+        "PRIMARY KEY(group_id, session_num))").run();
+      if (method === "GET") {
+        const gid = posInt(url.searchParams.get("group_id"));
+        if (!gid) return bad("Falta group_id");
+        const group = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?").bind(gid).first();
+        if (!group) return notFound("El grupo");
+        const { results } = await env.DB.prepare(
+          "SELECT session_num,assigned,visible,locked,updated_at FROM group_content " +
+          "WHERE group_id=? ORDER BY session_num").bind(gid).all();
+        return json({ ok: true, group, items: results || [] });
+      }
+      const b = await body();
+      const gid = posInt(b.group_id);
+      if (!gid) return bad("Falta group_id");
+      const group = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?").bind(gid).first();
+      if (!group) return notFound("El grupo");
+      const items = Array.isArray(b.items) ? b.items : [b];
+      if (!items.length || items.length > 8) return bad("Envía entre 1 y 8 sesiones");
+      const stmts = [];
+      for (const it of items) {
+        const n = posInt(it.session_num);
+        if (!n || n > 8) return bad("Sesión no válida (1–8)");
+        stmts.push(env.DB.prepare(
+          "INSERT INTO group_content(group_id,session_num,assigned,visible,locked,updated_at) " +
+          "VALUES(?,?,?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(group_id,session_num) DO UPDATE SET " +
+          "assigned=excluded.assigned,visible=excluded.visible,locked=excluded.locked," +
+          "updated_at=CURRENT_TIMESTAMP")
+          .bind(gid, n, it.assigned ? 1 : 0, it.visible ? 1 : 0, it.locked ? 1 : 0));
+      }
+      await env.DB.batch(stmts);
+      const { results } = await env.DB.prepare(
+        "SELECT session_num,assigned,visible,locked,updated_at FROM group_content " +
+        "WHERE group_id=? ORDER BY session_num").bind(gid).all();
+      return json({ ok: true, group, items: results || [] });
+    }
     // Estudiantes: buscar / crear / editar
     if (path === "/api/students" && method === "GET") {
       const q = str(url.searchParams.get("q"), 120).replace(/[%_\\]/g, "\\$&");

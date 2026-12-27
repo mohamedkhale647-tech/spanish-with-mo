@@ -2,12 +2,12 @@
 <title>Spanish with Mo · Calendario y clases</title>
 <meta name="description" content="Spanish with Mo · Calendario y clases: programa, asigna, aplaza y cancela clases B1.1 por Zoom.">
 <link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261227-calendario">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-calendario">
-<link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-calendario">
-<link rel="stylesheet" href="../teacher-shell.css?v=20261227-calendario">
-<script src="/assets/swm-theme.js?v=20261227-calendario"></script>
-<script src="/assets/swm-teacher-guard.js?v=20261227-calendario"></script>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261227-calendario-biux">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-calendario-biux">
+<link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-calendario-biux">
+<link rel="stylesheet" href="../teacher-shell.css?v=20261227-calendario-biux">
+<script src="/assets/swm-theme.js?v=20261227-calendario-biux"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261227-calendario-biux"></script>
 <style>
 *{box-sizing:border-box}html,body{overflow-x:clip}
 .cal-wrap{max-width:1280px;margin:0 auto;width:100%}
@@ -70,11 +70,35 @@ html[data-swm-theme="dark"] .prog-row{color:#fff;border-color:#2b2b2b}
 html[data-swm-theme="dark"] input.fi,html[data-swm-theme="dark"] select.fi{background:#1a1a1a;color:#fff;border-color:#3a3a3a}
 html[data-swm-theme="dark"] .cal-sub,html[data-swm-theme="dark"] .prog-row small,
 html[data-swm-theme="dark"] label.fl,html[data-swm-theme="dark"] .m-status{color:#cbd5e1}
+
+/* BI/UX Command Center 2026-12-27: una sola capa, datos reales desde 0 */
+html,body{overflow-x:hidden;background:#FAF8F3}
+.shell{background:#FAF8F3}.side{background:#0F2744;overflow-y:auto}
+.side .foot{position:sticky;bottom:0;background:#0F2744}
+.foot-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid #ffffff55;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.cal-card,.side-card,.kpi,.selbar,.cal-msg{border:1px solid #E2E8F0!important;border-radius:12px!important;background:#fff}
+.btn.navy,.chip.on{background:#0F2744!important;border-color:#0F2744!important;color:#fff!important}
+.btn.gold{background:#C99A2E!important;border-color:#C99A2E!important;color:#0F2744!important}
+.crumb{color:#C99A2E;font-weight:800;letter-spacing:.08em}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.control-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.ctl-card{border:1px solid #E2E8F0;border-radius:12px;padding:16px;background:#fff;min-width:0}
+.ctl-card h3{margin:0 0 4px;color:#0F2744;font-size:15px}.ctl-card .date{color:#64748b;font-size:12px;margin-bottom:12px}
+.ctl-actions{display:flex;flex-direction:column;gap:8px}
+.ctl-btn{min-height:44px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;color:#0F2744;font-weight:700;cursor:pointer;padding:8px 10px}
+.ctl-btn.on{background:#0F2744;color:#fff;border-color:#0F2744}
+.ctl-btn:disabled,.btn:disabled{opacity:.5;cursor:not-allowed}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.kpis{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr}}
+html[data-swm-theme="dark"] body,html[data-swm-theme="dark"] .shell{background:#000}
+html[data-swm-theme="dark"] .ctl-card{background:#111;border-color:#2b2b2b}
+html[data-swm-theme="dark"] .ctl-card h3{color:#fff}
 </style></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo" width="40" height="40"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
 <nav class="nav" id="nav" aria-label="Panel del profesor"></nav></div>
-<div class="foot"><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
+<div class="foot"><button class="foot-btn" id="nightBtn" type="button">☾ Modo noche</button><button class="foot-btn" id="langBtn" type="button">Español / بالعربية</button><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger" type="button" aria-label="Menú">☰</button>
 <div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar sesión, grupo, palabra..." aria-label="Buscar en el calendario"></div>
@@ -94,7 +118,14 @@ html[data-swm-theme="dark"] label.fl,html[data-swm-theme="dark"] .m-status{color
 <span id="tabs" style="display:contents"></span><span class="sp"></span>
 <button class="btn navy" id="programBtn" type="button">+ Programar clase</button></div></section>
 <div class="cal-msg" id="msg" role="status">Cargando calendario real de D1…</div>
-<section class="kpis" id="kpis"></section>
+<section class="kpis" id="kpis" aria-live="polite"></section>
+<section class="cal-card" id="controlCard" aria-label="Control de contenido por grupo">
+<div class="cal-month"><h2 id="controlTitle">Control de contenido por grupo</h2><span class="tag" id="controlState">0 asignadas · 0 visibles</span></div>
+<p class="cal-sub">Tú decides qué ve cada grupo: asigna, oculta o bloquea cada sesión. El alumno solo ve lo asignado y visible; lo bloqueado se ve con candado y no abre.</p>
+<div class="bulk"><button class="btn navy" id="assignAll" type="button">Asignar y abrir las 8</button>
+<button class="btn" id="lockNext" type="button">Bloquear próximas</button>
+<button class="btn" id="unlockAll" type="button">Desbloquear todas</button></div>
+<div class="control-grid" id="controlGrid"></div></section>
 <div class="cal-layout">
 <section class="cal-card" aria-label="Calendario mensual">
 <div class="cal-month"><h2 id="monthLbl">—</h2><span class="tag" id="monthCount"></span></div>
@@ -128,7 +159,7 @@ const SESSIONS=[
 {n:6,t:"Quiero que…",slug:"b11-s06-quiero-que"},
 {n:7,t:"Te recomiendo que…",slug:"b11-s07-te-recomiendo-que"},
 {n:8,t:"Mi evaluación B1.1",slug:"b11-s08-evaluacion"}];
-let user=null,groups=[],classes=[],zoom={zoom_url1:"",zoom_url2:""};
+let user=null,groups=[],classes=[],content={},d1Online=false,zoom={zoom_url1:"",zoom_url2:""};
 let selGroup=localStorage.getItem("swm_cal_group")||"";
 const cairoToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
 let view=cairoToday().slice(0,7);
@@ -199,7 +230,11 @@ async function reload(keepMsg){
  groups=g.items||[];classes=(c.items||[]).slice().sort((a,b)=>String(a.starts_at).localeCompare(String(b.starts_at)));
  zoom={zoom_url1:z.zoom_url1||"",zoom_url2:z.zoom_url2||""};
  if(selGroup&&!groups.some(g=>String(g.id)===selGroup))selGroup="";
- render(keepMsg);
+ if(!selGroup&&groups.length)selGroup=String(groups[0].id);
+ content={};
+ if(selGroup){try{const r=await api("GET","/api/group-content?group_id="+encodeURIComponent(selGroup));
+  (r.items||[]).forEach(x=>content[x.session_num]={assigned:!!x.assigned,visible:!!x.visible,locked:!!x.locked})}catch(e){}}
+ d1Online=true;render(keepMsg);
 }
 function programModal(presetDate){
  if(!groups.length){toast("Primero crea un grupo en Gestión de alumnos");return}
@@ -283,32 +318,86 @@ async function avisosModal(){
    catch(err){mErr(err)}};
  }catch(err){mErr(err)}
 }
+
+function ctlState(n){return content[n]||{assigned:false,visible:false,locked:true}}
+async function saveContent(items,label){
+ if(!d1Online)throw new Error("D1 sin conexión: recarga la página");
+ if(!selGroup)throw new Error("elige primero un grupo");
+ const r=await api("POST","/api/group-content",{group_id:+selGroup,items});
+ content={};(r.items||[]).forEach(x=>content[x.session_num]={assigned:!!x.assigned,visible:!!x.visible,locked:!!x.locked});
+ render(true);toast(label+" · guardado en D1 ✓");
+}
+function renderControl(sel){
+ const guard=!d1Online||!selGroup;
+ const why=!d1Online?"D1 sin conexión":!selGroup?"Elige un grupo":"";
+ const assigned=SESSIONS.filter(x=>ctlState(x.n).assigned).length;
+ const visible=SESSIONS.filter(x=>ctlState(x.n).visible&&!ctlState(x.n).locked).length;
+ $("controlTitle").textContent="Control de contenido por grupo"+(sel?" · "+sel.name+" · "+sel.level:"");
+ $("controlState").textContent=assigned+" asignadas · "+visible+" visibles"+(why?" · "+why:"");
+ ["assignAll","lockNext","unlockAll"].forEach(id=>{const b=$(id);b.disabled=guard;b.setAttribute("aria-disabled",guard?"true":"false");b.title=why});
+ $("controlGrid").innerHTML=SESSIONS.map(x=>{const c=ctlState(x.n);
+  const cls=classes.filter(v=>sessNum(v)===x.n&&(!selGroup||String(v.group_id)===selGroup)).sort((a,b)=>String(a.starts_at).localeCompare(String(b.starts_at)))[0];
+  const btn=(act,label,on)=>`<button class="ctl-btn ${on?"on":""}" type="button" data-ctl="${act}" data-n="${x.n}" ${guard?"disabled":""} aria-disabled="${guard}" title="${esc(why)}">${on?"✓ ":""}${label}</button>`;
+  return `<article class="ctl-card"><h3>${String(x.n).padStart(2,"0")} · ${esc(x.t)}</h3>
+  <div class="date">${cls?fmtD(dstr(cls))+" · "+esc(tstr(cls))+" · "+statusLbl(cls.status):"Sin clase programada"}</div>
+  <div class="ctl-actions">${btn("assigned","Asignada",c.assigned)}${btn("visible","Visible",c.visible)}
+  ${btn("locked",c.locked?"Bloqueada":"Desbloqueada",!c.locked)}
+  <a class="ctl-btn" style="text-align:center;text-decoration:none" href="/es/clase/${x.slug}/">Abrir como profesor</a>
+  ${btn("until","Solo hasta aquí",false)}</div></article>`}).join("");
+ $("controlGrid").querySelectorAll("[data-ctl]").forEach(b=>b.onclick=async()=>{
+  const n=+b.dataset.n,act=b.dataset.ctl;let items;
+  if(act==="until")items=SESSIONS.map(x=>({session_num:x.n,assigned:x.n<=n,visible:x.n<=n,locked:x.n>n}));
+  else{const c={...ctlState(n)};if(act==="locked")c.locked=!c.locked;else c[act]=!c[act];
+   if(c.assigned&&act==="assigned")c.visible=true;items=[{session_num:n,...c}]}
+  b.disabled=true;try{await saveContent(items,"Sesión "+String(n).padStart(2,"0")+" actualizada")}
+  catch(e){toast("No se pudo guardar: "+e.message);render(true)}});
+}
+$("assignAll").onclick=async e=>{e.currentTarget.disabled=true;
+ try{await saveContent(SESSIONS.map(x=>({session_num:x.n,assigned:true,visible:true,locked:false})),"Las 8 asignadas y abiertas")}
+ catch(err){toast("No se pudo: "+err.message);render(true)}};
+$("lockNext").onclick=async e=>{e.currentTarget.disabled=true;
+ const open=SESSIONS.filter(x=>!ctlState(x.n).locked).map(x=>x.n);const from=open.length?Math.max(...open):0;
+ try{await saveContent(SESSIONS.map(x=>{const c=ctlState(x.n);
+  return{session_num:x.n,assigned:c.assigned,visible:x.n<from?c.visible:false,locked:x.n>=from}}),"Próximas bloqueadas")}
+ catch(err){toast("No se pudo: "+err.message);render(true)}};
+$("unlockAll").onclick=async e=>{e.currentTarget.disabled=true;
+ try{await saveContent(SESSIONS.map(x=>{const c=ctlState(x.n);
+  return{session_num:x.n,assigned:c.assigned,visible:c.visible,locked:false}}),"Todas desbloqueadas")}
+ catch(err){toast("No se pudo: "+err.message);render(true)}};
+$("nightBtn").onclick=()=>{const dark=document.documentElement.getAttribute("data-swm-theme")==="dark";
+ document.documentElement.setAttribute("data-swm-theme",dark?"light":"dark");
+ try{localStorage.setItem("swm_theme",dark?"light":"dark")}catch(e){}
+ $("nightBtn").textContent=dark?"☾ Modo noche":"☀ Modo día"};
+$("langBtn").onclick=()=>{const ar=document.documentElement.lang!=="ar";
+ document.documentElement.lang=ar?"ar":"es";document.documentElement.dir=ar?"rtl":"ltr";
+ toast(ar?"العربية":"Español")};
 function render(keepMsg){
  const today=cairoToday(),list=scoped();
  $("todayLbl").textContent="hoy "+fmtD(today);
- $("tabs").innerHTML=`<button class="chip ${!selGroup?"on":""}" type="button" data-g="">Todos</button>`
+ $("tabs").innerHTML=`<button class="chip ${!selGroup?"on":""}" type="button" data-g="">Todos (${groups.reduce((a,g)=>a+(g.alumnos||0),0)})</button>`
   +groups.map(g=>`<button class="chip ${selGroup===String(g.id)?"on":""}" type="button" data-g="${g.id}">${esc(g.name)} · ${esc(g.level)} (${g.alumnos||0})</button>`).join("");
  $("tabs").querySelectorAll("[data-g]").forEach(c=>c.onclick=()=>{
-  selGroup=c.dataset.g;localStorage.setItem("swm_cal_group",selGroup);render(true);
+  selGroup=c.dataset.g;localStorage.setItem("swm_cal_group",selGroup);reload(true).catch(e=>toast("No se pudo cargar el grupo: "+e.message));
   toast(selGroup?"Grupo elegido: "+(groups.find(g=>String(g.id)===selGroup)||{}).name:"Todos los grupos")});
  const upcoming=list.filter(x=>dstr(x)>=today&&x.status!=="cancelled");
  const next=upcoming[0]||null;
  const monthList=list.filter(x=>dstr(x).slice(0,7)===view&&x.status!=="cancelled");
- const done=list.filter(x=>x.status==="done"||(dstr(x)<today&&x.status!=="cancelled")).length;
+ const doneNums=new Set(list.filter(x=>x.status==="done").map(sessNum).filter(Boolean));const done=doneNums.size;const totalSess=SESSIONS.length;
  const sel=groups.find(g=>String(g.id)===selGroup);
  $("kpis").innerHTML=`
- <div class="kpi"><div class="t"><span>Clases hechas</span></div><div class="v">${done}</div>
- <div class="s">de ${list.length} en D1${sel?" · "+esc(sel.name):""}</div>
- <div class="bar"><i style="width:${list.length?done/list.length*100:0}%"></i></div></div>
+ <div class="kpi"><div class="t"><span>Sesiones hechas · B1.1</span></div><div class="v">${done} de ${totalSess}</div>
+ <div class="s">según D1 · ${totalSess?Math.round(done/totalSess*1000)/10:0}%</div>
+ <div class="bar"><i style="width:${totalSess?done/totalSess*100:0}%"></i></div></div>
  <div class="kpi"><div class="t"><span>Próxima clase</span></div>
- <div class="v" style="font-size:24px">${next?fmtD(dstr(next)):"—"}</div>
- <div class="s">${next?esc(tstr(next))+" · "+esc(next.topic||""):"programa la primera"}</div></div>
+ <div class="v" style="font-size:24px">${next?esc(next.topic||"Clase"):"Sin clases programadas"}</div>
+ <div class="s">${next?fmtD(dstr(next))+" · "+esc(tstr(next))+" · "+esc(next.grupo||""):"programa la primera clase"}</div></div>
  <div class="kpi"><div class="t"><span>Grupo</span></div>
- <div class="v" style="font-size:24px">${sel?esc(sel.name):"Todos"}</div>
- <div class="s">${sel?esc(sel.level)+" · "+(sel.alumnos||0)+" alumno(s)":groups.length+" grupo(s) en D1"}</div></div>
+ <div class="v" style="font-size:24px">${sel?esc(sel.name):"0 grupos"}</div>
+ <div class="s">${sel?esc(sel.level)+" · "+(sel.alumnos||0)+" alumnos":groups.length+" grupos · 0 alumnos"}</div></div>
  <div class="kpi"><div class="t"><span>Zoom</span><a class="btn sm" href="/app/acceso/">Configurar</a></div>
- <div class="v" style="font-size:24px">${zoom.zoom_url1?"Parte 1 ✓":"Sin enlace"}</div>
- <div class="s">${zoom.zoom_url2?"Parte 2 ✓ lista":"Parte 2 pendiente"}</div></div>`;
+ <div class="v" style="font-size:24px">${zoom.zoom_url1?"Parte 1 ✓":"Configurar"}</div>
+ <div class="s">${zoom.zoom_url2?"Parte 2 ✓ lista":zoom.zoom_url1?"Parte 2 pendiente":"sin enlace guardado"}</div></div>`;
+ renderControl(sel);
  const[y,m]=view.split("-").map(Number);
  $("monthLbl").textContent=new Date(Date.UTC(y,m-1,1))
   .toLocaleDateString("es-ES",{month:"long",year:"numeric",timeZone:"UTC"})
@@ -347,7 +436,7 @@ function render(keepMsg){
  ${zoom.zoom_url1?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(zoom.zoom_url1)}">Ir a Zoom · Parte 1</a>`
   :`<a class="btn gold" href="/app/acceso/">Añadir enlace Zoom</a>`}
  <button class="btn" id="editNext" type="button">Asignar / aplazar / cancelar</button></div>`
- :`<p class="sec">▶ Próxima clase</p><p class="cal-sub">No hay clases próximas${sel?" para este grupo":""} en D1.</p>
+ :`<p class="sec">▶ Próxima clase</p><p class="cal-sub">Sin clases programadas${sel?" para este grupo":""} en D1.</p>
  <div class="m-actions"><button class="btn navy" id="programNext" type="button">+ Programar clase</button></div>`;
  const en=$("editNext");if(en)en.onclick=()=>classModal(next);
  const pn=$("programNext");if(pn)pn.onclick=()=>programModal();
@@ -356,7 +445,7 @@ function render(keepMsg){
   `<button class="prog-row" type="button" data-side="${x.id}">
    <span>${esc(x.topic||"Clase")}<small>${fmtD(dstr(x))} · ${esc(tstr(x))} · ${esc(x.grupo||"Sin grupo")}</small></span>
    <span class="tag ${esc(x.status||"")}">${statusLbl(x.status)}</span></button>`).join("")
-  :`<p class="cal-sub">Sin clases próximas. Pulsa «+ Programar clase».</p>`;
+  :`<p class="cal-sub">Sin clases programadas. Pulsa «+ Programar clase».</p>`;
  $("progList").querySelectorAll("[data-side]").forEach(b=>b.onclick=()=>{
   const x=classes.find(v=>String(v.id)===b.dataset.side);if(x)classModal(x)});
  $("footNote").textContent="Datos reales de D1: "+list.length+" clase(s)"+(sel?" del grupo "+sel.name:"")
@@ -393,11 +482,11 @@ onAuthStateChanged(auth,async u=>{
    $("msg").textContent="Esta página es solo para el profesor. Te llevo a tu calendario…";
    setTimeout(()=>location.replace("/calendario/"),900);return}
   await reload();
- }catch(err){$("msg").className="cal-msg err";
+ }catch(err){d1Online=false;render(true);$("msg").className="cal-msg err";
   $("msg").textContent="No se pudo cargar el calendario de D1: "+err.message
    +" · Revisa tu sesión o recarga la página."}
 });
 render(true);
 </script>
-<script type="module" src="../teacher-shell.js?v=20261227-calendario"></script>
+<script type="module" src="../teacher-shell.js?v=20261227-calendario-biux"></script>
 </body></html>
