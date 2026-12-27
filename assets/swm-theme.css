@@ -654,25 +654,65 @@ html[data-swm-theme="dark"] body:has(>.stepbar),html[data-swm-theme="dark"] body
 html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta{background:#1a1608;color:#fff}
 html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta::before{color:#fff}
 
-/* ===== swm-urgente-clase-20261227 =====
-   Mohamed empieza clase: sin hueco, sin cápsula en títulos de tarjeta,
-   contenido llena 1200px, 65/35 desde la izquierda natural. */
-body.paso-ancho,body:has(>.stepbar){direction:ltr!important;overflow-x:hidden}
-body.paso-ancho .envoltura{width:min(1200px,100%)!important;max-width:1200px!important;margin:0 auto!important;padding:0 24px!important;box-sizing:border-box}
+/* ===== swm-espacios-20261227 =====
+   Mohamed: espacios muy malos. Una sola escala de espacios para
+   S6 y B1.1: contenedor 1200px, gap 24px, sin doble padding,
+   sin huecos enormes ni elementos pegados. Colores #0F2744 ·
+   #FAF8F3 · #C99A2E. Repaso al final, nunca tapando contenido. */
+body.paso-ancho,body:has(>.stepbar){direction:ltr!important;overflow-x:hidden;margin:0;padding-bottom:88px;background:#FAF8F3}
+body.paso-ancho *,body:has(>.stepbar) *{box-sizing:border-box}
+/* S6: un solo contenedor, sin padding duplicado en main */
+body.paso-ancho .envoltura{width:min(1200px,100%)!important;max-width:1200px!important;margin:0 auto!important;padding:16px 24px 0!important}
 body.paso-ancho header{margin:0!important;padding:0!important}
-body.paso-ancho .menu-pasos{margin:8px auto 0!important}
-body.paso-ancho main{width:min(1200px,100%)!important;max-width:1200px!important;margin:0 auto!important;padding:14px 24px 88px!important;box-sizing:border-box}
-body.paso-ancho main>section,body.paso-ancho #s1,body.paso-ancho #s2,body.paso-ancho #s3,body.paso-ancho #s4,body.paso-ancho #s5,body.paso-ancho #s6,body.paso-ancho #s7{width:100%!important;max-width:100%!important;margin-inline:0!important;box-sizing:border-box}
+body.paso-ancho .cabecera{width:100%!important;margin:0!important;padding:14px 18px!important;gap:10px 16px!important}
+body.paso-ancho .menu-pasos{width:100%!important;margin:16px 0 0!important;padding:12px!important}
+body.paso-ancho main{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important}
+body.paso-ancho main>section{width:100%!important;max-width:100%!important;margin:0!important;padding:24px 0 0!important}
 body.paso-ancho #s1{display:grid!important;grid-template-columns:minmax(0,65fr) minmax(0,35fr)!important;gap:24px!important;align-items:start!important;direction:ltr!important}
-body.paso-ancho #s1>*{min-width:0!important;width:auto!important;max-width:100%!important}
+body.paso-ancho #s1>*{min-width:0!important;width:auto!important;max-width:100%!important;margin:0!important}
 body.paso-ancho #s1>.etiqueta,body.paso-ancho #s1>h1,body.paso-ancho #s1>.meta,body.paso-ancho #s1>.instrucciones,body.paso-ancho #s1>#bloqueRetoApertura,body.paso-ancho #s1>.carta-cierre,body.paso-ancho #s1>#pvS1{grid-column:1/-1!important}
 body.paso-ancho #s1>#bloqueVocabulario,body.paso-ancho #s1>#bloquePrimeraEscucha,body.paso-ancho #s1>#bloquePizarra,body.paso-ancho #s1>#bloqueSegundaEscucha{grid-column:1!important}
 body.paso-ancho #s1>#bloquePreguntas,body.paso-ancho #s1>section.carta:last-of-type{grid-column:2!important}
-body.paso-ancho .instrucciones{margin:14px 0 18px!important;padding:18px!important}
-body.paso-ancho .flujo-clase .momento,body:has(>.stepbar) .orden .momento{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+body.paso-ancho :where(#s2,#s3,#s4,#s5,#s6,#s7)>*{margin:0 0 24px!important}
+body.paso-ancho :where(#s2,#s3,#s4,#s5,#s6,#s7)>*:last-child{margin-bottom:0!important}
+/* Escala única: etiqueta -> título -> meta -> barra -> tarjetas */
+body.paso-ancho .etiqueta,body:has(>.stepbar) .kicker{margin:0!important;line-height:1.4}
+body.paso-ancho h1,body:has(>.stepbar) .hero h1{margin:8px 0 16px!important;line-height:1.08}
+body.paso-ancho .meta,body:has(>.stepbar) .hero .meta{margin:0!important;padding:16px 20px!important;width:100%!important;max-width:100%!important}
+body.paso-ancho .instrucciones,body:has(>.stepbar) .orden{margin:0!important;padding:0!important}
+body.paso-ancho .instrucciones-titulo,body:has(>.stepbar) .orden>p{margin:0 0 16px!important;padding:16px 20px!important}
+body.paso-ancho .flujo-clase,body:has(>.stepbar) .orden ol{gap:16px!important;margin:0!important;padding:0!important}
+body.paso-ancho .flujo-clase li,body:has(>.stepbar) .orden li{margin:0!important;padding:18px!important}
+body.paso-ancho .flujo-clase .momento,body:has(>.stepbar) .orden .momento{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;border-radius:0!important;margin:8px 0 4px!important}
 body.paso-ancho .flujo-clase button{text-align:left!important}
+body.paso-ancho .carta,body:has(>.stepbar) :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video){margin:0!important;padding:24px!important}
+body.paso-ancho .carta :where(h2,h3),body:has(>.stepbar) :where(.bloque,.carta) :where(h2,h3){margin:0 0 12px!important;line-height:1.25}
+body.paso-ancho .carta p,body:has(>.stepbar) :where(.bloque,.carta) p{margin:0 0 12px!important;line-height:1.65}
+body.paso-ancho .carta p:last-child,body:has(>.stepbar) :where(.bloque,.carta) p:last-child{margin-bottom:0!important}
 body.paso-ancho #botonPresentar,body.paso-ancho #botonTablero{display:none!important}
 body.paso-ancho.swm-es-profesor #botonPresentar,body.paso-ancho.swm-es-profesor #botonTablero{display:inline-flex!important;align-items:center;justify-content:center}
-body:has(>.stepbar) .paso{width:min(1200px,100%)!important;direction:ltr!important}
-@media(max-width:900px){body.paso-ancho .envoltura,body.paso-ancho main{padding-inline:16px!important}body.paso-ancho #s1{grid-template-columns:minmax(0,1fr)!important}body.paso-ancho #s1>*{grid-column:1!important;grid-row:auto!important}}
+/* B1.1 con stepbar: mismo ritmo */
+body:has(>.stepbar) .topbar .wrap{width:min(1200px,100%)!important;margin-inline:auto!important;padding:12px 24px!important;gap:8px 14px!important}
+body:has(>.stepbar) .stepbar .wrap{width:min(1200px,100%)!important;margin-inline:auto!important;padding:12px 24px!important;gap:10px!important}
+body:has(>.stepbar) .hero{width:min(1200px,100%)!important;margin-inline:auto!important;padding:24px 24px 0!important}
+body:has(>.stepbar) .paso{width:min(1200px,100%)!important;max-width:1200px!important;margin:0 auto!important;padding:24px!important;gap:24px!important;direction:ltr!important}
+body:has(>.stepbar) .paso>*{min-width:0!important;margin:0!important}
+body:has(>.stepbar) .paso-head{margin:0!important;gap:8px 14px!important}
+body:has(>.stepbar) :where(.vocab-grid,.banco,.grid3,.grid2,.orden ol){gap:16px!important}
+/* Repaso: estático al final, con aire, sin tapar nada */
+.swm-repaso-bar{position:static!important;margin:24px auto 0!important;width:min(760px,calc(100% - 32px))!important}
+@media(max-width:900px){
+ body.paso-ancho .envoltura{padding:12px 16px 0!important}
+ body.paso-ancho main>section{padding-top:16px!important}
+ body.paso-ancho #s1{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ body.paso-ancho #s1>*{grid-column:1!important;grid-row:auto!important}
+ body.paso-ancho .carta,body:has(>.stepbar) :where(.bloque,.carta,.card,.preg-card,.vocab-card,.carta-video){padding:18px 16px!important}
+ body:has(>.stepbar) .topbar .wrap,body:has(>.stepbar) .stepbar .wrap{padding-inline:16px!important}
+ body:has(>.stepbar) .hero{padding:16px 16px 0!important}
+ body:has(>.stepbar) .paso{padding:16px!important;gap:16px!important;grid-template-columns:minmax(0,1fr)!important}
+ body:has(>.stepbar) .paso>*{grid-column:1!important}
+ .swm-repaso-bar{width:calc(100% - 32px)!important}
+}
+html[data-swm-theme="dark"] body.paso-ancho,html[data-swm-theme="dark"] body:has(>.stepbar){background:#000!important;color:#fff}
 html[data-swm-theme="dark"] body.paso-ancho .flujo-clase .momento{background:transparent!important;color:#fff!important}
+html[data-swm-theme="dark"] body.paso-ancho .meta,html[data-swm-theme="dark"] body:has(>.stepbar) .hero .meta{background:#1a1608!important;color:#fff!important}
