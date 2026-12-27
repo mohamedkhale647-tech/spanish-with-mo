@@ -100,3 +100,21 @@ html:not([data-swm-theme="dark"]) .warn-t{color:#0B3D6E!important}
 html:not([data-swm-theme="dark"]) .focus{background:#F8F7F3!important;border:1px solid #E3E7EC!important}
 html:not([data-swm-theme="dark"]) .toast{background:#082F55!important}
 .top .btn svg,.selbar svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
+
+/* swm-movil-primero-20261227: panel/alumnos/tareas a 390px */
+@media(max-width:640px){
+ .shell .side{width:min(300px,86vw)!important;flex:0 0 min(300px,86vw)!important}
+ .shell .side .nav a{min-height:48px}
+ .content{padding:18px 14px 44px!important}
+ .top{padding:12px 14px!important;gap:10px!important;flex-wrap:wrap!important}
+ .top .btn,.top button{min-height:44px}
+ .btn,.icon-btn,.chip{min-height:44px}
+ .kpis{grid-template-columns:1fr 1fr!important;gap:12px!important}
+ .grid{grid-template-columns:1fr!important;gap:14px!important}
+ .card,.cal-card,.side-card,.selbar,.kpi{padding:18px!important}
+ .selrow{flex-direction:column;align-items:stretch!important}
+ .selrow select,.selrow input,.selrow .btn{width:100%;min-height:48px}
+ table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+ input,select,textarea{font-size:16px;min-height:48px;max-width:100%}
+ h1{font-size:clamp(26px,8vw,34px)!important}
+}

@@ -78,3 +78,67 @@ html[data-swm-theme="dark"] body :where(.hero-card div,details,.row){border-colo
 html[data-swm-theme="dark"] body :where(.wa,footer a,.menu a){color:#fff!important}
 html[data-swm-theme="dark"] body .brand img{background:#fff!important;border-radius:10px}
 html[data-swm-theme="dark"] body :where(.course,.scard){background:#111!important;border-color:#2b2b2b!important;color:#fff!important}
+
+/* swm-movil-primero-20261227: la mayoría abre por teléfono (390px).
+   Sin scroll horizontal, sin texto cortado, botones grandes apilados,
+   tarjetas en una columna con aire, noche legible en todo botón. */
+@media(max-width:640px){
+ html,body{max-width:100%;overflow-x:clip}
+ *,*::before,*::after{box-sizing:border-box}
+ img,video,iframe,svg,table{max-width:100%}
+ img,video{height:auto}
+ .wrap,.container{padding-inline:16px!important;max-width:100%}
+ header{position:static!important}
+ .nav{flex-wrap:wrap;gap:10px!important;padding:12px 0!important}
+ .brand{font-size:18px!important;gap:8px!important;min-height:44px}
+ .brand img{width:36px!important;height:36px!important}
+ /* Menú móvil claro: rejilla de 2 columnas, cada destino tocable */
+ .menu{order:3;width:100%;margin:0!important;display:grid!important;
+  grid-template-columns:1fr 1fr;gap:8px!important;font-size:15px}
+ .menu>a,.menu>.pill,.menu>.btn{display:flex;align-items:center;justify-content:center;
+  min-height:44px;padding:10px 8px;text-align:center;border:1px solid var(--swm-line);
+  border-radius:12px;background:#fff;color:var(--swm-marine);font-weight:600}
+ .menu>.btn{background:var(--swm-marine);color:#fff}
+ .levels-wrap{grid-column:1/-1;display:block}
+ .levels-btn{width:100%;min-height:48px;border:1px solid var(--swm-line)!important;
+  border-radius:12px;background:#fff!important;color:var(--swm-marine)!important;
+  font-weight:700;padding:12px!important}
+ .levels-menu{left:0!important;right:0;transform:none!important;width:auto!important;
+  max-width:100%;grid-template-columns:1fr 1fr!important;gap:12px!important;
+  padding:16px!important;max-height:70dvh;overflow-y:auto}
+ .levels-menu a{min-height:48px}
+ /* Hero que cabe y botones grandes apilados */
+ h1{font-size:clamp(34px,10vw,42px)!important;line-height:1.12}
+ h2{font-size:clamp(26px,7.5vw,32px)!important}
+ .sub{font-size:16px!important;max-width:100%}
+ section{padding:40px 0!important}
+ .hero{grid-template-columns:1fr!important;gap:24px!important;padding:36px 0!important}
+ .hero-actions{display:grid!important;grid-template-columns:1fr;gap:10px!important}
+ .hero-actions .btn,.hero-actions a.btn{width:100%;text-align:center;
+  display:flex;align-items:center;justify-content:center;min-height:52px;font-size:16px}
+ .tag{white-space:normal;text-align:center}
+ /* Una columna con aire: nada pegado ni cortado */
+ .grid,.grid2,.grid3,.sgrid,.access,.split,.level,form{grid-template-columns:1fr!important;gap:14px!important}
+ .card,.course,.scard,.subcard{padding:20px!important;max-width:100%}
+ .course{padding:20px 16px!important}
+ .course-head{flex-direction:column;align-items:stretch!important;gap:14px!important}
+ .badge-lock{white-space:normal;text-align:center}
+ .row{flex-direction:column;gap:10px!important}
+ .sfoot{flex-direction:column;align-items:stretch!important}
+ .sfoot .btn,.sfoot a{text-align:center;justify-content:center;min-height:48px;
+  display:flex;align-items:center}
+ .chips{gap:8px!important}
+ .chip{min-height:44px;padding:10px 14px!important}
+ .pill{min-height:44px}
+ .btn{min-height:48px}
+ input,select,textarea{width:100%;max-width:100%;font-size:16px;min-height:48px}
+ footer{flex-direction:column;align-items:flex-start!important;gap:12px!important}
+ footer a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+ details summary{min-height:44px;display:flex;align-items:center}
+ .swm-theme-float{inset-inline-end:12px;bottom:12px}
+ /* Noche: todo botón e insignia legible también en móvil */
+ html[data-swm-theme="dark"] .menu>a,html[data-swm-theme="dark"] .menu>.pill,
+ html[data-swm-theme="dark"] .levels-btn{background:#111!important;color:#fff!important;
+  border-color:#3a3a3a!important}
+ html[data-swm-theme="dark"] .menu>.btn{background:#fff!important;color:#000!important}
+}

@@ -154,3 +154,23 @@ img,video,iframe,svg{max-width:100%;height:auto}
  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;
   scroll-behavior:auto!important}
 }
+
+/* deploy-retry-20261227: forzar nuevo despliegue Cloudflare */
+
+/* swm-movil-primero-20261227: datos del panel a 390px */
+@media(max-width:640px){
+ .main,.content{padding:16px 14px 44px!important;max-width:100%}
+ .hero{padding:24px 18px;border-radius:20px}
+ .hero h1{font-size:clamp(28px,8.5vw,34px)}
+ .card,.selbar,.msg{padding:20px 16px!important;border-radius:18px}
+ .kpis{grid-template-columns:1fr 1fr!important;gap:12px!important}
+ .kpi{padding:16px!important}
+ .niveles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .nivel{padding:12px 6px}
+ .grid{grid-template-columns:1fr!important;gap:14px!important}
+ .btn,button{min-height:48px}
+ .att{gap:10px}
+ .tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+ table.datos{min-width:520px}
+ input,select,textarea{width:100%;font-size:16px;min-height:48px}
+}

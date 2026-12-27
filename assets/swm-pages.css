@@ -26,3 +26,18 @@ input{width:100%;border:1px solid #E3E7EC;border-radius:10px;padding:12px;font:i
 html[data-swm-theme="dark"] body{background:#000;color:#fff}html[data-swm-theme="dark"] .card{background:#111;border-color:#2A2A2A;color:#fff}
 html[data-swm-theme="dark"] h1,html[data-swm-theme="dark"] h2,html[data-swm-theme="dark"] .num{color:#fff}
 html[data-swm-theme="dark"] input{background:#111;color:#fff;border-color:#2A2A2A}
+
+/* swm-movil-primero-20261227: sesiones/niveles a 390px */
+@media(max-width:640px){
+ .content{padding:20px 16px 44px!important}
+ h1{font-size:clamp(28px,8.5vw,36px)!important;line-height:1.15}
+ .grid{grid-template-columns:1fr!important;gap:14px!important}
+ .card{padding:20px!important}
+ .row{flex-direction:column}
+ .row .btn{width:100%;min-height:52px}
+ .btn{min-height:48px}
+ #burger{min-height:48px;padding:10px 18px}
+ .side{width:min(300px,86vw)!important;flex-basis:min(300px,86vw)!important}
+ .nav a{min-height:48px}
+ input,select,textarea{font-size:16px;min-height:48px;width:100%}
+}
