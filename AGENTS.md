@@ -425,3 +425,19 @@ pointer-events none, translateY(16px).
     staff correo+contraseña; recuperar = enlace seguro primero y
     «crear contraseña con Google» plegado en `<details>`. Evidencia:
     `docs/UX-AUTH-2026-12-28.md`.
+
+40. **Nada fake en auth (Mohamed, 2026-12-28).** El alumno no crea
+    cuenta primero: Mohamed lo añade/activa y entra solo con correo
+    (enlace) o teléfono (SMS). Sin botón/enlace «Crear cuenta» en
+    `/login/` ni en `/forgot-password/` (ni en el shell auth de
+    login/forgot). «Olvidé mi contraseña» es solo staff: antes de
+    llamar a Firebase se comprueba staff conocido (owner o
+    teacher/assistant activo en D1 vía `/api/auth-mode`); otro correo
+    recibe error honesto («no se envió ningún enlace») sin llamar a
+    Firebase, porque Firebase responde ok incluso si el correo no
+    existe (anti-enumeración) y «Enlace enviado» sería falso.
+    «Enlace enviado ✓» solo después de que
+    `sendPasswordResetEmail` resuelve de verdad; si rechaza, error
+    honesto por código (user-not-found ≠ contraseña incorrecta).
+    Probado 2026-12-28: `accounts:sendOobCode` PASSWORD_RESET al
+    correo owner devolvió 200 (envío real aceptado por Firebase).

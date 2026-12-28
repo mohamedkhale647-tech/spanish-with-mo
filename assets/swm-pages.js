@@ -130,7 +130,7 @@ export async function authPage(kind){
   
   <p class="msg" id="m"></p>
   <div class="links">${kind!=="login"?`<a href="/login/">Ya tengo cuenta · Entrar</a>`:`<a href="/forgot-password/">¿Olvidaste tu contraseña?</a>`}
-  ${kind!=="register"?`<a href="/register/">Crear cuenta</a>`:""}</div></section>`,"");
+  ${kind!=="register"&&kind!=="login"&&kind!=="forgot"?`<a href="/register/">Crear cuenta</a>`:""}</div></section>`,"");
  let auth,db,A,fs;
  try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
  if(new URLSearchParams(location.search).get("salir")){await fetch("/api/access-cookie",{method:"DELETE"}).catch(()=>{});await A.signOut(auth).catch(()=>{});msg("Sesión cerrada. Hasta pronto.",1)}
@@ -227,8 +227,9 @@ export async function authPage(kind){
     return fieldError("phone","Escribe un teléfono/WhatsApp válido con código de país.");
   return true};
  const friendlyError=e=>{const c=String(e&&e.code||"");
-  if(c.includes("invalid-credential")||c.includes("wrong-password")||c.includes("user-not-found"))
-    return "Correo o contraseña incorrectos. Si aún no creaste tu contraseña de profesor, pulsa «Crear contraseña» y te llega un enlace a tu correo.";
+  if(c.includes("user-not-found"))return "No hay cuenta con este correo. Revisa que sea tu correo de profesor.";
+  if(c.includes("invalid-credential")||c.includes("wrong-password"))
+    return "Correo o contraseña incorrectos. Pulsa «Olvidé mi contraseña» y te llega un enlace a tu correo.";
   if(c.includes("email-already-in-use"))return "Este correo ya tiene cuenta. Entra desde «Ya tengo cuenta».";
   if(c.includes("weak-password"))return "La contraseña es demasiado corta: usa al menos 6 caracteres.";
   if(c.includes("invalid-email"))return "El correo no es válido. Escríbelo como tu@correo.com.";
@@ -290,8 +291,15 @@ export async function authPage(kind){
        msg("Contraseña creada ✓ Ya puedes entrar con tu correo y esta contraseña.",1);
        setTimeout(()=>location.href="/login/",900);
      }else{
+       // Firebase responde "ok" incluso si el correo no existe
+       // (protección anti-enumeración): sin este control, "Enlace
+       // enviado" sería falso. Solo staff conocido (owner o
+       // teacher/assistant activo en D1) pide enlace; otro correo
+       // recibe el error honesto y no se llama a Firebase.
+       const staff=isOwnerMail(email)||await fetch("/api/auth-mode?email="+encodeURIComponent(email)).then(r=>r.json()).then(j=>!!j.staff).catch(()=>false);
+       if(!staff){msg("Este correo no es de profesor, así que no se envió ningún enlace. El alumno entra sin contraseña desde «Entrar» con su correo o su teléfono.");return}
        await A.sendPasswordResetEmail(auth,email,{url:location.origin+"/login/"});
-       msg("Enlace enviado ✓ Abre tu correo (mira también spam), pulsa el enlace y escribe tu contraseña nueva. Si no llega, entra primero con Google con este mismo correo y vuelve aquí para crearla.",1);
+       msg("Enlace enviado ✓ Firebase aceptó el envío a tu correo de profesor. Ábrelo (mira también spam), pulsa el enlace y escribe tu contraseña nueva.",1);
      }
    }
    else if(kind==="reset"){

@@ -7,10 +7,10 @@
 <meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1.">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-auth-ux">
-<script src="/assets/swm-theme.js?v=20261228-auth-ux"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-auth-real">
+<script src="/assets/swm-theme.js?v=20261228-auth-real"></script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-auth-ux">
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-auth-real">
 </head>
 <body>
 <main class="auth-wrap">
@@ -30,7 +30,6 @@
         <label for="pass">Contraseña del profesor</label>
         <input id="pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••">
         <p class="auth-links" >
-          <a href="/forgot-password/?crear=1">Crear contraseña</a>
           <a href="/forgot-password/">Olvidé mi contraseña</a>
         </p>
       </div>
@@ -39,9 +38,6 @@
       <button id="google" type="button">Entrar con Google</button>
       <p class="msg" id="m" role="status" aria-live="polite"></p>
     </form>
-    <div class="auth-links">
-      <a href="/register/">Crear cuenta de alumno</a>
-    </div>
   </section>
 </main>
 <script>
@@ -56,7 +52,7 @@
       msg.className='msg';
     }
   });
-  import('/assets/swm-pages.js?v=20261228-auth-ux')
+  import('/assets/swm-pages.js?v=20261228-auth-real')
     .then(function(mod){return mod.authPage('login')})
     .catch(function(){
       msg.textContent='No hay conexión. Revisa tu internet y recarga.';

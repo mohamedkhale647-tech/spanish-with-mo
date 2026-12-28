@@ -7,9 +7,9 @@
 <meta name="description" content="Spanish with Mo · Recuperar contraseña del profesor.">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-auth-ux">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-auth-ux">
-<script src="/assets/swm-theme.js?v=20261228-auth-ux"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-auth-real">
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-auth-real">
+<script src="/assets/swm-theme.js?v=20261228-auth-real"></script>
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
@@ -21,18 +21,11 @@
     <form id="auth-form" novalidate>
       <label for="email">Correo del profesor</label>
       <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required>
-      <details class="auth-details">
-        <summary>¿Ya entraste con Google? Crear contraseña aquí</summary>
-        <label for="pass">Contraseña nueva</label>
-        <input id="pass" name="password" type="password" autocomplete="new-password" placeholder="••••••••">
-        <p class="auth-note">Solo funciona si ya tienes la sesión abierta con Google usando este mismo correo. Si no, usa el enlace de abajo.</p>
-      </details>
       <button id="go" type="submit">Enviar enlace</button>
       <p class="msg" id="m" role="status" aria-live="polite"></p>
     </form>
     <div class="auth-links">
       <a href="/login/">Volver a Entrar</a>
-      <a href="/register/">Crear cuenta de alumno</a>
     </div>
   </section>
 </main>
@@ -42,7 +35,7 @@
   document.getElementById('auth-form').addEventListener('submit',function(e){
     if(!window.__swmAuthReady){e.preventDefault();msg.textContent='Un momento…';msg.className='msg';}
   });
-  import('/assets/swm-pages.js?v=20261228-auth-ux')
+  import('/assets/swm-pages.js?v=20261228-auth-real')
     .then(function(mod){return mod.authPage('forgot')})
     .catch(function(){msg.textContent='No hay conexión. Revisa tu internet y recarga.';msg.className='msg err';});
 })();
