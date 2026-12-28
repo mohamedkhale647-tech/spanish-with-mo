@@ -336,7 +336,7 @@ pointer-events none, translateY(16px).
     0.5 y cursor not-allowed. Las KPI heredadas `.kpis`/`.kpi`/`.kpi .t`
     reciben las clases `swm-kpi-grid`/`swm-kpi`/`swm-kpi-head`.
 
-32. **Roles database fijos (Mohamed, 2026-12-27).** OWNER solo Spanish
+33. **Roles database fijos (Mohamed, 2026-12-27).** OWNER solo Spanish
     with Mo + cuenta 93; cuenta 647 es STUDENT siempre, nunca owner ni por
     variable de entorno. Owner administra todo; student solo sus datos y
     sesiones/tareas/comunidad de su grupo activo; visitante solo público.
@@ -345,3 +345,16 @@ pointer-events none, translateY(16px).
     `firestore.rules`, `storage.rules`, `docs/RULES-DATABASE-ROLES.md`.
     Entrada dinámica y profesional: validar campos y explicar cualquier
     dato incorrecto marcando y enfocando el campo, nunca fallo silencioso.
+
+
+34. **Publicar directo + auditoría total (Mohamed, 2026-12-28).** Todo cambio
+    autorizado del sitio se sube directo a `main`/Cloudflare sin pedir permiso
+    otra vez y se documenta aquí (scale) y en `docs/` con commit y evidencia.
+    Antes de reportar: `node tools/check-site.mjs` +
+    `node tools/audit-buttons.mjs` (botones/enlaces/IDs duplicados/alt/
+    viewport), revisión de seguridad por rol (owner Spanish with Mo + 93,
+    student 647 y alumnos, visitante), duplicación de capas/handlers/caché,
+    y ui-ux-pro-max (18b) + design system + plugins (18c) dentro de la
+    identidad `#0F2744`/`#FAF8F3`/`#C99A2E`. Informe con todos los cambios,
+    botones comprobados/arreglados, seguridad/duplicación, repos aplicados y
+    pasos que solo Mohamed puede hacer (roles/Cloudflare/Firebase) o «ninguno».
