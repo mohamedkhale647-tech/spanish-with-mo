@@ -470,3 +470,19 @@ pointer-events none, translateY(16px).
     >=44px. Contenido móvil: escala 8pt, padding 16px, una columna,
     `overflow-x:clip`, sin recorte a 390px; noche negra legible.
     Evidencia: `docs/UX-PANEL-MOVIL-2026-12-28.md`.
+
+43. **Copiar y pegar siempre en auth (Mohamed, 2026-12-28).** En
+    `/login/`, `/forgot-password/` y el shell auth (register/reset)
+    copiar, pegar y seleccionar texto funciona siempre, escritorio y
+    móvil: prohibido `onpaste`/`oncopy`/`oncut`/`oncontextmenu`,
+    listeners que cancelen paste/copy/cut/contextmenu/selectstart,
+    `user-select:none` y `-webkit-touch-callout:none` en campos.
+    CSS explícito `swm-auth-copiar-pegar-20261228` en
+    `assets/swm-auth.css` y `assets/swm-pages.css`:
+    `-webkit-user-select:text;user-select:text;
+    -webkit-touch-callout:default;pointer-events:auto;
+    touch-action:auto`. Campos con `autocomplete` correcto
+    (username/email/tel/one-time-code/current-password/new-password),
+    `inputmode` (email/tel/numeric), `autocapitalize="none"`,
+    `autocorrect="off"`, `spellcheck="false"` y `enterkeyhint`.
+    Caché auth `v=20261228-copiar-pegar`.

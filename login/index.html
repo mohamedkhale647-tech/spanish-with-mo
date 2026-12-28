@@ -7,10 +7,10 @@
 <meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1.">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-auth-real">
-<script src="/assets/swm-theme.js?v=20261228-auth-real"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-copiar-pegar">
+<script src="/assets/swm-theme.js?v=20261228-copiar-pegar"></script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-auth-real">
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-copiar-pegar">
 </head>
 <body>
 <main class="auth-wrap">
@@ -20,15 +20,15 @@
     <p class="sub">Escribe tu correo o tu teléfono y pulsa Entrar. Sin contraseña.</p>
     <form id="login-form" novalidate>
       <label for="email">Correo o teléfono</label>
-      <input id="email" name="identifier" type="text" autocomplete="username" inputmode="email" placeholder="tu@correo.com o +20 1xx xxx xxxx" required>
+      <input id="email" name="identifier" type="text" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com o +20 1xx xxx xxxx" required>
       <div id="phoneCode" hidden>
         <label for="smsCode">Código del SMS</label>
-        <input id="smsCode" name="smsCode" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456">
+        <input id="smsCode" name="smsCode" type="text" autocomplete="one-time-code" inputmode="numeric" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" pattern="[0-9]{6}" maxlength="6" placeholder="123456">
       </div>
       <div id="recaptcha"></div>
       <div id="teacherPass" hidden>
         <label for="pass">Contraseña del profesor</label>
-        <input id="pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••">
+        <input id="pass" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="••••••••">
         <p class="auth-links" >
           <a href="/forgot-password/">Olvidé mi contraseña</a>
         </p>
@@ -52,7 +52,7 @@
       msg.className='msg';
     }
   });
-  import('/assets/swm-pages.js?v=20261228-auth-real')
+  import('/assets/swm-pages.js?v=20261228-copiar-pegar')
     .then(function(mod){return mod.authPage('login')})
     .catch(function(){
       msg.textContent='No hay conexión. Revisa tu internet y recarga.';

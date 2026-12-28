@@ -7,9 +7,9 @@
 <meta name="description" content="Spanish with Mo · Recuperar contraseña del profesor.">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-auth-real">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-auth-real">
-<script src="/assets/swm-theme.js?v=20261228-auth-real"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-copiar-pegar">
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-copiar-pegar">
+<script src="/assets/swm-theme.js?v=20261228-copiar-pegar"></script>
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
@@ -20,7 +20,7 @@
     <p class="sub">Solo profesor. Escribe tu correo y te enviamos un enlace seguro. El alumno entra sin contraseña.</p>
     <form id="auth-form" novalidate>
       <label for="email">Correo del profesor</label>
-      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@correo.com" required>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="tu@correo.com" required>
       <button id="go" type="submit">Enviar enlace</button>
       <p class="msg" id="m" role="status" aria-live="polite"></p>
     </form>
@@ -35,7 +35,7 @@
   document.getElementById('auth-form').addEventListener('submit',function(e){
     if(!window.__swmAuthReady){e.preventDefault();msg.textContent='Un momento…';msg.className='msg';}
   });
-  import('/assets/swm-pages.js?v=20261228-auth-real')
+  import('/assets/swm-pages.js?v=20261228-copiar-pegar')
     .then(function(mod){return mod.authPage('forgot')})
     .catch(function(){msg.textContent='No hay conexión. Revisa tu internet y recarga.';msg.className='msg err';});
 })();

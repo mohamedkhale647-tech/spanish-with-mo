@@ -52,3 +52,6 @@ html[data-swm-theme="dark"] input{background:#111;color:#fff;border-color:#2A2A2
 @media(max-width:640px){.card.auth{padding:24px 20px}}
 html[data-swm-theme="dark"] .card.auth label{color:#fff}
 html[data-swm-theme="dark"] .card.auth input,html[data-swm-theme="dark"] .card.auth select{background:#000;color:#fff;border-color:#4A4A4A}
+
+/* swm-auth-copiar-pegar-20261228 */
+.card.auth input,.card.auth textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;pointer-events:auto;touch-action:auto}
