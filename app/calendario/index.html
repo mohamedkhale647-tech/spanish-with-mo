@@ -145,11 +145,11 @@ html[data-swm-theme="dark"] .ctl-card h3{color:#fff}
 <div class="m-actions"><button class="btn" id="modalClose" type="button">Volver</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{initializeApp,getApps,getApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{createSiteStore,renderLevelCalendar,BRAND_PALETTE}from"/core/site-state.js?v=20261227-site-state";
 const cfg={"apiKey":"AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8","authDomain":"spanish-with-mo.firebaseapp.com","projectId":"spanish-with-mo","storageBucket":"spanish-with-mo.firebasestorage.app","messagingSenderId":"85190649792","appId":"1:85190649792:web:e94c558f052ca5ef8bca25"};
-const auth=getAuth(initializeApp(cfg));
+const auth=getAuth(getApps().length?getApp():initializeApp(cfg));
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SESSIONS=[

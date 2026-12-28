@@ -109,11 +109,11 @@ export function sesiones(){
 }
 const CFG={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": (typeof location!=="undefined"&&location.hostname?location.hostname:"spanish-with-mo.firebaseapp.com"), "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
 async function fb(){
- const [{initializeApp},A,fs]=await Promise.all([
+ const [{initializeApp,getApps,getApp},A,fs]=await Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]);
- const app=initializeApp(CFG);const auth=A.getAuth(app);
+ const app=getApps().length?getApp():initializeApp(CFG);const auth=A.getAuth(app);
  // Sesión normal de sitio web (Mohamed, 2026-12-28): el acceso queda
  // guardado en ESTE dispositivo (browserLocalPersistence, el estándar:
  // Gmail/Facebook) hasta pulsar Salir; no hay que entrar cada hora.

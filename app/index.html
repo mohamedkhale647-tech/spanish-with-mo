@@ -14,11 +14,11 @@ if(!document.querySelector("main").dataset.done){
 try{
  if(localStorage.getItem("swm_theme")==="dark")document.documentElement.setAttribute("data-swm-theme","dark");
  const plazo=p=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("plazo")),3500))]);
- const [{initializeApp},{getAuth,onAuthStateChanged}]=await plazo(Promise.all([
+ const [{initializeApp,getApps,getApp},{getAuth,onAuthStateChanged}]=await plazo(Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]));
  const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": location.hostname, "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
- let app;try{app=initializeApp(cfg)}catch(e){}
+ let app=getApps().length?getApp():initializeApp(cfg);
  const auth=getAuth(app);
  const u=await plazo(new Promise(r=>{const off=onAuthStateChanged(auth,x=>{off();r(x)})}));
  if(!u){location.replace("/login/?next=/panel/")}

@@ -585,3 +585,15 @@ pointer-events none, translateY(16px).
     se cargan al abrir su pestaña. Núcleo inicial: grupos, alumnos,
     avisos y WhatsApp. Cabecera única de la regla 48 intacta,
     capa `swm-panel-modular-20261228`.
+
+50. **Contrato del panel persistente (Mohamed, 2026-12-28).**
+    `docs/panel-contract.md` es la skill persistente del repo (el chat
+    no guarda skills): antes de editar panel, login o roles en
+    cualquier cambio futuro sobre `main`, leerlo y respetarlo entero:
+    diseño/navegación/roles y PROHIBICIONES (no duplicar «Saltar al
+    contenido» ni botones, no dos `X` en el buscador, no amontonar
+    alumnos ni «Cargando datos» en vacío, no parches repetidos sin
+    base, no tocar Firebase sin avisar el cambio manual en Console).
+    Firebase se inicializa una sola vez y protegido en todo el sitio:
+    `getApps().length ? getApp() : initializeApp(cfg)`; prohibido
+    `initializeApp` sin guardia (error `[DEFAULT]' already exists`).

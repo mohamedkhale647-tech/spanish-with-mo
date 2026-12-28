@@ -190,11 +190,11 @@ input,select,textarea{width:100%;padding:13px 16px;border:1px solid #E0D9C8;bord
 
 <script>window.__panelReady=false;document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.id==="swm-theme-btn"||b.id==="burger"||b.classList.contains("swm-lang-btn")||b.classList.contains("swm-scrim"))return;var st=document.getElementById("panelStatus");if(st){st.style.display="block";st.textContent=window.__panelReady?"Procesando: "+(b.textContent.trim()||"botón")+"…":"Cargando el panel… espera un segundo y pulsa otra vez.";clearTimeout(window.__stT);window.__stT=setTimeout(function(){if(!window.__panelReady)st.textContent="El panel no terminó de cargar (red o Firebase). Recarga con Ctrl+Shift+R."},6000)}});window.addEventListener("error",function(e){var st=document.getElementById("panelStatus");if(st){st.style.display="block";st.textContent="Error en el panel: "+(e.message||"error desconocido")+" · Recarga con Ctrl+Shift+R."}});</script>
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{initializeApp,getApps,getApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,collection,getDocs,addDoc,serverTimestamp,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
-const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const app=getApps().length?getApp():initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);window.__panelReady=true;const showStatus=t=>{const st=$("panelStatus");if(st){st.style.display="block";st.textContent=t}};
 const esc=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SESSIONS=["01 Anécdotas: ¡qué me pasó!","02 Antes y ahora","03 Metas y sueños","04 ¿Qué harías tú?","05 Una oportunidad inesperada","06 Quiero que…","07 Te recomiendo que…","08 Mi evaluación B1.1"];
