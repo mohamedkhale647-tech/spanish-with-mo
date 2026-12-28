@@ -504,3 +504,23 @@ pointer-events none, translateY(16px).
     foco al campo + mensaje `aria-live`, un CTA principal, Google
     secundario, sin «Crear cuenta» para el alumno (regla 40) y
     `/forgot-password/` solo correo (sin campo de contraseña, sin ojo).
+
+45. **Sesión normal + Google elige cuenta (Mohamed, 2026-12-28).**
+    Duración estándar, como cualquier sitio: el acceso queda guardado
+    en el dispositivo hasta pulsar Salir (`browserLocalPersistence`
+    explícito en `fb()` de `assets/swm-pages.js`); NO se entra cada
+    hora. Lo que dura 1 hora es el token/cookie de seguridad de
+    Firebase (`swm_access`, Max-Age = exp del token, máx. 3600 s) y
+    se renueva solo en silencio: `swm-session-keeper-20261228` en
+    `assets/swm-theme.js` repone la cookie cada 50 min y al volver a
+    la pestaña (solo si `swm_session=1`, puesto al entrar y borrado
+    al salir). Google: `prompt:"select_account"` siempre, para que
+    salga la lista de correos guardados en el teléfono/navegador y
+    Mohamed elija; móvil = redirect misma pestaña, escritorio =
+    popup; `authDomain` = dominio del sitio y handler `/__/auth/*`
+    servido por el Worker (mismo origen). Si Google dice
+    `redirect_uri_mismatch`, único paso de Mohamed en Google Cloud:
+    APIs & Services → Credentials → OAuth client de Firebase →
+    Authorized redirect URIs → añadir
+    `https://spanish-with-mo-site.mohamedkhale647.workers.dev/__/auth/handler`
+    y Save. Caché auth `v=20261228-sesion-google`.

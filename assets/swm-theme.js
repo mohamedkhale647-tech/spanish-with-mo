@@ -390,3 +390,42 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
   });
  }
 })();
+/* swm-session-keeper-20261228: sesión normal sin re-entrar cada hora.
+   El acceso Firebase queda en el dispositivo hasta Salir
+   (browserLocalPersistence en swm-pages.js); el token/cookie de
+   seguridad dura 1 hora (estándar Firebase) y aquí se renueva solo
+   en silencio cada 50 min y al volver a la pestaña, sin pantallas
+   «Comprobando» ni pedir correo/contraseña otra vez. Solo corre si
+   hubo un acceso en este dispositivo (swm_session=1). */
+(function(){
+ var flag=false;try{flag=localStorage.getItem("swm_session")==="1"}catch(e){}
+ if(!flag||window.__swmSessionKeeper)return;window.__swmSessionKeeper=true;
+ var last=0;
+ function renovar(authMod,auth){
+  if(Date.now()-last<5*60*1000)return;last=Date.now();
+  var u=auth.currentUser;if(!u)return;
+  u.getIdToken().then(function(t){
+   return fetch("/api/access-cookie",{method:"POST",
+    headers:{Authorization:"Bearer "+t}});
+  }).catch(function(){});
+ }
+ Promise.all([
+  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
+ ]).then(function(mods){
+  var appMod=mods[0],authMod=mods[1];
+  var cfg={"apiKey":"AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8","authDomain":location.hostname,
+   "projectId":"spanish-with-mo","storageBucket":"spanish-with-mo.firebasestorage.app",
+   "messagingSenderId":"85190649792","appId":"1:85190649792:web:e94c558f052ca5ef8bca25"};
+  var app;try{app=appMod.initializeApp(cfg)}catch(e){app=appMod.getApp()}
+  var auth=authMod.getAuth(app);
+  authMod.onAuthStateChanged(auth,function(u){
+   if(!u){try{localStorage.removeItem("swm_session")}catch(e){}return}
+   last=0;renovar(authMod,auth);
+  });
+  setInterval(function(){renovar(authMod,auth)},50*60*1000);
+  document.addEventListener("visibilitychange",function(){
+   if(document.visibilityState==="visible")renovar(authMod,auth)});
+ }).catch(function(){});
+})();
+

@@ -109,11 +109,18 @@ export function sesiones(){
 }
 const CFG={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": (typeof location!=="undefined"&&location.hostname?location.hostname:"spanish-with-mo.firebaseapp.com"), "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
 async function fb(){
- const [{initializeApp},{getAuth},fs]=await Promise.all([
+ const [{initializeApp},A,fs]=await Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")]);
- const app=initializeApp(CFG);return{auth:getAuth(app),db:fs.getFirestore(app),A:await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),fs};
+ const app=initializeApp(CFG);const auth=A.getAuth(app);
+ // Sesión normal de sitio web (Mohamed, 2026-12-28): el acceso queda
+ // guardado en ESTE dispositivo (browserLocalPersistence, el estándar:
+ // Gmail/Facebook) hasta pulsar Salir; no hay que entrar cada hora.
+ // El token de seguridad dura 1 hora y se renueva solo en silencio
+ // (swm-session-keeper en swm-theme.js repone la cookie cada 50 min).
+ try{await A.setPersistence(auth,A.browserLocalPersistence)}catch(e){}
+ return{auth,db:fs.getFirestore(app),A,fs};
 }
 const $=id=>document.getElementById(id);
 const OWNER_EMAILS=["mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];const TEACHER_EMAILS=OWNER_EMAILS;
@@ -125,6 +132,7 @@ async function destinoPorRol(u){
  const t=await u.getIdToken(true);
  const j=await(await fetch("/api/access-cookie",{method:"POST",
   headers:{Authorization:"Bearer "+t}})).json().catch(()=>({}));
+ try{localStorage.setItem("swm_session","1")}catch(e){}
  const teacher=["owner","teacher","assistant"].includes(j.role);
  const activeB11=j.access&&j.access.state==="active_b11";
  const teacherRoute=n&&/^\/(app\/(profesor|alumnos|rendimiento|tareas|calendario|herramientas|acceso|bi)|profesor|gestion|solicitudes)(\/|$)/.test(n);
@@ -154,7 +162,7 @@ export async function authPage(kind){
   ${kind!=="register"&&kind!=="login"&&kind!=="forgot"?`<a href="/register/">Crear cuenta</a>`:""}</div></section>`,"");
  let auth,db,A,fs;
  try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
- if(new URLSearchParams(location.search).get("salir")){await fetch("/api/access-cookie",{method:"DELETE"}).catch(()=>{});await A.signOut(auth).catch(()=>{});msg("Sesión cerrada. Hasta pronto.",1)}
+ if(new URLSearchParams(location.search).get("salir")){await fetch("/api/access-cookie",{method:"DELETE"}).catch(()=>{});await A.signOut(auth).catch(()=>{});try{localStorage.removeItem("swm_session")}catch(e){}msg("Sesión cerrada. Hasta pronto.",1)}
  else if(standaloneLogin)msg("");
  // Alumno sin contraseña: enlace seguro al correo. Profesor (owner
  // Spanish with Mo + 93) entra con correo y contraseña; 647 es alumno.
@@ -381,7 +389,7 @@ export async function authPage(kind){
  // popup que el navegador pueda bloquear); en escritorio, popup.
  const googleProvider=()=>{
    const prov=new A.GoogleAuthProvider();
-   prov.setCustomParameters({prompt:"select_account"});
+   prov.setCustomParameters({prompt:"select_account",include_granted_scopes:"false"});
    return prov;
  };
  const esMovil=()=>matchMedia("(max-width:820px)").matches||
