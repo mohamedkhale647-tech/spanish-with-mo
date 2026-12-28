@@ -637,3 +637,24 @@ pointer-events none, translateY(16px).
     (radix-ui/primitives, MIT) patron dialog accesible nativo,
     UI/UX Pro Max (18b). Capa unica `swm-v3.css/js`; evidencia
     con captura de la pantalla real, nunca «en vivo» del commit.
+
+54. **Contrato de Ingeniería y UX (Mohamed, 2026-12-28).**
+    Obligatorio y registrado entero en `docs/panel-contract.md`:
+    (1) no prometer ni simular «en vivo»/«permiso permanente» sin
+    commit real y verificación del build; (2) tocar Firebase
+    (Auth/reglas/Firestore), Cloudflare Workers/D1 (migraciones,
+    secretos) o permisos GitHub = detenerse y avisar impacto
+    exacto, nunca asumir pasos manuales hechos; (3) un solo
+    sistema visual/navegación, paleta `#0F2744`/`#FAF8F3`/
+    `#C99A2E`, menú lateral único con iconos SVG distintos sin
+    iconos-foto ni bloques sueltos, sección/nivel A1–B2 navega o
+    actualiza estado real con un solo render, cero duplicados y
+    cero HTML viejo encima; (4) rendimiento: fuera scripts/
+    estilos duplicados y cargas pesadas del panel, una sola hoja
+    `assets/swm-contract.css`, búsqueda viva que filtra y entra
+    directo («tareas» → Tareas) con teclado y consulta escapada;
+    (5) datos reales, sin métricas inventadas, sin conexión =
+    estado explícito + escritura bloqueada `disabled` +
+    `aria-disabled="true"` + motivo; (6) limpieza en el mismo
+    cambio y entrega con hash, archivos y pruebas carga/
+    navegación móvil/escritorio.

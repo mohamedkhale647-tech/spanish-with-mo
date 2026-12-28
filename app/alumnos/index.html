@@ -2,10 +2,10 @@
 <title>Spanish with Mo · Gestión de alumnos</title>
 <meta name="description" content="Spanish with Mo · Gestión de alumnos — Command Center BI/UX: solicitudes, alumnos, niveles, sesiones Zoom y tareas.">
 <link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261228-v3"><link rel="stylesheet" href="/assets/swm-design.css?v=20261228-v3">
-<script src="/assets/swm-theme.js?v=20261228-v3"></script>
-<script src="/assets/swm-store.js?v=20261228-v3"></script>
-<script src="/assets/swm-teacher-guard.js?v=20261228-v3"></script>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261228-contract1">
+<script src="/assets/swm-theme.js?v=20261228-contract1"></script>
+<script src="/assets/swm-store.js?v=20261228-contract1"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261228-contract1"></script>
 <style>
 :root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--card:#FFFFFF;--line:#E2E8F0;--ink:#243447;--mut:#64748b}
 *{box-sizing:border-box}html,body{overflow-x:hidden;margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,Inter,system-ui,sans-serif}
@@ -141,7 +141,7 @@ html[data-swm-theme="dark"] .search{background:#111;border-color:#2b2b2b}
 html[data-swm-theme="dark"] .actions-menu,html[data-swm-theme="dark"] .icon-btn{background:#111;color:#fff}
 html[data-swm-theme="dark"] .actions-menu button{color:#fff}
 @media(max-width:760px){.user div:last-child{display:none}.top{flex-wrap:nowrap}.search{min-width:0}}
-</style><link rel="stylesheet" href="/assets/swm-shell-v2.css?v=20261228-v3"><link rel="stylesheet" href="/assets/swm-v3.css?v=20261228-v3"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261228-contract1"></head><body>
 <div class="shell" id="shell">
 <aside class="side" aria-label="Menú del profesor">
  <div class="side-scroll">
@@ -346,7 +346,7 @@ function viewAlumnos(){
  if(students.some(s=>!s.groupName))chips.push(["__none","Sin grupo ("+students.filter(s=>!s.groupName).length+")"]);
  const rows=students.filter(s=>{
   const inGroup=!PanelState.selectedGroup||(PanelState.selectedGroup==="__none"?!s.groupName:String(s.groupId)===PanelState.selectedGroup);
-  const inLevel=!PanelState.levelFilter||String(s.level||"").toUpperCase()===PanelState.levelFilter;
+  const inLevel=!PanelState.levelFilter||String(s.level||"").toUpperCase().startsWith(PanelState.levelFilter);
   return inGroup&&inLevel&&(!q||JSON.stringify(s).toLowerCase().includes(q))});
  const pageRows=rows.slice(0,shownStudents);
  const cards=rows.length?`<div class="grid">`+pageRows.map(s=>`<article class="stu" data-stu="${esc(s.email)}">
@@ -454,7 +454,11 @@ function openFicha(s){
   closeModal();toast("✓ Ficha guardada.");load()};
  const pf=$("fProfile");if(pf)pf.onclick=()=>openProfile(s)}
 const VIEWS={solicitudes:viewSolicitudes,alumnos:viewAlumnos,roles:viewRoles,niveles:viewNiveles,sesiones:viewSesiones,tareas:viewTareas};
+let __lastRenderKey="";
 function render(){
+ const __key=JSON.stringify([PanelState.tab,PanelState.levelFilter,PanelState.selectedGroup,PanelState.query,shownStudents,PanelState.canD1(),students.map(x=>[x.d1_id,x.status,x.level,x.groupId]),groups.length]);
+ if(__key===__lastRenderKey)return;__lastRenderKey=__key;
+ document.documentElement.dataset.swmRenders=String((Number(document.documentElement.dataset.swmRenders||0)+1));
  if(window.SWMStore)SWMStore.set({levelCode:PanelState.levelFilter||"B1.1",
   groupId:PanelState.selectedGroup,d1Online:PanelState.d1Online,
   authOk:PanelState.authOk},"alumnos-render");
@@ -804,6 +808,6 @@ onAuthStateChanged(auth,async u=>{
 if(PanelState.query)$("q").value=PanelState.query;
 render();
 </script>
-<script type="module" src="../teacher-shell.js?v=20261228-v3"></script>
-<script type="module" src="/assets/swm-placement-teacher.js?v=20261228-v3"></script>
-<script src="/assets/swm-v3.js?v=20261228-v3" defer></script></body></html>
+<script type="module" src="../teacher-shell.js?v=20261228-contract1"></script>
+<script type="module" src="/assets/swm-placement-teacher.js?v=20261228-contract1"></script>
+<script src="/assets/swm-contract.js?v=20261228-contract1" defer></script></body></html>

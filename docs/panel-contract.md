@@ -170,3 +170,36 @@ ocultando botones.
 - Capa unica `assets/swm-v3.css` + `assets/swm-v3.js`: sidebar
   navy degradado, activo dorado, tarjetas radio 18 con sombra,
   KPI con borde dorado. Al renovar se quita la capa anterior.
+
+## Contrato de Ingeniería y UX (Mohamed, 2026-12-28, obligatorio)
+
+1. **No prometer ni simular:** nunca decir «ya está en vivo» ni
+   «permiso permanente concedido» sin commit real y verificación
+   del build/enlace. Built ≠ pushed ≠ live ≠ visto por Mohamed.
+2. **Infraestructura:** si un cambio requiere tocar Firebase
+   (Auth, reglas, Firestore), Cloudflare Workers/D1 (migraciones,
+   secretos) o permisos de escritura en GitHub, detenerse y avisar
+   con el impacto exacto antes de afirmar nada. Nunca asumir que
+   Mohamed ya hizo un paso manual en Console.
+3. **Un solo sistema visual y de navegación:** paleta única
+   `#0F2744` marino, `#FAF8F3` crema, `#C99A2E` dorado. Menú
+   lateral único con iconos SVG distintos por sección (sin
+   iconos-foto ni bloques sueltos). Pulsar una sección o un nivel
+   A1–B2 navega o actualiza el estado real con un solo render:
+   cero duplicados, cero HTML viejo encima del nuevo.
+4. **Rendimiento y búsqueda viva:** eliminar scripts/estilos
+   duplicados y cargas pesadas del Panel del profesor. Una sola
+   hoja de contrato `assets/swm-contract.css` (sustituye
+   design + shell-v2 + v3). El buscador filtra y muestra
+   resultados/accesos directos (escribir «tareas» lleva a
+   Tareas), con teclado (flechas/Enter/Escape) y sin quedar
+   estático; la consulta se escapa, nunca se inyecta como HTML.
+5. **Datos reales y guardas:** no inventar métricas. Sin conexión
+   D1/Firebase: estado explícito en pantalla y acciones de
+   escritura bloqueadas con `disabled` + `aria-disabled="true"`
+   + motivo visible. Los niveles A1/A2/B1/B2 del panel agregan
+   conteos reales D1 por prefijo (A1.1→A1, B1.1→B1).
+6. **Limpieza y entrega:** borrar/desreferenciar código y capas
+   reemplazadas en el mismo cambio; reportar hash de commit,
+   archivos tocados, pruebas de carga/navegación (móvil 390 y
+   escritorio), qué no se comprobó y pasos manuales de Mohamed.

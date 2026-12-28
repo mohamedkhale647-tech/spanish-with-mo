@@ -27,24 +27,25 @@ if(nav){nav.innerHTML=PAGES.map(function(x){var on=location.pathname===x[0];
 return '<a href="'+x[0]+'"'+(on?' class="on" aria-current="page"':'')+'><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true">'+I[x[0]]+'</svg><span>'+x[1]+'</span></a>'}).join('')}
 // Busqueda global: escribe "tareas" y entra directo al resultado.
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function attach(input){
  if(!input||input.dataset.gsearch)return;input.dataset.gsearch='1';
  var wrap=input.closest('.search,.swm-gsearch')||input.parentNode;
  wrap.classList.add('swm-gsearch');
- var box=document.createElement('div');box.className='swm-gresults';box.setAttribute('role','listbox');
+ var box=document.createElement('div');box.className='swm-gresults';box.setAttribute('role','listbox');input.setAttribute('aria-expanded','false');input.setAttribute('aria-haspopup','listbox');
  wrap.appendChild(box);
  input.addEventListener('input',function(){
   var q=norm(input.value.trim());
-  if(q.length<2){box.className='swm-gresults';box.innerHTML='';return}
+  if(q.length<2){box.className='swm-gresults';box.innerHTML='';input.setAttribute('aria-expanded','false');return}
   var hits=PAGES.filter(function(p){return norm(p[1]+' '+p[2]).includes(q)}).slice(0,6);
   box.innerHTML=(hits.map(function(p){
    return '<a href="'+p[0]+'" role="option"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true">'+I[p[0]]+'</svg><span>'+p[1]+'<small>'+p[2]+'</small></span></a>'}).join('')
-   ||'<div class="none">Sin paginas para «'+input.value.trim()+'»</div>')
-   +'<a href="/app/alumnos/?q='+encodeURIComponent(input.value.trim())+'" role="option"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true">'+I['/app/alumnos/']+'</svg><span>Buscar alumno «'+input.value.trim()+'»<small>Gestion de alumnos</small></span></a>';
-  box.className='swm-gresults open';});
+   ||'<div class="none">Sin paginas para «'+esc(input.value.trim())+'»</div>')
+   +'<a href="/app/alumnos/?q='+encodeURIComponent(input.value.trim())+'" role="option"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true">'+I['/app/alumnos/']+'</svg><span>Buscar alumno «'+esc(input.value.trim())+'»<small>Gestion de alumnos</small></span></a>';
+  box.className='swm-gresults open';input.setAttribute('aria-expanded','true');});
  input.addEventListener('keydown',function(e){
   if(e.key==='Enter'){var a=box.querySelector('a');if(a){e.preventDefault();location.href=a.href}}
-  if(e.key==='Escape'){box.className='swm-gresults'}});
+  if(e.key==='Escape'){box.className='swm-gresults';input.setAttribute('aria-expanded','false')}if(e.key==='ArrowDown'||e.key==='ArrowUp'){var links=[].slice.call(box.querySelectorAll('a'));if(!links.length)return;e.preventDefault();var i=links.findIndex(function(a){return a.getAttribute('aria-selected')==='true'});i=e.key==='ArrowDown'?Math.min(links.length-1,i+1):Math.max(0,i-1);links.forEach(function(a,j){a.setAttribute('aria-selected',j===i?'true':'false')});links[i].focus()}});
  document.addEventListener('click',function(e){if(!wrap.contains(e.target))box.className='swm-gresults'});}
 document.querySelectorAll('[data-global-search]').forEach(attach);
 var top=document.querySelector('.top');

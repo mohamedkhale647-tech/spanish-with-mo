@@ -3,12 +3,12 @@
 <title>Spanish with Mo · Panel del profesor</title>
 <meta name="description" content="Panel del profesor: resumen con datos reales de D1.">
 <link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261228-v3">
-<link rel="stylesheet" href="/assets/swm-design.css?v=20261228-v3">
-<link rel="stylesheet" href="../teacher-shell.css?v=20261228-v3">
-<link rel="stylesheet" href="/assets/swm-shell-v2.css?v=20261228-v3">
-<script src="/assets/swm-theme.js?v=20261228-v3"></script>
-<script src="/assets/swm-teacher-guard.js?v=20261228-v3"></script>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261228-contract1">
+
+<link rel="stylesheet" href="../teacher-shell.css?v=20261228-contract1">
+
+<script src="/assets/swm-theme.js?v=20261228-contract1"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261228-contract1"></script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden;background:#FAF8F3;color:#243447;font-family:Archivo,Inter,system-ui,sans-serif}
 .shell{display:flex;min-height:100dvh}.side{width:264px;flex:0 0 264px;background:#0F2744;color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;z-index:40}
@@ -60,7 +60,7 @@ html[data-swm-theme="dark"] h1,html[data-swm-theme="dark"] .card h2,html[data-sw
 [dir=rtl] .side{transform:translateX(105%)}.shell.open .side{transform:none;visibility:visible}
 #burger{display:inline-flex}.content{padding:18px 16px 48px}.top{padding:12px 16px}
 .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.user div:last-child{display:none}}
-</style><link rel="stylesheet" href="/assets/swm-v3.css?v=20261228-v3"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261228-contract1"></head><body>
 <div class="shell" id="shell">
 <aside class="side" aria-label="Menu del profesor"><div class="side-scroll">
 <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo"><span><b>Spanish with Mo</b><span>Panel del profesor</span></span></a>
@@ -147,9 +147,9 @@ onAuthStateChanged(auth,async u=>{
    '<span>'+(a.errores||0)+' errores · '+(a.sin_corregir||0)+' sin corregir</span>'+
    '<a class="btn" href="/app/alumnos/?q='+encodeURIComponent(a.full_name)+'">Ver alumno</a></div>').join("")
    ||empty("Nadie necesita atencion ahora","Sin errores abiertos ni entregas sin corregir.");
-  $("niveles").innerHTML=(j.levels||[]).map(l=>
-   '<a class="nivel" href="/app/alumnos/?level='+encodeURIComponent(l.level)+'"><b>'+esc(l.level)+'</b><span class="n">'+l.n+'</span><span> alumnos · '+(l.activos||0)+' activos</span></a>').join("")
-   ||empty("Sin alumnos todavia","Registra el primero en Gestion de alumnos.");
+  const byLevel={};(j.levels||[]).forEach(l=>{const k=String(l.level||"").toUpperCase().slice(0,2);if(!byLevel[k])byLevel[k]={n:0,activos:0};byLevel[k].n+=l.n||0;byLevel[k].activos+=l.activos||0});
+  $("niveles").innerHTML=["A1","A2","B1","B2"].map(k=>{const l=byLevel[k]||{n:0,activos:0};
+   return '<a class="nivel" href="/app/alumnos/?level='+k+'" aria-label="Ver alumnos de '+k+'"><b>'+k+'</b><span class="n">'+l.n+'</span><span> alumnos · '+l.activos+' activos</span></a>'}).join("");
   $("sols").innerHTML=(j.pending||[]).map(s=>
    '<div class="item"><div class="grow"><b>'+esc(s.full_name)+'</b><small>'+esc(s.email||"")+" · "+esc(s.level||"")+'</small></div></div>').join("")
    ||empty("Sin solicitudes nuevas","Cuando alguien pida acceso, aparece aqui.");
@@ -160,5 +160,5 @@ onAuthStateChanged(auth,async u=>{
  }catch(e){done=true;$("gate").textContent="No se pudo cargar el resumen: "+e.message+" · Recarga la pagina."}
 });
 </script>
-<script type="module" src="../teacher-shell.js?v=20261228-v3"></script>
-<script src="/assets/swm-v3.js?v=20261228-v3" defer></script></body></html>
+<script type="module" src="../teacher-shell.js?v=20261228-contract1"></script>
+<script src="/assets/swm-contract.js?v=20261228-contract1" defer></script></body></html>

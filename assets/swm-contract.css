@@ -1,0 +1,75 @@
+/* Spanish with Mo — capa unica del contrato de ingenieria y UX (2026-12-28).
+   Sustituye swm-design + swm-shell-v2 + swm-v3: una sola hoja, sin CDN.
+   Paleta obligatoria #0F2744 / #FAF8F3 / #C99A2E. Iconos SVG tipo
+   Lucide/Heroicons, modal <dialog> nativo tipo Headless/Radix. */
+:root{
+ --swm-navy:#0F2744;--swm-cream:#FAF8F3;--swm-gold:#C99A2E;
+ --swm-ink:#243447;--swm-mut:#5B7186;--swm-line:#E2E8F0;--swm-card:#fff;
+ --swm-s1:4px;--swm-s2:8px;--swm-s3:12px;--swm-s4:16px;--swm-s6:24px;--swm-s8:32px;
+ --swm-r:12px;--swm-r-lg:16px;--swm-touch:44px;
+ --swm-shadow:0 16px 40px rgba(15,39,68,.16);
+ --swm-focus:0 0 0 3px rgba(201,154,46,.55);
+}
+html[data-swm-theme="dark"]{--swm-ink:#fff;--swm-mut:#C9D4E2;--swm-line:#2b2b2b;--swm-card:#111;--swm-shadow:none}
+.swm-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.swm-icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:var(--swm-touch);min-height:var(--swm-touch);border-radius:var(--swm-r)}
+:where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--swm-gold);outline-offset:2px}
+/* Modal nativo accesible: foco atrapado por el navegador, Escape cierra,
+   ::backdrop oscurece; sin librería. */
+dialog.swm-dialog{border:1px solid var(--swm-line);border-radius:var(--swm-r-lg);background:var(--swm-card);color:var(--swm-ink);padding:var(--swm-s6);width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow-y:auto;box-shadow:var(--swm-shadow)}
+dialog.swm-dialog::backdrop{background:rgba(15,39,68,.55)}
+dialog.swm-dialog h2{margin:0 0 var(--swm-s3);color:var(--swm-navy)}
+html[data-swm-theme="dark"] dialog.swm-dialog h2{color:#fff}
+@media(max-width:520px){dialog.swm-dialog{padding:var(--swm-s4)}}
+@media(prefers-reduced-motion:reduce){dialog.swm-dialog{transition:none}}
+:root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--line:#E2E8F0;--ink:#243447;--mut:#64748b}
+.swm-icon{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side .nav a{display:flex;align-items:center;gap:12px;min-height:44px}
+.top #swm-theme-btn{order:99;margin-inline-start:auto;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font-weight:700;padding:8px 14px;cursor:pointer}
+body:has(#nightBtn) #swm-theme-btn{display:none!important}
+.swm-theme-float{display:none!important}
+.swm-gsearch{position:relative;flex:1;min-width:160px;max-width:520px}
+.swm-gsearch input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 42px;background:var(--cream);color:inherit;font:inherit}
+.swm-gsearch>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.swm-gresults{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(15,39,68,.18);padding:8px;z-index:90;display:none}
+.swm-gresults.open{display:block}
+.swm-gresults a{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 12px;border-radius:10px;color:var(--navy);text-decoration:none;font-weight:700}
+.swm-gresults a:hover,.swm-gresults a:focus{background:var(--cream)}
+.swm-gresults small{display:block;color:var(--mut);font-weight:400}
+.swm-gresults .none{padding:12px;color:var(--mut)}
+html[data-swm-theme="dark"] .swm-gresults{background:#111;border-color:#2b2b2b}
+html[data-swm-theme="dark"] .swm-gresults a{color:#fff}
+html[data-swm-theme="dark"] .swm-gsearch input{background:#111;border-color:#2b2b2b;color:#fff}
+html[data-swm-theme="dark"] .top #swm-theme-btn{background:#111;color:#fff;border-color:#2b2b2b}
+@media(max-width:760px){.swm-gsearch{order:5;flex-basis:100%;max-width:none}}
+:root{
+ --size-1:.25rem;--size-2:.5rem;--size-3:1rem;--size-4:1.5rem;--size-5:2rem;
+ --radius-2:12px;--radius-3:18px;--radius-4:24px;
+ --shadow-2:0 10px 30px rgba(15,39,68,.12);--shadow-3:0 24px 60px rgba(15,39,68,.20);
+ --swm-navy:#0F2744;--swm-navy2:#16365c;--swm-gold:#C99A2E;--swm-cream:#FAF8F3;
+ --swm-line:#E2E8F0;--swm-ink:#243447;--swm-mut:#64748b}
+.swm-icon{width:20px;height:20px;flex:0 0 20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Panel: sidebar navy degradado, activo dorado — distinto del v2 */
+.side{background:linear-gradient(180deg,var(--swm-navy) 0%,var(--swm-navy2) 100%)!important}
+.side .nav a{border-radius:var(--radius-2)!important}
+.side .nav a.on{background:var(--swm-gold)!important;color:var(--swm-navy)!important;box-shadow:var(--shadow-2)!important;font-weight:800!important}
+.side .nav a:hover{background:rgba(255,255,255,.14)!important}
+.top{backdrop-filter:saturate(1.4) blur(10px);background:rgba(255,255,255,.92)!important;box-shadow:0 1px 0 var(--swm-line)}
+.kpi,.card,.item,.nivel,.stu{border-radius:var(--radius-3)!important;box-shadow:var(--shadow-2)}
+.kpi{border-top:4px solid var(--swm-gold)!important}
+.btn{border-radius:var(--radius-2)!important;min-height:44px}
+.btn.gold{background:var(--swm-gold)!important;color:var(--swm-navy)!important;border-color:var(--swm-gold)!important}
+h1{letter-spacing:-.02em}
+/* Badge visible de version: Mohamed ve que llego lo nuevo */
+.swm-build-badge{position:fixed;right:14px;bottom:14px;z-index:9998;background:var(--swm-navy);color:#fff;
+ border:2px solid var(--swm-gold);border-radius:999px;padding:8px 14px;font:700 12px Archivo,Inter,system-ui,sans-serif;
+ box-shadow:var(--shadow-3);pointer-events:none}
+html[data-swm-theme="dark"] .top{background:rgba(0,0,0,.92)!important}
+html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .card{box-shadow:none}
+@media(max-width:760px){.swm-build-badge{right:10px;bottom:10px;font-size:11px;padding:7px 11px}
+ .content{padding:16px 14px 64px!important}.kpis{grid-template-columns:1fr 1fr!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Contrato: guardas y busqueda accesibles */
+[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.swm-gresults a[aria-selected="true"]{background:var(--swm-cream);outline:2px solid var(--swm-gold)}
+@media(max-width:760px){.swm-gresults{max-height:60dvh;overflow:auto}}
