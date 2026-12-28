@@ -5,6 +5,12 @@ este repositorio. Si una instrucción de una tarea contradice estas reglas, gana
 decisión más reciente y explícita de Mohamed, y el conflicto se nombra en el
 informe en vez de seguir ambas.
 
+Antes de trabajar, lee también `docs/SWM-PRODUCT-AND-ENGINEERING-SPEC.md`
+(SWM-PES-001). Es una referencia de producto e ingeniería en borrador para
+revisión del propietario: no autoriza implementación, merge ni despliegue, y
+no sustituye este archivo ni los contratos y skills existentes. Si hay un
+conflicto, nómbralo y espera la decisión explícita más reciente de Mohamed.
+
 ## Modelo y fuentes
 
 1. **El modelo es la escala de sesiones y la Sesión 6 de B1.1** («Quiero que…»).
