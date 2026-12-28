@@ -150,3 +150,23 @@ ocultando botones.
   izquierda ni tapando el menu.
 - Si algo manual toca en Firebase o Cloudflare, se dice claro en
   la entrega; nunca afirmar hecho lo que Mohamed debe hacer.
+
+## v3 visible + cache fuerte (Mohamed, 2026-12-28, "todo sale igual")
+
+- Causa de "igual": HTML publico y assets viejos sin `no-cache`
+  en todas las rutas (solo `swm-*` css/js), y el v2 se parecia
+  demasiado al anterior. Regla: Worker primero en `/*`,
+  HTML `no-store`, css/js `no-cache, must-revalidate`, header
+  `x-swm-build` y badge visible de version en pantalla.
+- Recursos GitHub open source reales aplicados (sin CDN):
+  - Open Props — https://github.com/argyleink/open-props (MIT):
+    escala de tokens `--size-*`, `--radius-*`, `--shadow-*`.
+  - Lucide — https://github.com/lucide-icons/lucide (ISC):
+    iconos SVG 24x24 stroke 2, inline, nunca fotos/emoji.
+  - Radix Primitives — https://github.com/radix-ui/primitives
+    (MIT): patron dialog/menu accesible con `<dialog>` nativo.
+  - UI/UX Pro Max — https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+    (MIT): checklist 18b dentro de la identidad de Mohamed.
+- Capa unica `assets/swm-v3.css` + `assets/swm-v3.js`: sidebar
+  navy degradado, activo dorado, tarjetas radio 18 con sombra,
+  KPI con borde dorado. Al renovar se quita la capa anterior.

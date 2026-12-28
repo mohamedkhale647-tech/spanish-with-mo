@@ -8,7 +8,7 @@ input[type=url]{flex:1 1 220px}
 .list-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #F1EDE4;font-size:13px;color:#0F2744}
 .list-row:last-child{border-bottom:0}.list-row small{display:block;color:#64748b;font-size:11px}
 .bar{height:6px;background:#efeae0;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#0B3D6E}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-auditoria-total"><script src="/assets/swm-theme.js?v=20261227-auditoria-total"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261228-shell-v2"><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261227-rol-profesor"></script><link rel="stylesheet" href="/assets/swm-shell-v2.css?v=20261228-shell-v2"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261228-v3"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-v3"><script src="/assets/swm-theme.js?v=20261228-v3"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261228-v3"><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261228-v3"></script><link rel="stylesheet" href="/assets/swm-shell-v2.css?v=20261228-v3"><link rel="stylesheet" href="/assets/swm-v3.css?v=20261228-v3"></head><body>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Mohamed</div></div></div>
 <nav class="nav" id="nav"></nav></div>
@@ -184,4 +184,4 @@ const swmIsTeacher=async u=>{try{const t=await u.getIdToken();
  const j=await r.json().catch(()=>({}));return r.ok&&(j.role==="owner"||j.role==="teacher")}catch(e){return false}};
 const swmStudentOut=()=>{location.replace("/panel/")};
 onAuthStateChanged(auth,async u=>{if(!u){$("msg").innerHTML=`Entra primero con tu cuenta de profesor. <a class="btn navy" href="/login/">Entrar</a>`;return}if(!(await swmIsTeacher(u))){$("msg").textContent="Solo para el profesor. Te llevo a tu panel de alumno…";swmStudentOut();return}load(u)});
-</script><script type="module" src="../teacher-shell.js?v=20261228-shell-v2"></script></body></html>
+</script><script type="module" src="../teacher-shell.js?v=20261228-v3"></script><script src="/assets/swm-v3.js?v=20261228-v3" defer></script></body></html>

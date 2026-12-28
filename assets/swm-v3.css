@@ -1,0 +1,34 @@
+/* Spanish with Mo v3 — reconstruccion visible 2026-12-28.
+   Recursos GitHub open source aplicados sin CDN ni bundle:
+   - Open Props (argyleink/open-props, MIT): escala de tokens
+     --size-*, --radius-*, --shadow-* como custom properties.
+   - Lucide (lucide-icons/lucide, ISC): iconos SVG 24x24 stroke 2.
+   - Radix Primitives (radix-ui/primitives, MIT): patron dialog/menu
+     accesible (foco, Escape, aria) con <dialog> nativo, sin React. */
+:root{
+ --size-1:.25rem;--size-2:.5rem;--size-3:1rem;--size-4:1.5rem;--size-5:2rem;
+ --radius-2:12px;--radius-3:18px;--radius-4:24px;
+ --shadow-2:0 10px 30px rgba(15,39,68,.12);--shadow-3:0 24px 60px rgba(15,39,68,.20);
+ --swm-navy:#0F2744;--swm-navy2:#16365c;--swm-gold:#C99A2E;--swm-cream:#FAF8F3;
+ --swm-line:#E2E8F0;--swm-ink:#243447;--swm-mut:#64748b}
+.swm-icon{width:20px;height:20px;flex:0 0 20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Panel: sidebar navy degradado, activo dorado — distinto del v2 */
+.side{background:linear-gradient(180deg,var(--swm-navy) 0%,var(--swm-navy2) 100%)!important}
+.side .nav a{border-radius:var(--radius-2)!important}
+.side .nav a.on{background:var(--swm-gold)!important;color:var(--swm-navy)!important;box-shadow:var(--shadow-2)!important;font-weight:800!important}
+.side .nav a:hover{background:rgba(255,255,255,.14)!important}
+.top{backdrop-filter:saturate(1.4) blur(10px);background:rgba(255,255,255,.92)!important;box-shadow:0 1px 0 var(--swm-line)}
+.kpi,.card,.item,.nivel,.stu{border-radius:var(--radius-3)!important;box-shadow:var(--shadow-2)}
+.kpi{border-top:4px solid var(--swm-gold)!important}
+.btn{border-radius:var(--radius-2)!important;min-height:44px}
+.btn.gold{background:var(--swm-gold)!important;color:var(--swm-navy)!important;border-color:var(--swm-gold)!important}
+h1{letter-spacing:-.02em}
+/* Badge visible de version: Mohamed ve que llego lo nuevo */
+.swm-build-badge{position:fixed;right:14px;bottom:14px;z-index:9998;background:var(--swm-navy);color:#fff;
+ border:2px solid var(--swm-gold);border-radius:999px;padding:8px 14px;font:700 12px Archivo,Inter,system-ui,sans-serif;
+ box-shadow:var(--shadow-3);pointer-events:none}
+html[data-swm-theme="dark"] .top{background:rgba(0,0,0,.92)!important}
+html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .card{box-shadow:none}
+@media(max-width:760px){.swm-build-badge{right:10px;bottom:10px;font-size:11px;padding:7px 11px}
+ .content{padding:16px 14px 64px!important}.kpis{grid-template-columns:1fr 1fr!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

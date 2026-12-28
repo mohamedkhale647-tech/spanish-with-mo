@@ -3,12 +3,12 @@
 <title>Spanish with Mo · Panel del profesor</title>
 <meta name="description" content="Panel del profesor: resumen con datos reales de D1.">
 <link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261228-shell-v2">
-<link rel="stylesheet" href="/assets/swm-design.css?v=20261228-shell-v2">
-<link rel="stylesheet" href="../teacher-shell.css?v=20261228-shell-v2">
-<link rel="stylesheet" href="/assets/swm-shell-v2.css?v=20261228-shell-v2">
-<script src="/assets/swm-theme.js?v=20261228-shell-v2"></script>
-<script src="/assets/swm-teacher-guard.js?v=20261228-shell-v2"></script>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261228-v3">
+<link rel="stylesheet" href="/assets/swm-design.css?v=20261228-v3">
+<link rel="stylesheet" href="../teacher-shell.css?v=20261228-v3">
+<link rel="stylesheet" href="/assets/swm-shell-v2.css?v=20261228-v3">
+<script src="/assets/swm-theme.js?v=20261228-v3"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261228-v3"></script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden;background:#FAF8F3;color:#243447;font-family:Archivo,Inter,system-ui,sans-serif}
 .shell{display:flex;min-height:100dvh}.side{width:264px;flex:0 0 264px;background:#0F2744;color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;z-index:40}
@@ -60,7 +60,7 @@ html[data-swm-theme="dark"] h1,html[data-swm-theme="dark"] .card h2,html[data-sw
 [dir=rtl] .side{transform:translateX(105%)}.shell.open .side{transform:none;visibility:visible}
 #burger{display:inline-flex}.content{padding:18px 16px 48px}.top{padding:12px 16px}
 .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.user div:last-child{display:none}}
-</style></head><body>
+</style><link rel="stylesheet" href="/assets/swm-v3.css?v=20261228-v3"></head><body>
 <div class="shell" id="shell">
 <aside class="side" aria-label="Menu del profesor"><div class="side-scroll">
 <a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo"><span><b>Spanish with Mo</b><span>Panel del profesor</span></span></a>
@@ -160,5 +160,5 @@ onAuthStateChanged(auth,async u=>{
  }catch(e){done=true;$("gate").textContent="No se pudo cargar el resumen: "+e.message+" · Recarga la pagina."}
 });
 </script>
-<script type="module" src="../teacher-shell.js?v=20261228-shell-v2"></script>
-</body></html>
+<script type="module" src="../teacher-shell.js?v=20261228-v3"></script>
+<script src="/assets/swm-v3.js?v=20261228-v3" defer></script></body></html>

@@ -6,12 +6,12 @@
 <title>Spanish with Mo · Entrar</title>
 <meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1.">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-request-access">
-<script src="/assets/swm-theme.js?v=20261228-request-access"></script>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261228-v3">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-v3">
+<script src="/assets/swm-theme.js?v=20261228-v3"></script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-design.css?v=20261228-design-tokens"><link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-design-tokens">
-</head>
+<link rel="stylesheet" href="/assets/swm-design.css?v=20261228-v3"><link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-v3">
+<link rel="stylesheet" href="/assets/swm-v3.css?v=20261228-v3"></head>
 <body>
 <main class="auth-wrap">
   <section class="auth-card" aria-labelledby="login-title">
@@ -98,7 +98,7 @@
       .catch(function(){reqMsg.textContent='No hay conexión. Revisa tu internet y prueba otra vez.';reqMsg.className='msg err'})
       .finally(function(){btn.disabled=false});
   });
-  import('/assets/swm-pages.js?v=20261228-request-access')
+  import('/assets/swm-pages.js?v=20261228-v3')
     .then(function(mod){return mod.authPage('login')})
     .catch(function(){
       msg.textContent='No hay conexión. Revisa tu internet y recarga.';
@@ -106,5 +106,5 @@
     });
 })();
 </script>
-</body>
+<script src="/assets/swm-v3.js?v=20261228-v3" defer></script></body>
 </html>

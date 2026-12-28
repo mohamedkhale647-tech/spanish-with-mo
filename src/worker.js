@@ -4254,12 +4254,14 @@ export default {
       catch (e) { return gatePage(request, kind, "error"); }
     }
     const res = await env.ASSETS.fetch(request);
-    if (/^\/(assets\/swm-[a-z0-9-]+|core\/[a-z0-9-]+)\.(css|js)$/.test(url.pathname) ||
-        url.pathname === "/app/student.js" || url.pathname === "/app/teacher-shell.js") {
-      const out = new Response(res.body, res);
-      out.headers.set("cache-control", "no-cache");
-      return out;
+    const out = new Response(res.body, res);
+    out.headers.set("x-swm-build", "v3-20261228");
+    const ct = out.headers.get("content-type") || "";
+    if (ct.includes("text/html") || url.pathname.endsWith("/") || !/\.[a-z0-9]+$/i.test(url.pathname)) {
+      out.headers.set("cache-control", "no-store, no-cache, must-revalidate");
+    } else if (/\.(css|js|json|webmanifest)$/i.test(url.pathname)) {
+      out.headers.set("cache-control", "no-cache, must-revalidate");
     }
-    return res;
+    return out;
   },
 };

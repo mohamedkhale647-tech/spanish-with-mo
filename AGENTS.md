@@ -625,3 +625,15 @@ pointer-events none, translateY(16px).
     abre en Alumnos, sin barra Reconectar permanente. Noche a la
     derecha en cabecera. Manual Firebase/Cloudflare se anuncia
     claro, nunca se afirma hecho. Capa `swm-shell-v2-20261228`.
+
+53. **v3 visible, cache fuerte y recursos GitHub (Mohamed,
+    2026-12-28, «todo sale igual»).** Causa: HTML/assets sin
+    no-cache en todas las rutas y diseno demasiado parecido.
+    Worker primero en `/*`: HTML `no-store`, css/js
+    `no-cache, must-revalidate`, header `x-swm-build` y badge
+    visible de version. Recursos open source reales sin CDN:
+    Open Props (argyleink/open-props, MIT) tokens, Lucide
+    (lucide-icons/lucide, ISC) iconos SVG, Radix Primitives
+    (radix-ui/primitives, MIT) patron dialog accesible nativo,
+    UI/UX Pro Max (18b). Capa unica `swm-v3.css/js`; evidencia
+    con captura de la pantalla real, nunca «en vivo» del commit.
