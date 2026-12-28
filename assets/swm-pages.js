@@ -105,11 +105,11 @@ async function destinoPorRol(u){
  const t=await u.getIdToken(true);
  const j=await(await fetch("/api/access-cookie",{method:"POST",
   headers:{Authorization:"Bearer "+t}})).json().catch(()=>({}));
- const teacher=j.role==="owner"||j.role==="teacher";
+ const teacher=["owner","teacher","assistant"].includes(j.role);
  const activeB11=j.access&&j.access.state==="active_b11";
  const teacherRoute=n&&/^\/(app\/(profesor|alumnos|rendimiento|tareas|calendario|herramientas|acceso|bi)|profesor|gestion|solicitudes)(\/|$)/.test(n);
  const b11Route=n&&/^\/(es\/clase\/b11-|mis-tareas|notificaciones|comunidad|recursos|biblioteca|calendario|asistencia|directorio|historial|pagos|progreso)(\/|$)/.test(n);
- if(teacher)return(!n||n==="/panel/"||n==="/perfil/"||n==="/mis-tareas/")?"/app/profesor/":n;
+ if(teacher)return(!n||n==="/panel/"||n==="/perfil/"||n==="/mis-tareas/")?(j.role==="owner"?"/app/profesor/":"/app/alumnos/"):n;
  if(teacherRoute||(b11Route&&!activeB11))return"/panel/";
  return n||j.destination||"/panel/";
 }
@@ -158,7 +158,14 @@ export async function authPage(kind){
  // o 93) aparece la contraseña sola; cualquier alumno (647 incluido)
  // entra con enlace a su correo, sin contraseña.
  if(kind==="login"&&$("email")){
-   const sync=()=>setTeacherMode(isOwnerMail($("email").value));
+   let syncTimer=null;
+   const sync=()=>{const v=$("email").value;
+     if(isOwnerMail(v)){setTeacherMode(true);return}
+     clearTimeout(syncTimer);
+     syncTimer=setTimeout(async()=>{try{
+       const j=await(await fetch("/api/auth-mode?email="+encodeURIComponent(normMail(v)))).json();
+       if(normMail($("email").value)===normMail(v))setTeacherMode(!!j.staff);
+     }catch(e){setTeacherMode(false)}},350);};
    $("email").addEventListener("input",sync);sync();
  }
  const enviarEnlaceAlumno=async(email,reg)=>{
@@ -256,10 +263,9 @@ export async function authPage(kind){
        try{localStorage.removeItem("swm_email_link")}catch(e){}
        msg("Entraste ✓",1);location.href=await destinoPorRol(c.user);
      }else if(teacherMode){
-       if(!isOwnerMail(email)){await enviarEnlaceAlumno(email,null);return}
        const c=await A.signInWithEmailAndPassword(auth,email,$("pass").value);
        msg("Entraste ✓",1);location.href=await destinoPorRol(c.user);
-     }else if(isOwnerMail(email)){
+     }else if(isOwnerMail(email)||await fetch("/api/auth-mode?email="+encodeURIComponent(email)).then(r=>r.json()).then(j=>!!j.staff).catch(()=>false)){
        setTeacherMode(true);msg("Escribe tu contraseña y pulsa Entrar.");if($("pass"))$("pass").focus();
      }else{
        await enviarEnlaceAlumno(email,null);

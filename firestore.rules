@@ -33,6 +33,32 @@ service cloud.firestore {
         'spanishwithmo.egy@gmail.com'
       ];
     }
+    // RBAC dinámico: staff_roles/{email} espejo de D1 (panel del profesor).
+    // Staff entra con contraseña (o Google verificado); alumno sin contraseña.
+    function staffVerified() {
+      return signedIn() && 'email' in request.auth.token &&
+        request.auth.token.firebase.sign_in_provider in ['password','google.com'];
+    }
+    function staffExists() {
+      return staffVerified() && email() != '' &&
+        exists(/databases/$(database)/documents/staff_roles/$(email()));
+    }
+    function staffDoc() {
+      return get(/databases/$(database)/documents/staff_roles/$(email())).data;
+    }
+    function role() {
+      return isOwner() ? 'owner'
+        : staffExists() && staffDoc().get('active', false) == true
+          ? staffDoc().get('role', 'student') : 'student';
+    }
+    function isTeacher() { return role() in ['owner','teacher']; }
+    function isAssistant() { return role() == 'assistant'; }
+    function assistantGroup(data) {
+      return isAssistant() && (
+        data.get('group_id', -1) in staffDoc().get('allowedGroups', []) ||
+        data.get('group', '') in staffDoc().get('allowedGroups', []));
+    }
+    function staffGroup(data) { return isTeacher() || assistantGroup(data); }
     function ownDoc(data) {
       return verified() && (ownPhone(data) ||
         (email() != '' && data.get('student_email', '').lower() == email()) ||
@@ -65,10 +91,10 @@ service cloud.firestore {
     }
 
     match /students/{uid} {
-      allow get: if isOwner() || (verified() &&
+      allow get: if isTeacher() || assistantGroup(resource.data) || (verified() &&
         (request.auth.uid == uid || (email() != '' && resource.data.get('email', '').lower() == email()) ||
          ownPhone(resource.data)));
-      allow list: if isOwner() || (verified() &&
+      allow list: if isTeacher() || assistantGroup(resource.data) || (verified() &&
         ((email() != '' && resource.data.get('email', '').lower() == email()) || ownPhone(resource.data)));
       allow create: if isOwner() || (verified() && request.auth.uid == uid &&
         ((email() != '' && request.resource.data.get('email', '').lower() == email()) ||
@@ -93,32 +119,36 @@ service cloud.firestore {
       allow delete: if isOwner();
     }
     match /team/{doc} { allow read, write: if isOwner(); }
+    match /staff_roles/{doc} {
+      allow get: if isOwner() || (staffVerified() && doc == email());
+      allow list, create, update, delete: if isOwner();
+    }
 
     match /ent_Submission/{doc} {
-      allow get, list: if isOwner() || ownDoc(resource.data);
+      allow get, list: if staffGroup(resource.data) || ownDoc(resource.data);
       allow create: if isOwner() || (isActiveStudent() &&
         ownDoc(request.resource.data) &&
         request.resource.data.get('reviewed', false) == false);
-      allow update, delete: if isOwner();
+      allow update, delete: if staffGroup(resource.data);
     }
     match /ent_Mistake/{doc} {
-      allow get, list: if isOwner() || ownDoc(resource.data);
+      allow get, list: if staffGroup(resource.data) || ownDoc(resource.data);
       allow create: if isOwner() || (isActiveStudent() && ownDoc(request.resource.data));
       allow update, delete: if isOwner();
     }
     match /voice_clips/{doc} {
-      allow get, list: if isOwner() || ownDoc(resource.data);
+      allow get, list: if staffGroup(resource.data) || ownDoc(resource.data);
       allow create: if isOwner() || (isActiveStudent() &&
         ownDoc(request.resource.data) &&
         request.resource.data.get('data', '').size() < 900000);
       allow update, delete: if isOwner();
     }
     match /ent_Attendance/{doc} {
-      allow get, list: if isOwner() || ownDoc(resource.data);
+      allow get, list: if staffGroup(resource.data) || ownDoc(resource.data);
       allow write: if isOwner();
     }
     match /absences/{doc} {
-      allow get, list: if isOwner() || ownDoc(resource.data);
+      allow get, list: if staffGroup(resource.data) || ownDoc(resource.data);
       allow write: if isOwner();
     }
     match /pagos/{doc} {
@@ -126,19 +156,19 @@ service cloud.firestore {
       allow write: if isOwner();
     }
     match /ent_ClassSlot/{doc} {
-      allow get, list: if isOwner() || sameGroup(resource.data);
-      allow write: if isOwner();
+      allow get, list: if staffGroup(resource.data) || sameGroup(resource.data);
+      allow write: if staffGroup(request.resource.data);
     }
     match /group_content/{doc} {
-      allow get, list: if isOwner() || sameGroup(resource.data);
-      allow write: if isOwner();
+      allow get, list: if staffGroup(resource.data) || sameGroup(resource.data);
+      allow write: if staffGroup(request.resource.data);
     }
     match /tareas_publicadas/{doc} {
-      allow get, list: if isOwner() || sameGroup(resource.data);
-      allow write: if isOwner();
+      allow get, list: if staffGroup(resource.data) || sameGroup(resource.data);
+      allow write: if staffGroup(request.resource.data);
     }
     match /class_settings/{doc} {
-      allow get, list: if isOwner() || isActiveStudent();
+      allow get, list: if isTeacher() || isAssistant() || isActiveStudent();
       allow write: if isOwner();
     }
     match /ent_Signal/{doc} {

@@ -373,3 +373,15 @@ pointer-events none, translateY(16px).
     link + Phone, publicar rules): `firestore.rules`, `storage.rules`,
     `docs/RULES-DATABASE-ROLES.md`. Si Phone pide plan/tarjeta, no se
     pone: el alumno entra con correo mientras tanto y se avisa.
+
+36. **RBAC dinámico desde el panel (Mohamed, 2026-12-28).** D1
+    `staff_roles(email,role,allowed_groups,active,updated_at)` manda:
+    owners fijos Spanish with Mo + 93 (nunca bajan), 647 student salvo
+    asignación explícita owner en `app/alumnos` → Roles. Owner asigna/
+    revoca `teacher`/`assistant` y `allowedGroups` sin tocar código.
+    Assistant solo lee/edita contenido de sus grupos: sin pagos, datos
+    sensibles, ajustes globales ni gestión de roles (Worker 403 + UI).
+    Alumno enlace correo/SMS sin contraseña; owner/teacher/assistant
+    contraseña (o Google verificado) + rol verificado en servidor.
+    `firestore.rules` lee `staff_roles/{email}` espejo; publicar el
+    bloque final en Firebase. Login simple sin cambiar su flujo.

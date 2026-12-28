@@ -178,9 +178,9 @@ const IC={
  config:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/>',
  comunidad:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/>'};
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const TABS=[["solicitudes","Solicitudes"],["alumnos","Alumnos"],["niveles","Niveles"],["sesiones","Sesiones"],["tareas","Tareas"]];
+const TABS=[["solicitudes","Solicitudes"],["alumnos","Alumnos"],["niveles","Niveles"],["sesiones","Sesiones"],["tareas","Tareas"],["roles","Roles"]];
 const SIDE=[["/","Inicio","inicio"],["/app/profesor/","Panel del profesor","panel"],["TAB:solicitudes","Solicitudes","solicitudes"],["TAB:alumnos","Gestión de alumnos","alumnos"],["/app/rendimiento/","Rendimiento y notas","rendimiento"],["TAB:tareas","Tareas y entregas","tareas"],["/app/calendario/","Calendario y clases","calendario"],["TAB:sesiones","Sesiones","sesiones"],["/recursos/","Recursos","recursos"],["/historial/","Historial","historial"],["/es/videos/","Contenido multimedia","video"],["/app/acceso/","Acceso y Zoom","llave"],["/app/herramientas/","Configuración","config"],["/comunidad/","Comunidad","comunidad"]];
-let groups=[],students=[],sessions=[],tasks=[],submissions=[],notifs=[],unread=0,loaded=false;
+let groups=[],students=[],sessions=[],tasks=[],submissions=[],notifs=[],unread=0,loaded=false,staffRoles=[];
 let waBusiness="",waTemplates={};
 const WA_DEFAULTS={bienvenida:{label:"Bienvenida al grupo",text:"¡Hola {nombre}! Bienvenido/a a Spanish with Mo. Tu grupo es {grupo} · nivel {nivel}. Nos vemos en clase por Zoom."},
  aceptado:{label:"Alumno aceptado",text:"¡Hola {nombre}! Tu acceso a Spanish with Mo ya está activo. Grupo: {grupo} · nivel {nivel}."},
@@ -189,7 +189,7 @@ const WA_DEFAULTS={bienvenida:{label:"Bienvenida al grupo",text:"¡Hola {nombre}
  cuota:{label:"Cuota pendiente",text:"Hola {nombre}, te recuerdo tu cuota de Spanish with Mo: {cuota}. Plan: mitad ahora y mitad al final del curso."}};
 waTemplates=JSON.parse(JSON.stringify(WA_DEFAULTS));
 /* Estado central único: guards de TODOS los botones leen de aquí */
-const PanelState={authOk:false,d1Online:false,selectedGroup:(window.SWMStore&&SWMStore.get().groupId)||"",dirtyRow:null,tab:"solicitudes",levelFilter:new URLSearchParams(location.search).get("level")||"",query:"",
+const PanelState={role:"student",allowedGroups:[],authOk:false,d1Online:false,selectedGroup:(window.SWMStore&&SWMStore.get().groupId)||"",dirtyRow:null,tab:"solicitudes",levelFilter:new URLSearchParams(location.search).get("level")||"",query:"",
  set(patch){Object.assign(this,patch);render()},
  canD1(){return this.authOk&&this.d1Online},
  reasonD1(){return !this.authOk?"Entra con tu cuenta de profesor para usar esta acción.":"D1 sin conexión: pulsa «Reconectar / Verificar sesión»."}};
@@ -238,10 +238,15 @@ function mergeStudents(d1List,fbList){
 }
 async function load(){
  status("Cargando grupos y estudiantes desde D1…");
- const [dg,ds,dse,dt,dsub,dn,dwa,fb1,fb2]=await Promise.all([
+ const me=await apiD1("GET","/api/me");
+ if(me.ok){PanelState.role=me.role||"student";PanelState.allowedGroups=me.allowed_groups||[];
+  if(PanelState.role==="assistant"&&PanelState.tab==="solicitudes")PanelState.tab="alumnos";}
+ const [dg,ds,dse,dt,dsub,dn,dwa,fb1,fb2,droles]=await Promise.all([
   apiD1("GET","/api/groups"),apiD1("GET","/api/students"),apiD1("GET","/api/sessions"),
   apiD1("GET","/api/tasks"),apiD1("GET","/api/submissions"),apiD1("GET","/api/notifications"),
-  apiD1("GET","/api/settings/whatsapp"),grabFB("students"),grabFB("allowed_students")]);
+  apiD1("GET","/api/settings/whatsapp"),grabFB("students"),grabFB("allowed_students"),
+  PanelState.role==="owner"?apiD1("GET","/api/staff-roles"):Promise.resolve({ok:false})]);
+ staffRoles=droles.ok?(droles.items||[]):[];
  const fb=[...fb1,...fb2];
  if(dg.ok&&ds.ok){
   groups=dg.items||[];sessions=dse.ok?(dse.items||[]):[];tasks=dt.ok?(dt.items||[]):[];
@@ -390,7 +395,17 @@ function viewTareas(){
    <button class="btn navy" type="button" id="qmSave"${guard(PanelState.canD1()&&d1Students.length>0,!PanelState.canD1()?PanelState.reasonD1():"Sin alumnos en D1 para registrar el error.")}>Guardar error en D1</button></div>
    <p class="em">Se guarda en el perfil del alumno y sale en «Inicio de clase» la próxima sesión.</p></div>`;
 }
-const VIEWS={solicitudes:viewSolicitudes,alumnos:viewAlumnos,niveles:viewNiveles,sesiones:viewSesiones,tareas:viewTareas};
+function viewRoles(){
+ if(PanelState.role!=="owner")return `<div class="empty"><b>Solo owner</b>La gestión de roles es solo para Mohamed (owner).</div>`;
+ const rows=staffRoles.map(r=>`<div class="card"><b>${esc(r.email)}</b> · ${esc(r.role)} · ${r.active?"activo":"inactivo"}<p class="em">Grupos: ${r.allowedGroups.length?r.allowedGroups.map(id=>esc(groupOfId(id)?.name||id)).join(", "):"todos / ninguno"}</p>${r.role!=="owner"?`<button class="btn sm" type="button" data-revoke-role="${esc(r.email)}"${d1Guard()}>Revocar staff</button>`:""}</div>`).join("");
+ return kpis()+`<div class="card"><h2>Roles del equipo</h2>
+ <p class="em">Asigna teacher o assistant sin tocar código. Assistant solo ve y edita sus grupos: sin pagos, sin ajustes globales y sin gestionar roles. Staff entra con contraseña.</p>
+ <label>Correo</label><input id="roleEmail" type="email" placeholder="asistente@correo.com" autocomplete="off">
+ <label>Rol</label><select id="roleKind"><option value="assistant">assistant</option><option value="teacher">teacher</option><option value="student">student</option></select>
+ <label>Grupos permitidos (assistant)</label><div class="row">${groups.map(g=>`<label><input type="checkbox" data-role-group="${g.id}"> ${esc(g.name)} · ${esc(g.level)}</label>`).join("")}</div>
+ <div class="row"><button class="btn navy" type="button" id="roleSave"${d1Guard()}>Guardar rol</button></div></div>`+rows;
+}
+const VIEWS={solicitudes:viewSolicitudes,alumnos:viewAlumnos,niveles:viewNiveles,sesiones:viewSesiones,tareas:viewTareas,roles:viewRoles};
 function render(){
  if(window.SWMStore)SWMStore.set({levelCode:PanelState.levelFilter||"B1.1",
   groupId:PanelState.selectedGroup,d1Online:PanelState.d1Online,
@@ -401,7 +416,7 @@ function render(){
  $("manualStudentTop").title=PanelState.canD1()?"":PanelState.reasonD1();
  $("subtitle").textContent=new Date().toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"})
   +" · "+students.length+" alumno(s) · "+pending().length+" solicitud(es) pendiente(s)";
- $("tabs").innerHTML=TABS.map(t=>`<button class="tab ${PanelState.tab===t[0]?"on":""}" type="button" role="tab" aria-selected="${PanelState.tab===t[0]}" data-tab="${t[0]}">${svg(IC[t[0]])}${t[1]}${t[0]==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`).join("");
+ $("tabs").innerHTML=TABS.filter(t=>(t[0]!=="roles"||PanelState.role==="owner")&&(t[0]!=="solicitudes"||PanelState.role!=="assistant")).map(t=>`<button class="tab ${PanelState.tab===t[0]?"on":""}" type="button" role="tab" aria-selected="${PanelState.tab===t[0]}" data-tab="${t[0]}">${svg(IC[t[0]]||IC.llave)}${t[1]}${t[0]==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`).join("");
  $("sideNav").innerHTML=SIDE.map(x=>{
   if(x[0].startsWith("TAB:")){const tab=x[0].slice(4);
    return `<button type="button" class="${PanelState.tab===tab?"on":""}" data-tab="${tab}">${svg(IC[x[2]])}<span>${x[1]}</span>${tab==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`}
@@ -420,6 +435,18 @@ function render(){
  if(PanelState.tab==="solicitudes"&&window.SWMPlacementTeacher)window.SWMPlacementTeacher.refresh?.();
 }
 function bindView(){
+ const rs=$("roleSave");if(rs)rs.onclick=async()=>{
+  const email=$("roleEmail").value.trim().toLowerCase(),role=$("roleKind").value;
+  const allowedGroups=[...document.querySelectorAll("[data-role-group]:checked")].map(x=>Number(x.dataset.roleGroup));
+  if(!email)return toast("Escribe el correo del asistente.");
+  if(role==="assistant"&&!allowedGroups.length)return toast("Elige al menos un grupo para el assistant.");
+  status("Guardando rol en D1…");
+  const r=await apiD1("POST","/api/staff-roles",{email,role,allowedGroups,active:true});
+  toast(r.ok?("✓ "+(r.message||"Rol guardado")):("⚠ "+r.error));if(r.ok)load();};
+ document.querySelectorAll("[data-revoke-role]").forEach(b=>b.onclick=async()=>{
+  if(!confirm("¿Revocar acceso staff de "+b.dataset.revokeRole+"? Quedará como student."))return;
+  const r=await apiD1("DELETE","/api/staff-roles?email="+encodeURIComponent(b.dataset.revokeRole));
+  toast(r.ok?("✓ "+r.message):("⚠ "+r.error));if(r.ok)load();});
  document.querySelectorAll("[data-tab]").forEach(b=>{b.dataset.bound="1";b.onclick=()=>{
   PanelState.tab=b.dataset.tab;$("shell").classList.remove("open");render();
   status("Vista: "+b.textContent.trim())}});
@@ -720,7 +747,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 setTimeout(()=>{if(!loaded)status("La carga tarda más de lo normal. Revisa tu conexión y entra con tu cuenta de profesor.")},12000);
 const swmIsTeacher=async u=>{try{const t=await u.getIdToken();
  const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t}});
- const j=await r.json().catch(()=>({}));return r.ok&&j.role==="teacher"}catch(e){return false}};
+ const j=await r.json().catch(()=>({}));PanelState.role=j.role||"student";PanelState.allowedGroups=j.allowed_groups||[];return r.ok&&["owner","teacher","assistant"].includes(j.role)}catch(e){return false}};
 onAuthStateChanged(auth,async u=>{
  PanelState.authOk=!!u;
  if(u&&!(await swmIsTeacher(u))){loaded=true;status("Este panel es solo para el profesor. Te llevo a tu panel de alumno…");location.replace("/panel/");return}

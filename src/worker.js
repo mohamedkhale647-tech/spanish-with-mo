@@ -73,6 +73,40 @@ const isOwner = (env, payload) => identityVerified(payload) &&
   !STUDENT_ONLY_EMAILS.includes(normEmail(payload && payload.email)) &&
   OWNER_EMAILS.includes(normEmail(payload && payload.email));
 const isTeacher = isOwner; // compatibilidad interna: teacher == owner
+// RBAC dinámico (regla 36): D1 staff_roles manda para teacher/assistant.
+// Owners fijos nunca bajan; 647 es student salvo asignación explícita en panel.
+const STAFF_ROLES = ["owner","teacher","assistant","student"];
+async function ensureStaffRoles(env){
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS staff_roles("+
+    "email TEXT PRIMARY KEY, role TEXT NOT NULL, allowed_groups TEXT NOT NULL DEFAULT '[]',"+
+    "active INTEGER NOT NULL DEFAULT 1, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+  const seed=env.DB.prepare("INSERT OR IGNORE INTO staff_roles(email,role,allowed_groups,active) VALUES(?,?,?,1)");
+  await env.DB.batch([
+    seed.bind(OWNER_EMAILS[0],"owner","[]"), seed.bind(OWNER_EMAILS[1],"owner","[]"),
+    seed.bind(STUDENT_ONLY_EMAILS[0],"student","[]")]);
+}
+const parseGroups=(v)=>{try{const a=JSON.parse(v||"[]");return Array.isArray(a)?[...new Set(a.map(Number).filter(n=>Number.isInteger(n)&&n>0))]:[]}catch{return[]}};
+async function roleFor(env,payload){
+  const email=normEmail(payload&&payload.email);
+  if(isOwner(env,payload)) return {role:"owner",allowedGroups:[],staff:true,owner:true};
+  if(!identityVerified(payload)||!email) return {role:"student",allowedGroups:[],staff:false,owner:false};
+  await ensureStaffRoles(env).catch(()=>{});
+  const row=await env.DB.prepare("SELECT email,role,allowed_groups,active FROM staff_roles WHERE email=?")
+    .bind(email).first().catch(()=>null);
+  if(!row||!row.active||!STAFF_ROLES.includes(row.role)||row.role==="owner")
+    return {role:"student",allowedGroups:[],staff:false,owner:false};
+  const staff=row.role==="teacher"||row.role==="assistant";
+  // Staff entra con contraseña; Google verificado también prueba identidad
+  // y el rol se verifica en servidor (D1), nunca en el cliente.
+  const provider=payload.firebase&&payload.firebase.sign_in_provider;
+  if(staff&&provider!=="password"&&provider!=="google.com")
+    return {role:"student",allowedGroups:[],staff:false,owner:false,staffNeedsPassword:true};
+  return {role:row.role,allowedGroups:parseGroups(row.allowed_groups),staff,owner:false};
+}
+const canGroup=(acc,gid)=>!acc||acc.role==="owner"||acc.role==="teacher"||
+  (acc.role==="assistant"&&acc.allowedGroups.includes(Number(gid)));
+const stripPayments=(rows)=> (rows||[]).map(r=>{const x={...r};
+  for(const k of Object.keys(x)) if(/payment|pago|cuota/i.test(k)) delete x[k]; return x;});
 // B1 sin subnivel = B1.1 (único B1 activo). El grupo manda: si el grupo
 // es B1.1, el alumno queda B1.1 aunque el formulario trajera otro nivel.
 const normLevel = (v) => {
@@ -113,7 +147,8 @@ async function studentByPhone(env, phone) {
 }
 async function accessFor(env, payload) {
   const verified = identityVerified(payload);
-  const teacher = verified && isTeacher(env, payload);
+  const rbac = await roleFor(env, payload);
+  const teacher = verified && rbac.staff;
   // Alumno por correo o por teléfono verificado con SMS: D1 decide igual.
   const student = teacher ? null
     : (payload && payload.email ? await studentByEmail(env, payload.email) : null) ||
@@ -121,13 +156,16 @@ async function accessFor(env, payload) {
   const level = student ? normLevel(student.group_id ? student.group_level : student.level) : null;
   const activeB11 = !!(verified && student && student.status === "active" &&
     student.group_id && level === "B1.1");
-  const state = teacher ? "teacher" : !verified ? "unverified"
+  const state = teacher ? rbac.role : !verified ? "unverified"
     : activeB11 ? "active_b11"
     : student && student.status === "active" ? "active_other"
     : student ? String(student.status || "pending") : "unassigned";
-  return { teacher, owner: teacher, role: teacher ? "owner" : "student", verified, student, level, activeB11, state,
-    destination: teacher ? "/app/profesor/" : "/panel/",
-    access: teacher ? { level: null, sessions: "all", tasks: "all", state }
+  return { teacher, staff: teacher, owner: rbac.owner, role: rbac.role,
+    allowedGroups: rbac.allowedGroups, verified, student, level, activeB11, state,
+    destination: rbac.owner ? "/app/profesor/" : teacher ? "/app/alumnos/" : "/panel/",
+    access: teacher ? { level: null, role: rbac.role, allowed_groups: rbac.allowedGroups,
+      sessions: rbac.role==="assistant" ? "groups" : "all",
+      tasks: rbac.role==="assistant" ? "groups" : "all", state }
       : activeB11 ? { level: "B1.1", group_id: student.group_id,
           group: student.grupo, sessions: "b1-1", tasks: "group", state }
       : { level, group_id: student ? student.group_id : null,
@@ -1486,6 +1524,16 @@ async function api(request, env, url) {
       message:"Guardado en D1 ✓ Mo escucha tu grabación y tus lecturas y confirma tu nivel en la primera conversación." }, 201);
   }
 
+  if (url.pathname === "/api/auth-mode" && request.method === "GET") {
+    // Solo dice si ese correo entra como staff (contraseña) o alumno
+    // (enlace/SMS). No devuelve rol ni grupos.
+    const email=normEmail(url.searchParams.get("email")||"");
+    if(OWNER_EMAILS.includes(email)) return json({ok:true,staff:true});
+    await ensureStaffRoles(env).catch(()=>{});
+    const row=email?await env.DB.prepare(
+      "SELECT role,active FROM staff_roles WHERE email=?").bind(email).first().catch(()=>null):null;
+    return json({ok:true,staff:!!(row&&row.active&&["teacher","assistant"].includes(row.role))});
+  }
   if (url.pathname === "/api/access-request" && request.method === "POST") {
     // Solicitud de acceso del alumno: nombre, correo, teléfono, nivel.
     // Se guarda en D1 con estado pending; Mohamed aprueba desde el panel.
@@ -1698,7 +1746,7 @@ async function api(request, env, url) {
     const token = (request.headers.get("authorization") || "").slice(7);
     const maxAge = Math.max(60, Math.min(3600,
       Number(payload.exp || 0) - Math.floor(Date.now() / 1000)));
-    const r = json({ ok: true, role: acc.teacher ? "owner" : "student",
+    const r = json({ ok: true, role: acc.role,
       access: acc.access, destination: acc.destination });
     r.headers.append("set-cookie", ACCESS_COOKIE + "=" +
       encodeURIComponent(token) + "; Path=/; Max-Age=" + maxAge +
@@ -1713,9 +1761,10 @@ async function api(request, env, url) {
       "id TEXT PRIMARY KEY, active INTEGER DEFAULT 0, session_slug TEXT," +
       "section TEXT, zoom REAL DEFAULT 1, board_visible INTEGER DEFAULT 0," +
       "board_text TEXT, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
-    const teacher = isTeacher(env, payload);
+    const accP = await accessFor(env, payload);
+    const teacher = accP.teacher;
     if (request.method === "GET") {
-      if (!teacher && !(await accessFor(env, payload)).activeB11)
+      if (!teacher && !accP.activeB11)
         return json({ ok: false, error: "403: presentación solo para alumnos B1.1 activos con grupo" }, 403);
       const row = await env.DB.prepare(
         "SELECT * FROM presentation_state WHERE id='b1-live'").first();
@@ -1727,7 +1776,7 @@ async function api(request, env, url) {
             board_visible: false, board_text: "" };
       if (!teacher && !state.active)
         return json({ ok: true, role: "student", state: { active: false } });
-      return json({ ok: true, role: teacher ? "owner" : "student", state });
+      return json({ ok: true, role: acc.role, state });
     }
     if (request.method === "POST") {
       if (!teacher)
@@ -1872,7 +1921,7 @@ async function api(request, env, url) {
       .first().catch(() => null);
     const access = acc0.access;
     const studentOut = row ? { ...row, level: acc0.level } : null;
-    return json({ ok: true, role: teacher ? "owner" : "student", teacher, owner: teacher,
+    return json({ ok: true, role: acc0.role, teacher, staff: teacher, owner: acc0.owner, allowed_groups: acc0.allowedGroups,
       email: normEmail(payload.email), phone: normPhone(payload.phone_number) || (row ? row.phone : null), access, destination: acc0.destination,
       student: studentOut, placement,
       profile: prof ? { name: prof.full_name, phone: prof.phone,
@@ -2780,8 +2829,73 @@ async function api(request, env, url) {
     return json({ ok: true, deleted: id });
   }
 
-  if (!isTeacher(env, payload))
+  // RBAC: gestión de roles solo owner; assistant limitado a sus grupos.
+  const accR = await accessFor(env, payload);
+  if (url.pathname === "/api/staff-roles") {
+    if (!accR.owner) return json({ ok:false, error:"403: solo owner gestiona roles" },403);
+    await ensureStaffRoles(env);
+    if (request.method === "GET") {
+      const {results}=await env.DB.prepare(
+        "SELECT email,role,allowed_groups,active,updated_at FROM staff_roles ORDER BY role,email").all();
+      return json({ok:true,items:(results||[]).map(r=>({email:r.email,role:r.role,
+        allowedGroups:parseGroups(r.allowed_groups),active:!!r.active,updatedAt:r.updated_at}))});
+    }
+    if (request.method === "POST" || request.method === "PUT") {
+      const b=await request.json().catch(()=>({}));
+      const email=normEmail(b.email), role=String(b.role||"").toLowerCase();
+      const groups=parseGroups(JSON.stringify(Array.isArray(b.allowedGroups)?b.allowedGroups:[]));
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ok:false,error:"Correo no válido"},400);
+      if(!["teacher","assistant","student"].includes(role))
+        return json({ok:false,error:"Rol no válido: teacher, assistant o student (owner es fijo)"},400);
+      if(OWNER_EMAILS.includes(email)) return json({ok:false,error:"409: los owners fijos no se cambian"},409);
+      if(role==="assistant"&&!groups.length)
+        return json({ok:false,error:"El assistant necesita al menos un grupo"},400);
+      if(groups.length){
+        const ph=groups.map(()=>"?").join(",");
+        const found=await env.DB.prepare(`SELECT id FROM groups WHERE id IN (${ph})`).bind(...groups).all();
+        if((found.results||[]).length!==groups.length)
+          return json({ok:false,error:"Algún grupo no existe en D1"},400);
+      }
+      await env.DB.prepare("INSERT INTO staff_roles(email,role,allowed_groups,active,updated_at) "+
+        "VALUES(?,?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(email) DO UPDATE SET role=excluded.role,"+
+        "allowed_groups=excluded.allowed_groups,active=excluded.active,updated_at=CURRENT_TIMESTAMP")
+        .bind(email,role,JSON.stringify(groups),b.active===false?0:1).run();
+      return json({ok:true,item:{email,role,allowedGroups:groups,active:b.active!==false},
+        message:"Rol guardado en D1 ✓ Entra con contraseña."});
+    }
+    if (request.method === "DELETE") {
+      const email=normEmail(url.searchParams.get("email")||"");
+      if(OWNER_EMAILS.includes(email)) return json({ok:false,error:"409: los owners fijos no se revocan"},409);
+      await env.DB.prepare("UPDATE staff_roles SET role='student',allowed_groups='[]',active=1,"+
+        "updated_at=CURRENT_TIMESTAMP WHERE email=?").bind(email).run();
+      return json({ok:true,revoked:email,message:"Acceso staff revocado ✓ Queda como student."});
+    }
+    return json({ok:false,error:"405: método no permitido"},405);
+  }
+  if (!accR.teacher)
     return json({ ok: false, error: "403: solo owner/profesor" }, 403);
+  if (accR.role === "assistant") {
+    const p=url.pathname;
+    const allowed=/^\/api\/(groups|students|sessions|tasks|submissions|attendance|evaluations|mistakes|feedback|group-content|notifications|activity)(\/|$)/.test(p)
+      && !p.startsWith("/api/submissions/import");
+    if(!allowed) return json({ok:false,error:"403: assistant solo contenido de sus grupos; sin pagos, ajustes ni roles"},403);
+    if(request.method!=="GET"){
+      const b=await request.clone().json().catch(()=>({}));
+      if(Object.keys(b).some(k=>/payment|pago|cuota/i.test(k)))
+        return json({ok:false,error:"403: assistant no toca pagos"},403);
+      let gid=Number(b.group_id)||null;
+      const stuM=p.match(/^\/api\/students\/(\d+)(\/profile)?$/);
+      const sesM=p.match(/^\/api\/sessions\/(\d+)/);
+      const subM=p.match(/^\/api\/submissions\/(\d+)$/);
+      if(stuM){const r=await env.DB.prepare("SELECT group_id FROM students WHERE id=?").bind(Number(stuM[1])).first();gid=r&&r.group_id;}
+      else if(sesM){const r=await env.DB.prepare("SELECT group_id FROM class_sessions WHERE id=?").bind(Number(sesM[1])).first();gid=r&&r.group_id;}
+      else if(subM){const r=await env.DB.prepare("SELECT s.group_id FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE ts.id=?").bind(Number(subM[1])).first();gid=r&&r.group_id;}
+      else if(b.student_id){const r=await env.DB.prepare("SELECT group_id FROM students WHERE id=?").bind(Number(b.student_id)).first();gid=r&&r.group_id;}
+      if(!canGroup(accR,gid)) return json({ok:false,error:"403: ese grupo no está asignado a tu cuenta assistant"},403);
+      if(p==="/api/students"&&request.method==="POST")
+        return json({ok:false,error:"403: assistant no crea alumnos ni aprueba accesos"},403);
+    }
+  }
 
   // ---- CRUD panel del profesor. D1 es la fuente de verdad; Firebase, login.
   // TODO migración Firebase→D1: alumnos/sesiones/tareas viejos de Firebase
@@ -2822,6 +2936,10 @@ async function api(request, env, url) {
         "SELECT s.*,g.name AS grupo FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE s.id=?")
         .bind(id).first();
       if (!student) return notFound("El alumno");
+      if (!canGroup(accR, student.group_id))
+        return json({ok:false,error:"403: ese alumno no es de tus grupos"},403);
+      if (accR.role==="assistant") for(const k of Object.keys(student))
+        if(/payment|pago|cuota/i.test(k)) delete student[k];
       const q = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results || [];
       await ensurePlacementSchema(env).catch(() => {});
       const [activity, mistakes, feedback, subs, evals, att, tasksG, placements] = await Promise.all([
@@ -3244,7 +3362,7 @@ async function api(request, env, url) {
         "SELECT g.id,g.name,g.level,g.created_at,COUNT(s.id) AS alumnos " +
         "FROM groups g LEFT JOIN students s ON s.group_id=g.id " +
         "GROUP BY g.id ORDER BY g.name").all();
-      return json({ ok: true, items: results });
+      return json({ ok: true, items: accR.role==="assistant"?(results||[]).filter(r=>canGroup(accR,r.id)):results });
     }
     if (path === "/api/groups" && method === "POST") {
       const b = await body(), name = str(b.name || b.nombre, 80), level = normLevel(b.level || b.nivel);
@@ -3274,6 +3392,7 @@ async function api(request, env, url) {
       }
       const b = await body();
       const gid = posInt(b.group_id);
+      if (!canGroup(accR,gid)) return json({ok:false,error:"403: ese grupo no está asignado a tu cuenta assistant"},403);
       if (!gid) return bad("Falta group_id");
       const group = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?").bind(gid).first();
       if (!group) return notFound("El grupo");
@@ -3319,7 +3438,8 @@ async function api(request, env, url) {
         extraCols+" " +
         "FROM students s LEFT JOIN groups g ON g.id=s.group_id WHERE " + where.join(" AND ") +
         " ORDER BY s.id DESC LIMIT 200").bind(...binds).all();
-      return json({ ok: true, items: results });
+      return json({ ok: true, items: accR.role==="assistant"
+        ? stripPayments((results||[]).filter(r=>canGroup(accR,r.group_id))) : results });
     }
     if (path === "/api/students" && method === "POST") {
       const b = await body();
@@ -3420,7 +3540,8 @@ async function api(request, env, url) {
         "SELECT cs.id,cs.group_id,cs.starts_at,cs.ends_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
         "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id WHERE " + where.join(" AND ") +
         " ORDER BY cs.starts_at DESC LIMIT 200").bind(...binds).all();
-      return json({ ok: true, items: results });
+      return json({ ok: true, items: accR.role==="assistant"
+        ? (results||[]).filter(r=>canGroup(accR,r.group_id)) : results });
     }
     if (path === "/api/sessions" && method === "POST") {
       const b = await body();
@@ -3528,7 +3649,8 @@ async function api(request, env, url) {
         "SELECT t.id,t.group_id,t.session_id,t.title,t.description,t.due_at,t.status,t.published_at,t.category,t.session_num,t.task_type,g.name AS grupo " +
         "FROM tasks t LEFT JOIN groups g ON g.id=t.group_id WHERE " + where.join(" AND ") +
         " ORDER BY t.id DESC LIMIT 200").bind(...binds).all();
-      return json({ ok: true, items: results });
+      return json({ ok: true, items: accR.role==="assistant"
+        ? (results||[]).filter(r=>canGroup(accR,r.group_id)) : results });
     }
     if (path === "/api/tasks" && method === "POST") {
       const b = await body();
@@ -3623,11 +3745,11 @@ async function api(request, env, url) {
         "ts.audio_deleted_at,EXISTS(SELECT 1 FROM submission_audio_chunks c " +
         "WHERE c.submission_id=ts.id) AS audio_available," +
         "ts.status,ts.score,ts.feedback,ts.submitted_at,ts.reviewed_at," + cols +
-        "s.full_name,s.email,s.level,g.name AS grupo,t.title AS tarea " +
+        "s.full_name,s.email,s.level,s.group_id,g.name AS grupo,t.title AS tarea " +
         "FROM task_submissions ts JOIN students s ON s.id=ts.student_id " +
         "LEFT JOIN groups g ON g.id=s.group_id LEFT JOIN tasks t ON t.id=ts.task_id " +
         "ORDER BY ts.submitted_at DESC LIMIT 500").all();
-      return json({ ok: true, fuente: "D1", schema_extra: extra, items: results });
+      return json({ ok: true, fuente: "D1", schema_extra: extra, items: accR.role==="assistant"?(results||[]).filter(r=>canGroup(accR,r.group_id)):results });
     }
     if (path === "/api/submissions/import" && method === "POST") {
       const extra = await ensureSubmissionSchema();
