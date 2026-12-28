@@ -1,0 +1,56 @@
+/* swm-auth-ux-20261228 — ui-ux-pro-max dentro de la identidad de Mohamed.
+   Medidas: escala 8pt (8/16/24/32), tarjeta 440px, campos/botones 52px,
+   texto 16px/1.5, foco 3px, táctil >=44px, noche negra real. */
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:#FAF8F3;color:#243447;font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+.auth-wrap{width:100%;min-height:100svh;display:grid;place-items:center;align-content:center;padding:32px 16px 96px}
+.auth-card{width:min(100%,440px);margin-inline:auto;background:#fff;border:1px solid #D8E2EE;border-radius:16px;padding:32px;box-shadow:0 16px 40px rgba(15,39,68,.10)}
+.auth-brand{display:flex;align-items:center;gap:12px;min-height:44px;color:#0F2744;text-decoration:none;font-weight:800;margin-bottom:24px}
+.auth-brand img{width:44px;height:44px;object-fit:contain;flex:0 0 44px}
+.auth-card h1{margin:0 0 8px;color:#0F2744;font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.auth-card .sub{margin:0 0 24px;color:#40566E}
+.auth-card label{display:block;font-size:14px;font-weight:700;line-height:1.4;margin:0 0 8px;color:#0F2744}
+.auth-card input{display:block;width:100%;min-height:52px;margin:0 0 16px;padding:12px 16px;border:1px solid #9FB4C9;border-radius:12px;font:inherit;background:#fff;color:#243447}
+.auth-card input::placeholder{color:#5B7186}
+.auth-card input[aria-invalid="true"]{border-color:#B91C1C;box-shadow:0 0 0 3px rgba(185,28,28,.16)}
+.auth-card button{width:100%;min-height:52px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.auth-card button:active{transform:translateY(1px)}
+.auth-card button:disabled{opacity:.6;cursor:wait}
+#go{border:1px solid #0F2744;background:#0F2744;color:#fff}
+#go:hover{background:#1A3A5F}
+#google{margin-top:12px;border:1px solid #9FB4C9;background:#fff;color:#0F2744}
+#google:hover{background:#EEF3F8}
+.auth-card a{color:#0F2744;font-weight:700;text-underline-offset:3px}
+.auth-card :focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0 0;color:#5B7186;font-size:14px}
+.or:before,.or:after{content:"";flex:1;border-top:1px solid #D8E2EE}
+#m{min-height:24px;margin:16px 0 0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;color:#40566E;text-align:center;overflow-wrap:anywhere}
+#m.err{color:#B91C1C}#m.ok{color:#177245}
+.auth-links{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:16px}
+.auth-links a{display:inline-flex;align-items:center;min-height:44px}
+.auth-note{margin:16px 0 0;padding:16px;border:1px solid #D8E2EE;border-radius:12px;background:#F4F7FA;color:#40566E;font-size:14px}
+.auth-details{margin:0 0 16px;border:1px solid #D8E2EE;border-radius:12px;padding:0 16px}
+.auth-details summary{display:flex;align-items:center;min-height:52px;cursor:pointer;font-weight:700;color:#0F2744}
+.auth-details .auth-note{margin:0 0 16px}
+#swm-theme-btn.swm-theme-float{inset-inline-end:16px;bottom:16px;max-width:calc(100vw - 32px);min-height:44px;padding:10px 16px}
+html[data-swm-theme="dark"] body{background:#000;color:#fff}
+html[data-swm-theme="dark"] .auth-card{background:#0D0D0D;border-color:#333;color:#fff;box-shadow:none}
+html[data-swm-theme="dark"] .auth-card h1,html[data-swm-theme="dark"] .auth-brand,html[data-swm-theme="dark"] .auth-card label,html[data-swm-theme="dark"] .auth-card a,html[data-swm-theme="dark"] .auth-details summary{color:#fff}
+html[data-swm-theme="dark"] .auth-card .sub,html[data-swm-theme="dark"] #m{color:#C9D4E2}
+html[data-swm-theme="dark"] .auth-card input{background:#000;color:#fff;border-color:#4A4A4A}
+html[data-swm-theme="dark"] .auth-card input::placeholder{color:#A9B8C9}
+html[data-swm-theme="dark"] #go{background:#fff;color:#000;border-color:#fff}
+html[data-swm-theme="dark"] #google{background:#0D0D0D;color:#fff;border-color:#4A4A4A}
+html[data-swm-theme="dark"] .auth-note{background:#111;border-color:#333;color:#C9D4E2}
+html[data-swm-theme="dark"] .auth-details{border-color:#333}
+html[data-swm-theme="dark"] .or{color:#A9B8C9}
+html[data-swm-theme="dark"] .or:before,html[data-swm-theme="dark"] .or:after{border-color:#333}
+@media(max-width:520px){
+ .auth-wrap{padding:24px 16px 96px;align-content:start}
+ .auth-card{padding:24px 20px}
+ .auth-card h1{font-size:28px}
+ .auth-links{flex-direction:column;align-items:stretch}
+ .auth-links a{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.auth-card button{transition:none}}

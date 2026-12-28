@@ -7,44 +7,15 @@
 <meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1.">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
-<link rel="stylesheet" href="/assets/swm-pages.css?v=20261227-revision-total">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-staff-pass-only">
-<script src="/assets/swm-theme.js?v=20261228-staff-pass-only"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-auth-ux">
+<script src="/assets/swm-theme.js?v=20261228-auth-ux"></script>
 <meta name="robots" content="noindex,nofollow">
-<style>
-  [hidden]{display:none!important}
-  body{margin:0;background:#F8F6EF;color:#243447}
-  .login-wrap{width:100%;min-height:100svh;display:grid;place-items:center;align-content:center;justify-content:center;padding:32px 16px 88px;box-sizing:border-box;margin:0 auto}
-  .login-card{width:min(100%,460px);margin-inline:auto;background:#fff;border:1px solid #D8E2EE;border-radius:20px;padding:30px;box-sizing:border-box;box-shadow:0 18px 44px rgba(8,47,85,.10)}
-  .login-brand{display:flex;align-items:center;gap:12px;color:#0B3D6E;text-decoration:none;font-weight:800;margin-bottom:26px}
-  .login-brand img{width:44px;height:44px;object-fit:contain}
-  .login-card h1{margin:0 0 8px;color:#0B3D6E;font-size:34px;line-height:1.1}
-  .login-card .sub{margin:0 0 24px;color:#52657A;line-height:1.5}
-  .login-card label{display:block;font-weight:700;margin:0 0 7px}
-  .login-card input{display:block;width:100%;min-height:50px;margin:0 0 16px;padding:12px 14px;border:1px solid #B9CBDE;border-radius:12px;box-sizing:border-box;font:inherit;background:#fff;color:#243447}
-  .login-card button{width:100%;min-height:50px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer}
-  #go{border:0;background:#0B3D6E;color:#fff}
-  #google{margin-top:12px;border:1px solid #B9CBDE;background:#fff;color:#0B3D6E}
-  .or{display:flex;align-items:center;gap:12px;margin:16px 0 0;color:#7A8CA3;font-size:14px}.or:before,.or:after{content:"";flex:1;border-top:1px solid #D8E2EE}
-    .login-card button:disabled{opacity:.6;cursor:wait}
-  #m{min-height:24px;margin:16px 0 0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;color:#52657A;line-height:1.45;text-align:center}
-  #m.err{color:#B91C1C}#m.ok{color:#177245}
-  .login-links{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px}
-  .login-links a{color:#0B3D6E;font-weight:700}
-  #swm-theme-btn.swm-theme-float{right:16px;left:auto;bottom:16px;max-width:calc(100vw - 32px);min-height:44px;padding:10px 16px}
-  html[data-swm-theme="dark"] body{background:#000;color:#fff}
-  html[data-swm-theme="dark"] .login-card{background:#111;border-color:#2b2b2b;color:#fff}
-  html[data-swm-theme="dark"] .login-card h1,html[data-swm-theme="dark"] .login-brand,html[data-swm-theme="dark"] .login-links a{color:#fff}
-  html[data-swm-theme="dark"] .login-card .sub,html[data-swm-theme="dark"] #m{color:#c9d4e2}
-  html[data-swm-theme="dark"] .login-card input{background:#000;color:#fff;border-color:#3a3a3a}
-  html[data-swm-theme="dark"] #google{background:#fff;color:#0B3D6E}
-  @media(max-width:520px){.login-wrap{padding:20px 14px 88px}.login-card{padding:24px 20px}.login-card h1{font-size:30px}.login-links{justify-content:center;text-align:center}}
-</style>
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-auth-ux">
 </head>
 <body>
-<main class="login-wrap">
-  <section class="login-card" aria-labelledby="login-title">
-    <a class="login-brand" href="/"><img src="/favicon.svg" alt=""><span>Spanish with Mo</span></a>
+<main class="auth-wrap">
+  <section class="auth-card" aria-labelledby="login-title">
+    <a class="auth-brand" href="/"><img src="/favicon.svg" alt=""><span>Spanish with Mo</span></a>
     <h1 id="login-title">Entrar</h1>
     <p class="sub">Escribe tu correo o tu teléfono y pulsa Entrar. Sin contraseña.</p>
     <form id="login-form" novalidate>
@@ -58,7 +29,7 @@
       <div id="teacherPass" hidden>
         <label for="pass">Contraseña del profesor</label>
         <input id="pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••">
-        <p class="login-links" style="margin:0 0 16px">
+        <p class="auth-links" >
           <a href="/forgot-password/?crear=1">Crear contraseña</a>
           <a href="/forgot-password/">Olvidé mi contraseña</a>
         </p>
@@ -68,7 +39,7 @@
       <button id="google" type="button">Entrar con Google</button>
       <p class="msg" id="m" role="status" aria-live="polite"></p>
     </form>
-    <div class="login-links">
+    <div class="auth-links">
       <a href="/register/">Crear cuenta de alumno</a>
     </div>
   </section>
@@ -85,7 +56,7 @@
       msg.className='msg';
     }
   });
-  import('/assets/swm-pages.js?v=20261228-staff-pass-only')
+  import('/assets/swm-pages.js?v=20261228-auth-ux')
     .then(function(mod){return mod.authPage('login')})
     .catch(function(){
       msg.textContent='No hay conexión. Revisa tu internet y recarga.';

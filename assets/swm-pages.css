@@ -41,3 +41,14 @@ html[data-swm-theme="dark"] input{background:#111;color:#fff;border-color:#2A2A2
  .nav a{min-height:48px}
  input,select,textarea{font-size:16px;min-height:48px;width:100%}
 }
+
+/* swm-auth-ux-20261228: alineación auth medida (ui-ux-pro-max, identidad Mohamed) */
+.card.auth{width:min(100%,440px);margin:0 auto;padding:32px;border-radius:16px}
+.card.auth label{font-size:14px;margin:0 0 8px;color:#0F2744}
+.card.auth input,.card.auth select{width:100%;min-height:52px;margin:0 0 16px;padding:12px 16px;border:1px solid #9FB4C9;border-radius:12px;font-size:16px}
+.card.auth .btn{min-height:52px;border-radius:12px}
+.card.auth :focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.card.auth .links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:640px){.card.auth{padding:24px 20px}}
+html[data-swm-theme="dark"] .card.auth label{color:#fff}
+html[data-swm-theme="dark"] .card.auth input,html[data-swm-theme="dark"] .card.auth select{background:#000;color:#fff;border-color:#4A4A4A}

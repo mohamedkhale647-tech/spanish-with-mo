@@ -406,3 +406,22 @@ pointer-events none, translateY(16px).
     Proveedores Firebase que usa el código: Email/Password + Email link,
     Phone (SMS) y Google; si uno está apagado, Authentication →
     Sign-in method → activarlo (Phone sin tarjeta: si la pide, correo).
+
+39. **Auth UX medida, login + recuperar (Mohamed, 2026-12-28).** Login y
+    `/forgot-password/` son tarjetas independientes centradas, nunca el
+    shell general del sitio: `assets/swm-auth.css`
+    (`swm-auth-ux-20261228`), ui-ux-pro-max (18b) dentro de la identidad
+    blanco/marino `#0F2744`/crema `#FAF8F3`/dorado `#C99A2E`, noche
+    negra real. Medidas obligatorias: escala 8pt (8/16/24/32), tarjeta
+    `min(100%,440px)` radio 16px, padding 32px escritorio y 24/20px
+    móvil, campos y botones 52px, texto 16px/1.5 (sin zoom iOS),
+    etiquetas 14px con 8px al campo, foco visible 3px dorado con
+    offset 2px, enlaces táctiles >=44px, `padding-bottom:96px` para que
+    el botón de noche flotante nunca tape la tarjeta, sin scroll
+    horizontal a 390px (tarjeta 358px con márgenes 16px). Contraste
+    medido: marino/blanco 15.06:1, secundario `#40566E`/blanco 7.57:1,
+    error 6.47:1, noche blanco/negro 21:1 y `#C9D4E2`/`#0D0D0D`
+    12.96:1. Flujo intacto: alumno correo/teléfono sin contraseña,
+    staff correo+contraseña; recuperar = enlace seguro primero y
+    «crear contraseña con Google» plegado en `<details>`. Evidencia:
+    `docs/UX-AUTH-2026-12-28.md`.

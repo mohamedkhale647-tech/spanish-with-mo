@@ -123,7 +123,7 @@ export async function authPage(kind){
  const mail=kind!=="reset"&&kind!=="mfa"?`<label>Correo</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com">`:"";
  const pass=(kind==="reset"||kind==="forgot")?`<label>${kind==="forgot"?"Contraseña nueva (solo si ya entraste con Google con este correo)":"Contraseña nueva"}</label><input id="pass" type="password" autocomplete="${kind==="login"?"current-password":"new-password"}" placeholder="••••••••">`:"";
  const btn={login:"Continuar",register:"Crear cuenta",forgot:"Enviar enlace",reset:"Guardar contraseña",mfa:"Activar verificación"}[kind];
- const standaloneLogin=kind==="login"&&document.getElementById("login-form");
+ const standaloneLogin=!!document.getElementById("login-form")||!!document.getElementById("auth-form");
  if(!standaloneLogin)shell(T[0],T[1],`<section class="card auth">${fields}${mail}${pass}
   <p style="margin-top:20px"><button class="btn navy" id="go">${btn}</button></p>
   ${kind==="register"?`<div class="row"><button class="btn" id="google" type="button">Entrar con Google</button></div>`:""}
@@ -314,8 +314,9 @@ export async function authPage(kind){
   finally{$("go").disabled=false}
  };
  if(standaloneLogin){
-   window.__swmLoginReady=true;
-   document.getElementById("login-form").addEventListener("submit",e=>{e.preventDefault();$("go").click()});
+   window.__swmLoginReady=true;window.__swmAuthReady=true;
+   const f=document.getElementById("login-form")||document.getElementById("auth-form");
+   if(f)f.addEventListener("submit",e=>{e.preventDefault();$("go").click()});
  }
  const googleError=e=>{
    const c=e&&e.code||"";
