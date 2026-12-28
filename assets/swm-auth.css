@@ -81,3 +81,18 @@ html[data-swm-theme="dark"] .caps-hint{color:#E3C565}
 .auth-card .last-account button{width:auto;min-height:44px;padding:8px 12px;border:1px solid #9FB4C9;background:#fff;color:#0F2744;font-size:14px}
 html[data-swm-theme="dark"] .last-account{color:#C9D4E2}
 html[data-swm-theme="dark"] .auth-card .last-account button{background:#0D0D0D;color:#fff;border-color:#4A4A4A}
+
+/* swm-request-access-20261228: referencia Manus — sin acceso, deja tu
+   correo + mensaje opcional y pulsa Request access. Sin crear cuenta.
+   Misma tarjeta 440px, campos 52px, foco dorado, noche negra. */
+.auth-card textarea{display:block;width:100%;min-height:52px;margin:0 0 16px;padding:12px 16px;border:1px solid #9FB4C9;border-radius:12px;font:inherit;background:#fff;color:#243447;resize:vertical}
+.auth-card textarea::placeholder{color:#5B7186}
+.auth-card .opt{font-weight:400;color:#5B7186}
+#reqGo{border:1px solid #C99A2E;background:#fff;color:#0F2744}
+#reqGo:hover{background:#FBF3DC}
+#reqM{min-height:24px;margin:16px 0 0;text-align:center;color:#40566E;overflow-wrap:anywhere}
+#reqM.err{color:#B91C1C}#reqM.ok{color:#177245}
+html[data-swm-theme="dark"] .auth-card textarea{background:#000;color:#fff;border-color:#4A4A4A}
+html[data-swm-theme="dark"] .auth-card textarea::placeholder{color:#A9B8C9}
+html[data-swm-theme="dark"] #reqGo{background:#0D0D0D;color:#E3C565;border-color:#C99A2E}
+html[data-swm-theme="dark"] #reqM{color:#C9D4E2}

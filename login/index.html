@@ -7,10 +7,10 @@
 <meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1.">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-manus-login">
-<script src="/assets/swm-theme.js?v=20261228-manus-login"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-request-access">
+<script src="/assets/swm-theme.js?v=20261228-request-access"></script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-manus-login">
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-request-access">
 </head>
 <body>
 <main class="auth-wrap">
@@ -40,6 +40,16 @@
       <button id="go" type="submit">Continuar</button>
       <p class="msg" id="m" role="status" aria-live="polite"></p>
     </form>
+    <div class="or" aria-hidden="true">¿Aún no tienes acceso?</div>
+    <form id="request-form" novalidate>
+      <label for="reqEmail">Tu correo</label>
+      <input id="reqEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com" required>
+      <label for="reqMsg">Mensaje para Mo <span class="opt">(opcional)</span></label>
+      <textarea id="reqMsg" name="message" rows="3" maxlength="1000" placeholder="Hola Mo, quiero entrar al curso…"></textarea>
+      <input id="reqWeb" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button id="reqGo" type="submit">Request access · Solicitar acceso</button>
+      <p class="msg" id="reqM" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </main>
 <script>
@@ -54,7 +64,41 @@
       msg.className='msg';
     }
   });
-  import('/assets/swm-pages.js?v=20261228-manus-login')
+  var reqForm=document.getElementById('request-form');
+  var reqMsg=document.getElementById('reqM');
+  var reqEmail=document.getElementById('reqEmail');
+  document.getElementById('email').addEventListener('input',function(e){
+    var v=e.target.value.trim();
+    if(v.indexOf('@')>0&&!reqEmail.value)reqEmail.value=v;
+  });
+  reqForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=reqEmail.value.trim();
+    var btn=document.getElementById('reqGo');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      reqMsg.textContent='Escribe un correo válido.';reqMsg.className='msg err';
+      reqEmail.setAttribute('aria-invalid','true');reqEmail.focus();return;
+    }
+    reqEmail.removeAttribute('aria-invalid');
+    btn.disabled=true;reqMsg.textContent='Enviando…';reqMsg.className='msg';
+    fetch('/api/access-request',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({request_access:true,email:email,
+        message:document.getElementById('reqMsg').value.trim(),
+        website:document.getElementById('reqWeb').value})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){
+        if(x.ok&&x.j&&x.j.ok){
+          reqMsg.textContent='✓ '+(x.j.message||'Solicitud recibida. Mo la revisa y te activa el acceso.');
+          reqMsg.className='msg ok';reqForm.reset();
+        }else{
+          reqMsg.textContent=(x.j&&x.j.error)||'No se pudo enviar. Inténtalo otra vez.';
+          reqMsg.className='msg err';
+        }
+      })
+      .catch(function(){reqMsg.textContent='No hay conexión. Revisa tu internet y prueba otra vez.';reqMsg.className='msg err'})
+      .finally(function(){btn.disabled=false});
+  });
+  import('/assets/swm-pages.js?v=20261228-request-access')
     .then(function(mod){return mod.authPage('login')})
     .catch(function(){
       msg.textContent='No hay conexión. Revisa tu internet y recarga.';

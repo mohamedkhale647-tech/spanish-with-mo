@@ -546,3 +546,19 @@ pointer-events none, translateY(16px).
     `#FAF8F3`/dorado `#C99A2E`. Caché `v=20261228-manus-login`,
     capa `swm-auth-manus-20261228` en `assets/swm-auth.css`.
     Evidencia: `docs/UX-LOGIN-MANUS-2026-12-28.md`.
+
+47. **Request access como Manus (Mohamed, 2026-12-28).** Quien no
+    tiene acceso no crea cuenta: en `/login/`, bajo el login, deja
+    su correo + mensaje opcional y pulsa «Request access ·
+    Solicitar acceso». `POST /api/access-request` con
+    `request_access:true` guarda `students` pending en D1
+    (`access_message`, `request_source='request-access'`,
+    `requested_at`; columnas solas, sin SQL manual) y avisa a
+    Mohamed en `notifications` (campana/avisos del panel) con el
+    mensaje; en `app/alumnos` → Solicitudes la tarjeta muestra el
+    mensaje y Mohamed aprueba eligiendo nivel y grupo. Si el correo
+    ya existe nunca se reactiva solo ni se duplica: pending actualiza
+    mensaje y reavisa; activo/suspendido, respuesta genérica. Honeypot
+    anti-spam, éxito solo con respuesta real del servidor (regla 40),
+    caché `v=20261228-request-access`, capa
+    `swm-request-access-20261228` en `assets/swm-auth.css`.

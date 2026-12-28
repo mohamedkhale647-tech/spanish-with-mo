@@ -191,7 +191,7 @@ async function ensureReservaSchema(env) {
   for (const col of ["phone TEXT", "age INTEGER", "program TEXT",
     "spanish_level TEXT", "assessment_level TEXT", "assessment_score INTEGER",
     "assessment_total INTEGER", "assessment_detail TEXT",
-    "request_source TEXT", "requested_at TEXT"]) {
+    "request_source TEXT", "requested_at TEXT", "access_message TEXT"]) {
     try { await env.DB.prepare("ALTER TABLE students ADD COLUMN " + col).run(); }
     catch (e) { if (!/duplicate column/i.test(String(e && e.message || e))) ok = false; }
   }
@@ -1538,15 +1538,22 @@ async function api(request, env, url) {
     // Solicitud de acceso del alumno: nombre, correo, teléfono, nivel.
     // Se guarda en D1 con estado pending; Mohamed aprueba desde el panel.
     const b = await request.json().catch(() => ({}));
-    const full_name = String(b.full_name || b.name || "").trim().slice(0, 120);
+    if (b.website) return json({ ok: true, status: "pending",
+      message: "Solicitud recibida. Mo la revisa y te activa el acceso." });
     const email = normEmail(String(b.email || "").trim().slice(0, 160));
+    // Request access (referencia Manus): solo correo + mensaje opcional,
+    // sin crear cuenta. El flujo completo (nombre/teléfono/nivel) sigue igual.
+    const simple = b.request_access === true || (!b.full_name && !b.name && !b.phone && !b.telefono);
+    const message = String(b.message || b.mensaje || "").trim().slice(0, 1000);
+    const full_name = String(b.full_name || b.name || "").trim().slice(0, 120) ||
+      (simple ? email.split("@")[0].slice(0, 120) : "");
     const phone = String(b.phone || b.telefono || "").replace(/[^0-9+]/g, "").slice(0, 20);
     const level = normLevel(b.level || "B1.1").slice(0, 10);
     const LEVELS = ["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
-    if (!full_name) return json({ ok: false, error: "Falta tu nombre" }, 400);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      return json({ ok: false, error: "Correo no válido" }, 400);
-    if (phone.replace(/\D/g, "").length < 8)
+      return json({ ok: false, error: "Escribe un correo válido" }, 400);
+    if (!full_name) return json({ ok: false, error: "Falta tu nombre" }, 400);
+    if (!simple && phone.replace(/\D/g, "").length < 8)
       return json({ ok: false, error: "Teléfono no válido (mínimo 8 números)" }, 400);
     if (!LEVELS.includes(level))
       return json({ ok: false, error: "Nivel no válido (A1.1–B2.3)" }, 400);
@@ -1554,20 +1561,39 @@ async function api(request, env, url) {
     const cols = await env.DB.prepare("PRAGMA table_info(students)").all();
     const hasPhone = (cols.results || []).some((c) => c.name === "phone");
     const prev = await studentByEmail(env, email);
-    if (prev)
+    if (prev) {
+      // Ya existe: nunca se reactiva solo ni se crea otra cuenta. Si sigue
+      // pending se guarda su mensaje nuevo y Mo recibe el aviso otra vez.
+      if (String(prev.status || "") === "pending") {
+        try { await env.DB.prepare(
+          "UPDATE students SET access_message=?, request_source='request-access', " +
+          "requested_at=CURRENT_TIMESTAMP WHERE id=?").bind(message || null, prev.id).run(); }
+        catch (e) { /* columna nueva: el aviso lleva el mensaje igual */ }
+        await notifyTeacher(env, "solicitud", "Solicitud de acceso (otra vez)",
+          email + (message ? " — «" + message + "»" : ""), prev.id);
+      }
       return json({ ok: true, status: "pending",
-        message: "Solicitud recibida. Mo revisa tu acceso y te activa el grupo." });
-    const ins = hasPhone
-      ? await env.DB.prepare(
-        "INSERT INTO students(full_name,email,phone,level,status) VALUES(?,?,?,?,'pending')")
-        .bind(full_name, email, phone, level).run()
-      : await env.DB.prepare(
-        "INSERT INTO students(full_name,email,level,status) VALUES(?,?,?,'pending')")
-        .bind(full_name, email, level).run();
+        message: "Solicitud recibida. Mo la revisa y te activa el acceso." });
+    }
+    let ins;
+    try {
+      ins = await env.DB.prepare(
+        "INSERT INTO students(full_name,email,phone,level,status,access_message," +
+        "request_source,requested_at) VALUES(?,?,?,?, 'pending',?,'request-access',CURRENT_TIMESTAMP)")
+        .bind(full_name, email, phone || null, level, message || null).run();
+    } catch (e) {
+      ins = hasPhone
+        ? await env.DB.prepare(
+          "INSERT INTO students(full_name,email,phone,level,status) VALUES(?,?,?,?,'pending')")
+          .bind(full_name, email, phone, level).run()
+        : await env.DB.prepare(
+          "INSERT INTO students(full_name,email,level,status) VALUES(?,?,?,'pending')")
+          .bind(full_name, email, level).run();
+    }
     await notifyTeacher(env, "solicitud", "Nueva solicitud de acceso",
-      full_name + " · " + level, ins.meta.last_row_id);
+      email + (message ? " — «" + message + "»" : " · " + level), ins.meta.last_row_id);
     return json({ ok: true, status: "pending", phone_saved: hasPhone,
-      message: "Solicitud guardada. Mo revisa tu acceso y te activa el grupo." }, 201);
+      message: "Solicitud recibida. Mo la revisa y te activa el acceso." }, 201);
   }
 
   if (url.pathname === "/api/reserva" && request.method === "POST") {
@@ -3429,7 +3455,7 @@ async function api(request, env, url) {
       }
       const stuCols = (await env.DB.prepare("PRAGMA table_info(students)").all()).results.map(c=>c.name);
       const extraCols = ["phone","age","program","spanish_level","assessment_level",
-        "assessment_score","assessment_total","assessment_detail","request_source","requested_at",
+        "assessment_score","assessment_total","assessment_detail","request_source","requested_at","access_message",
         "suggested_level","payment_total","payment_currency","payment_plan",
         "payment_first_status","payment_second_status","payment_notes"]
         .filter(c=>stuCols.includes(c)).map(c=>",s."+c).join("");

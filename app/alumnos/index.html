@@ -236,7 +236,7 @@ function mergeStudents(d1List,fbList){
    groupId:s.group_id,status:s.status||"pending",phone:s.phone||prev.phone||"",d1_id:s.id,fuente:"D1",
    age:s.age,program:s.program,spanish_level:s.spanish_level,assessment_level:s.assessment_level,
    assessment_score:s.assessment_score,assessment_total:s.assessment_total,
-   assessment_detail:s.assessment_detail,request_source:s.request_source,requested_at:s.requested_at,
+   assessment_detail:s.assessment_detail,request_source:s.request_source,requested_at:s.requested_at,access_message:s.access_message,
    suggested_level:s.suggested_level,payment_total:s.payment_total,payment_currency:s.payment_currency,
    payment_plan:s.payment_plan,payment_first_status:s.payment_first_status,
    payment_second_status:s.payment_second_status})});
@@ -296,6 +296,7 @@ function viewSolicitudes(){
    <div class="stu-h"><div class="ava">${esc(String(s.name).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase())}</div>
    <div><b>${esc(s.name)}</b><div class="em">${esc(s.email)}${s.phone?" · WhatsApp "+esc(s.phone):""}</div></div>
    <span class="badge">pidió ${esc(s.level||"—")}</span></div>
+   ${s.access_message?`<div class="em" style="border-inline-start:3px solid #C99A2E;padding-inline-start:8px;margin:8px 0">«${esc(s.access_message)}»</div>`:""}
    <div class="em">${s.age?esc(s.age)+" años · ":""}${s.program?"Programa: "+esc(s.program)+" · ":""}${s.spanish_level?"Español: "+esc(s.spanish_level)+" · ":""}${s.assessment_level?"Evaluación rápida: <b>"+esc(s.assessment_level)+"</b> ("+esc(s.assessment_score)+"/"+esc(s.assessment_total)+")":"Sin evaluación rápida"}${s.suggested_level?" · <b>Nivel sugerido: "+esc(s.suggested_level)+"</b>":""}</div>
    <div class="row"><label>Nivel<select class="pendLevel">${LEVELS.map(l=>`<option ${l===(s.suggested_level||s.level)?"selected":""}>${l}</option>`).join("")}</select></label>
    <label>Grupo<select class="pendGrp"><option value="">Elige grupo…</option>${groups.map(g=>{const auto=groupForLevel(s.suggested_level||s.level);return `<option value="${g.id}" ${auto&&String(auto.id)===String(g.id)?"selected":""}>${esc(g.name)} · ${esc(g.level)}</option>`}).join("")}</select></label></div>
