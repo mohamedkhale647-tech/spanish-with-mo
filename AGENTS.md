@@ -486,3 +486,21 @@ pointer-events none, translateY(16px).
     `inputmode` (email/tel/numeric), `autocapitalize="none"`,
     `autocorrect="off"`, `spellcheck="false"` y `enterkeyhint`.
     Caché auth `v=20261228-copiar-pegar`.
+
+44. **Ojo de contraseña y auth estándar (Mohamed, 2026-12-28).** Todo
+    campo de contraseña (login staff, reset, crear con Google en el
+    shell) lleva ojo mostrar/ocultar como los sitios reales: botón
+    `type="button"` 44×44px dentro del campo de 52px, SVG ojo/ojo
+    tachado (nunca emoji), `aria-pressed`, `aria-label`/`title`
+    «Mostrar/Ocultar contraseña», foco vuelve al campo conservando el
+    cursor, texto con `padding-inline-end:56px` para no quedar bajo el
+    ojo, aviso «Bloq Mayús está activado» y caché
+    `v=20261228-ojo` (`swm-auth-ojo-20261228` en `swm-auth.css` y
+    `swm-pages.css`, binder `bindPassToggles` en `swm-pages.js` antes
+    de Firebase para que funcione aunque la red falle). Patrón auth
+    completo: `label for=` siempre, `autocomplete`
+    username/email/tel/one-time-code/current-password/new-password,
+    pegar/seleccionar siempre (regla 43), error con `aria-invalid` +
+    foco al campo + mensaje `aria-live`, un CTA principal, Google
+    secundario, sin «Crear cuenta» para el alumno (regla 40) y
+    `/forgot-password/` solo correo (sin campo de contraseña, sin ojo).

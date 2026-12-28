@@ -55,3 +55,16 @@ html[data-swm-theme="dark"] .card.auth input,html[data-swm-theme="dark"] .card.a
 
 /* swm-auth-copiar-pegar-20261228 */
 .card.auth input,.card.auth textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;pointer-events:auto;touch-action:auto}
+
+/* swm-auth-ojo-20261228: ojo mostrar/ocultar contraseña, patrón estándar.
+   Botón 44x44 dentro del campo (52px), texto con padding-inline-end 56px
+   para que nunca quede bajo el ojo; foco visible 3px dorado. */
+.pass-wrap{position:relative;margin:0 0 16px}
+.pass-wrap input{margin:0;padding-inline-end:56px}
+.auth-card .pass-toggle,.card.auth .pass-toggle{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#40566E;cursor:pointer}
+.auth-card .pass-toggle:hover,.card.auth .pass-toggle:hover{background:#EEF3F8;color:#0F2744}
+.auth-card .pass-toggle:active,.card.auth .pass-toggle:active{transform:translateY(-50%)}
+.caps-hint{margin:-8px 0 16px;color:#8A6A1F;font-size:14px;font-weight:700}
+html[data-swm-theme="dark"] .pass-toggle{color:#C9D4E2}
+html[data-swm-theme="dark"] .pass-toggle:hover{background:#1A1A1A;color:#fff}
+html[data-swm-theme="dark"] .caps-hint{color:#E3C565}

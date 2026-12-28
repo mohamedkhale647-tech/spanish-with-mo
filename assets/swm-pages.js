@@ -36,7 +36,27 @@ function sessionCard(s){return `<section class="card">${lockTag}<div class="num"
 // abriendo; la protección total exige servir el contenido tras verificación.
 async function estadoAcceso(){
  try{
-  let auth,db,A,fs;
+  // Ojo mostrar/ocultar contraseña (patrón estándar): botón type=button,
+ // aria-pressed + aria-label, SVG ojo/ojo tachado, foco vuelve al campo
+ // sin perder la posición del cursor; aviso de Bloq Mayús.
+ const bindPassToggles=()=>{document.querySelectorAll("[data-pass-toggle]").forEach(btn=>{
+   if(btn.dataset.bound)return;btn.dataset.bound="1";
+   const input=document.getElementById(btn.dataset.passToggle);if(!input)return;
+   const eyeOpen=btn.innerHTML;
+   const eyeOff='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>';
+   btn.addEventListener("click",()=>{const show=input.type==="password";
+     const pos=input.selectionStart;input.type=show?"text":"password";
+     btn.setAttribute("aria-pressed",String(show));
+     btn.setAttribute("aria-label",show?"Ocultar contraseña":"Mostrar contraseña");
+     btn.title=show?"Ocultar contraseña":"Mostrar contraseña";
+     btn.innerHTML=show?eyeOff:eyeOpen;
+     input.focus();try{if(pos!=null)input.setSelectionRange(pos,pos)}catch(e){}});
+   const hint=document.getElementById("capsHint");
+   if(hint)["keydown","keyup"].forEach(ev=>input.addEventListener(ev,e=>{
+     if(e.getModifierState)hint.hidden=!e.getModifierState("CapsLock")}));
+ })};
+ bindPassToggles();
+ let auth,db,A,fs;
  try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
   const u=await new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();r(x)});setTimeout(()=>r(auth.currentUser),4000)});
   if(!u)return"visitante";
@@ -119,9 +139,10 @@ export async function authPage(kind){
   forgot:["Crear / recuperar contraseña","Solo profesor: escribe tu correo de profesor y te enviamos un enlace seguro para crear tu contraseña. El alumno no usa contraseña."],
   reset:["Contraseña nueva","Escribe tu contraseña nueva."],
   mfa:["Verificación en dos pasos","Protege tu cuenta con un segundo paso al entrar."]}[kind];
- const fields=kind==="register"?`<label>Nombre</label><input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Tu nombre"><label>Teléfono / WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="+20 1xx xxx xxxx"><label>Nivel</label><select id="level">${["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"].map(l=>`<option ${l==="B1.1"?"selected":""}>${l}</option>`).join("")}</select>`:"";
- const mail=kind!=="reset"&&kind!=="mfa"?`<label>Correo</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com">`:"";
- const pass=(kind==="reset"||kind==="forgot")?`<label>${kind==="forgot"?"Contraseña nueva (solo si ya entraste con Google con este correo)":"Contraseña nueva"}</label><input id="pass" name="password" type="password" autocomplete="${kind==="login"?"current-password":"new-password"}" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="••••••••">`:"";
+ const fields=kind==="register"?`<label for="name">Nombre</label><input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Tu nombre"><label for="phone">Teléfono / WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="+20 1xx xxx xxxx"><label for="level">Nivel</label><select id="level" name="level">${["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"].map(l=>`<option ${l==="B1.1"?"selected":""}>${l}</option>`).join("")}</select>`:"";
+ const mail=kind!=="reset"&&kind!=="mfa"?`<label for="email">Correo</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com">`:"";
+ const eyeBtn=`<button type="button" class="pass-toggle" data-pass-toggle="pass" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>`;
+ const pass=(kind==="reset"||kind==="forgot")?`<label for="pass">${kind==="forgot"?"Contraseña nueva (solo si ya entraste con Google con este correo)":"Contraseña nueva"}</label><div class="pass-wrap"><input id="pass" name="password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="••••••••" aria-describedby="capsHint">${eyeBtn}</div><p class="caps-hint" id="capsHint" hidden>Bloq Mayús está activado.</p>`:"";
  const btn={login:"Continuar",register:"Crear cuenta",forgot:"Enviar enlace",reset:"Guardar contraseña",mfa:"Activar verificación"}[kind];
  const standaloneLogin=!!document.getElementById("login-form")||!!document.getElementById("auth-form");
  if(!standaloneLogin)shell(T[0],T[1],`<section class="card auth">${fields}${mail}${pass}
