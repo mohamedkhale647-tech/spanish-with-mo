@@ -122,6 +122,22 @@ html[data-swm-theme="dark"] .search{background:#111;border-color:#2b2b2b}
  .toast{bottom:calc(16px + env(safe-area-inset-bottom));inset-inline:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* swm-panel-limpio-20261228: cabecera única, sin duplicados */
+.swm-theme-float,.swm-skip{display:none!important}
+.top{gap:12px}
+.search input::-webkit-search-cancel-button{display:none}
+#clearSearch{visibility:hidden}
+#clearSearch.on{visibility:visible}
+.actions{position:relative}
+.actions-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(15,39,68,.18);padding:8px;z-index:60;display:none}
+.actions-menu.open{display:block}
+.actions-menu button{display:flex;width:100%;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border:0;background:none;border-radius:8px;font-weight:700;color:var(--navy);text-align:start}
+.actions-menu button:hover{background:var(--cream)}
+.icon-btn{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font-size:17px}
+html[data-swm-theme="dark"] .actions-menu,html[data-swm-theme="dark"] .icon-btn{background:#111;color:#fff}
+html[data-swm-theme="dark"] .actions-menu button{color:#fff}
+@media(max-width:760px){.user div:last-child{display:none}.top{flex-wrap:nowrap}.search{min-width:0}}
 </style></head><body>
 <div class="shell" id="shell">
 <aside class="side" aria-label="Menú del profesor">
@@ -130,17 +146,23 @@ html[data-swm-theme="dark"] .search{background:#111;border-color:#2b2b2b}
   <nav class="nav" id="sideNav" aria-label="Secciones"></nav>
  </div>
  <div class="side-foot">
-  <button class="logout-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Salir · Cerrar sesión</button>
   <span class="foot-t">Spanish with Mo</span>
  </div>
 </aside>
 <div class="main">
 <header class="top">
  <button class="btn sm" id="burger" type="button" aria-label="Abrir menú">☰</button>
- <div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar alumno, grupo, nivel…" aria-label="Buscar alumno"><button id="clearSearch" type="button" aria-label="Limpiar búsqueda">×</button></div>
- <button class="btn gold" id="manualStudentTop" type="button">+ Registrar alumno</button>
- <a class="btn" href="/app/calendario/">Sesión de hoy</a>
- <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1 · En línea</small></div></div>
+ <div class="search"><span aria-hidden="true">⌕</span><input id="q" type="text" inputmode="search" autocomplete="off" placeholder="Buscar alumno, grupo, nivel…" aria-label="Buscar alumno"><button id="clearSearch" type="button" aria-label="Limpiar búsqueda">×</button></div>
+ <div class="actions"><button class="btn gold" id="actionsBtn" type="button" aria-haspopup="menu" aria-expanded="false">Acciones ▾</button>
+  <div class="actions-menu" id="actionsMenu" role="menu">
+   <button type="button" role="menuitem" id="manualStudentTop">+ Registrar alumno</button>
+   <button type="button" role="menuitem" id="newGroupTop">+ Crear grupo</button>
+   <button type="button" role="menuitem" id="goSolicitudes">Solicitudes</button>
+   <button type="button" role="menuitem" id="goSesionHoy">Sesión de hoy</button>
+  </div></div>
+ <button class="icon-btn" id="nightBtn" type="button" aria-label="Modo noche" aria-pressed="false">☾</button>
+ <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1</small></div></div>
+ <button class="icon-btn" id="logoutBtn" type="button" aria-label="Salir · Cerrar sesión" title="Salir">⎋</button>
 </header>
 <div class="statusbar" id="panelStatus" role="status"><span class="dot" aria-hidden="true"></span><span id="panelStatusText">Comprobando conexión con D1…</span><button id="reconnectBtn" type="button">Reconectar / Verificar sesión</button></div>
 <main class="content">
@@ -716,6 +738,18 @@ $("q").addEventListener("input",()=>{
   const r=await apiD1("GET","/api/students?q="+encodeURIComponent(q));
   status(r.ok?("D1: "+r.items.length+" resultado(s) para «"+q+"»."):("No se pudo buscar en D1: "+r.error))},500)});
 $("clearSearch").onclick=()=>{$("q").value="";PanelState.query="";render();status("Búsqueda limpia.");$("q").focus()};
+$("q").addEventListener("input",e=>$("clearSearch").classList.toggle("on",!!e.target.value));
+const aMenu=$("actionsMenu"),aBtn=$("actionsBtn");
+aBtn.onclick=()=>{const o=aMenu.classList.toggle("open");aBtn.setAttribute("aria-expanded",String(o))};
+document.addEventListener("click",e=>{if(!e.target.closest(".actions")){aMenu.classList.remove("open");aBtn.setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){aMenu.classList.remove("open");aBtn.setAttribute("aria-expanded","false")}});
+aMenu.addEventListener("click",()=>aMenu.classList.remove("open"));
+$("newGroupTop").onclick=()=>actions.newGroup();
+$("goSolicitudes").onclick=()=>{PanelState.tab="solicitudes";render()};
+$("goSesionHoy").onclick=()=>location.href="/app/calendario/";
+$("nightBtn").onclick=()=>{const h=document.documentElement,d=h.getAttribute("data-swm-theme")==="dark";h.setAttribute("data-swm-theme",d?"light":"dark");try{localStorage.setItem("swm-theme",d?"light":"dark")}catch(e){}$("nightBtn").textContent=d?"☾":"☀";$("nightBtn").setAttribute("aria-pressed",String(!d))};
+if(document.documentElement.getAttribute("data-swm-theme")==="dark"){$("nightBtn").textContent="☀";$("nightBtn").setAttribute("aria-pressed","true")}
+$("logoutBtn").onclick=async()=>{try{await auth.signOut()}catch(e){}location.href="/"};
 $("burger").onclick=()=>$("shell").classList.toggle("open");
 $("manualStudentTop").onclick=()=>actions.manual();
 $("reconnectBtn").onclick=()=>{

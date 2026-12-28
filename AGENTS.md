@@ -562,3 +562,16 @@ pointer-events none, translateY(16px).
     anti-spam, éxito solo con respuesta real del servidor (regla 40),
     caché `v=20261228-request-access`, capa
     `swm-request-access-20261228` en `assets/swm-auth.css`.
+
+48. Panel del profesor limpio (2026-12-28): cabecera única con
+    buscador (una sola X funcional, visible solo con texto),
+    menú Acciones (Registrar alumno, Crear grupo, Solicitudes,
+    Sesión de hoy), modo noche/día, perfil (nombre · nivel) y
+    Salir; sin duplicados (nada de Registrar alumno repetido en
+    cabecera, Salir duplicado en sidebar, botón flotante de tema
+    ni "Saltar al contenido" visible en el panel), alumnos en
+    tarjetas compactas con avatar de iniciales, capa
+    `swm-panel-limpio-20261228`. Roles se gestionan en el panel
+    (teacher/assistant + grupos; assistant bloqueado en pagos y
+    datos sensibles) y `firestore.rules` del repo es el bloque
+    final para publicar en Firebase Console.
