@@ -1,21 +1,50 @@
 # Rules database y roles — Spanish with Mo
 
-## Roles fijos (orden de Mohamed, 2026-12-27)
-- **OWNER:** Spanish with Mo + cuenta 93. Abre y administra todo: alumnos,
-  grupos, niveles, sesiones, tareas, notas, pagos, Zoom, avisos y ajustes.
-- **STUDENT:** cuenta 647 y cada alumno asignado. Solo sus datos, su perfil,
-  sesiones/tareas/comunidad de su grupo activo; nunca panel owner ni datos
-  de otros. La cuenta 647 no puede volverse owner ni por variable de entorno.
+## Roles fijos (orden de Mohamed, 2026-12-27/28)
+- **OWNER:** Spanish with Mo + cuenta 93, solo con correo y contraseña.
+  Abre y administra todo: alumnos, grupos, niveles, sesiones, tareas,
+  notas, pagos, Zoom, avisos y ajustes. Si alguien escribe el correo del
+  profesor en Entrar, aparece la contraseña: sin ella no entra como profesor.
+- **STUDENT:** cuenta 647 y cada alumno asignado. Entra sin contraseña con
+  su correo (enlace seguro) o su teléfono (código SMS de Firebase); el
+  enlace/código prueba que es suyo, nadie entra escribiendo datos de otro.
+  Solo sus datos, su perfil, sesiones/tareas/comunidad de su grupo activo;
+  nunca panel owner ni datos de otros. La cuenta 647 no puede volverse
+  owner ni por variable de entorno, y un teléfono nunca da owner.
 - **VISITOR:** solo páginas públicas; sin datos personales ni contenido privado.
-- Firebase identifica (Google o correo verificado). D1 `spanish-dp` decide
-  estado, grupo y nivel; el Worker aplica la puerta antes de servir privado.
-- Datos mal escritos: la interfaz valida correo, contraseña, nombre y
-  teléfono, marca el campo, lo enfoca y explica el error en lenguaje claro.
+- Firebase identifica (correo verificado, Google o teléfono con SMS).
+  D1 `spanish-dp` decide estado, grupo y nivel (busca al alumno por correo
+  o por teléfono verificado); el Worker aplica la puerta antes de servir
+  privado.
+- Datos mal escritos: la interfaz valida correo/teléfono, contraseña,
+  nombre y código SMS, marca el campo, lo enfoca y explica el error claro.
 
-## Publicar en Firebase
-1. Firebase → Firestore Database → Rules: pega `firestore.rules` → Publish.
-2. Firebase → Storage → Rules (si existe): pega `storage.rules` → Publish.
-3. Prueba owner 93/Spanish with Mo → panel profesor; 647 → panel alumno.
+## Activar en Firebase (una vez, Mohamed)
+1. Firebase Console → proyecto **spanish-with-mo** → **Build** →
+   **Authentication** → **Sign-in method**.
+2. **Email/Password**: activa también **Email link (passwordless)** → Save.
+   (Sin esto, el enlace del alumno da error.)
+3. **Phone**: Enable → Save. (Sin esto, el código SMS no se envía.
+   Firebase puede pedir plan de pago para SMS según uso; si pide tarjeta,
+   no la pongas y avisa: el alumno entra mientras tanto con su correo.)
+4. **Google**: Enable. Si sale `redirect_uri_mismatch`, añade en Google
+   Cloud → APIs & Services → Credentials → OAuth client de Firebase →
+   Authorized redirect URIs:
+   `https://spanish-with-mo-site.mohamedkhale647.workers.dev/__/auth/handler`
+5. Authentication → Settings → Authorized domains: debe estar
+   `spanish-with-mo-site.mohamedkhale647.workers.dev`.
+
+## Publicar rules en Firebase
+1. Firebase → **Build** → **Firestore Database** → pestaña **Rules**:
+   borra todo el texto viejo, pega las Firestore rules completas de abajo
+   y pulsa **Publish**.
+2. Firebase → **Build** → **Storage** → **Rules** (solo si existe; si pide
+   subir de plan/tarjeta, sáltalo: el sitio no lo necesita): borra lo
+   viejo, pega las Storage rules completas y pulsa **Publish**.
+3. Si sale error rojo, no publiques: manda foto del error y la línea,
+   nunca una contraseña.
+4. Prueba: owner 93/Spanish with Mo con contraseña → panel profesor;
+   647 y un alumno con correo/teléfono sin contraseña → panel alumno.
 
 ## Firestore rules completas
 ```javascript
@@ -29,7 +58,25 @@ service cloud.firestore {
         (request.auth.token.email_verified == true ||
          request.auth.token.firebase.sign_in_provider == 'google.com');
     }
-    function email() { return request.auth.token.email.lower(); }
+    // Alumno por teléfono: Firebase ya probó el número con el código SMS.
+    // El teléfono nunca da owner: isOwner() exige el correo de Mohamed.
+    function hasVerifiedPhone() {
+      return signedIn() && 'phone_number' in request.auth.token &&
+        request.auth.token.firebase.sign_in_provider == 'phone';
+    }
+    function verified() { return hasVerifiedEmail() || hasVerifiedPhone(); }
+    function email() {
+      return 'email' in request.auth.token ? request.auth.token.email.lower() : '';
+    }
+    function phone() {
+      return 'phone_number' in request.auth.token ? request.auth.token.phone_number : '';
+    }
+    function ownPhone(data) {
+      return hasVerifiedPhone() && phone() != '' && (
+        data.get('phone', '') == phone() ||
+        data.get('telefono', '') == phone() ||
+        data.get('whatsapp', '') == phone());
+    }
     function isOwner() {
       return hasVerifiedEmail() && email() in [
         'mohammed.kh01093@gmail.com',
@@ -37,9 +84,9 @@ service cloud.firestore {
       ];
     }
     function ownDoc(data) {
-      return hasVerifiedEmail() && (
-        data.get('student_email', '').lower() == email() ||
-        data.get('email', '').lower() == email() ||
+      return verified() && (ownPhone(data) ||
+        (email() != '' && data.get('student_email', '').lower() == email()) ||
+        (email() != '' && data.get('email', '').lower() == email()) ||
         data.get('student_id', '') == request.auth.uid ||
         data.get('created_by_id', '') == request.auth.uid ||
         data.get('uid', '') == request.auth.uid);
@@ -54,8 +101,8 @@ service cloud.firestore {
       return myStudentExists() ? myStudent().get('group', myStudent().get('grupo', '')) : '';
     }
     function isActiveStudent() {
-      return hasVerifiedEmail() && myStudentExists() &&
-        myStudent().get('email', '').lower() == email() &&
+      return verified() && myStudentExists() &&
+        ((email() != '' && myStudent().get('email', '').lower() == email()) || ownPhone(myStudent())) &&
         myStudent().get('status', myStudent().get('estado', '')) in ['active', 'activo'] &&
         myGroup() != '';
     }
@@ -68,16 +115,19 @@ service cloud.firestore {
     }
 
     match /students/{uid} {
-      allow get: if isOwner() || (hasVerifiedEmail() &&
-        (request.auth.uid == uid || resource.data.get('email', '').lower() == email()));
-      allow list: if isOwner() || (hasVerifiedEmail() &&
-        resource.data.get('email', '').lower() == email());
-      allow create: if isOwner() || (hasVerifiedEmail() && request.auth.uid == uid &&
-        request.resource.data.get('email', '').lower() == email() &&
+      allow get: if isOwner() || (verified() &&
+        (request.auth.uid == uid || (email() != '' && resource.data.get('email', '').lower() == email()) ||
+         ownPhone(resource.data)));
+      allow list: if isOwner() || (verified() &&
+        ((email() != '' && resource.data.get('email', '').lower() == email()) || ownPhone(resource.data)));
+      allow create: if isOwner() || (verified() && request.auth.uid == uid &&
+        ((email() != '' && request.resource.data.get('email', '').lower() == email()) ||
+         ownPhone(request.resource.data)) &&
         request.resource.data.get('uid', '') == request.auth.uid &&
         request.resource.data.get('status', 'pending') in ['pending', 'pendiente']);
-      allow update: if isOwner() || (hasVerifiedEmail() &&
-        (request.auth.uid == uid || resource.data.get('email', '').lower() == email()) &&
+      allow update: if isOwner() || (verified() &&
+        (request.auth.uid == uid || (email() != '' && resource.data.get('email', '').lower() == email()) ||
+         ownPhone(resource.data)) &&
         changedOnly(['name','nombre','phone','telefono','whatsapp','prefs','updated_at']));
       allow delete: if isOwner();
     }
@@ -165,6 +215,11 @@ service firebase.storage {
         (request.auth.token.email_verified == true ||
          request.auth.token.firebase.sign_in_provider == 'google.com');
     }
+    function verified() {
+      return hasVerifiedEmail() || (request.auth != null &&
+        'phone_number' in request.auth.token &&
+        request.auth.token.firebase.sign_in_provider == 'phone');
+    }
     function isOwner() {
       return hasVerifiedEmail() &&
         request.auth.token.email.lower() in [
@@ -174,14 +229,14 @@ service firebase.storage {
     }
     match /students/{uid}/{allPaths=**} {
       allow read: if isOwner() ||
-        (hasVerifiedEmail() && request.auth.uid == uid);
+        (verified() && request.auth.uid == uid);
       allow create, update: if isOwner() || (
         hasVerifiedEmail() && request.auth.uid == uid &&
         request.resource.size < 5 * 1024 * 1024 &&
         (request.resource.contentType.matches('audio/.*') ||
          request.resource.contentType.matches('image/.*')));
       allow delete: if isOwner() ||
-        (hasVerifiedEmail() && request.auth.uid == uid);
+        (verified() && request.auth.uid == uid);
     }
     match /{allPaths=**} { allow read, write: if isOwner(); }
   }

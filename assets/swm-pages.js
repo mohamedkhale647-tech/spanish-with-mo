@@ -40,7 +40,7 @@ async function estadoAcceso(){
  try{({auth,db,A,fs}=await fb())}catch(e){msg("No se pudo conectar con el servicio de acceso. Revisa tu internet y recarga la página.");return}
   const u=await new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();r(x)});setTimeout(()=>r(auth.currentUser),4000)});
   if(!u)return"visitante";
-  if((u.emailVerified||(u.providerData||[]).some(x=>x.providerId==="google.com"))&&
+  if((u.emailVerified||(u.providerData||[]).some(x=>x.providerId==="google.com"||x.providerId==="phone"))&&
    TEACHER_EMAILS.includes((u.email||"").toLowerCase()))return"activo";
   try{const t=await u.getIdToken();const j=await(await fetch("/api/me",{headers:{Authorization:"Bearer "+t}})).json();
    if(j.teacher||(j.access&&j.access.sessions==="b1-1"))return"activo";
@@ -140,6 +140,15 @@ export async function authPage(kind){
  let teacherMode=false;
  const normMail=v=>String(v||"").trim().toLowerCase().replace(/@googlemail\.com$/,"@gmail.com");
  const isOwnerMail=v=>OWNER_EMAILS.includes(normMail(v));
+ // Alumno sin contraseña: correo (enlace) o teléfono (código SMS de
+ // Firebase). El código prueba que el teléfono es suyo: nadie entra
+ // escribiendo el número de otro. Profesor solo con correo+contraseña.
+ const normPhone=v=>{let x=String(v||"").replace(/[\s\-()]/g,"");
+   if(x.startsWith("00"))x="+"+x.slice(2);
+   if(/^01[0125]\d{8}$/.test(x))x="+20"+x.slice(1);
+   return /^\+[1-9]\d{7,14}$/.test(x)?x:""};
+ const isPhoneId=v=>!String(v||"").includes("@")&&!!normPhone(v);
+ let phoneConfirm=null,phoneFor="",recaptcha=null;
  const setTeacherMode=on=>{
    teacherMode=!!on;
    const box=$("teacherPass");if(box)box.hidden=!teacherMode;
@@ -188,7 +197,11 @@ export async function authPage(kind){
  const fieldError=(id,text)=>{const el=$(id);if(el){el.setAttribute("aria-invalid","true");el.focus();el.addEventListener("input",()=>el.removeAttribute("aria-invalid"),{once:true})}msg(text);return false};
  const validate=()=>{
   const email=$("email")?$("email").value.trim():"";
-  if(kind!=="reset"&&kind!=="mfa"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  if(kind==="login"&&phoneConfirm&&!/^\d{6}$/.test(($("smsCode")?$("smsCode").value:"").trim()))
+    return fieldError("smsCode","Escribe el código de 6 números que te llegó por SMS.");
+  if(kind==="login"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&!isPhoneId(email))
+    return fieldError("email","Escribe tu correo o tu teléfono con código de país, por ejemplo +20 1xx xxx xxxx.");
+  if(kind!=="login"&&kind!=="reset"&&kind!=="mfa"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     return fieldError("email","Escribe un correo válido, por ejemplo tu@correo.com.");
   if(kind==="login"&&teacherMode&&$("pass").value.length<6)
     return fieldError("pass","Escribe tu contraseña.");
@@ -206,8 +219,14 @@ export async function authPage(kind){
   if(c.includes("weak-password"))return "La contraseña es demasiado corta: usa al menos 6 caracteres.";
   if(c.includes("invalid-email"))return "El correo no es válido. Escríbelo como tu@correo.com.";
   if(c.includes("too-many-requests"))return "Demasiados intentos. Espera unos minutos y vuelve a probar.";
-  if(c.includes("operation-not-allowed"))return "El enlace por correo no está activo todavía. Entra con Google o escribe a Mo por WhatsApp.";
+  if(c.includes("operation-not-allowed"))return "Esa forma de entrar no está activa todavía. Entra con tu correo o con Google, o escribe a Mo por WhatsApp.";
   if(c.includes("invalid-action-code")||c.includes("expired-action-code"))return "Ese enlace ya no sirve. Pide otro con tu correo.";
+  if(c.includes("invalid-phone-number"))return "Ese teléfono no es válido. Escríbelo con código de país, por ejemplo +20 1xx xxx xxxx.";
+  if(c.includes("invalid-verification-code"))return "Ese código no es correcto. Revisa el SMS y escríbelo otra vez.";
+  if(c.includes("code-expired"))return "Ese código caducó. Pulsa Continuar otra vez y te enviamos uno nuevo.";
+  if(c.includes("captcha"))return "No se pudo comprobar que eres tú. Recarga la página e inténtalo otra vez.";
+  if(c.includes("quota"))return "Hoy no se pueden enviar más códigos SMS. Entra con tu correo: te enviamos un enlace.";
+  if(c.includes("operation-not-allowed"))return "Esa forma de entrar no está activa todavía. Entra con tu correo o con Google, o escribe a Mo por WhatsApp.";
   if(c.includes("network"))return "Sin conexión. Revisa tu internet y vuelve a intentarlo.";
   return "Algo falló. Inténtalo otra vez."};
  $("go").onclick=async()=>{
@@ -215,7 +234,23 @@ export async function authPage(kind){
   $("go").disabled=true;msg("Un momento…",1);
   try{
    if(kind==="login"){
-     const email=normMail($("email").value);
+     const rawId=$("email").value.trim();
+     if(phoneConfirm){
+       const c=await phoneConfirm.confirm($("smsCode").value.trim());
+       phoneConfirm=null;msg("Entraste ✓",1);location.href=await destinoPorRol(c.user);return;
+     }
+     if(isPhoneId(rawId)){
+       const phone=normPhone(rawId);
+       if(!recaptcha)recaptcha=new A.RecaptchaVerifier(auth,"recaptcha",{size:"invisible"});
+       phoneConfirm=await A.signInWithPhoneNumber(auth,phone,recaptcha);
+       phoneFor=phone;
+       const box=$("phoneCode");if(box)box.hidden=false;
+       if($("go"))$("go").textContent="Entrar con el código";
+       msg("Te enviamos un código por SMS ✓ Escríbelo aquí y pulsa Entrar.",1);
+       if($("smsCode"))$("smsCode").focus();
+       return;
+     }
+     const email=normMail(rawId);
      if(pendingEmailLink){
        const c=await A.signInWithEmailLink(auth,email,location.href);
        try{localStorage.removeItem("swm_email_link")}catch(e){}
@@ -251,7 +286,8 @@ export async function authPage(kind){
      await A.multiFactor(u).enroll(A.TotpMultiFactorGenerator.assertionForEnrollment(secret,code.trim()),"App de códigos");
      msg("Verificación en dos pasos activada ✓",1);
    }
-  }catch(e){msg(friendlyError(e))}
+  }catch(e){msg(friendlyError(e));
+   if(recaptcha){try{recaptcha.clear()}catch(_){}recaptcha=null}}
   finally{$("go").disabled=false}
  };
  if(standaloneLogin){

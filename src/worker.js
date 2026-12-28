@@ -56,9 +56,18 @@ const OWNER_EMAILS = ["mohammed.kh01093@gmail.com",
 const STUDENT_ONLY_EMAILS = ["mohamedkhale647@gmail.com"];
 const normEmail = (v) => String(v || "").trim().toLowerCase()
   .replace(/@googlemail\.com$/, "@gmail.com");
+const normPhone = (v) => {
+  let x = String(v || "").replace(/[\s\-()]/g, "");
+  if (x.startsWith("00")) x = "+" + x.slice(2);
+  if (/^01[0125]\d{8}$/.test(x)) x = "+20" + x.slice(1);
+  return /^\+[1-9]\d{7,14}$/.test(x) ? x : "";
+};
+// Identidad probada: correo verificado, Google, o teléfono con código SMS
+// (Firebase phone). El teléfono nunca da owner: isOwner exige el correo.
 const identityVerified = (payload) => !!payload &&
   (payload.email_verified === true ||
-   (payload.firebase && payload.firebase.sign_in_provider === "google.com"));
+   (payload.firebase && (payload.firebase.sign_in_provider === "google.com" ||
+    (payload.firebase.sign_in_provider === "phone" && !!normPhone(payload.phone_number)))));
 // Ni una variable de entorno puede convertir al STUDENT 647 en owner.
 const isOwner = (env, payload) => identityVerified(payload) &&
   !STUDENT_ONLY_EMAILS.includes(normEmail(payload && payload.email)) &&
@@ -80,7 +89,7 @@ const emailVariants = (email) => {
 async function studentByEmail(env, email) {
   const [a, b] = emailVariants(email);
   return env.DB.prepare(
-    "SELECT s.id,s.full_name,s.email,s.level,s.title,s.status,s.group_id," +
+    "SELECT s.id,s.full_name,s.email,s.phone,s.level,s.title,s.status,s.group_id," +
     "s.suggested_level,s.payment_total,s.payment_currency,s.payment_plan," +
     "s.payment_first_status,s.payment_second_status,g.name AS grupo," +
     "g.level AS group_level FROM students s " +
@@ -88,10 +97,27 @@ async function studentByEmail(env, email) {
     "WHERE lower(s.email) IN (?,?) ORDER BY s.id DESC")
     .bind(a, b).first().catch(() => null);
 }
+async function studentByPhone(env, phone) {
+  const p = normPhone(phone);
+  if (!p) return null;
+  const variants = [p, p.replace(/^\+20/, "0"), p.replace(/^\+/, "00"), p.slice(1)];
+  return env.DB.prepare(
+    "SELECT s.id,s.full_name,s.email,s.phone,s.level,s.title,s.status,s.group_id," +
+    "s.suggested_level,s.payment_total,s.payment_currency,s.payment_plan," +
+    "s.payment_first_status,s.payment_second_status,g.name AS grupo," +
+    "g.level AS group_level FROM students s " +
+    "LEFT JOIN groups g ON g.id=s.group_id " +
+    "WHERE replace(replace(replace(replace(COALESCE(s.phone,''),' ',''),'-',''),'(',''),')','') IN (?,?,?,?) " +
+    "ORDER BY s.id DESC")
+    .bind(...variants).first().catch(() => null);
+}
 async function accessFor(env, payload) {
   const verified = identityVerified(payload);
   const teacher = verified && isTeacher(env, payload);
-  const student = teacher ? null : await studentByEmail(env, payload && payload.email);
+  // Alumno por correo o por teléfono verificado con SMS: D1 decide igual.
+  const student = teacher ? null
+    : (payload && payload.email ? await studentByEmail(env, payload.email) : null) ||
+      await studentByPhone(env, payload && payload.phone_number);
   const level = student ? normLevel(student.group_id ? student.group_level : student.level) : null;
   const activeB11 = !!(verified && student && student.status === "active" &&
     student.group_id && level === "B1.1");
@@ -1847,7 +1873,7 @@ async function api(request, env, url) {
     const access = acc0.access;
     const studentOut = row ? { ...row, level: acc0.level } : null;
     return json({ ok: true, role: teacher ? "owner" : "student", teacher, owner: teacher,
-      email: normEmail(payload.email), access, destination: acc0.destination,
+      email: normEmail(payload.email), phone: normPhone(payload.phone_number) || (row ? row.phone : null), access, destination: acc0.destination,
       student: studentOut, placement,
       profile: prof ? { name: prof.full_name, phone: prof.phone,
         prefs: { lang: prof.prefs_lang || "ar",

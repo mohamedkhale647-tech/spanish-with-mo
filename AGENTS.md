@@ -358,3 +358,18 @@ pointer-events none, translateY(16px).
     identidad `#0F2744`/`#FAF8F3`/`#C99A2E`. Informe con todos los cambios,
     botones comprobados/arreglados, seguridad/duplicación, repos aplicados y
     pasos que solo Mohamed puede hacer (roles/Cloudflare/Firebase) o «ninguno».
+
+35. **Alumno sin contraseña, profesor con contraseña (Mohamed,
+    2026-12-28).** Entrar es una página simple como cualquier sitio:
+    un campo «Correo o teléfono» + Continuar + Google. Alumno entra sin
+    contraseña: correo = enlace seguro Firebase, teléfono = código SMS
+    Firebase (reCAPTCHA invisible); el enlace/código prueba que es suyo,
+    nunca entrar escribiendo datos de otro. Si el correo es owner
+    (Spanish with Mo o 93) aparece la contraseña y solo Mohamed entra
+    como profesor; 647 es student siempre y un teléfono nunca da owner.
+    Worker: identidad probada = correo verificado/Google/teléfono SMS;
+    D1 busca al alumno por correo o teléfono verificado y decide
+    estado/grupo/nivel. Rules completas y pasos Firebase (activar Email
+    link + Phone, publicar rules): `firestore.rules`, `storage.rules`,
+    `docs/RULES-DATABASE-ROLES.md`. Si Phone pide plan/tarjeta, no se
+    pone: el alumno entra con correo mientras tanto y se avisa.

@@ -6,6 +6,11 @@ service firebase.storage {
         (request.auth.token.email_verified == true ||
          request.auth.token.firebase.sign_in_provider == 'google.com');
     }
+    function verified() {
+      return hasVerifiedEmail() || (request.auth != null &&
+        'phone_number' in request.auth.token &&
+        request.auth.token.firebase.sign_in_provider == 'phone');
+    }
     function isOwner() {
       return hasVerifiedEmail() &&
         request.auth.token.email.lower() in [
@@ -15,14 +20,14 @@ service firebase.storage {
     }
     match /students/{uid}/{allPaths=**} {
       allow read: if isOwner() ||
-        (hasVerifiedEmail() && request.auth.uid == uid);
+        (verified() && request.auth.uid == uid);
       allow create, update: if isOwner() || (
         hasVerifiedEmail() && request.auth.uid == uid &&
         request.resource.size < 5 * 1024 * 1024 &&
         (request.resource.contentType.matches('audio/.*') ||
          request.resource.contentType.matches('image/.*')));
       allow delete: if isOwner() ||
-        (hasVerifiedEmail() && request.auth.uid == uid);
+        (verified() && request.auth.uid == uid);
     }
     match /{allPaths=**} { allow read, write: if isOwner(); }
   }

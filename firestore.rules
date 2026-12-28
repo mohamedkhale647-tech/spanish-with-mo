@@ -8,7 +8,25 @@ service cloud.firestore {
         (request.auth.token.email_verified == true ||
          request.auth.token.firebase.sign_in_provider == 'google.com');
     }
-    function email() { return request.auth.token.email.lower(); }
+    // Alumno por teléfono: Firebase ya probó el número con el código SMS.
+    // El teléfono nunca da owner: isOwner() exige el correo de Mohamed.
+    function hasVerifiedPhone() {
+      return signedIn() && 'phone_number' in request.auth.token &&
+        request.auth.token.firebase.sign_in_provider == 'phone';
+    }
+    function verified() { return hasVerifiedEmail() || hasVerifiedPhone(); }
+    function email() {
+      return 'email' in request.auth.token ? request.auth.token.email.lower() : '';
+    }
+    function phone() {
+      return 'phone_number' in request.auth.token ? request.auth.token.phone_number : '';
+    }
+    function ownPhone(data) {
+      return hasVerifiedPhone() && phone() != '' && (
+        data.get('phone', '') == phone() ||
+        data.get('telefono', '') == phone() ||
+        data.get('whatsapp', '') == phone());
+    }
     function isOwner() {
       return hasVerifiedEmail() && email() in [
         'mohammed.kh01093@gmail.com',
@@ -16,9 +34,9 @@ service cloud.firestore {
       ];
     }
     function ownDoc(data) {
-      return hasVerifiedEmail() && (
-        data.get('student_email', '').lower() == email() ||
-        data.get('email', '').lower() == email() ||
+      return verified() && (ownPhone(data) ||
+        (email() != '' && data.get('student_email', '').lower() == email()) ||
+        (email() != '' && data.get('email', '').lower() == email()) ||
         data.get('student_id', '') == request.auth.uid ||
         data.get('created_by_id', '') == request.auth.uid ||
         data.get('uid', '') == request.auth.uid);
@@ -33,8 +51,8 @@ service cloud.firestore {
       return myStudentExists() ? myStudent().get('group', myStudent().get('grupo', '')) : '';
     }
     function isActiveStudent() {
-      return hasVerifiedEmail() && myStudentExists() &&
-        myStudent().get('email', '').lower() == email() &&
+      return verified() && myStudentExists() &&
+        ((email() != '' && myStudent().get('email', '').lower() == email()) || ownPhone(myStudent())) &&
         myStudent().get('status', myStudent().get('estado', '')) in ['active', 'activo'] &&
         myGroup() != '';
     }
@@ -47,16 +65,19 @@ service cloud.firestore {
     }
 
     match /students/{uid} {
-      allow get: if isOwner() || (hasVerifiedEmail() &&
-        (request.auth.uid == uid || resource.data.get('email', '').lower() == email()));
-      allow list: if isOwner() || (hasVerifiedEmail() &&
-        resource.data.get('email', '').lower() == email());
-      allow create: if isOwner() || (hasVerifiedEmail() && request.auth.uid == uid &&
-        request.resource.data.get('email', '').lower() == email() &&
+      allow get: if isOwner() || (verified() &&
+        (request.auth.uid == uid || (email() != '' && resource.data.get('email', '').lower() == email()) ||
+         ownPhone(resource.data)));
+      allow list: if isOwner() || (verified() &&
+        ((email() != '' && resource.data.get('email', '').lower() == email()) || ownPhone(resource.data)));
+      allow create: if isOwner() || (verified() && request.auth.uid == uid &&
+        ((email() != '' && request.resource.data.get('email', '').lower() == email()) ||
+         ownPhone(request.resource.data)) &&
         request.resource.data.get('uid', '') == request.auth.uid &&
         request.resource.data.get('status', 'pending') in ['pending', 'pendiente']);
-      allow update: if isOwner() || (hasVerifiedEmail() &&
-        (request.auth.uid == uid || resource.data.get('email', '').lower() == email()) &&
+      allow update: if isOwner() || (verified() &&
+        (request.auth.uid == uid || (email() != '' && resource.data.get('email', '').lower() == email()) ||
+         ownPhone(resource.data)) &&
         changedOnly(['name','nombre','phone','telefono','whatsapp','prefs','updated_at']));
       allow delete: if isOwner();
     }
