@@ -152,7 +152,7 @@ export async function authPage(kind){
  const setTeacherMode=on=>{
    teacherMode=!!on;
    const box=$("teacherPass");if(box)box.hidden=!teacherMode;
-   if($("go"))$("go").textContent=teacherMode?"Entrar":"Continuar";
+   if($("go"))$("go").textContent="Entrar";
  };
  // Sin botones extra: si el correo es del profesor (owner Spanish with Mo
  // o 93) aparece la contraseña sola; cualquier alumno (647 incluido)
@@ -182,7 +182,7 @@ export async function authPage(kind){
    pendingEmailLink=true;
    let saved="";try{saved=localStorage.getItem("swm_email_link")||""}catch(e){}
    if(saved&&$("email"))$("email").value=saved;
-   msg(saved?"Entrando…":"Escribe tu correo y pulsa Continuar.",1);
+   msg(saved?"Entrando…":"Escribe tu correo o tu teléfono y pulsa Entrar.",1);
    if(saved){
      try{
        const c=await A.signInWithEmailLink(auth,saved,location.href);
@@ -230,7 +230,7 @@ export async function authPage(kind){
   if(c.includes("invalid-action-code")||c.includes("expired-action-code"))return "Ese enlace ya no sirve. Pide otro con tu correo.";
   if(c.includes("invalid-phone-number"))return "Ese teléfono no es válido. Escríbelo con código de país, por ejemplo +20 1xx xxx xxxx.";
   if(c.includes("invalid-verification-code"))return "Ese código no es correcto. Revisa el SMS y escríbelo otra vez.";
-  if(c.includes("code-expired"))return "Ese código caducó. Pulsa Continuar otra vez y te enviamos uno nuevo.";
+  if(c.includes("code-expired"))return "Ese código caducó. Pulsa Entrar otra vez y te enviamos uno nuevo.";
   if(c.includes("captcha"))return "No se pudo comprobar que eres tú. Recarga la página e inténtalo otra vez.";
   if(c.includes("quota"))return "Hoy no se pueden enviar más códigos SMS. Entra con tu correo: te enviamos un enlace.";
   if(c.includes("operation-not-allowed"))return "Esa forma de entrar no está activa todavía. Entra con tu correo o con Google, o escribe a Mo por WhatsApp.";

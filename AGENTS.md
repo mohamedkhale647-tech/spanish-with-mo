@@ -385,3 +385,11 @@ pointer-events none, translateY(16px).
     contraseña (o Google verificado) + rol verificado en servidor.
     `firestore.rules` lee `staff_roles/{email}` espejo; publicar el
     bloque final en Firebase. Login simple sin cambiar su flujo.
+
+
+37. **Lo más simple para el alumno (Mohamed, 2026-12-28).** El alumno
+    escribe solo su correo o su teléfono y pulsa un solo botón
+    «Entrar»: correo = enlace seguro, teléfono = código SMS. Nada más,
+    sin contraseña y sin opciones extra. Mohamed activa alumnos en
+    Solicitudes y asigna teacher/assistant/student y grupos en
+    `app/alumnos` → Roles. Owners Spanish with Mo + 93; 647 student.
