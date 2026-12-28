@@ -610,3 +610,11 @@ body.swm-libro-final .order-badge{display:inline-flex;gap:6px;background:#C99A2E
  body.swm-libro-final .steps-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
  body.swm-libro-final .order-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* swm-design-tokens-20261228: consistencia sesiones (panel-contract) —
+   iconos audio/lectura nunca se encogen ni desaparecen, pasos y
+   cabecera intactos en Sesión 6 y B1.1; sin librerías ni CDN. */
+body.swm-libro-final :where(button,a) svg{flex:0 0 auto;min-width:18px;min-height:18px}
+body.swm-libro-final :where(.steps-strip,.stepbar) :where(button,a){min-height:44px}
+body.swm-libro-final :where(audio,video,iframe){max-width:100%}
+@media(max-width:520px){body.swm-libro-final :where(.steps-strip,.stepbar){overflow-x:auto}}

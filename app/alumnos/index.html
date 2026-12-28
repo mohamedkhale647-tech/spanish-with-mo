@@ -2,7 +2,7 @@
 <title>Spanish with Mo · Gestión de alumnos</title>
 <meta name="description" content="Spanish with Mo · Gestión de alumnos — Command Center BI/UX: solicitudes, alumnos, niveles, sesiones Zoom y tareas.">
 <link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261227-alumnos-cc">
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261227-alumnos-cc"><link rel="stylesheet" href="/assets/swm-design.css?v=20261228-design-tokens">
 <script src="/assets/swm-theme.js?v=20261227-alumnos-cc"></script>
 <script src="/assets/swm-store.js?v=20261227-store-unico"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261227-guard-plazo"></script>
@@ -154,18 +154,18 @@ html[data-swm-theme="dark"] .actions-menu button{color:#fff}
 </aside>
 <div class="main">
 <header class="top">
- <button class="btn sm" id="burger" type="button" aria-label="Abrir menú">☰</button>
- <div class="search"><span aria-hidden="true">⌕</span><input id="q" type="text" inputmode="search" autocomplete="off" placeholder="Buscar alumno, grupo, nivel…" aria-label="Buscar alumno"><button id="clearSearch" type="button" aria-label="Limpiar búsqueda">×</button></div>
- <div class="actions"><button class="btn gold" id="actionsBtn" type="button" aria-haspopup="menu" aria-expanded="false">Acciones ▾</button>
+ <button class="btn sm" id="burger" type="button" aria-label="Abrir menú"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <div class="search"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="text" inputmode="search" autocomplete="off" placeholder="Buscar alumno, grupo, nivel…" aria-label="Buscar alumno"><button id="clearSearch" type="button" aria-label="Limpiar búsqueda">×</button></div>
+ <div class="actions"><button class="btn gold" id="actionsBtn" type="button" aria-haspopup="menu" aria-expanded="false">Acciones <svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="actions-menu" id="actionsMenu" role="menu">
    <button type="button" role="menuitem" id="manualStudentTop">+ Registrar alumno</button>
    <button type="button" role="menuitem" id="newGroupTop">+ Crear grupo</button>
    <button type="button" role="menuitem" id="goSolicitudes">Solicitudes</button>
    <button type="button" role="menuitem" id="goSesionHoy">Sesión de hoy</button>
   </div></div>
- <button class="icon-btn" id="nightBtn" type="button" aria-label="Modo noche" aria-pressed="false">☾</button>
+ <button class="icon-btn swm-icon-btn" id="nightBtn" type="button" aria-label="Modo noche" aria-pressed="false"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
  <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1</small></div></div>
- <button class="icon-btn" id="logoutBtn" type="button" aria-label="Salir · Cerrar sesión" title="Salir">⎋</button>
+ <button class="icon-btn swm-icon-btn" id="logoutBtn" type="button" aria-label="Salir · Cerrar sesión" title="Salir"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
 </header>
 <div class="statusbar" id="panelStatus" role="status"><span class="dot" aria-hidden="true"></span><span id="panelStatusText">Comprobando conexión con D1…</span><button id="reconnectBtn" type="button">Reconectar / Verificar sesión</button></div>
 <main class="content">
@@ -177,7 +177,7 @@ html[data-swm-theme="dark"] .actions-menu button{color:#fff}
  <p class="em" id="footNote"></p>
 </main>
 </div></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row"><button class="btn" id="modalClose" type="button">Cerrar</button></div></div></div>
+<dialog class="swm-dialog" id="modal" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row"><button class="btn" id="modalClose" type="button">Cerrar</button></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
@@ -209,7 +209,7 @@ const IC={
  config:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/>',
  roles:'<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3"/>',
  comunidad:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/>'};
-const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const svg=p=>`<svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const TABS=[["solicitudes","Solicitudes"],["alumnos","Alumnos"],["roles","Roles"],["niveles","Niveles"],["sesiones","Sesiones"],["tareas","Tareas"]];
 const SIDE=[["/","Inicio","inicio"],["/app/profesor/","Panel del profesor","panel"],["TAB:solicitudes","Solicitudes","solicitudes"],["TAB:alumnos","Gestión de alumnos","alumnos"],["/app/rendimiento/","Rendimiento y notas","rendimiento"],["TAB:tareas","Tareas y entregas","tareas"],["/app/calendario/","Calendario y clases","calendario"],["TAB:sesiones","Sesiones","sesiones"],["/recursos/","Recursos","recursos"],["/historial/","Historial","historial"],["/es/videos/","Contenido multimedia","video"],["/app/acceso/","Acceso y Zoom","llave"],["/app/herramientas/","Configuración","config"],["/comunidad/","Comunidad","comunidad"]];
 let groups=[],students=[],sessions=[],tasks=[],submissions=[],notifs=[],unread=0,loaded=false;
@@ -228,8 +228,8 @@ const PanelState={authOk:false,d1Online:false,selectedGroup:(window.SWMStore&&SW
  reasonD1(){return !this.authOk?"Entra con tu cuenta de profesor para usar esta acción.":"D1 sin conexión: pulsa «Reconectar / Verificar sesión»."}};
 const status=t=>{$("panelStatusText").textContent=t};
 let toastTimer;const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("show");status(m);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),4500)};
-const openModal=(t,h)=>{$("modalTitle").textContent=t;$("modalBody").innerHTML=h;$("modal").classList.add("open")};
-const closeModal=()=>$("modal").classList.remove("open");
+let modalReturn=null;const openModal=(t,h)=>{modalReturn=document.activeElement;$("modalTitle").textContent=t;$("modalBody").innerHTML=h;const d=$("modal");if(!d.open)d.showModal();const f=d.querySelector("input,select,textarea,button");if(f)f.focus()};
+const closeModal=()=>{const d=$("modal");if(d.open)d.close();if(modalReturn&&modalReturn.focus)modalReturn.focus()};
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
 async function apiD1(method,path,body){
  try{
@@ -779,8 +779,8 @@ aMenu.addEventListener("click",()=>aMenu.classList.remove("open"));
 $("newGroupTop").onclick=()=>actions.newGroup();
 $("goSolicitudes").onclick=()=>{PanelState.tab="solicitudes";render()};
 $("goSesionHoy").onclick=()=>location.href="/app/calendario/";
-$("nightBtn").onclick=()=>{const h=document.documentElement,d=h.getAttribute("data-swm-theme")==="dark";h.setAttribute("data-swm-theme",d?"light":"dark");try{localStorage.setItem("swm-theme",d?"light":"dark")}catch(e){}$("nightBtn").textContent=d?"☾":"☀";$("nightBtn").setAttribute("aria-pressed",String(!d))};
-if(document.documentElement.getAttribute("data-swm-theme")==="dark"){$("nightBtn").textContent="☀";$("nightBtn").setAttribute("aria-pressed","true")}
+$("nightBtn").onclick=()=>{const h=document.documentElement,d=h.getAttribute("data-swm-theme")==="dark";h.setAttribute("data-swm-theme",d?"light":"dark");try{localStorage.setItem("swm-theme",d?"light":"dark")}catch(e){}$("nightBtn").innerHTML=svg(d?'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');$("nightBtn").setAttribute("aria-pressed",String(!d))};
+if(document.documentElement.getAttribute("data-swm-theme")==="dark"){$("nightBtn").innerHTML=svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');$("nightBtn").setAttribute("aria-pressed","true")}
 $("logoutBtn").onclick=async()=>{try{await auth.signOut()}catch(e){}location.href="/"};
 $("burger").onclick=()=>$("shell").classList.toggle("open");
 $("manualStudentTop").onclick=()=>actions.manual();
@@ -788,8 +788,7 @@ $("reconnectBtn").onclick=()=>{
  if(!auth.currentUser){status("Sin sesión: entra con tu cuenta de profesor para cargar D1.");return}
  status("Verificando sesión y reconectando con D1…");load()};
 $("modalClose").onclick=closeModal;
-$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("modal").addEventListener("click",e=>{const r=$("modal").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()});
 setTimeout(()=>{if(!loaded)status("La carga tarda más de lo normal. Revisa tu conexión y entra con tu cuenta de profesor.")},12000);
 const swmIsTeacher=async u=>{try{const t=await u.getIdToken();
  const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t}});

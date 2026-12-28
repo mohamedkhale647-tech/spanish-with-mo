@@ -52,6 +52,60 @@
 - `firestore.rules` del repo es el bloque final para publicar en
   Firebase Console → Firestore Database → Rules.
 
+## Sistema de diseño (tokens propios, sin bundle)
+
+- Librerías/patrones elegidos (2026-12-28): **tokens CSS propios**
+  en `assets/swm-design.css` (patrón Tailwind sin CDN ni build),
+  **iconos SVG inline tipo Lucide/Heroicons** (24×24, stroke 1.8,
+  `currentColor`, clase `.swm-icon`; nunca emoji como icono ni
+  fuente de iconos), y **modal nativo `<dialog>`** (patrón
+  Headless UI/Radix sin JS de librería: foco atrapado, Escape,
+  `::backdrop`). Prohibido cargar Tailwind/Headless/Radix por CDN:
+  inflan el bundle y duplican estilos que ya existen.
+- Espaciado en escala 8: `--swm-s1..s8` = 4/8/12/16/24/32px.
+  Radios 12/16px, táctil ≥44px, foco dorado 3px visible,
+  contraste ≥4.5:1, texto móvil ≥16px, línea 1.5–1.75,
+  `prefers-reduced-motion` respetado.
+- Encabezado único: logo/nombre, nivel, modo noche/día y cerrar
+  sesión en una fila, sin huecos ni pegados; en móvil el nombre
+  del usuario se oculta antes de recortar la búsqueda.
+- Navegación por vistas con botones (tablist con `aria-selected`):
+  Solicitudes, Alumnos, Roles, Niveles (B1 activo, resto
+  Próximamente), Sesiones, Tareas; test de nivel y grupos
+  accesibles sin saturar. Una sola vista activa.
+- Alumnos: tarjetas compactas, 24 por carga + «Ver más» (lazy);
+  ficha solo en `<dialog>` dedicado con sus acciones.
+
+## Consistencia de sesiones/lecciones (Sesión 6 y B1.1)
+
+- Ningún cambio de diseño global puede hacer perder a una sesión
+  su layout ni sus iconos: cabecera con logo/nivel/sesión,
+  pasos 01–07 con el actual marcado, «Meta de hoy», tarjetas
+  numeradas «Qué hacemos aquí, en orden», y los iconos de
+  **audio/escucha y lectura** siempre visibles y táctiles ≥44px.
+- Libro · Repaso: contenedor ≤1200px, dos columnas 65/35 en
+  escritorio y una en móvil, media 16:9 sin desbordar, barra
+  Repaso PDF/WhatsApp sin tapar contenido.
+- Antes de publicar un cambio en `assets/swm-theme.css` o
+  `assets/swm-design.css`, comprobar Sesión 6 y una sesión B1.1
+  más (390px y escritorio, día y noche): pasos, audio, lectura,
+  vídeo y cierre intactos. Si algo se rompe, se revierte la capa,
+  no se parchea encima.
+
+## Matriz de roles
+
+| Rol | Panel | Grupos | Pagos/datos sensibles | Roles | Sesiones |
+|---|---|---|---|---|---|
+| owner | todo | todos | sí | sí | todas |
+| teacher | gestión | asignados/todos según panel | no* | no | asignadas |
+| assistant | solo sus grupos | solo asignados | **nunca** | **nunca** | solo sus grupos |
+| student | su panel | solo el suyo | solo lo suyo | no | su nivel/grupo |
+
+*teacher sin acceso a configuración global ni gestión de roles;
+owner es el único que asigna/revoca roles. La matriz se aplica
+también en servidor (Worker/D1) y en `firestore.rules`, no solo
+ocultando botones.
+
 ## PROHIBICIONES
 
 - No duplicar «Saltar al contenido» visible ni botones (nada de

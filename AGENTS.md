@@ -597,3 +597,15 @@ pointer-events none, translateY(16px).
     Firebase se inicializa una sola vez y protegido en todo el sitio:
     `getApps().length ? getApp() : initializeApp(cfg)`; prohibido
     `initializeApp` sin guardia (error `[DEFAULT]' already exists`).
+
+51. **Sistema de diseño sin bundle (Mohamed, 2026-12-28).**
+    `docs/panel-contract.md` manda: tokens CSS propios en
+    `assets/swm-design.css` (patrón Tailwind sin CDN), iconos SVG
+    inline tipo Lucide/Heroicons (`.swm-icon`, stroke 1.8, nunca
+    emoji como icono) y modal nativo `<dialog>` (patrón
+    Headless/Radix sin librería). Prohibido cargar Tailwind,
+    Headless UI o Radix por CDN o duplicar estilos. Ningún cambio
+    global puede hacer perder a Sesión 6 ni a B1.1 su layout ni
+    sus iconos de audio/lectura; comprobar 390px/escritorio y
+    día/noche antes de publicar. Matriz de roles del contrato:
+    assistant nunca pagos, datos sensibles ni gestión de roles.
