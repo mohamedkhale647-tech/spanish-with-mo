@@ -575,3 +575,13 @@ pointer-events none, translateY(16px).
     (teacher/assistant + grupos; assistant bloqueado en pagos y
     datos sensibles) y `firestore.rules` del repo es el bloque
     final para publicar en Firebase Console.
+
+49. Panel modular ligero (2026-12-28): gestión de alumnos con
+    tarjetas compactas paginadas (24 + «Ver más»), ficha del alumno
+    solo en modal (grupo/nivel/pago/perfil/WhatsApp/correo/entregas),
+    pestaña Roles con carga perezosa desde `/api/staff-roles`
+    (asignar/revocar teacher/assistant/student + grupos; assistant
+    sin pagos ni datos sensibles), y sesiones/tareas/entregas solo
+    se cargan al abrir su pestaña. Núcleo inicial: grupos, alumnos,
+    avisos y WhatsApp. Cabecera única de la regla 48 intacta,
+    capa `swm-panel-modular-20261228`.
