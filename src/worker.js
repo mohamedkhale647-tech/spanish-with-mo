@@ -3338,6 +3338,37 @@ async function api(request, env, url) {
       return json({ ok: true, audience_type: audience,
         recipients: cnt ? cnt.n : 0 }, 201);
     }
+    // Resumen ligero del panel: UNA llamada, datos reales D1 (2026-12-28).
+    if (path === "/api/teacher-summary" && method === "GET") {
+      await ensureActivitySchema(env).catch(()=>{});
+      const gidFilter = accR.role==="assistant"
+        ? " AND s.group_id IN ("+((accR.allowedGroups||[]).map(Number).filter(Boolean).join(",")||"0")+")" : "";
+      const q=async(sql)=>{try{return (await env.DB.prepare(sql).all()).results||[]}catch(e){return[]}};
+      const [counts,levels,days,attention,pending,subs]=await Promise.all([
+        q("SELECT status,COUNT(*) AS n FROM students s WHERE 1=1"+gidFilter+" GROUP BY status"),
+        q("SELECT COALESCE(s.level,'Sin nivel') AS level,COUNT(*) AS n,"+
+          "SUM(CASE WHEN s.status='active' THEN 1 ELSE 0 END) AS activos "+
+          "FROM students s WHERE 1=1"+gidFilter+" GROUP BY s.level ORDER BY s.level"),
+        q("SELECT date(d,'+2 hours') AS day,"+
+          "(SELECT COUNT(*) FROM session_activity a JOIN students s ON s.id=a.student_id WHERE date(a.created_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+") AS actividad,"+
+          "(SELECT COUNT(*) FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE date(ts.submitted_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+") AS entregas,"+
+          "(SELECT COUNT(*) FROM students s WHERE date(s.registered_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+") AS nuevos "+
+          "FROM (SELECT date('now','-6 days') AS d UNION ALL SELECT date('now','-5 days') UNION ALL SELECT date('now','-4 days') UNION ALL SELECT date('now','-3 days') UNION ALL SELECT date('now','-2 days') UNION ALL SELECT date('now','-1 days') UNION ALL SELECT date('now'))"),
+        q("SELECT s.id,s.full_name,s.level,g.name AS grupo,"+
+          "(SELECT COUNT(*) FROM student_mistakes m WHERE m.student_id=s.id AND (m.status IS NULL OR m.status='open')) AS errores,"+
+          "(SELECT COUNT(*) FROM task_submissions ts WHERE ts.student_id=s.id AND ts.reviewed_at IS NULL) AS sin_corregir "+
+          "FROM students s LEFT JOIN groups g ON g.id=s.group_id "+
+          "WHERE s.status='active'"+gidFilter+" ORDER BY errores DESC,sin_corregir DESC LIMIT 8"),
+        q("SELECT s.id,s.full_name,s.email,s.level,s.registered_at FROM students s "+
+          "WHERE s.status='pending'"+gidFilter+" ORDER BY s.id DESC LIMIT 8"),
+        q("SELECT ts.id,s.full_name,ts.score,ts.submitted_at,ts.reviewed_at "+
+          "FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE 1=1"+gidFilter+
+          " ORDER BY ts.submitted_at DESC LIMIT 8"),
+      ]);
+      const byStatus={};counts.forEach(r=>byStatus[r.status]=r.n);
+      return json({ok:true,fuente:"D1",counts:byStatus,levels,days,
+        attention:attention.filter(a=>a.errores||a.sin_corregir),pending,subs});
+    }
     // Notificaciones del profesor: solicitudes y evaluaciones nuevas.
     if (path === "/api/notifications" && method === "GET") {
       const { results } = await env.DB.prepare(

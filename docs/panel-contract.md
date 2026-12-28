@@ -120,3 +120,33 @@ ocultando botones.
 - No inventar datos, métricas, sesiones ni niveles; cero fake.
 - No afirmar «en vivo» desde el commit: verificar en el enlace real
   y decir qué no se comprobó (clic de Mohamed = juez final).
+
+## Reconstruccion desde cero (Mohamed, voz 2026-12-28)
+
+- Mohamed no es programador y no explica cada cosa: el agente actua
+  como programador con experiencia, lee este contrato y la skill
+  antes de editar, y actualiza este archivo con cada comentario.
+  Un comentario nuevo manda y sustituye lo anterior si choca.
+- Una sola identidad en todo el sitio: mismo menu izquierdo,
+  cabecera, colores y busqueda en panel, alumnos, rendimiento,
+  tareas, calendario y comunidad. Ninguna pagina con otro diseno.
+- Librerias/patrones open source elegidos: tokens CSS tipo
+  Tailwind sin CDN, iconos Lucide/Heroicons SVG inline (nunca
+  fotos ni emoji como iconos), modal nativo `<dialog>` tipo
+  Headless/Radix. Peso medido en cada entrega.
+- Panel del profesor ligero: una sola llamada
+  `/api/teacher-summary` con datos reales D1 (conteos, niveles,
+  actividad 7 dias, atencion, solicitudes, entregas). Nada de
+  cargar 11 colecciones Firestore ni formularios duplicados de
+  alumnos; eso vive en Gestion de alumnos. Si un dato no es real,
+  se quita, no se inventa.
+- Busqueda global en la cabecera: escribir «tareas» muestra el
+  icono y el resultado y entra directo; buscar un alumno lleva a
+  Gestion de alumnos con la busqueda aplicada. Nunca estatica.
+- Gestion de alumnos abre en Alumnos (no solo pendientes), sin
+  barra «Reconectar / Verificar sesion» permanente: el estado
+  solo aparece si hay un error real, con boton Reintentar.
+- Modo noche a la derecha en la cabecera, nunca flotando a la
+  izquierda ni tapando el menu.
+- Si algo manual toca en Firebase o Cloudflare, se dice claro en
+  la entrega; nunca afirmar hecho lo que Mohamed debe hacer.

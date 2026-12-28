@@ -141,7 +141,7 @@ html[data-swm-theme="dark"] .search{background:#111;border-color:#2b2b2b}
 html[data-swm-theme="dark"] .actions-menu,html[data-swm-theme="dark"] .icon-btn{background:#111;color:#fff}
 html[data-swm-theme="dark"] .actions-menu button{color:#fff}
 @media(max-width:760px){.user div:last-child{display:none}.top{flex-wrap:nowrap}.search{min-width:0}}
-</style></head><body>
+</style><link rel="stylesheet" href="/assets/swm-shell-v2.css?v=20261228-shell-v2"></head><body>
 <div class="shell" id="shell">
 <aside class="side" aria-label="Menú del profesor">
  <div class="side-scroll">
@@ -167,11 +167,11 @@ html[data-swm-theme="dark"] .actions-menu button{color:#fff}
  <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1</small></div></div>
  <button class="icon-btn swm-icon-btn" id="logoutBtn" type="button" aria-label="Salir · Cerrar sesión" title="Salir"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
 </header>
-<div class="statusbar" id="panelStatus" role="status"><span class="dot" aria-hidden="true"></span><span id="panelStatusText">Comprobando conexión con D1…</span><button id="reconnectBtn" type="button">Reconectar / Verificar sesión</button></div>
+<div class="statusbar" id="panelStatus" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="panelStatusText"></span><button id="reconnectBtn" type="button">Reintentar</button></div>
 <main class="content">
  <div class="crumb">Panel del profesor › Gestión de alumnos</div>
  <h1>Gestión de alumnos</h1>
- <p class="sub" id="subtitle">Cargando datos reales de D1…</p>
+ <p class="sub" id="subtitle">Alumnos, solicitudes, roles y grupos · datos reales de D1</p>
  <nav class="tabs" id="tabs" role="tablist" aria-label="Vistas de gestión"></nav>
  <section id="view" role="tabpanel" aria-live="polite"></section>
  <p class="em" id="footNote"></p>
@@ -222,11 +222,11 @@ const WA_DEFAULTS={bienvenida:{label:"Bienvenida al grupo",text:"¡Hola {nombre}
  cuota:{label:"Cuota pendiente",text:"Hola {nombre}, te recuerdo tu cuota de Spanish with Mo: {cuota}. Plan: mitad ahora y mitad al final del curso."}};
 waTemplates=JSON.parse(JSON.stringify(WA_DEFAULTS));
 /* Estado central único: guards de TODOS los botones leen de aquí */
-const PanelState={authOk:false,d1Online:false,selectedGroup:(window.SWMStore&&SWMStore.get().groupId)||"",dirtyRow:null,tab:"solicitudes",levelFilter:new URLSearchParams(location.search).get("level")||"",query:"",
+const PanelState={authOk:false,d1Online:false,selectedGroup:(window.SWMStore&&SWMStore.get().groupId)||"",dirtyRow:null,tab:(new URLSearchParams(location.search).get("tab")==="solicitudes"?"solicitudes":"alumnos"),levelFilter:new URLSearchParams(location.search).get("level")||"",query:new URLSearchParams(location.search).get("q")||"",
  set(patch){Object.assign(this,patch);render()},
  canD1(){return this.authOk&&this.d1Online},
- reasonD1(){return !this.authOk?"Entra con tu cuenta de profesor para usar esta acción.":"D1 sin conexión: pulsa «Reconectar / Verificar sesión»."}};
-const status=t=>{$("panelStatusText").textContent=t};
+ reasonD1(){return !this.authOk?"Entra con tu cuenta de profesor para usar esta acción.":"D1 sin conexión: pulsa Reintentar."}};
+const status=t=>{const bar=$("panelStatus");$("panelStatusText").textContent=t;bar.hidden=!/sin sesión|sin conexión|tarda|error|no se pudo|entra con/i.test(t)};
 let toastTimer;const toast=m=>{const el=$("toast");el.textContent=m;el.classList.add("show");status(m);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),4500)};
 let modalReturn=null;const openModal=(t,h)=>{modalReturn=document.activeElement;$("modalTitle").textContent=t;$("modalBody").innerHTML=h;const d=$("modal");if(!d.open)d.showModal();const f=d.querySelector("input,select,textarea,button");if(f)f.focus()};
 const closeModal=()=>{const d=$("modal");if(d.open)d.close();if(modalReturn&&modalReturn.focus)modalReturn.focus()};
@@ -801,8 +801,9 @@ onAuthStateChanged(auth,async u=>{
   $("view").innerHTML='<div class="empty"><b>Entra con tu cuenta de profesor</b>Para ver solicitudes, alumnos, sesiones y tareas.<div class="row" style="justify-content:center"><a class="btn navy" href="/login/">Entrar</a></div></div>';
   return}
  load()});
+if(PanelState.query)$("q").value=PanelState.query;
 render();
 </script>
-<script type="module" src="../teacher-shell.js?v=20261228-panel-movil"></script>
+<script type="module" src="../teacher-shell.js?v=20261228-shell-v2"></script>
 <script type="module" src="/assets/swm-placement-teacher.js?v=20261227-alumnos-cc"></script>
 </body></html>

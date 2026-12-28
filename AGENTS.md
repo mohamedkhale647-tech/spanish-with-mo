@@ -609,3 +609,19 @@ pointer-events none, translateY(16px).
     sus iconos de audio/lectura; comprobar 390px/escritorio y
     día/noche antes de publicar. Matriz de roles del contrato:
     assistant nunca pagos, datos sensibles ni gestión de roles.
+
+52. **Reconstruccion desde cero, una identidad (Mohamed, voz
+    2026-12-28).** Mohamed no es programador: actuar como
+    programador con experiencia sin pedirle explicar cada cosa.
+    Leer `docs/panel-contract.md` y la skill antes de editar y
+    actualizarlos con cada comentario; comentario nuevo sustituye
+    lo anterior si choca. Mismo menu izquierdo, cabecera, colores
+    y busqueda global en todo el panel y comunidad; iconos
+    Lucide/Heroicons SVG, nunca fotos. Panel del profesor ligero
+    con una sola llamada `/api/teacher-summary` (D1 real: niveles,
+    actividad 7 dias, atencion, solicitudes, entregas), sin
+    colecciones Firestore ni formularios duplicados. Busqueda:
+    «tareas» muestra icono y resultado y entra directo. Alumnos
+    abre en Alumnos, sin barra Reconectar permanente. Noche a la
+    derecha en cabecera. Manual Firebase/Cloudflare se anuncia
+    claro, nunca se afirma hecho. Capa `swm-shell-v2-20261228`.
