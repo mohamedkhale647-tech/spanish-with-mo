@@ -524,3 +524,25 @@ pointer-events none, translateY(16px).
     Authorized redirect URIs → añadir
     `https://spanish-with-mo-site.mohamedkhale647.workers.dev/__/auth/handler`
     y Save. Caché auth `v=20261228-sesion-google`.
+
+46. **Login como Manus, identidad Spanish with Mo (Mohamed,
+    2026-12-28).** Referencia: capturas Manus + selector de cuentas
+    Google que Mohamed envió. Orden fijo en `/login/`: primero
+    «Continuar con Google» (icono G, botón blanco 52px) con badge
+    dorado «Último uso» SOLO si hay registro local real
+    (`swm_last_login`, método google) en ese dispositivo — nunca
+    inventado ni fake (regla 40); divisor «o»; campo «Correo o
+    teléfono» y botón «Continuar». Última cuenta correo/teléfono se
+    prellena con chip «Última cuenta: … · Cambiar cuenta» (limpia el
+    recuerdo y enfoca el campo). Google siempre
+    `prompt:"select_account"`: sale la lista de correos del
+    teléfono/navegador y se puede cambiar de cuenta; móvil redirect
+    misma pestaña, escritorio popup (regla 45). Alumno correo
+    (enlace) o teléfono (SMS) sin contraseña y sin registro propio
+    (sin «Crear cuenta»); staff correo + contraseña con ojo
+    (regla 44), que solo aparece para staff conocido (regla 38).
+    Copiar/pegar siempre (regla 43), móvil primero 390px sin
+    recorte, noche negra, identidad blanco/marino `#0F2744`/crema
+    `#FAF8F3`/dorado `#C99A2E`. Caché `v=20261228-manus-login`,
+    capa `swm-auth-manus-20261228` en `assets/swm-auth.css`.
+    Evidencia: `docs/UX-LOGIN-MANUS-2026-12-28.md`.

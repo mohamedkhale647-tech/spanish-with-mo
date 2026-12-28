@@ -155,7 +155,7 @@ export async function authPage(kind){
  const standaloneLogin=!!document.getElementById("login-form")||!!document.getElementById("auth-form");
  if(!standaloneLogin)shell(T[0],T[1],`<section class="card auth">${fields}${mail}${pass}
   <p style="margin-top:20px"><button class="btn navy" id="go">${btn}</button></p>
-  ${kind==="register"?`<div class="row"><button class="btn" id="google" type="button">Entrar con Google</button></div>`:""}
+  ${kind==="register"?`<div class="row"><button class="btn" id="google" type="button">Continuar con Google</button></div>`:""}
   
   <p class="msg" id="m"></p>
   <div class="links">${kind!=="login"?`<a href="/login/">Ya tengo cuenta · Entrar</a>`:`<a href="/forgot-password/">¿Olvidaste tu contraseña?</a>`}
@@ -169,6 +169,23 @@ export async function authPage(kind){
  let teacherMode=false;
  const normMail=v=>String(v||"").trim().toLowerCase().replace(/@googlemail\.com$/,"@gmail.com");
  const isOwnerMail=v=>OWNER_EMAILS.includes(normMail(v));
+ // Referencia Manus: «Último uso» solo si hay registro local real de
+ // este dispositivo; nunca se inventa. Cambiar cuenta limpia el
+ // recuerdo y Google siempre abre el selector (select_account).
+ const rememberLogin=(method,id)=>{try{localStorage.setItem("swm_last_login",JSON.stringify({method,id:id||""}))}catch(e){}};
+ if(kind==="login"){
+   let last=null;try{last=JSON.parse(localStorage.getItem("swm_last_login")||"null")}catch(e){}
+   if(last&&last.method==="google"&&$("lastUsed"))$("lastUsed").hidden=false;
+   if(last&&last.method!=="google"&&last.id&&$("email")&&!$("email").value){
+     $("email").value=last.id;
+     if($("lastAccount")){$("lastAccountId").textContent=last.id;$("lastAccount").hidden=false}
+   }
+   const sw=$("switchAccount");
+   if(sw)sw.onclick=()=>{try{localStorage.removeItem("swm_last_login")}catch(e){}
+     if($("lastAccount"))$("lastAccount").hidden=true;
+     if($("lastUsed"))$("lastUsed").hidden=true;
+     if($("email")){$("email").value="";$("email").focus()}};
+ }
  // Alumno sin contraseña: correo (enlace) o teléfono (código SMS de
  // Firebase). El código prueba que el teléfono es suyo: nadie entra
  // escribiendo el número de otro. Profesor solo con correo+contraseña.
@@ -181,7 +198,7 @@ export async function authPage(kind){
  const setTeacherMode=on=>{
    teacherMode=!!on;
    const box=$("teacherPass");if(box)box.hidden=!teacherMode;
-   if($("go"))$("go").textContent="Entrar";
+   if($("go"))$("go").textContent="Continuar";
  };
  // Sin botones extra: si el correo es del profesor (owner Spanish with Mo
  // o 93) aparece la contraseña sola; cualquier alumno (647 incluido)
@@ -209,6 +226,7 @@ export async function authPage(kind){
    try{localStorage.setItem("swm_email_link",email);
      if(reg)localStorage.setItem("swm_email_link_reg",JSON.stringify(reg));
      else localStorage.removeItem("swm_email_link_reg");}catch(e){}
+   rememberLogin("email",email);
    msg("Te enviamos un enlace a tu correo ✓ Ábrelo y entras directo, sin contraseña.",1);
  };
  let pendingEmailLink=false;
@@ -223,6 +241,7 @@ export async function authPage(kind){
        let reg=null;try{reg=JSON.parse(localStorage.getItem("swm_email_link_reg")||"null");
          localStorage.removeItem("swm_email_link");localStorage.removeItem("swm_email_link_reg")}catch(e){}
        if(reg){try{await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:reg.full_name||c.user.displayName||"",email:c.user.email,phone:reg.phone||"",level:reg.level||"B1.1"})})}catch(e){}}
+       rememberLogin("email",c.user.email||saved);
        msg("Entraste ✓",1);
        location.href=await destinoPorRol(c.user);return;
      }catch(e){msg("Ese enlace ya no sirve. Escribe tu correo y te enviamos otro.");pendingEmailLink=false}
@@ -281,7 +300,7 @@ export async function authPage(kind){
      const rawId=$("email").value.trim();
      if(phoneConfirm){
        const c=await phoneConfirm.confirm($("smsCode").value.trim());
-       phoneConfirm=null;msg("Entraste ✓",1);location.href=await destinoPorRol(c.user);return;
+       phoneConfirm=null;rememberLogin("phone",phoneFor);msg("Entraste ✓",1);location.href=await destinoPorRol(c.user);return;
      }
      if(isPhoneId(rawId)){
        const phone=normPhone(rawId);
@@ -298,12 +317,14 @@ export async function authPage(kind){
      if(pendingEmailLink){
        const c=await A.signInWithEmailLink(auth,email,location.href);
        try{localStorage.removeItem("swm_email_link")}catch(e){}
+       rememberLogin("email",email);
        msg("Entraste ✓",1);location.href=await destinoPorRol(c.user);
      }else if(teacherMode&&(isOwnerMail(email)||await fetch("/api/auth-mode?email="+encodeURIComponent(email)).then(r=>r.json()).then(j=>!!j.staff).catch(()=>false))){
        const c=await A.signInWithEmailAndPassword(auth,email,$("pass").value);
+       rememberLogin("email",email);
        msg("Entraste ✓",1);location.href=await destinoPorRol(c.user);
      }else if(isOwnerMail(email)||await fetch("/api/auth-mode?email="+encodeURIComponent(email)).then(r=>r.json()).then(j=>!!j.staff).catch(()=>false)){
-       setTeacherMode(true);msg("Escribe tu contraseña y pulsa Entrar.");if($("pass"))$("pass").focus();
+       setTeacherMode(true);msg("Escribe tu contraseña y pulsa Continuar.");if($("pass"))$("pass").focus();
      }else{
        await enviarEnlaceAlumno(email,null);
      }
@@ -367,6 +388,7 @@ export async function authPage(kind){
  };
  const afterGoogle=async(user,reg)=>{
    if(kind==="register"||reg){const r=reg||{};try{await fetch("/api/access-request",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({full_name:r.full_name||($("name")?$("name").value.trim():"")||user.displayName||"",email:user.email,phone:r.phone||($("phone")?$("phone").value.trim():""),level:r.level||($("level")?$("level").value:"B1.1")})})}catch(e){}}
+   rememberLogin("google",user.email||"");
    msg("Entraste ✓",1);
    location.href=await destinoPorRol(user);
  };

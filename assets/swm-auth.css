@@ -69,3 +69,15 @@ html[data-swm-theme="dark"] .or:before,html[data-swm-theme="dark"] .or:after{bor
 html[data-swm-theme="dark"] .pass-toggle{color:#C9D4E2}
 html[data-swm-theme="dark"] .pass-toggle:hover{background:#1A1A1A;color:#fff}
 html[data-swm-theme="dark"] .caps-hint{color:#E3C565}
+
+/* swm-auth-manus-20261228: referencia Manus dentro de la identidad —
+   Google primero, badge Último uso solo con registro local real,
+   divisor, correo/teléfono y Continuar; móvil primero. */
+#google.google-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 4px}
+.google-btn .g-icon{flex:0 0 20px}
+.last-used{position:absolute;top:-10px;inset-inline-end:12px;padding:2px 8px;border-radius:999px;background:#C99A2E;color:#0F2744;font-size:11px;font-weight:800;line-height:1.4}
+.auth-card .or{margin:16px 0}
+.last-account{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:-8px 0 16px;color:#40566E;font-size:14px;overflow-wrap:anywhere}
+.auth-card .last-account button{width:auto;min-height:44px;padding:8px 12px;border:1px solid #9FB4C9;background:#fff;color:#0F2744;font-size:14px}
+html[data-swm-theme="dark"] .last-account{color:#C9D4E2}
+html[data-swm-theme="dark"] .auth-card .last-account button{background:#0D0D0D;color:#fff;border-color:#4A4A4A}

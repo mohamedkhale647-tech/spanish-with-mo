@@ -7,20 +7,23 @@
 <meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1.">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-sesion-google">
-<script src="/assets/swm-theme.js?v=20261228-sesion-google"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-manus-login">
+<script src="/assets/swm-theme.js?v=20261228-manus-login"></script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-sesion-google">
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-manus-login">
 </head>
 <body>
 <main class="auth-wrap">
   <section class="auth-card" aria-labelledby="login-title">
     <a class="auth-brand" href="/"><img src="/favicon.svg" alt=""><span>Spanish with Mo</span></a>
     <h1 id="login-title">Entrar</h1>
-    <p class="sub">Escribe tu correo o tu teléfono y pulsa Entrar. Sin contraseña.</p>
+    <p class="sub">Continúa con Google o escribe tu correo o tu teléfono.</p>
     <form id="login-form" novalidate>
+      <button id="google" class="google-btn" type="button"><svg class="g-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg><span>Continuar con Google</span><span id="lastUsed" class="last-used" hidden>Último uso</span></button>
+      <div class="or" aria-hidden="true">o</div>
       <label for="email">Correo o teléfono</label>
       <input id="email" name="identifier" type="text" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com o +20 1xx xxx xxxx" aria-describedby="m" required>
+      <p id="lastAccount" class="last-account" hidden><span>Última cuenta: <b id="lastAccountId"></b></span><button type="button" id="switchAccount">Cambiar cuenta</button></p>
       <div id="phoneCode" hidden>
         <label for="smsCode">Código del SMS</label>
         <input id="smsCode" name="smsCode" type="text" autocomplete="one-time-code" inputmode="numeric" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" pattern="[0-9]{6}" maxlength="6" placeholder="123456">
@@ -34,9 +37,7 @@
           <a href="/forgot-password/">Olvidé mi contraseña</a>
         </p>
       </div>
-      <button id="go" type="submit">Entrar</button>
-      <div class="or" aria-hidden="true">o</div>
-      <button id="google" type="button">Entrar con Google</button>
+      <button id="go" type="submit">Continuar</button>
       <p class="msg" id="m" role="status" aria-live="polite"></p>
     </form>
   </section>
@@ -53,7 +54,7 @@
       msg.className='msg';
     }
   });
-  import('/assets/swm-pages.js?v=20261228-sesion-google')
+  import('/assets/swm-pages.js?v=20261228-manus-login')
     .then(function(mod){return mod.authPage('login')})
     .catch(function(){
       msg.textContent='No hay conexión. Revisa tu internet y recarga.';
