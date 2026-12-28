@@ -8,10 +8,11 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
 <link rel="stylesheet" href="/assets/swm-pages.css?v=20261227-revision-total">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-login-simple-entrar">
-<script src="/assets/swm-theme.js?v=20261228-login-simple-entrar"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-staff-pass-only">
+<script src="/assets/swm-theme.js?v=20261228-staff-pass-only"></script>
 <meta name="robots" content="noindex,nofollow">
 <style>
+  [hidden]{display:none!important}
   body{margin:0;background:#F8F6EF;color:#243447}
   .login-wrap{width:100%;min-height:100svh;display:grid;place-items:center;align-content:center;justify-content:center;padding:32px 16px 88px;box-sizing:border-box;margin:0 auto}
   .login-card{width:min(100%,460px);margin-inline:auto;background:#fff;border:1px solid #D8E2EE;border-radius:20px;padding:30px;box-sizing:border-box;box-shadow:0 18px 44px rgba(8,47,85,.10)}
@@ -55,8 +56,12 @@
       </div>
       <div id="recaptcha"></div>
       <div id="teacherPass" hidden>
-        <label for="pass">Contraseña</label>
+        <label for="pass">Contraseña del profesor</label>
         <input id="pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••">
+        <p class="login-links" style="margin:0 0 16px">
+          <a href="/forgot-password/?crear=1">Crear contraseña</a>
+          <a href="/forgot-password/">Olvidé mi contraseña</a>
+        </p>
       </div>
       <button id="go" type="submit">Entrar</button>
       <div class="or" aria-hidden="true">o</div>
@@ -64,8 +69,7 @@
       <p class="msg" id="m" role="status" aria-live="polite"></p>
     </form>
     <div class="login-links">
-      <a id="forgotLink" href="/forgot-password/">¿Olvidaste tu contraseña?</a>
-      <a href="/register/">Crear cuenta</a>
+      <a href="/register/">Crear cuenta de alumno</a>
     </div>
   </section>
 </main>
@@ -81,7 +85,7 @@
       msg.className='msg';
     }
   });
-  import('/assets/swm-pages.js?v=20261228-login-simple-entrar')
+  import('/assets/swm-pages.js?v=20261228-staff-pass-only')
     .then(function(mod){return mod.authPage('login')})
     .catch(function(){
       msg.textContent='No hay conexión. Revisa tu internet y recarga.';

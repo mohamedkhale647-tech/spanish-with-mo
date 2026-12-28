@@ -393,3 +393,16 @@ pointer-events none, translateY(16px).
     sin contraseña y sin opciones extra. Mohamed activa alumnos en
     Solicitudes y asigna teacher/assistant/student y grupos en
     `app/alumnos` → Roles. Owners Spanish with Mo + 93; 647 student.
+
+38. **Contraseña solo staff + crearla sin chat (Mohamed, 2026-12-28).**
+    El campo de contraseña se oculta AL INSTANTE al escribir cualquier
+    correo que no sea staff conocido (owner Spanish with Mo + 93, o
+    teacher/assistant activo en D1 `staff_roles` vía `/api/auth-mode`);
+    alumno (correo o teléfono) jamás ve contraseña: enlace o código SMS
+    y un botón «Entrar». Dentro del bloque staff: «Crear contraseña» y
+    «Olvidé mi contraseña» → `/forgot-password/`: enlace seguro al correo
+    del profesor para crearla, o entrar con Google con ese mismo correo
+    y crearla allí (`updatePassword`). Nadie manda contraseñas por chat.
+    Proveedores Firebase que usa el código: Email/Password + Email link,
+    Phone (SMS) y Google; si uno está apagado, Authentication →
+    Sign-in method → activarlo (Phone sin tarjeta: si la pide, correo).

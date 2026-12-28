@@ -116,12 +116,12 @@ async function destinoPorRol(u){
 export async function authPage(kind){
  const T={login:["Entrar","Entra con tu cuenta para ver tus sesiones, tareas y calendario."],
   register:["Crear cuenta","Escribe tus datos y te enviamos un enlace a tu correo. Sin contraseña."],
-  forgot:["Recuperar contraseña","Escribe tu correo y te enviamos un enlace para crear una contraseña nueva."],
+  forgot:["Crear / recuperar contraseña","Solo profesor: escribe tu correo de profesor y te enviamos un enlace seguro para crear tu contraseña. El alumno no usa contraseña."],
   reset:["Contraseña nueva","Escribe tu contraseña nueva."],
   mfa:["Verificación en dos pasos","Protege tu cuenta con un segundo paso al entrar."]}[kind];
  const fields=kind==="register"?`<label>Nombre</label><input id="name" autocomplete="name" placeholder="Tu nombre"><label>Teléfono / WhatsApp</label><input id="phone" type="tel" autocomplete="tel" placeholder="+20 1xx xxx xxxx"><label>Nivel</label><select id="level">${["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"].map(l=>`<option ${l==="B1.1"?"selected":""}>${l}</option>`).join("")}</select>`:"";
  const mail=kind!=="reset"&&kind!=="mfa"?`<label>Correo</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com">`:"";
- const pass=kind==="reset"?`<label>${kind==="reset"?"Contraseña nueva":"Contraseña"}</label><input id="pass" type="password" autocomplete="${kind==="login"?"current-password":"new-password"}" placeholder="••••••••">`:"";
+ const pass=(kind==="reset"||kind==="forgot")?`<label>${kind==="forgot"?"Contraseña nueva (solo si ya entraste con Google con este correo)":"Contraseña nueva"}</label><input id="pass" type="password" autocomplete="${kind==="login"?"current-password":"new-password"}" placeholder="••••••••">`:"";
  const btn={login:"Continuar",register:"Crear cuenta",forgot:"Enviar enlace",reset:"Guardar contraseña",mfa:"Activar verificación"}[kind];
  const standaloneLogin=kind==="login"&&document.getElementById("login-form");
  if(!standaloneLogin)shell(T[0],T[1],`<section class="card auth">${fields}${mail}${pass}
@@ -158,15 +158,20 @@ export async function authPage(kind){
  // o 93) aparece la contraseña sola; cualquier alumno (647 incluido)
  // entra con enlace a su correo, sin contraseña.
  if(kind==="login"&&$("email")){
-   let syncTimer=null;
-   const sync=()=>{const v=$("email").value;
-     if(isOwnerMail(v)){setTeacherMode(true);return}
+   let syncTimer=null,syncSeq=0;
+   const sync=()=>{const v=$("email").value,seq=++syncSeq;
      clearTimeout(syncTimer);
+     // Ocultar AL INSTANTE: la contraseña solo existe para staff conocido
+     // (owner/teacher/assistant). Alumno o teléfono: nunca se ve.
+     if(isOwnerMail(v)){setTeacherMode(true);return}
+     setTeacherMode(false);if($("pass"))$("pass").value="";
+     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normMail(v)))return;
      syncTimer=setTimeout(async()=>{try{
        const j=await(await fetch("/api/auth-mode?email="+encodeURIComponent(normMail(v)))).json();
-       if(normMail($("email").value)===normMail(v))setTeacherMode(!!j.staff);
-     }catch(e){setTeacherMode(false)}},350);};
-   $("email").addEventListener("input",sync);sync();
+       if(seq===syncSeq&&normMail($("email").value)===normMail(v))setTeacherMode(!!j.staff);
+     }catch(e){if(seq===syncSeq)setTeacherMode(false)}},350);};
+   $("email").addEventListener("input",sync);
+   $("email").addEventListener("change",sync);sync();
  }
  const enviarEnlaceAlumno=async(email,reg)=>{
    const n=next();
@@ -212,6 +217,8 @@ export async function authPage(kind){
     return fieldError("email","Escribe un correo válido, por ejemplo tu@correo.com.");
   if(kind==="login"&&teacherMode&&$("pass").value.length<6)
     return fieldError("pass","Escribe tu contraseña.");
+  if(kind==="forgot"&&$("pass")&&$("pass").value&&$("pass").value.length<6)
+    return fieldError("pass","La contraseña debe tener al menos 6 caracteres.");
   if(kind==="reset"&&$("pass").value.length<6)
     return fieldError("pass","La contraseña debe tener al menos 6 caracteres.");
   if(kind==="register"&&$("name").value.trim().length<3)
@@ -221,7 +228,7 @@ export async function authPage(kind){
   return true};
  const friendlyError=e=>{const c=String(e&&e.code||"");
   if(c.includes("invalid-credential")||c.includes("wrong-password")||c.includes("user-not-found"))
-    return "Correo o contraseña incorrectos.";
+    return "Correo o contraseña incorrectos. Si aún no creaste tu contraseña de profesor, pulsa «Crear contraseña» y te llega un enlace a tu correo.";
   if(c.includes("email-already-in-use"))return "Este correo ya tiene cuenta. Entra desde «Ya tengo cuenta».";
   if(c.includes("weak-password"))return "La contraseña es demasiado corta: usa al menos 6 caracteres.";
   if(c.includes("invalid-email"))return "El correo no es válido. Escríbelo como tu@correo.com.";
@@ -262,7 +269,7 @@ export async function authPage(kind){
        const c=await A.signInWithEmailLink(auth,email,location.href);
        try{localStorage.removeItem("swm_email_link")}catch(e){}
        msg("Entraste ✓",1);location.href=await destinoPorRol(c.user);
-     }else if(teacherMode){
+     }else if(teacherMode&&(isOwnerMail(email)||await fetch("/api/auth-mode?email="+encodeURIComponent(email)).then(r=>r.json()).then(j=>!!j.staff).catch(()=>false))){
        const c=await A.signInWithEmailAndPassword(auth,email,$("pass").value);
        msg("Entraste ✓",1);location.href=await destinoPorRol(c.user);
      }else if(isOwnerMail(email)||await fetch("/api/auth-mode?email="+encodeURIComponent(email)).then(r=>r.json()).then(j=>!!j.staff).catch(()=>false)){
@@ -276,7 +283,17 @@ export async function authPage(kind){
      if(isOwnerMail(email)){msg("Este correo ya tiene cuenta. Entra con tu contraseña.");return}
      await enviarEnlaceAlumno(email,{full_name:$("name").value.trim(),phone:$("phone").value.trim(),level:$("level").value});
    }
-   else if(kind==="forgot"){await A.sendPasswordResetEmail(auth,$("email").value.trim(),{url:location.origin+"/login/"});msg("Enlace enviado ✓ Revisa tu correo.",1)}
+   else if(kind==="forgot"){
+     const email=normMail($("email").value),u=auth.currentUser,newPass=$("pass")?$("pass").value:"";
+     if(u&&normMail(u.email)===email&&newPass.length>=6){
+       await A.updatePassword(u,newPass);
+       msg("Contraseña creada ✓ Ya puedes entrar con tu correo y esta contraseña.",1);
+       setTimeout(()=>location.href="/login/",900);
+     }else{
+       await A.sendPasswordResetEmail(auth,email,{url:location.origin+"/login/"});
+       msg("Enlace enviado ✓ Abre tu correo (mira también spam), pulsa el enlace y escribe tu contraseña nueva. Si no llega, entra primero con Google con este mismo correo y vuelve aquí para crearla.",1);
+     }
+   }
    else if(kind==="reset"){
      const code=new URLSearchParams(location.search).get("oobCode");
      if(!code){msg("Este enlace no trae código. Pide uno nuevo en «Recuperar contraseña».");return}
