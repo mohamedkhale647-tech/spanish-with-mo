@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261227-calendario-biux">
 <link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-calendario-biux">
 <link rel="stylesheet" href="/assets/swm-panel.css?v=20261227-calendario-biux">
-<link rel="stylesheet" href="../teacher-shell.css?v=20261227-calendario-biux">
+<link rel="stylesheet" href="../teacher-shell.css?v=20261228-panel-movil">
 <script src="/assets/swm-theme.js?v=20261227-calendario-biux"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261227-calendario-biux"></script>
 <script src="/assets/swm-store.js?v=20261227-store-unico"></script>
@@ -53,7 +53,7 @@ input.fi,select.fi{width:100%;min-height:46px;border:1px solid #CBD5E1;border-ra
 .m-actions .danger{color:#b91c1c;border-color:#fca5a5}
 .m-status{font-size:13px;margin-top:12px;min-height:18px;color:#475569}
 .m-status.err{color:#b91c1c;font-weight:700}
-.toast{position:fixed;inset-inline:0;bottom:22px;margin:0 auto;width:fit-content;max-width:min(92vw,560px);background:#082F55;color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:0 auto;width:fit-content;max-width:min(92vw,560px);background:#082F55;color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
 .toast.show{opacity:1}
 .top{flex-wrap:wrap}.search{flex:1 1 220px;min-width:0}
 @media(max-width:1100px){.cal-layout{grid-template-columns:minmax(0,1fr)}}
@@ -510,5 +510,5 @@ siteStore.subscribe(st=>{
   reload(true).catch(()=>render(true))}});
 render(true);
 </script>
-<script type="module" src="../teacher-shell.js?v=20261227-calendario-biux"></script>
+<script type="module" src="../teacher-shell.js?v=20261228-panel-movil"></script>
 </body></html>

@@ -457,3 +457,16 @@ pointer-events none, translateY(16px).
     bucle. Crear usuario correo+contraseña en Firebase: pasos en
     `docs/FIREBASE-CREAR-USUARIO-PROFESOR.md`; la contraseña la escribe
     Mohamed en Firebase, nunca en chat ni en el repo.
+
+42. **Menú móvil del panel sin tapar (Mohamed, 2026-12-28).** En móvil
+    (<=900px) el menú azul del profesor mide
+    `min(320px, calc(100vw - 56px))`: a 390px son 320px y quedan 70px
+    visibles con velo para cerrar (velo z70 < menú z80, `aria-expanded`,
+    Escape y clic fuera cierran; cerrado = `visibility:hidden`, nunca
+    `.closed` abierto). Toast/status siempre z20, bajo el menú: jamás
+    tapa elementos del menú, y pulsar Modo noche/idioma/menú nunca
+    dispara «Procesando: Modo noche». El botón día/noche va en la barra
+    superior o junto al burger, nunca dentro del menú lateral, táctil
+    >=44px. Contenido móvil: escala 8pt, padding 16px, una columna,
+    `overflow-x:clip`, sin recorte a 390px; noche negra legible.
+    Evidencia: `docs/UX-PANEL-MOVIL-2026-12-28.md`.

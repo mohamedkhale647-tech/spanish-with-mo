@@ -28,7 +28,7 @@
 @media(max-width:900px){
  .side{position:fixed;inset-inline-start:0;top:0;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px #0006}
  [dir=rtl] .side{transform:translateX(105%)}
- .shell.open .side,.shell.closed .side{transform:none!important}
+ .shell.open .side{transform:none!important}
  .content{padding:20px 16px 36px!important}
  .top{padding:12px 16px!important}
 }
@@ -101,20 +101,50 @@ html:not([data-swm-theme="dark"]) .focus{background:#F8F7F3!important;border:1px
 html:not([data-swm-theme="dark"]) .toast{background:#082F55!important}
 .top .btn svg,.selbar svg.ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
 
-/* swm-movil-primero-20261227: panel/alumnos/tareas a 390px */
+/* swm-panel-movil-20261228: menu movil medido (ui-ux-pro-max, identidad Mohamed)
+   Menu <= min(320px,100vw-56px): siempre queda una franja visible para cerrar.
+   Toast/status z-index 20 < menu 80: nunca tapa elementos del menu.
+   Escala 8pt, tactil >=44px, texto >=16px, sin scroll horizontal a 390px. */
+html,body{overflow-x:clip;max-width:100%}
+.shell,.main,.content{min-width:0;max-width:100%}
+.side{box-sizing:border-box}
+.toast,#panelStatus{z-index:20!important;pointer-events:none;max-width:min(92vw,560px)}
+#panelStatus{pointer-events:auto}
+.swm-scrim{display:none}
+@media(max-width:900px){
+ .shell .side{position:fixed!important;inset-inline-start:0;top:0;height:100dvh;
+  width:min(320px,calc(100vw - 56px))!important;flex:0 0 min(320px,calc(100vw - 56px))!important;
+  max-width:calc(100vw - 56px);z-index:80;visibility:hidden;
+  transform:translateX(-105%);transition:transform .22s ease,visibility .22s;
+  padding-bottom:env(safe-area-inset-bottom)}
+ [dir=rtl] .shell .side{transform:translateX(105%)}
+ .shell.open .side{transform:none!important;visibility:visible}
+ .shell.closed .side,.shell.collapsed .side{transform:translateX(-105%)!important;visibility:hidden}
+ [dir=rtl] .shell.closed .side,[dir=rtl] .shell.collapsed .side{transform:translateX(105%)!important}
+ .swm-scrim{display:block;position:fixed;inset:0;z-index:70;border:0;padding:0;margin:0;
+  background:rgba(8,47,85,.45);opacity:0;pointer-events:none;transition:opacity .22s ease;cursor:pointer}
+ .shell.open~.swm-scrim,body.swm-menu-open .swm-scrim{opacity:1;pointer-events:auto}
+ .main{width:100%;flex:1 1 auto}
+ .content{padding:20px 16px 48px!important}
+ .top{padding:12px 16px!important;gap:8px!important;flex-wrap:wrap!important;align-items:center}
+ #burger{min-height:44px;min-width:44px}
+ .shell .side .nav a{min-height:48px;padding:12px 16px!important}
+ .shell .side .brand{padding-inline:16px}
+ .toast{bottom:calc(16px + env(safe-area-inset-bottom))!important;inset-inline:16px!important;
+  margin-inline:auto;width:fit-content}
+}
 @media(max-width:640px){
- .shell .side{width:min(300px,86vw)!important;flex:0 0 min(300px,86vw)!important}
- .shell .side .nav a{min-height:48px}
- .content{padding:18px 14px 44px!important}
- .top{padding:12px 14px!important;gap:10px!important;flex-wrap:wrap!important}
- .top .btn,.top button{min-height:44px}
+ .content{padding:16px 16px 48px!important}
+ .top{padding:12px 16px!important}
  .btn,.icon-btn,.chip{min-height:44px}
- .kpis{grid-template-columns:1fr 1fr!important;gap:12px!important}
- .grid{grid-template-columns:1fr!important;gap:14px!important}
- .card,.cal-card,.side-card,.selbar,.kpi{padding:18px!important}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ .card,.cal-card,.side-card,.selbar,.kpi{padding:16px!important;min-width:0}
  .selrow{flex-direction:column;align-items:stretch!important}
  .selrow select,.selrow input,.selrow .btn{width:100%;min-height:48px}
  table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
  input,select,textarea{font-size:16px;min-height:48px;max-width:100%}
  h1{font-size:clamp(26px,8vw,34px)!important}
+ img,video,iframe{max-width:100%}
 }
+@media(prefers-reduced-motion:reduce){.shell .side,.swm-scrim{transition:none}}

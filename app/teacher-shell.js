@@ -25,3 +25,15 @@ document.querySelectorAll(".logout-btn,.logout-top,.side .logout").forEach(b=>b.
 document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{const s=document.getElementById("shell");if(s)s.classList.remove("open","closed")}));
 
 
+
+// Menu movil 2026-12-28: velo para cerrar, aria-expanded y Escape.
+// El velo queda bajo el menu (z70<80) y el toast bajo ambos (z20).
+(function(){var shell=document.getElementById("shell");if(!shell)return;
+var scrim=document.createElement("button");scrim.type="button";scrim.className="swm-scrim";
+scrim.setAttribute("aria-label","Cerrar menú");document.body.appendChild(scrim);
+function sync(){var open=shell.classList.contains("open");
+document.body.classList.toggle("swm-menu-open",open);
+var b=document.getElementById("burger");if(b)b.setAttribute("aria-expanded",open?"true":"false")}
+scrim.addEventListener("click",function(){shell.classList.remove("open");sync()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){shell.classList.remove("open");sync()}});
+new MutationObserver(sync).observe(shell,{attributes:true,attributeFilter:["class"]});sync()})();
