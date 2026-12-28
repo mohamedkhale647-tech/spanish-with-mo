@@ -210,7 +210,7 @@ const empty=(t,s)=>`<div class="empty"><b>${t}</b><span>${s}</span></div>`;
 
 const swmIsTeacher=async u=>{try{const t=await u.getIdToken();
  const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t}});
- const j=await r.json().catch(()=>({}));return r.ok&&j.role==="teacher"}catch(e){return false}};
+ const j=await r.json().catch(()=>({}));return r.ok&&(j.role==="owner"||j.role==="teacher")}catch(e){return false}};
 const swmStudentOut=()=>{location.replace("/panel/")};
 onAuthStateChanged(auth,async u=>{window.__authUser=u;
  if(!u){$("gate").innerHTML='Entra primero con tu cuenta de profesor. <a href="/login/"><b>Entrar</b></a>';return}

@@ -87,5 +87,5 @@ if(box&&getApps().length){
  }
  onAuthStateChanged(auth,async u=>{if(!u)return;
  try{const t=await u.getIdToken();const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t}});
- const j=await r.json().catch(()=>({}));if(r.ok&&j.role==="teacher")load()}catch(e){}});
+ const j=await r.json().catch(()=>({}));if(r.ok&&(j.role==="owner"||j.role==="teacher"))load()}catch(e){}});
 }

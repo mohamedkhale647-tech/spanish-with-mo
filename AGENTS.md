@@ -441,3 +441,19 @@ pointer-events none, translateY(16px).
     honesto por código (user-not-found ≠ contraseña incorrecta).
     Probado 2026-12-28: `accounts:sendOobCode` PASSWORD_RESET al
     correo owner devolvió 200 (envío real aceptado por Firebase).
+
+41. **Sin bucle Comprobando en móvil (Mohamed, 2026-12-28).** Causa real:
+    páginas de profesor aceptaban solo `role==="teacher"` y rechazaban
+    `owner`, mandando a Mohamed a `/panel/`, que lo devolvía a
+    `/app/profesor/`: va-y-viene sin parar. Toda comprobación de staff
+    acepta el rol exacto que le toca (`owner`/`teacher`, y `assistant`
+    solo donde su grupo manda: alumnos/tareas/rendimiento/calendario/
+    presentación), nunca `teacher` a secas si el servidor devuelve
+    `owner`. Puerta Worker y guard: plazo total 3,5 s, un solo resultado
+    claro y como máximo UN movimiento automático por ruta en 20 s
+    (`swm_gate_auto`); sin sesión, denegado o timeout se quedan en la
+    tarjeta con botón, sin saltar solos a Entrar ni a Mi panel. Si la
+    cookie no se guardó, mensaje honesto y botón, nunca recargar en
+    bucle. Crear usuario correo+contraseña en Firebase: pasos en
+    `docs/FIREBASE-CREAR-USUARIO-PROFESOR.md`; la contraseña la escribe
+    Mohamed en Firebase, nunca en chat ni en el repo.

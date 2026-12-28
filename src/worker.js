@@ -4069,17 +4069,34 @@ const LOGIN="/login/?next="+encodeURIComponent(NEXT);
 const deadline=Date.now()+3500;
 const conPlazo=(p)=>Promise.race([p,new Promise((_,rej)=>
  setTimeout(()=>rej(new Error("plazo")),Math.max(1,deadline-Date.now())))]);
-const ir=(destino)=>{location.replace(destino)};
+// Anti-bucle: la puerta se mueve UNA sola vez por ruta en 20 s. Si el
+// navegador no guarda la cookie, se queda aquí con un resultado claro y
+// botones, nunca va-y-viene recargando (queja de Mohamed en el móvil).
+const irUnaVez=(destino)=>{
+ const key="swm_gate_auto";
+ let last={};try{last=JSON.parse(sessionStorage.getItem(key)||"{}")}catch(e){}
+ if(last.destino===destino&&Date.now()-Number(last.at||0)<20000){
+  m.textContent="Tu cuenta sí tiene acceso, pero el navegador no guardó la cookie de sesión. Pulsa «Entrar con mi correo» una vez y volverás a esta página.";
+  return false;
+ }
+ try{sessionStorage.setItem(key,JSON.stringify({destino,at:Date.now()}))}catch(e){}
+ if(destino===NEXT&&location.pathname+location.search===NEXT)location.reload();
+ else location.replace(destino);
+ return true;
+};
 try{
  const [{initializeApp,getApp},{getAuth,onAuthStateChanged}]=await conPlazo(Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]));
- const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_88", "authDomain": location.hostname, "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
+ const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": location.hostname, "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
  let app;try{app=initializeApp(cfg)}catch(e){app=getApp()}
  const auth=getAuth(app);
  const u=await conPlazo(new Promise(r=>{const off=onAuthStateChanged(auth,x=>{off();r(x)})}));
- if(!u){m.textContent="No hay sesión abierta. Te llevo a Entrar…";ir(LOGIN)}
- else{
+ if(!u){
+  // Sin sesión: resultado único y botón. Nada de saltar solo a Entrar,
+  // que en móvil lento parecía cargar y volver sin parar.
+  m.textContent="No hay sesión abierta en este teléfono. Pulsa «Entrar con mi correo».";
+ }else{
   const t=await conPlazo(u.getIdToken());
   const ctl=new AbortController();
   const corte=setTimeout(()=>ctl.abort(),Math.max(1,deadline-Date.now()));
@@ -4088,34 +4105,26 @@ try{
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error("access-cookie");
   const estado=j.access&&j.access.state;
-  const owner=j.role==="owner"||j.role==="teacher"||estado==="teacher";
+  const staff=["owner","teacher","assistant"].includes(j.role);
   const activeB11=estado==="active_b11";
   if(estado==="unverified"){
    m.textContent="Tu correo no está verificado todavía: abre el enlace de Firebase o entra con Google con el mismo correo asignado.";
-  }else if(owner){
-   // Owner nunca queda en la puerta: panel de profesor, o recarga de la
-   // página pedida ya con la cookie puesta.
-   ir(KIND==="auth"?"/app/profesor/":NEXT);
+  }else if(staff){
+   // Staff nunca queda en la puerta: su panel, o la página pedida ya con
+   // la cookie puesta. Una sola vez (irUnaVez).
+   irUnaVez(KIND==="auth"?(j.destination||"/app/profesor/"):NEXT);
   }else if(KIND==="teacher"){
-   ir("/panel/");
+   m.textContent="Esta cuenta es de alumno, no de profesor. Pulsa «Mi panel».";
   }else if(KIND==="b11"&&!activeB11){
-   ir("/panel/?acceso=pendiente");
+   m.textContent="Tu cuenta está registrada, pero Mo todavía no activó tu nivel B1.1 y tu grupo. Pulsa «Mi panel».";
   }else{
-   // Alumno en su panel/perfil o B1.1 activo en su sesión: la cookie ya
-   // está puesta; recargar abre la página. Una sola recarga por ruta para
-   // no entrar en bucle si el navegador bloquea la cookie.
-   const key="swm_gate_"+NEXT;
-   const last=Number(sessionStorage.getItem(key)||0);
-   if(Date.now()-last>15000){
-    sessionStorage.setItem(key,String(Date.now()));location.reload();
-   }else{
-    m.textContent="Tu cuenta sí tiene acceso, pero el navegador no guardó la cookie de sesión. Entra otra vez y volverás a esta página.";
-   }
+   // Alumno en su panel/perfil o B1.1 activo: cookie puesta, recargar
+   // abre la página. Una sola recarga; si la cookie no se guardó, para.
+   irUnaVez(NEXT);
   }
  }
 }catch(e){
- m.textContent="La comprobación tardó demasiado o falló. Te llevo a Entrar…";
- setTimeout(()=>ir(LOGIN),600);
+ m.textContent="La comprobación tardó demasiado o falló. Pulsa «Entrar con mi correo» una vez.";
 }
 </script></body></html>`;
   return new Response(html, { status: denied ? 403 : 401, headers: {

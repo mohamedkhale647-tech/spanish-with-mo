@@ -161,7 +161,7 @@
     if (!user) return;
     api("GET").then(function (j) {
       role = j.role; state = Object.assign(state, j.state || {});
-      if (role === "teacher") { document.body.classList.add("swm-es-profesor"); if (!btn) buildTeacher(); else renderTeacher(); }
+      if (role === "owner" || role === "teacher" || role === "assistant") { document.body.classList.add("swm-es-profesor"); if (!btn) buildTeacher(); else renderTeacher(); }
       else renderStudent();
     }).catch(function () { /* sin acceso B1: nada se muestra */ });
   }

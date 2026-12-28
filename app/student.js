@@ -113,6 +113,12 @@ export function init(page,title,sub){
   const previewAlumno=teacher&&new URLSearchParams(location.search).get("preview")==="alumno";
   if(teacher&&!previewAlumno){
     const dest={solicitudes:"/app/alumnos/",gestion:"/app/alumnos/"}[page]||"/app/profesor/";
+    // Anti-bucle: si el panel de profesor nos devuelve aquí en segundos,
+    // no rebotar otra vez; quedarse con un botón claro.
+    let last={};try{last=JSON.parse(sessionStorage.getItem("swm_gate_auto")||"{}")}catch(e){}
+    if(last.destino===dest&&Date.now()-Number(last.at||0)<8000){
+      $("body").innerHTML=`<div class="msg"><b>Eres el profesor.</b> El navegador no guardó la cookie de sesión. <a class="btn navy" href="/login/?next=${encodeURIComponent(dest)}">Entrar otra vez</a> <a class="btn" href="${dest}">Abrir mi panel</a></div>`;return}
+    try{sessionStorage.setItem("swm_gate_auto",JSON.stringify({destino:dest,at:Date.now()}))}catch(e){}
     $("body").innerHTML=`<div class="msg">Eres el profesor: te llevo a tu panel…</div>`;location.replace(dest);return}
   if(previewAlumno){
     $("teacherSlot").innerHTML=`<a class="btn navy" href="/app/profesor/">← Volver al panel del profesor</a>`;

@@ -496,7 +496,7 @@ onAuthStateChanged(auth,async u=>{
  if(!u){$("msg").className="cal-msg err";
   $("msg").innerHTML=`Entra primero con tu cuenta de profesor. <a class="btn navy" href="/login/?next=/app/calendario/">Entrar</a>`;return}
  try{const me=await api("GET","/api/me");
-  if(me.role!=="teacher"){$("msg").className="cal-msg err";
+  if(!["owner","teacher","assistant"].includes(me.role)){$("msg").className="cal-msg err";
    $("msg").textContent="Esta página es solo para el profesor. Te llevo a tu calendario…";
    setTimeout(()=>location.replace("/calendario/"),900);return}
   await reload();

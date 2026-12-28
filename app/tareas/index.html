@@ -411,7 +411,7 @@ async function load(){
 $("q").oninput=render;$("sort").onchange=render;$("ftype").onchange=render;
 const swmIsTeacher=async u=>{try{const t=await u.getIdToken();
  const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t}});
- const j=await r.json().catch(()=>({}));return r.ok&&j.role==="teacher"}catch(e){return false}};
+ const j=await r.json().catch(()=>({}));return r.ok&&(j.role==="owner"||j.role==="teacher"||j.role==="assistant")}catch(e){return false}};
 const swmStudentOut=()=>{location.replace("/panel/")};
 onAuthStateChanged(auth,async u=>{curUser=u;if(!u){$("msg").innerHTML=`Entra primero con tu cuenta de profesor. <a class="btn navy" href="/login/">Entrar</a>`;return}if(!(await swmIsTeacher(u))){$("msg").textContent="Solo para el profesor. Te llevo a tu panel de alumno…";swmStudentOut();return}load()});
 </script><script type="module" src="../teacher-shell.js?v=20261227-rutas"></script></body></html>
