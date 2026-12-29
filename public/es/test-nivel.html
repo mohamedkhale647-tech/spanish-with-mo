@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test de nivel · Spanish with Mo</title>
+<meta name="description" content="Test de nivel adaptativo de 21 tareas con temporizador: lectura, vocabulario, gramática, escucha, repetición y conversación grabada. Mo confirma tu nivel en la primera conversación.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-auditoria-total">
+<style>
+:root{--navy:#0E3A6E;--hover:#1A5FA0;--cream:#F8F6EF;--text:#33404F;--line:#E6DFD6;--card:#fff;--muted:#66788c}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{background:var(--cream);color:var(--text);font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.6;font-size:16px}
+[data-swm-theme="dark"]{--cream:#000;--card:#111;--text:#fff;--line:#333;--muted:#c9d4e2}
+[data-swm-theme="dark"] body{background:#000;color:#fff}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;background:var(--cream);border-bottom:1px solid var(--line);z-index:9}
+.wrap{max-width:860px;margin:auto;padding:0 18px}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:20px}
+[data-swm-theme="dark"] .brand,[data-swm-theme="dark"] h1,[data-swm-theme="dark"] h2{color:#fff}
+.brand img{width:42px;height:42px;object-fit:contain}
+.menu{margin-inline-start:auto;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+main{padding:38px 0 56px}
+h1{font-family:Newsreader,Georgia,serif;color:var(--navy);font-size:clamp(36px,7vw,56px);line-height:1.05;margin:0 0 10px}
+h2{color:var(--navy);margin:0 0 8px}
+.lead{font-size:18px;max-width:680px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(14,58,110,.07);margin-top:22px}
+label{font-weight:700;color:var(--navy);display:block;margin:16px 0 6px}
+[data-swm-theme="dark"] label{color:#fff}
+input[aria-invalid="true"]{border-color:#b3261e;outline:2px solid #b3261e;outline-offset:1px}
+input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--text);min-height:52px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:12px 18px;cursor:pointer;font:inherit;min-height:48px;display:inline-flex;align-items:center}
+.chip[aria-pressed="true"],.chip.sel{background:var(--navy);color:#fff;border-color:var(--navy);outline:2px solid var(--hover);outline-offset:2px}
+.chip:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:999px;padding:14px 26px;font-weight:800;font:inherit;cursor:pointer;min-height:52px;margin-top:20px}
+.btn:hover{background:var(--hover)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--card);color:var(--navy)}
+[data-swm-theme="dark"] .btn.ghost{color:#fff}
+.prog{color:var(--muted);font-weight:700;letter-spacing:.04em}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 20px}
+.bar i{display:block;height:100%;background:var(--navy);width:0;transition:width .3s}
+.q{font-size:clamp(21px,4.5vw,27px);font-weight:800;color:var(--navy);line-height:1.35}
+[data-swm-theme="dark"] .q{color:#fff}
+.opts{display:grid;gap:12px;margin-top:18px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);font:inherit;cursor:pointer;min-height:56px}
+.opt b{flex:0 0 34px;height:34px;border-radius:50%;background:var(--cream);display:grid;place-items:center;color:var(--navy)}
+.opt[aria-pressed="true"]{border-color:var(--navy);outline:2px solid var(--navy)}
+.note{color:var(--muted);font-size:15px}
+.msg{margin-top:16px;font-weight:700}
+.lvl{font-family:Newsreader,Georgia,serif;font-size:64px;color:var(--navy);margin:4px 0}
+[data-swm-theme="dark"] .lvl{color:#fff}
+audio{width:100%;margin-top:14px}
+.rec{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.timer{font-size:28px;font-weight:800;color:var(--navy);margin:4px 0}
+.skillrow{display:grid;grid-template-columns:130px 1fr 52px;gap:10px;align-items:center;margin:8px 0}
+.skillbar{margin:0}
+@media(max-width:480px){.skillrow{grid-template-columns:104px 1fr 46px}}
+[data-swm-theme="dark"] .timer{color:#fff}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--hover);outline-offset:2px}
+@media(max-width:480px){.card{padding:18px}.btn{width:100%}.rec .btn{width:auto;flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* swm-test-nivel-lectura-20261227: sin recorte, logo encajado, aire */
+html,body{max-width:100%;overflow-x:clip}
+body>header,body>main,body>footer{max-width:100%}
+html body .wrap{width:min(860px,calc(100% - 36px));max-width:860px;margin-inline:auto;padding-inline:0}
+header .nav{flex-wrap:wrap;row-gap:10px}
+header .brand{flex:0 1 auto;min-width:0;white-space:normal}
+header .brand img{width:46px!important;height:46px!important;flex:0 0 46px;object-fit:contain!important;object-position:center;padding:0!important;background:#fff;border:1px solid var(--line);border-radius:13px;box-sizing:border-box}
+header .menu{flex-wrap:wrap;justify-content:flex-end;min-width:0}
+header #swm-theme-btn{min-height:44px;flex:0 0 auto}
+main{padding:clamp(28px,5vw,48px) 0 64px}
+h1{font-size:clamp(38px,6vw,54px);overflow-wrap:break-word}
+.lead,.note{max-width:720px}
+.card{padding:clamp(20px,4vw,32px);max-width:100%;min-width:0}
+.readbox{margin-top:20px;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--cream);display:grid;gap:14px}
+[data-swm-theme="dark"] .readbox{background:#000}
+.readbox p{margin:0}
+.readrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.readrow .btn{margin-top:0;flex:1 1 220px}
+.readstatus{font-weight:700;color:var(--navy)}
+[data-swm-theme="dark"] .readstatus{color:#fff}
+.readbox audio{width:100%}
+@media(max-width:768px){
+ html body .wrap{width:calc(100% - 32px)}
+ header .menu{order:3;width:100%;margin-inline-start:0;justify-content:flex-start}
+ header #swm-theme-btn{margin-inline-start:auto}
+}
+@media(max-width:480px){
+ html body .wrap{width:calc(100% - 28px)}
+ header .brand{font-size:18px}
+ header .brand img{width:42px!important;height:42px!important;flex-basis:42px}
+ header .menu{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%}
+ header .menu a{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center}
+ h1{font-size:clamp(34px,11vw,42px)}
+ .lead{font-size:17px}
+ .card{padding:20px 18px}
+ .readbox{padding:18px 16px}
+ .readrow .btn{flex:1 1 100%;width:100%}
+}
+
+</style>
+<style id="swm-test-visible-20261228">
+/* Visible batch: Test de nivel. Contract palette navy/cream/gold. */
+:root{--navy:#0F2744;--hover:#16365C;--cream:#FAF8F3;--gold:#C99A2E;--gold-dark:#8A6A1F;--text:#243447;--line:#E2E8F0;--muted:#5B6B7D}
+.skip{position:absolute;inset-inline-start:16px;top:-64px;z-index:100;background:var(--navy);color:#fff;padding:12px 18px;border-radius:0 0 12px 12px;font-weight:700;transition:top .15s}
+.skip:focus{top:0}
+header{background:var(--navy);border-bottom:4px solid var(--gold)}
+header .brand{color:#fff}
+header .brand img{background:#fff;border-radius:12px}
+header .menu a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;color:#EAF1F8;font-weight:600}
+header .menu a:hover{background:rgba(255,255,255,.12);color:#fff}
+header #swm-theme-btn{min-height:44px}
+.kicker{color:var(--gold-dark);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(42px,7vw,64px)}
+.lead{font-size:19px;line-height:1.65}
+.card{border-top:4px solid var(--gold);border-radius:22px;box-shadow:0 18px 44px rgba(15,39,68,.09)}
+.card h2{font-size:clamp(26px,4vw,34px)}
+fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
+legend{font-weight:700;color:var(--navy);padding:0;margin-bottom:6px}
+input{background:#fff;border:1px solid var(--line);border-radius:14px;font-size:16px}
+input:focus{border-color:var(--gold);outline:3px solid rgba(201,154,46,.35);outline-offset:1px}
+.chip{min-height:52px;padding:12px 20px;font-weight:700;background:#fff}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed="true"],.chip.sel{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold);outline:none}
+a.chip{color:var(--navy)}
+.btn{background:var(--gold);color:var(--navy);border-color:var(--gold);border-radius:14px;min-height:54px;padding:14px 30px;box-shadow:0 14px 30px rgba(201,154,46,.28)}
+.btn:hover{background:#B98A24}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--navy);box-shadow:none}
+.btn:disabled{box-shadow:none}
+.prog{color:var(--gold-dark);text-transform:uppercase;font-size:13px}
+.bar{height:12px;background:#E8EDF3}
+.bar i{background:linear-gradient(90deg,var(--gold),var(--navy))}
+.q{color:var(--navy)}
+.opt{border-radius:16px;min-height:60px;background:#fff}
+.opt b{background:var(--cream);border:1px solid var(--gold);color:var(--navy)}
+.opt:hover{border-color:var(--gold)}
+.opt[aria-pressed="true"]{border-color:var(--navy);background:#EEF3F9;outline:2px solid var(--gold)}
+.timer{font-variant-numeric:tabular-nums;color:var(--navy)}
+.readbox{background:var(--cream);border:1px solid var(--line);border-inline-start:4px solid var(--gold)}
+#res .lvl{color:var(--navy);font-size:clamp(56px,10vw,84px);line-height:1}
+.skillrow b{color:var(--navy)}
+footer{border-top:4px solid var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html[data-swm-theme="dark"] header{background:#000}
+html[data-swm-theme="dark"] .card{background:#000;border-color:#2b2b2b}
+html[data-swm-theme="dark"] legend{color:#fff}
+html[data-swm-theme="dark"] input,html[data-swm-theme="dark"] .chip,html[data-swm-theme="dark"] .opt{background:#111;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] .chip[aria-pressed="true"]{background:#fff;color:#000}
+html[data-swm-theme="dark"] .btn.ghost{color:#fff;border-color:#fff}
+html[data-swm-theme="dark"] .bar{background:#222}
+html[data-swm-theme="dark"] .opt[aria-pressed="true"]{background:#1a1a1a}
+html[data-swm-theme="dark"] #res .lvl,html[data-swm-theme="dark"] .skillrow b{color:#fff}
+@media(max-width:640px){.btn{width:100%}.rec .btn{flex:1 1 100%}.chip{flex:1 1 auto;justify-content:center}header .menu{order:3;width:100%;margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){.skip{transition:none}}
+</style></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><div class="wrap nav">
+<a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo" width="120" height="120"><span>Spanish with Mo</span></a>
+<nav class="menu" aria-label="Principal">
+<a href="/sesiones/">Sesiones</a><a href="/expresiones/">Expresiones</a>
+<a href="/login/">Entrar</a></nav></div></header>
+<main id="contenido"><div class="wrap">
+<p class="kicker">Test de nivel · Hasta B1</p>
+<h1>Test de nivel</h1>
+<p class="lead">21 tareas con temporizador en unos 12 a 20 minutos: lectura en voz alta grabada (5 frases), vocabulario y gramática (5 y 5), escucha difícil (3), escucha y repite (2) y tu grabación hablando.</p>
+<p class="note">Ítems originales orientados por los descriptores CEFR/PCIC del Instituto Cervantes, DELE y RAE. Si aciertas, las tareas suben de nivel; si fallas, bajan solas. Al final ves tu nivel, tu fluidez y tus puntos débiles, y Mo confirma todo en la primera conversación.</p>
+<section class="card" id="intro" aria-labelledby="intro-titulo">
+<h2 id="intro-titulo">Antes de empezar</h2>
+<label for="name">Tu nombre</label>
+<input id="name" autocomplete="name" placeholder="Tu nombre">
+<fieldset><legend>¿Cómo te contacta Mo? Elige uno</legend>
+<div class="chips" id="contactType">
+<button type="button" class="chip" data-v="phone" aria-pressed="true">Mi teléfono</button>
+<button type="button" class="chip" data-v="gmail" aria-pressed="false">Mi Gmail</button>
+</div></fieldset>
+<div id="phoneBox"><label for="phone">Teléfono / WhatsApp</label>
+<input id="phone" inputmode="tel" autocomplete="tel" placeholder="01012345678" pattern="01[0125][0-9]{8}|\+[1-9][0-9]{7,14}" title="Móvil egipcio 01xxxxxxxxx o internacional con +"></div>
+<div id="gmailBox" hidden><label for="gmail">Gmail</label>
+<input id="gmail" type="email" autocomplete="email" placeholder="tunombre@gmail.com" pattern="[A-Za-z0-9._%+\-]+@gmail\.com" title="Debe terminar en @gmail.com"></div>
+<fieldset><legend>¿Qué nivel crees que tienes?</legend>
+<div class="chips" id="chosen">
+<button type="button" class="chip" data-v="A1" aria-pressed="false">A1 · Empiezo</button>
+<button type="button" class="chip" data-v="A2" aria-pressed="false">A2 · Me defiendo</button>
+<button type="button" class="chip" data-v="B1" aria-pressed="false">B1 · Conversación</button>
+<button type="button" class="chip" data-v="No sé" aria-pressed="true">No sé</button>
+</div></fieldset>
+<input id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<button class="btn" id="start" type="button">Empezar el test</button>
+<p class="msg" id="introMsg" role="status" aria-live="polite"></p>
+</section>
+<section class="card" id="quiz" hidden>
+<p class="prog" id="prog"></p><p class="timer" id="taskTimer" role="timer"></p><div class="bar" role="progressbar" aria-label="Progreso del test" aria-valuemin="0" aria-valuemax="21"><i id="fill"></i></div>
+<p class="q" id="stim" hidden></p>
+<p class="q" id="q"></p>
+<div class="opts" id="opts"></div>
+<button class="btn" id="next" type="button" disabled>Siguiente</button>
+<p class="note">Sin nota y sin rojo: solo medimos dónde empiezas.</p>
+</section>
+<section class="card" id="speak" hidden aria-labelledby="speak-titulo">
+<p class="prog">Conversación · Tarea 21 de 21</p>
+<div class="bar"><i style="width:93%"></i></div>
+<h2 id="speak-titulo">Ahora habla tú</h2>
+<p class="q" id="prompt"></p>
+<p class="note">Graba entre 20 y 60 segundos. Habla sin leer: tu grabación llega a Mo con tu resultado.</p>
+<div class="rec">
+<button class="btn" id="recBtn" type="button">Grabar mi voz</button>
+<span class="timer" id="timer">0:00</span>
+</div>
+<audio id="preview" controls preload="none" hidden></audio>
+<button class="btn" id="send" type="button" disabled>Enviar mi resultado a Mo</button>
+<p class="msg" id="speakMsg" role="status" aria-live="polite"></p>
+</section>
+<section class="card" id="res" hidden aria-live="polite">
+<p class="prog">Resultado</p>
+<p>Tu nivel recomendado es</p>
+<p class="lvl" id="lvl"></p>
+<p id="why"></p><p id="fluency"></p><div id="skillBars"></div><p id="weak"></p><p id="skills"></p>
+<p class="msg" id="saveMsg"></p>
+<div class="chips">
+<a class="chip" id="wa" target="_blank" rel="noopener" href="https://wa.me/201093486391">Hablar con Mo por WhatsApp</a>
+<a class="chip" href="/#reserva">Reservar mi plaza</a>
+<a class="chip" href="/sesiones/">Ver las sesiones</a>
+</div>
+<button class="btn ghost" id="again" type="button">Repetir el test</button>
+</section>
+</div></main>
+<footer><div class="wrap">© 2026 Spanish with Mo</div></footer>
+<script src="/assets/swm-plugins.js?v=20261227-lectura-grabada" defer></script>
+<script src="/assets/swm-placement.js?v=20261227-lectura-grabada" defer></script>
+<script src="/assets/swm-theme.js?v=20261227-auditoria-total" defer></script>
+<script src="/assets/visitas.js" defer></script>
+</body></html>

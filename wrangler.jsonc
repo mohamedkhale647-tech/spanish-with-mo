@@ -1,90 +1,14 @@
 {
-  "assets": {
-    "binding": "ASSETS",
-    "directory": "./",
-    "run_worker_first": ["/*"]
-  },
-  "compatibility_date": "2026-12-22",
-  "triggers": { "crons": ["17 3 * * *"] }, // borra audios de tareas >40 días
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_id": "605b9296-7526-4373-8869-70cbe0353154",
-      "database_name": "spanish-dp"
-    }
-  ],
+  "name": "spanish-with-mo-preview",
   "main": "src/worker.js",
-  "name": "spanish-with-mo-site",
-  "vars": {
-    "OWNER_EMAILS": "mohammed.kh01093@gmail.com,spanishwithmo.egy@gmail.com",
-    "STUDENT_ONLY_EMAILS": "mohamedkhale647@gmail.com"
-  },
-  "durable_objects": {
-    "bindings": [
-      {
-        "name": "CHAT_ROOMS",
-        "class_name": "GroupChatRoom"
-      }
-    ]
-  },
-  "migrations": [
-    {
-      "tag": "v1",
-      "new_sqlite_classes": [
-        "GroupChatRoom"
-      ]
-    }
-  ],
-  // Vectorize (búsqueda semántica): el índice debe existir ANTES de enlazarlo
-  // o el despliegue falla. Paso de Mo en el panel: AI → Vectorize →
-  // Create index → nombre "spanish-with-mo-search", dimensions 1024,
-  // metric cosine. O por CLI: npx wrangler vectorize create
-  // spanish-with-mo-search --dimensions=1024 --metric=cosine
-  // Después se añade aquí: "vectorize":[{"binding":"VECTORIZE",
-  // "index_name":"spanish-with-mo-search"}] y se redespliega; el Worker
-  // llena el índice solo en la primera búsqueda. Mientras tanto la
-  // búsqueda funciona con embeddings en D1 (ver /api/search).
-  "ai": {
-    "binding": "AI"
-  },
-  // Workers KV (plan gratuito): binding sin id = Cloudflare aprovisiona el
-  // namespace solo al desplegar desde GitHub; Mo no tiene que crearlo en el
-  // panel ni pegar ninguna clave. Caché SOLO de datos públicos (catálogo
-  // seguro, niveles, WhatsApp Business público); D1 es la fuente de verdad
-  // y si KV no responde el Worker cae a memoria + D1 con aviso en /api/health.
-  "kv_namespaces": [
-    {
-      "binding": "PUBLIC_CACHE"
-    }
-  ],
-  // AI Search (plan gratuito): namespace creado por Mo "spanish-with-mo",
-  // instancia "broken-art-8512". El binding no necesita clave y el Worker
-  // sube/indexa solo el catálogo seguro con items.upload; Mo no tiene que
-  // usar Upload files. Mientras procesa, responde la búsqueda D1.
-  // Analytics Engine (plan gratuito 100k puntos/día): el dataset se crea
-  // solo en la primera escritura; Mo no tiene que pulsar Create Dataset.
-  // Solo eventos agregados sin datos personales; D1 guarda el agregado
-  // diario para el panel del profesor (cuotas y aviso antes de agotar).
-  "analytics_engine_datasets": [
-    {
-      "binding": "ANALYTICS",
-      "dataset": "spanish_with_mo_events"
-    }
-  ],
-  // Images Transformations (plan gratuito 5.000 únicas/mes): sin zona ni
-  // dominio propio, la interfaz URL se activa a nivel Worker para
-  // workers.dev. Solo se permiten miniaturas de YouTube como origen
-  // externo; las fotos de sesiones ya van WebP incrustadas con crédito.
-  "images": {
-    "url_transformations": {
-      "enabled": true,
-      "allowed_origins": ["i.ytimg.com"]
-    }
-  },
-  "ai_search_namespaces": [
-    {
-      "binding": "AI_SEARCH",
-      "namespace": "spanish-with-mo"
-    }
-  ]
+  "compatibility_date": "2026-12-29",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
 }

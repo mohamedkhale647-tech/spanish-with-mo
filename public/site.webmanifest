@@ -1,0 +1,16 @@
+{
+  "name": "Spanish with Mo",
+  "short_name": "Spanish with Mo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F6EF",
+  "theme_color": "#0E3A6E",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

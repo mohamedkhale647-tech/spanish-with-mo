@@ -1,0 +1,7 @@
+{
+  "name": "spanish-with-mo-preview",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "4.54.0"
+  }
+}
