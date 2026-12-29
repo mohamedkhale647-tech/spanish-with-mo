@@ -26,6 +26,7 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
 | SWM-D18 | /api/auth-mode | Consultar email staff | Decisión consciente + rate-limit | Oráculo boolean sin auth | Media | Diseño para revelar contraseña staff | Rate-limit 20/min IP+correo + rechazo cross-site (sintético 200/403/429); oráculo en sí pendiente de decisión de Mohamed | node worker sintético | OPEN | Decisión seguridad pendiente |
 | SWM-D19 | /login/ | Usuario ya dentro abre login | Ir a su panel o aviso | Veía login otra vez | Baja | Sin redirect por sesión en login | Redirect a destino confirmado por rol; error/salir/enlace se quedan para cambiar cuenta; fallo de confirmación no deja página muerta | Playwright sintético D19 x2 + 401 | FIXED-LOCAL | evidence/task1-closure-20261229 |
 | SWM-D20 | /pagos/ | Sin registro de pago | No inventar cero | «0 Pagos registrados» | Baja | KPI cuenta registros ausentes como 0 | KPI «Sin registro» + vacío honesto; cuota demo intacta | Playwright pagos-390 | FIXED-LOCAL | evidence/task1-closure-20261229/pagos-390.png |
+| SWM-D21 | /, /sesiones/, nav alumno | Buscar niveles/unidades | Home→Levels→Units→Sessions, URL propia | Niveles/unidades enterrados, scroll duplicado, B1.1 foco único | Alta | IA plana 12 destinos + catálogo duplicado | /niveles/ + /unidades/, discovery Home, nav 14 agrupada, móvil 5+drawer, duplicado Sesiones oculto | html.ia-redesign-visible + Playwright 390/1440/RTL | FIXED-LOCAL | docs/evidence/ia-20261230/ |
 
 ## Mapa tracker existente (sin filas nuevas)
 

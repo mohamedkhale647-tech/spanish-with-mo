@@ -1,0 +1,69 @@
+/* swm-ia-redesign-20261230 */
+(function(){if(window.__swmIA)return;window.__swmIA=1;
+var lang='es';try{lang=(localStorage.getItem('swm_lang')||document.documentElement.lang||'es').slice(0,2)}catch(e){lang=(document.documentElement.lang||'es').slice(0,2)}
+var T={
+ es:{route:'Elige tu ruta',routeSub:'Primero el nivel, después la unidad y luego cada sesión. Sin buscar entre secciones largas.',levels:'Niveles',units:'Unidades',sessions:'Sesiones',home:'Inicio',tasks:'Tareas',more:'Más',active:'Activo ahora',soon:'Próximamente',seeLevel:'Ver nivel',seeUnit:'Ver unidad',seeSessions:'Ver las 8 sesiones',preview:'Vista breve',a1:'Empiezas desde cero y hablas de ti, tu familia y tu día.',a2:'Te defiendes en viajes, compras, rutinas y planes.',b1:'Hablas de tu vida, tus metas y tus decisiones. B1.1 está activo.',levelsTitle:'Niveles hasta B1',levelsLead:'Tres niveles para descubrir paso a paso. Solo B1.1 está activo ahora; A1 y A2 se muestran como ruta, sin prometer fechas.',unitsTitle:'Unidades A1.1 a B1.3',unitsLead:'Cada unidad tiene su propia página. B1.1 abre sus 8 sesiones; las demás quedan marcadas Próximamente.',note:'El contenido completo sigue protegido por tu cuenta activada. Esta vista no inventa avance, fechas ni disponibilidad.'},
+ en:{route:'Choose your path',routeSub:'First the level, then the unit, then each session. No searching through long sections.',levels:'Levels',units:'Units',sessions:'Sessions',home:'Home',tasks:'Assignments',more:'More',active:'Active now',soon:'Coming soon',seeLevel:'View level',seeUnit:'View unit',seeSessions:'View the 8 sessions',preview:'Preview',a1:'Start from zero and talk about yourself, family and your day.',a2:'Handle travel, shopping, routines and plans.',b1:'Talk about your life, goals and decisions. B1.1 is active.',levelsTitle:'Levels up to B1',levelsLead:'Three levels to explore step by step. Only B1.1 is active now; A1 and A2 are shown as a path, with no promised dates.',unitsTitle:'Units A1.1 to B1.3',unitsLead:'Each unit has its own page. B1.1 opens its 8 sessions; the rest are marked Coming soon.',note:'Full content remains protected by your activated account. This view invents no progress, dates or availability.'},
+ ar:{route:'اختار طريقك',routeSub:'الأول المستوى، وبعدين الوحدة، وبعدين كل جلسة. من غير ما تدور في أقسام طويلة.',levels:'المستويات',units:'الوحدات',sessions:'الجلسات',home:'الرئيسية',tasks:'الواجبات',more:'المزيد',active:'شغال دلوقتي',soon:'قريبًا',seeLevel:'شوف المستوى',seeUnit:'شوف الوحدة',seeSessions:'شوف الـ8 جلسات',preview:'نظرة سريعة',a1:'تبدأ من الصفر وتتكلم عن نفسك وعيلتك ويومك.',a2:'تتصرف في السفر والشراء والروتين والخطط.',b1:'تتكلم عن حياتك وأهدافك وقراراتك. B1.1 شغال دلوقتي.',levelsTitle:'المستويات لحد B1',levelsLead:'ثلاثة مستويات تكتشفهم خطوة خطوة. B1.1 بس شغال دلوقتي، وA1 وA2 باينين كطريق من غير وعد بمواعيد.',unitsTitle:'الوحدات من A1.1 لحد B1.3',unitsLead:'كل وحدة ليها صفحتها. B1.1 بيفتح الـ8 جلسات، والباقي مكتوب عليه قريبًا.',note:'المحتوى الكامل لسه محمي بحسابك المفعّل. الصفحة دي مش بتخترع تقدم ولا مواعيد ولا توفر.'}
+}[lang]||null; if(!T)T={route:'Elige tu ruta',routeSub:'Primero el nivel, después la unidad y luego cada sesión.',levels:'Niveles',units:'Unidades',sessions:'Sesiones',home:'Inicio',tasks:'Tareas',more:'Más',active:'Activo ahora',soon:'Próximamente',seeLevel:'Ver nivel',seeUnit:'Ver unidad',seeSessions:'Ver las 8 sesiones',preview:'Vista breve',a1:'Empiezas desde cero.',a2:'Te defiendes en lo cotidiano.',b1:'B1.1 está activo.',levelsTitle:'Niveles hasta B1',levelsLead:'Solo B1.1 está activo ahora.',unitsTitle:'Unidades A1.1 a B1.3',unitsLead:'Cada unidad tiene su propia página.',note:'Contenido completo solo con cuenta activada.'};
+var icons={levels:'M4 20V10M10 20V4M16 20v-7M2 20h20',units:'M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v7H4zM13 14h7v7h-7z'};
+function icon(p){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'}
+function enhanceNav(){
+ document.querySelectorAll('.side .nav').forEach(function(nav){
+  if(nav.dataset.ia)return; nav.dataset.ia='1';
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var learn=links.find(function(a){return a.getAttribute('href')==='/aprendizaje/'});
+  [['/niveles/',T.levels,icons.levels],['/unidades/',T.units,icons.units]].forEach(function(x){
+   if(nav.querySelector('a[href="'+x[0]+'"]'))return;
+   var a=document.createElement('a');a.href=x[0];a.innerHTML=icon(x[2])+'<span>'+x[1]+'</span>';
+   if(location.pathname===x[0]){a.className='on';a.setAttribute('aria-current','page')}
+   if(learn&&learn.nextSibling)nav.insertBefore(a,learn.nextSibling);else nav.appendChild(a); learn=a;
+  });
+  var groups=[[0,'Aprende'],[5,'Tu curso'],[11,'Cuenta']];
+  var all=[].slice.call(nav.querySelectorAll('a'));
+  groups.slice().reverse().forEach(function(g){if(all[g[0]]){var s=document.createElement('span');s.className='ia-group';s.textContent=g[1];nav.insertBefore(s,all[g[0]])}});
+ });
+ document.querySelectorAll('.mobile-nav').forEach(function(nav){
+  if(nav.dataset.ia)return; nav.dataset.ia='1';
+  var more=nav.querySelector('button');
+  nav.innerHTML='';
+  [[T.home,'/panel/'],[T.levels,'/niveles/'],[T.sessions,'/sesiones/'],[T.tasks,'/mis-tareas/']].forEach(function(x){
+   var a=document.createElement('a');a.href=x[1];a.textContent=x[0];
+   if(location.pathname===x[1]||(x[1]==='/sesiones/'&&location.pathname.indexOf('/sesiones/')===0)){a.className='on';a.setAttribute('aria-current','page')}
+   nav.appendChild(a);
+  });
+  if(more){more.textContent=T.more;nav.appendChild(more)}
+ });
+}
+function home(){
+ if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+ if(document.querySelector('.ia-discovery'))return;
+ var hero=document.querySelector('.hero'); if(!hero)return;
+ var s=document.createElement('section');s.className='ia-discovery';s.setAttribute('aria-labelledby','ia-route-title');
+ s.innerHTML='<p class="ia-kicker">'+T.levels+' · A1 · A2 · B1</p><h2 id="ia-route-title">'+T.route+'</h2><p>'+T.routeSub+'</p><div class="ia-levels">'+
+ [['A1',T.a1,'/sesiones/a1/',T.soon],['A2',T.a2,'/sesiones/a2/',T.soon],['B1',T.b1,'/sesiones/b1/',T.active]].map(function(x){
+  return '<a class="ia-level" href="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[3]+'</span><p>'+x[1]+'</p><em>'+T.seeLevel+' →</em></a>'}).join('')+'</div>';
+ hero.after(s);
+ document.querySelectorAll('a[href="#niveles"]').forEach(function(a){a.href='/niveles/'});
+ document.querySelectorAll('a[href="#curso-b11"]').forEach(function(a){if(a.textContent.indexOf('Ver el curso')>-1)a.href='/sesiones/b1/b1-1/'});
+}
+var unitData=[['A1.1','/sesiones/a1/a1-1/',0],['A1.2','/sesiones/a1/a1-2/',0],['A1.3','/sesiones/a1/a1-3/',0],['A2.1','/sesiones/a2/a2-1/',0],['A2.2','/sesiones/a2/a2-2/',0],['A2.3','/sesiones/a2/a2-3/',0],['B1.1','/sesiones/b1/b1-1/',1],['B1.2','/sesiones/b1/b1-2/',0],['B1.3','/sesiones/b1/b1-3/',0]];
+function page(){
+ var kind=document.body&&document.body.dataset.iaPage; if(!kind)return;
+ var isLevels=kind==='niveles';
+ var cards=isLevels?[['A1',T.a1,'/sesiones/a1/',0],['A2',T.a2,'/sesiones/a2/',0],['B1',T.b1,'/sesiones/b1/',1]].map(function(x){
+  return '<article class="ia-card'+(x[3]?' is-active':'')+'"><span class="ia-tag">'+(x[3]?T.active:T.soon)+'</span><div class="ia-code">'+x[0]+'</div><h2>'+x[0]+'.1 · '+x[0]+'.2 · '+x[0]+'.3</h2><p>'+x[1]+'</p><a href="'+x[2]+'">'+T.seeLevel+' →</a></article>'}).join('')
+ :unitData.map(function(x){return '<article class="ia-card'+(x[2]?' is-active':'')+'"><span class="ia-tag">'+(x[2]?T.active+' · 8 '+T.sessions:T.soon)+'</span><div class="ia-code">'+x[0]+'</div><h2>'+x[0]+'</h2><p>'+(x[2]?T.b1:T.preview+' · '+T.soon)+'</p><a href="'+x[1]+'">'+(x[2]?T.seeSessions:T.seeUnit)+' →</a></article>'}).join('');
+ document.body.innerHTML='<div class="ia-shell"><header class="ia-top"><div class="ia-top-in"><a class="ia-brand" href="/"><span>Spanish with Mo</span></a><nav aria-label="Principal"><a href="/panel/">'+T.home+'</a><a href="/niveles/"'+(isLevels?' aria-current="page"':'')+'>'+T.levels+'</a><a href="/unidades/"'+(!isLevels?' aria-current="page"':'')+'>'+T.units+'</a><a href="/sesiones/">'+T.sessions+'</a></nav></div></header><main class="ia-main" id="contenido"><nav class="ia-crumb" aria-label="Breadcrumb"><a href="/">'+T.home+'</a><span aria-hidden="true">›</span><span aria-current="page">'+(isLevels?T.levels:T.units)+'</span></nav><h1>'+(isLevels?T.levelsTitle:T.unitsTitle)+'</h1><p class="ia-lead">'+(isLevels?T.levelsLead:T.unitsLead)+'</p><div class="ia-grid">'+cards+'</div><p class="ia-note">'+T.note+'</p></main><nav class="ia-mobile" aria-label="Accesos principales"><a href="/panel/">'+T.home+'</a><a href="/niveles/"'+(isLevels?' aria-current="page"':'')+'>'+T.levels+'</a><a href="/sesiones/">'+T.sessions+'</a><a href="/mis-tareas/">'+T.tasks+'</a><a href="/aprendizaje/">'+T.more+'</a></nav></div>';
+}
+function sesiones(){
+ if(location.pathname!=='/sesiones/'&&location.pathname!=='/sesiones')return;
+ var content=document.querySelector('.content'); if(!content||content.dataset.ia)return; content.dataset.ia='1';
+ var crumb=content.querySelector('.crumb'); if(crumb)crumb.innerHTML='<a href="/niveles/">'+T.levels+'</a> › <a href="/unidades/">'+T.units+'</a> › '+T.sessions;
+ content.querySelectorAll('.sessions-section-kicker,.sessions-section-title').forEach(function(el){el.hidden=true});
+ var grids=content.querySelectorAll('.grid'); if(grids[1])grids[1].hidden=true;
+}
+function run(){page();home();enhanceNav();sesiones()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+new MutationObserver(function(){enhanceNav();sesiones()}).observe(document.documentElement,{childList:true,subtree:true});
+})();
