@@ -1,39 +1,93 @@
-(function(){var KEY='swm_theme';function saved(){try{return localStorage.getItem(KEY)}catch(e){return null}}function apply(t){document.documentElement.setAttribute('data-swm-theme',t);var b=document.getElementById('swm-theme-btn');if(b){b.textContent=t==='dark'?'☀ Modo día':'☾ Modo noche';b.setAttribute('aria-pressed',t==='dark'?'true':'false');b.title=t==='dark'?'Cambiar a modo día':'Cambiar a modo noche'}}var initial=saved()==='dark'?'dark':'light';apply(initial);function insert(){if(document.getElementById('swm-theme-btn')||!document.body)return;var b=document.createElement('button');b.id='swm-theme-btn';b.type='button';b.className='swm-theme-btn';b.onclick=function(){var next=document.documentElement.getAttribute('data-swm-theme')==='dark'?'light':'dark';try{localStorage.setItem(KEY,next)}catch(e){}apply(next)};var host=document.querySelector('header .wrap.nav,header .nav,.top,header,.header');var burger=document.getElementById('burger');if(host){host.appendChild(b)}else if(burger&&burger.parentNode){burger.parentNode.insertBefore(b,burger.nextSibling)}else{b.classList.add('swm-theme-float');document.body.appendChild(b)}apply(document.documentElement.getAttribute('data-swm-theme')||initial)}var tries=0;function attempt(){if(document.getElementById('swm-theme-btn'))return;var host=document.body&&document.querySelector('header .wrap.nav,header .nav,.top,header,.header,#burger');if(host||tries>=40){insert();return}tries++;setTimeout(attempt,100)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attempt);else attempt()})();
+(function(){var KEY='swm_theme';function saved(){try{return localStorage.getItem(KEY)}catch(e){return null}}function apply(t){document.documentElement.setAttribute('data-swm-theme',t);var b=document.getElementById('swm-theme-btn');if(b){b.innerHTML=(t==='dark'?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Modo día</span>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg><span>Modo noche</span>');b.setAttribute('aria-pressed',t==='dark'?'true':'false');b.title=t==='dark'?'Cambiar a modo día':'Cambiar a modo noche'}}var initial=saved()==='dark'?'dark':'light';apply(initial);function insert(){if(document.getElementById('swm-theme-btn')||!document.body)return;var b=document.createElement('button');b.id='swm-theme-btn';b.type='button';b.className='swm-theme-btn';b.onclick=function(){var next=document.documentElement.getAttribute('data-swm-theme')==='dark'?'light':'dark';try{localStorage.setItem(KEY,next)}catch(e){}apply(next)};var host=document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header'); /* swm-task1-closure-20261229: selector list matched header before its nav row, adding a 44px row */var burger=document.getElementById('burger');if(host){host.appendChild(b)}else if(burger&&burger.parentNode){burger.parentNode.insertBefore(b,burger.nextSibling)}else{b.classList.add('swm-theme-float');document.body.appendChild(b)}apply(document.documentElement.getAttribute('data-swm-theme')||initial)}var tries=0;function attempt(){if(document.getElementById('swm-theme-btn'))return;var host=document.body&&(document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header')||document.querySelector('#burger'));if(host||tries>=40){insert();return}tries++;setTimeout(attempt,100)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attempt);else attempt()})();
 /* swm-store-unico-20261227: estado nivel/grupo único en todo el sitio */
 (function(){if(window.SWMStore||document.querySelector('script[src*="swm-store.js"]'))return;
-var sc=document.createElement('script');sc.src='/assets/swm-store.js?v=20261227-store-unico';
+var sc=document.createElement('script');sc.src='/assets/swm-store.js?v=20261229-catalogtitle1';
 document.head.appendChild(sc)})();
 /* Método completo: solo en sesiones B1.1 (la Sesión 6 modelo no se toca) */
 
-/* swm-review-20261226: accesibilidad y rendimiento en todo el sitio */
-(function(){function enhance(){if(!document.body||document.getElementById('swm-skip'))return;var main=document.querySelector('main,.main,.content,#app,#root')||document.querySelector('h1');if(main){if(!main.id)main.id='contenido';main.setAttribute('tabindex','-1');var a=document.createElement('a');a.id='swm-skip';a.className='swm-skip';a.href='#'+main.id;a.textContent='Saltar al contenido';document.body.insertBefore(a,document.body.firstChild)}
-document.querySelectorAll('img').forEach(function(img,i){img.decoding='async';if(i>0&&!img.hasAttribute('loading'))img.loading='lazy';if(!img.alt)img.alt=''});
-document.querySelectorAll('iframe').forEach(function(f){if(!f.hasAttribute('loading'))f.loading='lazy';if(!f.title)f.title='Contenido incrustado'});
-document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.rel='noopener noreferrer'});
-document.querySelectorAll('.nav a,.sidebar a,.side a').forEach(function(a){try{var u=new URL(a.href,location.href);if(u.pathname===location.pathname)a.setAttribute('aria-current','page')}catch(e){}})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance()})();
+/* swm-theme-nav-access-visible-20261229: navegación compartida honesta.
+   Un solo enlace de salto (sin duplicar el que ya trae la página y sin
+   cambiar el hash de una sesión), imágenes sin alt inventado, rel que no
+   borra tokens existentes y aria-current solo en la ruta exacta. */
+(function(){
+ function ruta(v){return v==='/index.html'?'/':v}
+ function enhance(){
+  if(!document.body)return;
+  var main=document.querySelector('main,.main,.content,#app,#root')||document.querySelector('h1');
+  if(main&&!document.querySelector('#swm-skip,.skip,.skip-link,[data-skip-link]')){
+   if(!main.id)main.id='contenido';
+   if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
+   var a=document.createElement('a');a.id='swm-skip';a.className='swm-skip';
+   a.href='#'+main.id;a.textContent='Saltar al contenido';
+   a.onclick=function(e){e.preventDefault();
+    try{main.focus({preventScroll:true})}catch(err){main.focus()}
+    main.scrollIntoView({block:'start'})};
+   document.body.insertBefore(a,document.body.firstChild);
+  }
+  document.querySelectorAll('.brand img,.logo img,.auth-brand img,.swm-brand img').forEach(function(img){if((img.getAttribute('src')||'').indexOf('favicon.svg')>-1){img.onerror=function(){img.onerror=null;img.src='/favicon.svg'};img.src='/assets/logo-mo.png';if(!img.getAttribute('width'))img.width=120;if(!img.getAttribute('height'))img.height=120}});
+  document.querySelectorAll('img').forEach(function(img,i){
+   if(!img.hasAttribute('decoding'))img.decoding='async';
+   if(i>0&&!img.hasAttribute('loading')&&img.getAttribute('fetchpriority')!=='high')img.loading='lazy';
+  });
+  document.querySelectorAll('iframe').forEach(function(f){
+   if(!f.hasAttribute('loading'))f.loading='lazy';
+   if(!f.title)f.title='Contenido incrustado';
+  });
+  document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+   var rel=(a.getAttribute('rel')||'').split(/\s+/).filter(Boolean);
+   ['noopener','noreferrer'].forEach(function(t){if(rel.indexOf(t)<0)rel.push(t)});
+   a.setAttribute('rel',rel.join(' '));
+  });
+  var grupos=new Map();
+  document.querySelectorAll('.nav a,.sidebar a,.side a,header nav a,.swm-menu a').forEach(function(a){
+   if(a.closest('.stepbar,.menu-pasos')||a.getAttribute('aria-current')==='step')return;
+   var grupo=a.closest('nav,.sidebar,.side,.swm-menu,header')||document.body;
+   var exacta=false;
+   try{var u=new URL(a.href,location.href);
+    exacta=u.origin===location.origin&&ruta(u.pathname)===ruta(location.pathname)&&(!u.hash||u.hash===location.hash);
+   }catch(e){}
+   if(exacta&&!grupos.has(grupo)){grupos.set(grupo,a);a.setAttribute('aria-current','page')}
+   else if(a.getAttribute('aria-current')==='page')a.removeAttribute('aria-current');
+  });
+ }
+ var pendiente=false;
+ function programar(){
+  if(pendiente)return;pendiente=true;
+  requestAnimationFrame(function(){pendiente=false;enhance()});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
+ if(window.MutationObserver){
+  var observar=function(){if(document.body)new MutationObserver(programar).observe(document.body,{childList:true,subtree:true})};
+  if(document.body)observar();else document.addEventListener('DOMContentLoaded',observar);
+ }
+})();
 
 /* swm-header-lang-20261227: idioma ES/EN/AR en todo el sitio (interfaz) + Entrar unico.
    Solo traduce la interfaz (header, botones, titulos principales conocidos);
    el contenido de las sesiones no se toca. */
 (function(){
 var KEY='swm_lang';
-var DICT={en:{},ar:{}};var dictLoaded=false,dictLoading=false;
-function loadDict(cb){if(dictLoaded)return cb&&cb();if(dictLoading)return;dictLoading=true;var sc=document.createElement('script');sc.src='/assets/swm-i18n.js?v=20261227-chat-whatsapp';sc.onload=function(){if(window.SWM_I18N){DICT=window.SWM_I18N;REV=null}dictLoaded=true;cb&&cb()};sc.onerror=function(){dictLoading=false};document.head.appendChild(sc)}
+var DICT={en:{},ar:{}};var dictLoaded=false,dictLoading=false,dictQueue=[];
+/* swm-i18n-visible-20261229: cola de callbacks, error no silencioso, reintento */
+function loadDict(cb){if(dictLoaded)return cb&&cb(true);if(cb)dictQueue.push(cb);if(dictLoading)return;dictLoading=true;var sc=document.createElement('script');sc.src='/assets/swm-i18n.js?v=20261229-i18n35';sc.onload=function(){dictLoading=false;if(window.SWM_I18N){DICT=window.SWM_I18N;REV=null;dictLoaded=true}var q=dictQueue;dictQueue=[];q.forEach(function(f){f(dictLoaded)})};sc.onerror=function(){dictLoading=false;var q=dictQueue;dictQueue=[];q.forEach(function(f){f(false)})};document.head.appendChild(sc)}
 var NAMES={es:'Español',en:'English',ar:'العربية'};
-function saved(){try{return localStorage.getItem(KEY)||'es'}catch(e){return 'es'}}
-var REV=null;
-function revMap(){if(REV)return REV;REV={};['en','ar'].forEach(function(l){Object.keys(DICT[l]||{}).forEach(function(k){if(!(DICT[l][k] in REV))REV[DICT[l][k]]=k})});return REV}
+function saved(){try{var v=localStorage.getItem(KEY);return (v==='en'||v==='ar'||v==='es')?v:'es'}catch(e){return 'es'}}
+var REV=null,REV_ORIG=null;
+/* swm-i18n-plain-visible-20261229: una clave vieja con nombre interno
+   nunca vuelve a pantalla al cambiar de idioma; se muestra la forma simple. */
+function plainEs(t){var v=String(t||'');var reps=[['reglas de Firestore para students','permisos de tu cuenta para alumnos'],['reglas de Firestore para contacto_mensajes','permisos de tu cuenta para mensajes de contacto'],['reglas de Firestore','permisos de tu cuenta'],['permiso de Firestore','permiso de tu cuenta'],['Comunidad en Cloudflare D1.','Comunidad de tu grupo.'],['Guardado en Cloudflare D1.','Guardado en tu cuenta.'],['Cloudflare D1','tu cuenta'],['D1 · spanish-dp ·','Tu cuenta ·'],['Sin grupos D1','Sin grupos en tu cuenta'],['Sin alumnos D1','Sin alumnos en tu cuenta'],['Sin sesiones D1','Sin sesiones en tu cuenta'],['Estudiante D1','Estudiante en tu cuenta'],['Estudiantes · D1','Estudiantes · tu cuenta'],['Grupo D1','Grupo en tu cuenta'],['Grupos · D1','Grupos · tu cuenta'],['Sesión D1','Sesión en tu cuenta'],['Prueba D1','Prueba de tu cuenta'],['Tareas publicadas · D1','Tareas publicadas · tu cuenta'],['· caché D1','· caché de tu cuenta'],['D1 aún sin tabla de ajustes','los ajustes de tu cuenta aún no están listos'],['Solo en Firebase','Solo en la copia anterior'],['en Firebase','en la copia anterior'],['de Firebase','de la copia anterior'],['red o Firebase','red o tu cuenta'],['Workers AI','IA automática'],['D1 respondió','Tu cuenta respondió'],['D1 sin conexión','Sin conexión con tu cuenta'],['en D1','en tu cuenta'],['a D1','a tu cuenta'],['con D1','con tu cuenta'],['D1','tu cuenta'],['Firebase','la copia anterior'],['Firestore','tu cuenta']];reps.forEach(function(r){v=v.split(r[0]).join(r[1])});return v}
+function revMap(){if(REV)return REV;REV={};REV_ORIG={};['en','ar'].forEach(function(l){var keys=Object.keys(DICT[l]||{}).sort(function(a,b){return (/\b(D1|Firebase|Firestore|Workers|spanish-dp)\b/.test(a)?1:0)-(/\b(D1|Firebase|Firestore|Workers|spanish-dp)\b/.test(b)?1:0)});keys.forEach(function(k){var v=DICT[l][k];if(!(v in REV)){REV[v]=plainEs(k);REV_ORIG[v]=k}})});return REV}
 function cleanTech(root){
  (root||document).querySelectorAll('header a,nav a,.sidebar a,.side a,.swm-menu a,footer a,.nav a').forEach(function(a){
   if(/^__[A-Z][A-Z_]*__$/.test(a.textContent.trim()))a.remove();
  });
 }
 function trText(t,lang){
- var rev=revMap();var es=rev[t]||t;
+ var rev=revMap();var orig=(REV_ORIG&&REV_ORIG[t])||t;var es=plainEs(rev[t]||t);
  if(lang==='es')return es;
  var map=DICT[lang]||{};
  if(map[es])return map[es];
+ if(map[orig])return map[orig];
  /* patrones dinamicos */
  var m=es.match(/^Próxima: Sesión (\d+) · (.+) · (\d{2}\/\d{2})$/);
  if(m){var title=map[m[2]]||m[2];return lang==='ar'?('الجلسة الجاية: الجلسة '+m[1]+' · '+title+' · '+m[3]):('Next: Session '+m[1]+' · '+title+' · '+m[3])}
@@ -48,7 +102,7 @@ var translating=false,observer=null,pending=false;
 function translate(lang){
  if(!document.body)return;
  document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar')?'rtl':'ltr';cleanTech(document);
- if(lang!=='es'&&!dictLoaded){loadDict(function(){translate(lang)});return}
+ if(lang!=='es'&&!dictLoaded){loadDict(function(ok){if(ok){translate(lang)}else{document.documentElement.lang='es';document.documentElement.dir='ltr';var lbl=document.querySelector('.swm-lang-btn .swm-lang-name');if(lbl)lbl.textContent=NAMES.es}});return}
  translating=true;
  if(observer)observer.disconnect();
  try{
@@ -100,18 +154,34 @@ function build(){
  var host=(entrar0&&entrar0.parentNode)||document.querySelector('header .wrap.nav,header .nav,.swm-menu,.top,.sidebar .foot,.side .foot,header,nav');
  if(!host)return;
  var wrap=document.createElement('span');wrap.className='swm-lang';
- wrap.innerHTML='<button type="button" class="swm-lang-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Idioma / Language / اللغة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span class="swm-lang-name">Español</span><span aria-hidden="true">▾</span></button><span class="swm-lang-menu" role="menu">'
+ wrap.innerHTML='<button type="button" class="swm-lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="swm-lang-menu" aria-label="Idioma / Language / اللغة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span class="swm-lang-name">Español</span><span aria-hidden="true">▾</span></button><span class="swm-lang-menu" id="swm-lang-menu" role="menu" aria-label="Idioma / Language / اللغة">'
   +'<button type="button" role="menuitemradio" data-lang="es">Español <span>ES</span></button>'
   +'<button type="button" role="menuitemradio" data-lang="en">English <span>EN</span></button>'
   +'<button type="button" role="menuitemradio" data-lang="ar">العربية <span>AR</span></button></span>';
  var entrar=host.querySelector('.swm-entrar');
  if(entrar&&entrar.parentNode===host)host.insertBefore(wrap,entrar);else host.appendChild(wrap);
  var btn=wrap.querySelector('.swm-lang-btn');
- btn.onclick=function(e){e.stopPropagation();var open=wrap.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false')};
- document.addEventListener('click',function(e){if(!wrap.contains(e.target)){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
- wrap.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){
+ var items=Array.prototype.slice.call(wrap.querySelectorAll('[data-lang]'));
+ function setOpen(open){wrap.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false')}
+ btn.onclick=function(e){e.stopPropagation();setOpen(!wrap.classList.contains('open'))};
+ document.addEventListener('click',function(e){if(!wrap.contains(e.target))setOpen(false)});
+ /* swm-lang-menu-keyboard-20261229: Escape cierra y devuelve el foco;
+    flechas/Home/End mueven entre idiomas; ArrowDown en el boton abre. */
+ wrap.addEventListener('keydown',function(e){
+  var i=items.indexOf(document.activeElement);
+  if(e.key==='Escape'&&wrap.classList.contains('open')){e.preventDefault();setOpen(false);btn.focus()}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();
+   if(!wrap.classList.contains('open')){setOpen(true);(wrap.querySelector('[aria-checked="true"]')||items[0]).focus();return}
+   var n=e.key==='ArrowDown'?(i+1)%items.length:(i-1+items.length)%items.length;items[n].focus();
+  }
+  else if(e.key==='Home'&&i>=0){e.preventDefault();items[0].focus()}
+  else if(e.key==='End'&&i>=0){e.preventDefault();items[items.length-1].focus()}
+  else if(e.key==='Tab'&&wrap.classList.contains('open'))setOpen(false);
+ });
+ items.forEach(function(b){b.onclick=function(){
   try{localStorage.setItem(KEY,b.dataset.lang)}catch(e){}
-  wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');translate(b.dataset.lang);
+  setOpen(false);translate(b.dataset.lang);btn.focus();
  }});
  translate(saved());watchLang();
 }
@@ -120,6 +190,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 /* swm-footer-pro-20261227: pie profesional unico en paginas publicas */
+/* swm-footer-mail-visible-20261229: el correo publico es el de la marca
+   (spanishwithmo.egy@gmail.com, cuenta owner/profesor), no la cuenta
+   personal de alumno 647, que no debe publicarse como contacto. */
 (function(){
 var p=location.pathname;
 var pub=(p==='/'||p.indexOf('/sesiones/')===0||p.indexOf('/preguntas/')===0||p.indexOf('/contacto/')===0||(p.indexOf('/es/')===0&&p.indexOf('/es/clase/')!==0));
@@ -138,14 +211,14 @@ function build(){
  +'<div class="swm-foot-social">'
  +'<a href="https://wa.me/201093486391" target="_blank" rel="noopener" aria-label="WhatsApp de Spanish with Mo">'+wa+'</a>'
  +'<a href="https://www.facebook.com/people/Spanish-with-Mo/61596556103969/" target="_blank" rel="noopener" aria-label="Facebook de Spanish with Mo">'+fb+'</a>'
- +'<a href="mailto:mohamedkhale647@gmail.com" aria-label="Correo de Spanish with Mo">'+mail+'</a></div></div>'
+ +'<a href="mailto:spanishwithmo.egy@gmail.com" aria-label="Correo de Spanish with Mo">'+mail+'</a></div></div>'
  +'<nav aria-label="Niveles"><h3>Niveles</h3><a href="/sesiones/a1/">A1 · Principiante</a><a href="/sesiones/a2/">A2 · Elemental</a><a href="/sesiones/b1/">B1 · Intermedio</a><a href="/sesiones/b1/b1-1/">Curso B1.1 · 8 sesiones</a></nav>'
  +'<nav aria-label="Aprende"><h3>Aprende</h3><a href="/es/expresiones/">Expresiones</a><a href="/es/videos/">Vídeos</a><a href="/es/test-nivel.html">Test de nivel</a><a href="/preguntas/">Preguntas frecuentes</a></nav>'
- +'<nav aria-label="Cuenta"><h3>Cuenta</h3><a href="/login/">Entrar</a><a href="/register/">Crear cuenta</a><a href="/contacto/">Contacto</a></nav>'
+ +'<nav aria-label="Cuenta"><h3>Cuenta</h3><a href="/login/">Entrar</a><a href="/register/">Solicitar acceso</a><a href="/contacto/">Contacto</a><a href="/privacidad/">Privacidad</a></nav>'
  +'<div class="swm-foot-contact"><h3>Contáctanos</h3>'
  +'<a href="https://wa.me/201093486391" target="_blank" rel="noopener">'+wa+'<span>WhatsApp<br><b>+20 109 348 6391</b></span></a>'
  +'<a href="https://www.facebook.com/people/Spanish-with-Mo/61596556103969/" target="_blank" rel="noopener">'+fb+'<span>Facebook<br><b>Spanish with Mo</b></span></a>'
- +'<a href="mailto:mohamedkhale647@gmail.com">'+mail+'<span>Correo<br><b>mohamedkhale647@gmail.com</b></span></a></div>'
+ +'<a href="mailto:spanishwithmo.egy@gmail.com">'+mail+'<span>Correo<br><b>spanishwithmo.egy@gmail.com</b></span></a></div>'
  +'</div><div class="swm-foot-bottom"><span>© 2026 Spanish with Mo</span><span>Niveles hasta B1 · Sesiones por Zoom</span></div>';
  document.body.appendChild(f);
 }
@@ -156,8 +229,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    Si Mo guarda su WhatsApp Business en el panel, todos los botones publicos
    wa.me del numero anterior pasan al nuevo sin tocar codigo. */
 (function(){
+/* swm-contact-shape-visible-20261229: un ajuste incompleto o un numero
+   imposible nunca sustituye el WhatsApp publico ya visible. */
+function contactNum(v){
+ var raw='';
+ if(typeof v==='number'){if(!isFinite(v)||Math.floor(v)!==v||v<0)return '';raw=String(v)}
+ else if(typeof v==='string'){raw=v.trim();if(!/^\+?[\d\s().-]+$/.test(raw))return ''}
+ else return '';
+ var num=raw.replace(/\D/g,'');
+ return /^\d{8,15}$/.test(num)?num:'';
+}
 function swap(num){
- if(!num)return;
+ if(!contactNum(num))return;
  document.querySelectorAll('a[href*="wa.me/201093486391"]').forEach(function(a){
   a.href=a.href.replace('wa.me/201093486391','wa.me/'+num);
  });
@@ -165,36 +248,77 @@ function swap(num){
   if(b.textContent.indexOf('109 348 6391')>=0)b.textContent='+'+num;
  });
 }
-fetch('/api/settings/contact').then(function(r){return r.json()}).then(function(j){
- var num=String(j.whatsapp_business||'').replace(/\D/g,'');
+/* swm-gate-timeout-visible-20261229 */
+var _ctl=("AbortController" in window)?new AbortController():null;
+var _timer=_ctl?setTimeout(function(){_ctl.abort()},10000):null;
+fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function(r){if(_timer)clearTimeout(_timer);if(!r.ok)throw new Error('contact');return r.json()}).then(function(j){
+ if(!j||typeof j!=='object'||Array.isArray(j)||j.ok===false)return;
+ var num=contactNum(j.whatsapp_business);
  if(num){swap(num);var n=0;var iv=setInterval(function(){swap(num);if(++n>=20)clearInterval(iv)},500)}
 }).catch(function(){});
 })();
 
 /* swm-activity-20261227: actividad de sesiones B1.1 en vivo (sin tocar contenido) */
-(function(){if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)&&!document.querySelector('script[src*="swm-activity"]')){var m=document.createElement('script');m.src='/assets/swm-activity.js?v=20261227-actividad';m.defer=true;document.head.appendChild(m)}})();
+(function(){if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)&&!document.querySelector('script[src*="swm-activity"]')){var m=document.createElement('script');m.src='/assets/swm-activity.js?v=20261229-activityshape1';m.defer=true;document.head.appendChild(m)}})();
 
-/* swm-nav-prefetch-20261227: precarga la pagina del menu al pasar/tocar el enlace */
-(function(){var done={};function pre(a){try{var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||done[u.pathname])return;done[u.pathname]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u.pathname;document.head.appendChild(l)}catch(e){}}
-function on(e){var a=e.target.closest&&e.target.closest('.side a,.sidebar a,.nav a,header a');if(a)pre(a)}
-document.addEventListener('pointerover',on,{passive:true});document.addEventListener('touchstart',on,{passive:true})})();
+/* swm-theme-nav-access-visible-20261229: precarga solo rutas ligeras y
+   conocidas, con ratón/teclado. Nunca sesiones B1.1 pesadas con acceso,
+   login, descargas, Salir ni datos sensibles en la URL; en móvil con
+   ahorro de datos o 2G no se gasta red por pasar el dedo. */
+(function(){
+ var done={};
+ var seguras=/^\/(?:|es\/(?:clase|expresiones|videos|creditos)\/?|es\/test-nivel\.html|sesiones\/(?:a1|a2|b1)\/?|preguntas\/?|contacto\/?|panel\/?|aprendizaje\/?|mis-tareas\/?|calendario\/?|progreso\/?|repaso\/?|notificaciones\/?|comunidad\/?|asistente\/?|perfil\/?|configuracion\/?|app\/(?:profesor|alumnos|calendario|tareas|rendimiento|herramientas|acceso)\/?)$/;
+ function pre(a){
+  try{
+   if(!a||a.hasAttribute('download')||a.hasAttribute('data-no-prefetch')||
+      a.getAttribute('aria-disabled')==='true'||a.target==='_blank')return;
+   var u=new URL(a.href,location.href);
+   var clave=u.pathname+u.search;
+   if(u.origin!==location.origin||u.pathname===location.pathname||done[clave]||
+      !seguras.test(u.pathname)||/[?&](?:token|code|password|salir|logout)=/i.test(u.search))return;
+   var c=navigator.connection;
+   if(document.visibilityState==='hidden'||(c&&(c.saveData||/^(?:slow-2g|2g)$/.test(c.effectiveType||''))))return;
+   done[clave]=1;
+   var l=document.createElement('link');l.rel='prefetch';l.as='document';l.href=clave;
+   document.head.appendChild(l);
+  }catch(e){}
+ }
+ function on(e){
+  if(e.type==='pointerover'&&e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+  var a=e.target.closest&&e.target.closest('.side a,.sidebar a,.nav a,header a');
+  if(a)pre(a);
+ }
+ document.addEventListener('pointerover',on,{passive:true});
+ document.addEventListener('focusin',on);
+})();
 
 /* swm-gramatica-contexto-20261227: consejo en contexto, solo Sesión 7 */
-(function(){if(/\/es\/clase\/b11-s07-te-recomiendo-que\/?$/.test(location.pathname)&&!document.querySelector('script[src*="swm-grammar-context"]')){var s=document.createElement('script');s.src='/assets/swm-grammar-context.js?v=20261227-gramatica-contexto';s.defer=true;document.head.appendChild(s)}})();
+(function(){if(/\/es\/clase\/b11-s07-te-recomiendo-que\/?$/.test(location.pathname)&&!document.querySelector('script[src*="swm-grammar-context"]')){var s=document.createElement('script');s.src='/assets/swm-grammar-context.js?v=20261229-gc3';s.defer=true;document.head.appendChild(s)}})();
 
 /* swm-present-20261227: control de presentación del profesor, solo sesiones B1.1 */
-(function(){if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)&&!document.querySelector('script[src*="swm-present"]')){var s=document.createElement('script');s.src='/assets/swm-present.js?v=20261227-urgente-clase';s.defer=true;document.head.appendChild(s)}})();
+(function(){if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)&&!document.querySelector('script[src*="swm-present"]')){var s=document.createElement('script');s.src='/assets/swm-present.js?v=20261229-presentshape1';s.defer=true;document.head.appendChild(s)}})();
 
-/* swm-repaso-20261227: descargar actividades y compartirlas con Mo */
+/* swm-repaso-20261227 + swm-repaso-bar-visible-20261229: descargar actividades y compartirlas con Mo.
+   Honesto: pulsar descargar no prueba que el archivo bajó (el navegador
+   puede bloquearlo o el alumno cancelar); WhatsApp abre el chat pero el
+   PDF no se adjunta solo: hay que adjuntarlo y pulsar enviar allí. */
 (function(){
  if(!/\/es\/clase\/b11-s0[1-8]-|\/sesiones\//.test(location.pathname))return;
+ var TXT={
+  es:{region:'Repaso de la sesión',pdf:'Repaso PDF: descargar actividades',wa:'Compartir con Mo por WhatsApp',waLabel:'Compartir tu repaso con Mo por WhatsApp (se abre WhatsApp: adjunta el PDF y pulsa enviar allí)',no:'Repaso PDF no disponible ahora. Inténtalo otra vez.',creando:'Creando tu Repaso PDF…',abierta:'Se abrió la descarga del Repaso PDF: revisa tus descargas. Si no bajó, pulsa otra vez.',error:'No se pudo crear el Repaso PDF. Inténtalo otra vez.',waNota:'Si se abrió WhatsApp, adjunta tu Repaso PDF y pulsa enviar allí para que Mo lo reciba.',hola:'Hola Mo, te comparto mi repaso de '},
+  en:{region:'Session review',pdf:'Review PDF: download activities',wa:'Share with Mo on WhatsApp',waLabel:'Share your review with Mo on WhatsApp (WhatsApp opens: attach the PDF and press send there)',no:'Review PDF is not available right now. Try again.',creando:'Creating your review PDF…',abierta:'The review PDF download started: check your downloads. If it did not download, press again.',error:'The review PDF could not be created. Try again.',waNota:'If WhatsApp opened, attach your review PDF and press send there so Mo receives it.',hola:'Hi Mo, here is my review of '},
+  ar:{region:'مراجعة الجلسة',pdf:'Repaso PDF: نزّل الأنشطة',wa:'شارك مع Mo على واتساب',waLabel:'شارك مراجعتك مع Mo على واتساب (هيفتح واتساب: ارفق الـPDF ودوس إرسال هناك)',no:'الـRepaso PDF مش متاح دلوقتي. جرّب تاني.',creando:'بنجهّز الـRepaso PDF بتاعك…',abierta:'بدأ تنزيل الـRepaso PDF: شوف التنزيلات عندك. لو ما نزلش، دوس تاني.',error:'ما قدرناش نعمل الـRepaso PDF. جرّب تاني.',waNota:'لو واتساب فتح، ارفق الـRepaso PDF ودوس إرسال هناك عشان Mo يوصله.',hola:'Hola Mo, te comparto mi repaso de '}
+ };
+ function lang(){var l='';try{l=localStorage.getItem('swm_lang')||''}catch(e){}
+  if(!TXT[l])l=(document.documentElement.getAttribute('lang')||'es').slice(0,2);
+  return TXT[l]?l:'es'}
  function build(){
   if(!document.body||document.querySelector('.swm-repaso-bar'))return;
   var title=(document.querySelector('h1')||{}).textContent||document.title||'Spanish with Mo';
   title=title.trim().replace(/\s+/g,' ');
   var bar=document.createElement('div');bar.className='swm-repaso-bar floating-dock';
-  bar.innerHTML='<button type="button" aria-disabled="true">⬇ Repaso: descargar actividades</button><a target="_blank" rel="noopener">Compartir con Mo por WhatsApp</a><span class="swm-repaso-estado" role="status" aria-live="polite"></span>';
-  bar.querySelector('button').textContent='⬇ Repaso PDF: descargar actividades';
+  bar.setAttribute('role','region');
+  bar.innerHTML='<button type="button" aria-disabled="true" aria-describedby="swm-repaso-estado"></button><a target="_blank" rel="noopener" aria-describedby="swm-repaso-estado"></a><span class="swm-repaso-estado" id="swm-repaso-estado" role="status" aria-live="polite"></span>';
   function pdfBytes(){
    function esc(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x00-\xFF]/g,function(c){return {'—':'-','–':'-','“':'"','”':'"','‘':"'",'’':"'",'…':'...'}[c]||''})}
    var pages=[],ops=[],y=0;
@@ -225,29 +349,41 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
    out+='trailer\n<< /Size '+(objs.length+1)+' /Root '+catalog+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
    var bytes=new Uint8Array(out.length);for(var i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;return bytes;
   }
-  var btnPdf=bar.querySelector('button'),estadoPdf=bar.querySelector('.swm-repaso-estado');
+  var btnPdf=bar.querySelector('button'),linkWa=bar.querySelector('a'),estadoPdf=bar.querySelector('.swm-repaso-estado');
+  var estadoKey='',ocupado=false;
+  function pintar(){var t=TXT[lang()];bar.setAttribute('aria-label',t.region);
+   btnPdf.textContent=t.pdf;linkWa.textContent=t.wa;linkWa.setAttribute('aria-label',t.waLabel);
+   linkWa.href='https://wa.me/201093486391?text='+encodeURIComponent(t.hola+title);
+   if(estadoKey)estadoPdf.textContent=t[estadoKey]||''}
+  function decir(k){estadoKey=k;estadoPdf.textContent=k?TXT[lang()][k]:''}
   function pdfListo(){try{var b=new Blob([pdfBytes()],{type:'application/pdf'});return b.size>0&&b.type==='application/pdf'}catch(e){return false}}
-  if(pdfListo()){btnPdf.removeAttribute('aria-disabled');estadoPdf.textContent=''}
-  else{btnPdf.setAttribute('aria-disabled','true');estadoPdf.textContent='Repaso PDF no disponible ahora. Inténtalo otra vez.'}
+  if(pdfListo()){btnPdf.removeAttribute('aria-disabled');decir('')}
+  else{btnPdf.setAttribute('aria-disabled','true');decir('no')}
   btnPdf.onclick=function(){
-   if(btnPdf.getAttribute('aria-disabled')==='true'){estadoPdf.textContent='Repaso PDF no disponible ahora. Inténtalo otra vez.';return}
+   if(ocupado)return;
+   if(btnPdf.getAttribute('aria-disabled')==='true'){decir('no');return}
+   ocupado=true;btnPdf.setAttribute('aria-busy','true');decir('creando');
    try{
     var slug=(location.pathname.match(/b11-s0[1-8]-[a-z-]+/)||['spanish-with-mo'])[0];
     var blob=new Blob([pdfBytes()],{type:'application/pdf'});
     if(!blob||!blob.size)throw new Error('pdf vacio');
     var url=URL.createObjectURL(blob);
     if(!url||url.indexOf('blob:')!==0)throw new Error('sin blob');
-    var a=document.createElement('a');a.href=url;a.download='repaso-'+slug+'.pdf';a.click();
-    estadoPdf.textContent='Repaso PDF descargado.';setTimeout(function(){URL.revokeObjectURL(url)},1000);
-   }catch(e){btnPdf.setAttribute('aria-disabled','true');estadoPdf.textContent='No se pudo crear el Repaso PDF. Inténtalo otra vez.'}
+    var a=document.createElement('a');a.href=url;a.download='repaso-'+slug+'.pdf';
+    document.body.appendChild(a);a.click();a.remove();
+    decir('abierta');setTimeout(function(){URL.revokeObjectURL(url)},60000);
+   }catch(e){btnPdf.setAttribute('aria-disabled','true');decir('error')}
+   ocupado=false;btnPdf.removeAttribute('aria-busy');
   };
+  linkWa.addEventListener('click',function(){decir('waNota')});
+  pintar();
+  if(window.MutationObserver){new MutationObserver(function(){pintar()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']})}
   function compactarBarra(){
    var t=document.getElementById('s3');if(!t||location.hash!=='#s3'){bar.classList.remove('compacta','is-hidden');return}
    var r=t.getBoundingClientRect(),b=bar.getBoundingClientRect();
    var tapa=r.top<b.bottom&&r.bottom>b.top;bar.classList.toggle('compacta',tapa);bar.classList.toggle('is-hidden',tapa);
   }
   addEventListener('scroll',compactarBarra,{passive:true});addEventListener('hashchange',compactarBarra);compactarBarra();
-  bar.querySelector('a').href='https://wa.me/201093486391?text='+encodeURIComponent('Hola Mo, te comparto mi repaso de '+title);
   document.body.appendChild(bar);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
@@ -266,7 +402,9 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
   var brand=document.querySelector('.brand,.logo');
   if(brand&&!brand.querySelector('img')){
    var img=document.createElement('img');
-   img.src='https://spanishwithmo.surge.sh/favicon-mo.png';
+   /* swm-identity-icons-visible-20261229: logo original local; SVG solo si el PNG falla una vez. */
+   img.onerror=function(){img.onerror=null;img.src='/favicon.svg'};
+   img.src='/assets/logo-mo.png';
    img.alt='Spanish with Mo';img.width=38;img.height=38;img.decoding='async';
    brand.insertBefore(img,brand.firstChild);
   }
@@ -277,13 +415,12 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
   document.body.classList.remove('indice-abierto');
   var main=document.querySelector('main');if(main)main.classList.add('libro-shell');
   var listaPasos=document.querySelector('.stepbar .wrap,.menu-pasos .pasos,.stepbar,.menu-pasos');
-  if(listaPasos){listaPasos.setAttribute('role','tablist');listaPasos.classList.add('steps-strip')}
+  if(listaPasos){listaPasos.removeAttribute('role');if(listaPasos.tagName!=='NAV'){listaPasos.setAttribute('role','navigation');listaPasos.setAttribute('aria-label','Pasos de la sesión')}listaPasos.classList.add('steps-strip')}
   var enlacesPasos=[].slice.call(document.querySelectorAll('.stepbar .step-link,.menu-pasos .paso')).slice(0,7);
   enlacesPasos.forEach(function(a,j){
-   a.setAttribute('role','tab');a.dataset.step='s'+(j+1);a.id=a.id||('paso-s'+(j+1));
-   a.setAttribute('aria-controls','s'+(j+1));
+   a.removeAttribute('role');a.removeAttribute('aria-selected');a.removeAttribute('aria-controls');a.dataset.step='s'+(j+1);a.id=a.id||('paso-s'+(j+1));
    var sec=document.getElementById('s'+(j+1));
-   if(sec){sec.setAttribute('role','tabpanel');sec.setAttribute('aria-labelledby',a.id)}
+   if(sec){sec.removeAttribute('role');if(sec.getAttribute('aria-labelledby')===a.id)sec.removeAttribute('aria-labelledby')}
   });
   function marcarMenu(indice){
    var i=indice;
@@ -291,7 +428,6 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
     i=0;if(m)i=+m[1]-1;else{m=h.match(/^#s([1-7])$/);if(m)i=+m[1]-1}}
    enlacesPasos.forEach(function(a,j){
     a.classList.toggle('on',j===i);a.classList.toggle('act',j===i);
-    a.setAttribute('aria-selected',j===i?'true':'false');
     if(j===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
   }
   if(!window.__swmMenuSiempre){window.__swmMenuSiempre=1;
@@ -347,13 +483,13 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
    if(/ahora habla|habla tú|preguntas para hablar|conversaci|reto|cierre/i.test(h))bl.classList.add('libro-lateral');});
   /* Tarjetas de orden sin enlace: navegan a su bloque por orden */
   document.querySelectorAll('.orden li,.flujo-clase li').forEach(function(li,i){
-   if(li.querySelector('a,button'))return;
+   if(li.querySelector('a,button,input,select,textarea,details,summary,[tabindex]')||li.__swmOrderBound)return;
    var sec=li.closest('section');if(!sec)return;
    var targets=sec.querySelectorAll(':scope > .bloque,:scope > section.carta,:scope > .carta');
    var t=targets[Math.min(i,targets.length-1)];if(!t)return;
-   li.style.cursor='pointer';li.setAttribute('role','button');li.tabIndex=0;
+   li.__swmOrderBound=1;li.style.cursor='pointer';li.setAttribute('role','button');li.tabIndex=0;
    function nav(){t.scrollIntoView({behavior:'smooth',block:'start'})}
-   li.onclick=nav;li.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nav()}};
+   li.onclick=nav;li.onkeydown=function(e){if(!e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nav()}};
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){go();setTimeout(go,700);setTimeout(go,1600)});
@@ -365,7 +501,7 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
 (function(){
  if(!document.querySelector('link[href*="core/site-guards.css"]')){
   var l=document.createElement('link');l.rel='stylesheet';
-  l.href='/core/site-guards.css?v=20261227-site-guards';
+  l.href='/core/site-guards.css?v=20261229-levelcontrol1';
   (document.head||document.documentElement).appendChild(l);
  }
  function conectar(){
@@ -390,42 +526,68 @@ document.addEventListener('pointerover',on,{passive:true});document.addEventList
   });
  }
 })();
-/* swm-session-keeper-20261228: sesión normal sin re-entrar cada hora.
-   El acceso Firebase queda en el dispositivo hasta Salir
-   (browserLocalPersistence en swm-pages.js); el token/cookie de
-   seguridad dura 1 hora (estándar Firebase) y aquí se renueva solo
-   en silencio cada 50 min y al volver a la pestaña, sin pantallas
-   «Comprobando» ni pedir correo/contraseña otra vez. Solo corre si
-   hubo un acceso en este dispositivo (swm_session=1). */
+/* swm-session-keeper-20261228 + swm-session-keeper-visible-20261229:
+   sesión normal sin re-entrar cada hora. El acceso Firebase queda en
+   el dispositivo hasta Salir (browserLocalPersistence en swm-pages.js);
+   el token/cookie de seguridad dura 1 hora (estándar Firebase) y aquí
+   se renueva solo en silencio cada 50 min y al volver a la pestaña,
+   sin pantallas «Comprobando» ni pedir correo/contraseña otra vez.
+   Solo corre si hubo un acceso en este dispositivo (swm_session=1).
+   Visible fix: un fallo de red ya no bloquea el reintento 5 min ni
+   espera otros 50 min (la cookie caducaba y el alumno quedaba fuera);
+   se comprueba la respuesta, se reintenta con espera creciente
+   (1/2/5 min) y al recuperar conexión, y un 401/403 detiene los
+   reintentos en vez de insistir contra una sesión rechazada. */
 (function(){
  var flag=false;try{flag=localStorage.getItem("swm_session")==="1"}catch(e){}
  if(!flag||window.__swmSessionKeeper)return;window.__swmSessionKeeper=true;
- var last=0;
- function renovar(authMod,auth){
-  if(Date.now()-last<5*60*1000)return;last=Date.now();
-  var u=auth.currentUser;if(!u)return;
-  u.getIdToken().then(function(t){
-   return fetch("/api/access-cookie",{method:"POST",
-    headers:{Authorization:"Bearer "+t}});
-  }).catch(function(){});
+ var lastOk=0,pending=false,retryTimer=null,fails=0,stopped=false,authRef=null;
+ function scheduleRetry(){
+  if(stopped||retryTimer)return;
+  var wait=[60,120,300][Math.min(fails-1,2)]*1000;
+  retryTimer=setTimeout(function(){retryTimer=null;renovar(true)},wait);
  }
- Promise.all([
-  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
- ]).then(function(mods){
-  var appMod=mods[0],authMod=mods[1];
-  var cfg={"apiKey":"AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8","authDomain":location.hostname,
+ function renovar(force){
+  if(stopped||pending||!authRef)return;
+  if(!force&&Date.now()-lastOk<5*60*1000)return;
+  var u=authRef.currentUser;if(!u)return;
+  pending=true;
+  /* swm-gate-timeout-visible-20261229: sin timeout, pending quedaba
+     true para siempre y la sesión dejaba de renovarse en silencio. */
+  var ctl=("AbortController" in window)?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},15000):null;
+  Promise.race([u.getIdToken(),new Promise(function(_,rej){
+   setTimeout(function(){rej(new Error("timeout"))},15000)})]).then(function(t){
+   return fetch("/api/access-cookie",{method:"POST",signal:ctl?ctl.signal:undefined,
+    headers:{Authorization:"Bearer "+t}});
+  }).then(function(r){
+   if(timer)clearTimeout(timer);
+   pending=false;
+   if(r&&r.ok){lastOk=Date.now();fails=0;return}
+   if(r&&(r.status===401||r.status===403)){stopped=true;return}
+   fails++;scheduleRetry();
+  }).catch(function(){if(timer)clearTimeout(timer);pending=false;fails++;scheduleRetry()});
+ }
+ function start(){
+  Promise.all([
+   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
+  ]).then(function(mods){
+   var appMod=mods[0],authMod=mods[1];
+   var cfg={"apiKey":"AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8","authDomain":location.hostname,
    "projectId":"spanish-with-mo","storageBucket":"spanish-with-mo.firebasestorage.app",
    "messagingSenderId":"85190649792","appId":"1:85190649792:web:e94c558f052ca5ef8bca25"};
-  var app;try{app=appMod.initializeApp(cfg)}catch(e){app=appMod.getApp()}
-  var auth=authMod.getAuth(app);
-  authMod.onAuthStateChanged(auth,function(u){
-   if(!u){try{localStorage.removeItem("swm_session")}catch(e){}return}
-   last=0;renovar(authMod,auth);
-  });
-  setInterval(function(){renovar(authMod,auth)},50*60*1000);
-  document.addEventListener("visibilitychange",function(){
-   if(document.visibilityState==="visible")renovar(authMod,auth)});
- }).catch(function(){});
+   var app;try{app=appMod.initializeApp(cfg)}catch(e){app=appMod.getApp()}
+   var auth=authMod.getAuth(app);authRef=auth;
+   authMod.onAuthStateChanged(auth,function(u){
+    if(!u){try{localStorage.removeItem("swm_session")}catch(e){}return}
+    stopped=false;lastOk=0;renovar(true);
+   });
+   setInterval(function(){renovar(false)},50*60*1000);
+   document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState==="visible")renovar(false)});
+   window.addEventListener("online",function(){renovar(true)});
+  }).catch(function(){fails++;setTimeout(start,[60,120,300][Math.min(fails-1,2)]*1000)});
+ }
+ start();
 })();
-

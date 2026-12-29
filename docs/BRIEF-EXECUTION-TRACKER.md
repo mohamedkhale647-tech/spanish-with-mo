@@ -1,8 +1,8 @@
 # Brief Execution Tracker — Spanish with Mo
 
-Brief: `workspace/user/files/SWM_Engineering_Design_and_Research_Execution_Brief.md` · Updated 2026-12-29 · Batch 1 implemented/tested/preview/commit 0071558; Preview v12 0cc06751; rollback a920dce2. One authoritative brief matrix; Launch tracker remains separate 136-row product tracker, defect register remains D01-D20.
+Brief: `workspace/user/files/SWM_Engineering_Design_and_Research_Execution_Brief.md` · Updated 2026-12-30 · Batch1 commit 0071558 + Batch1b aedb495; Preview v14 725c8f58 (ASSETS-only, synthetic, Access 302); rollback 725c8f58. Batch2 sample/format/FAQ implemented+tested locally; reconciliation 2026-12-30: preview HEAD aedb495, v14 source aedb495, ASSETS directory=public, so root Batch1/1b/2 files are not served homepage assets; Served-path correction 2026-12-30: public/index.html + homepage dependency closure ported from canonical root with exact embedded media, preview Firebase stub transform and visitas no-op; QA html.preview-served-path-visible guard; local served-public Playwright 390/1440 journey/teacher/#muestra/AR-RTL/EN-LTR pass, publish via preview-branch commit pending at tracker write; rollback 725c8f58; not Mohamed VERIFIED/ACCEPTED. One authoritative brief matrix; Launch tracker remains separate 136-row product tracker, defect register remains D01-D20.
 
-Totals identified/mapped: 225 · implemented: 16 · tested: 16 (Batch1 subset) · verified: 0 · blocked/owner: 2 · not started: 8 · in progress: 199 · missing evidence: all not VERIFIED. No 95% claim.
+Totals identified/mapped: 225 · implemented: 20 · tested: 20 (Batch1+2 subsets) · verified: 0 · blocked/owner: 2 · not started: 8 · in progress: 195 · missing evidence: all not VERIFIED. No 95% claim.
 
 | ID | Source | Action | Status | Evidence | Files/routes | Test | Acceptance | Blocker | Owner |
 |---|---|---|---|---|---|---|---|---|---|
@@ -28,25 +28,25 @@ Totals identified/mapped: 225 · implemented: 16 · tested: 16 (Batch1 subset) �
 | B0-20 | §0.1P | Contrast/keyboard/labels/focus/touch | IN PROGRESS | Batch1 local; research running | index.html | qa html 174/0 | Mohamed ACCEPTED only | — | Muse |
 | B0-21 | §0.1P | Honest unavailable/demo states | IN PROGRESS | Batch1 local; research running | index.html | qa html 174/0 | Mohamed ACCEPTED only | — | Muse |
 | B0-22 | §0.1P | No fake metrics/students/reviews/success/capabilities | IN PROGRESS | Batch1 local; research running | index.html | qa html 174/0 | Mohamed ACCEPTED only | — | Muse |
-| B1-01 | §1 | Keep HTML/CSS/JS Worker Assets D1 Firebase, no framework migration | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-02 | §1 | Allowed read/improve/refactor traced | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-03 | §1 | Dev QA deps only justified | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-04 | §1 | Tests/skills/docs/defects | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-05 | §1 | Reversible preview branch | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-06 | §1 | Deploy verified isolated Preview only | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-07 | §1 | No production/main/DNS/prod CF/Firebase/D1 | IMPLEMENTED | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-08 | §1 | No real student records | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-09 | §1 | No payment activation/policy change; cuota demo | IMPLEMENTED | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-10 | §1 | No student messaging activation | IMPLEMENTED | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-11 | §1 | No weaken auth/Access/rate/cross-site | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-12 | §1 | No fake testimonials/qualifications/numbers/outcomes/availability | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-13 | §1 | No copy third-party code/assets/text/photos/layout | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-14 | §1 | No lesson content/session invention in redesign | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-15 | §1 | Publish each verified fix, never untested | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-16 | §1 | Verify Worker/account/env/bindings/routes/secrets pre-deploy | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-17 | §1 | Rollback + deployed version recorded | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-18 | §1 | Stop if isolation unproven | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
-| B1-19 | §1 | VERIFIED evidence; ACCEPTED Mohamed only | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback a920dce2 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-01 | §1 | Keep HTML/CSS/JS Worker Assets D1 Firebase, no framework migration | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-02 | §1 | Allowed read/improve/refactor traced | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-03 | §1 | Dev QA deps only justified | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-04 | §1 | Tests/skills/docs/defects | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-05 | §1 | Reversible preview branch | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-06 | §1 | Deploy verified isolated Preview only | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-07 | §1 | No production/main/DNS/prod CF/Firebase/D1 | IMPLEMENTED | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-08 | §1 | No real student records | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-09 | §1 | No payment activation/policy change; cuota demo | IMPLEMENTED | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-10 | §1 | No student messaging activation | IMPLEMENTED | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-11 | §1 | No weaken auth/Access/rate/cross-site | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-12 | §1 | No fake testimonials/qualifications/numbers/outcomes/availability | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-13 | §1 | No copy third-party code/assets/text/photos/layout | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-14 | §1 | No lesson content/session invention in redesign | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-15 | §1 | Publish each verified fix, never untested | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-16 | §1 | Verify Worker/account/env/bindings/routes/secrets pre-deploy | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-17 | §1 | Rollback + deployed version recorded | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-18 | §1 | Stop if isolation unproven | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
+| B1-19 | §1 | VERIFIED evidence; ACCEPTED Mohamed only | IN PROGRESS | Preview ASSETS-only verified 2026-12-29; rollback 725c8f58 | Cloudflare preview | settings/versions API | Mohamed ACCEPTED only | — | Muse |
 | B2-01 | §2.1 | Read AGENTS | IMPLEMENTED | Read AGENTS/SKILL/panel/defect/recursos/spec summary; revalidation absent local | docs/* | file inspection | Mohamed ACCEPTED only | — | Muse |
 | B2-02 | §2.1 | Read docs/SKILL | IMPLEMENTED | Read AGENTS/SKILL/panel/defect/recursos/spec summary; revalidation absent local | docs/* | file inspection | Mohamed ACCEPTED only | — | Muse |
 | B2-03 | §2.1 | Read revalidation skill or report absent/equivalent | IN PROGRESS | Read AGENTS/SKILL/panel/defect/recursos/spec summary; revalidation absent local | docs/* | file inspection | Mohamed ACCEPTED only | — | Muse |
@@ -128,12 +128,12 @@ Totals identified/mapped: 225 · implemented: 16 · tested: 16 (Batch1 subset) �
 | B6-02 | §6.1 | Teacher profile/intro | IMPLEMENTED | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
 | B6-03 | §6.1 | Teaching philosophy | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
 | B6-04 | §6.1 | Pathway A1 A2 B1 approved future | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
-| B6-05 | §6.1 | Format/group size | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
+| B6-05 | §6.1 | Format/group size | IMPLEMENTED | Batch2 sample/format/FAQ 2026-12-29; evidence/brief-batch2-20261229; served-path correction public/ canonical + QA guard + local Playwright 390/1440 | index.html | qa 188/0/9skipped + Playwright 390/768/1024/1440 RTL night keyboard | Mohamed ACCEPTED only | — | Muse |
 | B6-06 | §6.1 | What student receives | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
-| B6-07 | §6.1 | Sample lesson/material | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
+| B6-07 | §6.1 | Sample lesson/material | IMPLEMENTED | Batch2 sample/format/FAQ 2026-12-29; evidence/brief-batch2-20261229; served-path correction public/ canonical + QA guard + local Playwright 390/1440 | index.html | qa 188/0/9skipped + Playwright 390/768/1024/1440 RTL night keyboard | Mohamed ACCEPTED only | — | Muse |
 | B6-08 | §6.1 | Placement explanation | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
 | B6-09 | §6.1 | Enrollment/next steps | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
-| B6-10 | §6.1 | FAQ | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
+| B6-10 | §6.1 | FAQ | IMPLEMENTED | Batch2 sample/format/FAQ 2026-12-29; evidence/brief-batch2-20261229; served-path correction public/ canonical + QA guard + local Playwright 390/1440 | index.html | qa 188/0/9skipped + Playwright 390/768/1024/1440 RTL night keyboard | Mohamed ACCEPTED only | — | Muse |
 | B6-11 | §6.1 | Policies/contact/support | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
 | B6-12 | §6.1 | Authentic testimonials authorized only | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
 | B6-13 | §6.1 | Confirmed vs planned distinction | IN PROGRESS | Batch1 teacher/journey; full audit pending | index.html | qa + browser pending | Mohamed ACCEPTED only | — | Muse |
@@ -173,11 +173,11 @@ Totals identified/mapped: 225 · implemented: 16 · tested: 16 (Batch1 subset) �
 | B7-08 | §7.2 | Authentic imagery/editorial composition | IN PROGRESS | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |
 | B7-09 | §7.2 | Teacher intro/verified identity | IN PROGRESS | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |
 | B7-10 | §7.2 | Pathway levels meaning | IN PROGRESS | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |
-| B7-11 | §7.2 | Sample learning experience | IMPLEMENTED | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |
+| B7-11 | §7.2 | Sample learning experience | IMPLEMENTED | Batch2 #muestra 7 pasos Sesión 6, answers locked; served public/ correction + QA guard | index.html | Playwright 4 widths RTL night | Mohamed ACCEPTED only | — | Muse |
 | B7-12 | §7.2 | Method explanation | IN PROGRESS | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |
 | B7-13 | §7.2 | What received | IN PROGRESS | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |
 | B7-14 | §7.2 | Enrollment steps | IN PROGRESS | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |
-| B7-15 | §7.2 | FAQ/trust/policy | IN PROGRESS | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |
+| B7-15 | §7.2 | FAQ/trust/policy | IMPLEMENTED | Batch2 sample/format/FAQ 2026-12-29; evidence/brief-batch2-20261229; served-path correction public/ canonical + QA guard + local Playwright 390/1440 | index.html | qa 188/0/9skipped + Playwright 390/768/1024/1440 RTL night keyboard | Mohamed ACCEPTED only | — | Muse |
 | B7-16 | §7.3 | Student not equal card dashboard | IN PROGRESS | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |
 | B7-17 | §7.3 | Titles/one action/hierarchy/context nav/progress/metadata/editorial/states/images | IN PROGRESS | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |
 | B7-18 | §7.4 | Image source/purpose/authentic/license/resolution/crop/mobile/size | IN PROGRESS | Batch1 journey/teacher/order | index.html | browser pending | Mohamed ACCEPTED only | — | Muse |

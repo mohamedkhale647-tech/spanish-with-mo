@@ -31,3 +31,33 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* swm-level-control-visible-20261229 — teacher Calendario level control.
+   Canonical identity; scoped so the site-wide KPI guard above is untouched. */
+.swm-level-control{--swm-navy:#0F2744;--swm-cream:#FAF8F3;--swm-gold:#C99A2E;--swm-gold-dark:#8A6A1F;color:#243447}
+.swm-level-control .kpi,.swm-level-control .cal-card{border-top:4px solid var(--swm-gold);border-radius:20px;box-shadow:0 10px 30px rgba(15,39,68,.07)}
+.swm-level-control .kpi .v{color:var(--swm-navy)}
+.swm-level-control .swm-zoom-value{font-size:clamp(24px,3vw,32px)}
+.swm-level-control .bar{height:10px;background:#EFE6D2;border-radius:999px;overflow:hidden}
+.swm-level-control .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--swm-gold),var(--swm-navy));border-radius:inherit}
+.swm-level-control .swm-guard-reason{margin:14px 0 0;padding:13px 16px;background:#FFF8E6;border:1px solid var(--swm-gold);border-inline-start:5px solid var(--swm-gold);border-radius:12px;color:#5c4a12;font-weight:700;line-height:1.55}
+.swm-level-control .bulk .btn,.swm-level-control .ctl-btn{min-height:48px;border-radius:12px}
+.swm-level-control .bulk .btn{padding-inline:18px}
+.swm-level-control .ctl-card{border-top:4px solid var(--swm-gold);border-radius:18px;box-shadow:0 8px 24px rgba(15,39,68,.06);transition:box-shadow .18s ease,transform .18s ease}
+.swm-level-control .ctl-card:hover,.swm-level-control .ctl-card:focus-within{box-shadow:0 14px 32px rgba(15,39,68,.11);transform:translateY(-1px)}
+.swm-level-control .ctl-card h3{font-size:17px;line-height:1.35}
+.swm-level-control .ctl-card .date{font-size:13px;line-height:1.5}
+.swm-level-control .ctl-btn[aria-pressed="true"]{background:var(--swm-navy);border-color:var(--swm-navy);color:#fff;box-shadow:inset 0 -3px 0 var(--swm-gold)}
+.swm-level-control .ctl-btn[aria-disabled="true"],.swm-level-control .btn[aria-disabled="true"]{opacity:.62;cursor:not-allowed}
+.swm-level-control .swm-open-session{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--swm-navy);border-color:var(--swm-gold)}
+.swm-level-control .swm-open-session:hover{background:#FFF8E6}
+.swm-level-control .swm-level-empty{margin-top:16px;padding:18px;background:var(--swm-cream);border:1px dashed var(--swm-gold);border-radius:14px}
+.swm-level-control :focus-visible{outline:3px solid var(--swm-gold);outline-offset:2px}
+@media(max-width:640px){.swm-level-control .bulk{display:grid;grid-template-columns:1fr}.swm-level-control .bulk .btn{width:100%}.swm-level-control .kpi .t{align-items:flex-start}}
+html[data-swm-theme="dark"] .swm-level-control{color:#fff}
+html[data-swm-theme="dark"] .swm-level-control .kpi,html[data-swm-theme="dark"] .swm-level-control .cal-card,html[data-swm-theme="dark"] .swm-level-control .ctl-card{background:#000;border-color:#333}
+html[data-swm-theme="dark"] .swm-level-control .kpi .v,html[data-swm-theme="dark"] .swm-level-control .ctl-card h3{color:#fff}
+html[data-swm-theme="dark"] .swm-level-control .swm-guard-reason,html[data-swm-theme="dark"] .swm-level-control .swm-level-empty{background:#171207;color:#FFE9A8}
+html[data-swm-theme="dark"] .swm-level-control .swm-open-session{color:#fff;background:#000}
+@media(prefers-reduced-motion:reduce){.swm-level-control .ctl-card{transition:none}.swm-level-control .ctl-card:hover,.swm-level-control .ctl-card:focus-within{transform:none}}
+@media print{.swm-level-control .kpi,.swm-level-control .cal-card,.swm-level-control .ctl-card{box-shadow:none;break-inside:avoid}}
