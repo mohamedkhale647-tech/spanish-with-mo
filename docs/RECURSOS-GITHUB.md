@@ -44,3 +44,83 @@ distribución de claves A/B/C por sesión, placeholders `DESDE EL INICIO` /
 frase literal pendiente, y enlaces internos obvios rotos. Sale con código 1 si
 hay errores duros (etiquetas sin cerrar, enlaces rotos, clave siempre en la
 misma letra); los pendientes conocidos se reportan como avisos.
+
+## Registro de evaluación Open Source (obligatorio desde 2026-12-28)
+
+Toda adición, sustitución o cambio material de librería, framework,
+herramienta de desarrollo o dependencia externa se registra aquí antes de
+implementarse, según la puerta obligatoria de `AGENTS.md` §Límites. Los
+recursos 1–16 de la tabla anterior se conservan tal cual; sus campos nuevos
+quedan **pendientes de comprobación** hasta verificarlos contra la
+documentación y el repositorio oficiales — no se inventan fechas, versiones,
+afirmaciones de seguridad ni aprobaciones.
+
+Campos obligatorios por evaluación:
+
+- Nombre del recurso/herramienta y categoría.
+- URL del repositorio oficial.
+- URL de la documentación oficial.
+- Licencia.
+- Versión o release comprobado.
+- Fecha de comprobación.
+- Estado de mantenimiento y actividad relevante más reciente.
+- Consideraciones de seguridad.
+- Compatibilidad con la arquitectura actual del proyecto.
+- Impacto en rendimiento/bundle, cuando aplique.
+- Alternativas consideradas (al menos dos candidatos viables cuando existan;
+  preferir capacidad nativa si es suficiente).
+- Decisión y justificación técnica, incluida por qué la opción elegida es
+  preferible a las alternativas. Si no hace falta dependencia externa,
+  registrar que la solución nativa o existente es suficiente.
+- Clasificación: dependencia de producción o solo desarrollo. Lo de solo
+  desarrollo no se convierte silenciosamente en dependencia de producción.
+- Estado de aprobación del propietario, cuando se requiera: obligatoria antes
+  de nueva dependencia de producción, sustitución de una existente, cambio de
+  framework/build/elección tecnológica mayor, o servicio con coste recurrente
+  o por uso.
+
+Hechos verificados vs. pendientes: cada campo se marca como verificado (con
+fuente oficial y fecha) o **pendiente de comprobación**. Nada se da por
+verificado sin evidencia.
+
+### Evaluación de patrones — 2026-12-29 (Task 1, sin dependencia de producción nueva)
+- Open edX (AGPL-3.0 núcleo; libs API Apache-2.0 según repo): SOLO estudio de
+  patrones LMS abstractos. Rechazado como plataforma/código: copyleft de red,
+  Python/Django incompatible con HTML estático + Worker/D1. Cero código copiado.
+- Moodle (GPL-3.0-or-later): SOLO estudio de patrones (gradebook, finalización,
+  feedback, roles). Rechazado como plataforma/código: copyleft GPL, PHP/MySQL
+  incompatible con el stack. Cero código copiado.
+- shadcn/ui (MIT): SOLO patrón (tokens CSS variables, variantes/estados) en CSS
+  propio. Rechazado su código React+Tailwind: exigiría framework/build nuevo y
+  aprobación del propietario; AGENTS 51 prohíbe Tailwind por CDN.
+- Radix Primitives (MIT): patrón ya adaptado con `<dialog>` nativo (foco, Escape,
+  `::backdrop`, ARIA), AGENTS 51/53. Sin librería ni CDN. Se registra aquí para
+  cerrar el hueco: estaba en AGENTS/panel-contract, no en este archivo.
+- Lucide (ISC): se mantiene la fila existente — SVG inline subset con aviso de
+  licencia, sin paquete/CDN/fuente. Versión/fecha de comprobación: pendientes.
+- Playwright (Apache-2.0): dev-only. Instalación local verificada 2026-12-29:
+  `/tmp/pw-venv` Playwright 1.57.0 + Chromium Headless Shell 143.0.7499.4
+  (build v1200) en `~/.cache/ms-playwright`; efímera, fuera del repo/deploy,
+  sin `package.json`. Difiere de la 1.66.1 aprobada para Task 1.2; fijar
+  versión antes de CI reproducible.
+- axe-core (MPL-2.0): dev-only previsto, NO instalado ni ejecutado a
+  2026-12-29 (`tools/qa.mjs` lo detecta como ausente). Requiere instalación
+  fijada aprobada antes de cualquier afirmación de auditoría axe.
+- Alternativas consideradas: capacidad nativa existente (tokens propios,
+  `<dialog>`, `tools/qa.mjs` + `check-site.mjs`) suficiente para UI/a11y
+  básica; Open edX vs Moodle comparados y ambos rechazados como plataforma.
+- Aprobación del propietario: no requerida para estudio/patrón; sí antes de
+  cualquier dependencia de producción, framework/build o instalación dev fijada.
+
+### Brief OSS register 2026-12-29 (verificado por investigación, sin dependencia nueva)
+| Repo | Licencia | Decisión | Patrón / razón | Código/dep | Prueba |
+|---|---|---|---|---|---|
+| Open edX | AGPL-3.0 core | Study-only | completion/resume concepts; Django/copyleft incompatible | none | future D1 completion tests |
+| Moodle | GPL-3.0-or-later | Study-only | explicit completion criteria; PHP/copyleft incompatible | none | future criterion tests |
+| shadcn/ui | MIT | Adapt pattern | tokens/composition; reject React/Tailwind | none | keyboard/RTL/shell |
+| Radix | MIT | Adapt behavior | dialog/tabs focus/ARIA native | none | keyboard/axe pending |
+| Lucide | ISC (+Feather MIT subset) | Adopt inline selective | consistent SVG, notices | inline only | names/render |
+| Playwright | Apache-2.0 | Dev-only | browser/screenshots; synthetic auth only | local existing | Batch1 browser |
+| axe-core | MPL-2.0 | Dev-only pending approval/install | a11y scans, incomplete manual | none | NOT RUN |
+| Lighthouse | Apache-2.0 | Dev-only pending approval/install | perf/a11y/SEO raw reports | none | NOT RUN |
+| mobile-agent-testers | MIT | Reject now | Claude Code /plugin, secrets/model cost, native-app fit poor; persona matrix only | none | Playwright personas |

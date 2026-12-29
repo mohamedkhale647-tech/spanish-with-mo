@@ -241,6 +241,27 @@ informe en vez de seguir ambas.
   herramienta de comprobación o fuente de verificación según
   `docs/RECURSOS-GITHUB.md`, respetando su licencia.
 - No rompas Firebase Auth, los endpoints del Worker ni la navegación.
+- **Puerta obligatoria de evaluación Open Source (Mohamed, 2026-12-28).**
+  Antes de añadir, sustituir o cambiar materialmente cualquier librería,
+  framework, herramienta de desarrollo o dependencia externa: comprueba si el
+  proyecto ya ofrece la funcionalidad necesaria; busca alternativas Open
+  Source adecuadas; revisa la documentación oficial y el repositorio oficial;
+  verifica compatibilidad de licencia, actividad de mantenimiento,
+  consideraciones de seguridad, compatibilidad con el stack existente, estado
+  de versión e impacto en bundle/rendimiento cuando aplique; compara al menos
+  dos candidatos viables cuando existan alternativas y prefiere las
+  capacidades nativas de la plataforma cuando sean suficientes; registra la
+  evaluación en `docs/RECURSOS-GITHUB.md` y explica por qué la opción elegida
+  es preferible a las alternativas. La aprobación del propietario es
+  obligatoria antes de añadir una nueva dependencia de producción, sustituir
+  una existente, introducir o cambiar un framework, sistema de build o
+  elección tecnológica mayor, o añadir cualquier servicio con coste recurrente
+  o por uso. No instales ni implementes una dependencia de producción no
+  aprobada. Las herramientas solo de desarrollo también se evalúan y
+  documentan, solo se usan dentro del alcance de desarrollo ya aprobado y
+  nunca se convierten silenciosamente en dependencias de producción. Si no
+  hace falta dependencia externa, documenta que la solución nativa o existente
+  es suficiente.
 
 27. **Acceso determinista B1.1 (Mohamed, 2026-12-27).** Firebase es solo
     login; D1 (`spanish-dp`) es la fuente de verdad de rol, nivel, grupo,
@@ -658,3 +679,6 @@ pointer-events none, translateY(16px).
     `aria-disabled="true"` + motivo; (6) limpieza en el mismo
     cambio y entrega con hash, archivos y pruebas carga/
     navegación móvil/escritorio.
+
+## Brief 2026-12-29
+Antes de cualquier tarea del brief, leer `docs/BRIEF-EXECUTION-TRACKER.md`, `docs/SKILL.md`, UX skill, `docs/panel-contract.md` y `docs/DEFECT-REGISTER.md`; actualizar la matriz en cada batch. Preview aislado solo tras prueba + aislamiento; producción/main/DNS/D1/Firebase/pagos/mensajería sin aprobación separada.

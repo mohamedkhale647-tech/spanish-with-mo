@@ -31,3 +31,8 @@ y explicita de Mohamed y el conflicto se nombra en el informe.
    y duplicado, verificar que cambiar de nivel no hace doble
    render, y entregar hash, archivos borrados/modificados,
    pruebas movil/escritorio y pasos manuales si aplican.
+
+7. Core product: leer `docs/CORE-PRODUCT-SKILL.md`, `docs/CAPABILITY-MATRIX.md` y `docs/PROFESSIONAL-SPEC-ARCHITECTURE-ROADMAP.md` antes de producto/capacidades. Copias .agents/.github idénticas: editar ambas o ninguna.
+
+## Brief UX rule (2026-12-29, PROVISIONAL)
+Read `docs/BRIEF-EXECUTION-TRACKER.md` + `docs/DEFECT-REGISTER.md` before UI work. Journey before catalog: start → method → received → conversation → levels/course → access → enrollment → FAQ. One primary action, editorial hierarchy, no equal-card dashboard, RTL/mobile/screenshot evidence required.

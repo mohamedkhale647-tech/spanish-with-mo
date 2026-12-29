@@ -1,0 +1,54 @@
+# Registro de defectos — Spanish with Mo
+
+Un solo registro. Estado: `FIXED-LOCAL` = corregido y probado localmente con
+datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
+`OPEN` = reproducible o decisión pendiente. Sin defectos inventados.
+
+| ID | Ruta | Reproducción | Esperado | Actual | Severidad | Causa raíz | Corrección | Prueba de regresión | Estado | Evidencia |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SWM-D01 | /panel/ y destinos alumno | Avisos sin leer = 0 | Sin insignia | Insignia roja «0» visible | Media | `.bellbadge{display:grid}` anulaba `[hidden]` | `[hidden]{display:none!important}` en capas compartidas | Playwright sintético: hidden + display none | FIXED-LOCAL | Task1 interact PASS |
+| SWM-D02 | /login/, paneles, /sesiones/, sesiones | Abrir superficie | Logo original `logo-mo.png` | Generadores usaban `favicon.svg` | Media | Src antiguo en shells/auth | Src original + sustitución compartida con fallback único | Playwright logo src; qa identity | FIXED-LOCAL | Task1 render |
+| SWM-D03 | / 390px | Abrir portada móvil | Cabecera compacta | 421px, menú en rejilla apilada | Alta | Grid 2 columnas + controles en filas | Menú en una fila desplazable, controles compactos | Playwright altura 421→219→175px (≤180) | FIXED-LOCAL | evidence/task1-closure-20261229/home-390.png |
+| SWM-D04 | /asistente/, / | Abrir Asistente/portada | Texto legible | Texto casi blanco sobre blanco; hero-card invisible | Alta | Capa `swm-type` forzaba fondo blanco en `.card` | Fondo navy específico con especificidad mayor | Playwright bg rgb(15,39,68); captura | FIXED-LOCAL | asistente-390 |
+| SWM-D05 | /sesiones/, sesión 390px | Barra Repaso PDF visible | No tapar navegación | Solapaba nav inferior | Alta | Barra fija sin offset de nav móvil | Offset 72px+safe-area, 2 columnas, padding contenido | Playwright rects sin solape | FIXED-LOCAL | Task1 interact PASS |
+| SWM-D06 | Sesión 6 | Medir controles | ≥44px | Tema/pizarra/YouTube 36–41px | Media | Override Libro 38px | Mínimo 44px compartido Libro | Playwright small=[] | FIXED-LOCAL | Task1 interact PASS |
+| SWM-D07 | /login/ staff | Pulsar ojo contraseña | Mostrar/ocultar + aria | Sin listener, nada pasaba | Alta | `bindPassToggles` solo en `estadoAcceso()` | Función compartida llamada en `authPage` antes de Firebase | Playwright type/aria-pressed | FIXED-LOCAL | Task1 interact PASS |
+| SWM-D08 | /login/ SMS | Código incorrecto | «Ese código no es correcto» | Mensaje sobrescrito por «Escribe el código» | Alta | Submit volvía a hacer click en `#go` | Submit solo preventDefault; click/implicit submission es único | Playwright SMS inválido | FIXED-LOCAL | Task1 interact PASS |
+| SWM-D09 | /login/ 390px | Abrir login | Padding de tarjeta | Padding lateral 0, pregunta recortada | Media | `section{padding:40px 0!important}` | Padding auth específico + h2 18px | Playwright rects pad 24/20 | FIXED-LOCAL | login-390 |
+| SWM-D10 | /login/ | Botón solicitud | Un idioma | «Request access · Solicitar acceso» | Baja | Texto bilingüe antiguo | «Solicitar acceso» | Playwright + qa task1 | FIXED-LOCAL | Task1 interact PASS |
+| SWM-D11 | /login/ | Firebase no responde / click Google temprano | Timeout honesto, handler listo | Loading eterno; ready antes de enlazar Google | Alta | Sin plazos; ready prematuro | `conPlazo` en operaciones; ready tras enlazar Google | Código + qa; timeout real NOT RUN | FIXED-LOCAL | swm-pages.js |
+| SWM-D12 | /login/ next | access-cookie 401/malformado | No redirigir ni marcar sesión | Redirigía y escribía `swm_session=1` | Alta | Fail-open en `destinoPorRol` | Fail-closed `null`, destino filtrado por rol, asistente sin rutas sensibles | Sintético rol/next; 401 real NOT RUN | FIXED-LOCAL | swm-pages.js |
+| SWM-D13 | /login/ | Google + Continuar a la vez | Una operación | Carreras de redirect | Media | Bloqueos independientes | Bloqueo mutuo + aria-busy | Código; carrera real NOT RUN | FIXED-LOCAL | swm-pages.js |
+| SWM-D14 | /login/ SMS/noche/RTL | Reenviar código, pegar «123 456», noche, AR | Reenvío, código aceptado, contraste, LTR en campos | Sin reenvío, espacios rechazados, contraste 3:1, sin dir | Media | Faltaban controles/overrides | Botón reenvío, normalizar espacios, colores noche, dir=ltr | Playwright SMS; contraste calculado | FIXED-LOCAL | login/auth css |
+| SWM-D15 | Destino 9 alumno | Comparar objetivo y código | Nombre decidido por Mohamed | Objetivo: Conversación; código: Comunidad | Media | Decisión anterior de comunidad vs objetivo nuevo | No renombrar sin decisión | qa destinations 12/12 | OPEN | Decisión de Mohamed pendiente |
+| SWM-D16 | Preview aislado | Actualizar preview con código local | Fuente preview reproducible y sintética | Fuente stub/override ausente; config local es producción; `visitas.js` llama Firestore producción | Alta | Preview v4 creado fuera del árbol local | Reconstruido delta Task1: Firebase stub sintético, visitas no-op, ASSETS-only, keep_assets; publicado preview closure a920dce2-e22d-47d2-ab59-b3a816ea8ddf; rollback fbf1b2c9-474e-441b-9d34-06879b14e708; sin auth 302 a Access en /, /panel/, /login/, /api/me | Re-auditoría 2026-12-29 | FIXED-PREVIEW (entrada propietario NOT VERIFIED) | Ver informe Task1 |
+| SWM-D17 | CSS global | Contar colores/tokens | Tokens únicos | Paleta distribuida, capas duplicadas | Media | Capas históricas acumuladas | Marino antiguo #0B3D6E eliminado de superficies compartidas (151→0, canónico #0F2744; paleta de sesión #0E3A6E intacta); homepage legacy root canonicalizado 2026-12-29 (brief Batch1); limpieza total de capas pendiente | qa task1 + render 40 | OPEN | No mezclar paletas en silencio |
+| SWM-D18 | /api/auth-mode | Consultar email staff | Decisión consciente + rate-limit | Oráculo boolean sin auth | Media | Diseño para revelar contraseña staff | Rate-limit 20/min IP+correo + rechazo cross-site (sintético 200/403/429); oráculo en sí pendiente de decisión de Mohamed | node worker sintético | OPEN | Decisión seguridad pendiente |
+| SWM-D19 | /login/ | Usuario ya dentro abre login | Ir a su panel o aviso | Veía login otra vez | Baja | Sin redirect por sesión en login | Redirect a destino confirmado por rol; error/salir/enlace se quedan para cambiar cuenta; fallo de confirmación no deja página muerta | Playwright sintético D19 x2 + 401 | FIXED-LOCAL | evidence/task1-closure-20261229 |
+| SWM-D20 | /pagos/ | Sin registro de pago | No inventar cero | «0 Pagos registrados» | Baja | KPI cuenta registros ausentes como 0 | KPI «Sin registro» + vacío honesto; cuota demo intacta | Playwright pagos-390 | FIXED-LOCAL | evidence/task1-closure-20261229/pagos-390.png |
+
+## Mapa tracker existente (sin filas nuevas)
+
+- Fundación/diseño/responsive: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8.
+- Login/permisos: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10.
+- Aceptación: 15.1, 15.2, 15.3, 15.4, 15.6, 15.8, 15.9, 15.12.
+- Totales sin cambio: 136 = 125 IN PROGRESS + 9 TESTED + 2 IMPLEMENTED;
+  VERIFIED 0; ACCEPTED 0.
+
+## Aprendizaje Task 1 closure (2026-12-29) — leer antes de tocar header/login/RTL
+
+- Causa raíz header 219px: `querySelector('header .wrap.nav,header')`
+  devuelve el primer elemento en orden de documento (`header`), no el
+  selector más específico; el botón de noche caía fuera de la fila nav y
+  añadía una fila de 44px en todos los anchos. Corrección autoritativa:
+  consultas separadas por prioridad en `assets/swm-theme.js`. Regresión:
+  `html.task1-foundation` en `tools/qa.mjs` + header medido 175/141/135/69
+  a 390/768/1024/1440 en `docs/evidence/task1-closure-20261229/`.
+- Honeypot con `left:-9999px` expande el scroll en RTL (10389px); usar
+  clip visual 1px. La frase árabe del hero no vive dentro de `header`.
+- Tras Google/email-link, si confirmar acceso falla, la página debe seguir
+  montándose (botones vivos), nunca `return` dejando login muerto; el
+  aviso «Google no terminó» no pisa mensajes unauthorized/expired.
+- Futuro: leer este registro + `docs/panel-contract.md` + `AGENTS.md`
+  antes de cambios de fundación/login; la orden más reciente de Mohamed
+  manda sobre reglas viejas de publicación directa.

@@ -74,3 +74,12 @@
 6. Rutas por sección navegables pulsando de verdad; móvil 390 sin scroll horizontal.
 7. Voz = letra; clips verificados o marcados pendientes.
 8. Verificado en el enlace/archivos reales antes de decir «hecho».
+
+## Core product expansion (2026-12-28, documentation only)
+Governing expansion: `docs/CORE-PRODUCT-SKILL.md` + `docs/CAPABILITY-MATRIX.md` + `docs/PROFESSIONAL-SPEC-ARCHITECTURE-ROADMAP.md`. Authority: Mohamed latest decision > AGENTS.md > core product skill/docs/SKILL.md > UX skill copies (identical, sync both) > custom skills > discovery evidence. No feature implementation, prices/trial/recording/cancellation terms, tracker Section 16, framework/paid service without owner approval.
+
+## Brief execution learning (2026-12-29, PROVISIONAL until Mohamed accepts)
+- Authoritative brief matrix: `docs/BRIEF-EXECUTION-TRACKER.md`; update every batch, never claim complete from docs/intention, no 95% without ≥95% independently verifiable evidence + safety/isolation pass.
+- Homepage journey order: Cómo funciona → Método → Qué recibes → Conversación → Niveles → B1.1 → Acceso → Reserva → FAQ, with journey nav + text-only teacher strip (no invented credentials/photo). Regression `html.brief-journey-visible`.
+- Root token lesson: legacy homepage `:root` navy/cream differed from canonical `#0F2744/#FAF8F3/#C99A2E`; fix source token, do not add override sheet. D17 remains OPEN until layer audit complete.
+- Research: adopt concepts only; Open edX AGPL/Moodle GPL study-only, shadcn/Radix patterns without React/Tailwind, Lucide inline ISC, Playwright/axe/Lighthouse dev-only approval, mobile-agent-testers rejected for Muse (Claude Code plugin + secrets/cost) — persona matrix only.
