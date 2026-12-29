@@ -1,8 +1,8 @@
 # Brief Execution Tracker — Spanish with Mo
 
-Brief: `workspace/user/files/SWM_Engineering_Design_and_Research_Execution_Brief.md` · Updated 2026-12-29 · Batch 1 in progress. One authoritative brief matrix; Launch tracker remains separate 136-row product tracker, defect register remains D01-D20.
+Brief: `workspace/user/files/SWM_Engineering_Design_and_Research_Execution_Brief.md` · Updated 2026-12-29 · Batch 1 implemented/tested/preview/commit 0071558; Preview v12 0cc06751; rollback a920dce2. One authoritative brief matrix; Launch tracker remains separate 136-row product tracker, defect register remains D01-D20.
 
-Totals identified/mapped: 225 · implemented: 16 · tested: 0 · verified: 0 · blocked/owner: 2 · not started: 8 · in progress: 199 · missing evidence: all not VERIFIED. No 95% claim.
+Totals identified/mapped: 225 · implemented: 16 · tested: 16 (Batch1 subset) · verified: 0 · blocked/owner: 2 · not started: 8 · in progress: 199 · missing evidence: all not VERIFIED. No 95% claim.
 
 | ID | Source | Action | Status | Evidence | Files/routes | Test | Acceptance | Blocker | Owner |
 |---|---|---|---|---|---|---|---|---|---|
@@ -231,3 +231,32 @@ Totals identified/mapped: 225 · implemented: 16 · tested: 0 · verified: 0 · 
 | B12-04 | §12 | Current branch/state | IN PROGRESS | Batch1 local | index.html | qa | Mohamed ACCEPTED only | — | Muse |
 | B12-05 | §12 | Skills/contracts then code/Preview/references/OSS/matrix/Batch1 visible | IN PROGRESS | Batch1 local | index.html | qa | Mohamed ACCEPTED only | — | Muse |
 | B12-06 | §12 | Preview branch, tested + isolation before publish | IN PROGRESS | Batch1 local | index.html | qa | Mohamed ACCEPTED only | — | Muse |
+
+## Competitor matrix checkpoint (evidence URLs, no copying)
+| Feature | Reference | SWM | Gap/P | Adaptation |
+|---|---|---|---|---|
+| Teacher identity | spanishwithahmed.com; watazawwado.academy/ar/teachers/ustadh-mahmoud | Batch1 text strip, no credentials/photo | PARTIAL P0 | Owner-approved facts only |
+| Intro video | Ahmed; Watazawwado teachers | none | NEEDS-OWNER-DECISION P1 | Mohamed records or omit |
+| Pathway duration | Ahmed; Watazawwado learning | B1.1 8×120, no weekly rhythm | PARTIAL P0 | Confirm sessions/week |
+| Sample material | Ahmed PDF; Watazawwado demo screenshots | locked cards, no open sample | PARTIAL P0 | Static sample frames, answers hidden |
+| Trial | Watazawwado FAQ; Ahmed private | placement test only | NEEDS-OWNER-DECISION P1 | Decide level call |
+| Enrollment | Ahmed; Watazawwado how-it-works | strong, repeated CTA noise | PRESENT-BUT-WEAK P2 | One CTA/section |
+| Prices | Ahmed; Watazawwado pricing | WhatsApp only by owner decision | NEEDS-OWNER-DECISION P1 | Includes list, no numbers |
+| Pre-sale FAQ | Ahmed; Watazawwado FAQ | missing group/schedule/payment/cert/refund | PARTIAL P0 | Owner facts only |
+| Testimonials | Ahmed; Watazawwado trust policies | none | MISSING P1 | Consented real only |
+| Speaking/feedback evidence | Ahmed; Watazawwado FAQ | claims strong, evidence weak | PRESENT-BUT-WEAK P1 | Real/labelled demo example |
+| Format facts | Ahmed; Watazawwado pricing | 120/7/Zoom, no group cap/week | PARTIAL P0 | Owner confirms |
+| Progress proof | Watazawwado how-it-works | product exists, public weak | PARTIAL P2 | Synthetic labelled screenshots |
+| Cancel/refund/recording | Watazawwado FAQ/terms; Ahmed | no public policy | NEEDS-OWNER-DECISION P1 | Policy first |
+| Outcome/certificate | Ahmed; Watazawwado learning | no timeline/DELE line | PARTIAL P2 | Honest B1.1 outcomes |
+| Arabic bridge | Ahmed; Watazawwado AR | hero line + AR toggle | NEEDS-OWNER-DECISION P1 | Owner language call |
+
+## Codebase audit checkpoint
+- Served dir `./`, ASSETS, run_worker_first /*; no public/assets. Other trees app/core/root.
+- Shared usage: theme.js72, theme.css70, type70, redirect70, pages31, student20, contract12, session-shell8.
+- Cascade root cause: old base + canonical tails + inline visible blocks; homepage inline→type→theme→contract→inline→guards.
+- Tokens: shared canonical; lessons old palette masked by libro-final; homepage root fixed Batch1.
+- Dark: broad selectors; Batch1b removed span/div from dark text rule + qa guard.
+- Fonts: type @import Google render-blocking 70 pages; 7 lessons duplicate link; creditos triple; fonts.css orphan 1.43MB.
+- Images homepage: logo×2 + 8 session JPG 189KB, alt/dims, no srcset/fetchpriority, S5/S8 aspect mismatch.
+- Orphans served: fonts.css, brand-watermark, app-shell, contenido, metodo, curso, legacy Tailwind bundle. No deletion without proof/owner batch.
