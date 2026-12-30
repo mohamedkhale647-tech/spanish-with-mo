@@ -650,3 +650,17 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Severity P1 architecture/drift. Fix: `assets/swm-session-catalog.js` single frozen owner (`SWM_B11_SESSIONS`, versioned URL), migrated student/pages/calendario/herramientas/store/activity; theme loaders chain catalog→store/activity after DOM parse to avoid duplicate injection; lesson workers emit catalog before activity; sync allowlist includes catalog. Server worker catalogs and static HTML/i18n/content-keyed maps remain separate scopes, not silently claimed migrated.
 - Regression: tests/d51-session-catalog.test.mjs 3/3 (exact n/title/slug/summary parity, frozen, six consumers, store copies/B1.1-only) + guard html.d51-session-catalog. Evidence docs/evidence/d51-20261230/README.md.
 - Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN.
+
+## D53 — Preview missing 13 canonical routes (2026-12-30)
+- Route/component: tools/sync-preview-public.mjs DESTINATIONS/sesionesTree.
+- Reproduction: root index inventory 144 vs public 131; app/bi/es/creditos/
+  gestion/mfa/profesor/reset-password/solicitudes/B2 routes 404 in Preview.
+- Expected: owner Preview serves every canonical route; B2 noindex/unadvertised.
+- Actual/root cause: sync allowlist omitted destinations and b2 tree.
+  Severity P1 owner measurement/product parity.
+- Fix: add exact destinations + b2 tree; creditos generated page drops
+  446KB Fraunces link, canonical unchanged. No auth/content/data change.
+- Regression tests/d53-preview-route-parity.test.mjs 3/3 + guard
+  html.d53-preview-route-parity. Evidence docs/evidence/d53-20261230/.
+- Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report;
+  browser/owner/production NOT RUN.

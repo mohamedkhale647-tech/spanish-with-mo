@@ -17,6 +17,9 @@ const DESTINATIONS = [
   "configuracion", "niveles", "unidades", "login", "register",
   "forgot-password", "recursos", "preguntas", "contacto", "metodo",
   "biblioteca", "pagos", "asistencia", "historial", "directorio", "expresiones", "privacidad",
+  // D53 route parity: every canonical index route reaches owner Preview.
+  "app", "app/bi", "es", "es/creditos", "gestion", "mfa", "profesor",
+  "reset-password", "solicitudes",
 ];
 const EXACT_ASSETS = [
   "app/student.css", "assets/swm-pages.css", "assets/swm-theme.css", "assets/swm-design-system.css",
@@ -43,7 +46,7 @@ function sesionesTree() {
       else if (e.name === "index.html") out.push(rel);
     }
   };
-  for (const lv of ["a1", "a2", "b1"]) walk(`sesiones/${lv}`);
+  for (const lv of ["a1", "a2", "b1", "b2"]) walk(`sesiones/${lv}`);
   return out;
 }
 const FIREBASE = /https:\/\/www\.gstatic\.com\/firebasejs\/10\.12\.2\/firebase-(app|auth|firestore)\.js/g;
@@ -65,6 +68,10 @@ function transform(rel, text) {
     }
     return text;
   }
+  // D53: creditos must not pull the 446KB Fraunces bundle into Preview;
+  // canonical type/theme fallback renders the same credits content.
+  if (rel === "es/creditos/index.html")
+    text = text.replace(/<link[^>]+href="\/assets\/fraunces\.css"[^>]*>/, "");
   return text.replace(FIREBASE, "/assets/preview-student-firebase-stub.js");
 }
 const jobs = [];

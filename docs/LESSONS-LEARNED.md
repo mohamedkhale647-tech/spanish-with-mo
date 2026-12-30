@@ -179,3 +179,4 @@ guard/test where possible, same batch.
 
 - D52: a shared component is not shared until its route gate and Preview sync manifest both cover every public destination; test footer hrefs against root+public, and guard commercial claims against owner-approved offer before publishing numbers.
 - D51: catalog data needs one owner like nav behaviour; classic+module consumers can share a frozen global contract if load order is explicit, versioned and tested. A QA guard must move to the new owner in the same batch or it protects the deleted copy.
+- D53: route parity must be measured as canonical index inventory versus generated Preview inventory, not by checking only linked destinations; allowlists silently strand auth/redirect/noindex routes and make owner measurement impossible.
