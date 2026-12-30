@@ -39,7 +39,7 @@ const T_STUDENTS=[
  {id:1,d1_id:1,full_name:"Alumno de prueba",name:"Alumno de prueba",email:"alumno@preview.invalid",level:"B1.1",group_id:1,grupo:"B1.1 mañana",status:"active"},
  {id:2,d1_id:2,full_name:"Solicitud de prueba",name:"Solicitud de prueba",email:"solicitud@preview.invalid",level:"B1.1",group_id:null,grupo:"",status:"pending"}];
 const T_GROUPS=[{id:1,name:"B1.1 mañana",level:"B1.1"}];
-const T_SUBS=[{id:1,d1_id:1,student_id:1,full_name:"Alumno de prueba",title:"Tarea de prueba",body:"Texto de prueba para revisar.",score:null,reviewed_at:null,submitted_at:"2026-12-30 10:00:00",status:"submitted"}];
+const T_SUBS=[{id:1,d1_id:1,student_id:1,full_name:"Alumno de prueba",email:"alumno@preview.invalid",level:"B1.1",grupo:"B1.1 mañana",task_title:"Tarea de prueba",title:"Tarea de prueba",answer_text:"Texto de prueba para revisar.",body:"Texto de prueba para revisar.",type:"texto",session:1,score:null,feedback:null,reviewed_at:null,submitted_at:"2026-12-30 10:00:00",status:"submitted"}];
 function teacherApi(path,method){
   const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{day:d.toISOString().slice(0,10),actividad:i===6?1:0,entregas:i===6?1:0,nuevos:i===6?1:0}});
   const GET={
@@ -53,14 +53,16 @@ function teacherApi(path,method){
    "/api/tasks":()=>json({ok:true,preview:true,items:[]}),
    "/api/submissions":()=>json({ok:true,preview:true,items:T_SUBS}),
    "/api/staff-roles":()=>json({ok:true,preview:true,items:[]}),
-   "/api/group-content":()=>json({ok:true,preview:true,items:[{group_id:1,session:1,visible:true,assigned:true}]}),
+   "/api/group-content":()=>json({ok:true,preview:true,items:[{group_id:1,session:1,session_num:1,visible:true,assigned:true,locked:false}]}),
    "/api/placement":()=>json({ok:true,preview:true,items:[]}),
   };
   if(method==="GET"&&GET[path])return GET[path]();
-  if(method==="GET"&&/^\/api\/students\/\d+\/profile$/.test(path))return json({ok:true,preview:true,student:T_STUDENTS[0],submissions:T_SUBS,mistakes:[],feedback:[]});
-  if(method==="GET"&&/^\/api\/groups\/\d+\/previous-session$/.test(path))return json({ok:true,preview:true,session:null,mistakes:[]});
+  if(method==="GET"&&/^\/api\/students\/\d+\/profile$/.test(path))return json({ok:true,preview:true,student:T_STUDENTS[0],summary:{eventos:1,aciertos:0,respuestas:1,errores_abiertos:0},submissions:T_SUBS,mistakes:[],feedback:[]});
+  if(method==="GET"&&/^\/api\/groups\/\d+\/previous-session$/.test(path))return json({ok:true,preview:true,group:T_GROUPS[0],summary:{},top_mistakes:[],students:T_STUDENTS,mistakes:[]});
+  if(method==="GET"&&/^\/api\/(submissions|placement)\/\d+\/audio$/.test(path))
+    return json({ok:false,preview:true,error:"Sin audio de prueba en esta vista previa."},404);
   if(["POST","PATCH","PUT","DELETE"].includes(method))
-    return json({ok:true,preview:true,saved:false,message:"Vista previa: acción de prueba, no se guardó nada real."});
+    return json({ok:false,preview:true,saved:false,error:"Vista previa: no se guardó nada real."},403);
   return null;
 }
 
