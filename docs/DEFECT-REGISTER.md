@@ -129,7 +129,7 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   NOT RUN. D15/D17/D18 siguen abiertos. Estado: PROVISIONAL; ACCEPTED
   solo Mohamed.
 
-## D25 — E2E UX 2026-12-30 (FIXED-LOCAL/PREVIEW-PENDING, not ACCEPTED)
+## D25 — E2E UX 2026-12-30 (FIXED-PREVIEW, not ACCEPTED)
 - Original: revisión E2E Mohamed — sidebar sin colapsar (320px fijos por
   override IA en escritorio), titulares sin Newsreader/Tajawal (la regla
   `*` Archivo ganaba por especificidad a `:where(h1)`), portada servida
@@ -148,8 +148,19 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   RTL drawer cerrado/abierto correcto; colapso 272→78 persistente.
   axe/Lighthouse NOT RUN. D15/D17/D18 siguen abiertos.
 - Estado: PROVISIONAL; VERIFIED/ACCEPTED solo Mohamed (PIN/visual).
+- Publicación: lote E2E 23 archivos subido en commit
+  391c4c7d0ff94a30d299f444ac6221b425e4a2d2 (padre df5c2106, rama
+  preview/owner-visible-20261229, 37 archivos con D26) y desplegado en
+  el Preview aislado; verificado 2026-12-30: HEAD posterior 3af67da8,
+  deployment ef2dcef0-6c90-44fa-88e1-3f358d3741ae, Version 87
+  cb6cccf2-b598-4a77-8527-dfea51960379 100%, bindings ASSETS only,
+  sin sesión 302 Cloudflare Access en /, /panel/, /api/me, /niveles/.
+  Rollback: Version anterior 00134d86-d159-45eb-af32-1b0b5fcecad2.
+  Marcadores servidos en public/: sideCollapse/swm_side_collapsed e
+  ia-path (assets/swm-ia.js), Tajawal (assets/swm-type.css).
+  NOT Mohamed-VERIFIED/ACCEPTED (PIN/visual pendiente).
 
-## D26 — Mandatory execution 2026-12-30 (FIXED-LOCAL/PREVIEW-PENDING, not ACCEPTED)
+## D26 — Mandatory execution 2026-12-30 (FIXED-PREVIEW, not ACCEPTED)
 - Preview public/ solo tenía Sesión 6 de B1.1: S01–S05/S07/S08 daban 404
   en preview. Causa: tools/sync-preview-public.mjs no generaba es/clase/.
   Corrección: sync genera índice + 8 sesiones desde raíz (Firebase→stub
