@@ -50,7 +50,7 @@ function teacherApi(path,method){
    "/api/notifications":()=>json({ok:true,preview:true,items:[],unread:0,pending_students:1}),
    "/api/settings/whatsapp":()=>json({ok:true,preview:true,whatsapp_business:"",whatsapp_templates:{}}),
    "/api/settings/zoom":()=>json({ok:true,preview:true,zoom_url1:"",zoom_url2:""}),
-   "/api/sessions":()=>json({ok:true,preview:true,items:[]}),
+   "/api/sessions":()=>{const d=o=>new Date(Date.now()+o*864e5).toISOString().slice(0,10);const mk=(id,o,st,n)=>({id,group_id:1,grupo:"B1.1 mañana",topic:"Sesión 0"+n+" · de prueba",starts_at:d(o)+"T18:30:00",ends_at:d(o)+"T20:30:00",status:st,zoom_url:"https://example.invalid/zoom-prueba"});return json({ok:true,preview:true,items:[mk(101,2,"scheduled",6),mk(102,0,"live",5),mk(103,-2,"done",4),mk(104,4,"postponed",7),mk(105,-4,"cancelled",3)]})}, // D40 one synthetic per status filter
    "/api/tasks":()=>json({ok:true,preview:true,items:[]}),
    "/api/submissions":()=>json({ok:true,preview:true,items:T_SUBS}),
    "/api/staff-roles":()=>json({ok:true,preview:true,items:[]}),

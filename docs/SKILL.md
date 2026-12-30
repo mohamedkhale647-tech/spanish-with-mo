@@ -75,8 +75,13 @@
 7. Voz = letra; clips verificados o marcados pendientes.
 8. Verificado en el enlace/archivos reales antes de decir «hecho».
 
+## Development protocol (D40)
+Canonical workflow: `docs/DEVELOPMENT-PROTOCOL.md` + REGRESSION-TEST-MATRIX
++ CHANGE-LEDGER (derived) + LESSONS + DEFECT. Read before every task;
+update all registers same batch; NOT RUN ≠ PASS.
+
 ## Core product expansion (2026-12-28, documentation only)
-Governing expansion: `docs/CORE-PRODUCT-SKILL.md` + `docs/CAPABILITY-MATRIX.md` + `docs/PROFESSIONAL-SPEC-ARCHITECTURE-ROADMAP.md`. Authority: Mohamed latest decision > AGENTS.md > core product skill/docs/SKILL.md > UX skill copies (identical, sync both) > custom skills > discovery evidence. No feature implementation, prices/trial/recording/cancellation terms, tracker Section 16, framework/paid service without owner approval.
+Governing expansion: MISSING in repo (CORE-PRODUCT-SKILL/CAPABILITY-MATRIX/PROFESSIONAL-SPEC do not exist, D40) — do not cite until created+approved; workflow authority is docs/DEVELOPMENT-PROTOCOL.md. Authority: Mohamed latest decision > AGENTS.md > core product skill/docs/SKILL.md > UX skill copies (identical, sync both) > custom skills > discovery evidence. No feature implementation, prices/trial/recording/cancellation terms, tracker Section 16, framework/paid service without owner approval.
 
 ## Brief execution learning (2026-12-29, PROVISIONAL until Mohamed accepts)
 - Authoritative brief matrix: `docs/BRIEF-EXECUTION-TRACKER.md`; update every batch, never claim complete from docs/intention, no 95% without ≥95% independently verifiable evidence + safety/isolation pass.
@@ -132,3 +137,6 @@ on main base is NOT deployed until Mohamed confirms final deployment.
 Phone headings 23-28px, body 15-16; lesson goal strip = production task
 before content; reading 68ch measure inside 04 without adding blocks;
 repaso self-rating native SM-2-lite device-only until D1 schema approved.
+
+## Lessons learned (2026-12-30, PROVISIONAL)
+Canonical: `docs/LESSONS-LEARNED.md`. Read it before every task; record new defects/lessons there + DEFECT-REGISTER + skill + guard same batch.

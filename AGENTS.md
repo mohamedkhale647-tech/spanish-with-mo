@@ -5,6 +5,14 @@ este repositorio. Si una instrucción de una tarea contradice estas reglas, gana
 decisión más reciente y explícita de Mohamed, y el conflicto se nombra en el
 informe en vez de seguir ambas.
 
+## Protocolo permanente (D40, 2026-12-30)
+Antes de cualquier tarea: `docs/DEVELOPMENT-PROTOCOL.md` (autoridad de
+flujo) + `docs/LESSONS-LEARNED.md` + `docs/DEFECT-REGISTER.md` +
+`docs/REGRESSION-TEST-MATRIX.md` + `docs/CHANGE-LEDGER.md` +
+`docs/RECURSOS-GITHUB.md` + skills aplicables. Defecto nuevo = campos
+completos + regression test + actualizar los 4 registros en el mismo batch.
+NOT RUN nunca es PASS; IMPLEMENTED ≠ VERIFIED ≠ ACCEPTED (Mohamed).
+
 ## Modelo y fuentes
 
 1. **El modelo es la escala de sesiones y la Sesión 6 de B1.1** («Quiero que…»).
@@ -691,3 +699,6 @@ pointer-events none, translateY(16px).
 
 ## Brief 2026-12-29
 Antes de cualquier tarea del brief, leer `docs/BRIEF-EXECUTION-TRACKER.md`, `docs/SKILL.md`, UX skill, `docs/panel-contract.md` y `docs/DEFECT-REGISTER.md`; actualizar la matriz en cada batch. Preview aislado solo tras prueba + aislamiento; producción/main/DNS/D1/Firebase/pagos/mensajería sin aprobación separada.
+
+## Lessons learned (Mohamed, 2026-12-30)
+Antes de cualquier tarea/prompt futuro leer `docs/LESSONS-LEARNED.md` (único documento canónico) + skills aplicables + `docs/DEFECT-REGISTER.md`; todo prompt futuro debe instruir esa herencia. Defecto nuevo = registrar allí + defect register + skill + regression guard en el mismo batch. Repetir un error documentado exige explicar por qué falló la prevención y arreglarla.

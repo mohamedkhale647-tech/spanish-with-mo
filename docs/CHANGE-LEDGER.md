@@ -1,0 +1,14 @@
+# Change Ledger — Spanish with Mo (derived, D40 2026-12-30)
+
+Derived index only: source of truth is DEFECT-REGISTER + evidence +
+BRIEF-EXECUTION-TRACKER. Never a competing log; each row points there.
+Newest first. Production only with Mohamed explicit exact-release approval.
+
+| Date | Batch | Commit (Preview branch unless noted) | Deployment/Version | Defect/Evidence |
+|---|---|---|---|---|
+| 2026-12-30 | D40 protocol + D39 closure | (this batch) | Preview, verify after push | D40, evidence/d40-20261230 |
+| 2026-12-30 | D39 sessions workspace | 46b97a5adb140250cc2043b9c7e8e372adad0c60 | be90d582 / 4849fb44 100% | D39, evidence/d39-20261230 |
+| 2026-12-30 | D38 baseline defects | 25143ed4 + 6c035dbd | c6370bb8 / 45fe9124 100% | D38, evidence/d38-20261230 |
+| 2026-12-30 | D37 shell coherence | 8123363c67afdd13bd3fb1dff917be975035c86d | (see evidence) | D37, evidence/d37-20261230 |
+| 2026-12-30 | D36 real functionality | 89cbb736 + 9797de55 | b1dc40bf / 57d72727 100% | D36, evidence/d36-20261230 |
+| 2026-12-30 | D29 production lessons gate | main b1c9b5de42e1f62f95724582bf67b2e43333a899 | da94a7bc / 80f69886 100% | D29 |

@@ -3,6 +3,7 @@
 > Regla obligatoria: antes de editar el panel, el login o los roles en
 > cualquier cambio futuro sobre `main`, lee y respeta este archivo.
 > El chat no guarda skills; este contrato sí.
+> Flujo permanente: `docs/DEVELOPMENT-PROTOCOL.md` (D40).
 
 ## Superficies
 

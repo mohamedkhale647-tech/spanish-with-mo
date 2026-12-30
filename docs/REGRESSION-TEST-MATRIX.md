@@ -1,0 +1,26 @@
+# Regression Test Matrix — Spanish with Mo (canonical, D40 2026-12-30)
+
+One row per guard/test. Type: F=functional (executes code), S=static guard,
+B=browser. NOT RUN / SKIPPED never counts as PASS. Update same batch as fix.
+
+| ID | Defect | Type | Command | Covers | Last result |
+|---|---|---|---|---|---|
+| qa all | all | S+F | `node tools/qa.mjs all` | guards incl. below | 207 PASS/0 FAIL/3 SKIPPED/5 AVAILABLE (D40) |
+| html.d36-scheduling | D36 | S | qa | canonical D1, no recursion anti-pattern, Cairo ends_at, conflict SQL | PASS |
+| html.d37-shell | D37 | S | qa | baked nav, no MutationObserver, 900 breakpoint, sticky Salir | PASS |
+| html.d38-baseline | D38 | S | qa | acceso/rendimiento D1, drafts, role tabs, bell/pending, upcoming datetime, assistant leaks | PASS |
+| html.d39-sessions-workspace | D39 | S | qa | Sesiones workspace statuses/complete/attendance, owner ops map | PASS |
+| html.d40-protocol | D40 | S | qa | protocol docs exist + pointers + search/deep-link/synthetic strings | PASS D40 |
+| d40 preview sessions | D40 | F | `node --test tests/d40-preview-sessions.test.mjs` | preview worker fetch: 5 synthetic sessions, 5 statuses, writes 403 saved:false | PASS D40 |
+| check-site | — | S | `node tools/check-site.mjs` | links/tags/clips | 0 hard, 72 links 0 broken, 6 clip warnings |
+| audit-buttons | — | S | `node tools/audit-buttons.mjs` | buttons/links/alt/duplicate IDs | 284 pages/4020 buttons/1769 links |
+| sync-preview-public | — | S | `node tools/sync-preview-public.mjs --check` | public/ drift | drift=0 required |
+| sync-skills | — | S | `node tools/sync-skills.mjs --check` | .agents→.github mirror | drift=0 required |
+| eslint subset | — | S | `npx eslint <owned files>` | dupe keys/redeclare | 0 errors owned subset |
+| playwright/axe | — | B | `npm run test:e2e` | journeys + a11y | NOT RUN (no browser binary in agent env) |
+| lighthouse | — | B | — | performance | NOT RUN (not installed) |
+| owner PIN/phone | — | B | Mohamed | real rendered Preview/production | NOT RUN until Mohamed measures |
+
+Historical defects checked every batch: D15/D17/D18 OPEN decisions;
+D29 production gate; D36 scheduling/Zoom/progress; D37 shell;
+D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.

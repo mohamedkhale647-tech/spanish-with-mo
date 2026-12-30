@@ -1,6 +1,6 @@
 # Registro de defectos — Spanish with Mo
 
-Un solo registro. Estado: `FIXED-LOCAL` = corregido y probado localmente con
+Un solo registro. Campos/estados: docs/DEVELOPMENT-PROTOCOL.md; guards: docs/REGRESSION-TEST-MATRIX.md; batches: docs/CHANGE-LEDGER.md (D40).. Estado: `FIXED-LOCAL` = corregido y probado localmente con
 datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
 `OPEN` = reproducible o decisión pendiente. Sin defectos inventados.
 
@@ -448,3 +448,24 @@ teacher shell separate by role (intentional), public header separate.
   Contenido B1.1. Owner Panel ops map 8 real destinations.
 - Video: keep Zoom; Workers host site, not classroom. No provider
   install/purchase without owner decision.
+
+## D40 — Permanent protocol + D39 closure (2026-12-30) IMPLEMENTED-LOCAL/PREVIEW
+- ID D40 | Ruta: docs/* + /app/calendario/ + /app/herramientas/ + teacher
+  search + PATCH /api/sessions/:id | Reproducción: protocol docs absent;
+  Pasar lista lost session context; search missed Niveles/Grupos/Avisos;
+  PATCH allowed any status jump and ignored zoom_url; Preview sessions
+  empty so status filters unmeasurable. Esperado: canonical protocol +
+  matrix + ledger; deep-link session_id; discoverable search; transition
+  guard 409 + zoom_url https; 5 synthetic sessions one per status.
+  Actual: all above. Severidad P1 (process) / P2 (closure). Causa raíz:
+  inheritance lists buried/duplicated, no canonical protocol; context not
+  carried in link; search index incomplete; no transition contract.
+  Corrección: 3 docs + pointers AGENTS/SKILL/panel-contract/lessons/
+  regression skill; calendario→herramientas?session_id&group&topic,
+  herramientas banner+group preselect+class_session_id on attendance/
+  absence records; SEARCH_EXTRA Niveles/Grupos/Avisos; worker transition
+  map + zoom_url patch (production candidate local, NOT deployed);
+  preview synthetic 5 sessions. Prueba: html.d40-protocol guard +
+  node --test tests/d40-preview-sessions.test.mjs (functional fetch).
+  Evidencia: docs/evidence/d40-20261230/README.md. Estado: see ledger.
+  NOT RUN: Playwright/axe/Lighthouse, owner PIN measurement.

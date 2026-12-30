@@ -119,3 +119,12 @@ guard/test where possible, same batch.
   Drafts are user data: capture/restore across every render.
 - D39: name nav by operation (Sesiones workspace), not by widget
   (Calendario) or content (catalog); one destination per operation.
+
+- D40: protocol is repo memory: DEVELOPMENT-PROTOCOL + REGRESSION-TEST-
+  MATRIX + CHANGE-LEDGER (derived, never competing log) updated same batch
+  as DEFECT+LESSONS; defect fields complete or it is not registered;
+  functional test beats static guard when executable; NOT RUN honest.
+  Session status transitions are a server contract (done is terminal,
+  cancelled reactivates only to scheduled); attendance deep-link must carry
+  session_id or context is lost; Preview synthetic must cover every status
+  filter or owner cannot measure the workspace.
