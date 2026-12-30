@@ -117,3 +117,5 @@ guard/test where possible, same batch.
   endpoints need canGroup individually — non-GET guard does not cover
   reads by id. Upcoming = datetime with end, never calendar day.
   Drafts are user data: capture/restore across every render.
+- D39: name nav by operation (Sesiones workspace), not by widget
+  (Calendario) or content (catalog); one destination per operation.

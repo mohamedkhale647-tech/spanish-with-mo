@@ -131,12 +131,16 @@ html[data-swm-theme="dark"] .msg[role=alert]{background:#000}
 <div class="crumb">Panel del profesor</div>
 <h1>Resumen de la escuela</h1>
 <p class="sub" id="today">Datos reales de tu escuela, en una sola carga ligera.</p>
-<div class="quick">
-<a class="btn gold" href="/app/alumnos/">Gestión de alumnos</a>
+<nav class="quick" aria-label="Operaciones de la escuela">
+<a class="btn gold" href="/app/calendario/">Sesiones y calendario</a>
+<a class="btn" href="/app/alumnos/">Alumnos y grupos</a>
+<a class="btn" href="/app/alumnos/?tab=solicitudes">Solicitudes</a>
 <a class="btn" href="/app/tareas/">Tareas y entregas</a>
 <a class="btn" href="/app/rendimiento/">Rendimiento</a>
-<a class="btn" href="/sesiones/">Sesiones B1.1</a>
-</div>
+<a class="btn" href="/app/herramientas/">Asistencia y clase en vivo</a>
+<a class="btn" href="/app/acceso/">Acceso y Zoom</a>
+<a class="btn" href="/sesiones/">Contenido B1.1</a>
+</nav>
 <div class="msg" id="gate" role="status" aria-live="polite">Abriendo tu resumen...</div>
 <div id="panel" hidden>
 <section class="kpis" id="kpis" aria-label="Números de la escuela"></section>

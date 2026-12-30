@@ -301,6 +301,7 @@ ok=w.includes('D38: assistant solo su grupo')&&w.includes('D38: assistant solo e
 &&ac.includes('apiD1A("POST","/api/students"')&&!ac.includes('writeBoth')&&re.includes('apiD1R("/api/submissions")')
 &&ta.includes('captureDrafts')&&ta.includes('restoreDrafts')&&al.includes('PanelState.myRole')}catch(e){}
 add('html.d38-baseline',ok?'PASS':'FAIL','D36 remaining: acceso D1, rendimiento D1, drafts, role tabs, bell/pending, upcoming datetime, assistant leaks');}
+{let ok=false;try{const sh=readFileSync(join(root,'app/teacher-shell.js'),'utf8'),ca=readFileSync(join(root,'app/calendario/index.html'),'utf8'),pr=readFileSync(join(root,'app/profesor/index.html'),'utf8');ok=sh.includes('Sesiones y calendario')&&sh.includes('Contenido B1.1')&&ca.includes('statusTabs')&&ca.includes('doneOne')&&ca.includes('Pasar lista')&&pr.includes('/app/calendario/')}catch(e){}add('html.d39-sessions-workspace',ok?'PASS':'FAIL','permanent Sesiones workspace statuses/complete/attendance + owner ops map');}
 function checkResponsive(){let fixed=0;const bad=[];for(const p of html){const s=stripData(readFileSync(p,'utf8'));
   for(const m of s.matchAll(/(?:^|[;{]\s*)(?:min-)?width\s*:\s*(\d{4,})px/g))if(+m[1]>1440){fixed++;bad.push(relative(root,p)+':'+m[1]+'px');}}
  add('responsive.static',fixed?'FAIL':'PASS',`${html.length} pages, fixed widths >1440px=${fixed}; visual 390/1440 NOT VERIFIED (browser blocked)`,{bad:bad.slice(0,10)});}

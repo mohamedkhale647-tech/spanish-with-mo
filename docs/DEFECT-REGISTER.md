@@ -440,3 +440,11 @@ teacher shell separate by role (intentional), public header separate.
   intended). Present decision, no policy invented.
 - Guard html.d38-baseline; acceso/teacher-error guards updated to
   D1 contract strings (not weakened: same honest-error intent).
+
+## D39 — Architecture / owner dashboard / session operations (2026-12-30)
+- Sessions was catalog label in teacher nav while operations hid as
+  Calendario. Fixed: permanent «Sesiones y calendario» workspace,
+  status filters+counts, Terminar sesión, Pasar lista; catalog renamed
+  Contenido B1.1. Owner Panel ops map 8 real destinations.
+- Video: keep Zoom; Workers host site, not classroom. No provider
+  install/purchase without owner decision.

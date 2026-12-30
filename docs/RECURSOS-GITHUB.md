@@ -339,3 +339,31 @@ con política de datos de Mohamed ABIERTA: no ampliar sin su decisión.
 | ts-fsrs | MIT | STUDY dev-oracle / REJECT prod dep | no dependency added |
 | SM-2/Leitner | published algorithm | ADAPT native | device-only scheduler v1 in app/student.js |
 | H5P | mixed GPL/MIT per type | REJECT runtime / ADAPT patterns | tap/keyboard interactions planned 06/Repaso, not 04 |
+
+### §O D32 toolchain dev-only (2026-12-30, PROVISIONAL)
+Installed pinned devDependencies only; .assetsignore excludes node_modules/package/tests/configs; zero student bundle. Evidence docs/evidence/toolchain-20261230/.
+| Tool | Repo | License | Status | Integration / command | Limitations |
+|---|---|---|---|---|---|
+| @playwright/test 1.66.1 | github.com/microsoft/playwright | Apache-2.0 | INSTALLED | tests/journeys.spec.mjs, playwright.config.mjs, `npx playwright test` | browser download heavy; local synthetic only |
+| @axe-core/playwright 4.14.1 | github.com/dequelabs/axe-core-npm | MPL-2.0 | INSTALLED | AxeBuilder in journeys.spec, wcag2a/aa | serious/critical reported, not auto-fixed |
+| ESLint 10.17.0 | github.com/eslint/eslint | MIT | TESTED | eslint.config.mjs, 42 files | 3 errors: dupe keys x2, redeclare x1 (defect D32) |
+| Prettier 3.10.3 | github.com/prettier/prettier | MIT | TESTED | .prettierrc, --check JS only, never lesson HTML | 37 files unformatted; no bulk format (diff/RTL risk) |
+| Stylelint 18.3.0 + config-standard 41.1.0 | github.com/stylelint/stylelint | MIT | TESTED | stylelint.config.mjs, 16 CSS | cosmetic rules off; 6 meaningful findings |
+| html-validate 11.30.0 | gitlab.com/html-validate/html-validate | MIT | TESTED | tools/toolchain-html-validate.mjs, 146 HTML | 88 errors/30 warnings triage pending |
+| ts-fsrs 6.0.1 | github.com/open-spaced-repetition/ts-fsrs | MIT | TESTED prototype | tests/fsrs-prototype.test.mjs deterministic | NOT prod dep; D1 review log needs schema approval |
+| Lighthouse 13.9.1 | github.com/GoogleChrome/lighthouse | Apache-2.0 | EVALUATED | not installed: needs Chrome, heavy, duplicates perf.static interim | NOT RUN, no invented scores |
+| Pa11y | github.com/pa11y/pa11y | LGPL-3.0 | REJECTED | duplicates axe-via-Playwright, second Chromium | — |
+| Lucide 1.96.0 | github.com/lucide-icons/lucide | ISC | REFERENCE | inline SVG pattern already in site; package not installed | per-icon provenance still unverified |
+| H5P | h5p.org / github.com/h5p | mixed GPL/MIT per type | REFERENCE | patterns only, no runtime | licensing per content type |
+| Learning with Texts | github.com/jzohrab/lwt (successor) | Unlicense/public domain (verify before use) | REFERENCE | reading/vocab UX reference only | PHP app, no migration |
+
+## §P D39 scheduling/admin patterns (2026-12-30, specialist-evaluated)
+| FullCalendar Standard | MIT, Premium $480+ | study/adapt pattern | agenda-first; no resource timeline need; prod dep = owner approval |
+| Schedule-X | MIT core + premium plugins | study | lighter, smaller community |
+| TOAST UI Calendar | MIT archived 2022 | rejected | no security fixes |
+| Cal.com/Cal.diy | prod closed 2026-04, diy MIT non-prod | rejected platform | booking patterns only |
+| Easy!Appointments | GPL PHP/MySQL | rejected platform | working-plan patterns only |
+| Tabler/AdminLTE | MIT (ApexCharts caveat) | study pattern/reject code | Bootstrap conflicts identity |
+| GOV.UK Design System | MIT code | adapt pattern | error summary/check answers |
+| Kolibri | MIT | study | offline-first pattern |
+| Canvas LMS | AGPL, public code stalled | study cautiously | SpeedGrader/To Do patterns |
