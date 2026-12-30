@@ -124,3 +124,135 @@ verificado sin evidencia.
 | axe-core | MPL-2.0 | Dev-only pending approval/install | a11y scans, incomplete manual | none | NOT RUN |
 | Lighthouse | Apache-2.0 | Dev-only pending approval/install | perf/a11y/SEO raw reports | none | NOT RUN |
 | mobile-agent-testers | MIT | Reject now | Claude Code /plugin, secrets/model cost, native-app fit poor; persona matrix only | none | Playwright personas |
+
+## Catálogo permanente OSS/externo (Mohamed, 2026-12-30) — único catálogo
+
+Reglas: revisar categorías aplicables antes de cada tarea; elegir/descartar con
+motivo+evidencia; no forzar; N/A con razón; «prometedor» ≠ adoptado; estados:
+adopted-approved / adapt / study / experimental / rejected / deprecated /
+review / external. Sin migración de plataforma, sin dependencia de producción,
+framework, pago, claves, infraestructura ni datos de alumnos sin aprobación de
+Mohamed. Evidencia 2026-12-30 (docs/repos oficiales; lo no verificado = review).
+
+Campos por entrada: nombre · URL · categoría · propósito · OSS/propietario ·
+licencia · mantenimiento · compatibilidad vanilla+Cloudflare · móvil/a11y ·
+seguridad/privacidad · coste · uso concreto · limitaciones · evidencia/fecha ·
+estado.
+
+### A. UX/UI (evaluación 2026-12-30, sin dependencia nueva)
+| Nombre | URL | Licencia | Decisión | Uso/limitación |
+|---|---|---|---|---|
+| Web Awesome (sucesor Shoelace) | webawesome.com | MIT core / Pro comercial | study/adapt patrón | Contrato drawer/dialog/tabs con `<dialog>`/`<details>` nativos; no CDN autoloader ni Pro |
+| Adobe Spectrum SWC | github.com/adobe/spectrum-web-components | Apache-2.0 | rejected código, study tokens | Identidad Adobe, grafo pesado; solo matriz de estados/foco |
+| USWDS | designsystem.digital.gov | CC0 | adapt | Skip link, error summary, accordion, step indicator en CSS propio |
+| Preline | preline.co | MIT+Fair Use/Pro | rejected | Exige Tailwind; solo ideas de layout reescritas semánticas |
+| Radix | radix-ui.com | MIT | rejected código, study conducta | React-only; checklist foco/Esc/flechas nativo |
+| shadcn/ui | ui.shadcn.com | MIT | rejected código, adapt modelo | React+Tailwind; snippets propios button/card/field/alert |
+| Lucide | github.com/lucide-icons/lucide | ISC | adopted-approved (inline subset) | SVG inline + etiqueta visible, aviso licencia, sin paquete |
+| Storybook | storybook.js.org | MIT | study/deferred | Catálogo estático de estados en preview basta hoy |
+| Playwright | playwright.dev | Apache-2.0 | adopted dev-only | Screenshots/regresión local sintética; baseline sensible a fuentes |
+| axe-core | github.com/dequelabs/axe-core | MPL-2.0 | review dev-only | NOT RUN: falta instalación fijada aprobada |
+| Lighthouse | github.com/GoogleChrome/lighthouse | Apache-2.0 | review dev-only | NOT RUN: falta instalación fijada aprobada |
+
+Referencias públicas (no copiar): Watazawwado — adopt jerarquía
+políticas/soporte numerada y «qué pasa si falto/cancelo»; reject modelo
+1-a-1/paquetes/pago. Megos/Spanish with Ahmed — adopt journey numerado y rama
+«no sé mi nivel»; reject precios/pruebas no aprobadas y página única.
+
+### B. Educación español / LMS / ejercicios
+| Nombre | URL | Licencia | Estado | Patrón / limitación |
+|---|---|---|---|---|
+| LibreLingo | librelingo.app · github.com/kantord/LibreLingo | AGPL-3.0 | study | Curso→habilidad→ejercicio corto, vocabulario/SRS; no copiar código/contenido sin revisión AGPL |
+| Openwords | — | — | review | Proyecto ambiguo sin URL canónica verificada 2026-12-30; no usar hasta identificar |
+| Open edX | openedx.org | AGPL-3.0 core | study | IA curso→nivel→sesión→sección, «continúa donde ibas»; plataforma rechazada |
+| Moodle | moodle.org | GPL-3.0+ | study | Finalización explícita, gradebook/tareas/calendario; plataforma rechazada |
+| H5P | h5p.org | MIT (core; tipos varían) | adapt patrón | Tipos de actividad abajo en vanilla; runtime H5P exige servidor/LMS, no en Worker |
+| Lumi | lumi.education | GPL-3.0 (verificar por release) | study | Autoría offline H5P; exportar ideas, no incrustar sin revisión licencia |
+
+### C. Pedagogía (validar, no inventar)
+CEFR/MCER (coe.int) + Plan Curricular Cervantes/PCIC (cvc.cervantes.es):
+enfoque orientado a la acción, TBLT, input comprensible, focus on form,
+práctica guiada→producción, cuatro hebras (input con foco en significado,
+output con foco en significado, aprendizaje con foco en la lengua, desarrollo
+de fluidez), recuperación espaciada, comunicativo, pronunciación/escucha/
+speaking con material auténtico. Español peninsular; árabe egipcio solo tras
+«بالعربي» y solo de Mohamed/libro. Progresión A1.1–B2.3 sin inventar niveles,
+horas ni resultados. Estado: adapt (marco), contenido siempre de fuentes
+documentadas de Mohamed.
+
+### D. Juegos/actividades (patrón H5P, implementación vanilla futura)
+Cada actividad: objetivo CEFR+skill visible, instrucción corta, mecánica,
+feedback inmediato con «por qué», accesible teclado/lector, 390px, puntuación
+solo si mide el objetivo, sin respuestas decorativas ni temporizador que
+castigue sin objetivo.
+| Tipo | Objetivo típico | Feedback/puntuación | Riesgo |
+|---|---|---|---|
+| Flashcards | vocabulario/recuperación | autoevaluación + SRS | memorizar sin uso |
+| Matching | vocabulario/forma-significado | acierto/error con explicación | adivinar por descarte |
+| Drag (con alternativa teclado) | orden/frase | posición + por qué | inaccesible si solo drag |
+| Sentence/word fill | gramática en contexto | respuesta esperada + por qué | forma sin significado |
+| Listening | comprensión oral | transcripción tras responder | audio no verificado |
+| Audio/video | escucha auténtica | preguntas por fragmento | derechos/minuto exacto |
+| Timed vocab/grammar | fluidez de recuperación | tiempo solo como dato | ansiedad, no competencia |
+| Branching | decisiones comunicativas | consecuencia + reformulación | ramas inventadas |
+| Roleplay | speaking situado | rúbrica profesor | sin pareja/feedback real |
+| Team review | recuperación grupal | corrección entre pares guiada | exposición/nombres |
+
+### E. Speaking / comunidad en vivo
+Patrones: parejas, profesor, grupo; turnos preguntar·escuchar/resumir·
+responder; prompts, escenario, brecha de información, problema, diálogo,
+grabación, pronunciación, escucha, feedback con rúbrica (tarea, fluidez,
+precisión, pronunciación, interacción) — borrador IA siempre revisado por
+Mohamed. Zoom actual se mantiene; nada se sustituye sin decisión.
+| Nombre | URL | Licencia | Estado | Nota |
+|---|---|---|---|---|
+| Jitsi Meet | jitsi.org | Apache-2.0 | study | Autoalojar = servidor/coste/privacidad; meet.jit.si externo |
+| LiveKit | livekit.io | Apache-2.0 | study | SFU propio o cloud de pago; no en Worker |
+| Discord | discord.com | propietario | external | Ver §G |
+
+### F. Audio / STT / pronunciación
+Separar siempre: transcripción ≠ pronunciación ≠ fluidez ≠ gramática ≠
+competencia. Ninguna grabación sale a servicio externo sin aprobación y
+política de Mohamed. Accesible: transcripción, velocidad, repetición,
+segmentos, hablante identificado, bajo ancho de banda.
+| Nombre | URL | Licencia | Estado | Nota |
+|---|---|---|---|---|
+| Whisper (OpenAI) | github.com/openai/whisper | MIT | study | Servidor/GPU; español peninsular y árabe a validar con audio real |
+| faster-whisper | github.com/SYSTRAN/faster-whisper | MIT | study | Más rápido, sigue servidor |
+| whisper.cpp | github.com/ggml-org/whisper.cpp | MIT | experimental | Posible local/navegador según modelo; tamaño/móvil a medir |
+| WhisperLiveKit | — | — | review | Repo/licencia/mantenimiento por verificar antes de citar como opción |
+Interferencia árabe egipcio→español: tratar con ejemplos de Mohamed, no
+inventar diagnósticos ASR. Coste/privacidad/latencia se miden antes de aprobar.
+
+### G. Discord (externo propietario)
+Usos posibles solo con aprobación: canales por grupo, anuncios, actividades,
+bots/webhooks de recordatorio. Prohibido sin aprobación explícita: crear
+servidor, invitar, mensajear, bot, permisos, conectar, publicar, mover datos.
+Riesgos: privacidad, edad mínima, moderación, fricción de cuenta, dependencia
+externa. La comunidad central del sitio funciona sin Discord; D15 sigue
+decisión de Mohamed y la mensajería alumno-alumno sigue desactivada.
+
+### H. UX de actividad
+Objetivo primero; instrucción 1 línea; tipografía ≥16px móvil; contraste
+≥4.5:1; progreso visible; feedback distingue correcto/incorrecto/esperado;
+teclado y lector de pantalla; animación con reduced-motion; scroll sin
+trampas; estados loading/empty/error/success/disabled; matching/timed/
+sentence/listening/roleplay/group/retrieval sin copiar diseño ajeno.
+
+### I. Mapa a las siete secciones (sin rediseñar la lección)
+01 Escucha: listening auténtico+fragmento. 02 Gramática: focus on form,
+sentence fill con por qué. 03 Vídeo: entrevista real+preguntas. 04 Vocabulario
+y lectura: solo texto del libro+preguntas+banco (regla permanente). 05
+Conversación: roleplay/parejas/rúbrica. 06 Práctica: matching/flashcards/
+retrieval. 07 Cierre: reto+recuperación próxima sesión.
+
+### J. Experimentos no implementados
+Catálogo estático de estados (en vez de Storybook); whisper.cpp local con
+audio sintético; actividad matching accesible en preview; axe/Lighthouse
+dev-only tras aprobación de instalación. Ninguno es feature ni adopción.
+
+### K. Changelog / descubribilidad
+2026-12-30: catálogo permanente creado sobre este archivo (sin competidor);
+punteros en AGENTS.md §Límites, docs/SKILL.md y skills UX (.agents/.github
+idénticas). Mención ≠ catálogo; existencia ≠ descubribilidad: verificar
+punteros y categorías en cada tarea.

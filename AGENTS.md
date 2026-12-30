@@ -262,6 +262,15 @@ informe en vez de seguir ambas.
   nunca se convierten silenciosamente en dependencias de producción. Si no
   hace falta dependencia externa, documenta que la solución nativa o existente
   es suficiente.
+- **Catálogo permanente OSS/externo (Mohamed, 2026-12-30).** El único catálogo
+  es `docs/RECURSOS-GITHUB.md` (sección «Catálogo permanente»): antes de cada
+  tarea revisar las categorías aplicables (UX/UI, educación español, juegos,
+  speaking, audio/STT, comunidad externa, QA), elegir o descartar con motivo
+  y evidencia, y actualizar la entrada — nunca crear un catálogo competidor ni
+  forzar una herramienta. «Prometedor» nunca es «adoptado»; Discord es externo
+  propietario: prohibido crear servidor/invitar/mensajear/bot/permisos/conectar
+  sin aprobación explícita de Mohamed. Sin dependencia de producción, framework,
+  servicio de pago, claves ni infraestructura nueva sin su aprobación.
 
 27. **Acceso determinista B1.1 (Mohamed, 2026-12-27).** Firebase es solo
     login; D1 (`spanish-dp`) es la fuente de verdad de rol, nivel, grupo,

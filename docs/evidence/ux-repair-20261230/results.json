@@ -1,0 +1,1377 @@
+{
+ "results": [
+  {
+   "width": 390,
+   "route": "/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Learn Spanish.Habla desde la primera sesión.",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 0,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 9
+  },
+  {
+   "width": 390,
+   "route": "/panel/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi panel",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/aprendizaje/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi aprendizaje",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/niveles/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Niveles hasta B1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 5,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/unidades/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Unidades A1.1 a B1.3",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 5,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/sesiones/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Niveles y sesiones",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/calendario/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Calendario académico",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/mis-tareas/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mis tareas",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/progreso/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Progreso Académico",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/repaso/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Repaso",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/notificaciones/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Notificaciones",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/comunidad/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Comunidad de tu grupo",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/asistente/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Asistente",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/perfil/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi perfil",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/configuracion/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Configuración de Cuenta",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/sesiones/b1/b1-1/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Sesiones B1.1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/sesiones/a1/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Nivel A1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/sesiones/a2/a2-2/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Sesiones A2.2",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 390,
+   "route": "/sesiones/b1/b1-1/06/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Escucha",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 0,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Learn Spanish.Habla desde la primera sesión.",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 0,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 9
+  },
+  {
+   "width": 768,
+   "route": "/panel/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi panel",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/aprendizaje/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi aprendizaje",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/niveles/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Niveles hasta B1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 5,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/unidades/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Unidades A1.1 a B1.3",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 5,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/sesiones/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Niveles y sesiones",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/calendario/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Calendario académico",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/mis-tareas/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mis tareas",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/progreso/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Progreso Académico",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/repaso/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Repaso",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/notificaciones/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Notificaciones",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/comunidad/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Comunidad de tu grupo",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/asistente/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Asistente",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/perfil/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi perfil",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/configuracion/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Configuración de Cuenta",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/sesiones/b1/b1-1/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Sesiones B1.1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/sesiones/a1/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Nivel A1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/sesiones/a2/a2-2/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Sesiones A2.2",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 768,
+   "route": "/sesiones/b1/b1-1/06/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Escucha",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 0,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Learn Spanish.Habla desde la primera sesión.",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 0,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 9
+  },
+  {
+   "width": 1024,
+   "route": "/panel/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi panel",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/aprendizaje/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi aprendizaje",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/niveles/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Niveles hasta B1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 5,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/unidades/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Unidades A1.1 a B1.3",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 5,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/sesiones/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Niveles y sesiones",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/calendario/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Calendario académico",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/mis-tareas/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mis tareas",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/progreso/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Progreso Académico",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/repaso/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Repaso",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/notificaciones/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Notificaciones",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/comunidad/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Comunidad de tu grupo",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/asistente/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Asistente",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/perfil/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi perfil",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/configuracion/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Configuración de Cuenta",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/sesiones/b1/b1-1/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Sesiones B1.1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/sesiones/a1/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Nivel A1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/sesiones/a2/a2-2/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Sesiones A2.2",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1024,
+   "route": "/sesiones/b1/b1-1/06/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Escucha",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 0,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Learn Spanish.Habla desde la primera sesión.",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 0,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 9
+  },
+  {
+   "width": 1440,
+   "route": "/panel/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi panel",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/aprendizaje/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi aprendizaje",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/niveles/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Niveles hasta B1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 5,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/unidades/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Unidades A1.1 a B1.3",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 5,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/sesiones/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Niveles y sesiones",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/calendario/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Calendario académico",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/mis-tareas/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mis tareas",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/progreso/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Progreso Académico",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/repaso/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Repaso",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/notificaciones/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Notificaciones",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/comunidad/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Comunidad de tu grupo",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/asistente/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Asistente",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/perfil/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Mi perfil",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/configuracion/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Configuración de Cuenta",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/sesiones/b1/b1-1/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Sesiones B1.1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/sesiones/a1/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Nivel A1",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/sesiones/a2/a2-2/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Sesiones A2.2",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 14,
+   "mobileNav": 4,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  },
+  {
+   "width": 1440,
+   "route": "/sesiones/b1/b1-1/06/",
+   "status": 200,
+   "errors": [
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+   ],
+   "h1": "Escucha",
+   "overflow": 0,
+   "gate": false,
+   "placeholder": false,
+   "navLinks": 0,
+   "mobileNav": 0,
+   "brokenImgs": 0,
+   "dupLevels": 0,
+   "subcardLinks": 0
+  }
+ ],
+ "journey": [
+  [
+   390,
+   "home->niveles",
+   "http://127.0.0.1:8791/niveles/"
+  ],
+  [
+   390,
+   "niveles->b1",
+   "http://127.0.0.1:8791/sesiones/b1/"
+  ],
+  [
+   390,
+   "b1->b11",
+   "http://127.0.0.1:8791/sesiones/b1/b1-1/",
+   true
+  ],
+  [
+   390,
+   "back",
+   "http://127.0.0.1:8791/sesiones/b1/"
+  ],
+  [
+   390,
+   "refresh",
+   "http://127.0.0.1:8791/sesiones/b1/"
+  ],
+  [
+   390,
+   "panel-direct",
+   "Saltar al contenido Spanish with Mo Panel del estudiante APRENDE Inicio Mi apren"
+  ],
+  [
+   1440,
+   "home->niveles",
+   "http://127.0.0.1:8791/niveles/"
+  ],
+  [
+   1440,
+   "niveles->b1",
+   "http://127.0.0.1:8791/sesiones/b1/"
+  ],
+  [
+   1440,
+   "b1->b11",
+   "http://127.0.0.1:8791/sesiones/b1/b1-1/",
+   true
+  ],
+  [
+   1440,
+   "back",
+   "http://127.0.0.1:8791/sesiones/b1/"
+  ],
+  [
+   1440,
+   "refresh",
+   "http://127.0.0.1:8791/sesiones/b1/"
+  ],
+  [
+   1440,
+   "panel-direct",
+   "Saltar al contenido Spanish with Mo Panel del estudiante APRENDE Inicio Mi apren"
+  ]
+ ],
+ "rtl": {
+  "dir": "rtl",
+  "lang": "ar",
+  "overflow": 0
+ }
+}

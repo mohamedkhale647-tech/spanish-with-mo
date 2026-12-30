@@ -79,3 +79,13 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   RTL árabe sin overflow. Capturas en
   `docs/evidence/student-repair-20261230/`. QA 191 PASS / 0 FAIL /
   9 SKIPPED (axe/Lighthouse NOT RUN). D15 sigue abierto.
+
+## D23 · UX repair + permanent catalog (2026-12-30) — FIXED-LOCAL, not ACCEPTED
+- Causa raíz: capa IA sin sistema (cabecera pública 3 filas, journey sin
+  distinguir de rutas, nav móvil sin iconos, barra Repaso sobre contenido/nav,
+  texto pálido, títulos gigantes, topbar alumno envuelta). Corrección en la
+  capa existente assets/swm-ia.css/js (marcador swm-ux-repair-20261230), sin
+  sistema competidor; sync drift=0; QA 191/0/9 SKIPPED; Playwright local
+  sintético 76 renders 390/768/1024/1440 HTTP200 overflow0 gate0 broken0
+  (errores solo ERR_TUNNEL de fuentes externas en sandbox). axe/Lighthouse
+  NOT RUN. Catálogo permanente en docs/RECURSOS-GITHUB.md; D15/D17/D18 abiertos.

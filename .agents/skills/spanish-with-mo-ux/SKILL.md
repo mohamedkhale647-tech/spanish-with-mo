@@ -39,3 +39,6 @@ Read `docs/BRIEF-EXECUTION-TRACKER.md` + `docs/DEFECT-REGISTER.md` before UI wor
 
 ## IA discovery rule (2026-12-30, PROVISIONAL)
 Status PROVISIONAL until Mohamed accepts; owner only APPROVED. Hierarchy Home→Levels→Units→Sessions→Lesson, each destination own URL, no duplicate catalog scroll. Student nav grouped Aprende/Tu curso/Cuenta; mobile primary Inicio/Niveles/Sesiones/Tareas/Más + drawer secondary. Marketing hasta B1, B1.1 active only, others Próximamente, no fake availability/progress/counts. D15 Comunidad naming remains owner decision. Regression: tools/qa.mjs html.ia-redesign-visible; evidence docs/evidence/ia-20261230/.
+
+## UX repair + catalog rule (2026-12-30, PROVISIONAL)
+Public route nav vs in-page journey anchors must look different («En esta página» label); mobile public header = menu drawer + brand + Entrar + icon lang/theme; student mobile nav icon+label Inicio/Niveles/Sesiones/Tareas/Más, secondary in drawer; floating Repaso bar above bottom nav, never covering it. Regression html.ia-redesign-visible (ux2 markers); evidence docs/evidence/ux-repair-20261230/. Activity/game UX rules: docs/RECURSOS-GITHUB.md §Catálogo permanente (objective first, 390px, keyboard/screen-reader, feedback states, no decorative answers).

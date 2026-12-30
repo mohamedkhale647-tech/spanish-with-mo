@@ -83,3 +83,6 @@ Governing expansion: `docs/CORE-PRODUCT-SKILL.md` + `docs/CAPABILITY-MATRIX.md` 
 - Homepage journey order: Cómo funciona → Método → Qué recibes → Conversación → Niveles → B1.1 → Acceso → Reserva → FAQ, with journey nav + text-only teacher strip (no invented credentials/photo). Regression `html.brief-journey-visible`.
 - Root token lesson: legacy homepage `:root` navy/cream differed from canonical `#0F2744/#FAF8F3/#C99A2E`; fix source token, do not add override sheet. D17 remains OPEN until layer audit complete.
 - Research: adopt concepts only; Open edX AGPL/Moodle GPL study-only, shadcn/Radix patterns without React/Tailwind, Lucide inline ISC, Playwright/axe/Lighthouse dev-only approval, mobile-agent-testers rejected for Muse (Claude Code plugin + secrets/cost) — persona matrix only.
+
+## Permanent OSS/external catalog (2026-12-30, PROVISIONAL)
+Single catalog: `docs/RECURSOS-GITHUB.md` §Catálogo permanente. Pre-task: review applicable categories, select/reject with evidence, update in place; never force, never promising=adopted, N/A with reason. Discord external proprietary — no create/invite/message/bot/connect without Mohamed approval. Seven-section mapping and game/speaking/audio rules live in the catalog; no migration, no production dependency without approval.
