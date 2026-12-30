@@ -2662,7 +2662,7 @@
       <button class="velocidad" id="velNormal" type="button" aria-pressed="false">1x</button>
     </div>
     <p class="nota-escucha" id="notaAudio"><b>Audio grabado real (0:28).</b> La frase que ves es la frase que oyes, palabra por palabra. Plan B: la voz del navegador, solo si el archivo no carga.</p>
-    <p class="nota-escucha"><b>Qué hacer:</b> escucha y mira la foto. La frase sale sobre la foto y el verbo se ilumina en dorado. Repite cada frase en voz alta. Mohamed para tras la foto 3 y tras la 6 y pregunta: «¿Qué pide? Dilo tú».</p>
+    <p class="nota-escucha"><b>Qué hacer:</b> escucha y mira la foto. La frase sale sobre la foto y el verbo se ilumina en dorado. Repite cada frase en voz alta. Pausa tras la foto 3 y tras la 6 y pregunta: «¿Qué pide? Dilo tú».</p>
     <p class="arabe">زي الفيديو بالظبط: الجملة اللي شغالة بتظهر على الصورة والفعل بينوّر بالدهبي. كررها بصوت عالي قبل اللي بعدها.</p>
   </section>
 
@@ -2674,7 +2674,7 @@
     <div id="pizarraCuerpo" hidden>
     <p class="etiqueta">PIZARRA · EN VIVO</p>
     <h2>Frases y errores de hoy</h2>
-    <p>Mohamed escribe aquí en clase: la frase que sale bien, el error que se repite y su corrección entre todos.</p>
+    <p>Escribe aquí en clase: la frase que sale bien, el error que se repite y su corrección entre todos.</p>
     <p class="arabe">محمد بيكتب هنا في الكلاس: الجملة الصح، والغلطة اللي بتتكرر، وتصحيحها مع بعض.</p>
     <div class="pizarra-viva">
       <textarea id="pizarraEscucha" rows="5" aria-label="Pizarra para escribir frases y errores en vivo" placeholder="Escribe aquí en clase…&#10;Quiero que vengas el sábado."></textarea>
@@ -2716,7 +2716,7 @@
   <section class="carta" id="bloquePreguntas" aria-label="Seis preguntas para hablar">
     <p class="etiqueta">PREGUNTAS PARA HABLAR · SEIS</p>
     <h2>Ahora habla tú</h2>
-    <p>Mohamed pregunta. Tú respondes en voz alta, con una frase completa. Sin examen. Primero habla; después abre la respuesta.</p>
+    <p>Pregunta para hablar. Tú respondes en voz alta, con una frase completa. Sin examen. Primero habla; después abre la respuesta.</p>
     <p class="arabe">من غير اختيارات ومن غير امتحان: جاوب بصوت عالي وبجملة كاملة. محمد يسأل وإنت تتكلم.</p>
     <ol class="preguntas-hablar">
       <li>
@@ -2959,17 +2959,6 @@
     </details>
   </section>
 
-  <section class="carta" id="videosPendientes" aria-label="Vídeos 5 a 8 pendientes de verificar">
-    <p class="etiqueta">VÍDEOS 5 A 8 · PENDIENTES</p>
-    <h2>Para añadir o sustituir un vídeo</h2>
-    <p>Los vídeos 5 a 8 siguen ocultos. Un vídeo nuevo solo entra en esta sección con estos tres datos comprobados:</p>
-    <ul class="sustitucion-video">
-      <li>Enlace directo verificado.</li>
-      <li>Minuto exacto de la frase.</li>
-      <li>Frase comprobada, con su verbo tras «que».</li>
-    </ul>
-    <p>El siguiente que se busca es de una persona famosa, como José Mate, con tema diverso —no solo política—. Sin los tres datos verificados no entra: ningún tiempo inventado. Y entra con el mismo formato de los cuatro de hoy: contexto breve, motivo entre paréntesis e imitación del uso.</p>
-  </section>
 
 
   <div id="pvS3"></div>
@@ -4732,7 +4721,7 @@
     var modeloD = el("p");
     modeloD.innerHTML = "<b>Modelo:</b> «" + d[1] + "»";
     var notaD = el("p");
-    notaD.innerHTML = "<b>Nota breve para el profesor:</b> " + NOTAS_DICTADO[idx];
+    notaD.innerHTML = "<b>Nota:</b> " + NOTAS_DICTADO[idx];
     frase.appendChild(modeloD); frase.appendChild(notaD);
     var detD = el("details","pregunta-guia");
     detD.appendChild(el("summary",null,"¿No puedes responder? Intenta esta pregunta guía"));
