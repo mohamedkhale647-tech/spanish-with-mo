@@ -23,6 +23,7 @@ Counts at D43 inventory: 146 HTML, 35 JS, 17 CSS (excl. public/node_modules),
 | Theme/lang/RTL | assets/swm-theme.js (D42 dropdown) | localStorage preference only | all | single theme system D42 | in progress D42 | d42 test |
 | Auth/roles/RBAC | Firebase login + Worker/D1 gate | Firebase identity, D1 authority | owner/teacher/assistant/student/pending | same, server-side canGroup | parity kept | d41 7/7 |
 | Attendance | alumnos batch + student asistencia | D1 canonical, Firestore legacy read-only | teacher/assistant own group, student own | same, atomic, no invented today | parity kept D46 | d46 6/6 |
+| B1.1 session catalog | student/pages/calendario/herramientas/store/activity copies | static published catalog | student/staff/activity | **assets/swm-session-catalog.js single frozen owner (D51)** | migrated D51 | tests/d51-session-catalog |
 | Preview synthetic | preview/worker.js ASSETS-only | synthetic de prueba, writes 403 | Mohamed PIN | same, never production evidence | parity kept | d40 5 sessions |
 
 ## Architecture (target, fitting existing stack — no fashion framework)

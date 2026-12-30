@@ -7,7 +7,7 @@
   var m = location.pathname.match(/\/es\/clase\/(b11-s0([1-8])-[a-z0-9-]+)\//);
   var m2 = location.pathname.match(/\/sesiones\/b1\/b1-1\/0([1-8])\/(0[1-7])-[a-z-]+\//);
   if (!m && !m2) return;
-  var SLUGS=["b11-s01-anecdotas","b11-s02-antes-y-ahora","b11-s03-metas-y-suenos","b11-s04-harias-tu","b11-s05-oportunidad","b11-s06-quiero-que","b11-s07-te-recomiendo-que","b11-s08-evaluacion"];
+  var SLUGS=(window.SWM_B11_SESSIONS||(console.error("SWM_B11_SESSIONS missing: catalog failed to load"),[])).map(function(x){return x.slug;});
   var SLUG = m ? m[1] : SLUGS[Number(m2[1])-1], NUM = Number(m ? m[2] : m2[1]);
   var URL_SECTION = m2 ? m2[2] : ""; /* d31: canonical section URLs record activity */
   var CFG = {"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};

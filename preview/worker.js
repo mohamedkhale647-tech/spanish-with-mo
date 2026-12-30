@@ -127,7 +127,7 @@ a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 [dir=rtl] .ls-arrow{display:inline-block;transform:scaleX(-1)}
 .paso-seccion{display:block!important;visibility:visible!important}
 .ls-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.ls-tools button,.ls-tools a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:2px solid #0F2744;background:#fff;color:#0F2744;font-weight:800;text-decoration:none;cursor:pointer;font:inherit}.ls-tools button[aria-pressed=true]{background:#C99A2E;border-color:#C99A2E;color:#0F2744}.ls-tools [role=status]{font-size:13px;color:#52657A}body.presentando .ls-crumb,body.presentando .ls-steps,body.presentando .ls-goal{display:none}body.ls-arabe-on .arabe,body.ls-arabe-on .apoyo-arabe{display:block!important}@media(max-width:640px){.ls-top{flex-wrap:wrap}.ls-top .ctx{order:3;flex:1 1 100%}.ls-tools button,.ls-tools a{flex:1 1 auto;justify-content:center}}@media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
-</style></head><body>${body}<script src="/assets/swm-session-catalog.js"></script><script src="/assets/swm-activity.js" defer></script>${imageFallbackScript()}</body></html>`;
+</style></head><body>${body}<script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-activity.js" defer></script>${imageFallbackScript()}</body></html>`;
 }
 
 // D49 closure: extraction controls restored in the lesson shell itself.

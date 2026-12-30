@@ -151,6 +151,7 @@ html[data-swm-theme="dark"] #ccStatus,html[data-swm-theme="dark"] fieldset label
 </section></main></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script type="module">
+import"/assets/swm-session-catalog.js?v=20261230-d51";
 import{initializeApp,getApps,getApp}from"/assets/preview-student-firebase-stub.js";
 import{getAuth,onAuthStateChanged}from"/assets/preview-student-firebase-stub.js";
 import{getFirestore,collection,getDocs,doc,updateDoc,addDoc,getDoc,setDoc}from"/assets/preview-student-firebase-stub.js";
@@ -161,16 +162,7 @@ const $=id=>document.getElementById(id);
 const NAV=[["Inicio","/"],["Panel del profesor","/app/profesor/"],["Gestión de alumnos","/app/alumnos/"],["Rendimiento y notas","/app/rendimiento/"],["Tareas y entregas","/app/tareas/"],["Calendario y clases","/app/calendario/"],["Sesiones","/sesiones/"],["Contenido multimedia","/es/videos/"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"],["Conversación","/comunidad/"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===9?"on":""}"${i===9?' aria-current="page"':""}><span aria-hidden="true">▦</span><span class="lbl">${n[0]}</span></a>`).join("");
 $("collapse").onclick=()=>{const c=$("shell").classList.toggle("closed");$("collapse").setAttribute("aria-expanded",String(!c));$("collapse").setAttribute("aria-label",c?"Abrir menú lateral":"Cerrar menú lateral")};$("burger").onclick=()=>$("shell").classList.toggle("open");
-const SESSIONS=[
-{n:1,t:"Anécdotas",slug:"b11-s01-anecdotas"},
-{n:2,t:"Antes y ahora",slug:"b11-s02-antes-y-ahora"},
-{n:3,t:"Metas y sueños",slug:"b11-s03-metas-y-suenos"},
-{n:4,t:"¿Qué harías tú?",slug:"b11-s04-harias-tu"},
-{n:5,t:"Una oportunidad inesperada",slug:"b11-s05-oportunidad"},
-{n:6,t:"Quiero que…",slug:"b11-s06-quiero-que"},
-{n:7,t:"Te recomiendo que…",slug:"b11-s07-te-recomiendo-que"},
-{n:8,t:"Mi evaluación B1.1",slug:"b11-s08-evaluacion"}];
-let students=[],subs=[],abs=[],slots=[],settings={},loadErrors=[];
+const SESSIONS=globalThis.SWM_B11_SESSIONS;
 const cairoToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
 const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3800)};
 /* swm-schedule-visible-20261229: la próxima clase y el progreso salen de

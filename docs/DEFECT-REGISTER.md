@@ -641,3 +641,12 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Severity P1 public coherence/dead Preview link. Fix: gate adds niveles/unidades/privacidad; sync adds privacidad. No copy/content/price/group/session-count change: 900/1000/1200, max-6 and 96-session claims remain unpublished pending explicit owner decision (standing offer hasta B1, B1.1 8, WhatsApp).
 - Regression tests/d52-public-footer-offer.test.mjs 3/3 + guard html.d52-public-footer-offer. Evidence docs/evidence/d52-20261230/README.md.
 - Status IMPLEMENTED+TESTED local; Preview in ledger/report; browser/owner NOT RUN.
+
+## D51 — B1.1 session catalog copied in six browser consumers (2026-12-30)
+- Route/component: student shell, catalog pages, calendario, herramientas, SWMStore, activity tracker.
+- Reproduction: grep for `b11-s01-anecdotas` found independent n/title/slug arrays (plus summaries in swm-pages) in six browser consumers; a title/slug correction had to be repeated and could drift.
+- Expected: one immutable published B1.1 catalog owner; every browser consumer derives from it; routes, titles, summaries, roles, scheduling and attendance unchanged.
+- Actual/root cause: each shell grew its own catalog copy before shared nav/entry owners existed.
+- Severity P1 architecture/drift. Fix: `assets/swm-session-catalog.js` single frozen owner (`SWM_B11_SESSIONS`, versioned URL), migrated student/pages/calendario/herramientas/store/activity; theme loaders chain catalog→store/activity after DOM parse to avoid duplicate injection; lesson workers emit catalog before activity; sync allowlist includes catalog. Server worker catalogs and static HTML/i18n/content-keyed maps remain separate scopes, not silently claimed migrated.
+- Regression: tests/d51-session-catalog.test.mjs 3/3 (exact n/title/slug/summary parity, frozen, six consumers, store copies/B1.1-only) + guard html.d51-session-catalog. Evidence docs/evidence/d51-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN.

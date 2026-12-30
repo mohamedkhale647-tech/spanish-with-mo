@@ -16,7 +16,7 @@ const DESTINATIONS = [
   "repaso", "notificaciones", "comunidad", "asistente", "perfil",
   "configuracion", "niveles", "unidades", "login", "register",
   "forgot-password", "recursos", "preguntas", "contacto", "metodo",
-  "biblioteca", "pagos", "asistencia", "historial", "directorio", "expresiones",
+  "biblioteca", "pagos", "asistencia", "historial", "directorio", "expresiones", "privacidad",
 ];
 const EXACT_ASSETS = [
   "app/student.css", "assets/swm-pages.css", "assets/swm-theme.css", "assets/swm-design-system.css",
@@ -74,7 +74,7 @@ for (const d of DESTINATIONS) jobs.push(`${d}/index.html`);
 // daban 404 en preview). Firebase -> stub sintético vía transform().
 const CLASES = ["b11-s01-anecdotas","b11-s02-antes-y-ahora","b11-s03-metas-y-suenos","b11-s04-harias-tu","b11-s05-oportunidad","b11-s06-quiero-que","b11-s07-te-recomiendo-que","b11-s08-evaluacion"];
 jobs.push(...["profesor","alumnos","rendimiento","tareas","calendario","acceso","herramientas"].map(d=>`app/${d}/index.html`));
-jobs.push("index.html", ...sesionesTree(), ...EXACT_ASSETS, "app/student.js", "assets/swm-pages.js", "assets/swm-student-nav.js", "assets/swm-session-entry.js", "assets/swm-session-material.js", "assets/swm-theme.js", "es/videos/index.html", "es/test-nivel.html", "es/expresiones/index.html", "es/clase/index.html", ...CLASES.map(c => `es/clase/${c}/index.html`));
+jobs.push("index.html", ...sesionesTree(), ...EXACT_ASSETS, "app/student.js", "assets/swm-pages.js", "assets/swm-student-nav.js", "assets/swm-session-entry.js", "assets/swm-session-catalog.js", "assets/swm-session-material.js", "assets/swm-theme.js", "es/videos/index.html", "es/test-nivel.html", "es/expresiones/index.html", "es/clase/index.html", ...CLASES.map(c => `es/clase/${c}/index.html`));
 let drift = 0, written = 0;
 for (const rel of [...new Set(jobs)]) {
   const src = join(root, rel), dst = join(root, "public", rel);

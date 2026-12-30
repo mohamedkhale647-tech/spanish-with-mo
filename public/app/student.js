@@ -1,6 +1,6 @@
 import{STUDENT_NAV,mobileNavHtml,initDrawer}from"/assets/swm-student-nav.js";
 import{studentZoomAction}from"/assets/swm-session-entry.js";
-import"/assets/swm-session-catalog.js";
+import"/assets/swm-session-catalog.js?v=20261230-d51";
 import{initializeApp,getApps,getApp}from"/assets/preview-student-firebase-stub.js";
 import{getAuth,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail}from"/assets/preview-student-firebase-stub.js";
 import{getFirestore,collection,getDocs,doc,getDoc,setDoc,addDoc,updateDoc,serverTimestamp,query,where}from"/assets/preview-student-firebase-stub.js";

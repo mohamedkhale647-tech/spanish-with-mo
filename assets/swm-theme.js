@@ -70,9 +70,10 @@ window.SWM_OFFER=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1'
 })();
 
 /* swm-store-unico-20261227: estado nivel/grupo único en todo el sitio */
-(function(){if(window.SWMStore||document.querySelector('script[src*="swm-store.js"]'))return;
-var sc=document.createElement('script');sc.src='/assets/swm-store.js?v=20261229-catalogtitle1';
-document.head.appendChild(sc)})();
+(function(){var start=function(){if(window.SWMStore||document.querySelector('script[src*="swm-store.js"]'))return;
+var loadStore=function(){var sc=document.createElement('script');sc.src='/assets/swm-store.js?v=20261229-catalogtitle1';document.head.appendChild(sc)};
+if(window.SWM_B11_SESSIONS){loadStore();return}
+var cat=document.createElement('script');cat.src='/assets/swm-session-catalog.js?v=20261230-d51';cat.onload=loadStore;cat.onerror=loadStore;document.head.appendChild(cat)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
 /* Método completo: solo en sesiones B1.1 (la Sesión 6 modelo no se toca) */
 
 /* swm-theme-nav-access-visible-20261229: navegación compartida honesta.
@@ -273,7 +274,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    personal de alumno 647, que no debe publicarse como contacto. */
 (function(){
 var p=location.pathname;
-var pub=(p==='/'||p.indexOf('/sesiones/')===0||p.indexOf('/preguntas/')===0||p.indexOf('/contacto/')===0||(p.indexOf('/es/')===0&&p.indexOf('/es/clase/')!==0));
+var pub=(p==='/'||p.indexOf('/sesiones/')===0||p.indexOf('/niveles/')===0||p.indexOf('/unidades/')===0||p.indexOf('/preguntas/')===0||p.indexOf('/contacto/')===0||p.indexOf('/privacidad/')===0||(p.indexOf('/es/')===0&&p.indexOf('/es/clase/')!==0));
 if(!pub)return;
 function ico(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
 var wa=ico('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 3 1.5c-.5 1.5-1.5 2.5-3 2.5C11 17 7 13 6.5 8c0-1.5 1-2.5 2.5-3L10.5 8z"/>');
@@ -345,7 +346,7 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
 })();
 
 /* swm-activity-20261227: actividad de sesiones B1.1 en vivo (sin tocar contenido) */
-(function(){if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)&&!document.querySelector('script[src*="swm-activity"]')){var m=document.createElement('script');m.src='/assets/swm-activity.js?v=20261229-activityshape1';m.defer=true;document.head.appendChild(m)}})();
+(function(){var start=function(){if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)&&!document.querySelector('script[src*="swm-activity"]')){var loadActivity=function(){var m=document.createElement('script');m.src='/assets/swm-activity.js?v=20261229-activityshape1';m.defer=true;document.head.appendChild(m)};if(window.SWM_B11_SESSIONS){loadActivity()}else{var cat=document.createElement('script');cat.src='/assets/swm-session-catalog.js?v=20261230-d51';cat.onload=loadActivity;cat.onerror=loadActivity;document.head.appendChild(cat)}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
 
 /* swm-theme-nav-access-visible-20261229: precarga solo rutas ligeras y
    conocidas, con ratón/teclado. Nunca sesiones B1.1 pesadas con acceso,

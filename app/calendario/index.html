@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1">
 <script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
-<script src="/assets/swm-store.js?v=20261229-catalogtitle1"></script>
+<script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-store.js?v=20261229-catalogtitle1"></script>
 <style>
 *{box-sizing:border-box}html,body{overflow-x:clip}
 .cal-wrap{max-width:1280px;margin:0 auto;width:100%}
@@ -210,6 +210,7 @@ html[data-swm-theme="dark"] .prog-row{color:#fff;border-color:#444}
 <div class="m-actions"><button class="btn" id="modalClose" type="button">Volver</button></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script type="module">
+import"/assets/swm-session-catalog.js?v=20261230-d51";
 import{initializeApp,getApps,getApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{createSiteStore,renderLevelCalendar,BRAND_PALETTE}from"/core/site-state.js?v=20261229-sitestateshape1";
@@ -232,21 +233,7 @@ function groupsOfCal(rows){if(!Array.isArray(rows))return null;const out=[],seen
 function classesOfCal(rows){if(!Array.isArray(rows))return null;const out=[],seen=new Map();let invalid=0;for(const r of rows){if(!objCal(r)){invalid++;continue}const start=txtCal(r.starts_at),date=start.slice(0,10),time=start.slice(11,16);if(!validDayCal(date)||!validTimeCal(time)){invalid++;continue}const x={...r,id:txtCal(String(r.id??"")),group_id:txtCal(String(r.group_id??"")),topic:txtCal(r.topic,"Clase"),grupo:txtCal(r.grupo,"Sin grupo"),status:statusCal(r.status),starts_at:date+"T"+time+":00"};const key=x.id?"id:"+x.id:["c",x.group_id,x.starts_at,normCal(x.topic)].join("|");if(seen.has(key)){const old=seen.get(key);if(old.status!==x.status)old.status="unknown"}else{seen.set(key,x);out.push(x)}}out.invalid=invalid;return out.sort((a,b)=>a.starts_at.localeCompare(b.starts_at)||a.topic.localeCompare(b.topic))}
 function contentOfCal(rows){if(!Array.isArray(rows))return null;const out={};for(const r of rows){if(!objCal(r))continue;const n=Number(r.session_num);if(!Number.isInteger(n)||n<1||n>8)continue;out[n]={assigned:boolCal(r.assigned),visible:boolCal(r.visible),locked:boolCal(r.locked)}}return out}
 function avisosOfCal(rows){if(!Array.isArray(rows))return null;const out=[],seen=new Set();for(const r of rows){if(!objCal(r))continue;const id=txtCal(String(r.id??""));if(id&&seen.has(id))continue;if(id)seen.add(id);const read=r.read_at===true||(typeof r.read_at==="string"&&r.read_at.trim()&&!Number.isNaN(Date.parse(r.read_at)));out.push({...r,id,title:txtCal(r.title,"Aviso"),body:txtCal(r.body),read_at:read?r.read_at:null})}return out}
-const SESSIONS=[
-{n:1,t:"Anécdotas",slug:"b11-s01-anecdotas"},
-{n:2,t:"Antes y ahora",slug:"b11-s02-antes-y-ahora"},
-{n:3,t:"Metas y sueños",slug:"b11-s03-metas-y-suenos"},
-{n:4,t:"¿Qué harías tú?",slug:"b11-s04-harias-tu"},
-{n:5,t:"Una oportunidad inesperada",slug:"b11-s05-oportunidad"},
-{n:6,t:"Quiero que…",slug:"b11-s06-quiero-que"},
-{n:7,t:"Te recomiendo que…",slug:"b11-s07-te-recomiendo-que"},
-{n:8,t:"Mi evaluación B1.1",slug:"b11-s08-evaluacion"}];
-let user=null,groups=[],classes=[],content={},d1Online=false,zoom={zoom_url1:"",zoom_url2:""},loadWarnings=[],modalOpener=null;
-const siteStore=createSiteStore({sessionsByLevel:{}});
-document.documentElement.style.setProperty("--swm-navy",BRAND_PALETTE.navy);
-let selGroup=siteStore.getState().groupId==="all"?"":siteStore.getState().groupId;
-let levelCode=siteStore.getState().levelCode||"B1.1";
-const catalog=()=>levelCode==="B1.1"?SESSIONS:[];
+const SESSIONS=globalThis.SWM_B11_SESSIONS;
 const cairoToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
 let view=cairoToday().slice(0,7);let statusFilter=""; /* D39 sessions workspace */
 const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>$("toast").classList.remove("show"),4200)};

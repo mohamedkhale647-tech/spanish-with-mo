@@ -178,3 +178,4 @@ guard/test where possible, same batch.
 - D50: a count is not a next action. Student/teacher queues must name the earliest-due/oldest item and deep-link to it; latest-N slices must never be presented as totals. Local page search belongs in content context, global search alone in header.
 
 - D52: a shared component is not shared until its route gate and Preview sync manifest both cover every public destination; test footer hrefs against root+public, and guard commercial claims against owner-approved offer before publishing numbers.
+- D51: catalog data needs one owner like nav behaviour; classic+module consumers can share a frozen global contract if load order is explicit, versioned and tested. A QA guard must move to the new owner in the same batch or it protects the deleted copy.

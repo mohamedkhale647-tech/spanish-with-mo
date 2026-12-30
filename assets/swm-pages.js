@@ -1,15 +1,9 @@
 import{STUDENT_NAV,mobileNavHtml,initDrawer}from"/assets/swm-student-nav.js";
+import"/assets/swm-session-catalog.js?v=20261230-d51";
 
 const NAV=STUDENT_NAV.map(([label,route,path])=>[label,route,path]);
 /* swm-sesiones-catalog-visible-20261229: título actual, siete pasos e interés sin promesa automática */
-const S8=[["01","Anécdotas","b11-s01-anecdotas","Cuenta una anécdota real en pasado: qué te pasó, en qué orden y cómo terminó. Escucha, gramática, vídeo real y conversación para contarlo con tus palabras."],
-["02","Antes y ahora","b11-s02-antes-y-ahora","Compara tu vida de antes con la de ahora: hábitos, barrio, trabajo y cambios. Habla de cómo era todo y de cómo es hoy."],
-["03","Metas y sueños","b11-s03-metas-y-suenos","Habla de tus metas y sueños: qué quieres conseguir, qué piensas hacer y qué te gustaría lograr en español."],
-["04","¿Qué harías tú?","b11-s04-harias-tu","Situaciones imaginarias y decisiones: qué harías tú, qué aconsejarías y por qué. Condicional para opinar y decidir hablando."],
-["05","Una oportunidad inesperada","b11-s05-oportunidad","Una oportunidad llega de repente: aceptarla o no, ventajas, riesgos y tu decisión final, contada y defendida en voz alta."],
-["06","Quiero que…","b11-s06-quiero-que","Pide, desea y aconseja a otros: quiero que…, te pido que…, es importante que…. El subjuntivo de influencia, paso a paso y hablando."],
-["07","Te recomiendo que…","b11-s07-te-recomiendo-que","Recomienda y aconseja como en la vida real: te recomiendo que…, es mejor que…. Consejos para estudiar, trabajar y vivir en español."],
-["08","Mi evaluación B1.1","b11-s08-evaluacion","Cierre del nivel: compruebas todo lo aprendido en B1.1 hablando, escuchando, leyendo y escribiendo, con tu nota y tus próximos pasos."]];
+const S8=globalThis.SWM_B11_SESSIONS.map(s=>[String(s.n).padStart(2,"0"),s.t,s.slug,s.summary]);
 const LEVELS=[["a1","A1","Principiante","Empiezas desde cero: presentarte, tu familia, tu día y tus primeras conversaciones cortas."],
 ["a2","A2","Elemental","Ya te defiendes: compras, viajes, rutinas y planes, con frases más completas y seguras."],
 ["b1","B1","Intermedio","Hablas de tu vida, tus metas y tus opiniones. Ahora está activo B1.1 con sus 8 sesiones en vivo por Zoom."],

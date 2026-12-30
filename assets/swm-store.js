@@ -8,15 +8,7 @@
 if(window.SWMStore)return;
 var VERSION="20261229-store-shape-visible"; /* swm-store-visible-20261229 swm-store-shape-visible-20261229 */
 var LEVELS=["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
-var B11=[
- {n:1,t:"Anécdotas",slug:"b11-s01-anecdotas"},
- {n:2,t:"Antes y ahora",slug:"b11-s02-antes-y-ahora"},
- {n:3,t:"Metas y sueños",slug:"b11-s03-metas-y-suenos"},
- {n:4,t:"¿Qué harías tú?",slug:"b11-s04-harias-tu"},
- {n:5,t:"Una oportunidad inesperada",slug:"b11-s05-oportunidad"},
- {n:6,t:"Quiero que…",slug:"b11-s06-quiero-que"},
- {n:7,t:"Te recomiendo que…",slug:"b11-s07-te-recomiendo-que"},
- {n:8,t:"Mi evaluación B1.1",slug:"b11-s08-evaluacion"}];
+var B11=(window.SWM_B11_SESSIONS||(console.error("SWM_B11_SESSIONS missing: catalog failed to load"),[])).map(function(x){return{n:x.n,t:x.t,slug:x.slug};});
 function normLevel(v){if(typeof v!=="string")return "";
  v=v.trim().toUpperCase();
  if(v==="B1")v="B1.1";return LEVELS.indexOf(v)>=0?v:"";}
