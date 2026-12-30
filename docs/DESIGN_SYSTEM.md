@@ -1,0 +1,12 @@
+# Design System
+- Palette only: #0F2744 navy, #FAF8F3 cream, #C99A2E gold accent. Night true black.
+- One left sidebar, distinct SVG icon per section (never photo-icons/emoji), one header, one search.
+- Spacing scale 8, radius 12/18, touch >=44px, contrast >=4.5:1, mobile 390px no horizontal scroll/clipping, prefers-reduced-motion.
+- Sessions keep layout and audio/reading icons; Libro container <=1200px, 65/35 desktop, one column mobile.
+
+## D49 authoritative layer (2026-12-30)
+- Single owner: `assets/swm-design-system.css`, imported by swm-type + swm-theme; Preview sync exact asset.
+- Semantic tokens, compact type (body 16, h1 27–38, hero 32–46, h2 21–28, h3 18–21), content 1240/reading 74ch, gutter 16–32, radius 8/12/16, icon 20/1.9, touch 44/control 48.
+- Logo original only, 40px desktop/36px mobile, object-fit contain, never redrawn/stretched/circular-clipped by D49 layer.
+- Buttons primary/gold/ghost/destructive/disabled/busy; forms/tables/dialog/menu/nav/mobile/dark/RTL/reduced-motion contracts.
+- Alternate palette + Build Your Future REJECTED. Browser visual NOT RUN (WebGL launch policy).

@@ -19,7 +19,7 @@ const DESTINATIONS = [
   "biblioteca", "pagos", "asistencia", "historial", "directorio", "expresiones",
 ];
 const EXACT_ASSETS = [
-  "app/student.css", "assets/swm-pages.css", "assets/swm-theme.css",
+  "app/student.css", "assets/swm-pages.css", "assets/swm-theme.css", "assets/swm-design-system.css",
   "assets/swm-type.css", "assets/swm-contract.css", "assets/swm-contract.js",
   "assets/swm-nav.js", "assets/swm-store.js", "assets/swm-i18n.js",
   "assets/swm-ia.css", "assets/swm-ia.js", "assets/swm-auth.css",

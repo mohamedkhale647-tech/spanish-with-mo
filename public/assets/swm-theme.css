@@ -1,3 +1,4 @@
+@import url("/assets/swm-design-system.css?v=20261230-d49");
 /* Day = white+marine reference. Night = true black, white text. */
 :root{--swm-marine:#0F2744;--swm-deep:#082F55;--swm-soft:#EAF1F8;--swm-paper:#F8F7F3;--swm-white:#fff;--swm-line:#E3E7EC;--swm-ink:#243447}
 .swm-theme-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--swm-line);background:#fff;color:var(--swm-marine);border-radius:999px;padding:8px 14px;font:600 13px 'Archivo',system-ui,sans-serif;cursor:pointer;white-space:nowrap;min-height:44px}

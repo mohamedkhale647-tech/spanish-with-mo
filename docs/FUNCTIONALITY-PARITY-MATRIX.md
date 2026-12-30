@@ -37,3 +37,5 @@ Counts at D43 inventory: 146 HTML, 35 JS, 17 CSS (excl. public/node_modules),
 - Remaining unification (next batches, parity-gated): swm-theme ownership split (mobile-nav/drawer migrated D44), lesson step-nav owners,
   teacher-shell static nav rewrite, herramientas legacy writers, CSS tokens.
   Deletion of dead layers only with Mohamed batch approval.
+
+- D49 visual layer: routes/features/permissions/content preserved; design owner assets/swm-design-system.css via type/theme imports; browser NOT RUN.

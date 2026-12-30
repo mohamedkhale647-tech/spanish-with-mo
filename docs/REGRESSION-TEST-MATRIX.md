@@ -40,3 +40,7 @@ D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | d47 educational preservation | D47 | F | `node --test tests/d47-educational-preservation.test.mjs` | student/teacher states, 8 lessons sections/alt/credit, workers | PASS 4/4 D47 |
 
 | D48 zoom window | F | node --test tests/d48-session-zoom-window.test.mjs | 3/3 PASS 2026-12-30 |
+
+| html.d49-design-system | D49 | S | qa | canonical tokens/type/logo/import/sync | PASS D49 |
+| d49 design system | D49 | F | `node --test tests/d49-design-system.test.mjs` | tokens/contrast/route coverage 74+72/sync/identity | PASS 3/3 D49 |
+| browser screenshots/axe | D49 | B | Playwright | desktop/mobile/RTL/dark | NOT RUN WebGL launch policy |

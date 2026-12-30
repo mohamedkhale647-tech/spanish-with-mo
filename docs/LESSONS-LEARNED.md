@@ -171,3 +171,5 @@ guard/test where possible, same batch.
   legacy Firestore read-only fallback labelled, never invent today's session.
 
 - D48: hiding Zoom in UI is not security; every endpoint returning the URL must enforce the same entry window, including settings and legacy merges.
+
+- D49: redesign through one imported token/component owner reaching every real route family; do not add another page sheet or restore rejected palette/tagline. Browser binary existing ≠ launchable; WebGL policy failure means screenshots NOT RUN, never visual PASS.

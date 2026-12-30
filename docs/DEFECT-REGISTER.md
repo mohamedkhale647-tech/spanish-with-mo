@@ -596,3 +596,12 @@ teacher shell separate by role (intentional), public header separate.
 
 ## D48 — Zoom URL leaked outside entry window (2026-12-30)
 Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched settings anytime. Expected: usable URL only live/in-window. Actual: settings returned both URLs always; live/no-end open forever; PATCH/POST could create live. Root: UI hiding only. Severity P0. Fix: server window, settings student blank, live only /start, conditional update, present strict/expiry. Regression tests/d48-session-zoom-window.test.mjs 3/3. Status IMPLEMENTED+TESTED local, Preview pending, owner not verified.
+
+## D49 — Fragmented visual identity / oversized type / inconsistent controls (2026-12-30)
+- Route/component: 74 real HTML pages across public/auth/student/IA/catalog/lesson/teacher/placement; 72 redirect stubs preserved.
+- Reproduction: multiple CSS owners/tokens, headings up to 52–56px in IA/pages/student layers, logo/button/form/nav dimensions varied by shell, wide empty margins and inconsistent dark surfaces.
+- Expected: one design system, canonical navy/cream/gold, compact hierarchy, shared logo/buttons/icons/forms/nav, intentional mobile, true-black night, content/permissions preserved.
+- Actual/root cause: page/shell CSS grew by copy; type/theme/contract/student/teacher/pages/ia/session/auth layers competed.
+- Severity P1 visual/product. Fix: assets/swm-design-system.css single token/component layer imported by swm-type+swm-theme, synced public; semantic tokens, compact type, 1240/74ch layout, logo 40/36 contain, buttons/forms/tables/nav/dialog/dark/RTL/reduced-motion. Alternate palette/Build Your Future rejected; no generated images/content change.
+- Regression: tests/d49-design-system.test.mjs 3/3 + guard html.d49-design-system. Evidence docs/evidence/d49-20261230/README.md + docs/VISUAL-PARITY-MATRIX.md.
+- Status IMPLEMENTED+TESTED local, Preview pending in this entry; VISUALLY NOT RUN (Chromium WebGL policy), OWNER NOT VERIFIED.
