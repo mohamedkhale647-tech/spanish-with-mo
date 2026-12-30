@@ -538,4 +538,4 @@ teacher shell separate by role (intentional), public header separate.
   routes/icons/aria-current/inert/scrim/scroll-lock/focus-trap/Escape/900px.
 - Regression: tests/d44-mobile-nav-drawer.test.mjs (functional fake-DOM)
   + guard html.d44-mobile-nav-drawer. Evidence docs/evidence/d44-20261230/.
-- Status: FIXED-PREVIEW pending deployment verification below.
+- Status: FIXED-PREVIEW, deployment e61b6cb7/version 3a5ac26b 100%.
