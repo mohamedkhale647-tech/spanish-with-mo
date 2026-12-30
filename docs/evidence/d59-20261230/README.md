@@ -41,3 +41,16 @@ check-site 0 hard / 72 links / 6 warnings. ESLint changed files
 Lighthouse/screenshots NOT RUN (WebGL policy). NOT OWNER VERIFIED,
 NOT ACCEPTED. Full rebuild NOT claimed: student/lesson purpose
 layouts, group_id chips, retry buttons, focus restore remain.
+
+Deployment: preview commit c871b79fa28d0d446d826e6fb7a72e0125903e20,
+deployment fb5b2619-edaa-4e26-bbeb-95d5cf4cd1f1, version
+c51c469b-cbb5-4695-b099-43d0343f62de 100%, Access 302.
+Production main 0f33c1d2ebb7b992129ee2c5a050e4dacafa1cdc, deployment
+61ed3fb2-7a4c-45a9-8a9e-781fa54dc957, version
+95cfe7d5-ed9f-4df0-8043-f5f8c5022aa0 100%, 2026-12-30T16:41:41Z.
+Rollback: D58b deployment 87d0df70 / version c9850725.
+Live verified unauthenticated: / 200, logo 200 19306B,
+home-sesion-1 200 21407B, home-sesion-8 200, s07 webp 200 12778B,
+/api/health 200, /app/profesor/ 401, contract.css badge count 0.
+Independent review: NO-SHIP as complete rebuild, no P0; incomplete
+items named in report, not claimed done.
