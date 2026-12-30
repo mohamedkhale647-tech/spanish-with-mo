@@ -28,18 +28,9 @@
     /^\/app\/(?:profesor|alumnos|calendario|tareas|rendimiento|herramientas|acceso)(?:\/|$)/;
 
   function ensureBadge() {
-    if (!document.body) return;
+    /* D58: internal version badge removed; it overlapped Salir. */
     var existing = document.querySelector('.swm-build-badge');
-    if (!TEACHER_BADGE_PATH.test(window.location.pathname || '')) {
-      if (existing) existing.remove();
-      return;
-    }
-    if (existing) return;
-    var badge = document.createElement('div');
-    badge.className = 'swm-build-badge';
-    badge.textContent = 'Contrato UX · 29 dic · v5';
-    badge.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(badge);
+    if (existing) existing.remove();
   }
 
   function returnTarget(dialog) {
