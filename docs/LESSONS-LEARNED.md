@@ -210,3 +210,6 @@ guard/test where possible, same batch.
   Prevention: one precedence chain (Mohamed > AGENTS > PROTOCOL > SKILL >
   domain > trackers), supersede in place with date, canonical skill copy
   + generated mirror drift=0, path-existence validation in the batch.
+
+## D60 lesson (PROVISIONAL)
+String concatenation binds tighter than `||`: an unparenthesised fallback in innerHTML silently ate every nav label while static HTML looked correct. Screenshot defect = executable guard reproducing rendered JS output, not static markup presence.

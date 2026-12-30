@@ -142,18 +142,23 @@ a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 // stripped during section extraction; this reuses existing destinations
 // and the single session-material PDF owner, no parallel system.
 function lessonTools(sn,slug,name,sec){
- return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/">Libro · Repaso</a><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}">Descargar material de la sesión</button><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script><script src="/assets/swm-lesson-tools.js?v=20261230-d54" defer></script>`;
+ return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/">Libro · Repaso</a><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}">Descargar material de la sesión</button><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script><script src="/assets/swm-lesson-tools.js?v=20261230-d60" defer></script>`;
 }
 
 function stripAssessmentAnswers(html){
-  let out=String(html||""),prev;
+  // D60: Arabic helps (details.ar-det, summary بالعربي) are NOT answer
+  // keys; the old .resp sweep deleted all 111 of them in S08. Protect
+  // them verbatim while keys/models/retro/data-* are stripped below.
+  const arabicHelps=[];
+  let out=String(html||"").replace(/<details\b[^>]*class="[^"]*\bar-det\b[^"]*"[^>]*>[\s\S]*?<\/details\s*>/gi,(m)=>{arabicHelps.push(m);return `<!--swm-ar-det-${arabicHelps.length-1}-->`;}),prev;
   do{prev=out;
     out=out.replace(/<details\b[^>]*class="[^"]*\bresp\b[^"]*"[^>]*>[\s\S]*?<\/details\s*>/gi," ");
     out=out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*Ver opciones[\s\S]*?<\/summary>([\s\S]*?)<\/details\s*>/gi,(m,inner)=>inner.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bretro\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi," "));
     out=out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*(?:Ver respuesta|Ver la forma|Ver la frase)[\s\S]*?<\/details\s*>/gi," ");
     out=out.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bpv-respuesta\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
   }while(out!==prev);
-  return out.replace(/\sdata-(?:ok|opcion)="[^"]*"/gi,"");
+  out=out.replace(/\sdata-(?:ok|opcion)="[^"]*"/gi,"");
+  return out.replace(/<!--swm-ar-det-(\d+)-->/g,(m,i)=>arabicHelps[+i]||" ");
 }
 async function lessonPage(request,env,path){
   const m=path.match(new RegExp("^/sesiones/b1/b1-1/0([1-8])/(?:("+SECTIONS.map(x=>x[0]).join("|")+")/)?$"));

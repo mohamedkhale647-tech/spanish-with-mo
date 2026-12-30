@@ -3518,12 +3518,12 @@ async function api(request, env, url) {
     }
     // Resumen ligero del panel: UNA llamada, datos reales D1 (2026-12-28).
     if (path === "/api/teacher-summary" && method === "GET") {
-      await ensureActivitySchema(env).catch(()=>{});
+      await ensureActivitySchema(env).catch(()=>{}); await ensureFeatureSchema(env).catch(()=>{});
       const gidFilter = accR.role==="assistant"
         ? " AND s.group_id IN ("+((accR.allowedGroups||[]).map(Number).filter(Boolean).join(",")||"0")+")" : "";
       /* D59: un fallo D1 nunca se pinta como cero real */
       const qOrNull=async(sql)=>{try{return (await env.DB.prepare(sql).all()).results||[]}catch(e){return null}};
-      const [counts,levels,days,attention,pending,subs,queueRows]=await Promise.all([
+      const [counts,levels,days,attention,pending,subs,queueRows,groupRows,nextRows]=await Promise.all([
         qOrNull("SELECT status,COUNT(*) AS n FROM students s WHERE 1=1"+gidFilter+" GROUP BY status"),
         qOrNull("SELECT COALESCE(s.level,'Sin nivel') AS level,COUNT(*) AS n,"+
           "SUM(CASE WHEN s.status='active' THEN 1 ELSE 0 END) AS activos "+
@@ -3548,11 +3548,19 @@ async function api(request, env, url) {
           "FROM task_submissions ts JOIN students s ON s.id=ts.student_id LEFT JOIN tasks t ON t.id=ts.task_id "+
           "WHERE ts.reviewed_at IS NULL AND COALESCE(ts.status,'')<>'reviewed' AND COALESCE(TRIM(ts.feedback),'')=''"+gidFilter+
           " ORDER BY ts.submitted_at IS NULL,ts.submitted_at ASC,ts.id ASC LIMIT 1"),
+        qOrNull("SELECT COUNT(*) AS n FROM groups g WHERE 1=1"+
+          (accR.role==="assistant"?" AND g.id IN ("+((accR.allowedGroups||[]).map(Number).filter(Boolean).join(",")||"0")+")":"")),
+        qOrNull("SELECT cs.id,cs.topic,cs.starts_at,g.name AS grupo FROM class_sessions cs "+
+          "LEFT JOIN groups g ON g.id=cs.group_id WHERE cs.status IN ('scheduled','live')"+
+          (accR.role==="assistant"?" AND cs.group_id IN ("+((accR.allowedGroups||[]).map(Number).filter(Boolean).join(",")||"0")+")":"")+
+          " AND cs.starts_at>=datetime('now','-2 hours') ORDER BY cs.starts_at ASC LIMIT 1"),
       ]);
       const byStatus={};(counts||[]).forEach(r=>byStatus[r.status]=r.n);
-      const errors=[["counts",counts],["levels",levels],["days",days],["attention",attention],["pending",pending],["subs",subs],["review_queue",queueRows]].filter(x=>x[1]===null).map(x=>x[0]);
+      const errors=[["counts",counts],["levels",levels],["days",days],["attention",attention],["pending",pending],["subs",subs],["review_queue",queueRows],["groups",groupRows],["next_session",nextRows]].filter(x=>x[1]===null).map(x=>x[0]);
       const oldest=queueRows&&queueRows[0]?queueRows[0]:null;
       return json({ok:true,fuente:"D1",errors,counts:counts===null?null:{active:0,pending:0,...byStatus},levels,days,
+        groups:groupRows===null?null:(groupRows[0]?Number(groupRows[0].n)||0:0),
+        next_session:nextRows===null?null:(nextRows[0]||null),
         attention:attention===null?null:attention.filter(a=>a.errores||a.sin_corregir),pending,subs,
         review_queue:queueRows===null?null:{total:oldest?Number(oldest.total)||0:0,
           oldest:oldest?{id:oldest.id,student_id:oldest.student_id,full_name:oldest.full_name,
@@ -4666,18 +4674,23 @@ img{max-width:100%}.ls-img-fallback{border:2px dashed var(--gold);border-radius:
 // stripped during section extraction; this reuses existing destinations
 // and the single session-material PDF owner, no parallel system.
 function lessonTools(sn,slug,name,sec){
- return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/">Libro · Repaso</a><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}">Descargar material de la sesión</button><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script><script src="/assets/swm-lesson-tools.js?v=20261230-d54" defer></script>`;
+ return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/">Libro · Repaso</a><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}">Descargar material de la sesión</button><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script><script src="/assets/swm-lesson-tools.js?v=20261230-d60" defer></script>`;
 }
 
 function stripAssessmentAnswers(html){
-  let out=String(html||""),prev;
+  // D60: Arabic helps (details.ar-det, summary بالعربي) are NOT answer
+  // keys; the old .resp sweep deleted all 111 of them in S08. Protect
+  // them verbatim while keys/models/retro/data-* are stripped below.
+  const arabicHelps=[];
+  let out=String(html||"").replace(/<details\b[^>]*class="[^"]*\bar-det\b[^"]*"[^>]*>[\s\S]*?<\/details\s*>/gi,(m)=>{arabicHelps.push(m);return `<!--swm-ar-det-${arabicHelps.length-1}-->`;}),prev;
   do{prev=out;
     out=out.replace(/<details\b[^>]*class="[^"]*\bresp\b[^"]*"[^>]*>[\s\S]*?<\/details\s*>/gi," ");
     out=out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*Ver opciones[\s\S]*?<\/summary>([\s\S]*?)<\/details\s*>/gi,(m,inner)=>inner.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bretro\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi," "));
     out=out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*(?:Ver respuesta|Ver la forma|Ver la frase)[\s\S]*?<\/details\s*>/gi," ");
     out=out.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bpv-respuesta\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
   }while(out!==prev);
-  return out.replace(/\sdata-(?:ok|opcion)="[^"]*"/gi,"");
+  out=out.replace(/\sdata-(?:ok|opcion)="[^"]*"/gi,"");
+  return out.replace(/<!--swm-ar-det-(\d+)-->/g,(m,i)=>arabicHelps[+i]||" ");
 }
 async function lessonPage(request,env,path,staffFull=false){
   const m=path.match(/^\/sesiones\/b1\/b1-1\/0([1-8])\/(?:(0[1-7])-[a-z-]+\/)?$/);

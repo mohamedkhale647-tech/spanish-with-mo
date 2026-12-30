@@ -72,3 +72,4 @@ closed by default, no badge/toast covering controls, real API state
 (no false zero), 390px no clipping/overflow, day + true-black night,
 keyboard/focus, historical defects in scope not returned. D58/D59 rows
 above are the model; a local-only view never closes a screenshot defect.
+| D60 teacher/student | tests/d60-teacher + d60-student | node --test | nav label precedence, cards, logo bytes, S08 111 Arabic | PASS local; browser NOT RUN |

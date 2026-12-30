@@ -340,3 +340,32 @@ html body .scard .sfoot{margin-top:auto}
 html body header .menu{justify-content:center!important}
 @media(max-width:900px){html body #acceso .access{grid-template-columns:1fr!important}}
 @media(max-width:560px){html body .home-actions .btn.ghost{display:inline-flex}}
+
+/* D60 student lesson: touch >=44, feedback not colour-only and not
+   erased at night, Arabic RTL only inside its blocks, mobile
+   Anterior/Siguiente bar, duplicate paso-head hidden by lesson-tools.
+   Scoped to the extracted lesson shell (.ls-wrap) + its theme button. */
+html body .ls-wrap{direction:ltr}
+html body .ls-theme{min-height:44px;min-width:44px}
+html body .ls-wrap :where(button,summary,.opcion,.ls-steps a,.ls-tools a,.ls-crumb a,.ls-nav a){min-height:44px}
+html body .ls-wrap :where(summary){display:flex;align-items:center}
+html body .ls-wrap .opcion{min-height:48px}
+html body .ls-wrap .paso-head[hidden]{display:none!important}
+html body .ls-wrap>h1 .ls-minutes{font-size:.55em;font-weight:700;color:#8A6A1F;white-space:nowrap}
+html body .ls-wrap :where(details.ar-det,details.arabe-video,.arabe,.apoyo-arabe,.modo-arabe){direction:rtl;text-align:right}
+html body .ls-wrap .opcion.bien{background:#EEF3FA!important;border-color:#1E6B45!important;color:#14532D!important}
+html body .ls-wrap .opcion.mal{background:#FBEAE7!important;border-color:#A3241C!important;color:#7A1A14!important}
+html body .ls-wrap .opcion.bien::after{content:" ✓";font-weight:900}
+html body .ls-wrap .opcion.mal::after{content:" ✗";font-weight:900}
+html[data-swm-theme="dark"] body .ls-wrap .opcion.bien{background:#123524!important;border-color:#2E7D4F!important;color:#B7F0CB!important}
+html[data-swm-theme="dark"] body .ls-wrap .opcion.mal{background:#3A1512!important;border-color:#B3261E!important;color:#FFC9C2!important}
+html[data-swm-theme="dark"] body .ls-wrap .retro{background:#111!important;color:#fff!important;border-color:#C99A2E!important}
+html[data-swm-theme="dark"] body .ls-wrap>h1 .ls-minutes{color:#E3C565}
+@media(max-width:640px){
+  html body .ls-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#FAF8F3;border-top:1px solid #E3E7EC}
+  html body .ls-nav a{flex:1 1 0;min-height:52px;justify-content:center;text-align:center}
+  html body:has(.ls-nav) .ls-wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  html[data-swm-theme="dark"] body .ls-nav{background:#000;border-top-color:#2b2b2b}
+  body.presentando .ls-nav{display:none!important}
+}
+@media print{html body .ls-nav{position:static}}

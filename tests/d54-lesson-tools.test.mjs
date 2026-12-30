@@ -76,7 +76,7 @@ test("D54 Arabic: con-arabe contract and manually opened details preserved", () 
 test("D54 vinculación: one lesson-tools owner, in-session Panel, Preview sync", () => {
   for (const worker of ["preview/worker.js", "src/worker.js"]) {
     const s = read(worker);
-    assert.match(s, /swm-lesson-tools\.js\?v=20261230-d54/);
+    assert.match(s, /swm-lesson-tools\.js\?v=20261230-d60/);
     assert.match(s, /Panel · Tu sesión/);
     assert.doesNotMatch(s, /<a href="\/panel\/">Panel<\/a>/);
     assert.doesNotMatch(s, /details\.arabe-video,details\.ar-det/);

@@ -757,3 +757,11 @@ IMPLEMENTED+TESTED local; production pending exact release.
   + grep for superseded direct-publish wording outside SUPERSEDED notes.
 - Status IMPLEMENTED local (docs only); commit/deployment by parent;
   NOT OWNER VERIFIED / NOT ACCEPTED.
+
+## D60 — profesor nav text swallowed + alumnos cards + lesson shell (2026-12-30)
+- Route: /app/profesor/ (owner screenshot 18:57 production), /app/alumnos/, lesson sections, S08.
+- Reproduction: sidebar empty except tiny icon + Español; Nada/Nour letter-by-letter, oval avatar; Actividad —.
+- Root cause: teacher-shell.js nav innerHTML operator precedence (`'<svg>'+I[x]||I[fallback]+'</svg><span>label'`) swallowed label/closing tags; alumnos flex min-content + overflow-wrap:anywhere + shrinkable avatar + nowrap badge; herramientas orphan fragment syntax error; lesson activation class never set, Sistema ignored, Arabic RTL flip, S08 strip deleted 111 Arabic helps; served logo was 120px white-bg variant not original 64px favicon-mo.
+- Fix: parentheses, compact cards, static fallback nav 7 routes, original logo bytes via media-data + transparent brand, search padding, group name exact, KPI groups/next honest, attendance POST /api/attendance/batch, lesson-tools owner (Sistema/LTR/Arabic RTL block/aria-live/touch44/mobile prev-next), S08 Arabic preserved keys stripped, cache d60.
+- Regression: tests/d60-teacher.test.mjs + d60-student.test.mjs; D40-D60 96/96; QA 227/0/3/5.
+- Status IMPLEMENTED+TESTED local; deployment in ledger; browser/Playwright/axe/Lighthouse NOT RUN (no browser binary/WebGL); NOT OWNER VERIFIED/ACCEPTED.

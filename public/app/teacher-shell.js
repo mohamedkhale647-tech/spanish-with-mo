@@ -47,7 +47,7 @@ var activePath='';PAGES.forEach(function(x){if(location.pathname===x[0])activePa
  else if(x[0]!=='/'&&location.pathname.indexOf(x[0])===0&&x[0].length>activePath.length&&activePath!==location.pathname)activePath=x[0]});
 if(nav){nav.setAttribute('aria-label','Secciones del panel');
 nav.innerHTML=PAGES.map(function(x){var on=activePath===x[0];
-return '<a href="'+x[0]+'"'+(on?' class="on" aria-current="page"':'')+'><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true">'+I[x[0].split('?')[0]]||I['/app/profesor/']+'</svg><span>'+x[1]+'</span></a>'}).join('')}
+return '<a href="'+x[0]+'"'+(on?' class="on" aria-current="page"':'')+'><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true">'+(I[x[0].split('?')[0]]||I['/app/profesor/'])+'</svg><span>'+x[1]+'</span></a>'}).join('')}
 /* d30-teacher: una sola identidad de marca y una sola ruta (breadcrumb)
    en las 7 paginas; el grupo dinamico (#crumbGroup) se conserva. */
 document.querySelectorAll('.side .brand span span,.side .brand-t div:last-child').forEach(function(el){

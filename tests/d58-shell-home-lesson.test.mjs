@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('teacher shell: theme CSS loaded, menus closed by default, badge gone',()=>{
  for(const f of ['app/profesor/index.html','app/alumnos/index.html'])
-  assert.ok(read(f).includes('swm-theme.css?v=20261230-d59'),f);
+  assert.ok(read(f).includes('swm-theme.css?v=20261230-d60'),f);
  const ds=read('assets/swm-design-system.css');
  assert.ok(ds.includes('.swm-lang.open .swm-lang-menu{display:block}'));
  assert.ok(ds.includes('.swm-theme-menu.open .swm-theme-list{display:grid}'));

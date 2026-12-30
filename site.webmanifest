@@ -16,7 +16,7 @@
   "icons": [
     {
       "src": "/assets/logo-mo.png",
-      "sizes": "120x120",
+      "sizes": "64x64",
       "type": "image/png",
       "purpose": "any"
     },
@@ -36,7 +36,7 @@
       "icons": [
         {
           "src": "/assets/logo-mo.png",
-          "sizes": "120x120",
+          "sizes": "64x64",
           "type": "image/png"
         }
       ]
@@ -49,7 +49,7 @@
       "icons": [
         {
           "src": "/assets/logo-mo.png",
-          "sizes": "120x120",
+          "sizes": "64x64",
           "type": "image/png"
         }
       ]
@@ -62,7 +62,7 @@
       "icons": [
         {
           "src": "/assets/logo-mo.png",
-          "sizes": "120x120",
+          "sizes": "64x64",
           "type": "image/png"
         }
       ]
@@ -75,7 +75,7 @@
       "icons": [
         {
           "src": "/assets/logo-mo.png",
-          "sizes": "120x120",
+          "sizes": "64x64",
           "type": "image/png"
         }
       ]

@@ -5,9 +5,9 @@
 <link rel="icon" type="image/png" href="/assets/logo-mo.png"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
 
-<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d59">
+<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d60">
 
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d59"><script src="/assets/swm-theme.js?v=20261230-d59"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d60"><script src="/assets/swm-theme.js?v=20261230-d60"></script>
 <script src="/assets/swm-api-client.js?v=20261230-d55"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
 <style>
@@ -33,7 +33,7 @@
 .crumb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#C99A2E;font-weight:800}
 h1{margin:4px 0;font-size:30px;color:#0F2744}.sub{color:#64748b;margin:0 0 20px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
-.kpi,.card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px}
+.kpi,.card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px;min-width:0}
 .kpi .t{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#64748b;font-weight:800;display:flex;gap:8px;align-items:center}
 .kpi .v{font-size:32px;font-weight:800;color:#0F2744;margin:6px 0 2px}.kpi .s{font-size:13px;color:#64748b}
 .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start;margin-bottom:16px}
@@ -114,11 +114,11 @@ html[data-swm-theme="dark"] .bar.hoy span{color:#C99A2E}
 html[data-swm-theme="dark"] .msg[role=alert]{background:#000}
 @media(max-width:640px){.msg .btn{width:100%;justify-content:center;margin-inline-end:0}}
 @media print{.msg .btn{display:none!important}}
-</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d59"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d60"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
 <a class="skip" href="#contenido">Saltar al resumen</a>
 <div class="shell" id="shell">
 <aside class="side" id="menu-profesor" aria-label="Menú del profesor"><div class="side-scroll">
-<a class="brand" href="/"><img src="/assets/logo-mo.png" alt="Spanish with Mo" width="120" height="120"><span><b>Spanish with Mo</b><span>Panel del profesor</span></span></a>
+<a class="brand" href="/"><img src="/assets/logo-mo.png?v=20261230-d60" alt="Spanish with Mo" width="48" height="48"><span><b>Spanish with Mo</b><span>Panel del profesor</span></span></a>
 <nav class="nav" aria-label="Secciones"><a href="/"><span>Inicio</span></a><a href="/app/profesor/" class="on" aria-current="page"><span>Panel del profesor</span></a><a href="/app/alumnos/"><span>Gestión de alumnos</span></a><a href="/app/rendimiento/"><span>Rendimiento y notas</span></a><a href="/app/tareas/"><span>Tareas y entregas</span></a><a href="/app/calendario/"><span>Sesiones y calendario</span></a><a href="/sesiones/"><span>Contenido B1.1</span></a><a href="/recursos/?preview=alumno"><span>Recursos</span></a><a href="/comunidad/?preview=alumno"><span>Comunidad</span></a><a href="/app/acceso/"><span>Acceso y Zoom</span></a><a href="/app/herramientas/"><span>Herramientas</span></a></nav></div>
 <div class="side-foot"><button class="logout-btn" id="logout" type="button">Salir · Cerrar sesión</button></div></aside>
 <div class="main">
@@ -205,7 +205,9 @@ onAuthStateChanged(auth,async u=>{
   $("kpis").innerHTML=kpi("Alumnos activos",act===null?"—":act,act===null?"no se pudo confirmar el número":"en la escuela")
    +kpi("Solicitudes",pend===null?"—":pend,pend===null?"no se pudo confirmar el número":"pendientes de aprobar")
    +kpi("Actividad 7 días",j.days===null?"—":week,"sesiones, entregas y nuevos")
-   +kpi("Por corregir",rqTotal===null?"—":rqTotal,rqTotal===null?"no se pudo confirmar la cola":rqOldest?"la más antigua: "+txtP(rqOldest.full_name,"Alumno"):"sin entregas esperando");
+   +kpi("Por corregir",rqTotal===null?"—":rqTotal,rqTotal===null?"no se pudo confirmar la cola":rqOldest?"la más antigua: "+txtP(rqOldest.full_name,"Alumno"):"sin entregas esperando")
+   +kpi("Grupos",cntP(j.groups)===null?"—":cntP(j.groups),cntP(j.groups)===null?"no se pudo confirmar el número":"grupos de tu cuenta")
+   +kpi("Próxima sesión",j.next_session===null?"—":j.next_session?txtP(j.next_session.grupo,"Sin grupo"):"Sin programar",j.next_session===null?"no se pudo confirmar":j.next_session?txtP(j.next_session.topic,"Sesión")+" · "+String(j.next_session.starts_at||"").slice(0,16).replace("T"," "):"programa una en Sesiones y calendario");
   if(rqOldest)$("kpis").insertAdjacentHTML("afterend",'<p class="row"><a class="btn gold" href="/app/tareas/?submission='+encodeURIComponent(rqOldest.id)+'">Corregir la más antigua · '+esc(txtP(rqOldest.task_title,"Tarea"))+'</a></p>');
   const days=daysAll,max=Math.max(1,...days.map(d=>d.actividad+d.entregas+d.nuevos));
   const hoyCairo=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -239,6 +241,6 @@ onAuthStateChanged(auth,async u=>{
  }catch(e){gateError("No se pudo cargar el resumen.","Revisa tu sesión o pulsa Reintentar.")}
 });
 </script>
-<script type="module" src="../teacher-shell.js?v=20261230-d59"></script>
-<script src="/assets/swm-contract.js?v=20261230-d59" defer></script><!-- swm-teacher-plain-visible-20261229 -->
+<script type="module" src="../teacher-shell.js?v=20261230-d60"></script>
+<script src="/assets/swm-contract.js?v=20261230-d60" defer></script><!-- swm-teacher-plain-visible-20261229 -->
 </body></html>
