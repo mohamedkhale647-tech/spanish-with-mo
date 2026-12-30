@@ -13,3 +13,4 @@ Zero Trust policy, never bypass/share PIN. Production gates: exact diff/commit,
 Mohamed exact approval, owner measurement, browser run, D15/D17/D18, audio policy.
 Tests: d45 3/3; d40-d45 18/18. NOT RUN Playwright/axe/Lighthouse/screenshots
 (no browser binary), Mohamed PIN/phone, production D1.
+Commit 5777ebe5b001dc97795dd1f87f183b3c9150c0b7; deployment 3cd6ec33-6cd8-4100-98f8-b563cfc04c75 2026-12-30T05:21:09Z; version e7bd8c02-73a4-41f6-87ee-dcd6c0bff430 100%. QA 212/0/3/5; check-site 0 hard/72 links/6 warnings; sync drift=0.
