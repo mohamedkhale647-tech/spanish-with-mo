@@ -59,3 +59,4 @@ D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | d56 lesson shell owner | D56 | F | node --test tests/d56-lesson-shell-owner.test.mjs | sync drift, overview/section fetch, content fixes | 3/3 PASS D56 |
 
 | D57 | node --test tests/d57-urgent-s07.test.mjs + QA html.d57-urgent-s07 | PDF Modelo=0 all sessions; S08 strip; notification link | see evidence/d57 |
+| D58 shell/home/lesson | tests/d58-shell-home-lesson.test.mjs | node --test | 4/4 PASS 2026-12-30 | browser NOT RUN |

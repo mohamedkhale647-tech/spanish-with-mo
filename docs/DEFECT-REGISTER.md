@@ -710,3 +710,15 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Root: class-only sanitizer; Firestore-only done; notification schema lacked link; extraction served source verbatim.
 - Fix: summary-label sanitizer; source_id done; additive link/submission_id + true unread; JOIN; role-aware S08 strip (Preview always), S07 figures default-deny, duration/label/TTS/MIME honesty, S06 internal block removed, skill template + SKILL corrections. No content invented; S07 reading/clips/audio, S06 bank48/clips/keys, S08 bank remain source/owner blockers.
 - Regression tests/d57-urgent-s07.test.mjs + guard html.d57-urgent-s07. Evidence docs/evidence/d57-20261230/README.md. Status IMPLEMENTED+TESTED local; deployment in ledger/report; browser/owner NOT RUN.
+
+## D58 — teacher shell raw menus + homepage internal labels (2026-12-30)
+Route /app/profesor/ + /app/alumnos/ + homepage + lesson shell.
+Repro: owner screenshot 18:01 production. Expected: one sidebar nav,
+one compact language selector, one closed theme dropdown, no badge
+overlap, Solicitudes real zero. Actual: raw open menus, badge overlap,
+KPI —. Root cause: theme JS without theme CSS on profesor/alumnos;
+counts.pending absent at zero; fixed internal badge. Severity P0 shell.
+Fix: theme.css both pages, closed-by-default design-system rules, badge
+removed, counts:{active:0,pending:0,...}, homepage actions/nav/labels,
+lesson width/rhythm. Regression tests/d58 + QA html.d58. Status
+IMPLEMENTED+TESTED local; production pending exact release.

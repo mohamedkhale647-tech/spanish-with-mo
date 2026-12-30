@@ -191,3 +191,7 @@ guard/test where possible, same batch.
   (S1 title). Count headings must follow reachable content (12→24).
 
 - D57: answer exclusion must key on summary label, not only CSS class; test sanitizer on all real sessions, not synthetic HTML. Assessment HTML is not secure by hiding.
+- D58: loading theme JS without theme CSS renders menus raw/open; every
+  shell page must load both, and closed-by-default menu rules belong in
+  the design system. Absent count key at zero reads as unknown — default
+  counts server-side. Internal version badges never overlay Salir.

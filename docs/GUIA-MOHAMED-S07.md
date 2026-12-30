@@ -3,3 +3,9 @@
 - Corrección diferida: primero hablar, después abrir respuesta esperada.
 - 02 Gramática: contraste general/persona, usos uno a uno, quiz, transformación, 30 segundos.
 - Audio real: pendiente de grabación de Mohamed; la voz del navegador es respaldo temporal etiquetado.
+- Ruta 120 min: 01 Escucha 15 · 02 Gramática 30 · 03 Vídeo 15 · 04 Vocabulario y lectura 20 · 05 Conversación 25 · 06 Práctica 10 · 07 Cierre 5.
+- 03 Vídeo: persona real, repetir fragmento, hablar 1 minuto; minuto exacto y frase literal pendientes de verificación, no inventarlos en clase.
+- 04: solo texto + preguntas + banco. Texto actual corto (~26 palabras) y Q1/Q4/Q6 sin apoyo suficiente: no presentarlo como texto de libro; usarlo solo como puente oral hasta tener la fuente aprobada.
+- 05: preguntar · escuchar y resumir · responder; 3 frases escritas antes de hablar, dos turnos de 2 minutos, corrección después del turno (3 errores sin nombres), salida 3 frases corregidas + grabación de 1 minuto.
+- 06/07: práctica primero sin respuesta, después comprobar; cerrar con el reto hablado y la tarea de la sesión.
+- Pendientes de fuente: lectura/banco verificados, minutos y frases literales de clips, audio real de Mohamed.

@@ -3550,7 +3550,7 @@ async function api(request, env, url) {
       ]);
       const byStatus={};counts.forEach(r=>byStatus[r.status]=r.n);
       const oldest=queueRows&&queueRows[0]?queueRows[0]:null;
-      return json({ok:true,fuente:"D1",counts:byStatus,levels,days,
+      return json({ok:true,fuente:"D1",counts:{active:0,pending:0,...byStatus},levels,days,
         attention:attention.filter(a=>a.errores||a.sin_corregir),pending,subs,
         review_queue:queueRows===null?null:{total:oldest?Number(oldest.total)||0:0,
           oldest:oldest?{id:oldest.id,student_id:oldest.student_id,full_name:oldest.full_name,

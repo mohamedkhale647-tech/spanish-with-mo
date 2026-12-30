@@ -161,7 +161,7 @@ html body :where(.side,aside.side,.sidebar,.ia-drawer){
 }
 html[data-swm-theme="dark"] body :where(.side,aside.side,.sidebar,.ia-drawer){background:#000!important;border-inline-end:1px solid var(--swm-border)}
 html body :where(.side .brand,.sidebar .brand,.ia-drawer .brand){color:#fff}
-html body :where(.nav a,.side nav a,.sidebar nav a,.ia-drawer-nav a){
+html body :where(.side nav a,.sidebar nav a,.ia-drawer-nav a){
   display:flex;align-items:center;gap:12px;min-height:48px;padding:11px 14px;
   border-radius:var(--swm-radius);color:inherit;text-decoration:none;font-size:15px;font-weight:650;
 }
@@ -179,7 +179,7 @@ html body :where(.mobile-nav a,.ia-mobile a,.bottom-nav a,.mobile-nav button,.ia
   min-height:56px;font-size:12px;font-weight:700;color:var(--swm-text-secondary);
 }
 html body :where(.mobile-nav [aria-current="page"],.ia-mobile [aria-current="page"],.bottom-nav [aria-current="page"]){color:var(--swm-primary)}
-html body :where(dialog,.modal,.menu,.dropdown-menu,.levels-menu,.swm-gresults){
+html body :where(dialog,.modal,.dropdown-menu,.levels-menu,.swm-gresults){
   background:var(--swm-surface-raised);color:var(--swm-text);
   border:1px solid var(--swm-border);border-radius:var(--swm-radius-lg);box-shadow:var(--swm-shadow);
 }
@@ -295,3 +295,44 @@ html body :where(.journey b){display:grid;place-items:center;width:24px;height:2
 
 .journey a b{color:#FAF8F3 !important;background:#0F2744 !important}
 html[data-swm-theme="dark"] .journey a b{color:#000 !important;background:#C99A2E !important}
+
+/* D58 · urgent shell/lesson/home coherence. One layer, canonical tokens.
+   Root cause of owner screenshot: profesor/alumnos loaded theme JS
+   without theme CSS, so lang/theme menus rendered raw and open. These
+   closed-by-default rules live in the design system every shell loads. */
+html body .swm-lang-menu,html body .swm-theme-list{display:none}
+html body .swm-lang.open .swm-lang-menu{display:block}
+html body .swm-theme-menu.open .swm-theme-list{display:grid}
+html body .swm-theme-list .swm-theme-check{opacity:0}
+html body .swm-theme-list [aria-checked="true"] .swm-theme-check{opacity:1}
+html body .swm-build-badge{display:none!important}
+html body .shell .side .nav{display:flex;flex-direction:column;gap:4px}
+html body .shell .side .nav a{min-height:48px}
+html body .top .swm-lang,html body .top .swm-theme-menu{flex:0 0 auto}
+html body .ls-wrap{width:min(100%,1080px);margin-inline:auto;padding:clamp(16px,3vw,32px) var(--swm-gutter) calc(48px + env(safe-area-inset-bottom))}
+html body .ls-wrap>h1{font-size:clamp(26px,4vw,36px);margin-block:12px 16px}
+html body .ls-wrap :where(section.paso,.paso-seccion){margin-block:24px}
+html body .ls-wrap :where(.carta,.card,details){border-radius:var(--swm-radius-lg)}
+html body .ls-wrap :where(table){display:block;overflow-x:auto}
+html body .ls-wrap :where(img,video,iframe){height:auto}
+html body .ls-nav{border-top:1px solid var(--swm-border);padding-top:20px;margin-top:40px}
+html body .ls-tools{position:sticky;top:0;z-index:20;background:var(--swm-bg);padding-block:10px}
+html[data-swm-theme="dark"] body .ls-tools{background:#000}
+@media(max-width:640px){html body .ls-tools{position:static}html body .ls-nav a{flex:1 1 100%}}
+/* D58 homepage: header hierarchy + lower preview coherence */
+html body header .wrap.nav{display:flex;align-items:center;gap:clamp(16px,3vw,36px)}
+html body header .menu{display:flex;align-items:center;gap:clamp(12px,2vw,26px);margin-inline:auto;flex-wrap:wrap;justify-content:center}
+html body header .menu a,html body header .levels-btn{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none}
+html body .home-actions{display:flex;gap:10px;align-items:center;margin-inline-start:auto;flex:0 0 auto}
+html body .home-actions .btn{min-height:48px}
+html body #acceso .access,html body #como .grid3,html body #recibes .grid2{display:grid;gap:16px;align-items:stretch}
+html body #acceso .access{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body #acceso .card,html body #como .card,html body #recibes .card{height:100%;display:flex;flex-direction:column}
+html body .sgrid{align-items:stretch}
+html body .scard{display:flex;flex-direction:column;height:100%}
+html body .scard .sbody{display:flex;flex-direction:column;flex:1}
+html body .scard .sfoot{margin-top:auto}
+
+@media(max-width:760px){html body #acceso .access{grid-template-columns:1fr}html body .home-actions .btn{padding-inline:14px}}
+
+@media(max-width:560px){html body .home-actions .btn.ghost{display:none}}
