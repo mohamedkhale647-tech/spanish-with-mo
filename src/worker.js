@@ -79,7 +79,10 @@ const phoneProven = (payload) => providerOf(payload) === "phone" &&
   !!normPhone(payload && payload.phone_number);
 const identityVerified = (payload) => emailProven(payload) || phoneProven(payload);
 // Ni una variable de entorno puede convertir al STUDENT 647 en owner.
+// D30: owner solo con contraseña o Google verificado (reglas 35-38);
+// un enlace de correo de alumno nunca da owner aunque el correo coincida.
 const isOwner = (env, payload) => identityVerified(payload) &&
+  ["password", "google.com"].includes(providerOf(payload)) &&
   !STUDENT_ONLY_EMAILS.includes(normEmail(payload && payload.email)) &&
   OWNER_EMAILS.includes(normEmail(payload && payload.email));
 const isTeacher = isOwner; // compatibilidad interna: teacher == owner
@@ -113,8 +116,8 @@ async function roleFor(env,payload){
     return {role:"student",allowedGroups:[],staff:false,owner:false,staffNeedsPassword:true};
   return {role:row.role,allowedGroups:parseGroups(row.allowed_groups),staff,owner:false};
 }
-const canGroup=(acc,gid)=>!acc||acc.role==="owner"||acc.role==="teacher"||
-  (acc.role==="assistant"&&acc.allowedGroups.includes(Number(gid)));
+const canGroup=(acc,gid)=>!!acc&&(acc.role==="owner"||acc.role==="teacher"||
+  (acc.role==="assistant"&&Array.isArray(acc.allowedGroups)&&acc.allowedGroups.includes(Number(gid))));
 const stripPayments=(rows)=> (rows||[]).map(r=>{const x={...r};
   for(const k of Object.keys(x)) if(/payment|pago|cuota/i.test(k)) delete x[k]; return x;});
 // swm-my-payments-allowlist-20261229 + swm-pagos-demo-visible-20261229:
@@ -190,8 +193,20 @@ async function accessFor(env, payload) {
     : activeB11 ? "active_b11"
     : student && student.status === "active" ? "active_other"
     : student ? String(student.status || "pending") : "unassigned";
+  // D30: assistant solo abre sesiones B1.1 si uno de SUS grupos es B1.1
+  // (D1 manda; sin grupo B1.1 asignado, la puerta de página deniega).
+  let assistantB11 = false;
+  if (teacher && rbac.role === "assistant" && rbac.allowedGroups.length) {
+    const ph = rbac.allowedGroups.map(() => "?").join(",");
+    const rows = await env.DB.prepare(
+      `SELECT id,level FROM groups WHERE id IN (${ph})`)
+      .bind(...rbac.allowedGroups).all().catch(() => ({ results: [] }));
+    assistantB11 = (rows.results || [])
+      .some((g) => normLevel(g.level) === "B1.1");
+  }
   return { teacher, staff: teacher, owner: rbac.owner, role: rbac.role,
-    allowedGroups: rbac.allowedGroups, verified, student, level, activeB11, state,
+    allowedGroups: rbac.allowedGroups, verified, student, level, activeB11,
+    assistantB11, state,
     destination: rbac.owner ? "/app/profesor/" : teacher ? "/app/alumnos/" : "/panel/",
     access: teacher ? { level: null, role: rbac.role, allowed_groups: rbac.allowedGroups,
       sessions: rbac.role==="assistant" ? "groups" : "all",
@@ -242,6 +257,10 @@ async function ensureFeatureSchema(env) {
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS notifications(" +
     "id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT, title TEXT, body TEXT," +
     "student_id INTEGER, read_at TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
+  for (const col of ["link TEXT", "submission_id INTEGER"]) {
+    try { await env.DB.prepare("ALTER TABLE notifications ADD COLUMN " + col).run(); }
+    catch (e) { if (!/duplicate column/i.test(String(e && e.message || e))) throw e; }
+  }
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS community_posts(" +
     "id INTEGER PRIMARY KEY AUTOINCREMENT, student_id INTEGER, author_name TEXT," +
     "author_email TEXT, body TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP," +
@@ -290,11 +309,12 @@ async function notifyStudents(env, n) {
   } catch (e) { return 0; }
 }
 
-async function notifyTeacher(env, type, title, body, studentId) {
+async function notifyTeacher(env, type, title, body, studentId, submissionId) {
   try {
     await ensureFeatureSchema(env);
-    await env.DB.prepare("INSERT INTO notifications(type,title,body,student_id) VALUES(?,?,?,?)")
-      .bind(type, title, body, studentId || null).run();
+    const link = submissionId ? "/app/tareas/?submission=" + Number(submissionId) : null;
+    await env.DB.prepare("INSERT INTO notifications(type,title,body,student_id,link,submission_id) VALUES(?,?,?,?,?,?)")
+      .bind(type, title, body, studentId || null, link, submissionId || null).run();
   } catch (e) { /* la solicitud del alumno no se cae por el aviso */ }
 }
 // Si no pasa la evaluación (<60%), baja un escalón: B1.1→A2.3, A2.1→A1.3.
@@ -1803,16 +1823,25 @@ async function api(request, env, url) {
     await track(env, "pageview", pagina);
     return json({ ok: true });
   }
+  // D46 logout: expiring own cookie must work with missing/expired auth
+  // (client DELETE sends no Bearer). Same-origin only when Origin present;
+  // never grants access, only clears swm_access.
+  if (url.pathname === "/api/access-cookie" && request.method === "DELETE") {
+    const origin = request.headers.get("origin");
+    if (origin) { try { if (new URL(origin).host !== url.host)
+      return json({ ok: false, error: "403: origen no permitido" }, 403); }
+      catch(e){ return json({ ok: false, error: "403: origen no permitido" }, 403); } }
+    const authState = (await verifyFirebaseToken(request)) ? "valid" :
+      (cookieValue(request, ACCESS_COOKIE) || request.headers.get("authorization") ? "expired-or-invalid" : "missing");
+    const r = json({ ok: true, cleared: true, auth_state: authState });
+    r.headers.append("set-cookie", ACCESS_COOKIE +
+      "=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax");
+    return r;
+  }
   const payload = await verifyFirebaseToken(request);
   if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
   if (url.pathname === "/api/access-cookie") {
     const acc = await accessFor(env, payload);
-    if (request.method === "DELETE") {
-      const r = json({ ok: true, cleared: true });
-      r.headers.append("set-cookie", ACCESS_COOKIE +
-        "=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
-      return r;
-    }
     if (request.method !== "POST")
       return json({ ok: false, error: "405: método no permitido" }, 405);
     const token = (request.headers.get("authorization") || "").slice(7);
@@ -1846,9 +1875,9 @@ async function api(request, env, url) {
         board_text: row.board_text || "", updated_at: row.updated_at }
         : { active: false, session_slug: "", section: "01", zoom: 1,
             board_visible: false, board_text: "" };
-      if (!teacher && !state.active)
+      if (!teacher && (!state.active || (row&&row.updated_at&&Date.now()-Date.parse(String(row.updated_at).replace(" ","T")+"Z")>3*3600*1000)))
         return json({ ok: true, role: "student", state: { active: false } });
-      return json({ ok: true, role: acc.role, state });
+      return json({ ok: true, role: accP.role, state });
     }
     if (request.method === "POST") {
       if (!teacher)
@@ -1857,7 +1886,8 @@ async function api(request, env, url) {
       const slug = String(b.session_slug || "");
       const section = String(b.section || "01");
       const zoom = Math.min(1.6, Math.max(0.8, Number(b.zoom || 1)));
-      if (!/^b11-s0[1-8]-[a-z0-9-]+$/.test(slug) || !/^0[1-7]$/.test(section))
+      const activePresent=b.active===true||b.active===1;
+      if (activePresent && (!/^b11-s0[1-8]-[a-z0-9-]+$/.test(slug) || !/^0[1-7]$/.test(section)))
         return json({ ok: false, error: "Sesión o sección no válida" }, 400);
       await env.DB.prepare(
         "INSERT INTO presentation_state(id,active,session_slug,section,zoom," +
@@ -1866,10 +1896,10 @@ async function api(request, env, url) {
         "session_slug=excluded.session_slug,section=excluded.section," +
         "zoom=excluded.zoom,board_visible=excluded.board_visible," +
         "board_text=excluded.board_text,updated_at=CURRENT_TIMESTAMP")
-        .bind(b.active ? 1 : 0, slug, section, zoom,
+        .bind(activePresent ? 1 : 0, slug, section, zoom,
           b.board_visible ? 1 : 0,
           String(b.board_text || "").slice(0, 4000)).run();
-      return json({ ok: true, message: b.active ?
+      return json({ ok: true, message: activePresent ?
         "Compartiendo la sesión con alumnos B1 ✓" : "Presentación desactivada ✓" });
     }
     return json({ ok: false, error: "Método no válido" }, 405);
@@ -2252,7 +2282,13 @@ async function api(request, env, url) {
         "FROM student_notifications n LEFT JOIN student_notification_reads r " +
         "ON r.notification_id=n.id AND r.student_id=? WHERE " + visible +
         " ORDER BY n.id DESC LIMIT 50").bind(meRow.id, meRow.id, meRow.group_id).all();
-      const unread = results.filter((n) => !n.read_at).length;
+      const unreadRow = asst && !accR.allowedGroups.length ? { n: 0 }
+        : await env.DB.prepare("SELECT COUNT(*) AS n FROM notifications n " +
+          (asst ? "JOIN students s ON s.id=n.student_id WHERE s.group_id IN (" +
+            accR.allowedGroups.map(() => "?").join(",") + ") AND n.read_at IS NULL"
+            : "WHERE n.read_at IS NULL"))
+          .bind(...(asst ? accR.allowedGroups : [])).first();
+      const unread = unreadRow ? Number(unreadRow.n) || 0 : 0;
       return json({ ok: true, items: results, unread });
     }
     if (url.pathname === "/api/my-notifications/read-all" && request.method === "POST") {
@@ -2410,8 +2446,8 @@ async function api(request, env, url) {
     try {
       if (request.method === "GET") {
         const acc = await accessFor(env, payload);
-        if (!acc.teacher && !acc.activeB11)
-          return json({ ok: false, error: "403: Zoom es para alumnos B1.1 activos con grupo" }, 403);
+        if (!acc.teacher)
+          return json({ ok: true, fuente: "D1", zoom_url1: "", zoom_url2: "", zoom_available: false }); // D48 students get Zoom only via my-sessions window
         const { results } = await env.DB.prepare(
           "SELECT key,value FROM settings WHERE key IN ('zoom_url1','zoom_url2')").all();
         const out = { zoom_url1: "", zoom_url2: "" };
@@ -2659,6 +2695,47 @@ async function api(request, env, url) {
     return json({ok:false,error:"404: herramienta IA no existe"},404);
   }
 
+  if (url.pathname === "/api/my-sessions" && request.method === "GET") {
+    // D36 canonical scheduling: student reads D1 class_sessions of own group
+    // (same source teacher calendario writes), not Firestore ent_ClassSlot.
+    const me = await activeStudent(env, payload);
+    if (!me) return json({ ok: false,
+      error: "403: tus clases aparecen cuando Mo activa tu cuenta y tu grupo" }, 403);
+    const items = me.group_id ? (await env.DB.prepare(
+      "SELECT cs.id,cs.group_id,cs.starts_at,cs.ends_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
+      "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id " +
+      "WHERE cs.group_id=? AND (cs.starts_at>=datetime('now','+2 hours','-30 days') OR cs.status='live') ORDER BY cs.starts_at ASC LIMIT 200")
+      .bind(me.group_id).all()).results || [] : [];
+    let zoom1="",zoom2="";try{const zr=(await env.DB.prepare("SELECT key,value FROM settings WHERE key IN ('zoom_url1','zoom_url2')").all()).results||[];for(const r of zr){if(r.key==="zoom_url1")zoom1=r.value||"";if(r.key==="zoom_url2")zoom2=r.value||""}}catch(e){}
+    // D48 server Zoom window: UI hiding is not security. A usable URL is
+    // returned only for a live session or inside its Cairo scheduled window.
+    const cairoNowZoom=new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()).replace(" ","T");
+    const zoomEnd=x=>x.ends_at||(()=>{const d=new Date(String(x.starts_at||"").replace("T"," ")+"Z");return isNaN(d)?"":new Date(d.getTime()+120*60000).toISOString().slice(0,19)})();
+    const zoomOpen=x=>["live","scheduled"].includes(x.status)&&String(x.starts_at||"")<=cairoNowZoom&&cairoNowZoom<zoomEnd(x);
+    return json({ ok: true, zoom_url1:"", zoom_url2:"", items: items.map(x=>({id:x.id,group_id:x.group_id,zoom_available:zoomOpen(x),zoom_url1:zoomOpen(x)?(zoom1||x.zoom_url||""):"",zoom_url2:zoomOpen(x)?zoom2:"",zoom_url:zoomOpen(x)?(x.zoom_url||zoom1||""):"",
+      starts_at:x.starts_at,ends_at:x.ends_at,title:x.topic,topic:x.topic,
+      status:x.status,group:x.grupo,grupo:x.grupo,session_num:(()=>{const m=String(x.topic||"").match(/Sesión 0?([1-8])\b/);return m?Number(m[1]):null})()})) });
+  }
+  if (url.pathname === "/api/my-attendance" && request.method === "GET") {
+    // D46 canonical attendance: D1 only, own student record.
+    const me = await activeStudent(env, payload);
+    if (!me) return json({ ok: false,
+      error: "403: tu asistencia aparece cuando Mo activa tu cuenta y tu grupo" }, 403);
+    const items = (await env.DB.prepare(
+      "SELECT a.id,a.session_id,a.student_id,a.status,a.created_at," +
+      "cs.starts_at,cs.ends_at,cs.topic,cs.status AS session_status,cs.group_id " +
+      "FROM attendance a JOIN class_sessions cs ON cs.id=a.session_id " +
+      "WHERE a.student_id=? ORDER BY cs.starts_at DESC LIMIT 200")
+      .bind(me.id).all()).results || [];
+    const cairoNowAtt=new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()).replace(" ","T");
+    const mapped=items.map(x=>{const n=(()=>{const m=String(x.topic||"").match(/Sesión 0?([1-8])\b/);return m?Number(m[1]):null})();return{id:x.id,session_id:x.session_id,status:x.status,created_at:x.created_at,starts_at:x.starts_at,ends_at:x.ends_at,topic:x.topic,session_status:x.session_status,session:n,session_num:n,date:String(x.starts_at||"").slice(0,10),source:"D1"}});
+    const held=mapped.filter(x=>!["cancelled","postponed"].includes(x.session_status)&&String(x.starts_at||"")<=cairoNowAtt);
+    const present=held.filter(x=>["present","late"].includes(x.status)).length;
+    const absent=held.filter(x=>x.status==="absent").length;
+    return json({ ok:true, source:"D1", items:mapped,
+      summary:{present,absent,registered:present+absent,
+        pct:(present+absent)?Math.round(100*present/(present+absent)):null} });
+  }
   if (url.pathname === "/api/my-tasks" && request.method === "GET") {
     // Tareas publicadas de MI grupo + mis entregas. El audio no va en la
     // lista: solo metadatos y si sigue disponible (40 días).
@@ -2673,7 +2750,7 @@ async function api(request, env, url) {
       "WHERE t.group_id=? AND t.status='published' ORDER BY t.id DESC LIMIT 100")
       .bind(me.group_id).all()).results || [] : [];
     const submissions = (await env.DB.prepare(
-      "SELECT ts.id,ts.task_id,ts.answer_text,ts.status,ts.score,ts.feedback," +
+      "SELECT ts.id,ts.task_id,ts.source_id,ts.answer_text,ts.status,ts.score,ts.feedback," +
       "ts.submitted_at,ts.reviewed_at,ts.type,ts.task_title,ts.session," +
       "ts.audio_mime,ts.audio_size,ts.audio_duration,ts.audio_expires_at," +
       "ts.audio_deleted_at,t.title AS tarea,t.category,t.session_num,t.task_type," +
@@ -2720,7 +2797,7 @@ async function api(request, env, url) {
       submissionId = existing.id;
       await env.DB.prepare(
         "UPDATE task_submissions SET answer_text=?,type='escrita',task_title=?," +
-        "status='submitted',submitted_at=CURRENT_TIMESTAMP WHERE id=?")
+        "status='submitted',score=NULL,feedback=NULL,reviewed_at=NULL,submitted_at=CURRENT_TIMESTAMP WHERE id=?")
         .bind(answer, task.title, submissionId).run();
     } else {
       const r = await env.DB.prepare(
@@ -2730,7 +2807,7 @@ async function api(request, env, url) {
       submissionId = r.meta.last_row_id;
     }
     await notifyTeacher(env, "task_submission", "Tarea entregada",
-      me.full_name + " · " + task.title, me.id);
+      me.full_name + " · " + task.title, me.id, submissionId);
     return json({ ok: true, submission_id: submissionId,
       message: "Entregada ✓ Mo la revisará." }, 201);
   }
@@ -2754,7 +2831,7 @@ async function api(request, env, url) {
     if (existing) {
       submissionId = existing.id;
       await env.DB.prepare(
-        "UPDATE task_submissions SET answer_text=?,status='submitted'," +
+        "UPDATE task_submissions SET answer_text=?,status='submitted',score=NULL,feedback=NULL,reviewed_at=NULL," +
         "submitted_at=CURRENT_TIMESTAMP WHERE id=?")
         .bind(answer, submissionId).run();
     } else {
@@ -2765,7 +2842,7 @@ async function api(request, env, url) {
       submissionId = r.meta.last_row_id;
     }
     await notifyTeacher(env, "task_submission", "Tarea entregada",
-      me.full_name + " · Sesión " + sessionNum + " · " + title, me.id);
+      me.full_name + " · Sesión " + sessionNum + " · " + title, me.id, submissionId);
     return json({ ok: true, submission_id: submissionId,
       message: "Entregada ✓ Mo la revisará." }, 201);
   }
@@ -2868,7 +2945,7 @@ async function api(request, env, url) {
       .bind(me.id, taskId).run();
     await track(env,"audio","grabacion",decoded.bytes.length);
     await notifyTeacher(env, "audio_submission", "Grabación nueva",
-      (me.full_name || "Un alumno") + " · " + task.title, me.id);
+      (me.full_name || "Un alumno") + " · " + task.title, me.id, submissionId);
     return json({ ok: true, submission_id: submissionId, audio_url: audioUrl,
       duration_seconds: duration, size_bytes: decoded.bytes.length,
       expires_in_days: 40,
@@ -2882,10 +2959,18 @@ async function api(request, env, url) {
       "SELECT id,student_id,audio_mime,audio_size,audio_expires_at," +
       "audio_deleted_at FROM task_submissions WHERE id=?").bind(id).first();
     if (!sub) return json({ ok: false, error: "404: la entrega no existe" }, 404);
-    if (!isTeacher(env, payload)) {
-      const me = await activeStudent(env, payload);
-      if (!me || me.id !== sub.student_id) return json({ ok: false,
-        error: "403: esta grabación es privada: solo el alumno y Mo" }, 403);
+    // D38: staff dinámico (teacher/assistant de su grupo) también escucha;
+    // antes isTeacher==owner dejaba fuera a teacher/assistant con 403.
+    const accAudio = await accessFor(env, payload);
+    if (!(accAudio.teacher && accAudio.role !== "assistant")) {
+      const stuRow = await env.DB.prepare("SELECT group_id FROM students WHERE id=?")
+        .bind(sub.student_id).first().catch(()=>null);
+      const staffOk = accAudio.teacher && canGroup(accAudio, stuRow && stuRow.group_id);
+      if (!staffOk) {
+        const me = await activeStudent(env, payload);
+        if (!me || me.id !== sub.student_id) return json({ ok: false,
+          error: "403: esta grabación es privada: solo el alumno y Mo" }, 403);
+      }
     }
     if (sub.audio_deleted_at || !sub.audio_size) return json({ ok: false,
       error: "410: el audio ya se borró (40 días); quedan la nota y los comentarios" }, 410);
@@ -2980,7 +3065,20 @@ async function api(request, env, url) {
       else if(sesM){const r=await env.DB.prepare("SELECT group_id FROM class_sessions WHERE id=?").bind(Number(sesM[1])).first();gid=r&&r.group_id;}
       else if(subM){const r=await env.DB.prepare("SELECT s.group_id FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE ts.id=?").bind(Number(subM[1])).first();gid=r&&r.group_id;}
       else if(b.student_id){const r=await env.DB.prepare("SELECT group_id FROM students WHERE id=?").bind(Number(b.student_id)).first();gid=r&&r.group_id;}
+      const mistM=p.match(/^\/api\/mistakes\/(\d+)$/);
+      const notifM=p.match(/^\/api\/notifications\/(\d+)\/read$/);
+      if(mistM){const r=await env.DB.prepare("SELECT s.group_id FROM student_mistakes m JOIN students s ON s.id=m.student_id WHERE m.id=?").bind(Number(mistM[1])).first();gid=r&&r.group_id;}
+      else if(notifM){const r=await env.DB.prepare("SELECT s.group_id FROM notifications n JOIN students s ON s.id=n.student_id WHERE n.id=?").bind(Number(notifM[1])).first();gid=r&&r.group_id;}
+      else if(p==="/api/notifications/read-all"){gid=accR.allowedGroups[0]||null;}
+      if(b.session_id){const r=await env.DB.prepare("SELECT group_id FROM class_sessions WHERE id=?").bind(Number(b.session_id)).first();if(!r||!canGroup(accR,r.group_id))return json({ok:false,error:"403: esa sesión no está asignada a tu cuenta assistant"},403);}
+      // D46: batch attendance carries session ids inside items[]; the
+      // assistant guard must see them or it rejects its own group (and
+      // must never let a foreign session hide inside a batch).
+      if(Array.isArray(b.items)){for(const it of b.items){const r=await env.DB.prepare("SELECT group_id FROM class_sessions WHERE id=?").bind(Number(it&&it.session_id)).first();if(!r||!canGroup(accR,r.group_id))return json({ok:false,error:"403: esa sesión no está asignada a tu cuenta assistant"},403);if(gid===null)gid=r.group_id;}}
       if(!canGroup(accR,gid)) return json({ok:false,error:"403: ese grupo no está asignado a tu cuenta assistant"},403);
+      // D36: el grupo DESTINO tambien debe estar asignado (PATCH sesion no mueve a grupo ajeno)
+      if(b.group_id!==undefined&&!canGroup(accR,Number(b.group_id)||null)) return json({ok:false,error:"403: grupo destino no asignado a tu cuenta assistant"},403);
+      if((b.group!==undefined||b.grupo!==undefined)&&p.startsWith("/api/sessions")){const _gn=String(b.group||b.grupo||"").trim();const _gr=_gn?await env.DB.prepare("SELECT id FROM groups WHERE name=?").bind(_gn).first():null;if(!_gr||!canGroup(accR,_gr.id))return json({ok:false,error:"403: grupo destino no asignado a tu cuenta assistant"},403);}
       if(p==="/api/students"&&request.method==="POST")
         return json({ok:false,error:"403: assistant no crea alumnos ni aprueba accesos"},403);
       if(stuM&&request.method!=="GET"&&
@@ -3151,6 +3249,9 @@ async function api(request, env, url) {
       const channel = oneOf(str(b.channel,20), ["site","whatsapp"], "site");
       const status = oneOf(str(b.status,20), ["draft","sent"], "draft");
       if (!channel || !status) return bad("Canal o estado no válido");
+      const subId=posInt(b.submission_id);
+      if(subId){const sub=await env.DB.prepare("SELECT student_id FROM task_submissions WHERE id=?").bind(subId).first();
+        if(!sub||sub.student_id!==sid) return json({ok:false,error:"403: esa entrega no pertenece a ese alumno"},403);}
       const r = await env.DB.prepare(
         "INSERT INTO student_feedback(student_id,submission_id,session_num,body,channel,status,ai_assisted,sent_at) VALUES(?,?,?,?,?,?,?,CASE WHEN ?='sent' THEN CURRENT_TIMESTAMP END)")
         .bind(sid, posInt(b.submission_id), posInt(b.session_num), text, channel, status,
@@ -3338,15 +3439,24 @@ async function api(request, env, url) {
     // abrir la clase repasando rápido y corregir hablando.
     const prevMatch = path.match(/^\/api\/groups\/(\d+)\/previous-session$/);
     if (prevMatch && method === "GET") {
-      await ensureReviewSchema(env);
       const gid = Number(prevMatch[1]);
+      // D38: assistant solo su grupo (antes leía cualquier grupo por id)
+      // D41: autorización antes de DDL/lookup: sin oracle ni detalle schema.
+      if (!canGroup(accR, gid))
+        return json({ok:false,error:"403: ese grupo no está asignado a tu cuenta assistant"},403);
+      await ensureReviewSchema(env);
       const group = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?").bind(gid).first();
       if (!group) return notFound("El grupo");
       const q = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results || [];
       const [stu, tasksG, subs, mistakes, comentarios] = await Promise.all([
         q("SELECT id,full_name,email,level,status FROM students WHERE group_id=? ORDER BY full_name", gid),
         q("SELECT id,title,category,session_num,task_type,due_at,status FROM tasks WHERE group_id=? ORDER BY id DESC LIMIT 30", gid),
-        q("SELECT ts.id,ts.student_id,ts.task_id,ts.status,ts.score,ts.type,ts.audio_duration,ts.submitted_at,t.title AS tarea,t.category,t.session_num,EXISTS(SELECT 1 FROM submission_audio_chunks c WHERE c.submission_id=ts.id) AS audio_available FROM task_submissions ts JOIN students s ON s.id=ts.student_id LEFT JOIN tasks t ON t.id=ts.task_id WHERE s.group_id=? ORDER BY ts.id DESC LIMIT 120", gid),
+        q("SELECT ts.id,ts.student_id,ts.task_id,ts.status,ts.score,ts.type,ts.audio_duration,ts.submitted_at,t.title AS tarea,t.category,t.session_num,EXISTS(SELECT 1 FROM submission_audio_chunks c WHERE c.submission_id=ts.id) AS audio_available FROM task_submissions ts JOIN students s ON s.id=ts.student_id LEFT JOIN tasks t ON t.id=ts.task_id WHERE s.group_id=? " +
+          // D41: assistant no ve título/categoría de tareas de otro grupo
+          // aunque un alumno suyo entregara allí (fuga anidada de metadatos).
+          (accR.role==="assistant" ? "AND (t.id IS NULL OR t.group_id=?) " : "") +
+          "ORDER BY ts.id DESC LIMIT 120",
+          ...(accR.role==="assistant" ? [gid, gid] : [gid])),
         q("SELECT m.id,m.student_id,m.session_num,m.category,m.note,m.example_wrong,m.example_right,m.created_at FROM student_mistakes m JOIN students s ON s.id=m.student_id WHERE s.group_id=? AND m.status='open' ORDER BY m.id DESC LIMIT 160", gid),
         q("SELECT f.id,f.student_id,f.body,f.channel,f.status,f.created_at FROM student_feedback f JOIN students s ON s.id=f.student_id WHERE s.group_id=? ORDER BY f.id DESC LIMIT 80", gid),
       ]);
@@ -3411,7 +3521,8 @@ async function api(request, env, url) {
       const gidFilter = accR.role==="assistant"
         ? " AND s.group_id IN ("+((accR.allowedGroups||[]).map(Number).filter(Boolean).join(",")||"0")+")" : "";
       const q=async(sql)=>{try{return (await env.DB.prepare(sql).all()).results||[]}catch(e){return[]}};
-      const [counts,levels,days,attention,pending,subs]=await Promise.all([
+      const qOrNull=async(sql)=>{try{return (await env.DB.prepare(sql).all()).results||[]}catch(e){return null}};
+      const [counts,levels,days,attention,pending,subs,queueRows]=await Promise.all([
         q("SELECT status,COUNT(*) AS n FROM students s WHERE 1=1"+gidFilter+" GROUP BY status"),
         q("SELECT COALESCE(s.level,'Sin nivel') AS level,COUNT(*) AS n,"+
           "SUM(CASE WHEN s.status='active' THEN 1 ELSE 0 END) AS activos "+
@@ -3423,41 +3534,65 @@ async function api(request, env, url) {
           "FROM (SELECT date('now','-6 days') AS d UNION ALL SELECT date('now','-5 days') UNION ALL SELECT date('now','-4 days') UNION ALL SELECT date('now','-3 days') UNION ALL SELECT date('now','-2 days') UNION ALL SELECT date('now','-1 days') UNION ALL SELECT date('now'))"),
         q("SELECT s.id,s.full_name,s.level,g.name AS grupo,"+
           "(SELECT COUNT(*) FROM student_mistakes m WHERE m.student_id=s.id AND (m.status IS NULL OR m.status='open')) AS errores,"+
-          "(SELECT COUNT(*) FROM task_submissions ts WHERE ts.student_id=s.id AND ts.reviewed_at IS NULL) AS sin_corregir "+
+          "(SELECT COUNT(*) FROM task_submissions ts WHERE ts.student_id=s.id AND ts.reviewed_at IS NULL AND COALESCE(ts.status,'')<>'reviewed' AND COALESCE(TRIM(ts.feedback),'')='') AS sin_corregir "+
           "FROM students s LEFT JOIN groups g ON g.id=s.group_id "+
           "WHERE s.status='active'"+gidFilter+" ORDER BY errores DESC,sin_corregir DESC LIMIT 8"),
         q("SELECT s.id,s.full_name,s.email,s.level,s.registered_at FROM students s "+
           "WHERE s.status='pending'"+gidFilter+" ORDER BY s.id DESC LIMIT 8"),
-        q("SELECT ts.id,s.full_name,ts.score,ts.submitted_at,ts.reviewed_at "+
+        q("SELECT ts.id,s.full_name,ts.score,ts.submitted_at,ts.reviewed_at,ts.status,ts.feedback "+
           "FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE 1=1"+gidFilter+
           " ORDER BY ts.submitted_at DESC LIMIT 8"),
+        qOrNull("SELECT ts.id,ts.student_id,s.full_name,COALESCE(ts.task_title,t.title) AS task_title,ts.submitted_at,"+
+          "(SELECT COUNT(*) FROM task_submissions qts JOIN students qs ON qs.id=qts.student_id WHERE qts.reviewed_at IS NULL AND COALESCE(qts.status,'')<>'reviewed' AND COALESCE(TRIM(qts.feedback),'')=''"+gidFilter.replaceAll("s.group_id","qs.group_id")+") AS total "+
+          "FROM task_submissions ts JOIN students s ON s.id=ts.student_id LEFT JOIN tasks t ON t.id=ts.task_id "+
+          "WHERE ts.reviewed_at IS NULL AND COALESCE(ts.status,'')<>'reviewed' AND COALESCE(TRIM(ts.feedback),'')=''"+gidFilter+
+          " ORDER BY ts.submitted_at IS NULL,ts.submitted_at ASC,ts.id ASC LIMIT 1"),
       ]);
       const byStatus={};counts.forEach(r=>byStatus[r.status]=r.n);
+      const oldest=queueRows&&queueRows[0]?queueRows[0]:null;
       return json({ok:true,fuente:"D1",counts:byStatus,levels,days,
-        attention:attention.filter(a=>a.errores||a.sin_corregir),pending,subs});
+        attention:attention.filter(a=>a.errores||a.sin_corregir),pending,subs,
+        review_queue:queueRows===null?null:{total:oldest?Number(oldest.total)||0:0,
+          oldest:oldest?{id:oldest.id,student_id:oldest.student_id,full_name:oldest.full_name,
+            task_title:oldest.task_title||null,submitted_at:oldest.submitted_at}:null}});
     }
     // Notificaciones del profesor: solicitudes y evaluaciones nuevas.
     if (path === "/api/notifications" && method === "GET") {
+      await ensureFeatureSchema(env);
       const asst = accR.role === "assistant";
       const { results } = asst && !accR.allowedGroups.length ? { results: [] }
         : await env.DB.prepare(
-        "SELECT n.id,n.type,n.title,n.body,n.student_id,n.read_at,n.created_at FROM notifications n " +
+        "SELECT n.id,n.type,n.title,n.body,n.student_id,n.link,n.submission_id,n.read_at,n.created_at FROM notifications n " +
         (asst ? "JOIN students s ON s.id=n.student_id WHERE s.group_id IN (" +
           accR.allowedGroups.map(() => "?").join(",") + ") " : "") +
         "ORDER BY n.id DESC LIMIT 50")
         .bind(...(asst ? accR.allowedGroups : [])).all();
       const pend = accR.role === "assistant" ? { n: 0 } : await env.DB.prepare(
         "SELECT COUNT(*) AS n FROM students WHERE status='pending'").first();
-      const unread = results.filter((n) => !n.read_at).length;
+      const unreadRow = asst && !accR.allowedGroups.length ? { n: 0 }
+        : await env.DB.prepare("SELECT COUNT(*) AS n FROM notifications n " +
+          (asst ? "JOIN students s ON s.id=n.student_id WHERE s.group_id IN (" +
+            accR.allowedGroups.map(() => "?").join(",") + ") AND n.read_at IS NULL"
+            : "WHERE n.read_at IS NULL"))
+          .bind(...(asst ? accR.allowedGroups : [])).first();
+      const unread = unreadRow ? Number(unreadRow.n) || 0 : 0;
       return json({ ok: true, items: results, unread, pending_students: pend ? pend.n : 0 });
     }
     if (path === "/api/notifications/read-all" && method === "POST") {
-      await env.DB.prepare(
+      if (accR.role === "assistant") { // D36 only own groups' students
+        if (accR.allowedGroups.length) await env.DB.prepare(
+          "UPDATE notifications SET read_at=CURRENT_TIMESTAMP WHERE read_at IS NULL AND student_id IN (SELECT id FROM students WHERE group_id IN (" +
+          accR.allowedGroups.map(() => "?").join(",") + "))").bind(...accR.allowedGroups).run();
+      } else await env.DB.prepare(
         "UPDATE notifications SET read_at=CURRENT_TIMESTAMP WHERE read_at IS NULL").run();
       return json({ ok: true });
     }
     const notifMatch = path.match(/^\/api\/notifications\/(\d+)\/read$/);
     if (notifMatch && method === "PATCH") {
+      if (accR.role === "assistant") {
+        const n = await env.DB.prepare("SELECT s.group_id FROM notifications n JOIN students s ON s.id=n.student_id WHERE n.id=?").bind(Number(notifMatch[1])).first();
+        if (!n || !canGroup(accR, n.group_id)) return json({ok:false,error:"403: esa notificación no es de tus grupos"},403);
+      }
       await env.DB.prepare(
         "UPDATE notifications SET read_at=CURRENT_TIMESTAMP WHERE id=?")
         .bind(Number(notifMatch[1])).run();
@@ -3588,6 +3723,7 @@ async function api(request, env, url) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad("Correo no válido");
       if (!LEVELS.includes(level)) return bad("Nivel no válido (A1.1–B2.3, sin C1/C2)");
       if (!status) return bad("Estado no válido");
+      if (status==="live") return json({ok:false,error:"409: una clase en vivo solo empieza con Iniciar sesión"},409);
       const g = await resolveGroup(b); if (g.error) return bad(g.error);
       if (g.level) level = g.level;
       if (status === "active" && !g.id)
@@ -3680,18 +3816,32 @@ async function api(request, env, url) {
       return json({ ok: true, items: accR.role==="assistant"
         ? (results||[]).filter(r=>canGroup(accR,r.group_id)) : results });
     }
+    const naiveOk=(v)=>{const m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/);if(!m)return false;const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)));return d.getUTCFullYear()===+m[1]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3]&&+m[4]<=23&&+m[5]<=59;}; // D36 Cairo wall format only
     if (path === "/api/sessions" && method === "POST") {
       const b = await body();
       const topic = str(b.topic || b.title || b.tema, 200);
       const starts_at = str(b.starts_at || b.date || b.fecha, 40);
       const status = oneOf(str(b.status, 20), ["scheduled","live","done","cancelled","postponed"], "scheduled");
       if (!topic) return bad("Falta el tema de la clase");
-      if (!starts_at || isNaN(Date.parse(starts_at))) return bad("Fecha y hora no válidas");
+      if (!naiveOk(starts_at)) return bad("Fecha y hora no válidas (formato El Cairo AAAA-MM-DDTHH:mm)");
       if (!status) return bad("Estado no válido");
+      if (status==="live") return json({ok:false,error:"409: una clase en vivo solo empieza con Iniciar sesión"},409);
       const g = await resolveGroup(b); if (g.error) return bad(g.error);
+      if (!g.id) return bad("Elige el grupo de la clase");
+      if (b.zoom_url && !/^https:\/\/([a-z0-9-]+\.)?zoom\.us\//i.test(str(b.zoom_url,500))) return bad("El enlace Zoom debe ser https://…zoom.us/…");
+      const ends_at = str(b.ends_at, 40) || null;
+      if (ends_at && (!naiveOk(ends_at) || ends_at <= starts_at))
+        return bad("La hora de fin debe ser después del inicio");
+      if (g.id && ["scheduled","live","postponed"].includes(status)) {
+        const clash = await env.DB.prepare(
+          "SELECT id,topic,starts_at FROM class_sessions WHERE group_id=? AND status IN ('scheduled','live','postponed') " +
+          "AND datetime(replace(starts_at,'T',' ')) < COALESCE(datetime(replace(?,'T',' ')), datetime(replace(?,'T',' '), '+120 minutes')) AND COALESCE(datetime(replace(ends_at,'T',' ')), datetime(replace(starts_at,'T',' '), '+120 minutes')) > datetime(replace(?,'T',' ')) LIMIT 1")
+          .bind(g.id, ends_at, starts_at, starts_at).first();
+        if (clash) return json({ ok:false, error:"409: ese grupo ya tiene una clase en ese horario: " + clash.topic }, 409);
+      }
       const r = await env.DB.prepare(
         "INSERT INTO class_sessions(group_id,starts_at,ends_at,topic,zoom_url,status) VALUES(?,?,?,?,?,?)")
-        .bind(g.id, starts_at, str(b.ends_at, 40) || null, topic, str(b.zoom_url, 500) || null, status).run();
+        .bind(g.id, starts_at, ends_at, topic, str(b.zoom_url, 500) || null, status).run();
       if (g.id && status === "scheduled")
         await notifyStudents(env, { audience_type: "group", group_id: g.id,
           type: "clase_programada", title: "Clase programada: " + topic,
@@ -3713,10 +3863,17 @@ async function api(request, env, url) {
       const status = b.status === undefined ? ses.status
         : oneOf(str(b.status, 20), ["scheduled", "live", "done", "cancelled", "postponed"], null);
       if (!status) return bad("Estado no válido");
+      // D40 transition contract: done terminal; cancelled reactivates only
+      // to scheduled; no arbitrary status jumps.
+      const TRANSITIONS={scheduled:["scheduled","postponed","cancelled","done"],live:["live","done","postponed","cancelled"],postponed:["postponed","scheduled","cancelled"],cancelled:["cancelled","scheduled"],done:["done"]};
+      if(!(TRANSITIONS[ses.status]||[]).includes(status))
+        return json({ok:false,error:"409: no se puede pasar de "+ses.status+" a "+status},409);
+      const zoom_url = b.zoom_url === undefined ? ses.zoom_url : (str(b.zoom_url,500)||null);
+      if (zoom_url && !/^https:\/\/([a-z0-9-]+\.)?zoom\.us\//i.test(zoom_url)) return bad("El enlace Zoom debe ser https://…zoom.us/…");
       const starts_at = b.starts_at === undefined ? ses.starts_at : str(b.starts_at, 40);
-      if (!starts_at || isNaN(Date.parse(starts_at))) return bad("Fecha y hora no válidas");
+      if (b.starts_at!==undefined && !naiveOk(starts_at)) return bad("Fecha y hora no válidas (formato El Cairo AAAA-MM-DDTHH:mm)");
       const ends_at = b.ends_at === undefined ? ses.ends_at : (str(b.ends_at, 40) || null);
-      if (ends_at && isNaN(Date.parse(ends_at))) return bad("Hora de fin no válida");
+      if (b.ends_at!==undefined && ends_at && (!naiveOk(ends_at) || ends_at <= starts_at)) return bad("La hora de fin debe ser después del inicio");
       const topic = b.topic === undefined && b.title === undefined && b.tema === undefined
         ? ses.topic : str(b.topic || b.title || b.tema, 200);
       if (!topic) return bad("Falta el tema de la clase");
@@ -3725,9 +3882,16 @@ async function api(request, env, url) {
         const g = await resolveGroup(b); if (g.error) return bad(g.error);
         group_id = g.id;
       }
+      if (group_id && ["scheduled","live","postponed"].includes(status)) {
+        const clash = await env.DB.prepare(
+          "SELECT id,topic FROM class_sessions WHERE group_id=? AND id<>? AND status IN ('scheduled','live','postponed') " +
+          "AND datetime(replace(starts_at,'T',' ')) < COALESCE(datetime(replace(?,'T',' ')), datetime(replace(?,'T',' '), '+120 minutes')) AND COALESCE(datetime(replace(ends_at,'T',' ')), datetime(replace(starts_at,'T',' '), '+120 minutes')) > datetime(replace(?,'T',' ')) LIMIT 1")
+          .bind(group_id, id, ends_at, starts_at, starts_at).first();
+        if (clash) return json({ ok:false, error:"409: ese grupo ya tiene una clase en ese horario: " + clash.topic }, 409);
+      }
       await env.DB.prepare(
-        "UPDATE class_sessions SET status=?,starts_at=?,ends_at=?,topic=?,group_id=? WHERE id=?")
-        .bind(status, starts_at, ends_at, topic, group_id, id).run();
+        "UPDATE class_sessions SET status=?,starts_at=?,ends_at=?,topic=?,group_id=?,zoom_url=? WHERE id=?")
+        .bind(status, starts_at, ends_at, topic, group_id, zoom_url, id).run();
       const changed = status !== ses.status || starts_at !== ses.starts_at
         || topic !== ses.topic || group_id !== ses.group_id;
       if (changed) {
@@ -3755,7 +3919,8 @@ async function api(request, env, url) {
       const part = Number(b.part || b.parte || 1) === 2 ? 2 : 1;
       const ses = await env.DB.prepare("SELECT * FROM class_sessions WHERE id=?").bind(id).first();
       if (!ses) return notFound("La sesión");
-      if (ses.status === "cancelled") return json({ ok: false, error: "409: la sesión está cancelada" }, 409);
+      if (!["scheduled","live","postponed"].includes(ses.status)) return json({ ok: false, error: "409: la sesión está " + ses.status + " y no puede empezar" }, 409);
+      const alreadyLive = ses.status === "live"; // D46 duplicate start = enter, no re-notify
       let zoom = "";
       try {
         const row = await env.DB.prepare("SELECT value FROM settings WHERE key=?")
@@ -3763,9 +3928,11 @@ async function api(request, env, url) {
         zoom = row && row.value ? row.value : "";
       } catch (e) { if (!/no such table/i.test(String(e && e.message || e))) throw e; }
       zoom = zoom || ses.zoom_url || "";
-      if (!zoom) return json({ ok: false, error: "409: no hay enlace Zoom fijo guardado (Acceso y Zoom)" }, 409);
-      await env.DB.prepare("UPDATE class_sessions SET status='live',zoom_url=? WHERE id=?").bind(zoom, id).run();
-      if (ses.group_id)
+      if (!/^https:\/\/([a-z0-9-]+\.)?zoom\.us\//i.test(zoom)) return json({ ok: false, error: "409: no hay enlace Zoom válido guardado (Acceso y Zoom)" }, 409);
+      let startedNow=false;
+      if (!alreadyLive) { const upd=await env.DB.prepare("UPDATE class_sessions SET status='live',zoom_url=? WHERE id=? AND status IN ('scheduled','postponed')").bind(zoom, id).run(); startedNow=!!(upd&&upd.meta&&upd.meta.changes); }
+      else await env.DB.prepare("UPDATE class_sessions SET zoom_url=? WHERE id=? AND status='live'").bind(zoom, id).run();
+      if (startedNow && ses.group_id)
         await notifyStudents(env, { audience_type: "group", group_id: ses.group_id,
           type: "clase_en_vivo", title: "La clase empieza ahora: " + (ses.topic || ""),
           body: "Entra a Zoom con Mo y prepárate para hablar.",
@@ -3773,7 +3940,7 @@ async function api(request, env, url) {
       const item = await env.DB.prepare(
         "SELECT cs.id,cs.group_id,cs.starts_at,cs.topic,cs.zoom_url,cs.status,g.name AS grupo " +
         "FROM class_sessions cs LEFT JOIN groups g ON g.id=cs.group_id WHERE cs.id=?").bind(id).first();
-      return json({ ok: true, item, zoom_url: zoom, part });
+      return json({ ok: true, item, zoom_url: zoom, part, already_live: alreadyLive||!startedNow });
     }
     // Tareas: publicar / ver entregas
     if (path === "/api/tasks" && method === "GET") {
@@ -3799,6 +3966,11 @@ async function api(request, env, url) {
       if (b.session_id && !session_id) return bad("Sesión no válida");
       if (session_id && !(await exists("class_sessions", session_id))) return bad("La sesión no existe en D1");
       const g = await resolveGroup(b); if (g.error) return bad(g.error);
+      if (status === "published" && !g.id)
+        return bad("Tarea publicada necesita grupo: sin grupo ningún alumno la ve");
+      const dueAt = str(b.due_at || b.due, 40) || null;
+      if (dueAt && !/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2})?$/.test(dueAt))
+        return bad("Fecha de entrega no válida (AAAA-MM-DD)");
       const category = oneOf(str(b.category,30).toLowerCase(),
         ["grammar","vocab","escucha","lectura","conversación","escritura","otro"], null);
       if (b.category && !category) return bad("Categoría de tarea no válida");
@@ -3825,12 +3997,24 @@ async function api(request, env, url) {
     const subsMatch = path.match(/^\/api\/tasks\/(\d+)\/submissions$/);
     if (subsMatch && method === "GET") {
       const id = Number(subsMatch[1]);
-      if (!(await exists("tasks", id))) return notFound("La tarea");
+      // D38: assistant solo entregas de tareas de sus grupos
+      const taskRow = await env.DB.prepare("SELECT group_id FROM tasks WHERE id=?").bind(id).first();
+      // D41: assistant no distingue tarea inexistente de tarea ajena
+      // (sin oracle de existencia por id); owner/teacher sí ven 404.
+      if (!taskRow) return accR.role==="assistant"
+        ? json({ok:false,error:"403: esa tarea no es de tus grupos"},403)
+        : notFound("La tarea");
+      if (!canGroup(accR, taskRow.group_id))
+        return json({ok:false,error:"403: esa tarea no es de tus grupos"},403);
       const { results } = await env.DB.prepare(
         "SELECT ts.id,ts.task_id,ts.student_id,ts.answer_text,ts.file_url,ts.audio_url,ts.status," +
         "ts.score,ts.feedback,ts.submitted_at,ts.reviewed_at,ts.audio_mime,ts.audio_size,ts.audio_duration,ts.audio_expires_at,ts.audio_deleted_at,s.full_name,s.email " +
         "FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE ts.task_id=? " +
-        "ORDER BY ts.submitted_at DESC LIMIT 200").bind(id).all();
+        // D41: assistant solo alumnos de SU grupo, aunque una entrega
+        // legacy apunte a esta tarea desde otro grupo (sin fuga anidada).
+        (accR.role==="assistant" ? "AND s.group_id=? " : "") +
+        "ORDER BY ts.submitted_at DESC LIMIT 200")
+        .bind(...(accR.role==="assistant" ? [id, taskRow.group_id] : [id])).all();
       return json({ ok: true, items: results });
     }
     // Asistencia y evaluación oral
@@ -3838,10 +4022,10 @@ async function api(request, env, url) {
       const asst = accR.role === "assistant";
       const { results } = asst && !accR.allowedGroups.length ? { results: [] }
         : await env.DB.prepare(
-        "SELECT a.id,a.session_id,a.student_id,a.status,a.notes,a.created_at," +
+        "SELECT a.id,a.session_id,a.student_id,a.status,a.created_at," +
         "s.full_name,cs.topic FROM attendance a JOIN students s ON s.id=a.student_id " +
         "LEFT JOIN class_sessions cs ON cs.id=a.session_id " +
-        (asst ? "WHERE s.group_id IN (" + accR.allowedGroups.map(() => "?").join(",") + ") " : "") +
+        (asst ? "WHERE cs.group_id IN (" + accR.allowedGroups.map(() => "?").join(",") + ") " : "") +
         "ORDER BY a.created_at DESC LIMIT 500")
         .bind(...(asst ? accR.allowedGroups : [])).all();
       return json({ ok: true, items: results });
@@ -3853,6 +4037,7 @@ async function api(request, env, url) {
         "SELECT pe.id,pe.student_id,pe.session_id,pe.type,pe.score,pe.max_score,pe.notes," +
         "pe.evaluated_at,s.full_name FROM progress_evaluations pe " +
         "JOIN students s ON s.id=pe.student_id " +
+        "LEFT JOIN class_sessions cs ON cs.id=pe.session_id " +
         (asst ? "WHERE s.group_id IN (" + accR.allowedGroups.map(() => "?").join(",") + ") " : "") +
         "ORDER BY pe.evaluated_at DESC LIMIT 500")
         .bind(...(asst ? accR.allowedGroups : [])).all();
@@ -4011,22 +4196,50 @@ async function api(request, env, url) {
       return json({ ok: true, deleted: id, source_id: cur.source_id || null,
         tombstone: !!(extra && cur.source_id) });
     }
-    if (path === "/api/attendance" && method === "POST") {
+    if ((path === "/api/attendance" || path === "/api/attendance/batch") && method === "POST") {
+      // D46 D1 canonical, atomic batch, no invented/future/pending records.
       const b = await body();
-      const session_id = posInt(b.session_id), student_id = posInt(b.student_id);
-      const status = oneOf(str(b.status, 20), ["present","absent","late","excused"], "present");
-      if (!session_id || !student_id) return bad("Faltan sesión o estudiante");
-      if (!status) return bad("Estado de asistencia no válido");
-      if (!(await exists("class_sessions", session_id))) return bad("La sesión no existe en D1");
-      if (!(await exists("students", student_id))) return bad("El estudiante no existe en D1");
-      await env.DB.prepare(
+      const rawItems = path.endsWith("/batch") ? b.items : [b];
+      if (!Array.isArray(rawItems) || !rawItems.length || rawItems.length > 100)
+        return bad("Falta la lista de asistencia");
+      const cairoNow = new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Cairo",
+        year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})
+        .format(new Date()).replace(" ","T");
+      const seen=new Set(), prepared=[];
+      for (const it of rawItems) {
+        const session_id = posInt(it.session_id), student_id = posInt(it.student_id);
+        const status = oneOf(str(it.status, 20), ["present","absent","late","excused"], "present");
+        if (!session_id || !student_id) return bad("Faltan sesión o estudiante");
+        if (!status) return bad("Estado de asistencia no válido");
+        const key=session_id+":"+student_id;
+        if (seen.has(key)) return bad("Asistencia duplicada en la lista");
+        seen.add(key);
+        const attSes=await env.DB.prepare("SELECT group_id,status,starts_at FROM class_sessions WHERE id=?").bind(session_id).first();
+        if (!attSes) return bad("La sesión no existe en D1");
+        if (!canGroup(accR, attSes.group_id))
+          return json({ok:false,error:"403: esa sesión no es de tus grupos"},403);
+        if (["cancelled","postponed"].includes(attSes.status))
+          return json({ok:false,error:"409: la sesión está "+attSes.status+"; asistencia cerrada"},409);
+        if (String(attSes.starts_at||"") > cairoNow)
+          return json({ok:false,error:"409: la sesión todavía no empieza; no se registra asistencia anticipada"},409);
+        const attStu=await env.DB.prepare("SELECT group_id,status FROM students WHERE id=?").bind(student_id).first();
+        if (!attStu) return bad("El estudiante no existe en D1");
+        if (attStu.status !== "active")
+          return json({ok:false,error:"403: el alumno no está activo"},403);
+        if (!attSes.group_id || attStu.group_id!==attSes.group_id)
+          return json({ok:false,error:"403: el alumno no es del grupo de esa sesión"},403);
+        prepared.push({session_id,student_id,status,notes:str(it.notes || it.notas, 1000) || null});
+      }
+      const stmts=prepared.map(x=>env.DB.prepare(
         "INSERT INTO attendance(session_id,student_id,status,notes) VALUES(?,?,?,?) " +
         "ON CONFLICT(session_id,student_id) DO UPDATE SET status=excluded.status,notes=excluded.notes")
-        .bind(session_id, student_id, status, str(b.notes || b.notas, 1000) || null).run();
-      const item = await env.DB.prepare(
+        .bind(x.session_id,x.student_id,x.status,x.notes));
+      if (env.DB.batch) await env.DB.batch(stmts); else for (const st of stmts) await st.run();
+      const items=[];
+      for (const x of prepared) items.push(await env.DB.prepare(
         "SELECT id,session_id,student_id,status,notes,created_at FROM attendance WHERE session_id=? AND student_id=?")
-        .bind(session_id, student_id).first();
-      return json({ ok: true, item }, 201);
+        .bind(x.session_id,x.student_id).first());
+      return json({ ok: true, items, item: items[0] }, 201);
     }
     if (path === "/api/evaluations" && method === "POST") {
       const b = await body();
@@ -4159,21 +4372,53 @@ const B11_PREFIXES = ["/mis-tareas/", "/notificaciones/", "/comunidad/",
 const AUTH_PREFIXES = ["/panel/", "/perfil/", "/configuracion/"];
 const INTERNAL_PREFIXES = ["/docs/", "/tools/", "/preview/", "/src/", "/public/",
   "/.agents/", "/.github/"];
-function protectedKind(path) {
+// D30: la puerta clasifica la ruta CANÓNICA, nunca la cruda. Sin esto,
+// variantes como //es/clase/…, /%65s/clase/…, /es%2fclase%2f…,
+// /sesiones/b1/b1-1/01 (sin barra) o …/01/index.html no coincidían con
+// ningún prefijo y caían a ASSETS, que normaliza y sirve el archivo:
+// la seguridad dependía de que la capa de assets redirigiera (307 en
+// vivo) en vez de la puerta. Decodificar, colapsar //, resolver . y ..
+function canonicalPath(path) {
+  let p = String(path || "/");
+  for (let i = 0; i < 2; i++) {
+    try { const d = decodeURIComponent(p); if (d === p) break; p = d; }
+    catch { break; }
+  }
+  p = p.replace(/\\/g, "/");
+  const trailing = p.endsWith("/") || p.endsWith("/index.html");
+  const segs = [];
+  for (const seg of p.split("/")) {
+    if (!seg || seg === ".") continue;
+    if (seg === "..") { segs.pop(); continue; }
+    segs.push(seg);
+  }
+  if (segs[segs.length - 1] === "index.html") segs.pop();
+  return "/" + segs.join("/") + (trailing && segs.length ? "/" : "");
+}
+const SECTION_SLUGS = ["01-escucha", "02-gramatica", "03-video",
+  "04-vocabulario", "05-conversacion", "06-practica", "07-cierre"];
+function protectedKind(rawPath) {
+  const path = canonicalPath(rawPath);
   // fix-all-20261230: subrutas de sesión (index.html, audio) también
   // protegidas; archivos internos nunca se sirven como assets públicos.
   if (/^\/es\/clase\/b11-s0[1-8]-[^/]+(\/|$)/.test(path)) return "b11";
-  // production-integration-20261230 D29: overview + independent sections
-  // carry the SAME B1.1 gate as es/clase; never ASSETS before auth.
-  if (/^\/sesiones\/b1\/b1-1\/0[1-8]\/(0[1-7]-[a-z-]+\/)?$/.test(path)) return "b11";
-  if (INTERNAL_PREFIXES.some((x) => path.startsWith(x)) ||
-      /^\/(AGENTS\.md|firestore\.rules|storage\.rules|wrangler\.jsonc)$/.test(path) ||
-      /^\/app\/teacher-[^/]+\.js$/.test(path)) return "internal";
+  // production-integration-20261230 D29 + D30: overview + independent
+  // sections (con o sin barra final, index.html) carry the SAME B1.1
+  // gate as es/clase; slug exacto, sesión/sección desconocida = 404.
+  const lm = path.match(/^\/sesiones\/b1\/b1-1\/0[1-8](?:\/([^/]+))?\/?$/);
+  if (lm && (!lm[1] || SECTION_SLUGS.includes(lm[1]))) return "b11";
+  const bare = path.replace(/\/$/, "");
+  if (INTERNAL_PREFIXES.some((x) => bare === x.slice(0, -1) ||
+        path.startsWith(x)) ||
+      /^\/(AGENTS\.md|firestore\.rules|storage\.rules|wrangler\.jsonc)$/
+        .test(bare)) return "internal";
+  if (/^\/app\/teacher-[^/]+\.js$/.test(bare)) return "teacher"; // D36 shell must reach staff pages
   if (TEACHER_PREFIXES.some((x) => path === x.slice(0, -1) || path.startsWith(x)))
     return "teacher";
   if (B11_PREFIXES.some((x) => path === x.slice(0, -1) || path.startsWith(x)))
     return "b11";
-  if (AUTH_PREFIXES.some((x) => path === x.slice(0, -1) || path.startsWith(x)))
+  if (bare === "/app" ||
+      AUTH_PREFIXES.some((x) => path === x.slice(0, -1) || path.startsWith(x)))
     return "auth";
   return null;
 }
@@ -4292,14 +4537,37 @@ async function protectedAsset(request, env, url, kind) {
   const payload = token ? await verifyFirebaseTokenValue(token) : null;
   if (!payload) return gatePage(request, kind, "visitor");
   const acc = await accessFor(env, payload);
-  const allowed = kind !== "internal" &&
-    ((kind === "auth" && acc.verified) || acc.teacher ||
-    (kind === "b11" && acc.activeB11));
+  // D30 menor privilegio en la puerta de página (la API ya lo aplicaba):
+  // assistant solo sus grupos (sesiones si un grupo suyo es B1.1), nunca
+  // pagos ni panel del profesor; teacher/owner todo lo suyo.
+  const cpath = canonicalPath(url.pathname);
+  const staffFull = acc.owner || acc.role === "teacher";
+  const assistantPages = ["/app/alumnos/", "/app/tareas/",
+    "/app/rendimiento/", "/app/calendario/"];
+  const allowed = kind !== "internal" && (
+    (kind === "auth" && acc.verified) ||
+    (kind === "teacher" && (staffFull ||
+      (acc.role === "assistant" && (assistantPages
+        .some((x) => cpath === x.slice(0, -1) || cpath.startsWith(x)) ||
+        /^\/app\/teacher-[^/]+\.js$/.test(cpath))))) ||
+    (kind === "b11" && (acc.activeB11 || staffFull ||
+      (acc.role === "assistant" && acc.assistantB11 &&
+        !cpath.startsWith("/pagos")))));
   if (!allowed) return gatePage(request, kind, acc.state);
-  const lesson = await lessonPage(request, env, url.pathname);
+  const lesson = await lessonPage(request, env,
+    cpath.endsWith("/") ? cpath : cpath + "/", staffFull);
   if (lesson) { const o=new Response(lesson.body, lesson);
     o.headers.set("x-swm-access", acc.state); return o; }
   const res = await env.ASSETS.fetch(request);
+  if (!staffFull && cpath.startsWith("/es/clase/b11-s08-evaluacion") && res.ok) {
+    const html = stripAssessmentAnswers(await res.text())
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, " ");
+    return new Response(html, { status: 200, headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "private, no-store", "vary": "Cookie",
+      "x-swm-access": acc.state, "x-content-type-options": "nosniff",
+      "referrer-policy": "same-origin" } });
+  }
   const out = new Response(res.body, res);
   out.headers.set("cache-control", "private, no-store");
   out.headers.set("vary", "Cookie");
@@ -4313,14 +4581,40 @@ async function protectedAsset(request, env, url, kind) {
 // PRODUCTION, ported from Preview D27 only (no synthetic API/banner).
 // Authorization happens in protectedAsset BEFORE this producer runs and
 // before any ASSETS.fetch of the lesson source.
+// <generated:lesson-shell D56 tools/sync-lesson-shell.mjs — do not edit by hand>
 const LESSONS=[["b11-s01-anecdotas","Anécdotas"],["b11-s02-antes-y-ahora","Antes y ahora"],["b11-s03-metas-y-suenos","Metas y sueños"],["b11-s04-harias-tu","¿Qué harías tú?"],["b11-s05-oportunidad","Una oportunidad inesperada"],["b11-s06-quiero-que","Quiero que…"],["b11-s07-te-recomiendo-que","Te recomiendo que…"],["b11-s08-evaluacion","Mi evaluación B1.1"]];
 const SECTIONS=[["01-escucha","Escucha","Escucha primero, sin leer. Después lee y habla."],["02-gramatica","Gramática","La estructura de hoy, paso a paso, con ejemplos."],["03-video","Vídeo","Personas reales hablando. Mira, escucha y responde."],["04-vocabulario","Vocabulario y lectura","Lee el texto y guarda las palabras útiles."],["05-conversacion","Conversación","Preguntar, escuchar y resumir, responder."],["06-practica","Práctica","Practica y comprueba lo que aprendiste."],["07-cierre","Cierre","Tu tarea y tu reto para la semana."]];
+function stepsNav(sn,cur){
+  return `<nav class="ls-steps" aria-label="Secciones de la sesión">${SECTIONS.map((s,i)=>`<a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/"${i===cur?' aria-current="step"':""}>0${i+1} ${s[1]}</a>`).join("")}</nav><script>document.querySelector(".ls-steps [aria-current]")?.scrollIntoView({block:"nearest",inline:"center"})</script>`;
+}
+function goalStrip(sec){const g={"1":"Escucha sin leer. Después di en voz alta lo que entendiste.","2":"Nota la estructura en los ejemplos. Después crea tu frase y dila.","3":"Mira a la persona real. Después responde hablando, no solo eligiendo.","4":"Lee el texto completo, responde las preguntas y usa 3 palabras del banco en frases tuyas en voz alta.","5":"Pregunta, escucha y resume, responde. Escribe tus 3 frases antes de hablar.","6":"Intenta primero sin mirar la respuesta. Corrige después y repite en voz alta.","7":"Di tu reto de la semana en voz alta y déjalo listo para la próxima sesión."}[sec];return `<aside class="ls-goal" aria-label="Meta de esta sección"><b>Tu meta aquí:</b> ${g}</aside>`}
+// </generated:lesson-shell>
 const escH=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function extractSection(html,n){
   const re=new RegExp('<section[^>]*\\bid="s'+n+'"[^>]*>');const m=html.match(re);if(!m)return null;
   let i=m.index,depth=0;const tag=/<\/?section\b[^>]*>/g;tag.lastIndex=i;let t;
   while((t=tag.exec(html))){if(t[0].startsWith("</")){depth--;if(depth===0)return html.slice(i,tag.lastIndex)}else if(!t[0].endsWith("/>"))depth++}
   return null;
+}
+
+function extractPaso0(html){
+  const m=html.match(/<section[^>]*\bid="esc0"[^>]*>/)||html.match(/<div class="reto"><h2>Paso 0[\s\S]*?<\/h2>/);
+  if(!m)return "";
+  const tagName=m[0].startsWith("<section")?"section":"div";
+  let i=m.index,depth=0;const tag=new RegExp("<\\/?"+tagName+"\\b[^>]*>","g");tag.lastIndex=i;let t;
+  while((t=tag.exec(html))){if(t[0].startsWith("</")){depth--;if(depth===0)return html.slice(i,tag.lastIndex)}else if(!t[0].endsWith("/>"))depth++}
+  return "";
+}
+
+// D47 educational addendum: presentation layer only. Original lesson
+// content/method/video/questions/conversation below are preserved.
+function educationStrip(sec,sn){
+ if(sec===3)return `<aside class="ls-goal ls-edu" aria-label="Cómo trabajar el vídeo"><b>Vídeo real · tu tarea:</b> mira a la persona, responde las preguntas del clip y después di en voz alta qué entendiste. Usa «↺ Repetir el fragmento» cuando lo necesites; no cambies de actividad hasta hablar 1 minuto.</aside>`;
+ if(sec===5)return `<aside class="ls-goal ls-edu" aria-label="Conversación interactiva"><b>Habla de verdad · preguntar · escuchar y resumir · responder.</b><p>1) Escribe tus 3 frases. 2) Habla 2 minutos. 3) Tu compañero pregunta 2 veces y resume. 4) Cambiad. Corrección después, nunca dentro del turno.</p><label> Tus 3 frases antes de hablar<textarea id="d47Conv" rows="3" style="width:100%;box-sizing:border-box" placeholder="1. … 2. … 3. …"></textarea></label><p><button type="button" id="d47Timer">▶ Turno de 2 minutos</button> <span id="d47Clock" role="status" aria-live="polite">02:00</span> <button type="button" id="d47Reset">↺ Repetir turno</button></p><p><label><input type="checkbox" class="d47check"> Pregunté 2 veces</label> <label><input type="checkbox" class="d47check"> Escuché y resumí</label> <label><input type="checkbox" class="d47check"> Respondí hablando</label></p><p>Salida: 3 frases corregidas + grabación de 1 minuto. Sin nota automática inventada.</p><script>(function(){var k="swm_d47_conv_"+${sn};var t=document.getElementById("d47Conv");try{t.value=localStorage.getItem(k)||""}catch(e){}t.addEventListener("input",function(){try{localStorage.setItem(k,t.value)}catch(e){}});var left=120,id=null,c=document.getElementById("d47Clock"),b=document.getElementById("d47Timer");function paint(){c.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")}b.onclick=function(){if(id){clearInterval(id);id=null;b.textContent="▶ Seguir turno";return}b.textContent="⏸ Pausar";id=setInterval(function(){left--;paint();if(left<=0){clearInterval(id);id=null;b.textContent="▶ Turno de 2 minutos";c.textContent="00:00 · Cambiad de turno"}},1000)};document.getElementById("d47Reset").onclick=function(){clearInterval(id);id=null;left=120;paint();b.textContent="▶ Turno de 2 minutos"}})();</script></aside>`;
+ return "";
+}
+function imageFallbackScript(){
+ return `<script>document.querySelectorAll("img").forEach(function(im){function fb(){if(im.dataset.d47fb)return;im.dataset.d47fb="1";var d=document.createElement("div");d.className="ls-img-fallback";d.setAttribute("role","img");d.setAttribute("aria-label",im.alt||"Imagen no disponible");d.textContent="Foto no disponible · "+(im.alt||"sigue con el texto de la tarjeta");im.replaceWith(d)}im.addEventListener("error",fb);if(im.complete&&im.naturalWidth===0&&im.src)fb()});</script>`;
 }
 function lessonShell(title,body,headExtra=""){
   const prefs=`<script>try{var t=localStorage.getItem("swm_theme");if(t==="dark")document.documentElement.setAttribute("data-swm-theme","dark");var L=localStorage.getItem("swm_lang")||"es";if(L==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}else if(L==="en"){document.documentElement.lang="en"}}catch(e){}</script>`;
@@ -4332,43 +4626,61 @@ html[data-swm-theme=dark] .ls-card{background:#111;border-color:#2b2b2b}
 html[data-swm-theme=dark] .ls-steps a{background:#111;color:#fff;border-color:#fff}
 html[data-swm-theme=dark] .ls-steps a[aria-current]{background:#fff;color:#000}
 html[data-swm-theme=dark] .ls-crumb a{color:#fff}
-.ls-top{background:#0F2744;color:#fff;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ls-top{background:#0F2744;color:#fff;padding:6px 14px;display:flex;gap:10px;align-items:center;flex-wrap:nowrap}.ls-top .ctx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ls-wrap section h1,.ls-wrap .paso-seccion h1{font-size:clamp(21px,5.5vw,27px)!important;line-height:1.2}.ls-wrap section h2{font-size:clamp(18px,5vw,22px)}.ls-top .ctx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ls-wrap>section h1,.ls-wrap>.paso-seccion h1{font-size:clamp(21px,5.5vw,27px);line-height:1.2}.ls-wrap>section h2,.ls-wrap>.paso-seccion h2{font-size:clamp(18px,5vw,22px)}
 .ls-top a{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .ls-top img{width:40px;height:40px;object-fit:contain}
 .ls-top .ctx{opacity:.85;font-weight:600}
 .ls-theme{margin-inline-start:auto;min-height:44px;min-width:44px;border:2px solid var(--gold);background:transparent;color:#fff;border-radius:999px;font-weight:800;cursor:pointer;padding:8px 14px}
-.ls-wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+.ls-wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px;font-size:16px;line-height:1.6}.ls-wrap>h1{font-size:clamp(23px,6vw,30px);line-height:1.2;margin:10px 0}.ls-goal{background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0}.ls-goal b{color:var(--navy)}.ls-goal ol{margin:6px 0 0;padding-inline-start:20px}html[data-swm-theme=dark] .ls-goal{background:#111}html[data-swm-theme=dark] .ls-goal b{color:#E3C565}/*d31-lesson-density*/ .libro-lectura,.carta.lectura{max-width:68ch;margin-inline:auto}.parrafo-lectura{font-size:16px;line-height:1.75}.hl-vocab{background:rgba(201,154,46,.28);border-radius:4px;padding:0 2px}@media(max-width:640px){.ls-card{padding:16px}.ls-card .num{font-size:22px}.ls-steps a{padding:8px 10px;font-size:14px}}
 .ls-crumb{font-size:14px;margin:0 0 8px}.ls-crumb a{color:var(--navy);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .ls-steps{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}
 .ls-steps a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:700;background:#fff}
 .ls-steps a[aria-current]{background:var(--navy);color:#fff;border-color:var(--gold)}
-.ls-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.ls-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:14px}.ls-card h2{font-size:20px;margin:4px 0}.ls-card p{margin:6px 0 10px}
+.ls-flow{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}.ls-flow a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid #C99A2E;border-radius:14px;padding:14px 16px;color:#24344a;text-decoration:none;min-height:64px}.ls-flow .num{font-size:22px;font-weight:900;color:#8A6A1F}.ls-flow b{color:#0F2744}.ls-flow small{display:block;color:#52657A;margin-top:2px}.ls-flow-time{background:#EAF1F8;color:#0F2744;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap}.session-material{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-radius:14px;padding:14px 16px;margin:18px 0}.session-material button{min-height:48px;border:0;border-radius:12px;background:#0F2744;color:#fff;padding:11px 18px;font-weight:800;cursor:pointer}.session-material button:disabled{opacity:.58;cursor:progress}.session-material [role=status]{flex:1 1 240px;color:#52657A;font-size:14px}html[data-swm-theme=dark] .ls-flow a,html[data-swm-theme=dark] .session-material{background:#111;color:#fff}html[data-swm-theme=dark] .ls-flow b{color:#E3C565}@media(max-width:560px){.ls-flow a{grid-template-columns:40px 1fr}.ls-flow-time{grid-column:2;justify-self:start}}
 .ls-card{background:#fff;border:1px solid #e3ddcf;border-radius:16px;padding:20px}
-.ls-card .num{font-size:32px;font-weight:900;color:var(--gold)}
+.ls-card .num{font-size:24px;font-weight:900;color:#8A6A1F}
 .ls-card a{display:inline-flex;min-height:44px;align-items:center;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
 .ls-nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:36px}
 .ls-nav a{min-height:48px;display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border:2px solid var(--gold)}
 .ls-nav a.ghost{background:#fff;color:var(--navy)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 [dir=rtl] .ls-arrow{display:inline-block;transform:scaleX(-1)}
 section.paso,.paso-seccion{display:block!important;visibility:visible!important}
-img{max-width:100%}
-@media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
-</style></head><body>${body}<script>document.getElementById("lsTheme").addEventListener("click",function(){var d=document.documentElement.getAttribute("data-swm-theme")==="dark";if(d){document.documentElement.removeAttribute("data-swm-theme");try{localStorage.setItem("swm_theme","light")}catch(e){}}else{document.documentElement.setAttribute("data-swm-theme","dark");try{localStorage.setItem("swm_theme","dark")}catch(e){}}})</script></body></html>`;
+img{max-width:100%}.ls-img-fallback{border:2px dashed var(--gold);border-radius:12px;padding:18px;background:#fff;color:var(--navy);font-weight:700}.ls-edu button{min-height:44px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;padding:8px 14px;cursor:pointer}
+.ls-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.ls-tools button,.ls-tools a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:2px solid #0F2744;background:#fff;color:#0F2744;font-weight:800;text-decoration:none;cursor:pointer;font:inherit}.ls-tools button[aria-pressed=true]{background:#C99A2E;border-color:#C99A2E;color:#0F2744}.ls-tools [role=status]{font-size:13px;color:#52657A}body.presentando .ls-crumb,body.presentando .ls-steps,body.presentando .ls-goal,body.presentando .ls-top,body.presentando .ls-tools>*:not(#lsPresentar):not(#lsToolsEstado){display:none}body.ls-arabe-on .arabe,body.ls-arabe-on .apoyo-arabe,body.ls-arabe-on .modo-arabe{display:block!important}.ls-panel{flex:1 1 100%;border:2px solid #0F2744;border-radius:14px;background:#FAF8F3;padding:0 14px}.ls-panel summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.ls-panel ul{margin:0 0 14px;padding-inline-start:20px}.ls-panel a{color:#0F2744;font-weight:800}@media(max-width:640px){.ls-top{flex-wrap:wrap}.ls-top .ctx{order:3;flex:1 1 100%}.ls-tools button,.ls-tools a{flex:1 1 auto;justify-content:center}}@media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
+</style></head><body>${body}<script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-activity.js" defer></script><script>document.getElementById("lsTheme").addEventListener("click",function(){var d=document.documentElement.getAttribute("data-swm-theme")==="dark";if(d){document.documentElement.removeAttribute("data-swm-theme");try{localStorage.setItem("swm_theme","light")}catch(e){}}else{document.documentElement.setAttribute("data-swm-theme","dark");try{localStorage.setItem("swm_theme","dark")}catch(e){}}})</script>${imageFallbackScript()}</body></html>`;
 }
-function stepsNav(sn,cur){
-  return `<nav class="ls-steps" aria-label="Secciones de la sesión">${SECTIONS.map((s,i)=>`<a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/"${i===cur?' aria-current="step"':""}>0${i+1} ${s[1]}</a>`).join("")}</nav>`;
+
+// D49 closure: extraction controls restored in the lesson shell itself.
+// Presentar/Panel/بالعربي/Libro were in the original header/theme layer
+// stripped during section extraction; this reuses existing destinations
+// and the single session-material PDF owner, no parallel system.
+function lessonTools(sn,slug,name,sec){
+ return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/">Libro · Repaso</a><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}">Descargar material de la sesión</button><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script><script src="/assets/swm-lesson-tools.js?v=20261230-d54" defer></script>`;
 }
-async function lessonPage(request,env,path){
+
+function stripAssessmentAnswers(html){
+  let out=String(html||""),prev;
+  do{prev=out;
+    out=out.replace(/<details\b[^>]*class="[^"]*\bresp\b[^"]*"[^>]*>[\s\S]*?<\/details\s*>/gi," ");
+    out=out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*Ver opciones[\s\S]*?<\/summary>([\s\S]*?)<\/details\s*>/gi,(m,inner)=>inner.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bretro\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi," "));
+    out=out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*(?:Ver respuesta|Ver la forma|Ver la frase)[\s\S]*?<\/details\s*>/gi," ");
+    out=out.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bpv-respuesta\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+  }while(out!==prev);
+  return out.replace(/\sdata-(?:ok|opcion)="[^"]*"/gi,"");
+}
+async function lessonPage(request,env,path,staffFull=false){
   const m=path.match(/^\/sesiones\/b1\/b1-1\/0([1-8])\/(?:(0[1-7])-[a-z-]+\/)?$/);
   if(!m)return null;
   const sn=+m[1],[slug,name]=LESSONS[sn-1];
   const crumb=`<p class="ls-crumb"><a href="/niveles/">Niveles</a> › <a href="/unidades/">B1.1</a> › <a href="/sesiones/b1/b1-1/">Sesiones</a> › Sesión ${sn}</p>`;
-  const top=`<header class="ls-top"><a href="/"><img src="/assets/logo-mo.png" alt="">Spanish with Mo</a><span class="ctx">B1.1 · Sesión ${sn} · ${escH(name)}</span><button class="ls-theme" id="lsTheme" type="button" aria-label="Cambiar tema claro u oscuro">◐</button></header>`;
+  const top=`<header class="ls-top"><a href="/"><img src="/assets/logo-mo.png" alt="">Spanish with Mo</a><span class="ctx">B1.1 · Sesión ${sn} · ${escH(name)}</span><a href="/sesiones/" style="margin-inline-start:auto">Salir a Mis sesiones</a><button class="ls-theme" id="lsTheme" type="button" aria-label="Cambiar tema claro u oscuro">◐</button></header>`;
   const hdrs={"content-type":"text/html; charset=utf-8","cache-control":"private, no-store","vary":"Cookie","x-robots-tag":"noindex, nofollow","x-content-type-options":"nosniff","referrer-policy":"same-origin"};
   if(!m[2]){
-    const cards=SECTIONS.map((s,i)=>`<article class="ls-card"><div class="num">0${i+1}</div><h2>${s[1]}</h2><p>${s[2]}</p><a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/" aria-label="Abrir 0${i+1} ${s[1]}">Abrir sección <span class="ls-arrow" aria-hidden="true">→</span></a></article>`).join("");
-    const body=`${top}<main class="ls-wrap">${crumb}<h1>Sesión ${sn} · ${escH(name)}</h1><p>Elige una sección. Cada sección es su propia página: entras, trabajas y vuelves aquí cuando quieras.</p><div class="ls-cards">${cards}</div></main>`;
+    const minutes=[15,30,15,20,25,10,5];
+    const cards=SECTIONS.map((s,i)=>`<li><a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/" aria-label="Abrir 0${i+1} ${s[1]}, ${minutes[i]} minutos"><span class="num">0${i+1}</span><span><b>${s[1]}</b><small>${s[2]}</small></span><span class="ls-flow-time">${minutes[i]} min</span></a></li>`).join("");
+    const body=`${top}<main class="ls-wrap">${crumb}<h1>Sesión ${sn} · ${escH(name)}</h1><p>Tu ruta de hoy: 7 pasos en 120 minutos, de la escucha a hablar. Cada sección es su propia página.</p><ol class="ls-flow" aria-label="Ruta de aprendizaje de la sesión, 120 minutos">${cards}</ol><div class="session-material"><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}" aria-describedby="material-estado">Descargar material de la sesión</button><span id="material-estado" role="status" aria-live="polite">PDF A4 con el texto de la sesión, sin respuestas ocultas.</span></div></main><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script>`;
     return new Response(lessonShell(`Sesión ${sn} · ${name}`,body),{headers:hdrs});
   }
   const sec=+m[2][1];
@@ -4376,18 +4688,23 @@ async function lessonPage(request,env,path){
   if(!src.ok)return new Response(lessonShell("Sección pendiente",`${top}<main class="ls-wrap">${crumb}<h1>0${sec} ${SECTIONS[sec-1][1]}</h1><p>Esta sección está pendiente de contenido aprobado. No hay contenido inventado.</p><p><a href="/sesiones/b1/b1-1/0${sn}/">← Volver a la sesión</a></p></main>`),{status:503,headers:hdrs});
   const html=await src.text();
   let section=extractSection(html,sec);
+  if(sec===1&&section)section=extractPaso0(html)+section;
   if(!section)return new Response(lessonShell("Sección pendiente",`${top}<main class="ls-wrap">${crumb}<h1>0${sec} ${SECTIONS[sec-1][1]}</h1><p>Esta sección está pendiente de contenido aprobado. No hay contenido inventado.</p><p><a href="/sesiones/b1/b1-1/0${sn}/">← Volver a la sesión</a></p></main>`),{status:503,headers:hdrs});
   // relative media (audio-historia.mp3 etc.) must resolve to the gated source dir
   section=section.replace(/(src|href)="(?!https?:|\/|#|data:|mailto:)([^"]+)"/g,`$1="/es/clase/${slug}/$2"`);
   let head=(html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)||[])[1]||"";
   head=head.replace(/<title>[\s\S]*?<\/title>/i,"").replace(/<script[^>]*(?:session-router|swm-session-shell|swm-theme)[^>]*><\/script>/gi,"");
   const bodyHtml=(html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)||[])[1]||"";
-  const scripts=[...bodyHtml.matchAll(/<script(?![^>]*(?:session-router|swm-session-shell|swm-theme))[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]).join("\n");
+  let scripts=[...bodyHtml.matchAll(/<script(?![^>]*(?:session-router|swm-session-shell|swm-theme))[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]).join("\n");
+  // D57: Sesión 8 is assessment. Student HTML must not carry answer
+  // keys/models one click away; teacher/owner keep the full source.
+  if(sn===8&&!staffFull){section=stripAssessmentAnswers(section);
+    if(sec===5||sec===6)scripts="";}
   const prev=sec>1?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec-2][0]}/"><span class="ls-arrow" aria-hidden="true">←</span> Anterior: 0${sec-1} ${SECTIONS[sec-2][1]}</a>`:`<a class="ghost" href="/sesiones/b1/b1-1/0${sn}/"><span class="ls-arrow" aria-hidden="true">←</span> Volver a la sesión</a>`;
   const next=sec<7?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec][0]}/">Siguiente: 0${sec+1} ${SECTIONS[sec][1]} <span class="ls-arrow" aria-hidden="true">→</span></a>`:`<a href="/sesiones/b1/b1-1/0${sn}/">Fin de la sesión · Volver <span class="ls-arrow" aria-hidden="true">→</span></a>`;
   const rewrite=`<script>(function(){var base="/sesiones/b1/b1-1/0${sn}/";var routes=${JSON.stringify(SECTIONS.map(s=>s[0]))};document.querySelectorAll('a[href^="#"]').forEach(function(a){var h=a.getAttribute("href");var m=h.match(/^#s([1-7])$/)||h.match(/^#\\/0([1-7])-/);if(m)a.setAttribute("href",base+routes[+m[1]-1]+"/")})})();</script>`;
   const guard=`<script>(function(){var g=document.getElementById.bind(document);document.getElementById=function(id){var e=g(id);if(e)return e;var d=document.createElement(/pizarra|board|canvas/i.test(id)?"canvas":"div");d.id=id;d.hidden=true;d.setAttribute("aria-hidden","true");(document.body||document.documentElement).appendChild(d);return d}})();</script>`;
-  const body=`${top}<main class="ls-wrap">${crumb}${stepsNav(sn,sec-1)}<h1>0${sec} · ${SECTIONS[sec-1][1]}</h1>${section}<nav class="ls-nav" aria-label="Anterior y siguiente">${prev}${next}</nav></main>${guard}${scripts}${rewrite}`;
+  const body=`${top}<main class="ls-wrap">${crumb}${stepsNav(sn,sec-1)}${lessonTools(sn,slug,name,sec)}<h1>0${sec} · ${SECTIONS[sec-1][1]}</h1>${sec===4?"":goalStrip(sec)+educationStrip(sec,sn)}${section}<nav class="ls-nav" aria-label="Anterior y siguiente">${prev}${next}</nav></main>${guard}${scripts}${rewrite}`;
   return new Response(lessonShell(`Sesión ${sn} · 0${sec} ${SECTIONS[sec-1][1]}`,body,head),{headers:hdrs});
 }
 
