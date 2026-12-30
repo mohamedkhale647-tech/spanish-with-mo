@@ -591,5 +591,5 @@ teacher shell separate by role (intentional), public header separate.
 - Regression: tests/d46-access-session-attendance.test.mjs 6/6 + guard
   html.d46-access-session-attendance. Evidence docs/evidence/d46-20261230/.
 - Status: FIXED-LOCAL production candidate (src/worker.js not on Preview branch,
-  D41 not bundled); Preview parts pending deployment verification below.
+  D41 not bundled); Preview FIXED-PREVIEW commit 66c3ae06 deployment a7884391/version 30fbcb0a 100%.
   NOT RUN browser/Playwright/axe/Lighthouse, Mohamed PIN/phone, production D1.

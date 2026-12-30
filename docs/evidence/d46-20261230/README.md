@@ -34,3 +34,12 @@ legacy cutover remains Mohamed decision.
 - D40–D47 regression suite: 28/28 PASS (includes concurrent D47 4/4).
 - Browser/Playwright/axe/Lighthouse: NOT RUN (no browser binary in agent
   environment). Mohamed PIN/phone: NOT RUN. Production D1/Firebase: NOT RUN.
+
+## Deployment
+Preview commit 66c3ae064164b26bef4ac5e901cb375f472efead (25 files, src/worker.js
+excluded). Deployment a7884391-d74c-478b-896b-f49eaa1cdd98
+2026-12-30T05:32:20Z, Version 30fbcb0a-267b-4052-b4fa-1a0afd6bc006 100%.
+Unauthenticated Preview 302 Access; production session 06 unauthenticated 401.
+QA 214/0/3 skipped/5 available; check-site 0 hard/6 warnings/72 links 0 broken;
+audit-buttons 284 pages/4026 buttons/1783 links/alt 0/duplicate IDs 0;
+sync drift=0; ESLint owned 0 errors/36 warnings.
