@@ -134,3 +134,9 @@ guard/test where possible, same batch.
   cross-group (existence oracle); filtering by parent resource group is
   not enough — nested rows (submission's student) need their own group
   filter. Functional JWT+mock-D1 tests beat static guards for RBAC.
+
+## D42 footer/theme (2026-12-30)
+- Footer público lo inyecta swm-theme.js y borra el HTML: cambiar solo
+  index.html no cambia lo servido. Oferta pública = SWM_OFFER único;
+  no repetir «hasta B1» fijo en footer/hero. Tema: un solo swm_theme,
+  menú accesible, nunca segundo sistema.

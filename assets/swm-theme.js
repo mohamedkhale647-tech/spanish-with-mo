@@ -1,4 +1,74 @@
-(function(){var KEY='swm_theme';function saved(){try{return localStorage.getItem(KEY)}catch(e){return null}}function apply(t){document.documentElement.setAttribute('data-swm-theme',t);var b=document.getElementById('swm-theme-btn');if(b){b.innerHTML=(t==='dark'?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Modo día</span>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg><span>Modo noche</span>');b.setAttribute('aria-pressed',t==='dark'?'true':'false');b.title=t==='dark'?'Cambiar a modo día':'Cambiar a modo noche';b.setAttribute('aria-label',b.title)}}var initial=saved()==='dark'?'dark':'light';apply(initial);/* D30: lang/dir synchronously, no RTL/Arabic late flash */try{var _l=localStorage.getItem('swm_lang');if(_l==='ar'||_l==='en'||_l==='es'){document.documentElement.lang=_l;document.documentElement.dir=_l==='ar'?'rtl':'ltr';if(_l!=='es'&&document.head&&!document.querySelector('link[data-swm-i18n-preload]')){var _p=document.createElement('link');_p.rel='preload';_p.as='script';_p.href='/assets/swm-i18n.js?v=20261229-i18n35';_p.setAttribute('data-swm-i18n-preload','1');document.head.appendChild(_p)}}}catch(e){}function insert(){if(document.getElementById('swm-theme-btn')||!document.body)return;var b=document.createElement('button');b.id='swm-theme-btn';b.type='button';b.className='swm-theme-btn';b.onclick=function(){var next=document.documentElement.getAttribute('data-swm-theme')==='dark'?'light':'dark';try{localStorage.setItem(KEY,next)}catch(e){}apply(next)};var host=document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header'); /* swm-task1-closure-20261229: selector list matched header before its nav row, adding a 44px row */var burger=document.getElementById('burger');if(host){host.appendChild(b)}else if(burger&&burger.parentNode){burger.parentNode.insertBefore(b,burger.nextSibling)}else{b.classList.add('swm-theme-float');document.body.appendChild(b)}apply(document.documentElement.getAttribute('data-swm-theme')||initial)}var tries=0;function attempt(){if(document.getElementById('swm-theme-btn'))return;var host=document.body&&(document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header')||document.querySelector('#burger'));if(host||tries>=40){insert();return}tries++;setTimeout(attempt,100)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attempt);else attempt()})();
+/* swm-theme-menu-d42-20261230: un solo sistema de tema (swm_theme)
+   con menu desplegable Dia/Noche/Sistema; sin segundo sistema. */
+window.SWM_OFFER=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1',sessions:8,href:'/sesiones/b1/b1-1/'},coming:['A1','A2','B1.2','B1.3'],format:'En directo por Zoom · 120 minutos'};
+(function(){
+ var KEY='swm_theme';
+ function pref(){try{var v=localStorage.getItem(KEY);return v==='dark'||v==='light'||v==='system'?v:'system'}catch(e){return 'system'}}
+ function resolved(v){return v==='system'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v}
+ var ICON={light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>',system:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'};
+ var LABEL={light:'Día',dark:'Noche',system:'Sistema'};
+ function svg(v){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[v]+'</svg>'}
+ function apply(v){
+  var t=resolved(v);document.documentElement.setAttribute('data-swm-theme',t);
+  document.documentElement.setAttribute('data-swm-theme-pref',v);
+  var b=document.getElementById('swm-theme-btn');
+  if(b){b.innerHTML=svg(v)+'<span>Tema: '+LABEL[v]+'</span><span aria-hidden="true">▾</span>';
+   b.setAttribute('aria-label','Tema: '+LABEL[v]+'. Cambiar tema');b.title='Cambiar tema'}
+  document.querySelectorAll('[data-swm-theme-choice]').forEach(function(x){
+   x.setAttribute('aria-checked',x.getAttribute('data-swm-theme-choice')===v?'true':'false')});
+ }
+ apply(pref());
+ try{var _l=localStorage.getItem('swm_lang');if(_l==='ar'||_l==='en'||_l==='es'){document.documentElement.lang=_l;document.documentElement.dir=_l==='ar'?'rtl':'ltr';if(_l!=='es'&&document.head&&!document.querySelector('link[data-swm-i18n-preload]')){var _p=document.createElement('link');_p.rel='preload';_p.as='script';_p.href='/assets/swm-i18n.js?v=20261229-i18n35';_p.setAttribute('data-swm-i18n-preload','1');document.head.appendChild(_p)}}}catch(e){}
+ if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');
+  var onMq=function(){if(pref()==='system')apply('system')};
+  if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq)}
+ function insert(){
+  if(document.getElementById('swm-theme-btn')||!document.body)return;
+  var wrap=document.createElement('span');wrap.className='swm-theme-menu';
+  wrap.innerHTML='<button type="button" id="swm-theme-btn" class="swm-theme-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="swm-theme-menu"></button>'
+   +'<span class="swm-theme-list" id="swm-theme-menu" role="menu" aria-label="Tema">'
+   +['light','dark','system'].map(function(v){return '<button type="button" role="menuitemradio" aria-checked="false" data-swm-theme-choice="'+v+'">'+svg(v)+'<span>'+LABEL[v]+'</span><span class="swm-theme-check" aria-hidden="true">✓</span></button>'}).join('')
+   +'</span>';
+  var host=document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header');
+  var burger=document.getElementById('burger');
+  if(host)host.appendChild(wrap);
+  else if(burger&&burger.parentNode)burger.parentNode.insertBefore(wrap,burger.nextSibling);
+  else{wrap.classList.add('swm-theme-float');document.body.appendChild(wrap)}
+  var btn=wrap.querySelector('#swm-theme-btn');
+  var items=Array.prototype.slice.call(wrap.querySelectorAll('[data-swm-theme-choice]'));
+  function setOpen(open){wrap.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false')}
+  btn.onclick=function(e){e.stopPropagation();setOpen(!wrap.classList.contains('open'))};
+  document.addEventListener('click',function(e){if(!wrap.contains(e.target))setOpen(false)});
+  wrap.addEventListener('keydown',function(e){
+   var i=items.indexOf(document.activeElement);
+   if(e.key==='Escape'&&wrap.classList.contains('open')){e.preventDefault();setOpen(false);btn.focus()}
+   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+    if(!wrap.classList.contains('open')){setOpen(true);(wrap.querySelector('[aria-checked="true"]')||items[0]).focus();return}
+    items[(e.key==='ArrowDown'?(i+1)%items.length:(i-1+items.length)%items.length)].focus()}
+   else if(e.key==='Home'&&i>=0){e.preventDefault();items[0].focus()}
+   else if(e.key==='End'&&i>=0){e.preventDefault();items[items.length-1].focus()}
+   else if(e.key==='Tab'&&wrap.classList.contains('open'))setOpen(false);
+  });
+  items.forEach(function(x){x.onclick=function(){
+   var v=x.getAttribute('data-swm-theme-choice');
+   try{localStorage.setItem(KEY,v)}catch(e){}
+   apply(v);setOpen(false);btn.focus()}});
+  apply(pref());
+ }
+ var tries=0;
+ function attempt(){if(document.getElementById('swm-theme-btn'))return;
+  var host=document.body&&(document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header')||document.querySelector('#burger'));
+  if(host||tries>=40){insert();return}tries++;setTimeout(attempt,100)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attempt);else attempt();
+ /* Oferta dinamica: elementos [data-offer] leen SWM_OFFER, sin B1 fijo. */
+ function paintOffer(){var o=window.SWM_OFFER;if(!o)return;
+  document.querySelectorAll('[data-offer="route"]').forEach(function(el){el.textContent=o.route});
+  document.querySelectorAll('[data-offer="format"]').forEach(function(el){el.textContent=o.format});
+  document.querySelectorAll('[data-offer="published"]').forEach(function(el){el.textContent='Hoy publicado: '+o.published.code+', '+o.published.sessions+' sesiones. '+(o.coming.length?o.coming.join(', ')+': próximamente.':'')});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paintOffer);else paintOffer();
+})();
+
 /* swm-store-unico-20261227: estado nivel/grupo único en todo el sitio */
 (function(){if(window.SWMStore||document.querySelector('script[src*="swm-store.js"]'))return;
 var sc=document.createElement('script');sc.src='/assets/swm-store.js?v=20261229-catalogtitle1';
@@ -197,7 +267,7 @@ var tries=0;function attempt(){build();if(document.querySelector('.swm-lang')||t
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attempt);else attempt();
 })();
 
-/* swm-footer-pro-20261227: pie profesional unico en paginas publicas */
+/* swm-footer-d42-20261230: pie unico con ruta dinamica (antes swm-footer-pro-20261227) en paginas publicas */
 /* swm-footer-mail-visible-20261229: el correo publico es el de la marca
    (spanishwithmo.egy@gmail.com, cuenta owner/profesor), no la cuenta
    personal de alumno 647, que no debe publicarse como contacto. */
@@ -213,21 +283,29 @@ function build(){
  if(!document.body||document.querySelector('.swm-footer-pro'))return;
  document.querySelectorAll('footer').forEach(function(f){f.remove()});
  var f=document.createElement('footer');f.className='swm-footer-pro';
- f.innerHTML='<div class="swm-foot-grid">'
- +'<div class="swm-foot-brand"><a class="swm-foot-logo" href="/">Spanish with Mo</a>'
- +'<p>Español para estudiantes egipcios y arabófonos. Habla desde la primera sesión, hasta B1.</p>'
+ var o=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1',sessions:8,href:'/sesiones/b1/b1-1/'},coming:['A1','A2','B1.2','B1.3'],format:'En directo por Zoom · 120 minutos'};
+ var routeSteps=['A1','A2','B1'].map(function(code,i){
+  var pub=code===o.published.code.slice(0,2);
+  return '<li class="'+(pub?'is-published':'is-coming')+'"><span class="swm-route-dot" aria-hidden="true"></span><b>'+code+'</b><small>'+(pub?o.published.code+' publicado · '+o.published.sessions+' sesiones':'Próximamente')+'</small></li>'}).join('');
+ f.innerHTML='<div class="swm-foot-top"><div class="swm-foot-brand">'
+ +'<a class="swm-foot-logo" href="/"><img src="/assets/logo-mo.png" alt="" width="48" height="48" loading="lazy" decoding="async"><span>Spanish with Mo</span></a>'
+ +'<p class="swm-foot-lead">Español en directo para estudiantes egipcios y arabófonos: hablar, equivocarte sin miedo y recibir corrección.</p>'
+ +'<p class="swm-foot-format"><span aria-hidden="true">●</span> '+o.format+'</p>'
  +'<div class="swm-foot-social">'
  +'<a href="https://wa.me/201093486391" target="_blank" rel="noopener" aria-label="WhatsApp de Spanish with Mo">'+wa+'</a>'
  +'<a href="https://www.facebook.com/people/Spanish-with-Mo/61596556103969/" target="_blank" rel="noopener" aria-label="Facebook de Spanish with Mo">'+fb+'</a>'
  +'<a href="mailto:spanishwithmo.egy@gmail.com" aria-label="Correo de Spanish with Mo">'+mail+'</a></div></div>'
- +'<nav aria-label="Niveles"><h3>Niveles</h3><a href="/sesiones/a1/">A1 · Principiante</a><a href="/sesiones/a2/">A2 · Elemental</a><a href="/sesiones/b1/">B1 · Intermedio</a><a href="/sesiones/b1/b1-1/">Curso B1.1 · 8 sesiones</a></nav>'
- +'<nav aria-label="Aprende"><h3>Aprende</h3><a href="/es/expresiones/">Expresiones</a><a href="/es/videos/">Vídeos</a><a href="/es/test-nivel.html">Test de nivel</a><a href="/preguntas/">Preguntas frecuentes</a></nav>'
- +'<nav aria-label="Cuenta"><h3>Cuenta</h3><a href="/login/">Entrar</a><a href="/register/">Solicitar acceso</a><a href="/contacto/">Contacto</a><a href="/privacidad/">Privacidad</a></nav>'
+ +'<div class="swm-foot-route" aria-label="'+o.route+'"><h3>'+o.route+'</h3>'
+ +'<ol class="swm-route-steps">'+routeSteps+'</ol>'
+ +'<a class="swm-foot-course" href="'+o.published.href+'">Ver '+o.published.code+' · '+o.published.sessions+' sesiones <span aria-hidden="true">→</span></a>'
+ +'<p class="swm-foot-note">Hoy publicado: '+o.published.code+'. '+(o.coming.length?o.coming.join(', ')+': próximamente, sin fecha prometida.':'')+'</p></div>'
+ +'<nav class="swm-foot-nav" aria-label="Aprende"><h3>Aprende</h3><a href="/es/expresiones/">Expresiones</a><a href="/es/videos/">Vídeos</a><a href="/es/test-nivel.html">Test de nivel</a><a href="/preguntas/">Preguntas frecuentes</a></nav>'
+ +'<nav class="swm-foot-nav" aria-label="Cuenta"><h3>Cuenta</h3><a href="/login/">Entrar</a><a href="/register/">Solicitar acceso</a><a href="/contacto/">Contacto</a><a href="/privacidad/">Privacidad</a></nav>'
  +'<div class="swm-foot-contact"><h3>Contáctanos</h3>'
- +'<a href="https://wa.me/201093486391" target="_blank" rel="noopener">'+wa+'<span>WhatsApp<br><b>+20 109 348 6391</b></span></a>'
+ +'<a href="https://wa.me/201093486391" target="_blank" rel="noopener">'+wa+'<span>WhatsApp<br><b dir="ltr">+20 109 348 6391</b></span></a>'
  +'<a href="https://www.facebook.com/people/Spanish-with-Mo/61596556103969/" target="_blank" rel="noopener">'+fb+'<span>Facebook<br><b>Spanish with Mo</b></span></a>'
- +'<a href="mailto:spanishwithmo.egy@gmail.com">'+mail+'<span>Correo<br><b>spanishwithmo.egy@gmail.com</b></span></a></div>'
- +'</div><div class="swm-foot-bottom"><span>© 2026 Spanish with Mo</span><span>Niveles hasta B1 · Sesiones por Zoom</span></div>';
+ +'<a href="mailto:spanishwithmo.egy@gmail.com">'+mail+'<span>Correo<br><b dir="ltr">spanishwithmo.egy@gmail.com</b></span></a></div>'
+ +'</div><div class="swm-foot-bottom"><span>© 2026 Spanish with Mo</span><span>'+o.route+' · '+o.format+'</span></div>';
  document.body.appendChild(f);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();

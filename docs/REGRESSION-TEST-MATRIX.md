@@ -5,13 +5,15 @@ B=browser. NOT RUN / SKIPPED never counts as PASS. Update same batch as fix.
 
 | ID | Defect | Type | Command | Covers | Last result |
 |---|---|---|---|---|---|
-| qa all | all | S+F | `node tools/qa.mjs all` | guards incl. below | 207 PASS/0 FAIL/3 SKIPPED/5 AVAILABLE (D40) |
+| qa all | all | S+F | `node tools/qa.mjs all` | guards incl. below | 209 PASS/0 FAIL/3 SKIPPED/5 AVAILABLE (D42) |
 | html.d36-scheduling | D36 | S | qa | canonical D1, no recursion anti-pattern, Cairo ends_at, conflict SQL | PASS |
 | html.d37-shell | D37 | S | qa | baked nav, no MutationObserver, 900 breakpoint, sticky Salir | PASS |
 | html.d38-baseline | D38 | S | qa | acceso/rendimiento D1, drafts, role tabs, bell/pending, upcoming datetime, assistant leaks | PASS |
 | html.d39-sessions-workspace | D39 | S | qa | Sesiones workspace statuses/complete/attendance, owner ops map | PASS |
 | html.d40-protocol | D40 | S | qa | protocol docs exist + pointers + search/deep-link/synthetic strings | PASS D40 |
 | html.d41-security-groups | D41 | S | qa | canGroup fail-closed, no oracle, nested filter strings | PASS D41 |
+| html.d42-footer-theme | D42 | S | qa | theme dropdown, SWM_OFFER, route footer, responsive CSS | PASS D42 |
+| d42 footer/theme | D42 | F | `node --test tests/d42-footer-theme.test.mjs` | dropdown/keyboard/offer/breakpoints contracts | PASS 3/3 D42 |
 | d41 security groups | D41 | F | `node --test tests/d41-security-groups.test.mjs` | signed JWT + mock D1: owner/teacher/assistant assigned/cross/unauth/student/invalid assignments, both endpoints, no leak | PASS 7/7 D41 |
 | d40 preview sessions | D40 | F | `node --test tests/d40-preview-sessions.test.mjs` | preview worker fetch: 5 synthetic sessions, 5 statuses, writes 403 saved:false | PASS D40 |
 | check-site | — | S | `node tools/check-site.mjs` | links/tags/clips | 0 hard, 72 links 0 broken, 6 clip warnings |

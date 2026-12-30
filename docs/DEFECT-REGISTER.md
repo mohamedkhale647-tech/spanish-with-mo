@@ -490,3 +490,19 @@ teacher shell separate by role (intentional), public header separate.
   Estado: FIXED-LOCAL (production candidate; Preview synthetic no prueba
   D1; producción D29 hasta aprobación exacta de Mohamed). NOT RUN:
   Playwright/axe/Lighthouse, cuenta real Mohamed.
+
+## D42 — Homepage footer / typography / theme menu (2026-12-30)
+- ID D42 | Ruta: / footer publico + #swm-theme-btn | Reproducción: abrir
+  homepage 360-1440 y cambiar tema. Esperado: jerarquía clara, ruta real,
+  menu Día/Noche/Sistema accesible. Actual antes: footer inyectado por JS
+  borraba el footer HTML, CSS repetido en index/theme/contract, texto
+  «Niveles hasta B1 · Sesiones por Zoom» fijo, toggle sin menú.
+  Severidad P2 UX. Causa raíz: tres capas CSS + oferta hardcodeada en
+  varios sitios + botón toggle. Corrección: SWM_OFFER único en
+  swm-theme.js, footer con diagrama A1→A2→B1 (solo B1.1 publicado),
+  data-offer en homepage, dropdown un sistema swm_theme con teclado,
+  CSS final D42 responsive 360/390/430/tablet/desktop y RTL lógico.
+  Prueba: tests/d42-footer-theme.test.mjs 3/3 + guard html.d42-footer-theme.
+  Evidencia docs/evidence/d42-20261230/README.md. Estado FIXED-PREVIEW
+  pendiente commit/deployment en ledger. NOT RUN: Playwright/axe/
+  Lighthouse/screenshots (sin browser binary), medición Mohamed.
