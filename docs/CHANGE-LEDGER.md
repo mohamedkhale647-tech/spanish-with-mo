@@ -43,4 +43,4 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 
 | D57 | 2026-12-30 | urgent S07/PDF/tasks/notifications/S08 strip/skills | pending push | pending | d57 test + QA guard | IMPLEMENTED+TESTED local |
 | D58 | 2026-12-30 | teacher shell menus/badge/solicitudes + homepage hierarchy + lesson layout | main b11897b2 / preview 48c57707 | prod 3f4f6cb4 v cddfe617 100% | d58 4/4, D40-D58 78/78, QA html 212/0, live markers | DEPLOYED, NOT OWNER VERIFIED |
-| D59 | 2026-12-30 | media 404 + cache + false zero + shell fallback | pending push | pending | d59 5/5, D40-D59 83/83, QA 212/0 | IMPLEMENTED+TESTED local |
+| D59 | 2026-12-30 | media 404 + cache + false zero + shell fallback | main 0f33c1d2ebb7b992129ee2c5a050e4dacafa1cdc / preview c871b79fa28d0d446d826e6fb7a72e0125903e20 | prod 61ed3fb2 v 95cfe7d5 100%; preview fb5b2619 v c51c469b 100% | d59 5/5, D40-D59 83/83, QA 212/0, live logo/photos 200 | DEPLOYED, NOT OWNER VERIFIED |
