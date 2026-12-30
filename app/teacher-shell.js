@@ -78,7 +78,7 @@ document.querySelectorAll('.side .brand span span,.side .brand-t div:last-child'
   if(content&&wrap.closest('.top')){var bar=document.createElement('div');bar.className='swm-context-search';
    bar.setAttribute('role','search');bar.setAttribute('aria-label','Buscar en esta página');
    var label=document.createElement('span');label.textContent='En esta página';bar.appendChild(label);bar.appendChild(wrap);
-   var anchor=content.querySelector('.head,.crumb,h1');if(anchor&&anchor.parentNode===content)anchor.after(bar);else content.prepend(bar)}}})();
+   var anchor=content.querySelector('.head')||content.querySelector('h1')||content.querySelector('.crumb');if(anchor&&content.contains(anchor))anchor.after(bar);else content.prepend(bar)}}})();
 // Busqueda global: escribe "tareas" y entra directo al resultado.
 function norm(s){return String(s==null?'':s).toLowerCase().replace(/ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'ñ')}
 function stemT(t){return t.length>4?t.replace(/(es|s)$/,''):t}

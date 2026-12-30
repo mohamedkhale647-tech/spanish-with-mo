@@ -19,8 +19,8 @@ test("D50 student next action is earliest-due, deep-linked, honest on failure", 
 
 test("D50 teacher review queue is real FIFO and assistant-scoped", () => {
   const w = read("src/worker.js"), p = read("app/profesor/index.html"), t = read("app/tareas/index.html");
-  assert.match(w, /review_queue:\{total:/);
-  assert.match(w, /ORDER BY ts\.submitted_at ASC,ts\.id ASC LIMIT 1/);
+  assert.match(w, /review_queue:queueRows===null\?null:\{total:/);
+  assert.match(w, /ORDER BY ts\.submitted_at IS NULL,ts\.submitted_at ASC,ts\.id ASC LIMIT 1/);
   assert.match(w, /COALESCE\(ts\.status,''\)<>'reviewed'/);
   assert.match(w, /gidFilter\.replaceAll\("s\.group_id","qs\.group_id"\)/);
   assert.match(p, /Por corregir/);
@@ -50,4 +50,14 @@ test("D50 preview synthetic queue/tasks labelled, writes still blocked", async (
   assert.match(src, /review_queue:\{total:1/);
   assert.match(src, /Tarea de prueba · entregar primero/);
   assert.match(src, /no se guardó nada real/);
+});
+test("D50 review fixes: deep link waits for D1, queue unknown not zero",()=>{
+ const t=read("app/tareas/index.html");
+ assert.ok(t.indexOf("deepReady=true")>t.indexOf('/api/submissions'),"deepReady set after D1 fetch");
+ assert.ok(t.includes("deepSubmission&&deepReady&&!deepHandled"));
+ const w=read("src/worker.js");
+ assert.ok(w.includes("review_queue:queueRows===null?null"));
+ assert.ok(w.includes("ORDER BY ts.submitted_at IS NULL,ts.submitted_at ASC"));
+ const s=read("app/student.js");
+ assert.ok(s.includes('String(firstTask.due_at).slice(0,10)<today'),"due today not overdue");
 });

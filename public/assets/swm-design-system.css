@@ -292,3 +292,6 @@ html body :where(.journey b){display:grid;place-items:center;width:24px;height:2
   html body :where(.swm-gsearch){flex-basis:100%;order:5;max-width:none}
   html body :where(.journey a){flex:1 1 calc(50% - 8px);justify-content:center}
 }
+
+.journey a b{color:#FAF8F3 !important;background:#0F2744 !important}
+html[data-swm-theme="dark"] .journey a b{color:#000 !important;background:#C99A2E !important}

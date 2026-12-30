@@ -244,7 +244,7 @@ const _cb=$("collapse");if(_cb)_cb.onclick=()=>$("shell").classList.toggle("coll
 const storeGet=(k,d="")=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const storeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 let students=[],subs=[],fbSubs=[],curUser=null,d1Mode=false,loadErrors=[],sel=storeGet("swm_alumnos_group"),ftab="",recs={};
-const deepSubmission=(()=>{const v=new URLSearchParams(location.search).get("submission");return /^\d+$/.test(v||"")?v:null})();let deepHandled=false;
+const deepSubmission=(()=>{const v=new URLSearchParams(location.search).get("submission");return /^\d+$/.test(v||"")?v:null})();let deepHandled=false,deepReady=false;
 const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3500)};
 /* swm-teacher-tareas-shape-visible-20261229: filas duplicadas o con forma rota
    no cuentan dos veces ni se pintan como datos reales. Sin nota no es 0,
@@ -409,7 +409,7 @@ function render(){captureDrafts();
     a.play().catch(()=>{note.textContent="La grabación está lista: pulsa ▶ en el reproductor para oírla."})}
    catch(e){cb.disabled=false;cb.removeAttribute("aria-busy");cb.textContent="Reintentar escuchar";st0("No se pudo cargar la grabación (borrada a los 40 días o sin permiso). La entrega sigue guardada.",x)}}});
  restoreDrafts();
- if(deepSubmission&&!deepHandled){const target=subs.find(x=>String(x.d1_id||"")===deepSubmission||String(x.id)===deepSubmission||String(x.id)==="d1-"+deepSubmission);
+ if(deepSubmission&&deepReady&&!deepHandled){const target=subs.find(x=>String(x.d1_id||"")===deepSubmission||String(x.id)===deepSubmission||String(x.id)==="d1-"+deepSubmission);
   if(!target){deepHandled=true;toast("Esa entrega no está en tu lista autorizada.")}
   else{const card=document.getElementById("entrega-"+target.id);
    if(card){deepHandled=true;card.scrollIntoView({block:"start"});card.focus({preventScroll:true})}
@@ -670,7 +670,8 @@ async function load(){
   }
   else if(!Array.isArray(d.items)){loadErrors.push("entregas de tu cuenta");render()}
   else if(fbSubs.length)await syncD1(false);
- }catch(e){if(!loadErrors.includes("entregas de tu cuenta"))loadErrors.push("entregas de tu cuenta");render()}
+ }catch(e){if(!loadErrors.includes("entregas de tu cuenta"))loadErrors.push("entregas de tu cuenta")}
+ deepReady=true;render();
 }
 $("q").oninput=render;$("sort").onchange=render;$("ftype").onchange=render;
 /* swm-gate-timeout-visible-20261229: un fallo al comprobar la cuenta
