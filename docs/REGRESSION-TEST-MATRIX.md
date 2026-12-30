@@ -38,3 +38,5 @@ D29 production gate; D36 scheduling/Zoom/progress; D37 shell;
 D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | html.d47-educational-preservation | D47 | S | qa | entry/exit, edu strip, parity doc | PASS D47 |
 | d47 educational preservation | D47 | F | `node --test tests/d47-educational-preservation.test.mjs` | student/teacher states, 8 lessons sections/alt/credit, workers | PASS 4/4 D47 |
+
+| D48 zoom window | F | node --test tests/d48-session-zoom-window.test.mjs | 3/3 PASS 2026-12-30 |

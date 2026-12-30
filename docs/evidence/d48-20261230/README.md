@@ -1,0 +1,2 @@
+# D48 evidence — session Zoom window (2026-12-30)
+Server my-sessions returns usable Zoom only live or inside Cairo scheduled window (ends_at or +120), settings/zoom student blank, POST/PATCH cannot create live (only /start), conditional start update, part2 zoom update, present strict boolean/stop/expiry, client zoom.us validator unknown/live-ended none. Tests d48 3/3, d40-d48 31/31. Content/images/S06-S08 source pendings remain, no invented content/images. Browser/owner/production NOT RUN.

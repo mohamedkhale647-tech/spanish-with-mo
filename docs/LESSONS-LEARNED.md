@@ -169,3 +169,5 @@ guard/test where possible, same batch.
 - Assistant guard must resolve ids nested in items[], not only top-level.
 - Attendance: one canonical writer (D1 batch, validate-all then batch),
   legacy Firestore read-only fallback labelled, never invent today's session.
+
+- D48: hiding Zoom in UI is not security; every endpoint returning the URL must enforce the same entry window, including settings and legacy merges.

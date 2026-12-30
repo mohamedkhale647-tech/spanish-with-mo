@@ -593,3 +593,6 @@ teacher shell separate by role (intentional), public header separate.
 - Status: FIXED-LOCAL production candidate (src/worker.js not on Preview branch,
   D41 not bundled); Preview FIXED-PREVIEW commit 66c3ae06 deployment a7884391/version 30fbcb0a 100%.
   NOT RUN browser/Playwright/axe/Lighthouse, Mohamed PIN/phone, production D1.
+
+## D48 — Zoom URL leaked outside entry window (2026-12-30)
+Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched settings anytime. Expected: usable URL only live/in-window. Actual: settings returned both URLs always; live/no-end open forever; PATCH/POST could create live. Root: UI hiding only. Severity P0. Fix: server window, settings student blank, live only /start, conditional update, present strict/expiry. Regression tests/d48-session-zoom-window.test.mjs 3/3. Status IMPLEMENTED+TESTED local, Preview pending, owner not verified.
