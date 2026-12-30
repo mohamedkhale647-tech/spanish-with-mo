@@ -336,3 +336,8 @@ html body .scard .sfoot{margin-top:auto}
 @media(max-width:760px){html body #acceso .access{grid-template-columns:1fr}html body .home-actions .btn{padding-inline:14px}}
 
 @media(max-width:560px){html body .home-actions .btn.ghost{display:none}}
+
+/* D58b review fixes */
+html body header .menu{justify-content:center!important}
+@media(max-width:900px){html body #acceso .access{grid-template-columns:1fr!important}}
+@media(max-width:560px){html body .home-actions .btn.ghost{display:inline-flex}}
