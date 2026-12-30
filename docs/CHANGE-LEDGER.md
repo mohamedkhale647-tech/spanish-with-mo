@@ -6,7 +6,7 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 
 | Date | Batch | Commit (Preview branch unless noted) | Deployment/Version | Defect/Evidence |
 |---|---|---|---|---|
-| 2026-12-30 | D46 access/session/attendance | 66c3ae064164b26bef4ac5e901cb375f472efead | a7884391 / 30fbcb0a 100% | D46, evidence/d46-20261230 |
+| 2026-12-30 | D46 access/session/attendance | 66c3ae06 + a29fffbf + fb3533c6 | 35b778ac / 864b4906 100% | D46, evidence/d46-20261230 |
 | 2026-12-30 | D47 educational preservation | 20f7c0ccc973037e86cbd76f50d14d93afcbda2f | 1793ad5a / 3758e3a1 100% (then D46 66c3ae06 / a7884391 / 30fbcb0a) | D47, evidence/d47-20261230 |
 | 2026-12-30 | D45 redesign integrity + registry | 5777ebe5b001dc97795dd1f87f183b3c9150c0b7 | 3cd6ec33 / e7bd8c02 100% | D45, evidence/d45-20261230 |
 | 2026-12-30 | D44 mobile-nav/drawer single owner | 8abb165ccb06d8a0fd0343f37b48175d4e7b635e | e61b6cb7 / 3a5ac26b 100% | D44, evidence/d44-20261230 |
