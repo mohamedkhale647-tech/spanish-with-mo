@@ -46,3 +46,4 @@ D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | browser screenshots/axe | D49 | B | Playwright | desktop/mobile/RTL/dark | NOT RUN WebGL launch policy |
 | html.d49b-learning-experience | D49B | S | qa | flow/PDF owner/sync | PASS D49B |
 | d49b learning experience | D49B | F | `node --test tests/d49b-learning-experience.test.mjs` | 120-min flow, answer exclusion, A4 PDF accents/pages, sync | PASS 4/4 D49B |
+| d49 closure | D49C | F | `node --test tests/d49-closure.test.mjs` | S06 24 bank, highlights, extraction controls, S08 text cards | PASS 4/4 D49C |

@@ -614,3 +614,12 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Severity P1 learning/product. Fix: flow 15+30+15+20+25+10+5, homepage minutes, textbook layer in design-system owner, assets/swm-session-material.js single PDF owner from rendered same-origin lesson with answer/teacher/control/Arabic exclusion, captions/credits retained, page numbers.
 - Regression: tests/d49b-learning-experience.test.mjs 4/4 + guard html.d49b-learning-experience. Evidence docs/evidence/d49b-20261230/README.md.
 - Status IMPLEMENTED+TESTED local; Preview deployment recorded in final report; VISUALLY NOT RUN, OWNER NOT VERIFIED. Full visual e-book photos/Arabic remain pending, not claimed.
+
+## D49C — D48 closure: hidden bank/highlights/extraction controls/S08 images (2026-12-30)
+- Route/component: S06 section 04 bank; S04/S05/S07/S08 reading; canonical section shell both workers; S08 figures.
+- Reproduction: S06 TARJETAS held 24 words but rendered 12 essentials and dropped t[2] example; S05 plain <mark> had no class, S07/S08 reading lacked #bloqueLectura, S04 span.hl-* needed generic contract; extracted sections lost Presentar/Panel/بالعربي/Libro; ls-top nowrap squeezed 390px; S08 84 figures were the duplicated S03-S05-S08 pool, mismatch/unverified.
+- Expected: all existing source content reachable, highlight visible, original controls in extracted sections, mobile header wraps, no misleading image.
+- Root cause: essentials-only render; markup/CSS selector drift; theme/header layer stripped by extraction; image pool rotation.
+- Severity P1 learning/product. Fix: S06 remaining 12 in details + example on every card (24 total, 48 still source-pending, none fabricated); S05 mark.hl, S07/S08 #bloqueLectura, design-system .hl-vocab/.hl-que/mark.hl contract; lessonTools() in src+preview workers (Presentar fullscreen, Panel, بالعربي opens Arabic details, Libro overview, Descargar via single session-material owner), ls-top wraps ≤640px; S08 84 figures default-deny to text cards preserving caption sentence, photo credit removed with photo, alt-only text not retained.
+- Regression: tests/d49-closure.test.mjs 4/4; d47 parity updated for text cards. Evidence docs/evidence/d49c-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/screenshots/axe/Lighthouse NOT RUN (Chromium WebGL policy exit 13), OWNER NOT VERIFIED. S06 48/clips 5-8/keys, S07 reading/audio/usos, S08 bank source remain owner/source decisions.

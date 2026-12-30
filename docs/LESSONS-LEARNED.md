@@ -174,3 +174,4 @@ guard/test where possible, same batch.
 
 - D49: redesign through one imported token/component owner reaching every real route family; do not add another page sheet or restore rejected palette/tagline. Browser binary existing ≠ launchable; WebGL policy failure means screenshots NOT RUN, never visual PASS.
 - D49B: a PDF button is not material; generate from rendered canonical lesson, strip .resp/.pv-respuesta/teacher/hidden before bytes, test secret exclusion + A4/page numbers. WinAnsi cannot carry Arabic/photos honestly—label online remainder instead of silent glyph loss.
+- D49C: extraction must carry the original header controls or re-home them in the shell with existing destinations/owners; stripping theme silently deletes Presentar/Panel/بالعربي/Libro/PDF. Default-deny images: caption text card beats a duplicated/mismatched photo; never keep credit without the photo.
