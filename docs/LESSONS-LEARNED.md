@@ -112,3 +112,8 @@ guard/test where possible, same batch.
 - D37: nav ownership in shells, never late mutation/observer; one shell
   breakpoint (900) for drawer+bottom-nav; sticky Salir; collapsed rail
   must keep logout; route inventory docs/evidence/d37-20261230/.
+- D38: a form writing a non-authoritative store is a fake control even
+  if it saves; canonical write path or honest link. Assistant GET
+  endpoints need canGroup individually — non-GET guard does not cover
+  reads by id. Upcoming = datetime with end, never calendar day.
+  Drafts are user data: capture/restore across every render.

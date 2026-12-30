@@ -82,15 +82,22 @@ const slotDayOf=x=>validDayStr(x&&(x.date||x.fecha||x.start_at||x.starts_at));
 const slotTimeOf=x=>{const m=(slotText(x&&(x.time||x.hora))||slotText(x&&(x.start_at||x.starts_at)).slice(11,16)).match(/^([01]\d|2[0-3]):[0-5]\d/);return m?m[0]:""};
 const slotStateOf=x=>{const st=(slotText(x&&(x.status||x.estado))).toLowerCase();return /cancel/.test(st)?"cancelada":/aplaz|pospuest|postpon/.test(st)?"aplazada":/hecha|realizada|complet|done|finaliz/.test(st)?"hecha":/vivo|live|curso/.test(st)?"en vivo":(!st||/program|scheduled|pendiente|activa|active/.test(st))?"programada":"sin confirmar"};
 const slotSessionOf=x=>{const raw=x&&(x.session??x.sesion??x.session_num);const n=typeof raw==="boolean"||raw===""||raw==null?null:Number(raw);if(Number.isInteger(n)&&n>=1&&n<=8)return n;const m=String((x&&(x.title||x.titulo||x.topic))||"").match(/Sesión 0?([1-8])\b/);return m?Number(m[1]):null};
+const slotEndOf=x=>{const e=slotText(x&&(x.ends_at||x.end_at));const m=e.slice(11,16).match(/^([01]\d|2[0-3]):[0-5]\d/);return m?m[0]:""};
 const classSlotsOf=(rows,group)=>{const g=slotText(group);if(!g||!Array.isArray(rows))return[];
- const mapped=rows.filter(x=>x&&typeof x==="object"&&!Array.isArray(x)).map(x=>({id:slotText(x.id),day:slotDayOf(x),time:slotTimeOf(x),title:slotText(x.title)||slotText(x.titulo)||"Clase Zoom",group:slotText(x.group)||slotText(x.grupo),state:slotStateOf(x),session:slotSessionOf(x),zoom:slotText(x.zoom_url1)||slotText(x.zoom_url)||""})).filter(x=>x.day&&x.group===g);
+ const mapped=rows.filter(x=>x&&typeof x==="object"&&!Array.isArray(x)).map(x=>({id:slotText(x.id),day:slotDayOf(x),time:slotTimeOf(x),end:slotEndOf(x),title:slotText(x.title)||slotText(x.titulo)||"Clase Zoom",group:slotText(x.group)||slotText(x.grupo),state:slotStateOf(x),session:slotSessionOf(x),zoom:slotText(x.zoom_url1)||slotText(x.zoom_url)||""})).filter(x=>x.day&&x.group===g);
  const active=new Set(mapped.filter(x=>x.state!=="cancelada").map(x=>[x.day,x.time,x.title,x.group].join("|")));
  const seen=new Set();
  return mapped.filter(x=>{const base=[x.day,x.time,x.title,x.group].join("|");if(x.state==="cancelada"&&active.has(base))return false;const key=x.id?"id:"+x.id:base+"|"+x.state+"|"+(x.session||"");if(seen.has(key))return false;seen.add(key);return true})
   .sort((a,b)=>a.day.localeCompare(b.day)||a.time.localeCompare(b.time)||(a.state==="cancelada")-(b.state==="cancelada")||a.title.localeCompare(b.title))};
-const nextClassOf=(slots,today)=>(Array.isArray(slots)?slots:[]).find(x=>x.day>=today&&["programada","en vivo","aplazada"].includes(x.state))||null; // D36 postponed stays upcoming
-const sessionClassOf=(slots,n,today)=>{const mine=(Array.isArray(slots)?slots:[]).filter(x=>x.session===n&&x.state!=="cancelada");
- return mine.find(x=>x.day>=today&&["programada","en vivo","aplazada"].includes(x.state))||mine.filter(x=>x.day<today).at(-1)||mine[0]||null};
+// D38: próxima = fecha Y hora (Cairo). Una clase de hoy ya terminada
+// (fin = ends_at o inicio+120min) deja de ser «próxima»; la que está
+// en curso sigue siendo la próxima/actual. Aplazada con fecha futura sí.
+const cairoNowStr=()=>{try{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return `${g("year")}-${g("month")}-${g("day")}T${g("hour")==="24"?"00":g("hour")}:${g("minute")}`}catch(e){return new Date().toISOString().slice(0,16)}};
+const slotEndStr=x=>{if(!x||!x.day)return"";if(x.end)return x.day+"T"+x.end;if(!x.time)return x.day+"T23:59";const[h,m]=x.time.split(":").map(Number);const t=h*60+m+120;return x.day+"T"+String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+const slotUpcoming=(x,now)=>["programada","en vivo","aplazada"].includes(x.state)&&slotEndStr(x)>now;
+const nextClassOf=(slots,today,now=cairoNowStr())=>(Array.isArray(slots)?slots:[]).find(x=>slotUpcoming(x,now))||null;
+const sessionClassOf=(slots,n,today,now=cairoNowStr())=>{const mine=(Array.isArray(slots)?slots:[]).filter(x=>x.session===n&&x.state!=="cancelada");
+ return mine.find(x=>slotUpcoming(x,now))||mine.filter(x=>slotEndStr(x)<=now).at(-1)||mine[0]||null};
 const classWhenOf=x=>x?x.day.slice(8)+"/"+x.day.slice(5,7)+(x.time?" · "+x.time:""):"";
 const classTitleOf=x=>x&&x.session?`Sesión 0${x.session} · ${SESSIONS[x.session-1].t}`:(x?x.title:"");
 // swm-comunidad-nombre-visible-20261229: destino Comunidad (comunidad del grupo, envío desactivado); Conversación es la práctica oral de la sesión, no esta pantalla.
@@ -290,6 +297,16 @@ async function me(u){
 }
 
 let bellTimer=null;
+// D38: pendiente/sin acceso no ve menú completo ni campana (antes menú
+// entero + campana muerta + rebote de puerta). Solo Panel/Perfil/Ayuda.
+function restrictPendingNav(){
+ document.querySelectorAll(".side .nav a,.mobile-nav a").forEach(a=>{
+  const h=a.getAttribute("href")||"";
+  if(!["/panel/","/perfil/","/preguntas/","/contacto/","/metodo/","/niveles/"].includes(h))a.remove();});
+ document.querySelectorAll(".ia-group").forEach(g=>g.remove());
+ const bw=document.querySelector(".bellwrap");if(bw)bw.hidden=true;
+ const nl=$("nextLbl");if(nl){nl.hidden=true;nl.textContent=""}
+}
 async function bellRefresh(u){
  const r=await apiD1(u,"GET","/api/my-notifications");
  const badge=$("bellBadge"),list=$("bellList");if(!badge||!list)return;
@@ -304,6 +321,8 @@ async function bellRefresh(u){
 }
 function bellInit(u){
  const btn=$("bellBtn"),panel=$("bellPanel");if(!btn||!panel)return;
+ // D38: campana muerta antes de auth -> deshabilitada hasta aquí
+ btn.disabled=false;btn.removeAttribute("aria-disabled");btn.removeAttribute("title");btn.setAttribute("aria-label","Notificaciones");
  const setBell=open=>{panel.hidden=!open;btn.setAttribute("aria-expanded",String(open));if(open)bellRefresh(u)};
  btn.onclick=e=>{e.stopPropagation();setBell(panel.hidden)};
  document.addEventListener("click",e=>{if(!panel.hidden&&!panel.contains(e.target))setBell(false)});
@@ -326,7 +345,7 @@ export function init(page,title,sub){
  <a class="brand" href="/"><img src="/assets/logo-mo.png" alt="" width="120" height="120"><span><b>Spanish with Mo</b><br><small style="color:#C9D4E2">Panel del estudiante</small></span></a>
  <nav class="nav" aria-label="Principal">${NAV.map((n,i)=>{const grp=i===0?'<span class="ia-group">Aprende</span>':i===5?'<span class="ia-group">Tu curso</span>':i===12?'<span class="ia-group">Cuenta</span>':"";const on=n[3]===({panel:"inicio",biblioteca:"aprendizaje",recursos:"aprendizaje",metodo:"repaso",sesiones:"sesiones","mis-tareas":"tareas",comunidad:"conversacion"}[page]||page);return grp+`<a href="${n[1]}" class="${on?"on":""}"${on?' aria-current="page"':""}>${n[2]}<span>${n[0]}</span></a>`}).join("")}</nav></div>
  <div class="foot"><button type="button" class="logout" id="logout"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg> Salir · Cerrar sesión</button>Spanish with Mo</div></aside>
- <div class="main"><header class="top"><button type="button" class="btn" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="sideNav"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="teacherSlot"></span><span class="sp"></span><span id="nextLbl" class="tag" hidden></span><span class="bellwrap"><button class="btn bell" id="bellBtn" type="button" aria-label="Notificaciones" aria-haspopup="true" aria-expanded="false" aria-controls="bellPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0"/></svg><span class="bellbadge" id="bellBadge" hidden>0</span></button><div class="bellpanel" id="bellPanel" hidden><div class="bellhead"><b>Notificaciones</b><button class="btn" id="bellReadAll" type="button">Marcar leídas</button></div><div id="bellList"><p>Sin notificaciones todavía.</p></div><p><a href="/notificaciones/">Ver todas</a></p></div></span><div class="ava" id="ava">?</div><div><b id="uName">…</b><div style="color:#5B7186;font-size:12px" id="uMeta">Estudiante</div></div></header>
+ <div class="main"><header class="top"><button type="button" class="btn" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="sideNav"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="teacherSlot"></span><span class="sp"></span><span id="nextLbl" class="tag" hidden></span><span class="bellwrap"><button class="btn bell" id="bellBtn" type="button" disabled aria-disabled="true" aria-label="Notificaciones: entra con tu cuenta activada" title="Notificaciones: entra con tu cuenta activada" aria-haspopup="true" aria-expanded="false" aria-controls="bellPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0"/></svg><span class="bellbadge" id="bellBadge" hidden>0</span></button><div class="bellpanel" id="bellPanel" hidden><div class="bellhead"><b>Notificaciones</b><button class="btn" id="bellReadAll" type="button">Marcar leídas</button></div><div id="bellList"><p>Sin notificaciones todavía.</p></div><p><a href="/notificaciones/">Ver todas</a></p></div></span><div class="ava" id="ava">?</div><div><b id="uName">…</b><div style="color:#5B7186;font-size:12px" id="uMeta">Estudiante</div></div></header>
  <main class="content" id="contenido"><nav class="crumb" aria-label="Ruta de navegación"><a href="/panel/">Panel del estudiante</a> <span class="ia-arrow" aria-hidden="true">›</span> <span aria-current="page">${esc(title)}</span></nav><div class="head"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div id="body"><div class="msg">Cargando tus datos reales…</div></div></main></div><nav class="mobile-nav" aria-label="Accesos principales">${[["Inicio","/panel/","inicio","M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"],["Niveles","/niveles/","niveles","M4 20V10M10 20V4M16 20v-7M2 20h20"],["Sesiones","/sesiones/","sesiones","M4 5h16v14H4zM8 3v4M16 3v4M4 10h16"],["Tareas","/mis-tareas/","tareas","M5 4h14v16H5zM9 9l2 2 4-4M9 16h6"]].map(n=>{const on=n[2]===({panel:"inicio","mis-tareas":"tareas"}[page]||page);return `<a href="${n[1]}" class="${on?"on":""}"${on?' aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n[3]}"/></svg><span>${n[0]}</span></a>`}).join("")}<button type="button" id="mobileMore" aria-expanded="false" aria-controls="sideNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>Más</span></button></nav></div>`;
  document.dispatchEvent(new Event('swm:shell'));
  cleanPlaceholders();
@@ -380,7 +399,7 @@ export function init(page,title,sub){
  onAuthStateChanged(auth,async u=>{clearTimeout(_hang);
   if(!u&&["preguntas","metodo","contacto"].includes(page)){
     $("uName").textContent="Visitante";$("ava").textContent="?";
-    $("uMeta").textContent="Spanish with Mo";
+    $("uMeta").textContent="Spanish with Mo";restrictPendingNav();
     try{await PAGES[page]({email:"",displayName:"Visitante"},{});cleanPlaceholders()}catch(e){
      $("body").innerHTML=`<div class="msg" role="alert"><b>No se pudo cargar esta página.</b> Revisa tu conexión y prueba otra vez. <button class="btn navy" type="button" onclick="location.reload()">Reintentar</button> <a class="btn" href="/">Ir al inicio</a></div>`}
     return}
@@ -413,11 +432,11 @@ export function init(page,title,sub){
   const ownOnly=["panel","perfil","configuracion","preguntas","contacto","metodo"].includes(page);
   if(!teacher&&!ownOnly&&!(prof.access&&prof.access.state==="active_b11")){
     $("body").innerHTML=`<div class="msg"><b>Esta parte es para alumnos B1.1 activos con grupo.</b> Tu cuenta está ${esc(prof.status||"pendiente")} y tu nivel asignado es ${esc(prof.level||"sin asignar")}. Mo activa tu nivel y tu grupo. <a class="btn navy" href="/panel/">Mi panel</a> <a class="btn" href="/sesiones/">Ver niveles</a></div>`;
-    $("uMeta").textContent="Cuenta sin acceso B1.1";return}
+    $("uMeta").textContent="Cuenta sin acceso B1.1";restrictPendingNav();return}
   if(page==="panel"){
     let st=String(prof.status||"");
     if(teacher&&previewAlumno)st="active";
-    if(st!=="active"){$("body").innerHTML=`<div class="msg"><b>Tu cuenta está pendiente de activación.</b> Mo activa tu nivel y tu grupo; cuando esté activa, aquí verás tus sesiones, tu calendario y tus tareas. <a class="btn navy" href="https://wa.me/201093486391" target="_blank" rel="noopener">Hablar con Mo por WhatsApp</a> <a class="btn" href="/sesiones/">Ver los niveles</a></div>`;$("uMeta").textContent="Cuenta pendiente de activación";return}
+    if(st!=="active"){$("body").innerHTML=`<div class="msg"><b>Tu cuenta está pendiente de activación.</b> Mo activa tu nivel y tu grupo; cuando esté activa, aquí verás tus sesiones, tu calendario y tus tareas. <a class="btn navy" href="https://wa.me/201093486391" target="_blank" rel="noopener">Hablar con Mo por WhatsApp</a> <a class="btn" href="/sesiones/">Ver los niveles</a></div>`;$("uMeta").textContent="Cuenta pendiente de activación";restrictPendingNav();return}
   }const name=clean(prof.name||prof.nombre||u.displayName||u.email);
   $("uName").textContent=name;$("ava").textContent=(name||"?").trim()[0].toUpperCase();
   $("uMeta").textContent=teacher?"Profesor":`${prof.level||prof.nivel||"B1.1"} · ${prof.group||prof.grupo||"Sin grupo"}`;

@@ -311,7 +311,7 @@ const WA_DEFAULTS={bienvenida:{label:"Bienvenida al grupo",text:"¡Hola {nombre}
  cuota:{label:"Cuota demo por confirmar",text:"Hola {nombre}, tu cuota demo de Spanish with Mo, todavía por confirmar, sería {cuota}. Mo aún no aprobó que sea la mitad ahora y la mitad al final del curso; confírmalo con Mo antes de pagar."}};
 waTemplates=JSON.parse(JSON.stringify(WA_DEFAULTS));
 /* Estado central único: guards de TODOS los botones leen de aquí */
-const PanelState={authOk:false,d1Online:false,selectedGroup:(window.SWMStore&&SWMStore.get().groupId)||"",dirtyRow:null,tab:(["solicitudes","alumnos","roles","niveles","sesiones","tareas"].includes(new URLSearchParams(location.search).get("tab"))?new URLSearchParams(location.search).get("tab"):"alumnos"),levelFilter:new URLSearchParams(location.search).get("level")||"",query:new URLSearchParams(location.search).get("q")||"",
+const PanelState={myRole:"",authOk:false,d1Online:false,selectedGroup:(window.SWMStore&&SWMStore.get().groupId)||"",dirtyRow:null,tab:(["solicitudes","alumnos","roles","niveles","sesiones","tareas"].includes(new URLSearchParams(location.search).get("tab"))?new URLSearchParams(location.search).get("tab"):"alumnos"),levelFilter:new URLSearchParams(location.search).get("level")||"",query:new URLSearchParams(location.search).get("q")||"",
  set(patch){Object.assign(this,patch);render()},
  canD1(){return this.authOk&&this.d1Online},
  reasonD1(){return !this.authOk?"Entra con tu cuenta de profesor para usar esta acción.":"Sin conexión con tu cuenta: pulsa Reintentar."}};
@@ -694,7 +694,7 @@ function openFicha(s){
   <div class="row"><label>Grupo<select id="fGrp" ${s.d1_id?"":"disabled"}><option value="">Sin grupo</option>
    ${groups.map(g=>`<option value="${g.id}" ${String(s.groupId)===String(g.id)?"selected":""}>${esc(groupLabelAl(g))}</option>`).join("")}</select></label>
   <label>Nivel<select id="fLvl" ${s.d1_id?"":"disabled"}><option value="" ${s.level?"":"selected"}>Sin confirmar</option>${LEVELS.map(l=>`<option ${l===s.level?"selected":""}>${l}</option>`).join("")}</select></label></div>
-  ${s.payment_total!==null?`<p class="em">Pago en 2 cuotas demo por confirmar: <b>${s.payment_total} ${esc(s.payment_currency||"Sin confirmar")}</b> · 1ª (${esc(s.payment_first_status||"Sin confirmar")}) · 2ª (${esc(s.payment_second_status||"Sin confirmar")})</p>`:""}
+  ${PanelState.myRole!=="assistant"&&s.payment_total!==null?`<p class="em">Pago en 2 cuotas demo por confirmar: <b>${s.payment_total} ${esc(s.payment_currency||"Sin confirmar")}</b> · 1ª (${esc(s.payment_first_status||"Sin confirmar")}) · 2ª (${esc(s.payment_second_status||"Sin confirmar")})</p>`:""}
   <div class="row"><button class="btn gold" type="button" id="fSave"${guard(PanelState.canD1()&&!!s.d1_id,!PanelState.canD1()?PanelState.reasonD1():"Solo en la copia anterior: regístralo en tu cuenta para editarlo.")}>Guardar cambio</button>
   <button class="btn" type="button" id="fProfile"${guard(!!s.d1_id,"Solo en la copia anterior.")}>Perfil completo</button>
   <a class="btn" href="mailto:${esc(s.email)}">Correo</a><a class="btn" href="/app/tareas/">Entregas</a></div>`);
@@ -709,23 +709,25 @@ function openFicha(s){
 const VIEWS={solicitudes:viewSolicitudes,alumnos:viewAlumnos,roles:viewRoles,niveles:viewNiveles,sesiones:viewSesiones,tareas:viewTareas};
 let __lastRenderKey="";
 function render(){
- const __key=JSON.stringify([PanelState.tab,PanelState.levelFilter,PanelState.selectedGroup,PanelState.query,shownStudents,PanelState.canD1(),students.map(x=>[x.email,x.d1_id,x.status,x.level,x.groupId,x.phone]),groups.map(g=>[g.id,g.name,g.level]),loadErrors,tabErrors,tabDataLoaded,rolesError,staffRoles,notifs.map(n=>[n.id,n.read,n.title]),unread,sessions.map(x=>[x.id,x.status,x.starts_at]),tasks.map(x=>[x.id,x.status]),submissions.map(x=>[x.id,x.score,x.status])]);
+ const __key=JSON.stringify([PanelState.myRole,PanelState.tab,PanelState.levelFilter,PanelState.selectedGroup,PanelState.query,shownStudents,PanelState.canD1(),students.map(x=>[x.email,x.d1_id,x.status,x.level,x.groupId,x.phone]),groups.map(g=>[g.id,g.name,g.level]),loadErrors,tabErrors,tabDataLoaded,rolesError,staffRoles,notifs.map(n=>[n.id,n.read,n.title]),unread,sessions.map(x=>[x.id,x.status,x.starts_at]),tasks.map(x=>[x.id,x.status]),submissions.map(x=>[x.id,x.score,x.status])]);
  if(__key===__lastRenderKey)return;__lastRenderKey=__key;
  document.documentElement.dataset.swmRenders=String((Number(document.documentElement.dataset.swmRenders||0)+1));
  if(window.SWMStore)SWMStore.set({levelCode:PanelState.levelFilter||"B1.1",
   groupId:PanelState.selectedGroup,d1Online:PanelState.d1Online,
   authOk:PanelState.authOk},"alumnos-render");
  $("panelStatus").classList.toggle("ok",PanelState.canD1());
+ ["manualStudentTop","newGroupTop","goSolicitudes"].forEach(id=>{const el=$(id);if(el)el.hidden=PanelState.myRole==="assistant"});
  $("manualStudentTop").disabled=!PanelState.canD1();
  $("manualStudentTop").setAttribute("aria-disabled",String(!PanelState.canD1()));
  $("manualStudentTop").title=PanelState.canD1()?"":PanelState.reasonD1();
  $("subtitle").textContent=new Date().toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"})
   +" · "+(loadErrors.some(x=>/alumnos de|accesos de/.test(x))?"—":students.length)+" alumno(s) · "+(loadErrors.some(x=>x.includes("alumnos de tu cuenta"))?"—":pending().length)+" solicitud(es) pendiente(s)";
- $("tabs").innerHTML=TABS.map(t=>`<button class="tab ${PanelState.tab===t[0]?"on":""}" type="button" role="tab" aria-selected="${PanelState.tab===t[0]}" data-tab="${t[0]}">${svg(IC[t[0]])}${t[1]}${t[0]==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`).join("");
- $("sideNav").innerHTML=SIDE.map(x=>{
+ $("tabs").innerHTML=TABS.filter(t=>PanelState.myRole!=="assistant"||!["roles","solicitudes"].includes(t[0])).map(t=>`<button class="tab ${PanelState.tab===t[0]?"on":""}" type="button" role="tab" aria-selected="${PanelState.tab===t[0]}" data-tab="${t[0]}">${svg(IC[t[0]])}${t[1]}${t[0]==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`).join("");
+ $("sideNav").innerHTML=SIDE.filter(x=>PanelState.myRole!=="assistant"||!["TAB:solicitudes","/app/rendimiento/"].includes(x[0])).map(x=>{
   if(x[0].startsWith("TAB:")){const tab=x[0].slice(4);
    return `<button type="button" class="${PanelState.tab===tab?"on":""}" ${PanelState.tab===tab?'aria-current="page"':""} data-tab="${tab}">${svg(IC[x[2]])}<span>${x[1]}</span>${tab==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`}
   return `<a href="${x[0]}">${svg(IC[x[2]])}<span>${x[1]}</span></a>`}).join("");
+ if(PanelState.myRole==="assistant"&&["roles","solicitudes"].includes(PanelState.tab))PanelState.tab="alumnos";
  /* Render condicional: SOLO la vista activa existe en el DOM */
  const prevPlacement=$("placementBox")?.innerHTML;
  $("view").innerHTML=(VIEWS[PanelState.tab]||viewSolicitudes)();
@@ -1111,7 +1113,7 @@ const swmIsTeacher=async u=>{const ctl=("AbortController" in window)?new AbortCo
   const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t},signal:ctl?ctl.signal:undefined});
   const j=await r.json().catch(()=>null);
   if(!r.ok||!j||typeof j.role!=="string")return null;
-  return j.role==="owner"||j.role==="teacher"||j.role==="assistant";
+  PanelState.myRole=j.role;return j.role==="owner"||j.role==="teacher"||j.role==="assistant";
  }catch(e){return null}finally{if(timer)clearTimeout(timer)}};
 const swmGateError=()=>{loaded=true;status("No se pudo comprobar tu cuenta de profesor.");const m=$("view");m.setAttribute("role","alert");
  m.innerHTML='<div class="empty"><b>No se pudo comprobar tu cuenta de profesor</b>No significa que seas alumno ni que hayas perdido el acceso: puede ser tu conexión.<div class="row" style="justify-content:center"><button type="button" class="btn navy" id="gateRetry">Reintentar</button> <a class="btn" href="/login/">Entrar otra vez</a></div></div>';

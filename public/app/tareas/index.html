@@ -108,7 +108,7 @@ html body .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  html body .tabs{gap:12px}
 }
 html[data-swm-theme="dark"] body .stu-name,html[data-swm-theme="dark"] body .stu-meta{color:#fff!important}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="../teacher-shell.css?v=20261229-task1closure1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><style id="visible-teacher-tareas">
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><style id="visible-teacher-tareas">
 .swm-skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:99;background:#C99A2E;color:#0F2744;font-weight:800;padding:12px 18px;border-radius:12px;transition:top .2s}
 .swm-skip:focus{top:12px}
 :focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
@@ -185,15 +185,15 @@ html[data-swm-theme="dark"] .grid .msg[role="alert"]{background:#000;color:#FFB4
 <div class="foot"><button class="logout-btn" type="button">Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
 <div class="main"><header class="top">
 <button type="button" class="icon-btn" id="burger" aria-label="Menú">☰</button>
-<div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" autocomplete="off" aria-label="Buscar en tareas y entregas" aria-describedby="footNote" placeholder="Buscar estudiante, tarea, sesión..."></div>
-<a class="btn" href="/app/calendario/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Sesión de hoy</a><a class="btn" href="/app/profesor/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg> Pendientes</a>
+<div class="search"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" autocomplete="off" aria-label="Buscar en esta página: tareas y entregas" aria-describedby="footNote" placeholder="En esta página: estudiante, tarea, sesión…"></div>
+<a class="btn" href="/app/profesor/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg> Pendientes</a>
 <a class="btn navy" href="/app/alumnos/">Gestión de alumnos</a>
 <div class="user"><div class="ava">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
 <main class="content" id="contenido"><section style="overflow-x:clip">
 <div class="crumb">Panel del profesor › Tareas y entregas › <span id="crumbGroup">Todos</span></div>
 <div class="head"><div><h1>Tareas y entregas</h1><p class="sub" id="subtitle">Entregas reales · envía comentarios en audio o texto al estudiante y por WhatsApp</p></div>
-<div class="row"><button type="button" class="btn navy" id="syncBtn">Sincronizar entregas</button><button type="button" class="btn" id="exportBtn">Exportar reporte</button><a class="btn" href="/app/alumnos/">Ajustes de tareas</a></div></div>
+<div class="row"><button type="button" class="btn navy" id="syncBtn">Sincronizar entregas</button><button type="button" class="btn" id="exportBtn">Exportar reporte</button><a class="btn" href="/app/alumnos/?tab=tareas">Crear tarea grupal</a></div></div>
 <div class="msg" id="msg" role="status" aria-live="polite">Cargando entregas reales…</div>
 <section class="kpis" id="kpis" aria-label="Resumen"></section>
 <section class="selbar" aria-labelledby="grupoLabel"><div class="selrow"><b id="grupoLabel" style="font-size:12px;display:inline-flex;align-items:center;gap:6px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Grupo</b><span id="tabs" class="selrow" style="display:contents"></span><span style="flex:1"></span>
@@ -332,7 +332,12 @@ const done=x=>reviewedT(x);
 const titleOf=x=>fmtVal(x.task_title||x.title||x.task||x.tarea||x.prompt||"Tarea sin título")||"Tarea sin título";
 function ago(t){if(!t)return"—";if(t>Date.now()+864e5)return"fecha futura sin confirmar";const d=Math.floor((Date.now()-t)/864e5);return d<=0?"hoy":d===1?"hace 1 día":"hace "+d+" días"}
 function scoped(){return subs.filter(x=>{const s=stuOf(x);return !sel||(sel==="__none"?!groupKey(s):groupKey(s)===sel)})}
-function render(){
+// D38: borradores fb-/err- sobreviven a render (buscar/filtrar/ordenar)
+// y a recargar: se capturan antes de repintar y se restauran después.
+const draftStore=(()=>{try{return JSON.parse(localStorage.getItem("swm_tareas_drafts")||"{}")}catch(e){return{}}})();
+function captureDrafts(){document.querySelectorAll('textarea[id^="fb-"],textarea[id^="err-"]').forEach(el=>{if(el.value)draftStore[el.id]=el.value;else delete draftStore[el.id]});try{localStorage.setItem("swm_tareas_drafts",JSON.stringify(draftStore))}catch(e){}}
+function restoreDrafts(){document.querySelectorAll('textarea[id^="fb-"],textarea[id^="err-"]').forEach(el=>{if(draftStore[el.id]!=null&&el.value!==draftStore[el.id])el.value=draftStore[el.id];el.addEventListener("input",captureDrafts)})}
+function render(){captureDrafts();
  const groups=[...new Set(students.map(groupKey).filter(Boolean))].sort();
  if(sel&&sel!=="__none"&&!groups.includes(sel))sel="";
  const cnt=g=>students.filter(s=>groupKey(s)===g).length;
@@ -402,6 +407,7 @@ function render(){
     const note=document.createElement("p");note.className="em";note.setAttribute("role","status");cb.replaceWith(a,note);
     a.play().catch(()=>{note.textContent="La grabación está lista: pulsa ▶ en el reproductor para oírla."})}
    catch(e){cb.disabled=false;cb.removeAttribute("aria-busy");cb.textContent="Reintentar escuchar";st0("No se pudo cargar la grabación (borrada a los 40 días o sin permiso). La entrega sigue guardada.",x)}}});
+ restoreDrafts();
 }
 const st0=(msg,x)=>{const el=$("st-"+x.id);if(el){el.setAttribute("role","alert");el.textContent=msg}};
 const parseErrors=id=>String(($("err-"+id)||{}).value||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
@@ -544,7 +550,7 @@ async function act(kind,x,card,btn){
     if(x.d1_id)await apiD1("PATCH","/api/submissions/"+encodeURIComponent(x.d1_id),{status:"reviewed",score:scoreRaw===""?null:Number(scoreRaw),feedback:txt||feedbackT(x)||null});
     if(x.source_id)await updateDoc(doc(db,"ent_Submission",x.source_id),{teacher_feedback:txt||feedbackT(x)||"",reviewed:true,score:scoreRaw===""?null:Number(scoreRaw)}).catch(e=>{if(!x.d1_id)throw e});
     Object.assign(x,{reviewed:true,status:"reviewed",score:scoreRaw===""?null:Number(scoreRaw),teacher_feedback:txt||feedbackT(x),feedback:txt||feedbackT(x)});
-    toast("Entrega corregida y guardada");render();
+    delete draftStore["fb-"+x.id];delete draftStore["err-"+x.id];try{localStorage.setItem("swm_tareas_drafts",JSON.stringify(draftStore))}catch(e){} toast("Entrega corregida y guardada");render();
    }else{
     let fbNote="";
     if(x.d1_id)await apiD1("DELETE","/api/submissions/"+encodeURIComponent(x.d1_id));
@@ -678,7 +684,7 @@ const swmGateError=()=>{const m=$("msg");m.setAttribute("role","alert");
  const b=$("gateRetry");if(b){b.onclick=()=>location.reload();b.focus()}};
 const swmStudentOut=()=>{location.replace("/panel/")};
 onAuthStateChanged(auth,async u=>{curUser=u;if(!u){$("msg").innerHTML=`Entra primero con tu cuenta de profesor. <a class="btn navy" href="/login/">Entrar</a>`;return}const esProf=await swmIsTeacher(u);if(esProf===null){swmGateError();return}if(!esProf){$("msg").textContent="Solo para el profesor. Te llevo a tu panel de alumno…";swmStudentOut();return}load()});
-</script><script type="module" src="../teacher-shell.js?v=20261229-searchshape1"></script><script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script>
+</script><script type="module" src="../teacher-shell.js?v=20261230-d30teacher1"></script><script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script>
 <script>(function(){var b=document.getElementById('burger'),s=document.getElementById('shell');if(!b||!s)return;
 b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','shell');
 function sync(){var o=s.classList.contains('open');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}

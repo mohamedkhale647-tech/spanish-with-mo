@@ -402,3 +402,41 @@ enhanceNav mutation + MutationObserver removed (swm:shell event),
 keeps Salir icon, pages labels in span, ia-main padding, top shrink.
 QA guard html.d37-shell. Remaining: acceso/rendimiento/tareas drafts,
 teacher shell separate by role (intentional), public header separate.
+
+## D38 — D36 baseline remaining defects (2026-12-30)
+- Acceso grant form wrote Firestore students/allowed_students only;
+  D1 is access authority, so grant did not open site. Fix: load
+  /api/students + /api/groups (real group names/ids, no A-D), POST/
+  PATCH /api/students canonical, legacy Firestore read-merge marked
+  copia anterior, no Firestore access writes. Delete = suspend
+  (no hard delete endpoint; data preserved, honest label in confirm).
+- Rendimiento Firestore-only missed D1 submissions. Fix: merge
+  /api/students + /api/submissions (D1 wins by email/source_id,
+  legacy ent_Submission read-only, imported deduped). Mistakes still
+  legacy ent_Mistake (no D1 list endpoint) — open.
+- Tareas render wiped fb-/err- textarea drafts. Fix: capture before
+  render + restore after + localStorage swm_tareas_drafts, cleared on
+  corrected save. Task creation exists in Alumnos ?tab=tareas
+  (POST /api/tasks); Tareas header now links Crear tarea grupal.
+- Alumnos tabs not role-aware: assistant saw Roles/Solicitudes +
+  payment controls, server rejected later. Fix: myRole from /api/me,
+  assistant tabs = alumnos/niveles/sesiones/tareas, top actions
+  hidden, ficha payment hidden; server already strips payments and
+  blocks roles/payments/approve. 
+- Notifications bell dead before auth + pending full nav. Fix: bell
+  disabled with reason until bellInit after gate; pending/visitor/
+  non-B1.1 nav restricted to Panel/Perfil/Ayuda/Niveles, bell hidden.
+- Upcoming by day only: finished today stayed next. Fix: Cairo
+  datetime, end = ends_at or start+120, running class still current,
+  postponed future still upcoming (D36 preserved).
+- Assistant leaks (D37 P0): GET /api/groups/:id/previous-session and
+  GET /api/tasks/:id/submissions had no canGroup (GET bypassed the
+  non-GET assistant guard). Fix: canGroup both. Submission audio was
+  owner-only (isTeacher==owner): dynamic teacher + assistant of own
+  group now allowed, student own only.
+- Teacher cross-group double-booking: conflict check is per-group
+  only. NOT enforced silently — owner decision required (one teacher
+  cannot be in two Zooms; but parallel groups/assistant-led may be
+  intended). Present decision, no policy invented.
+- Guard html.d38-baseline; acceso/teacher-error guards updated to
+  D1 contract strings (not weakened: same honest-error intent).
