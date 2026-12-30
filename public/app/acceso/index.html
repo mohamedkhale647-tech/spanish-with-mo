@@ -1,0 +1,326 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Acceso y Zoom</title><meta name="description" content="Spanish with Mo · Acceso y Zoom — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><style>
+.card{background:#fff;border:1px solid #E5DFD3;border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.card h2{margin:0 0 4px;font-size:16px;color:#0F2744}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.frow label{font-size:12px;font-weight:700;color:#475569}
+input,select{border:1px solid #E5DFD3;border-radius:8px;padding:9px;font-size:13px;font-weight:700;color:#0F2744;background:#fff;min-width:0}
+input[type=url],input[type=email]{flex:1 1 220px}
+.rowline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:11px 0;border-bottom:1px solid #F1EDE4;font-size:13px;color:#0F2744}
+.rowline:last-child{border-bottom:0}.rowline small{display:block;color:#64748b;font-size:11px;margin-top:2px}
+.badge{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:800}
+/* visible-acceso-shape-20261229 */.badge.pend{background:#FFF3D6;color:#8A6A1F;border:1px dashed #C99A2E}html[data-theme=dark] .badge.pend,body.dark .badge.pend{background:#000!important;color:#E8C96A!important;border-color:#C99A2E}
+.on{background:#dcfce7;color:#166534}.off{background:#fee2e2;color:#991b1b}
+.ava2{width:38px;height:38px;border-radius:50%;background:#0F2744;color:#C99A2E;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="../teacher-shell.css?v=20261229-task1closure1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><style id="visible-teacher-acceso">
+.swm-skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:99;background:#C99A2E;color:#0F2744;font-weight:800;padding:12px 18px;border-radius:12px;transition:top .2s}
+.swm-skip:focus{top:12px}
+:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.side{border-inline-end:3px solid #C99A2E}
+.brand img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px #C99A2E}
+.nav a{min-height:48px}
+.top{box-shadow:0 6px 24px rgba(15,39,68,.08)}
+.top .btn,.icon-btn,.logout-top{min-height:48px;border-radius:14px}
+.search{min-height:48px;border-radius:14px}
+.search:focus-within{box-shadow:0 0 0 3px rgba(201,154,46,.45)}
+.ava{background:#C99A2E!important;color:#0F2744!important;width:48px;height:48px}
+.crumb{color:#8A6A1F!important;font-weight:700}
+.head h1{font-size:clamp(34px,5vw,52px);color:#0F2744;line-height:1.05;margin:.1em 0}
+.head .sub{font-size:16px;line-height:1.6;max-width:68ch}
+.head .row .btn{min-height:52px;border-radius:14px;padding-inline:18px}
+.head .row .btn:hover{border-color:#C99A2E;transform:translateY(-1px)}
+.msg{border-inline-start:4px solid #C99A2E;border-radius:14px}
+.kpi{border-top:4px solid #C99A2E!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(15,39,68,.07);padding:22px}
+.kpi .v{font-size:clamp(34px,4vw,46px);color:#0F2744}
+.toast{border:2px solid #C99A2E}
+@media(max-width:640px){.head .row,.head .row .btn{width:100%}.kpis{grid-template-columns:1fr!important}}
+html[data-swm-theme="dark"] .head h1,html[data-swm-theme="dark"] .kpi .v{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.grid{gap:20px}
+.card{border-top:4px solid #C99A2E;border-radius:20px;padding:22px;margin-bottom:20px;box-shadow:0 10px 30px rgba(15,39,68,.07)}
+.card h2{font-size:clamp(22px,3vw,28px);color:#0F2744;line-height:1.2;margin-bottom:8px}
+.card .sub{font-size:15px;line-height:1.6}
+.frow{gap:12px;margin-top:14px}
+.frow label{font-size:13px;color:#33404F;display:flex;flex-direction:column;gap:6px;flex:1 1 200px}
+input,select{min-height:52px;border-radius:12px;padding:12px 14px;font-size:16px;background:#FAF8F3;color:#0F2744;width:100%;box-sizing:border-box}
+input:focus,select:focus{border-color:#C99A2E;box-shadow:0 0 0 3px rgba(201,154,46,.35);outline:none}
+.frow .btn{min-height:52px;border-radius:14px;padding-inline:20px}
+.frow .btn:hover{border-color:#C99A2E;transform:translateY(-1px)}
+.focus{background:#FAF8F3;border-inline-start:4px solid #C99A2E;border-radius:14px;padding:14px 16px;line-height:1.6}
+.rowline{padding:16px 14px;border:1px solid #E5DFD3;border-inline-start:4px solid #C99A2E;border-radius:16px;margin-bottom:12px;background:#fff;transition:box-shadow .18s,transform .18s}
+.rowline:hover,.rowline:focus-within{box-shadow:0 12px 30px rgba(15,39,68,.10);transform:translateY(-1px)}
+.rowline small{font-size:13px;line-height:1.5;color:#5B6B7D;overflow-wrap:anywhere}
+.ava2{width:48px;height:48px;background:#C99A2E;color:#0F2744;box-shadow:0 0 0 2px #0F2744}
+.badge{padding:5px 11px}
+.btn.sm{min-height:48px;border-radius:12px;padding-inline:14px}
+#list .msg,.card .msg{border:2px dashed #C99A2E;background:#FAF8F3;padding:20px;text-align:center}
+@media(max-width:640px){.card{padding:18px 16px}.frow label,.frow .btn{flex:1 1 100%;width:100%}.rowline{align-items:flex-start}.rowline .btn{flex:1}}
+html[data-swm-theme="dark"] .card{background:#000;border-color:#333;color:#fff}
+html[data-swm-theme="dark"] .card h2{color:#fff}
+html[data-swm-theme="dark"] input,html[data-swm-theme="dark"] select{background:#000;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] .rowline{background:#000;border-color:#333;color:#fff}
+html[data-swm-theme="dark"] .focus{background:#000;color:#fff}
+</style><style id="swm-acceso-visible-20261229">
+.load-alert{border:2px dashed #C99A2E;background:#FAF8F3;color:#0F2744;border-radius:14px;padding:14px 16px;margin:0 0 14px;line-height:1.6;font-weight:700}
+.load-alert[hidden]{display:none}
+.btn[aria-busy="true"],select[aria-busy="true"]{opacity:.65;cursor:wait}
+input[aria-invalid="true"]{border-color:#B91C1C;box-shadow:0 0 0 3px rgba(185,28,28,.25)}
+.rowline .badge{white-space:nowrap}
+.kpi .t,.kpi .s{line-height:1.5}
+html[data-swm-theme="dark"] body,html[data-swm-theme="dark"] .main,html[data-swm-theme="dark"] .content{background:#000!important}
+html[data-swm-theme="dark"] .card,html[data-swm-theme="dark"] .rowline,html[data-swm-theme="dark"] .kpi{background:#000!important;border-color:#C99A2E;color:#fff}
+html[data-swm-theme="dark"] input,html[data-swm-theme="dark"] select{background:#000!important;color:#fff;border-color:#C99A2E}
+html[data-swm-theme="dark"] .focus,html[data-swm-theme="dark"] .load-alert,html[data-swm-theme="dark"] #list .msg{background:#000!important;color:#fff}
+html[data-swm-theme="dark"] .rowline small,html[data-swm-theme="dark"] .card .sub,html[data-swm-theme="dark"] .head .sub{color:#E5E7EB}
+@media(max-width:640px){.rowline .frow{width:100%}.rowline .frow label{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.rowline,.head .row .btn,.frow .btn{transition:none!important;transform:none!important}}
+@media print{.side,.top,.toast,.head .row,.swm-skip{display:none!important}.card,.rowline,.kpi{box-shadow:none!important;break-inside:avoid}}
+</style><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><a class="swm-skip" href="#contenido">Saltar al contenido</a>
+<div class="shell" id="shell"><aside class="side"><div class="side-top">
+<div class="brand"><img src="/favicon.svg" alt="" aria-hidden="true" width="120" height="120"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Mohamed</div></div></div>
+<nav class="nav" id="nav" aria-label="Panel del profesor"><a href="/app/profesor/" class=""><span>▦</span><span class="lbl">Inicio</span></a><a href="/app/profesor/" class=""><span>▦</span><span class="lbl">Panel del profesor</span></a><a href="/app/alumnos/" class=""><span>▦</span><span class="lbl">Gestión de alumnos</span></a><a href="/app/rendimiento/" class=""><span>▦</span><span class="lbl">Rendimiento y notas</span></a><a href="/app/tareas/" class=""><span>▦</span><span class="lbl">Tareas y entregas</span></a><a href="/app/calendario/" class=""><span>▦</span><span class="lbl">Calendario y clases</span></a><a href="/sesiones/" class=""><span>▦</span><span class="lbl">Sesiones</span></a><a href="/sesiones/" class=""><span>▦</span><span class="lbl">Contenido multimedia</span></a><a href="/app/acceso/" class="on" aria-current="page"><span aria-hidden="true">▦</span><span class="lbl">Acceso y Zoom</span></a><a href="/app/herramientas/" class=""><span>▦</span><span class="lbl">Configuración</span></a></nav></div>
+<div class="foot"><button class="logout-btn" type="button">⏻ Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
+<div class="main"><header class="top">
+<button type="button" class="icon-btn" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="shell"><span aria-hidden="true">☰</span></button>
+<div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" autocomplete="off" aria-label="Buscar en acceso y Zoom" aria-describedby="countSt" placeholder="Buscar estudiante, correo, grupo..."></div>
+<a class="btn" href="/app/calendario/">Sesión de hoy</a><a class="btn" href="/app/profesor/">Avisos</a>
+<a class="btn navy" href="/app/herramientas/">▶ Iniciar clase</a>
+<button class="logout-top" type="button">⏻ Salir</button><div class="user"><div class="ava">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+</header>
+<main class="content" id="contenido"><section style="background:#FAF8F3;color:#0F2744;font-family:Inter,system-ui,sans-serif;overflow-x:clip">
+<div class="crumb">Panel del profesor › Acceso y Zoom</div>
+<div class="head"><div><h1>Acceso de estudiantes </h1><p class="sub">Da acceso, cambia grupo y nivel, suspende o reactiva, y modifica los enlaces de Zoom. Todo real, sin datos de ejemplo.</p></div>
+<div class="row" style="flex:0 1 auto"><a class="btn" href="/app/alumnos/">Gestión de alumnos</a><a class="btn navy" href="/app/profesor/">Panel BI</a></div></div>
+<div class="msg" id="msg" role="status" aria-live="polite">Cargando acceso real…</div>
+<div class="load-alert" id="loadAlert" role="alert" hidden></div>
+<section class="kpis" id="kpis" aria-label="Resumen de acceso y Zoom"></section>
+<div class="grid">
+<section class="card" aria-labelledby="addStudentTitle"><h2 id="addStudentTitle"><span aria-hidden="true">➕</span> Dar acceso a un estudiante</h2><p class="sub">Se guarda en la lista de acceso. El estudiante entra con su correo en la página de inicio de sesión.</p>
+<div class="frow"><label for="nName">Nombre <input id="nName" maxlength="80" autocomplete="name" aria-describedby="addSt" placeholder="Nombre del estudiante"></label>
+<label for="nEmail">Correo <input id="nEmail" maxlength="120" type="email" autocomplete="email" inputmode="email" aria-describedby="addSt" placeholder="correo@ejemplo.com"></label></div>
+<div class="frow"><label for="nPhone">WhatsApp <input id="nPhone" maxlength="24" type="tel" aria-describedby="addSt" autocomplete="tel" inputmode="tel" placeholder="2010..."></label>
+<label for="nGroup">Grupo <select id="nGroup"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+<label for="nLevel">Nivel <select id="nLevel"><option>B1.1</option><option>A1.1</option><option>A1.2</option><option>A1.3</option><option>A2.1</option><option>A2.2</option><option>A2.3</option><option>B1.2</option><option>B1.3</option><option>B2.1</option><option>B2.2</option><option>B2.3</option></select></label></div>
+<div class="frow"><button type="button" class="btn gold" id="addBtn">✓ Dar acceso</button><span class="sub" id="addSt" role="status" aria-live="polite"></span></div>
+<div class="focus">Invitación lista para enviar: después de dar acceso, usa «Invitar» en su tarjeta (WhatsApp o copiar mensaje).</div>
+</section>
+<section class="card" aria-labelledby="zoomTitle"><h2 id="zoomTitle">Enlaces de Zoom</h2><p class="sub">Parte 1 y Parte 2. Al guardar, los estudiantes y el calendario usan estos enlaces. Si caducan, pega aquí los nuevos y guarda: no hay que tocar código.</p>
+<div class="frow"><label for="z1">Enlace 1</label><input type="url" id="z1" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="zoomSt zoomNow" placeholder="https://zoom.us/j/..."></div>
+<div class="frow"><label for="z2">Enlace 2</label><input type="url" id="z2" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="zoomSt zoomNow" placeholder="https://zoom.us/j/... (Parte 2)"></div>
+<div class="frow"><button type="button" class="btn navy" id="saveZoom">Guardar enlaces</button>
+<button type="button" class="btn" id="testZoom">Probar Enlace 1 ↗</button><span class="sub" id="zoomSt" role="status" aria-live="polite"></span></div>
+<div class="focus" id="zoomNow">Cargando enlaces actuales…</div>
+</section>
+</div>
+<section class="card" aria-labelledby="studentsTitle"><h2 id="studentsTitle">Estudiantes con acceso</h2><p class="sub">Activa o suspende, cambia grupo/nivel al instante, invita por WhatsApp o borra el acceso.</p>
+<div class="frow"><label for="fGroup">Grupo <select id="fGroup"><option value="">Todos</option></select></label>
+<label for="fState">Estado <select id="fState"><option value="">Todos</option><option value="activo">Con acceso</option><option value="pendiente">Pendientes</option><option value="suspendido">Suspendidos</option><option value="sin">Sin confirmar</option></select></label>
+<span class="sub" id="countSt" role="status" aria-live="polite"></span></div>
+<div id="list" style="margin-top:8px"></div></section>
+<p class="foot-note" id="footNote"></p>
+</section></main></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module">
+import{initializeApp,getApps,getApp}from"/assets/preview-student-firebase-stub.js";
+import{getAuth,onAuthStateChanged}from"/assets/preview-student-firebase-stub.js";
+import{getFirestore,collection,getDocs,doc,updateDoc,addDoc,getDoc,setDoc,deleteDoc}from"/assets/preview-student-firebase-stub.js";
+import{esc as _esc,clean}from"../teacher-bi-state.js?v=20261229-bistate1";
+const esc=v=>_esc(clean(v));
+const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=getApps().length?getApp():initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const NAV=[["Inicio","/"],["Panel del profesor","/app/profesor/"],["Gestión de alumnos","/app/alumnos/"],["Rendimiento y notas","/app/rendimiento/"],["Tareas y entregas","/app/tareas/"],["Calendario y clases","/app/calendario/"],["Sesiones","/sesiones/"],["Contenido multimedia","/es/videos/"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"],["Conversación","/comunidad/"]];
+$("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===8?"on":""}"${i===8?' aria-current="page"':""}><span aria-hidden="true">▦</span><span class="lbl">${n[0]}</span></a>`).join("");
+const _cb=$("collapse");if(_cb)_cb.onclick=()=>$("shell").classList.toggle("closed");$("burger").onclick=()=>$("shell").classList.toggle("open");
+/* swm-teacher-storage-visible-20261229 */
+const storeGet=(k,d="")=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+const storeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+let students=[],settings={},loadErrors=[];
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),3200)};
+/* swm-acceso-shape-visible-20261229: pendiente no es «con acceso»,
+   un nivel ausente no se inventa B1.1, un enlace guardado inválido no
+   es «Listo» y latest@ no es una cuenta de prueba. */
+const txtA=v=>typeof v==="string"?clean(v).trim():"";
+const emA=s=>{const e=txtA(s&&(s.email||s.correo)).toLowerCase();return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)?e:""};
+const nmA=s=>txtA(s&&(s.name||s.nombre||s.displayName))||(emA(s)?emA(s).split("@")[0]:"")||txtA(s&&s.id);
+const lvA=s=>{const l=txtA(s&&(s.level||s.nivel)).toUpperCase();return /^(A1|A2|B1|B2)\.[123]$/.test(l)?l:""};
+const grA=s=>{const g=txtA(s&&(s.group||s.grupo||s.groupId)).replace(/^grupo\s+/i,"").toUpperCase();return /^[A-Z0-9][A-Z0-9 -]{0,23}$/.test(g)?g:""};
+const boolA=v=>v===true||v===1||(typeof v==="string"&&["true","1","si","sí"].includes(v.trim().toLowerCase()))?true:v===false||v===0||(typeof v==="string"&&["false","0","no"].includes(v.trim().toLowerCase()))?false:null;
+const normA=v=>txtA(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const stateA=s=>{if(!s||typeof s!=="object")return"sin";if(s._conflicto)return"sin";
+ if((s.status!==undefined&&s.status!==null&&s.status!==""&&typeof s.status!=="string")||(s.estado!==undefined&&s.estado!==null&&s.estado!==""&&typeof s.estado!=="string"))return"sin";
+ const st=normA(s.status||s.estado),act=boolA(s.active),acc=boolA(s.access),sus=boolA(s.suspended);
+ const pos=st==="activo"||st==="active"||act===true||acc===true;
+ const neg=st==="suspendido"||st==="suspended"||st==="inactivo"||st==="inactive"||sus===true||act===false||acc===false;
+ const pend=st==="pendiente"||st==="pending";
+ if(pend&&(pos||neg))return"sin";if(pos&&neg)return"sin";
+ if(pend)return"pendiente";if(neg)return"suspendido";if(pos)return"activo";
+ if(st)return"sin";return"activo"};
+const stateLblA=s=>({activo:"Con acceso",pendiente:"Pendiente",suspendido:"Suspendido",sin:"Sin confirmar"})[stateA(s)];
+const activeOf=s=>stateA(s)==="activo";
+const phoneOf=s=>{const raw=s&&(s.phone||s.whatsapp||s.telefono);const d=(typeof raw==="string"||typeof raw==="number"?String(raw):"").replace(/[^0-9]/g,"");return d.length>=8&&d.length<=15?d:""};
+const testA=s=>{const e=emA(s),local=e.split("@")[0]||"";return /(^|[._-])(test|prueba|example)([._-]|$)/.test(local)||e.endsWith("@example.com")||/^(test|prueba|example)\b/i.test(nmA(s))};
+const mergeA=(prev,row)=>{const out={...(prev||{})};for(const k of Object.keys(row||{})){const v=row[k];if(v!==undefined&&v!==null&&v!=="")out[k]=v}
+ if(prev&&stateA(prev)!==stateA(row)&&(txtA(prev.status)||boolA(prev.active)!==null||boolA(prev.access)!==null||boolA(prev.suspended)!==null)&&(txtA(row.status)||boolA(row.active)!==null||boolA(row.access)!==null||boolA(row.suspended)!==null))out._conflicto=true;return out};
+async function grab(col,label){try{const snap=await getDocs(collection(db,col));return snap.docs.map(d=>({id:d.id,_col:col,...d.data()}))}catch(e){loadErrors.push(label||col);return[]}}
+async function d1Zoom(method,body){try{/* swm-api-timeout-visible-20261229 */const u=auth.currentUser;if(!u)return null;
+ const ctl=("AbortController" in window)?new AbortController():null;
+ const timer=ctl?setTimeout(()=>ctl.abort(),15000):null;
+ const t=await Promise.race([u.getIdToken(),
+  new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))]);
+ const r=await fetch("/api/settings/zoom",{method,signal:ctl?ctl.signal:undefined,headers:{authorization:"Bearer "+t,...(body?{"content-type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+ if(timer)clearTimeout(timer);
+ const d=await r.json().catch(()=>null);return r.ok&&d&&d.ok?d:null}catch(e){return null}}
+async function load(){
+ loadErrors=[];
+ const [a,b]=await Promise.all([grab("students","la lista de estudiantes"),grab("allowed_students","la lista de accesos")]);
+ const byEmail=new Map();
+ [...b,...a].forEach(s=>{if(!s||typeof s!=="object")return;const k=(emA(s)||txtA(s.id)).toLowerCase();if(k)byEmail.set(k,mergeA(byEmail.get(k),s))});
+ students=[...byEmail.values()].filter(s=>!testA(s));
+ const setSettings=(raw,fuente)=>{if(!raw||typeof raw!=="object")return false;
+  const z1=txtA(raw.zoom_url1||raw.zoom_url),z2=txtA(raw.zoom_url2);
+  if(!z1&&!z2)return false;
+  settings={zoom_url1:z1,zoom_url2:z2,fuente,z1ok:!!z1&&zoomUrlOk(z1),z2ok:!!z2&&zoomUrlOk(z2),invalido:!!((z1&&!zoomUrlOk(z1))||(z2&&!zoomUrlOk(z2)))};return true};
+ settings={};
+ const dz=await d1Zoom("GET");let zoomFound=setSettings(dz,"tu cuenta");
+ if(!zoomFound){try{const d=await getDoc(doc(db,"class_settings","main"));if(d.exists())zoomFound=setSettings(d.data(),"la copia anterior")}catch(e){}}
+ if(!zoomFound){try{setSettings(JSON.parse(localStorage.getItem("swm_class_settings")||"{}"),"este navegador")}catch(e){}}
+ $("z1").value=settings.zoom_url1||"";$("z2").value=settings.zoom_url2||"";
+ $("zoomNow").textContent=(settings.invalido?"Hay un enlace de Zoom guardado que no es válido: no está activo para la clase. Pega el enlace correcto y guarda.":settings.z1ok?"Enlace 1 activo para la clase. Parte 2: "+(settings.z2ok?"lista.":"pendiente de añadir."):"Todavía no hay enlace de Zoom guardado.")+(settings.fuente?" Fuente: "+settings.fuente+".":"");
+ const groups=[...new Set(["A","B","C","D",...students.map(grA).filter(Boolean)])];
+ $("fGroup").innerHTML='<option value="">Todos</option>'+groups.map(g=>`<option value="${esc(g)}">Grupo ${esc(g)}</option>`).join("");
+ render();
+ const alertBox=$("loadAlert");
+ if(loadErrors.length){alertBox.hidden=false;alertBox.textContent="No se pudo cargar: "+loadErrors.join(", ")+". Los conteos visibles pueden estar incompletos; no son ceros reales."}
+ else{alertBox.hidden=true;alertBox.textContent=""}
+ $("msg").textContent=(loadErrors.length?"Acceso cargado con avisos · ":"Acceso real cargado · ")+students.length+" estudiante(s) · hora de El Cairo "+new Date().toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit"});
+ $("footNote").textContent="Si un cambio no se guarda, esta página lo dice y el acceso queda como estaba. Revisa tu conexión e inténtalo otra vez.";
+}
+function render(){
+ const words=normA($("q").value).split(/\s+/).filter(Boolean),fg=$("fGroup").value,fs=$("fState").value;
+ const on=students.filter(activeOf).length,susp=students.filter(s=>stateA(s)==="suspendido").length,pend=students.length-on-susp;
+ $("kpis").innerHTML=[["Estudiantes",students.length,"en la lista de acceso"],["Con acceso",on,"pueden entrar"],["Sin acceso",students.length-on,susp+" suspendido(s) · "+pend+" pendiente o sin confirmar"],["Zoom",settings.z1ok?"Listo":settings.invalido?"Revisar":"Pendiente",settings.z1ok?(settings.z2ok?"Parte 1 y 2":"solo Parte 1"):"sin enlace válido confirmado"]].map(k=>`<div class="swm-kpi-card kpi" aria-label="${k[0]}: ${k[1]}, ${k[2]}"><div class="t"><span>${k[0]}</span></div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("");
+ const rows=students.filter(s=>(!fg||grA(s)===fg)&&(!fs||stateA(s)===fs)&&words.every(w=>normA(nmA(s)+" "+emA(s)+" "+grA(s)+" "+lvA(s)+" "+stateLblA(s)).includes(w)));
+ $("countSt").textContent=rows.length+" de "+students.length+" mostrado(s)";
+ $("list").innerHTML=rows.length?rows.map(s=>{
+  const i=students.indexOf(s),act=activeOf(s),st=stateA(s),lbl=stateLblA(s),ini=(nmA(s)||"?").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+  const grpOpts=(["A","B","C","D"].includes(grA(s))?"":`<option value="" selected>${grA(s)?esc(grA(s)):"Sin grupo"}</option>`)+["A","B","C","D"].map(g=>`<option ${grA(s)===g?"selected":""}>${g}</option>`).join("");
+  const lvlOpts=(lvA(s)?"":'<option value="" selected>Sin confirmar</option>')+["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"].map(g=>`<option ${lvA(s)===g?"selected":""}>${g}</option>`).join("");
+  return `<article class="rowline" aria-label="${esc(nmA(s)||"Sin nombre")}"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="ava2" aria-hidden="true">${esc(ini)}</div><div><b>${esc(nmA(s)||"Sin nombre")}</b> <span class="badge ${act?"on":st==="suspendido"?"off":"pend"}" aria-label="Estado: ${lbl}">${lbl}</span><small>${esc(emA(s)||"sin correo")} · Grupo ${esc(grA(s)||"—")} · ${esc(lvA(s)||"Nivel sin confirmar")}${phoneOf(s)?" · WhatsApp "+esc(phoneOf(s)):""}</small></div></div>
+  <div class="frow" style="margin:0"><label>Grupo <select data-g="${i}" aria-label="Grupo de ${esc(nmA(s)||"estudiante")}">${grpOpts}</select></label>
+  <label>Nivel <select data-l="${i}" aria-label="Nivel de ${esc(nmA(s)||"estudiante")}">${lvlOpts}</select></label>
+  <button type="button" class="btn sm" data-invite="${i}" aria-label="Invitar a ${esc(nmA(s)||"estudiante")}">Invitar</button>
+  <button type="button" class="btn sm ${act?"":"gold"}" data-toggle="${i}" aria-label="${act?"Suspender":st==="suspendido"?"Reactivar":"Dar"} acceso de ${esc(nmA(s)||"estudiante")}">${act?"Suspender":st==="suspendido"?"Reactivar":"Dar acceso"}</button>
+  <button type="button" class="btn sm" data-del="${i}" aria-label="Borrar acceso de ${esc(nmA(s)||"estudiante")}">Borrar</button></div></article>`}).join("")
+  :'<p class="sub">'+(loadErrors.length&&!students.length?"No se pudo cargar la lista de estudiantes. Revisa el aviso de arriba; no significa que haya cero estudiantes.":"Ningún estudiante con ese filtro. Da acceso arriba con nombre y correo.")+'</p>';
+ document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggle(students[+b.dataset.toggle],b));
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>del(students[+b.dataset.del],b));
+ document.querySelectorAll("[data-invite]").forEach(b=>b.onclick=()=>invite(students[+b.dataset.invite]));
+ document.querySelectorAll("[data-g]").forEach(sel=>sel.onchange=()=>patch(students[+sel.dataset.g],{group:sel.value,grupo:sel.value},"Grupo cambiado a "+sel.value,sel));
+ document.querySelectorAll("[data-l]").forEach(sel=>sel.onchange=()=>patch(students[+sel.dataset.l],{level:sel.value,nivel:sel.value},"Nivel cambiado a "+sel.value,sel));
+}
+const setBusy=(el,on)=>{if(!el)return;el.disabled=!!on;el.setAttribute("aria-busy",String(!!on))};
+async function writeBoth(s,data){
+ let ok=0,fail=0;
+ for(const col of["students","allowed_students"]){
+  const id=txtA(s&&s.id)||emA(s);if(!id){fail++;continue}try{await setDoc(doc(db,col,id),data,{merge:true});ok++}catch(e){fail++}
+ }
+ return{ok,fail};
+}
+async function patch(s,data,msg,el){
+ setBusy(el,true);
+ try{
+  const r=await writeBoth(s,data);
+  if(r.ok){Object.assign(s,data);render();toast("✓ "+msg+(r.fail?" (guardado en una lista; la otra no lo guardó)":""))}
+  else toast("No se pudo guardar: el acceso sigue como estaba. Inténtalo otra vez.");/* swm-teacher-error-visible-20261229 */
+ }finally{setBusy(el,false)}
+}
+async function toggle(s,btn){
+ const next=!activeOf(s);
+ await patch(s,{active:next,access:next,suspended:!next,status:next?"activo":"suspendido"},next?"Acceso dado a "+nmA(s):"Acceso suspendido para "+nmA(s),btn);
+}
+async function del(s,btn){
+ if(!confirm("¿Borrar el acceso de "+(nmA(s)||emA(s))+"?"))return;
+ setBusy(btn,true);
+ try{
+  let ok=0,fail=0;const id=txtA(s&&s.id)||emA(s);for(const col of["students","allowed_students"]){if(!id){fail++;continue}try{await deleteDoc(doc(db,col,id));ok++}catch(e){fail++}}
+  if(ok){students=students.filter(x=>x!==s);render();toast("✓ Acceso borrado"+(fail?" (una lista no lo borró; puede reaparecer al recargar)":""))}
+  else toast("No se pudo borrar el acceso: sigue como estaba. Inténtalo otra vez.");
+ }finally{setBusy(btn,false)}
+}
+function invite(s){
+ const extra=[grA(s)?"Grupo "+grA(s):"",lvA(s)?"Nivel "+lvA(s):""].filter(Boolean).join(" · ");
+ const msg="Hola "+(nmA(s)||"")+" Ya tienes acceso a Spanish with Mo. Entra aquí con tu correo "+(emA(s)||"registrado")+": "+location.origin+"/login/"+(extra?" — "+extra:"")+". ¡Nos vemos en clase!";
+ const ph=phoneOf(s);
+ /* swm-teacher-open-visible-20261229 */if(ph){if(!window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(msg),"_blank","noopener"))toast("El navegador bloqueó la ventana de WhatsApp: permite las ventanas emergentes y pulsa Invitar otra vez. Nada se envió todavía.")}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(()=>toast("Sin WhatsApp registrado: mensaje copiado para pegarlo")).catch(()=>toast("Sin WhatsApp registrado y no se pudo copiar el mensaje"))}
+ else toast("Sin WhatsApp registrado y este navegador no permite copiar el mensaje");
+}
+["nName","nEmail"].forEach(id=>$(id).addEventListener("input",()=>$(id).removeAttribute("aria-invalid")));
+$("addBtn").onclick=async()=>{
+ const name=$("nName").value.trim(),email=$("nEmail").value.trim().toLowerCase(),phoneRaw=$("nPhone").value.trim(),phoneDigits=phoneRaw.replace(/[^0-9]/g,"");
+ const emailOk=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email),phoneOk=!phoneRaw||(phoneDigits.length>=8&&phoneDigits.length<=15);
+ if(!name||!emailOk||!phoneOk){
+  if(!name)$("nName").setAttribute("aria-invalid","true");else $("nName").removeAttribute("aria-invalid");
+  if(!emailOk)$("nEmail").setAttribute("aria-invalid","true");else $("nEmail").removeAttribute("aria-invalid");
+  if(!phoneOk)$("nPhone").setAttribute("aria-invalid","true");else $("nPhone").removeAttribute("aria-invalid");
+  $("addSt").textContent=!phoneOk?"El WhatsApp debe tener de 8 a 15 dígitos, o quedar vacío. Todavía no se guardó nada.":"Escribe nombre y un correo válido.";(!name?$("nName"):!emailOk?$("nEmail"):$("nPhone")).focus();return}
+ $("nPhone").removeAttribute("aria-invalid");
+ setBusy($("addBtn"),true);
+ const data={name,nombre:name,email,correo:email,phone:$("nPhone").value.trim(),whatsapp:$("nPhone").value.trim(),group:$("nGroup").value,grupo:$("nGroup").value,level:$("nLevel").value,nivel:$("nLevel").value,active:true,access:true,suspended:false,status:"activo",created_at:new Date().toISOString()};
+ try{
+  const r=await writeBoth({id:email},data);
+  if(r.ok){$("addSt").textContent="✓ Acceso dado a "+name+" ("+email+")"+(r.fail?" (guardado en una lista; la otra no lo guardó)":"");toast("✓ Acceso dado a "+name);$("nName").value="";$("nEmail").value="";$("nPhone").value="";load()}
+  else $("addSt").textContent="No se pudo dar el acceso: todavía no quedó guardado. Tus datos siguen aquí; inténtalo otra vez.";
+ }finally{setBusy($("addBtn"),false)}
+};
+/* swm-acceso-zoom-visible-20261229: guardar sin validar podía borrar
+   el enlace activo de la clase o guardar una dirección no segura, y
+   los mensajes nombraban la infraestructura interna y afirmaban un
+   rechazo sin prueba. Ahora se valida antes de escribir nada. */
+const zoomUrlOk=u=>{try{const x=new URL(u);return x.protocol==="https:"&&!x.username&&!x.password&&x.hostname.includes(".")}catch(e){return false}};
+const zoomInvalido=(id,msg)=>{$(id).setAttribute("aria-invalid","true");$("zoomSt").textContent=msg+" Todavía no se guardó nada y los enlaces anteriores no cambiaron.";$(id).focus()};
+["z1","z2"].forEach(id=>$(id).addEventListener("input",()=>$(id).removeAttribute("aria-invalid")));
+$("saveZoom").onclick=async()=>{
+ const z1=$("z1").value.trim(),z2=$("z2").value.trim();
+ if(!zoomUrlOk(z1)){zoomInvalido("z1","Escribe el Enlace 1 completo y seguro, empezando por https://.");return}
+ if(z2&&!zoomUrlOk(z2)){zoomInvalido("z2","El Enlace 2 debe empezar por https:// o quedar vacío.");return}
+ $("z1").removeAttribute("aria-invalid");$("z2").removeAttribute("aria-invalid");
+ setBusy($("saveZoom"),true);
+ try{
+ settings={zoom_url1:z1,zoom_url2:z2,z1ok:true,z2ok:!!z2,invalido:false};
+ const localOk=storeSet("swm_class_settings",JSON.stringify(settings));
+ const dz=await d1Zoom("PUT",settings);
+ let fb=false;try{await setDoc(doc(db,"class_settings","main"),{...settings,updated_at:new Date().toISOString()},{merge:true});fb=true}catch(e){}
+ if(dz){$("zoomSt").textContent="✓ Enlaces de Zoom guardados para todos."+(localOk?"":" este navegador no pudo guardar su copia.");toast(localOk?"Enlaces de Zoom guardados":"Zoom guardado; sin copia en este navegador");render()}
+ else if(fb){$("zoomSt").textContent="✓ Enlaces guardados en la copia anterior. La copia principal no lo confirmó; revísalos antes de la clase."+(localOk?"":" este navegador no pudo guardar su copia.");toast("Zoom guardado en la copia anterior");render()}
+ else if(localOk){$("zoomSt").textContent="Guardado solo en este navegador. Todavía no se confirmó para todos; los alumnos pueden seguir viendo los enlaces anteriores.";toast("Zoom guardado solo en este navegador")}
+ else{$("zoomSt").textContent="No se pudo guardar y no se confirmó ningún cambio. Los enlaces siguen escritos arriba; inténtalo otra vez.";toast("Zoom no guardado")}
+ }finally{setBusy($("saveZoom"),false)}
+};
+$("testZoom").onclick=()=>{const u=$("z1").value.trim();if(!zoomUrlOk(u)){zoomInvalido("z1","Escribe el Enlace 1 completo y seguro, empezando por https://.");return}$("z1").removeAttribute("aria-invalid");if(!window.open(u,"_blank","noopener"))toast("El navegador bloqueó la ventana de Zoom: permite las ventanas emergentes y pulsa otra vez")};
+$("q").oninput=render;$("fGroup").onchange=render;$("fState").onchange=render;
+/* swm-gate-timeout-visible-20261229: un fallo al comprobar la cuenta
+   no es «eres alumno»: null = no confirmado (reintentar), false =
+   confirmado sin rol de profesor. Antes cualquier fallo de red
+   expulsaba al profesor a /panel/ diciendo «Solo para el profesor»,
+   y sin timeout la comprobación podía colgar para siempre. */
+const swmIsTeacher=async u=>{const ctl=("AbortController" in window)?new AbortController():null;
+ const timer=ctl?setTimeout(()=>ctl.abort(),15000):null;
+ try{const t=await Promise.race([u.getIdToken(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))]);
+  const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t},signal:ctl?ctl.signal:undefined});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok||!j||typeof j.role!=="string")return null;
+  return j.role==="owner"||j.role==="teacher";
+ }catch(e){return null}finally{if(timer)clearTimeout(timer)}};
+const swmGateError=()=>{const m=$("msg");m.setAttribute("role","alert");
+ m.innerHTML='No se pudo comprobar tu cuenta de profesor. No significa que seas alumno ni que hayas perdido el acceso: puede ser tu conexión. <button type="button" class="btn navy" id="gateRetry">Reintentar</button> <a class="btn" href="/login/">Entrar otra vez</a>';
+ const b=$("gateRetry");if(b){b.onclick=()=>location.reload();b.focus()}};
+const swmStudentOut=()=>{location.replace("/panel/")};
+onAuthStateChanged(auth,async u=>{if(!u){$("msg").innerHTML='Inicia sesión como profesor para gestionar el acceso. <a href="/login/">Ir a iniciar sesión</a>';return}const esProf=await swmIsTeacher(u);if(esProf===null){swmGateError();return}if(!esProf){$("msg").textContent="Solo para el profesor. Te llevo a tu panel de alumno…";swmStudentOut();return}load()});
+</script><script type="module" src="../teacher-shell.js?v=20261229-searchshape1"></script><script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script>
+<script>(function(){var b=document.getElementById('burger'),s=document.getElementById('shell');if(!b||!s)return;
+b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','shell');
+function sync(){var o=s.classList.contains('open');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}
+b.addEventListener('click',function(){setTimeout(sync,0)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&s.classList.contains('open')){s.classList.remove('open');sync();b.focus()}});})();</script>
+</body></html>

@@ -14,7 +14,7 @@ document.head.appendChild(sc)})();
  function enhance(){
   if(!document.body)return;
   var main=document.querySelector('main,.main,.content,#app,#root')||document.querySelector('h1');
-  if(main&&!document.querySelector('#swm-skip,.skip,.skip-link,[data-skip-link]')){
+  if(main&&!document.querySelector('#swm-skip,.swm-skip,.skip,.skip-link,[data-skip-link]') /* critical2 D28: pages already carrying .swm-skip got a duplicate */){
    if(!main.id)main.id='contenido';
    if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
    var a=document.createElement('a');a.id='swm-skip';a.className='swm-skip';
@@ -38,17 +38,25 @@ document.head.appendChild(sc)})();
    ['noopener','noreferrer'].forEach(function(t){if(rel.indexOf(t)<0)rel.push(t)});
    a.setAttribute('rel',rel.join(' '));
   });
+  /* critical2 D28: one active source — exact wins, else longest section
+     prefix; aria-current and .on always move together (was: aria stripped
+     on subroutes while .on stayed, mobile/sidebar disagreed). */
   var grupos=new Map();
-  document.querySelectorAll('.nav a,.sidebar a,.side a,header nav a,.swm-menu a').forEach(function(a){
+  document.querySelectorAll('.nav a,.sidebar a,.side a,header nav a,.swm-menu a,.mobile-nav a').forEach(function(a){
    if(a.closest('.stepbar,.menu-pasos')||a.getAttribute('aria-current')==='step')return;
-   var grupo=a.closest('nav,.sidebar,.side,.swm-menu,header')||document.body;
-   var exacta=false;
+   var grupo=a.closest('nav,.sidebar,.side,.swm-menu,header,.mobile-nav')||document.body;
+   var score=0;
    try{var u=new URL(a.href,location.href);
-    exacta=u.origin===location.origin&&ruta(u.pathname)===ruta(location.pathname)&&(!u.hash||u.hash===location.hash);
+    if(u.origin===location.origin&&(!u.hash||u.hash===location.hash)){
+     if(ruta(u.pathname)===ruta(location.pathname))score=1000;
+     else if(u.pathname.length>1&&location.pathname.indexOf(u.pathname)===0)score=u.pathname.length;
+    }
    }catch(e){}
-   if(exacta&&!grupos.has(grupo)){grupos.set(grupo,a);a.setAttribute('aria-current','page')}
-   else if(a.getAttribute('aria-current')==='page')a.removeAttribute('aria-current');
+   var prev=grupos.get(grupo);
+   if(score&&(!prev||score>prev.score))grupos.set(grupo,{a:a,score:score});
+   a.removeAttribute('aria-current');a.classList.remove('on');
   });
+  grupos.forEach(function(v){v.a.setAttribute('aria-current','page');v.a.classList.add('on')});
  }
  var pendiente=false;
  function programar(){

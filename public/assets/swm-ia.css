@@ -187,3 +187,10 @@ p{text-wrap:pretty}
  .ia-menu-btn{width:44px;height:44px;flex:0 0 44px}
  header .swm-lang-btn,header #swm-theme-btn{width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px}
 }
+
+/* critical2-rtl D28: Arabic letter-spacing disconnects joining; flip
+   directional breadcrumb/arrow glyphs, keep numbers/email LTR. */
+[dir="rtl"] .ia-group,[dir="rtl"] .crumb,[dir="rtl"] .ia-crumb{letter-spacing:0;text-transform:none}
+[dir="rtl"] .ia-crumb,[dir="rtl"] .crumb{direction:rtl}
+[dir="rtl"] .ia-arrow,[dir="rtl"] .ls-arrow{display:inline-block;transform:scaleX(-1)}
+[dir="rtl"] input[type="email"],[dir="rtl"] input[type="url"],[dir="rtl"] input[type="tel"]{direction:ltr;text-align:left}

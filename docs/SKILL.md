@@ -109,3 +109,9 @@ Single catalog: `docs/RECURSOS-GITHUB.md` §Catálogo permanente. Pre-task: revi
   only that section server-side from the single es/clase/ source.
 - Extracted section is hidden by legacy CSS and shell/theme scripts
   inject duplicate chrome: force visible, strip those scripts. D27.
+
+## Critical continuation (2026-12-30, PROVISIONAL)
+- Teacher pages must be generated into public/ by sync or Preview
+  shows 404 while reports claim a rebuilt dashboard (D28). Synthetic
+  teacher data is labelled "de prueba", writes saved:false.
+- aria-current and .on are one state: exact > longest prefix.

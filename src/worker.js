@@ -30,6 +30,40 @@ const API = {
   "/api/settings/contact": () => json({ ok: true, whatsapp: "", email: "" }),
   "/api/auth-mode": () => json({ ok: true, mode: "student" }),
 };
+
+// critical2-20261230 D28 · Teacher platform in Preview (synthetic only).
+// Root cause: app/* teacher pages were absent from public/ (404) and no
+// synthetic teacher API existed, so Mohamed never saw the teacher rebuild.
+// Owner-only Access + synthetic "de prueba" data; writes never persist.
+const T_STUDENTS=[
+ {id:1,d1_id:1,full_name:"Alumno de prueba",name:"Alumno de prueba",email:"alumno@preview.invalid",level:"B1.1",group_id:1,grupo:"B1.1 mañana",status:"active"},
+ {id:2,d1_id:2,full_name:"Solicitud de prueba",name:"Solicitud de prueba",email:"solicitud@preview.invalid",level:"B1.1",group_id:null,grupo:"",status:"pending"}];
+const T_GROUPS=[{id:1,name:"B1.1 mañana",level:"B1.1"}];
+const T_SUBS=[{id:1,d1_id:1,student_id:1,full_name:"Alumno de prueba",title:"Tarea de prueba",body:"Texto de prueba para revisar.",score:null,reviewed_at:null,submitted_at:"2026-12-30 10:00:00",status:"submitted"}];
+function teacherApi(path,method){
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{day:d.toISOString().slice(0,10),actividad:i===6?1:0,entregas:i===6?1:0,nuevos:i===6?1:0}});
+  const GET={
+   "/api/teacher-summary":()=>json({ok:true,preview:true,counts:{active:1,pending:1},days,levels:[{level:"B1.1",n:2,activos:1}],pending:[T_STUDENTS[1]],subs:T_SUBS,attention:[{full_name:"Alumno de prueba",level:"B1.1",grupo:"B1.1 mañana",errores:0,sin_corregir:1}]}),
+   "/api/groups":()=>json({ok:true,preview:true,items:T_GROUPS}),
+   "/api/students":()=>json({ok:true,preview:true,items:T_STUDENTS}),
+   "/api/notifications":()=>json({ok:true,preview:true,items:[],unread:0,pending_students:1}),
+   "/api/settings/whatsapp":()=>json({ok:true,preview:true,whatsapp_business:"",whatsapp_templates:{}}),
+   "/api/settings/zoom":()=>json({ok:true,preview:true,zoom_url1:"",zoom_url2:""}),
+   "/api/sessions":()=>json({ok:true,preview:true,items:[]}),
+   "/api/tasks":()=>json({ok:true,preview:true,items:[]}),
+   "/api/submissions":()=>json({ok:true,preview:true,items:T_SUBS}),
+   "/api/staff-roles":()=>json({ok:true,preview:true,items:[]}),
+   "/api/group-content":()=>json({ok:true,preview:true,items:[{group_id:1,session:1,visible:true,assigned:true}]}),
+   "/api/placement":()=>json({ok:true,preview:true,items:[]}),
+  };
+  if(method==="GET"&&GET[path])return GET[path]();
+  if(method==="GET"&&/^\/api\/students\/\d+\/profile$/.test(path))return json({ok:true,preview:true,student:T_STUDENTS[0],submissions:T_SUBS,mistakes:[],feedback:[]});
+  if(method==="GET"&&/^\/api\/groups\/\d+\/previous-session$/.test(path))return json({ok:true,preview:true,session:null,mistakes:[]});
+  if(["POST","PATCH","PUT","DELETE"].includes(method))
+    return json({ok:true,preview:true,saved:false,message:"Vista previa: acción de prueba, no se guardó nada real."});
+  return null;
+}
+
 // critical-20261230 · Independent lesson sections (Preview).
 // Root cause fixed: sections were one document hidden by hash router.
 // Now /sesiones/b1/b1-1/0N/ = overview with 7 real links and
@@ -50,9 +84,9 @@ function lessonShell(title,body,headExtra=""){
 :root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--ink:#24344a}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,system-ui,sans-serif}
 .ls-top{background:#0F2744!important;color:#fff!important;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.ls-top a{color:#fff;text-decoration:none;font-weight:800}.ls-top .ctx{opacity:.85;font-weight:600}
+.ls-top a{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;min-height:44px}.ls-top .ctx{opacity:.85;font-weight:600}
 .ls-wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
-.ls-crumb{font-size:14px;margin:0 0 8px}.ls-crumb a{color:var(--navy);font-weight:700}
+.ls-crumb{font-size:14px;margin:0 0 8px}.ls-crumb a{color:var(--navy);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .ls-steps{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}
 .ls-steps a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:700;background:#fff}
 .ls-steps a[aria-current]{background:var(--navy);color:#fff;border-color:var(--gold)}
@@ -95,7 +129,8 @@ async function lessonPage(request,env,path){
   const prev=sec>1?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec-2][0]}/"><span class="ls-arrow" aria-hidden="true">←</span> Anterior: 0${sec-1} ${SECTIONS[sec-2][1]}</a>`:`<a class="ghost" href="/sesiones/b1/b1-1/0${sn}/"><span class="ls-arrow" aria-hidden="true">←</span> Volver a la sesión</a>`;
   const next=sec<7?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec][0]}/">Siguiente: 0${sec+1} ${SECTIONS[sec][1]} <span class="ls-arrow" aria-hidden="true">→</span></a>`:`<a href="/sesiones/b1/b1-1/0${sn}/">Fin de la sesión · Volver <span class="ls-arrow" aria-hidden="true">→</span></a>`;
   const rewrite=`<script>(function(){var base="/sesiones/b1/b1-1/0${sn}/";var routes=${JSON.stringify(SECTIONS.map(s=>s[0]))};document.querySelectorAll('a[href^="#"]').forEach(function(a){var h=a.getAttribute("href");var m=h.match(/^#s([1-7])$/)||h.match(/^#\\/0([1-7])-/);if(m)a.setAttribute("href",base+routes[+m[1]-1]+"/")})})();</script>`;
-  const body=`${top}<main class="ls-wrap">${crumb}${stepsNav(sn,sec-1)}<h1>0${sec} · ${SECTIONS[sec-1][1]}</h1>${section}<nav class="ls-nav" aria-label="Anterior y siguiente">${prev}${next}</nav></main>${scripts}${rewrite}`;
+  const guard=`<script>/* critical2 D28: lesson scripts build all 7 sections; on an independent section page other containers are absent and crashed (appendChild null). Missing ids get a hidden sink, never visible content. */(function(){var g=document.getElementById.bind(document);document.getElementById=function(id){var e=g(id);if(e)return e;var d=document.createElement(/pizarra|board|canvas/i.test(id)?"canvas":"div");d.id=id;d.hidden=true;d.setAttribute("aria-hidden","true");(document.body||document.documentElement).appendChild(d);return d}})();</script>`;
+  const body=`${top}<main class="ls-wrap">${crumb}${stepsNav(sn,sec-1)}<h1>0${sec} · ${SECTIONS[sec-1][1]}</h1>${section}<nav class="ls-nav" aria-label="Anterior y siguiente">${prev}${next}</nav></main>${guard}${scripts}${rewrite}`;
   return new Response(lessonShell(`Sesión ${sn} · 0${sec} ${SECTIONS[sec-1][1]}`,body,head),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow"}});
 }
 
@@ -114,6 +149,15 @@ export default {
       }
       if (path.startsWith("/api/ai/")) return json({ ok: false, error: "La IA está desactivada en esta vista previa." }, 503);
       if (path.startsWith("/api/chat/")) return json({ ok: false, error: "Los mensajes están desactivados por ahora.", disabled: true }, 403);
+      if (path === "/api/me" && request.method === "GET") {
+        const ref = request.headers.get("referer") || "";
+        if (ref.includes("/app/")) return json({ ok: true, preview: true, role: "owner", teacher: true,
+          student: STUDENT, profile: { name: "Profesor de prueba" },
+          access: { state: "owner", sessions: "b1-1", level: "B1.1" } });
+        return API[path]();
+      }
+      const tApi = teacherApi(path, request.method);
+      if (tApi) return tApi;
       const handler = API[path];
       if (handler && request.method === "GET") return handler();
       if (request.method !== "GET") return json({ ok: false, error: "Vista previa: no se guarda nada." }, 403);
@@ -122,6 +166,14 @@ export default {
     const lesson = await lessonPage(request, env, path);
     if (lesson) return lesson;
     const res = await env.ASSETS.fetch(request);
+    // critical2 D28: synthetic data must never read as real in Preview.
+    if (res.ok && (path.startsWith("/app/") || path.startsWith("/panel/")) &&
+        (res.headers.get("content-type") || "").includes("text/html")) {
+      const html = await res.text();
+      const banner = '<div role="status" style="background:#C99A2E;color:#0F2744;font:700 14px Archivo,system-ui,sans-serif;padding:10px 16px;text-align:center">Vista previa de Mohamed · datos de prueba, no son alumnos reales · nada se guarda</div>';
+      return new Response(html.replace(/<body([^>]*)>/i, "<body$1>" + banner),
+        { status: res.status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+    }
     const headers = new Headers(res.headers);
     headers.set("x-robots-tag", "noindex, nofollow");
     headers.set("cache-control", "no-store");

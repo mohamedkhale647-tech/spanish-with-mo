@@ -27,6 +27,11 @@ const EXACT_ASSETS = [
   "assets/swm-session-shell.css", "assets/swm-session-shell.js",
   "assets/swm-activity.js", "assets/swm-present.js", "assets/session-router.js", "assets/swm-grammar-context.js", "assets/swm-grammar-context.css",
   "assets/swm-plugins.js", "assets/swm-placement.js", "core/site-guards.css",
+  // critical2-20261230 D28: teacher platform was absent from public/,
+  // so Preview /app/profesor/ was 404 and Mohamed never saw it.
+  "app/teacher-shell.css", "app/teacher-shell.js", "app/teacher-bi-state.js",
+  "assets/swm-teacher-guard.js", "assets/swm-panel.css",
+  "assets/swm-placement-teacher.js", "core/site-state.js",
   "favicon.svg", "site.webmanifest",
 ];
 function sesionesTree() {
@@ -68,6 +73,7 @@ for (const d of DESTINATIONS) jobs.push(`${d}/index.html`);
 // desde la raíz (antes solo S06 existía en public/ y S01-S05/S07/S08
 // daban 404 en preview). Firebase -> stub sintético vía transform().
 const CLASES = ["b11-s01-anecdotas","b11-s02-antes-y-ahora","b11-s03-metas-y-suenos","b11-s04-harias-tu","b11-s05-oportunidad","b11-s06-quiero-que","b11-s07-te-recomiendo-que","b11-s08-evaluacion"];
+jobs.push(...["profesor","alumnos","rendimiento","tareas","calendario","acceso","herramientas"].map(d=>`app/${d}/index.html`));
 jobs.push("index.html", ...sesionesTree(), ...EXACT_ASSETS, "app/student.js", "assets/swm-pages.js", "assets/swm-theme.js", "es/videos/index.html", "es/test-nivel.html", "es/expresiones/index.html", "es/clase/index.html", ...CLASES.map(c => `es/clase/${c}/index.html`));
 let drift = 0, written = 0;
 for (const rel of [...new Set(jobs)]) {

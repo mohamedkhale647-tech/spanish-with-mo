@@ -2,16 +2,22 @@
    Sustituye swm-design + swm-shell-v2 + swm-v3: una sola hoja, sin CDN.
    Paleta obligatoria #0F2744 / #FAF8F3 / #C99A2E. Iconos SVG tipo
    Lucide/Heroicons, modal <dialog> nativo tipo Headless/Radix. */
+/* critical2 D28/D17: single token block (was 4 :root + 3 .swm-icon).
+   Final winning values preserved; aliases kept for existing pages. */
 :root{
- --swm-navy:#0F2744;--swm-cream:#FAF8F3;--swm-gold:#C99A2E;
- --swm-ink:#243447;--swm-mut:#5B7186;--swm-line:#E2E8F0;--swm-card:#fff;
+ --swm-navy:#0F2744;--swm-navy2:#16365c;--swm-cream:#FAF8F3;--swm-gold:#C99A2E;--swm-gold-dark:#8A6A1F;
+ --swm-ink:#243447;--swm-mut:#64748b;--swm-line:#E2E8F0;--swm-card:#fff;
+ --navy:var(--swm-navy);--cream:var(--swm-cream);--gold:var(--swm-gold);
+ --line:var(--swm-line);--ink:var(--swm-ink);--mut:var(--swm-mut);
  --swm-s1:4px;--swm-s2:8px;--swm-s3:12px;--swm-s4:16px;--swm-s6:24px;--swm-s8:32px;
- --swm-r:12px;--swm-r-lg:16px;--swm-touch:44px;
- --swm-shadow:0 16px 40px rgba(15,39,68,.16);
+ --size-1:.25rem;--size-2:.5rem;--size-3:1rem;--size-4:1.5rem;--size-5:2rem;
+ --swm-r:12px;--swm-r-lg:16px;--radius-2:12px;--radius-3:18px;--radius-4:24px;
+ --swm-touch:44px;--swm-shadow:0 16px 40px rgba(15,39,68,.16);
+ --shadow-2:0 10px 30px rgba(15,39,68,.12);--shadow-3:0 24px 60px rgba(15,39,68,.20);
  --swm-focus:0 0 0 3px rgba(201,154,46,.55);
 }
 html[data-swm-theme="dark"]{--swm-ink:#fff;--swm-mut:#C9D4E2;--swm-line:#2b2b2b;--swm-card:#111;--swm-shadow:none}
-.swm-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.swm-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .swm-icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:var(--swm-touch);min-height:var(--swm-touch);border-radius:var(--swm-r)}
 :where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--swm-gold);outline-offset:2px}
 /* Modal nativo accesible: foco atrapado por el navegador, Escape cierra,
@@ -22,8 +28,6 @@ dialog.swm-dialog h2{margin:0 0 var(--swm-s3);color:var(--swm-navy)}
 html[data-swm-theme="dark"] dialog.swm-dialog h2{color:#fff}
 @media(max-width:520px){dialog.swm-dialog{padding:var(--swm-s4)}}
 @media(prefers-reduced-motion:reduce){dialog.swm-dialog{transition:none}}
-:root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--line:#E2E8F0;--ink:#243447;--mut:#64748b}
-.swm-icon{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .side .nav a{display:flex;align-items:center;gap:12px;min-height:44px}
 .top #swm-theme-btn{order:99;margin-inline-start:auto;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font-weight:700;padding:8px 14px;cursor:pointer}
 body:has(#nightBtn) #swm-theme-btn{display:none!important}
@@ -42,13 +46,6 @@ html[data-swm-theme="dark"] .swm-gresults a{color:#fff}
 html[data-swm-theme="dark"] .swm-gsearch input{background:#111;border-color:#2b2b2b;color:#fff}
 html[data-swm-theme="dark"] .top #swm-theme-btn{background:#111;color:#fff;border-color:#2b2b2b}
 @media(max-width:760px){.swm-gsearch{order:5;flex-basis:100%;max-width:none}}
-:root{
- --size-1:.25rem;--size-2:.5rem;--size-3:1rem;--size-4:1.5rem;--size-5:2rem;
- --radius-2:12px;--radius-3:18px;--radius-4:24px;
- --shadow-2:0 10px 30px rgba(15,39,68,.12);--shadow-3:0 24px 60px rgba(15,39,68,.20);
- --swm-navy:#0F2744;--swm-navy2:#16365c;--swm-gold:#C99A2E;--swm-cream:#FAF8F3;
- --swm-line:#E2E8F0;--swm-ink:#243447;--swm-mut:#64748b}
-.swm-icon{width:20px;height:20px;flex:0 0 20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Panel: sidebar navy degradado, activo dorado — distinto del v2 */
 .side{background:linear-gradient(180deg,var(--swm-navy) 0%,var(--swm-navy2) 100%)!important}
 .side .nav a{border-radius:var(--radius-2)!important}
@@ -74,7 +71,6 @@ html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .card{box-shadow:no
 .swm-gresults a[aria-selected="true"]{background:var(--swm-cream);outline:2px solid var(--swm-gold)}
 @media(max-width:760px){.swm-gresults{max-height:60dvh;overflow:auto}}
 /* swm-contract-visible-20261229: busqueda global + dialogo + badge */
-:root{--swm-gold-dark:#8A6A1F}
 .swm-gsearch input{min-height:48px;padding-block:11px;padding-inline:44px 14px;border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F2744;font-size:16px;line-height:1.4;box-shadow:0 1px 2px rgba(15,39,68,.06)}
 .swm-gsearch input::placeholder{color:#5D6B7A;opacity:1}
 .swm-gsearch input:focus{border-color:#0F2744;outline:3px solid rgba(201,154,46,.55);outline-offset:1px;background:#FAF8F3}

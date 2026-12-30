@@ -1,0 +1,628 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spanish with Mo · Calendario y clases</title>
+<meta name="description" content="Spanish with Mo · Calendario y clases: programa, asigna, aplaza y cancela clases B1.1 por Zoom.">
+<link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1">
+<link rel="stylesheet" href="/assets/swm-panel.css?v=20261229-panel1">
+<link rel="stylesheet" href="../teacher-shell.css?v=20261229-task1closure1">
+<script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
+<script src="/assets/swm-store.js?v=20261229-catalogtitle1"></script>
+<style>
+*{box-sizing:border-box}html,body{overflow-x:clip}
+.cal-wrap{max-width:1280px;margin:0 auto;width:100%}
+.cal-headrow{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.cal-headrow h1{margin:4px 0 6px}.cal-sub{color:#64748b;margin:0}
+.cal-nav{display:flex;flex-wrap:wrap;gap:8px}
+.cal-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cal-filters .sp{flex:1}
+.cal-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.cal-card,.side-card{background:#fff;border:1px solid #E3E7EC;border-radius:18px;padding:20px;min-width:0;box-shadow:0 1px 3px rgba(11,61,110,.05)}
+.side-card{margin-bottom:18px}.next-card{background:#EDF3FA}
+.cal-month{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-month h2{margin:0;font-size:22px;color:#0F2744}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow div{text-align:center;font-size:11px;font-weight:800;letter-spacing:.06em;color:#64748b;padding:6px 0}
+.day{min-height:92px;border:1px solid #EFE9DC;border-radius:12px;padding:6px;background:#FFFDF8;min-width:0;cursor:pointer;text-align:start;font:inherit;color:#0F2744;width:100%}
+.day:hover{border-color:#0F2744}.day:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.day.out{opacity:.38}.day.today{outline:2px solid #0F2744;background:#FFF8E6}
+.day .dn{font-size:12px;font-weight:800}
+.hoy{font-size:11px;background:#0F2744;color:#fff;border-radius:99px;padding:1px 6px;font-weight:800;margin-inline-start:4px}
+.ev{display:block;width:100%;text-align:start;border:0;border-radius:7px;padding:4px 6px;margin-top:4px;font-size:10.5px;line-height:1.3;font-weight:700;cursor:pointer;overflow:hidden}
+.ev.scheduled{background:#0F2744;color:#fff}.ev.live{background:#C99A2E;color:#0F2744}
+.ev.done{background:#BCD3EA;color:#0F2744}.ev.postponed{background:#FDE68A;color:#713F12}
+.ev.cancelled{background:#fee2e2;color:#b91c1c;text-decoration:line-through}
+.more{font-size:10px;color:#64748b;font-weight:700;margin-top:3px;display:block}
+.prog-row{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid #F1EDE4;padding:11px 0;font:inherit;font-size:13.5px;color:#0F2744;cursor:pointer;min-height:44px;align-items:center}
+.prog-row:last-child{border-bottom:0}.prog-row small{display:block;color:#64748b;font-size:11px;margin-top:2px}
+.tag{font-size:10px;font-weight:800;letter-spacing:.05em;color:#64748b;white-space:nowrap;text-transform:uppercase}
+.tag.live{color:#8A6A1F}.tag.cancelled{color:#b91c1c}
+.bar{height:6px;background:#efeae0;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:#0F2744}
+.cal-msg{padding:14px 18px;border-radius:14px;background:#fff;border:1px solid #E3E7EC;margin-bottom:18px;color:#0F2744}
+.cal-msg.err{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
+.modal{display:none;position:fixed;inset:0;background:rgba(8,47,85,.55);z-index:80;padding:18px;overflow-y:auto}
+.modal.open{display:flex;align-items:flex-start;justify-content:center}
+.modal-box{background:#fff;color:#0F2744;border-radius:18px;padding:24px;width:min(560px,100%);margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.modal-box h2{margin:0 0 14px;font-size:22px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-grid .full{grid-column:1/-1}
+label.fl{display:block;font-size:12px;font-weight:800;color:#475569;margin-bottom:5px}
+input.fi,select.fi{width:100%;min-height:46px;border:1px solid #CBD5E1;border-radius:10px;padding:10px 12px;font-size:16px;color:#0F2744;background:#fff}
+.m-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.m-actions .danger{color:#b91c1c;border-color:#fca5a5}
+.m-status{font-size:13px;margin-top:12px;min-height:18px;color:#475569}
+.m-status.err{color:#b91c1c;font-weight:700}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:0 auto;width:fit-content;max-width:min(92vw,560px);background:#0F2744;color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
+.toast.show{opacity:1}
+.top{flex-wrap:wrap}.search{flex:1 1 220px;min-width:0}
+@media(max-width:1100px){.cal-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .day{min-height:66px;padding:4px;border-radius:9px}.ev{font-size:9px;padding:3px 4px}
+ .cal-card,.side-card{padding:14px}.dow div{font-size:9px}
+ .f-grid{grid-template-columns:1fr}.modal{padding:10px}.modal-box{padding:18px}
+ .cal-nav .btn{flex:1}.top .btn{flex:1 1 auto}
+}
+html[data-swm-theme="dark"] .cal-card,html[data-swm-theme="dark"] .side-card,
+html[data-swm-theme="dark"] .modal-box,html[data-swm-theme="dark"] .cal-msg{background:#111!important;border-color:#2b2b2b;color:#fff}
+html[data-swm-theme="dark"] .day{background:#161616;border-color:#2b2b2b;color:#fff}
+html[data-swm-theme="dark"] .day.today{background:#1d2f47}
+html[data-swm-theme="dark"] .prog-row{color:#fff;border-color:#2b2b2b}
+html[data-swm-theme="dark"] input.fi,html[data-swm-theme="dark"] select.fi{background:#1a1a1a;color:#fff;border-color:#3a3a3a}
+html[data-swm-theme="dark"] .cal-sub,html[data-swm-theme="dark"] .prog-row small,
+html[data-swm-theme="dark"] label.fl,html[data-swm-theme="dark"] .m-status{color:#cbd5e1}
+
+/* BI/UX Command Center 2026-12-27: una sola capa, datos reales desde 0 */
+html,body{overflow-x:hidden;background:#FAF8F3}
+.shell{background:#FAF8F3}.side{background:#0F2744;overflow-y:auto}
+.side .foot{position:sticky;bottom:0;background:#0F2744}
+.foot-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid #ffffff55;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.cal-card,.side-card,.kpi,.selbar,.cal-msg{border:1px solid #E2E8F0!important;border-radius:12px!important;background:#fff}
+.btn.navy,.chip.on{background:#0F2744!important;border-color:#0F2744!important;color:#fff!important}
+.btn.gold{background:#C99A2E!important;border-color:#C99A2E!important;color:#0F2744!important}
+.crumb{color:#C99A2E;font-weight:800;letter-spacing:.08em}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.control-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.ctl-card{border:1px solid #E2E8F0;border-radius:12px;padding:16px;background:#fff;min-width:0}
+.ctl-card h3{margin:0 0 4px;color:#0F2744;font-size:15px}.ctl-card .date{color:#64748b;font-size:12px;margin-bottom:12px}
+.ctl-actions{display:flex;flex-direction:column;gap:8px}
+.ctl-btn{min-height:44px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;color:#0F2744;font-weight:700;cursor:pointer;padding:8px 10px}
+.ctl-btn.on{background:#0F2744;color:#fff;border-color:#0F2744}
+.ctl-btn:disabled,.btn:disabled{opacity:.5;cursor:not-allowed}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.kpis{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr}}
+html[data-swm-theme="dark"] body,html[data-swm-theme="dark"] .shell{background:#000}
+html[data-swm-theme="dark"] .ctl-card{background:#111;border-color:#2b2b2b}
+html[data-swm-theme="dark"] .ctl-card h3{color:#fff}
+/* store-unico-20261227: Zoom/Configurar sin solape + niveles */
+.kpi{min-width:0}.kpi .t{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.kpi .t span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi .t .btn{flex:0 0 auto;min-height:44px}
+.level-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.chip{min-height:44px}.chip:disabled,.is-guarded{opacity:.5;cursor:not-allowed}
+</style><link rel="stylesheet" href="/core/site-guards.css?v=20261229-levelcontrol1"><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1">
+<style id="visible-teacher-calendario">
+.swm-skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:99;background:#C99A2E;color:#0F2744;font-weight:800;padding:12px 18px;border-radius:12px;transition:top .2s}
+.swm-skip:focus{top:12px}
+:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.side{border-inline-end:3px solid #C99A2E}
+.brand img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px #C99A2E}
+.nav a{min-height:48px}
+.top{box-shadow:0 6px 24px rgba(15,39,68,.08)}
+.top .btn,.icon-btn{min-height:48px;border-radius:14px}
+.search{min-height:48px;border-radius:14px}
+.search:focus-within{box-shadow:0 0 0 3px rgba(201,154,46,.45)}
+.ava{background:#C99A2E!important;color:#0F2744!important;width:48px;height:48px}
+.crumb{color:#8A6A1F!important}
+.cal-headrow h1{font-size:clamp(34px,5vw,52px);color:#0F2744;line-height:1.05;margin:.1em 0}
+.cal-sub{font-size:16px}
+.cal-nav .btn{min-height:52px;border-radius:14px;padding-inline:18px}
+.cal-nav .btn:hover{border-color:#C99A2E;transform:translateY(-1px)}
+.selbar,.cal-card,.side-card,.kpi,.ctl-card{border-top:4px solid #C99A2E!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(15,39,68,.07);padding:22px}
+.chip{min-height:48px;border-radius:99px;padding-inline:16px}
+.chip:hover{border-color:#C99A2E}
+.cal-month h2{font-size:clamp(26px,4vw,38px);color:#0F2744}
+.day{border-radius:14px;min-height:104px}
+.day.today{box-shadow:inset 0 0 0 3px #C99A2E;background:#FAF3DF}
+.day.today .dn{background:#0F2744;color:#fff;border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center}
+.ev{white-space:normal;overflow:visible;text-overflow:clip;border-radius:8px;padding:5px 7px;line-height:1.3}
+.kpi .v{font-size:clamp(34px,4vw,46px);color:#0F2744}
+.prog-row{border-inline-start:4px solid #C99A2E;border-radius:12px;padding:12px}
+.prog-row:hover{box-shadow:0 8px 22px rgba(15,39,68,.10)}
+.next-card{background:#0F2744!important;color:#fff}
+.next-card .sec,.next-card b{color:#fff}
+.modal-box{border-top:5px solid #C99A2E;border-radius:22px}
+.modal-box h2{font-size:clamp(24px,4vw,32px);color:#0F2744}
+input.fi,select.fi{min-height:52px;border-radius:12px;background:#FAF8F3}
+input.fi:focus,select.fi:focus{border-color:#C99A2E;box-shadow:0 0 0 3px rgba(201,154,46,.35);outline:none}
+.m-actions .btn{min-height:52px;border-radius:14px}
+.toast{border:2px solid #C99A2E}
+@media(max-width:640px){.cal-nav{display:flex;width:100%}.cal-nav .btn{flex:1}.kpis{grid-template-columns:1fr}.day{min-height:76px}.selbar,.cal-card,.side-card{padding:16px}}
+html[data-swm-theme="dark"] .cal-headrow h1,html[data-swm-theme="dark"] .cal-month h2,html[data-swm-theme="dark"] .kpi .v,html[data-swm-theme="dark"] .modal-box h2{color:#fff}
+html[data-swm-theme="dark"] .day.today{background:#2a2110}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* swm-calendario-visible-20261229 */
+.cal-wrap .sec{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+.next-card .cal-sub{color:#EAF1F8}.next-card .sec{color:#C99A2E}
+.day-open{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;border:0;background:transparent;color:inherit;font:inherit;font-weight:800;padding:4px 6px;border-radius:10px;cursor:pointer}
+.day-open:hover{background:#FAF3DF}.day-open:focus-visible,.ev:focus-visible,.prog-row:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.ev{min-height:36px}.prog-row{min-height:52px;border-radius:12px}
+.cal-empty{border:2px dashed #C99A2E;background:#FAF8F3;border-radius:14px;padding:16px;color:#33404F;line-height:1.6}
+.cal-msg[role="alert"]{border-color:#fca5a5;background:#fef2f2;color:#991b1b;font-weight:700}
+input.fi[aria-invalid="true"],select.fi[aria-invalid="true"]{border-color:#b91c1c;box-shadow:0 0 0 3px rgba(185,28,28,.18)}
+.m-actions .btn[aria-busy="true"]{opacity:.65;cursor:wait}
+.modal-box{max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain}
+#modalTitle:focus{outline:3px solid #C99A2E;outline-offset:3px;border-radius:8px}
+.toast{bottom:calc(22px + env(safe-area-inset-bottom))}
+html[data-swm-theme="dark"] body,html[data-swm-theme="dark"] .shell{background:#000!important}
+html[data-swm-theme="dark"] .cal-card,html[data-swm-theme="dark"] .side-card,html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .selbar,html[data-swm-theme="dark"] .ctl-card,html[data-swm-theme="dark"] .modal-box,html[data-swm-theme="dark"] .cal-msg{background:#000!important;border-color:#C99A2E;color:#fff}
+html[data-swm-theme="dark"] .day{background:#000;border-color:#444;color:#fff}
+html[data-swm-theme="dark"] .day.today{background:#000;box-shadow:inset 0 0 0 3px #C99A2E}
+html[data-swm-theme="dark"] .day-open:hover{background:#1a1608}
+html[data-swm-theme="dark"] input.fi,html[data-swm-theme="dark"] select.fi{background:#000;color:#fff;border-color:#666}
+html[data-swm-theme="dark"] .cal-empty{background:#000;color:#fff}
+html[data-swm-theme="dark"] .prog-row{color:#fff;border-color:#444}
+@media(max-width:640px){.m-actions .btn{flex:1 1 100%}.day-open{min-width:36px;padding-inline:2px}.ev{min-height:32px}}
+@media print{.side,.top,.cal-nav,.selbar,.toast,.modal{display:none!important}body,.shell{background:#fff!important}.cal-card,.side-card{box-shadow:none!important;break-inside:avoid}}
+</style><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><a class="swm-skip" href="#contenido">Saltar al contenido</a>
+<div class="shell" id="shell"><aside class="side"><div class="side-top">
+<div class="brand"><img src="/favicon.svg" alt="" aria-hidden="true" width="40" height="40"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
+<nav class="nav" id="nav" aria-label="Panel del profesor"></nav></div>
+<div class="foot"><button class="foot-btn" id="nightBtn" type="button">☾ Modo noche</button><button class="foot-btn" id="langBtn" type="button">Español / بالعربية</button><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
+<div class="main"><header class="top">
+<button class="icon-btn" id="burger" type="button" aria-label="Menú">☰</button>
+<div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar sesión, grupo, palabra..." aria-label="Buscar en el calendario" aria-describedby="searchCount" autocomplete="off"><span id="searchCount" class="sr-only" role="status" aria-live="polite"></span></div>
+<button class="btn" id="todayTopBtn" type="button">Sesión de hoy</button>
+<button class="btn" id="avisosBtn" type="button">Avisos</button>
+<button class="btn navy" id="startBtn" type="button">▶ Iniciar clase</button>
+<div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+</header>
+<main class="content" id="contenido"><div class="cal-wrap">
+<div class="crumb">Panel del profesor › Calendario y clases</div>
+<div class="cal-headrow"><div><h1>Calendario y clases</h1>
+<p class="cal-sub">Clases en vivo por Zoom · hora de El Cairo · <span id="todayLbl"></span></p></div>
+<div class="cal-nav"><button class="btn" id="prevBtn" type="button">‹ Mes anterior</button>
+<button class="btn gold" id="todayBtn" type="button">Hoy</button>
+<button class="btn" id="nextBtn" type="button">Mes siguiente ›</button></div></div>
+<section class="selbar" aria-labelledby="filtersTitle"><h2 id="filtersTitle" class="sr-only">Filtrar calendario</h2><div class="cal-filters" role="group" aria-label="Grupo"><b style="font-size:12px">Grupo:</b>
+<span id="tabs" style="display:contents"></span><span class="sp"></span></div>
+<div class="level-pills" id="levelPills" role="group" aria-label="Nivel"></div><div class="cal-filters" style="margin-top:10px">
+<button class="btn navy" id="programBtn" type="button">+ Programar clase</button></div></section>
+<div class="cal-msg" id="msg" role="status" aria-live="polite">Cargando tu calendario real…</div>
+<div id="levelCalendar"></div>
+<div class="cal-layout">
+<section class="cal-card" aria-labelledby="monthLbl">
+<div class="cal-month"><h2 id="monthLbl" aria-live="polite">—</h2><span class="tag" id="monthCount" role="status" aria-live="polite"></span></div>
+<div class="dow" aria-hidden="true"><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div><div>DOM</div></div>
+<div class="days" id="days"></div>
+<p class="foot-note">Toca un día para ver sus clases o programar una. Toca una clase para asignarla, aplazarla, cancelarla o abrirla. Cada cambio avisa al grupo en su campana.</p>
+</section>
+<aside aria-label="Resumen de clases"><section class="side-card next-card" id="nextCard" aria-label="Próxima clase"></section>
+<section class="side-card" aria-labelledby="progTitle"><h2 class="sec" id="progTitle">Clases programadas</h2><div id="progList"></div></section></aside>
+</div>
+<p class="foot-note" id="footNote"></p>
+</div></main></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-box"><h2 id="modalTitle" tabindex="-1"></h2><div id="modalBody"></div>
+<div class="m-status" id="modalStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="m-actions"><button class="btn" id="modalClose" type="button">Volver</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script type="module">
+import{initializeApp,getApps,getApp}from"/assets/preview-student-firebase-stub.js";
+import{getAuth,onAuthStateChanged}from"/assets/preview-student-firebase-stub.js";
+import{createSiteStore,renderLevelCalendar,BRAND_PALETTE}from"/core/site-state.js?v=20261229-sitestateshape1";
+const cfg={"apiKey":"AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8","authDomain":"spanish-with-mo.firebaseapp.com","projectId":"spanish-with-mo","storageBucket":"spanish-with-mo.firebasestorage.app","messagingSenderId":"85190649792","appId":"1:85190649792:web:e94c558f052ca5ef8bca25"};
+const auth=getAuth(getApps().length?getApp():initializeApp(cfg));
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* swm-calendario-shape-visible-20261229 */
+const txtCal=(v,f="")=>typeof v==="string"&&v.trim()?v.trim().slice(0,200):f;
+const cntCal=v=>{if(v===null||v===undefined||v===""||typeof v==="boolean"||typeof v==="object")return null;const n=Number(v);return Number.isFinite(n)&&n>=0?Math.floor(n):null};
+const objCal=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+const boolCal=v=>v===true||v===1||v==="1"||(typeof v==="string"&&v.trim().toLowerCase()==="true");
+const levelCal=v=>{const x=txtCal(v).toUpperCase();return /^(A1|A2|B1|B2)\.[123]$/.test(x)?x:"Nivel sin confirmar"};
+const validDayCal=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return false;const[y,m,dd]=d.split("-").map(Number);const t=new Date(Date.UTC(y,m-1,dd));return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===dd};
+const validTimeCal=t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t||"");
+const statusCal=v=>{const x=txtCal(v).toLowerCase();return({scheduled:"scheduled",programada:"scheduled",live:"live","en vivo":"live",done:"done",hecha:"done",completed:"done",postponed:"postponed",aplazada:"postponed",cancelled:"cancelled",canceled:"cancelled",cancelada:"cancelled"}[x]||"unknown")};
+const zoomCal=v=>{const x=txtCal(v);try{const u=new URL(x);return u.protocol==="https:"&&!u.username&&!u.password&&!/^(localhost|127\.|0\.0\.0\.0)/i.test(u.hostname)?x:""}catch(e){return""}};
+const normCal=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function groupsOfCal(rows){if(!Array.isArray(rows))return null;const out=[],seen=new Map();for(const r of rows){if(!objCal(r))continue;const id=txtCal(String(r.id??""));if(!id)continue;const g={...r,id,name:txtCal(r.name,"Grupo sin nombre"),level:levelCal(r.level),alumnos:cntCal(r.alumnos)};if(seen.has(id)){const old=seen.get(id);if(old.name==="Grupo sin nombre")old.name=g.name;if(old.level==="Nivel sin confirmar")old.level=g.level;if(old.alumnos===null)old.alumnos=g.alumnos}else{seen.set(id,g);out.push(g)}}return out}
+function classesOfCal(rows){if(!Array.isArray(rows))return null;const out=[],seen=new Map();let invalid=0;for(const r of rows){if(!objCal(r)){invalid++;continue}const start=txtCal(r.starts_at),date=start.slice(0,10),time=start.slice(11,16);if(!validDayCal(date)||!validTimeCal(time)){invalid++;continue}const x={...r,id:txtCal(String(r.id??"")),group_id:txtCal(String(r.group_id??"")),topic:txtCal(r.topic,"Clase"),grupo:txtCal(r.grupo,"Sin grupo"),status:statusCal(r.status),starts_at:date+"T"+time+":00"};const key=x.id?"id:"+x.id:["c",x.group_id,x.starts_at,normCal(x.topic)].join("|");if(seen.has(key)){const old=seen.get(key);if(old.status!==x.status)old.status="unknown"}else{seen.set(key,x);out.push(x)}}out.invalid=invalid;return out.sort((a,b)=>a.starts_at.localeCompare(b.starts_at)||a.topic.localeCompare(b.topic))}
+function contentOfCal(rows){if(!Array.isArray(rows))return null;const out={};for(const r of rows){if(!objCal(r))continue;const n=Number(r.session_num);if(!Number.isInteger(n)||n<1||n>8)continue;out[n]={assigned:boolCal(r.assigned),visible:boolCal(r.visible),locked:boolCal(r.locked)}}return out}
+function avisosOfCal(rows){if(!Array.isArray(rows))return null;const out=[],seen=new Set();for(const r of rows){if(!objCal(r))continue;const id=txtCal(String(r.id??""));if(id&&seen.has(id))continue;if(id)seen.add(id);const read=r.read_at===true||(typeof r.read_at==="string"&&r.read_at.trim()&&!Number.isNaN(Date.parse(r.read_at)));out.push({...r,id,title:txtCal(r.title,"Aviso"),body:txtCal(r.body),read_at:read?r.read_at:null})}return out}
+const SESSIONS=[
+{n:1,t:"Anécdotas",slug:"b11-s01-anecdotas"},
+{n:2,t:"Antes y ahora",slug:"b11-s02-antes-y-ahora"},
+{n:3,t:"Metas y sueños",slug:"b11-s03-metas-y-suenos"},
+{n:4,t:"¿Qué harías tú?",slug:"b11-s04-harias-tu"},
+{n:5,t:"Una oportunidad inesperada",slug:"b11-s05-oportunidad"},
+{n:6,t:"Quiero que…",slug:"b11-s06-quiero-que"},
+{n:7,t:"Te recomiendo que…",slug:"b11-s07-te-recomiendo-que"},
+{n:8,t:"Mi evaluación B1.1",slug:"b11-s08-evaluacion"}];
+let user=null,groups=[],classes=[],content={},d1Online=false,zoom={zoom_url1:"",zoom_url2:""},loadWarnings=[],modalOpener=null;
+const siteStore=createSiteStore({sessionsByLevel:{}});
+document.documentElement.style.setProperty("--swm-navy",BRAND_PALETTE.navy);
+let selGroup=siteStore.getState().groupId==="all"?"":siteStore.getState().groupId;
+let levelCode=siteStore.getState().levelCode||"B1.1";
+const catalog=()=>levelCode==="B1.1"?SESSIONS:[];
+const cairoToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
+let view=cairoToday().slice(0,7);
+const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>$("toast").classList.remove("show"),4200)};
+/* swm-teacher-storage-visible-20261229 */
+const storeGet=(k,d="")=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+const storeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const dstr=x=>String((x&&x.starts_at)||"").slice(0,10);
+const tstr=x=>String((x&&x.starts_at)||"").slice(11,16);
+const fmtD=d=>d?d.split("-").reverse().join("/"):"—";
+const statusLbl=s=>({scheduled:"Programada",live:"En vivo",done:"Hecha",postponed:"Aplazada",cancelled:"Cancelada",unknown:"Sin confirmar"}[statusCal(s)]);
+const sessNum=x=>{const m=String((x&&x.topic)||"").match(/sesi[oó]n\s*0?([1-8])/i);return m?+m[1]:0};
+const slugOf=x=>{const s=SESSIONS.find(v=>v.n===sessNum(x));return s?s.slug:""};
+async function api(method,path,body){/* swm-api-timeout-visible-20261229 */
+ if(!user)throw new Error("Entra primero con tu cuenta de profesor");
+ const ctl=("AbortController" in window)?new AbortController():null;
+ let timedOut=false;const timer=ctl?setTimeout(()=>{timedOut=true;ctl.abort()},15000):null;
+ let r;try{const t=await Promise.race([user.getIdToken(),
+  new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))]);
+ r=await fetch(path,{method,signal:ctl?ctl.signal:undefined,headers:{authorization:"Bearer "+t,"content-type":"application/json"},
+  body:body===undefined?undefined:JSON.stringify(body)});}catch(e){if(timer)clearTimeout(timer);
+ throw new Error(timedOut||(e&&e.message==="timeout")?"timeout":"sin conexión")}
+ if(timer)clearTimeout(timer);
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||j.ok===false)throw new Error(j.error||"sin confirmar");
+ return j;
+}
+function scoped(){const q=normCal($("q").value.trim());
+ const gLevel=id=>{const g=groups.find(v=>String(v.id)===String(id));return g?g.level:""};
+ return classes.filter(x=>(!selGroup||String(x.group_id)===selGroup)
+  &&(!levelCode||gLevel(x.group_id)===levelCode)
+  &&(!q||normCal(x.topic+" "+x.grupo+" "+statusLbl(x.status)).includes(q)))}
+function openModal(title,html){const wasOpen=$("modal").classList.contains("open");
+ if(!wasOpen)modalOpener=document.activeElement;
+ $("modalTitle").textContent=title;$("modalBody").innerHTML=html;
+ $("modalStatus").textContent="";$("modalStatus").className="m-status";$("modal").classList.add("open");
+ requestAnimationFrame(()=>{const first=$("modalBody").querySelector("input,select,textarea,button:not([disabled]),a[href]");
+  (wasOpen?$("modalTitle"):(first||$("modalTitle"))).focus({preventScroll:true})})}
+function closeModal(){if(!$("modal").classList.contains("open"))return;$("modal").classList.remove("open");
+ const target=modalOpener&&document.contains(modalOpener)?modalOpener:$("programBtn");modalOpener=null;
+ if(target)target.focus({preventScroll:true})}
+$("modalClose").onclick=closeModal;
+$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("modal").classList.contains("open")){e.preventDefault();closeModal()}});
+/* swm-teacher-raw-error-visible-20261229 */
+const knownCalMsg=e=>{const m=String(e&&e.message||"");return /^(elige el grupo asignado|falta (el tema|la fecha|la hora) de la clase|Entra primero con tu cuenta de profesor|Sin conexión con tu cuenta:|Elige primero un grupo)/.test(m)?m:""};
+const mErr=(e,fallback)=>{const s=$("modalStatus");const known=knownCalMsg(e);s.textContent=known?("Revisa: "+known+(known.endsWith(".")?"":".")):(fallback||"No se confirmó el cambio. Revisa el calendario antes de repetirlo.");s.className="m-status err";s.setAttribute("role","alert")};
+const busy=(btn,on,label)=>{if(!btn)return;btn.disabled=on;btn.setAttribute("aria-busy",String(on));if(label)btn.textContent=on?"Guardando…":label};
+function groupOptions(sel){return groups.map(g=>
+ `<option value="${esc(g.id)}" ${String(g.id)===String(sel)?"selected":""}>${esc(g.name)} · ${esc(g.level)} (${g.alumnos===null?"—":g.alumnos})</option>`).join("")}
+function sessOptions(sel){return `<option value="0">Clase libre (sin sesión B1.1)</option>`+SESSIONS.map(s=>
+ `<option value="${s.n}" ${s.n===sel?"selected":""}>Sesión ${String(s.n).padStart(2,"0")} · ${esc(s.t)}</option>`).join("")}
+function classForm(x,presetDate){
+ const date=x?dstr(x):(presetDate||cairoToday()),time=x?tstr(x)||"18:30":"18:30";
+ let dur=120;if(x&&x.ends_at&&x.starts_at){const d=(Date.parse(x.ends_at)-Date.parse(x.starts_at))/60000;if(d>0&&d<=600)dur=Math.round(d)}
+ return `<div class="f-grid">
+ <div class="full"><label class="fl" for="fGroup">Grupo asignado *</label>
+ <select class="fi" id="fGroup" required aria-describedby="modalStatus">${groupOptions(x?x.group_id:selGroup)}</select></div>
+ <div class="full"><label class="fl" for="fSess">Sesión B1.1</label>
+ <select class="fi" id="fSess">${sessOptions(x?sessNum(x):0)}</select></div>
+ <div class="full"><label class="fl" for="fTopic">Tema *</label>
+ <input class="fi" id="fTopic" maxlength="200" required aria-describedby="modalStatus" autocomplete="off" value="${esc(x?x.topic||"":"")}" placeholder="Ej.: Sesión 06 · Quiero que…"></div>
+ <div><label class="fl" for="fDate">Fecha *</label><input class="fi" type="date" id="fDate" required aria-describedby="modalStatus" value="${esc(date)}"></div>
+ <div><label class="fl" for="fTime">Hora (El Cairo) *</label><input class="fi" type="time" id="fTime" required aria-describedby="modalStatus" value="${esc(time)}"></div>
+ <div><label class="fl" for="fDur">Duración (minutos)</label>
+ <input class="fi" type="number" id="fDur" min="15" max="600" step="15" inputmode="numeric" aria-describedby="modalStatus" value="${dur}"></div>
+ <div><label class="fl" for="fStatus">Estado</label><select class="fi" id="fStatus">
+ ${["scheduled","postponed","done","cancelled"].map(s=>`<option value="${s}" ${x&&x.status===s?"selected":""}>${statusLbl(s)}</option>`).join("")}
+ </select></div></div>`;
+}
+function invalid(id,message){const el=$(id);if(el){el.setAttribute("aria-invalid","true");el.focus({preventScroll:true});
+  el.addEventListener("input",()=>el.removeAttribute("aria-invalid"),{once:true});
+  el.addEventListener("change",()=>el.removeAttribute("aria-invalid"),{once:true})}throw new Error(message)}
+function readForm(){
+ const gid=+$("fGroup").value,n=+$("fSess").value;
+ let topic=$("fTopic").value.trim();
+ if(n&&!topic){const s=SESSIONS.find(v=>v.n===n);topic="Sesión "+String(n).padStart(2,"0")+" · "+s.t}
+ const date=$("fDate").value,time=$("fTime").value,dur=Math.min(600,Math.max(15,+$("fDur").value||120));
+ if(!gid)invalid("fGroup","elige el grupo asignado");
+ if(!topic)invalid("fTopic","falta el tema de la clase");
+ if(!validDayCal(date))invalid("fDate","falta la fecha de la clase");
+ if(!validTimeCal(time))invalid("fTime","falta la hora de la clase");
+ const start=date+"T"+time+":00";
+ const end=new Date(Date.parse(start)+dur*60000).toISOString().slice(0,19);
+ return{group_id:gid,topic,starts_at:start,ends_at:end,status:$("fStatus").value};
+}
+async function reload(keepMsg){
+ loadWarnings=[];
+ const[g,c,z]=await Promise.all([api("GET","/api/groups"),api("GET","/api/sessions"),
+  api("GET","/api/settings/zoom").catch(e=>{loadWarnings.push("enlaces de Zoom");return{}})]);
+ groups=groupsOfCal(g.items);classes=classesOfCal(c.items);
+ if(!groups||!classes)throw new Error("calendario sin confirmar");
+ if(classes.invalid)loadWarnings.push(classes.invalid+" clase(s) con fecha u hora sin confirmar");
+ zoom={zoom_url1:zoomCal(z.zoom_url1),zoom_url2:zoomCal(z.zoom_url2)};
+ if(selGroup&&!groups.some(g=>String(g.id)===selGroup))selGroup="";
+ if(!selGroup&&groups.length)selGroup=String(groups[0].id);
+ content={};
+ if(selGroup){try{const r=await api("GET","/api/group-content?group_id="+encodeURIComponent(selGroup));
+  const parsed=contentOfCal(r.items);if(!parsed)throw new Error("contenido sin confirmar");content=parsed}catch(e){loadWarnings.push("contenido del grupo")}}
+ d1Online=true;render(keepMsg);
+}
+async function reloadAfterSave(savedMessage){try{await reload(true);toast(savedMessage)}
+ catch(e){toast(savedMessage+" Pero no se pudo recargar el calendario para mostrarlo: recarga la página y no repitas el cambio.")}}
+function programModal(presetDate){
+ const why=!user?"Entra con tu cuenta de profesor para usar esta acción.":!d1Online?"Sin conexión con tu cuenta: revisa tu conexión y recarga la página.":"";
+ if(why){toast("⚠ "+why);return}
+ if(!groups.length){toast("Primero crea un grupo en Gestión de alumnos");return}
+ openModal("Programar clase",classForm(null,presetDate)+
+ `<div class="m-actions"><button class="btn navy" id="saveNew" type="button">Guardar y avisar al grupo</button></div>`);
+ $("fSess").onchange=()=>{const n=+$("fSess").value;if(n){const s=SESSIONS.find(v=>v.n===n);
+  $("fTopic").value="Sesión "+String(n).padStart(2,"0")+" · "+s.t}};
+ $("saveNew").onclick=async e=>{const btn=e.currentTarget;busy(btn,true,"Guardar y avisar al grupo");
+  try{const data=readForm();await api("POST","/api/sessions",data);
+   view=data.starts_at.slice(0,7);closeModal();await reloadAfterSave("Clase programada y grupo avisado ✓.")}
+  catch(err){mErr(err,"No se confirmó que la clase quedara guardada ni que se avisara al grupo. Tus datos siguen aquí; revisa el calendario antes de repetirlo.");busy(btn,false,"Guardar y avisar al grupo")}};
+}
+function classModal(x){
+ const slug=slugOf(x);
+ openModal(x.topic||"Clase",`<p class="cal-sub">${fmtD(dstr(x))} · ${esc(tstr(x))} · ${esc(x.grupo||"Sin grupo")} · ${statusLbl(x.status)}</p>
+ <div class="m-actions" style="margin:12px 0">
+ ${slug?`<a class="btn navy" href="/es/clase/${slug}/">Abrir contenido</a>`:""}
+ ${zoom.zoom_url1?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(zoom.zoom_url1)}">Ir a Zoom · Parte 1</a>`:`<a class="btn gold" href="/app/acceso/">Añadir Zoom</a>`}
+ ${zoom.zoom_url2?`<a class="btn" target="_blank" rel="noopener" href="${esc(zoom.zoom_url2)}">Zoom · Parte 2</a>`:""}
+ <button class="btn" id="startOne" type="button">▶ Iniciar esta clase</button></div>`
+ +classForm(x)+
+ `<div class="m-actions"><button class="btn navy" id="saveEdit" type="button">Guardar cambios y avisar</button>
+ ${x.status==="cancelled"
+  ?`<button class="btn" id="reactivate" type="button">Reactivar clase</button>`
+  :`<button class="btn danger" id="cancelOne" type="button">Cancelar clase</button>`}</div>`);
+ $("fSess").onchange=()=>{const n=+$("fSess").value;if(n){const s=SESSIONS.find(v=>v.n===n);
+  $("fTopic").value="Sesión "+String(n).padStart(2,"0")+" · "+s.t}};
+ $("saveEdit").onclick=async e=>{const btn=e.currentTarget;busy(btn,true,"Guardar cambios y avisar");
+  try{const data=readForm();
+   if(data.starts_at!==String(x.starts_at).slice(0,19)&&data.status==="scheduled")data.status="postponed";
+   await api("PATCH","/api/sessions/"+x.id,data);view=data.starts_at.slice(0,7);
+   closeModal();await reloadAfterSave("Clase actualizada y grupo avisado ✓.")}
+  catch(err){mErr(err,"No se confirmó el cambio ni el aviso al grupo. Tus datos siguen aquí; revisa la clase antes de repetirlo.");busy(btn,false,"Guardar cambios y avisar")}};
+ const cancelBtn=$("cancelOne");
+ if(cancelBtn)cancelBtn.onclick=async()=>{
+  if(!confirm("¿Cancelar esta clase? Se avisa al grupo y queda marcada cancelada (no se borra)."))return;
+  busy(cancelBtn,true,"Cancelar clase");
+  try{await api("PATCH","/api/sessions/"+x.id,{status:"cancelled"});
+   closeModal();await reloadAfterSave("Clase cancelada y grupo avisado ✓.")}
+  catch(err){mErr(err,"No se confirmó la cancelación ni el aviso al grupo. Revisa la clase antes de repetirlo.");busy(cancelBtn,false,"Cancelar clase")}};
+ const react=$("reactivate");
+ if(react)react.onclick=async()=>{busy(react,true,"Reactivar clase");
+  try{await api("PATCH","/api/sessions/"+x.id,{status:"scheduled"});
+   closeModal();await reloadAfterSave("Clase reactivada y grupo avisado ✓.")}
+  catch(err){mErr(err,"No se confirmó la reactivación ni el aviso al grupo. Revisa la clase antes de repetirlo.");busy(react,false,"Reactivar clase")}};
+ $("startOne").onclick=e=>startClass(x,e.currentTarget);
+}
+async function startClass(x,btn){
+ busy(btn,true,"▶ Iniciar esta clase");
+ try{const r=await api("PATCH","/api/sessions/"+x.id+"/start",{part:1});
+  closeModal();await reloadAfterSave("Clase en vivo · grupo avisado ✓.");
+  /* swm-teacher-open-visible-20261229 */const zurl=zoomCal(r.zoom_url);const w=zurl?window.open(zurl,"_blank","noopener"):null;if(!w)toast(zurl?"Clase en vivo, pero el navegador bloqueó la ventana de Zoom: permite las ventanas emergentes y abre Zoom desde Herramientas.":"Clase en vivo, pero no hay enlace de Zoom guardado.")}
+ catch(err){const startMsg="No se confirmó el inicio de la clase ni el aviso al grupo. Revisa la clase antes de repetirlo.";if($("modal").classList.contains("open"))mErr(err,startMsg);else toast(startMsg);
+  busy(btn,false,"▶ Iniciar esta clase")}
+}
+function dayModal(date){
+ const list=scoped().filter(x=>dstr(x)===date);
+ openModal("Clases del "+fmtD(date),
+  (list.length?list.map(x=>`<button class="prog-row" type="button" data-open="${esc(x.id)}" aria-label="Abrir ${esc(x.topic||"clase")} del ${fmtD(date)} a las ${esc(tstr(x))}">
+   <span>${esc(tstr(x))} · ${esc(x.topic||"Clase")}<small>${esc(x.grupo||"Sin grupo")} · ${statusLbl(x.status)}</small></span>
+   <span class="tag ${esc(x.status||"")}">${statusLbl(x.status)}</span></button>`).join("")
+   :`<p class="cal-sub">No hay clases este día${selGroup?" para el grupo elegido":""}.</p>`)
+  +`<div class="m-actions"><button class="btn navy" id="addDay" type="button">+ Programar clase este día</button></div>`);
+ $("modalBody").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{
+  const x=classes.find(v=>String(v.id)===b.dataset.open);if(x)classModal(x)});
+ $("addDay").onclick=()=>programModal(date);
+}
+async function avisosModal(){
+ openModal("Avisos","<p class='cal-sub'>Cargando tus avisos…</p>");
+ try{const r=await api("GET","/api/notifications");const items=avisosOfCal(r.items);if(!items)throw new Error("avisos sin confirmar");const pending=cntCal(r.pending_students);
+  $("modalBody").innerHTML=(items.length?items.slice(0,20).map(n=>
+   `<article class="prog-row"><span><b>${esc(n.title||"Aviso")}</b>${n.body?"<small>"+esc(n.body)+"</small>":""}</span>
+   <span class="tag">${n.read_at?"Leído":"Nuevo"}</span></article>`).join("")
+   :"<p class='cal-sub'>No hay avisos todavía.</p>")
+  +`<p class="cal-sub" style="margin-top:12px">Solicitudes pendientes: <b>${pending===null?"—":pending}</b></p>
+   <div class="m-actions"><button class="btn navy" id="readAll" type="button">Marcar todo como leído</button>
+   <a class="btn" href="/app/alumnos/">Gestión de alumnos</a></div>`;
+  $("readAll").onclick=async e=>{busy(e.currentTarget,true,"Marcar todo como leído");
+   try{await api("POST","/api/notifications/read-all");toast("Avisos marcados como leídos ✓");await avisosModal()}
+   catch(err){mErr(err,"No se confirmó que los avisos quedaran marcados como leídos. Inténtalo otra vez.");busy(e.currentTarget,false,"Marcar todo como leído")}};
+ }catch(err){mErr(err,"No se pudieron cargar los avisos. No significa que no haya avisos; inténtalo otra vez.")}
+}
+
+function ctlState(n){return content[n]||{assigned:false,visible:false,locked:true}}
+async function saveContent(items,label){
+ if(!d1Online)throw new Error("Sin conexión con tu cuenta: revisa tu conexión y recarga la página.");
+ if(!selGroup)throw new Error("Elige primero un grupo para esta acción.");
+ siteStore.setState({busy:true});render(true);
+ try{
+  const r=await api("POST","/api/group-content",{group_id:+selGroup,items});
+  const parsed=contentOfCal(r.items);if(!parsed)throw new Error("contenido sin confirmar");content=parsed;
+  siteStore.setState({busy:false});render(true);toast(label+" · guardado en tu cuenta ✓");
+ }catch(e){siteStore.setState({busy:false});render(true);throw e}
+}
+function levelSessions(){
+ return catalog().map(x=>{const c=ctlState(x.n);
+  const cls=classes.filter(v=>sessNum(v)===x.n&&(!selGroup||String(v.group_id)===selGroup))
+   .sort((a,b)=>String(a.starts_at).localeCompare(String(b.starts_at)))[0];
+  return{...x,...c,completed:!!cls&&cls.status==="done",
+   dateLabel:cls?fmtD(dstr(cls))+" · "+tstr(cls)+" · "+statusLbl(cls.status):"Sin clase programada"}});
+}
+async function bulkContent(action){
+ const cat=catalog();
+ try{
+  if(action==="assignAll")await saveContent(cat.map(x=>({session_num:x.n,assigned:true,visible:true,locked:false})),"Las "+cat.length+" asignadas y abiertas");
+  else if(action==="unlockAll")await saveContent(cat.map(x=>{const c=ctlState(x.n);
+   return{session_num:x.n,assigned:c.assigned,visible:c.visible,locked:false}}),"Todas desbloqueadas");
+  else{const open=cat.filter(x=>!ctlState(x.n).locked).map(x=>x.n);
+   const from=open.length?Math.max(...open):0;
+   await saveContent(cat.map(x=>{const c=ctlState(x.n);
+    return{session_num:x.n,assigned:c.assigned,visible:x.n<from?c.visible:false,locked:x.n>=from}}),"Próximas bloqueadas")}
+ }catch(e){toast(knownCalMsg(e)||"No se confirmó el cambio de sesiones. Revisa el calendario antes de repetirlo.")}
+}
+async function toggleContent(sess,field){
+ let items;
+ if(field==="until")items=catalog().map(x=>({session_num:x.n,assigned:x.n<=sess.n,visible:x.n<=sess.n,locked:x.n>sess.n}));
+ else{const c={...ctlState(sess.n)};
+  if(field==="locked")c.locked=!c.locked;else c[field]=!c[field];
+  if(c.assigned&&field==="assigned")c.visible=true;
+  items=[{session_num:sess.n,...c}]}
+ try{await saveContent(items,"Sesión "+String(sess.n).padStart(2,"0")+" actualizada")}
+ catch(e){toast(knownCalMsg(e)||"No se confirmó el cambio de sesiones. Revisa el calendario antes de repetirlo.")}
+}
+$("nightBtn").onclick=()=>{const dark=document.documentElement.getAttribute("data-swm-theme")==="dark";
+ document.documentElement.setAttribute("data-swm-theme",dark?"light":"dark");
+ try{localStorage.setItem("swm_theme",dark?"light":"dark")}catch(e){}
+ $("nightBtn").textContent=dark?"☾ Modo noche":"☀ Modo día"};
+$("langBtn").onclick=()=>{const ar=document.documentElement.lang!=="ar";
+ document.documentElement.lang=ar?"ar":"es";document.documentElement.dir=ar?"rtl":"ltr";
+ toast(ar?"العربية":"Español")};
+function render(keepMsg){
+ const today=cairoToday(),list=scoped();
+ $("todayLbl").textContent="hoy "+fmtD(today);
+ $("searchCount").textContent=list.length+" clase(s) visible(s) con los filtros actuales";
+ const totalAlumnos=groups.some(g=>g.alumnos===null)?"—":groups.reduce((a,g)=>a+g.alumnos,0);
+ $("tabs").innerHTML=`<button class="chip ${!selGroup?"on":""}" type="button" data-g="" aria-pressed="${!selGroup}">Todos (${totalAlumnos})</button>`
+  +groups.map(g=>`<button class="chip ${selGroup===String(g.id)?"on":""}" type="button" data-g="${esc(g.id)}" aria-pressed="${selGroup===String(g.id)}">${esc(g.name)} · ${esc(g.level)} (${g.alumnos===null?"—":g.alumnos})</button>`).join("");
+ $("tabs").querySelectorAll("[data-g]").forEach(c=>{c.dataset.bound="1";c.onclick=()=>{
+  selGroup=c.dataset.g;const remembered=storeSet("swm_cal_group",selGroup);
+  const g=groups.find(v=>String(v.id)===selGroup);
+  if(g&&/^(A1|A2|B1|B2)\.[123]$/.test(g.level))levelCode=g.level;
+  siteStore.setState({groupId:selGroup||"all",levelCode:selGroup?levelCode:"B1.1"});
+  reload(true).catch(e=>toast("No se pudo cargar el grupo elegido: lo visible puede ser de antes. Inténtalo otra vez."));
+  toast((selGroup?"Grupo elegido: "+(g||{}).name+" · "+levelCode:"Todos los grupos")+(remembered?"":" · aplicado en esta visita; este navegador no pudo recordarlo"))}});
+ const LEVELS=["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
+ $("levelPills").innerHTML=`<b style="font-size:12px">Nivel:</b>`
+  +LEVELS.map(l=>`<button class="chip ${levelCode===l?"on":""}" type="button" data-level="${l}" aria-pressed="${levelCode===l}">${l}</button>`).join("")
+  +`<button class="chip ${!levelCode?"on":""}" type="button" data-level="" aria-pressed="${!levelCode}">Todos</button>`;
+ $("levelPills").querySelectorAll("[data-level]").forEach(c=>{c.dataset.bound="1";c.onclick=()=>{
+  levelCode=c.dataset.level||"B1.1";
+  const g=groups.find(v=>v.level===levelCode);
+  selGroup=c.dataset.level?(g?String(g.id):""):"";
+  const remembered=storeSet("swm_cal_group",selGroup);
+  siteStore.setState({levelCode:levelCode,groupId:selGroup||"all"});
+  reload(true).catch(e=>toast("No se pudo cargar el nivel elegido: lo visible puede ser de antes. Inténtalo otra vez."));
+  toast("Nivel "+levelCode+": "+catalog().length+" sesión(es) publicada(s) en tu cuenta"+(remembered?"":" · aplicado en esta visita; este navegador no pudo recordarlo"))}});
+
+ const upcoming=list.filter(x=>dstr(x)>=today&&["scheduled","live","postponed"].includes(x.status));
+ const next=upcoming.find(x=>x.status==="scheduled"||x.status==="live")||null;
+ const monthList=list.filter(x=>dstr(x).slice(0,7)===view&&x.status!=="cancelled"&&x.status!=="unknown");
+ const catNow=catalog();
+ const doneNums=new Set(list.filter(x=>x.status==="done").map(sessNum).filter(n=>catNow.some(v=>v.n===n)));
+ const sel=groups.find(g=>String(g.id)===selGroup);
+ siteStore.setState({levelCode:levelCode,groupId:selGroup||"all",
+  d1Online:d1Online,authOk:!!user,
+  sessionsByLevel:{[levelCode]:levelSessions()}});
+ renderLevelCalendar($("levelCalendar"),siteStore.getState(),{
+  zoom:{parte1:!!zoom.zoom_url1,parte2:!!zoom.zoom_url2},
+  groupLabel:sel?sel.name+" · "+sel.level:"",
+  completed:doneNums.size,
+  onGuard:why=>toast("⚠ "+why),
+  onBulk:bulkContent,onToggle:toggleContent});
+ const[y,m]=view.split("-").map(Number);
+ $("monthLbl").textContent=new Date(Date.UTC(y,m-1,1))
+  .toLocaleDateString("es-ES",{month:"long",year:"numeric",timeZone:"UTC"})
+  .replace(/^./,c=>c.toUpperCase());
+ $("monthCount").textContent=monthList.length+" clase(s) este mes";
+ const first=new Date(Date.UTC(y,m-1,1)),start=(first.getUTCDay()+6)%7;
+ const dim=new Date(Date.UTC(y,m,0)).getUTCDate(),prevDim=new Date(Date.UTC(y,m-1,0)).getUTCDate();
+ let cells="";
+ for(let i=0;i<42;i++){
+  const dn=i-start+1;let d,dayNum,out=false;
+  if(dn<1){dayNum=prevDim+dn;const pm=m===1?12:m-1,py=m===1?y-1:y;
+   d=py+"-"+String(pm).padStart(2,"0")+"-"+String(dayNum).padStart(2,"0");out=true}
+  else if(dn>dim){dayNum=dn-dim;const nm=m===12?1:m+1,ny=m===12?y+1:y;
+   d=ny+"-"+String(nm).padStart(2,"0")+"-"+String(dayNum).padStart(2,"0");out=true}
+  else{dayNum=dn;d=view+"-"+String(dn).padStart(2,"0")}
+  const evs=list.filter(x=>dstr(x)===d);
+  cells+=`<div class="day ${out?"out":""} ${d===today?"today":""}" data-day="${d}">
+   <button class="day-open" type="button" data-day-open="${d}" aria-label="Ver día ${fmtD(d)}, ${evs.length} clase(s)"><span class="dn">${dayNum}</span>${d===today?'<span class="hoy">HOY</span>':""}</button>
+   ${evs.slice(0,3).map(x=>`<button class="ev ${esc(x.status||"scheduled")}" type="button"
+     data-class="${esc(x.id)}" aria-label="Abrir ${esc(x.topic||"clase")} del ${fmtD(d)} a las ${esc(tstr(x))}, ${statusLbl(x.status)}" title="${esc(x.topic||"Clase")}">${esc(tstr(x))} · ${esc(x.topic||"Clase")}</button>`).join("")}
+   ${evs.length>3?`<span class="more">+${evs.length-3} más</span>`:""}</div>`;
+  if(i>=35&&dn>=dim)break;
+ }
+ $("days").innerHTML=cells;
+ $("days").querySelectorAll("[data-day]").forEach(el=>{
+  el.onclick=e=>{if(e.target.closest("[data-class],[data-day-open]"))return;dayModal(el.dataset.day)}});
+ $("days").querySelectorAll("[data-day-open]").forEach(b=>b.onclick=e=>{e.stopPropagation();dayModal(b.dataset.dayOpen)});
+ $("days").querySelectorAll("[data-class]").forEach(b=>b.onclick=e=>{e.stopPropagation();
+  const x=classes.find(v=>String(v.id)===b.dataset.class);if(x)classModal(x)});
+ $("nextCard").innerHTML=next?`<h2 class="sec">▶ Próxima clase</h2>
+ <div style="font-size:17px;font-weight:800;color:#0F2744">${esc(next.topic||"Clase")}</div>
+ <p class="cal-sub">${fmtD(dstr(next))} · ${esc(tstr(next))} · ${esc(next.grupo||"Sin grupo")} · ${statusLbl(next.status)}</p>
+ <div class="m-actions">
+ ${slugOf(next)?`<a class="btn navy" href="/es/clase/${slugOf(next)}/">Abrir contenido</a>`:""}
+ ${zoom.zoom_url1?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(zoom.zoom_url1)}">Ir a Zoom · Parte 1</a>`
+  :`<a class="btn gold" href="/app/acceso/">Añadir enlace Zoom</a>`}
+ <button class="btn" id="editNext" type="button" aria-label="Asignar, aplazar o cancelar ${esc(next.topic||"la próxima clase")}">Asignar / aplazar / cancelar</button></div>`
+ :`<h2 class="sec">▶ Próxima clase</h2><p class="cal-empty">Sin clases programadas${sel?" para este grupo":""} todavía.</p>
+ <div class="m-actions"><button class="btn navy" id="programNext" type="button">+ Programar clase</button></div>`;
+ const en=$("editNext");if(en)en.onclick=()=>classModal(next);
+ const pn=$("programNext");if(pn)pn.onclick=()=>programModal();
+ const side=upcoming.slice(0,12);
+ $("progList").innerHTML=side.length?side.map(x=>
+  `<button class="prog-row" type="button" data-side="${esc(x.id)}" aria-label="Abrir ${esc(x.topic||"clase")} del ${fmtD(dstr(x))} a las ${esc(tstr(x))}">
+   <span>${esc(x.topic||"Clase")}<small>${fmtD(dstr(x))} · ${esc(tstr(x))} · ${esc(x.grupo||"Sin grupo")}</small></span>
+   <span class="tag ${esc(x.status||"")}">${statusLbl(x.status)}</span></button>`).join("")
+  :`<p class="cal-empty">Sin clases programadas. Pulsa «+ Programar clase».</p>`;
+ $("progList").querySelectorAll("[data-side]").forEach(b=>b.onclick=()=>{
+  const x=classes.find(v=>String(v.id)===b.dataset.side);if(x)classModal(x)});
+ $("footNote").textContent="Datos reales de tu cuenta: "+list.length+" clase(s)"+(sel?" del grupo "+sel.name:"")
+  +" · "+groups.length+" grupo(s) · hora de El Cairo";
+ if(loadWarnings.length){$("msg").style.display="";$("msg").className="cal-msg err";$("msg").setAttribute("role","alert");
+  $("msg").textContent="No se pudo cargar: "+loadWarnings.join(", ")+". Los conteos visibles pueden estar incompletos; no son ceros reales."}
+ else{$("msg").style.display="none";$("msg").className="cal-msg";$("msg").setAttribute("role","status")}
+}
+const shift=n=>{let[y,m]=view.split("-").map(Number);m+=n;
+ if(m<1){m=12;y--}if(m>12){m=1;y++}view=y+"-"+String(m).padStart(2,"0");render(true);
+ toast("Mes: "+$("monthLbl").textContent)};
+$("prevBtn").onclick=()=>shift(-1);
+$("nextBtn").onclick=()=>shift(1);
+$("todayBtn").onclick=()=>{view=cairoToday().slice(0,7);render(true);toast("Hoy · "+fmtD(cairoToday()))};
+$("programBtn").onclick=()=>programModal();
+$("avisosBtn").onclick=avisosModal;
+$("q").oninput=()=>render(true);
+$("todayTopBtn").onclick=()=>{
+ view=cairoToday().slice(0,7);render(true);
+ const todays=scoped().filter(x=>dstr(x)===cairoToday()&&["scheduled","live"].includes(x.status));
+ if(todays.length)classModal(todays[0]);
+ else{toast("Hoy no hay clase programada; programa una");programModal(cairoToday())}};
+$("startBtn").onclick=e=>{
+ const today=cairoToday();
+ const cand=scoped().filter(x=>dstr(x)>=today&&["scheduled","live"].includes(x.status))[0];
+ if(!cand){toast("No hay clase próxima para iniciar; programa una primero");programModal();return}
+ classModal(cand);toast("Confirma la clase y pulsa «Iniciar esta clase»")};
+$("burger").onclick=()=>$("shell").classList.toggle("open");
+onAuthStateChanged(auth,async u=>{
+ user=u;siteStore.setState({authOk:!!u});
+ if(!u){$("msg").className="cal-msg err";
+  $("msg").innerHTML=`Entra primero con tu cuenta de profesor. <a class="btn navy" href="/login/?next=/app/calendario/">Entrar</a>`;return}
+ try{const me=await api("GET","/api/me");
+  if(!["owner","teacher","assistant"].includes(me.role)){$("msg").className="cal-msg err";
+   $("msg").textContent="Esta página es solo para el profesor. Te llevo a tu calendario…";
+   setTimeout(()=>location.replace("/calendario/"),900);return}
+  await reload();
+ }catch(err){d1Online=false;render(true);$("msg").style.display="";$("msg").className="cal-msg err";$("msg").setAttribute("role","alert");
+  $("msg").textContent="No se pudo cargar el calendario. No significa que no haya clases: revisa tu sesión o recarga la página."}
+});
+siteStore.subscribe(st=>{
+ if(st.levelCode!==levelCode||(st.groupId==="all"?"":st.groupId)!==selGroup){
+  levelCode=st.levelCode;selGroup=st.groupId==="all"?"":st.groupId;
+  reload(true).catch(()=>render(true))}});
+render(true);
+</script>
+<script type="module" src="../teacher-shell.js?v=20261229-searchshape1"></script>
+<script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script>
+<script>
+(function(){var b=document.getElementById('burger'),s=document.getElementById('shell');if(!b||!s)return;
+b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','shell');
+function sync(){var o=s.classList.contains('open');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}
+b.addEventListener('click',function(){setTimeout(sync,0)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&s.classList.contains('open')){s.classList.remove('open');sync();b.focus()}});
+})();
+</script><!-- swm-teacher-plain-visible-20261229 -->
+</body></html>

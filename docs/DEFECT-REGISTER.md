@@ -179,3 +179,24 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   la muestra: la página de sección fuerza .paso-seccion visible y
   retira session-router/swm-session-shell/swm-theme (inyectaban
   header/footer duplicados). D15/D17/D18 siguen OPEN.
+
+## D28 — Critical directive continuation 2026-12-30 (FIXED-LOCAL, Preview push pending, not ACCEPTED)
+- Teacher platform absent from Preview: sync did not generate app/*
+  (profesor/alumnos/rendimiento/tareas/calendario/acceso/herramientas)
+  nor teacher-shell/guard assets, so /app/profesor/ was 404 in Preview
+  and no synthetic teacher API existed. Fix: sync generates them;
+  preview/worker.js teacherApi() synthetic "de prueba" data, /api/me
+  owner only from /app/ referer, writes return saved:false, banner
+  "datos de prueba · nada se guarda" on /app/ + /panel/. ASSETS-only.
+- Duplicate skip link: swm-theme guard missed existing .swm-skip class.
+- Active state: theme stripped aria-current on subroutes while .on
+  stayed; now exact>longest-prefix, aria+.on move together, mobile too.
+  Alumnos active TAB button now carries aria-current.
+- Lesson section scripts build all 7 sections and crashed on absent
+  containers (appendChild/getContext null); hidden sink guard in
+  Preview worker. Breadcrumb/top links now >=44px.
+- D17 partial: swm-contract.css 4 :root + 3 .swm-icon -> 1 + 1,
+  final values preserved. Full token/layer cleanup still OPEN.
+- RTL: letter-spacing off + glyph flip guard in swm-ia.css.
+- Evidence docs/evidence/critical2-20261230/ (local synthetic).
+  axe/Lighthouse/Playwright package NOT RUN. D15/D17/D18 OPEN.

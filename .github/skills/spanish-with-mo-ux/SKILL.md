@@ -65,3 +65,8 @@ choquen. Regression html.mandatory-20261230. D26.
 Overview /sesiones/b1/b1-1/0N/ with 7 real links; each section own
 URL rendering only its content (Worker extraction from es/clase/).
 Hash display:none switching is not a page. D27.
+
+## Critical continuation (2026-12-30, PROVISIONAL)
+Teacher app/* must sync into public/ (else Preview 404, D28);
+synthetic teacher API labelled de prueba, writes never persist.
+aria-current+.on move together (exact > longest prefix).
