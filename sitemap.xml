@@ -5,7 +5,6 @@
   <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/sesiones/a1/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/sesiones/a2/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/sesiones/b1/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/sesiones/b2/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/preguntas/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/contacto/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/es/expresiones/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -20,6 +19,7 @@
   <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/sesiones/b1/b1-1/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/sesiones/b1/b1-2/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/sesiones/b1/b1-3/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/sesiones/b2/b2-1/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/sesiones/b2/b2-2/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/sesiones/b2/b2-3/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url></urlset>
+  <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/es/clase/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/es/test-nivel.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spanish-with-mo-site.mohamedkhale647.workers.dev/privacidad/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>

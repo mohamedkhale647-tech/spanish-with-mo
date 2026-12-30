@@ -5,9 +5,9 @@ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var css='#swm-contenido{max-width:1100px;margin:18px auto;padding:0 16px;font-family:Archivo,Arial,sans-serif;color:#243447}'
 +'.swm-bar{background:#fff;border:1px solid #dbe4ef;border-radius:16px;padding:16px 18px;margin:12px 0}'
 +'.swm-bar h2,.swm-bar h3{font-family:Newsreader,Georgia,serif;color:#082f55;margin:4px 0 8px}'
-+'.swm-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#0b3d6e;color:#fff;font-weight:700;margin-inline-end:8px}'
-+'.swm-steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.swm-steps a{background:#0b3d6e;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-weight:600}'
-+'.swm-steps a.alt{background:#fff;color:#0b3d6e;border:1px solid #0b3d6e}'
++'.swm-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#0F2744;color:#fff;font-weight:700;margin-inline-end:8px}'
++'.swm-steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.swm-steps a{background:#0F2744;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-weight:600}'
++'.swm-steps a.alt{background:#fff;color:#0F2744;border:1px solid #0F2744}'
 +'.swm-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}'
 +'.swm-word{border:1px solid #dbe4ef;border-radius:12px;padding:12px;background:#fff}'
 +'#swm-contenido mark{background:#ffe9a8;color:#243447;padding:2px 6px;border-radius:4px}'
@@ -15,7 +15,7 @@ var css='#swm-contenido{max-width:1100px;margin:18px auto;padding:0 16px;font-fa
 +'.swm-clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}'
 +'.swm-clip{border:1px solid #dbe4ef;border-radius:14px;padding:14px;background:#fff}'
 +'#swm-contenido details{margin:8px 0}#swm-contenido summary{cursor:pointer;font-weight:600}'
-+'.swm-pdf{background:#0b3d6e;color:#fff;border:0;border-radius:10px;padding:13px 20px;cursor:pointer;font-weight:700}'
++'.swm-pdf{background:#0F2744;color:#fff;border:0;border-radius:10px;padding:13px 20px;cursor:pointer;font-weight:700}'
 +'html[data-swm-theme="dark"] #swm-contenido{color:#fff}'
 +'html[data-swm-theme="dark"] .swm-bar,html[data-swm-theme="dark"] .swm-word,html[data-swm-theme="dark"] .swm-clip{background:#111!important;border-color:#2b2b2b;color:#fff}'
 +'html[data-swm-theme="dark"] .swm-bar h2,html[data-swm-theme="dark"] .swm-bar h3{color:#fff}'
@@ -50,7 +50,7 @@ if(banco&&!document.getElementById('swm-banco-tools')){
  var cards=[].slice.call(banco.querySelectorAll('.banco-foto'));
  cards.forEach(function(c){var cap=c.querySelector('figcaption b');var w=cap?cap.textContent.trim():'';var tipo=/^(el|la|los|las|un|una) /.test(w)?'nombres':(/^[a-záéíóúñ]+(ar|er|ir|arse|erse|irse)$/.test(w)?'verbos':'expresiones');c.dataset.tipo=tipo;var f=c.querySelector('figure img');if(f)f.style.display='none';c.style.textAlign='left'});
  var tools=document.createElement('div');tools.id='swm-banco-tools';tools.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';
- tools.innerHTML='<b style="align-self:center">Banco organizado · B1.1 · palabra, significado y modelo. Fotos solo si quieres:</b>'+['todos','verbos','expresiones','nombres'].map(function(t){return '<button type="button" data-f="'+t+'" style="border:1px solid #0b3d6e;background:#fff;color:#0b3d6e;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600">'+t+'</button>'}).join('')+'<button type="button" id="swm-fotos" style="border:1px solid #0b3d6e;background:#0b3d6e;color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600">Ver fotos</button>';
+ tools.innerHTML='<b style="align-self:center">Banco organizado · B1.1 · palabra, significado y modelo. Fotos solo si quieres:</b>'+['todos','verbos','expresiones','nombres'].map(function(t){return '<button type="button" data-f="'+t+'" style="border:1px solid #0F2744;background:#fff;color:#0F2744;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600">'+t+'</button>'}).join('')+'<button type="button" id="swm-fotos" style="border:1px solid #0F2744;background:#0F2744;color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600">Ver fotos</button>';
  banco.parentNode.insertBefore(tools,banco);
  tools.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='swm-fotos'){var on=b.textContent==='Ver fotos';cards.forEach(function(c){var f=c.querySelector('figure img');if(f)f.style.display=on?'':'none'});b.textContent=on?'Ocultar fotos':'Ver fotos';return}var f=b.dataset.f;cards.forEach(function(c){c.style.display=(f==='todos'||c.dataset.tipo===f)?'':'none'})});
 }

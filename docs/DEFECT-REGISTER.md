@@ -1,6 +1,6 @@
 # Registro de defectos — Spanish with Mo
 
-Un solo registro. Estado: `FIXED-LOCAL` = corregido y probado localmente con
+Un solo registro. Campos/estados: docs/DEVELOPMENT-PROTOCOL.md; guards: docs/REGRESSION-TEST-MATRIX.md; batches: docs/CHANGE-LEDGER.md (D40).. Estado: `FIXED-LOCAL` = corregido y probado localmente con
 datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
 `OPEN` = reproducible o decisión pendiente. Sin defectos inventados.
 
@@ -129,7 +129,7 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   NOT RUN. D15/D17/D18 siguen abiertos. Estado: PROVISIONAL; ACCEPTED
   solo Mohamed.
 
-## D25 — E2E UX 2026-12-30 (FIXED-LOCAL/PREVIEW-PENDING, not ACCEPTED)
+## D25 — E2E UX 2026-12-30 (FIXED-PREVIEW, not ACCEPTED)
 - Original: revisión E2E Mohamed — sidebar sin colapsar (320px fijos por
   override IA en escritorio), titulares sin Newsreader/Tajawal (la regla
   `*` Archivo ganaba por especificidad a `:where(h1)`), portada servida
@@ -148,8 +148,19 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   RTL drawer cerrado/abierto correcto; colapso 272→78 persistente.
   axe/Lighthouse NOT RUN. D15/D17/D18 siguen abiertos.
 - Estado: PROVISIONAL; VERIFIED/ACCEPTED solo Mohamed (PIN/visual).
+- Publicación: lote E2E 23 archivos subido en commit
+  391c4c7d0ff94a30d299f444ac6221b425e4a2d2 (padre df5c2106, rama
+  preview/owner-visible-20261229, 37 archivos con D26) y desplegado en
+  el Preview aislado; verificado 2026-12-30: HEAD posterior 3af67da8,
+  deployment ef2dcef0-6c90-44fa-88e1-3f358d3741ae, Version 87
+  cb6cccf2-b598-4a77-8527-dfea51960379 100%, bindings ASSETS only,
+  sin sesión 302 Cloudflare Access en /, /panel/, /api/me, /niveles/.
+  Rollback: Version anterior 00134d86-d159-45eb-af32-1b0b5fcecad2.
+  Marcadores servidos en public/: sideCollapse/swm_side_collapsed e
+  ia-path (assets/swm-ia.js), Tajawal (assets/swm-type.css).
+  NOT Mohamed-VERIFIED/ACCEPTED (PIN/visual pendiente).
 
-## D26 — Mandatory execution 2026-12-30 (FIXED-LOCAL/PREVIEW-PENDING, not ACCEPTED)
+## D26 — Mandatory execution 2026-12-30 (FIXED-PREVIEW, not ACCEPTED)
 - Preview public/ solo tenía Sesión 6 de B1.1: S01–S05/S07/S08 daban 404
   en preview. Causa: tools/sync-preview-public.mjs no generaba es/clase/.
   Corrección: sync genera índice + 8 sesiones desde raíz (Firebase→stub
@@ -212,3 +223,490 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
 - Relative audio rewritten to gated /es/clase/<slug>/; paso + paso-seccion
   forced visible; logo, theme toggle (swm_theme, dark black), swm_lang
   ar=RTL chrome. Extraction 56/56 own-section only. QA 195/0/9.
+
+## D30 — D29 verification + D28 teacher integration candidate (IMPLEMENTED-LOCAL, NOT DEPLOYED)
+- D29 deployment independently verified: main b1c9b5de, deployment
+  da94a7bc-f8e7-4ebc-9f07-7c49a0215469, version
+  80f69886-1e71-4181-b048-738530d8f1ee 100% spanish-with-mo-site.
+- Security defects found+fixed locally: owner email-link bypass
+  (provider must be password|google.com), assistant page gate
+  unrestricted (now assigned-group pages, B1.1 lessons only with
+  assigned B1.1 group, never pagos), raw-path gate classification
+  (canonicalPath decode/collapse/index), exact section slugs,
+  internal exact+subpath, /app auth. Synthetic matrix 248/0.
+  Regression guard worker.d30-security-gate. NOT deployed: live
+  still D29. Deploying changes owner email-link login (intended).
+- Teacher: one shell/nav/breadcrumb/logout/theme, alumnos same nav,
+  Sesión de hoy x7 removed, Zoom editable only in acceso
+  (herramientas read-only+link), local vs global search separated,
+  teacher-bi-view.js deleted (0 importers). No synthetic in prod app.
+- Student: IA chrome ES/EN/AR, mobile active, breadcrumb semantics,
+  lang/dir before paint (flash), dark contrast, D17 one :root merge.
+- QA 196 PASS / 0 FAIL / 9 SKIPPED. axe/Lighthouse/Playwright NOT RUN.
+- PHASE 7: release candidate prepared on main base, NOT published;
+  final deployment confirmation required from Mohamed. D15/D17/D18 OPEN.
+
+## D31 — Continuous improvement batch 1 (IMPLEMENTED-LOCAL + PREVIEW, NOT PROD)
+- Mobile type scale: h1 34-56px -> 23-28px phone (swm-type.css in place);
+  lesson shell compact header, goal strip per section (production first),
+  reading measure 68ch/16px/1.75 + gold vocab highlight, overview cards
+  compact. 04 unchanged inside (text+questions+bank only, AGENTS 7).
+- Repaso retrieval: self-rating Otra vez/Difícil/Bien/Fácil (Anki UX
+  adapt, SM-2/Leitner-lite native), device-only localStorage labelled
+  not official progress; D1 review_state/log needs schema approval.
+- QA guard html.d31-product. Production NOT deployed (D30 approval pending).
+
+## D32 — Full product actualization batch 1 (IMPLEMENTED-LOCAL, NOT PROD)
+- Specialists found P0 content copy errors: S08 §06 answers 8/8 copied
+  from S07 (fixed), S07 reading 26 words vs questions + model letters,
+  S08 vocab bank copied/duplicated, S06 model keys A/A (Mohamed decision).
+- Fixed: IA double-load guard, IA nav scoped off teacher, S02/S03
+  "¿Puedes decir", S05 option prefixes, S07/S08 reflexive/vosotros,
+  S08 dictado/descanso models. Evidence docs/evidence/d32-20261230/.
+- QA 197/0/9 SKIPPED, sync drift=0, check-site 0 hard. Production NOT
+  deployed; D15/D17/D18 OPEN.
+
+## D32 — Skills/toolchain (IMPLEMENTED-LOCAL, NOT DEPLOYED)
+- 8 explicit skills added .agents (canonical) + .github mirror, sync gate
+  tools/sync-skills.mjs --check drift=0 (9 skills incl. UX).
+- Dev-only pinned toolchain installed (package.json): Playwright 1.66.1,
+  axe 4.14.1, ESLint 10.17.0, Prettier 3.10.3, Stylelint 18.3.0,
+  html-validate 11.30.0, ts-fsrs 6.0.1 prototype. .assetsignore excludes
+  all dev files from student assets. Lighthouse/Pa11y/Lucide-pkg/H5P/LWT
+  evaluated, not installed (catalog §O).
+- Findings (real, unfixed): ESLint 3 errors (dupe keys app/tareas.js:9,
+  assets/swm-i18n.js:2; redeclare burger app/teacher-shell.js:253),
+  408 warnings; html-validate 146 files 88 errors/30 warnings
+  (unique-landmark 30, aria-label-misuse 21, no-redundant-for 16,
+  prefer-tbody 16); Stylelint 6 (deprecated property 4, shorthand
+  override 2); Prettier 37 files unformatted (no bulk format).
+- swm-plugins.js: loaded only es/test-nivel.html, used only
+  assets/swm-placement.js; timer/recorder/adaptive/dashboard/i18n NOT
+  integrated in lessons — do not claim otherwise. No student data in registry.
+- Conflicts named: AGENTS rule34 direct-publish vs preview gate (newest
+  Mohamed directive wins: dedicated non-main branch, preview only);
+  A/B/C balance vs clave A; palettes per surface D17 OPEN; D15/D18 OPEN.
+- D32 second review: option-handler P0 (210 buttons always red) fixed
+  in S05/S07/S08; S08 descanso x4 fixed; IA collapse student-only.
+
+## D33 — D30.2 design recovery batch 1 (IMPLEMENTED-LOCAL, NOT PROD)
+- Route inventory: 146 HTML, 70 redirect stubs, 2018 buttons;
+  docs/evidence/d33-20261230/route-inventory.json (css/js per route).
+- Search: 5 teacher pages used glyph ⌕ vs SVG elsewhere -> unified
+  Lucide-pattern SVG; .top .search focus-within navy ring (was
+  invisible keyboard focus); student.js /gestion/ stub link -> direct
+  /app/alumnos/.
+- Buttons/focus/touch: .btn.gold now gold/navy-text (was navy, opposite
+  semantics vs contract pages); .btn.sm 40->44px; focus-visible gold
+  2.58:1 -> navy #0F2744 in swm-type; .wa-delete 24->44px.
+- ESLint errors 3->0 (dupe authDomain app/tareas.js, dupe 'Tu cuenta'
+  swm-i18n.js, burger redeclare teacher-shell.js). Stylelint 4->0 on
+  theme/type/student/teacher-shell (font shorthand overrides restored
+  intended line-height/weight; clip -> clip-path).
+- QA 198 PASS / 0 FAIL / 3 SKIPPED / 5 AVAILABLE. html-validate
+  146 files 88 errors/30 warnings (unchanged, open). Playwright/axe
+  NOT RUN this batch: browser binary unavailable in subagent env
+  (24 tests fail at launch, not assertions) — not counted as pass.
+- Open: 1471 !important, 298 selectors in >1 file, 6 .btn systems,
+  sidebar active 4 designs, dead CSS fonts.css 1.43MB/brand-watermark/
+  old Tailwind (delete needs batch approval), D15/D17/D18.
+- Preview publish: pending coordination with concurrent toolchain
+  agent on same tree; Production NOT deployed.
+
+## D34 — Strict execution / lessons system (IMPLEMENTED-LOCAL, NOT PROD)
+- Canonical docs/LESSONS-LEARNED.md created (complaints, root causes,
+  decisions, rejected, tools actually used, reference mapping observed
+  2026-12-30 text-fetch only, unresolved, regression prevention);
+  AGENTS.md + docs/SKILL.md point to it; future prompts must inherit.
+- QA guard html.d34-lessons. References: no copied branding/text/
+  prices/claims; Mo-unique constraints recorded.
+- Production NOT deployed; Preview publish pending coordination.
+- A11y Batch A (specialist): S03 7 landmark names + role=group + 4 tbody, student.js region/group roles x4, test-nivel quiz label. html-validate 88/30 -> 76/29 exactly predicted; sync drift=0. Batch B (S05/S06 parser + rest) open.
+- UX specialist batch: IA loader student-only (never /app/* teacher), unidades mobile aria-current conditional, teacher .btn.gold navy override removed (gold canonical), calendario touch 44px. QA 200/0/3 skipped/5 available, sync drift=0. Open P1: assistant nav/search filtering + pending/visitor nav pruning (assistant destinations = Mohamed decision), student search, sesiones shell parity.
+- D33 addendum (specialists): teacher nav Recursos/Comunidad ->
+  ?preview=alumno (was bounce loop to panel); student Abrir sesión ->
+  D29 overview (was old long es/clase); Preview /api/search synthetic
+  labelled result (was always empty); Paso 0 (esc0/reto) now prepended
+  to section 01 extraction in src+preview worker (was dropped:
+  S02-S05,S07,S08 verified lengths 235-2562 chars; S01/S06 none).
+  Open P0: S07 internal router data-pagina missing 02/03, S07-04
+  questions not in text + Modelo letters, S06 model below floor
+  (Mohamed decision), 5 nav systems, 9 orphan student destinations,
+  Preview missing 14 routes in sync, dead assets deletion approval.
+
+## D35 — Public recovery sections 10-23 batch 1 (IMPLEMENTED-LOCAL, NOT PROD)
+- Homepage promised start-from-zero/A1 while only B1.1 published;
+  hero/journey anchors rewritten by swm-ia.js to gated routes;
+  static footer gated links. Fixed index.html + swm-ia.js, guard
+  html.d35-public. Gold text contrast: #C99A2E on cream 2.43/white
+  2.58 FAIL, #8A6A1F 4.75/5.05 PASS, gold on navy 5.84 PASS.
+- Open: metodo/contacto/preguntas student shell for visitors,
+  scheduling timezone/conflicts, S06/S07 keys (Mohamed/content),
+  theme/floating duplicates. Production NOT deployed.
+
+## D32 completion verification (2026-12-30)
+- Second-review fixes verified present; lesson pill scrollIntoView + navy focus in src/preview worker. QA 201/0/3 skipped/5 available. Prettier 33 legacy remain. Playwright/axe NOT RUN browser blocker; Lighthouse NOT RUN. S06/S07/S08 source decisions BLOCKED owner. Preview publish BLOCKED concurrent divergence/no .git; production unchanged D29.
+
+## D33 Batch 2 — stabilization (IMPLEMENTED-LOCAL, Preview publish pending coordination)
+- D33 Batch1 verified 11/12 groups PASS; FAIL: preview extractPaso0 defined
+  but never called -> fixed preview/worker.js (let + prepend, mirrors src).
+- S07 internal router: pagina-seccion wrappers missing 02/03 (s2/s3 inside
+  pagina 01) -> wrapped, pagina01 closed, s3 section/div closed; all 7
+  data-pagina present. Guard html.d33-batch2.
+- S07-04 Modelo letters all A vs correct C/B/B/A/C/A -> letters fixed to
+  match options (Q1 C, Q2 B, Q3 B, Q5 C). Q1/Q4/Q6 evidence absent from
+  26-word text (follow/improve, mother, ending) = owner decision, not invented.
+- S07/S08 04 "Habla del texto" block after bank removed (04 rule:
+  TEXT+QUESTIONS+BANK ONLY). Incident: first removal script deleted whole
+  s4 (rfind bloque mismatch); restored s4 from GitHub preview 2c886562,
+  reapplied fixes, img width/height restored from image data (48+48).
+  Lesson: balanced-div removal by exact id only, verify section counts.
+- QA 202 PASS / 0 FAIL / 3 SKIPPED / 5 AVAILABLE; check-site 0 hard.
+  Playwright/axe/Lighthouse NOT RUN (browser binary unavailable subagent).
+- Open: S06 model keys (Mohamed), S07 Q1/Q4/Q6 evidence, nav systems/
+  orphans/sync gaps, CSS debt, dead-file deletion approval, D15/D17/D18.
+
+## D36 — Real functionality: scheduling canonical + buttons (2026-12-30)
+- Root cause: teacher calendario/alumnos wrote D1 class_sessions;
+  student panel/calendario + herramientas used Firestore ent_ClassSlot.
+  Teacher-scheduled class invisible to students and vice versa.
+- Fix IMPLEMENTED-LOCAL: GET /api/my-sessions (own group, active B1.1,
+  session_num from topic); student slotsInfo merges D1 (wins) + legacy
+  Firestore read-only; herramientas POST/cancel D1-aware + merge load.
+  NO silent migration, NO production data change; legacy cutover =
+  Mohamed decision.
+- Specialist P0s fixed same batch: slotsInfo infinite recursion;
+  ends_at TZ shift (naive Cairo wall arithmetic in calendario/
+  herramientas, alumnos Clase de hoy Cairo wall); conflict SQL
+  T-vs-space datetime() normalization + postponed blocking; reschedule
+  no longer forced postponed; assistant destination group by NAME
+  guard; strict naive format validation (Feb-31/offset/Z rejected);
+  POST requires group + https zoom; /start blocked from done/cancelled.
+- Visual-function: --swm-focus shadow value broke outline (contract)
+  -> #8A6A1F; student.css gold focus -> dark gold; night button
+  aria-label; logo circular crop removed; Herramientas nav label +
+  query-path icons; assistant nav hides Acceso + Pagos/Roles search.
+- Preview synthetic class in /api/my-sessions for visual check.
+- Guard html.d36-scheduling strengthened (no-recursion + normalize).
+- Open: cross-group teacher double-booking policy (Mohamed), legacy
+  ent_ClassSlot migration/cutover, next-class time-of-day grace,
+  Playwright/axe/Lighthouse NOT RUN, production exact approval only.
+- D36 batch2 (specialist audits 1+2): teacher-*.js was internal+
+  assetsignored = staff shell dead in production candidate, Preview
+  hid it -> kind teacher + assistant asset allowed + guard updated.
+  Zoom join link now in /api/my-sessions (D1 settings) + panel
+  Entrar a Zoom. Fake 40% progreso removed. IA/pages focus dark
+  gold. Repaso dock lesson-only. Herramientas real D1 group names.
+  Assistant notifications read scope. Exportar BI->Resumen, deep
+  links solicitudes. Open: acceso Firestore duplicate form,
+  rendimiento Firestore-only, tareas draft wipe, alumnos role-aware
+  tabs, bell/pending nav, next-class time-of-day.
+
+## D37 — App architecture / sidebar coherence (2026-12-30)
+Root causes: 3 shells + late-injected IA layer mutating nav (observer),
+860 vs 900 breakpoint gap (no sidebar, no bottom nav 861-900), sidebar
+content ~1100px with Salir below fold, collapsed state hid Salir,
+320px width rule at all widths, ia-main 110px desktop blank.
+Fix: Niveles/Unidades+groups+mobile baked into student.js/swm-pages.js,
+enhanceNav mutation + MutationObserver removed (swm:shell event),
+900 breakpoint unified, width rule drawer-only, sticky foot, collapsed
+keeps Salir icon, pages labels in span, ia-main padding, top shrink.
+QA guard html.d37-shell. Remaining: acceso/rendimiento/tareas drafts,
+teacher shell separate by role (intentional), public header separate.
+
+## D38 — D36 baseline remaining defects (2026-12-30)
+- Acceso grant form wrote Firestore students/allowed_students only;
+  D1 is access authority, so grant did not open site. Fix: load
+  /api/students + /api/groups (real group names/ids, no A-D), POST/
+  PATCH /api/students canonical, legacy Firestore read-merge marked
+  copia anterior, no Firestore access writes. Delete = suspend
+  (no hard delete endpoint; data preserved, honest label in confirm).
+- Rendimiento Firestore-only missed D1 submissions. Fix: merge
+  /api/students + /api/submissions (D1 wins by email/source_id,
+  legacy ent_Submission read-only, imported deduped). Mistakes still
+  legacy ent_Mistake (no D1 list endpoint) — open.
+- Tareas render wiped fb-/err- textarea drafts. Fix: capture before
+  render + restore after + localStorage swm_tareas_drafts, cleared on
+  corrected save. Task creation exists in Alumnos ?tab=tareas
+  (POST /api/tasks); Tareas header now links Crear tarea grupal.
+- Alumnos tabs not role-aware: assistant saw Roles/Solicitudes +
+  payment controls, server rejected later. Fix: myRole from /api/me,
+  assistant tabs = alumnos/niveles/sesiones/tareas, top actions
+  hidden, ficha payment hidden; server already strips payments and
+  blocks roles/payments/approve. 
+- Notifications bell dead before auth + pending full nav. Fix: bell
+  disabled with reason until bellInit after gate; pending/visitor/
+  non-B1.1 nav restricted to Panel/Perfil/Ayuda/Niveles, bell hidden.
+- Upcoming by day only: finished today stayed next. Fix: Cairo
+  datetime, end = ends_at or start+120, running class still current,
+  postponed future still upcoming (D36 preserved).
+- Assistant leaks (D37 P0): GET /api/groups/:id/previous-session and
+  GET /api/tasks/:id/submissions had no canGroup (GET bypassed the
+  non-GET assistant guard). Fix: canGroup both. Submission audio was
+  owner-only (isTeacher==owner): dynamic teacher + assistant of own
+  group now allowed, student own only.
+- Teacher cross-group double-booking: conflict check is per-group
+  only. NOT enforced silently — owner decision required (one teacher
+  cannot be in two Zooms; but parallel groups/assistant-led may be
+  intended). Present decision, no policy invented.
+- Guard html.d38-baseline; acceso/teacher-error guards updated to
+  D1 contract strings (not weakened: same honest-error intent).
+
+## D39 — Architecture / owner dashboard / session operations (2026-12-30)
+- Sessions was catalog label in teacher nav while operations hid as
+  Calendario. Fixed: permanent «Sesiones y calendario» workspace,
+  status filters+counts, Terminar sesión, Pasar lista; catalog renamed
+  Contenido B1.1. Owner Panel ops map 8 real destinations.
+- Video: keep Zoom; Workers host site, not classroom. No provider
+  install/purchase without owner decision.
+
+## D40 — Permanent protocol + D39 closure (2026-12-30) IMPLEMENTED-LOCAL/PREVIEW
+- ID D40 | Ruta: docs/* + /app/calendario/ + /app/herramientas/ + teacher
+  search + PATCH /api/sessions/:id | Reproducción: protocol docs absent;
+  Pasar lista lost session context; search missed Niveles/Grupos/Avisos;
+  PATCH allowed any status jump and ignored zoom_url; Preview sessions
+  empty so status filters unmeasurable. Esperado: canonical protocol +
+  matrix + ledger; deep-link session_id; discoverable search; transition
+  guard 409 + zoom_url https; 5 synthetic sessions one per status.
+  Actual: all above. Severidad P1 (process) / P2 (closure). Causa raíz:
+  inheritance lists buried/duplicated, no canonical protocol; context not
+  carried in link; search index incomplete; no transition contract.
+  Corrección: 3 docs + pointers AGENTS/SKILL/panel-contract/lessons/
+  regression skill; calendario→herramientas?session_id&group&topic,
+  herramientas banner+group preselect+class_session_id on attendance/
+  absence records; SEARCH_EXTRA Niveles/Grupos/Avisos; worker transition
+  map + zoom_url patch (production candidate local, NOT deployed);
+  preview synthetic 5 sessions. Prueba: html.d40-protocol guard +
+  node --test tests/d40-preview-sessions.test.mjs (functional fetch).
+  Evidencia: docs/evidence/d40-20261230/README.md. Estado: see ledger.
+  NOT RUN: Playwright/axe/Lighthouse, owner PIN measurement.
+- D40 correction (specialist): Pasar lista canonical = alumnos D1 deep-link session_id+group_id, exact session, no phantom create; herramientas Firestore attendance legacy decision pending. Search Niveles→alumnos tab niveles, Avisos→calendario?avisos=1 modal. Live edit keeps live option. Attendance server group-match + cancelled 409 (candidate local).
+- ID D41 | Ruta: GET /api/groups/:id/previous-session +
+  GET /api/tasks/:id/submissions (src/worker.js) | Reproducción: assistant
+  grupo 1 pide grupo 2 / tarea de grupo 2 por id; tarea inexistente vs ajena;
+  entrega legacy de alumno grupo 2 en tarea grupo 1. Esperado: 403 servidor
+  sin datos ni oracle; owner/teacher intactos. Actual antes D38: sin
+  canGroup (fuga total). D38 añadió canGroup pero quedaba: canGroup(null)=true,
+  404-vs-403 oracle en submissions, sin filtro grupo del alumno anidado.
+  Severidad P0 seguridad. Causa raíz: guard no-GET no cubre lecturas por id;
+  filtro por recurso padre sin filas anidadas. Corrección D41: canGroup
+  fail-closed + Array.isArray, assistant 403 idéntico inexistente/ajena,
+  AND s.group_id=? en submissions assistant; previous-session assistant
+  AND (t.id IS NULL OR t.group_id=?) sin título tarea ajena; autorización
+  antes de ensureReviewSchema DDL. Prueba funcional:
+  tests/d41-security-groups.test.mjs (JWT RS256 firmado local + JWKS stub +
+  mock D1) owner/teacher/assistant asignado/cruzado/unauth 401/student/
+  sin grupo/allowed_groups inválido/inesperado — 7/7 PASS. Guard
+  html.d41-security-groups. Evidencia docs/evidence/d41-20261230/README.md.
+  Estado: FIXED-LOCAL (production candidate; Preview synthetic no prueba
+  D1; producción D29 hasta aprobación exacta de Mohamed). NOT RUN:
+  Playwright/axe/Lighthouse, cuenta real Mohamed.
+
+## D42 — Homepage footer / typography / theme menu (2026-12-30)
+- ID D42 | Ruta: / footer publico + #swm-theme-btn | Reproducción: abrir
+  homepage 360-1440 y cambiar tema. Esperado: jerarquía clara, ruta real,
+  menu Día/Noche/Sistema accesible. Actual antes: footer inyectado por JS
+  borraba el footer HTML, CSS repetido en index/theme/contract, texto
+  «Niveles hasta B1 · Sesiones por Zoom» fijo, toggle sin menú.
+  Severidad P2 UX. Causa raíz: tres capas CSS + oferta hardcodeada en
+  varios sitios + botón toggle. Corrección: SWM_OFFER único en
+  swm-theme.js, footer con diagrama A1→A2→B1 (solo B1.1 publicado),
+  data-offer en homepage, dropdown un sistema swm_theme con teclado,
+  CSS final D42 responsive 360/390/430/tablet/desktop y RTL lógico.
+  Prueba: tests/d42-footer-theme.test.mjs 3/3 + guard html.d42-footer-theme.
+  Evidencia docs/evidence/d42-20261230/README.md. Estado FIXED-PREVIEW
+  pendiente commit/deployment en ledger. NOT RUN: Playwright/axe/
+  Lighthouse/screenshots (sin browser binary), medición Mohamed.
+
+## D43 — Full-stack rearchitecture batch 1: parity + canonical nav + session guards (2026-12-30)
+- ID D43 | Rutas: student shells/catalog, /api/sessions, /api/attendance,
+  app/calendario | Reproducción: NAV alumno duplicado student.js/swm-pages.js;
+  POST sesión aceptaba cualquier https Zoom; /start no validaba host;
+  assistant attendance solo guard por student_id; calendario ofrecía
+  live→scheduled y botones done/cancelled. Esperado: un dueño nav, paridad
+  14 destinos, Zoom zoom.us consistente, assistant fail-closed por sesión,
+  UI = contrato transiciones. Actual antes: duplicación y divergencia.
+  Severidad P1 arquitectura/P0 assistant. Causa raíz: shells crecieron por
+  copia; validación Zoom por handler. Corrección: assets/swm-student-nav.js
+  único importado por student.js+swm-pages.js (sync public), parity matrix
+  docs/FUNCTIONALITY-PARITY-MATRIX.md, POST/start zoom.us, assistant
+  session_id canGroup, calendario opciones por estado + botones por estado.
+  Prueba: tests/d43-architecture-parity.test.mjs 2/2, d40+d41+d43 10/10,
+  QA 210/0/3/5, guard html.d43-architecture-parity.
+  Evidencia docs/evidence/d43-20261230/README.md. Estado FIXED-PREVIEW
+  (worker producción candidato local). NOT RUN: Playwright/axe/Lighthouse,
+  medición Mohamed, D1 producción. Pendiente decisión: herramientas legacy,
+  cross-group, multi-teacher, dead-file deletion.
+
+## D44 — Mobile nav/drawer duplicated ownership (2026-12-30)
+- Route/component: student shells app/student.js + assets/swm-pages.js
+  (panel/sesiones/catalog mobile). Reproduction: same mobile-nav markup and
+  drawer logic copied in both; fixing one left the other stale.
+- Expected: one authoritative owner. Actual: two verbatim copies.
+- Root cause: D43 unified NAV data only; behaviour stayed duplicated.
+- Severity/priority: P1 architecture. Fix: MOBILE_NAV + mobileNavHtml +
+  initDrawer in assets/swm-student-nav.js; both consumers migrated, same
+  routes/icons/aria-current/inert/scrim/scroll-lock/focus-trap/Escape/900px.
+- Regression: tests/d44-mobile-nav-drawer.test.mjs (functional fake-DOM)
+  + guard html.d44-mobile-nav-drawer. Evidence docs/evidence/d44-20261230/.
+- Status: FIXED-PREVIEW, deployment e61b6cb7/version 3a5ac26b 100%.
+
+## D45 — Redesign integrity + requirements registry (2026-12-30)
+- Routes/components: catalog shell assets/swm-pages.js; /api/present;
+  /api/feedback; written/session resubmission; assistant mistakes/notifications.
+- Reproduction: catalog mobile always Sesiones + aria-controls nav not aside;
+  present GET ReferenceError acc; feedback cross-student submission; resubmit
+  kept old score/feedback; assistant body-less writes always 403.
+- Expected: route active, drawer target aside, present 200, feedback own
+  submission only, resubmit clears review, assistant own-group actions work.
+- Root cause: hardcoded mobile key; acc/accP rename miss; parent-only guard;
+  update omitted review fields; guard could not derive group. Severity P0/P1.
+- Fix: active key from STUDENT_NAV, aside id, accP.role, submission ownership
+  403, score/feedback/reviewed_at NULL, guard derives mistake/notification.
+- Regression: tests/d45-redesign-integrity.test.mjs 3/3 + guard
+  html.d45-redesign-integrity. Evidence docs/evidence/d45-20261230/.
+- Status FIXED-PREVIEW for catalog/registry; worker FIXED-LOCAL candidate.
+  NOT RUN browser/owner/production D1.
+
+## D47 — Educational preservation / session entry-exit (2026-12-30)
+- Route/component: student panel, teacher calendario modal, lesson overview/sections. Reproduction: Zoom shown before class; teacher start/end for every non-done state, no confirm, leave/end/Zoom confused; conversation/video next action unclear; broken image no fallback.
+- Expected: state-aware join/wait, teacher start only scheduled/postponed, enter live, end confirm, exit view distinct; original method/content preserved; 04 untouched.
+- Actual/root cause: panel rendered zoom whenever link existed; modal buttons by exclusion; lesson shell had no edu strip/fallback.
+- Severity P0 session UX / P1 presentation. Fix: assets/swm-session-entry.js, student panel, calendario modal, worker educationStrip sec03/05 + image fallback + Salir a Mis sesiones, CONTENT-PARITY-MATRIX. No generated images/faces (standing rule overrides suggestion).
+- Regression tests/d47-educational-preservation.test.mjs 5/5 + guard html.d47-educational-preservation. Evidence docs/evidence/d47-20261230/README.md. Status FIXED-PREVIEW pending deployment; worker production candidate local. NOT RUN browser/owner/production.
+
+## D46 — Preview access, session transitions, D1 attendance, niveles drawer, logout (2026-12-30)
+- Routes/components: Preview /login/ + POST/DELETE /api/access-cookie;
+  /api/my-attendance; POST /api/attendance(+/batch); PATCH /api/sessions/:id/start;
+  app/student.js panel/asistencia; app/alumnos, app/herramientas, app/calendario;
+  niveles/unidades + assets/swm-ia.js/css.
+- Reproduction: Preview login POST returned {ok,preview} without role/destination
+  so client stayed on login with error; logout DELETE required Bearer clients never
+  send (401, cookie lived up to 1h); student attendance read Firestore only, no
+  my-attendance; herramientas/alumnos parallel Firestore writes + invented
+  «Clase de hoy»; duplicate start re-notified; niveles/unidades replaced
+  document.body.innerHTML and mobile Más was a link to /aprendizaje/.
+- Expected: owner enters Preview via normal login to /app/profesor/; logout always
+  expires own cookie; D1 canonical attendance, legacy read-only fallback, atomic
+  batch, no future/pending/done/cancelled/cross-group records, no invented today;
+  duplicate start = enter already-live; niveles/unidades canonical drawer.
+- Root cause: Preview contract narrower than production client; DELETE behind
+  Bearer gate; attendance split D1 write/Firestore read; IA shell predates D44 owner.
+  Severity P0 access/logout/attendance integrity, P1 niveles nav.
+- Fix: preview POST full owner contract + synthetic cookie; DELETE before token
+  gate, same-origin if Origin present, always Max-Age=0; GET /api/my-attendance
+  active own group; batch validate-all-then-DB.batch; assistant guard resolves
+  items[].session_id; herramientas legacy read-only notice; alumnos no invented
+  session + one batch call; student attendanceInfo D1 wins, legacy fallback;
+  start already_live; niveles/unidades #ia-root mount + STUDENT_NAV/initDrawer Más.
+- Regression: tests/d46-access-session-attendance.test.mjs 6/6 + guard
+  html.d46-access-session-attendance. Evidence docs/evidence/d46-20261230/.
+- Status: FIXED-LOCAL production candidate (src/worker.js not on Preview branch,
+  D41 not bundled); Preview FIXED-PREVIEW commit 66c3ae06 deployment a7884391/version 30fbcb0a 100%.
+  NOT RUN browser/Playwright/axe/Lighthouse, Mohamed PIN/phone, production D1.
+
+## D48 — Zoom URL leaked outside entry window (2026-12-30)
+Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched settings anytime. Expected: usable URL only live/in-window. Actual: settings returned both URLs always; live/no-end open forever; PATCH/POST could create live. Root: UI hiding only. Severity P0. Fix: server window, settings student blank, live only /start, conditional update, present strict/expiry. Regression tests/d48-session-zoom-window.test.mjs 3/3. Status IMPLEMENTED+TESTED local, Preview pending, owner not verified.
+
+## D49 — Fragmented visual identity / oversized type / inconsistent controls (2026-12-30)
+- Route/component: 74 real HTML pages across public/auth/student/IA/catalog/lesson/teacher/placement; 72 redirect stubs preserved.
+- Reproduction: multiple CSS owners/tokens, headings up to 52–56px in IA/pages/student layers, logo/button/form/nav dimensions varied by shell, wide empty margins and inconsistent dark surfaces.
+- Expected: one design system, canonical navy/cream/gold, compact hierarchy, shared logo/buttons/icons/forms/nav, intentional mobile, true-black night, content/permissions preserved.
+- Actual/root cause: page/shell CSS grew by copy; type/theme/contract/student/teacher/pages/ia/session/auth layers competed.
+- Severity P1 visual/product. Fix: assets/swm-design-system.css single token/component layer imported by swm-type+swm-theme, synced public; semantic tokens, compact type, 1240/74ch layout, logo 40/36 contain, buttons/forms/tables/nav/dialog/dark/RTL/reduced-motion. Alternate palette/Build Your Future rejected; no generated images/content change.
+- Regression: tests/d49-design-system.test.mjs 3/3 + guard html.d49-design-system. Evidence docs/evidence/d49-20261230/README.md + docs/VISUAL-PARITY-MATRIX.md.
+- Status IMPLEMENTED+TESTED local, Preview a1638870 Deployment f85f0c15 Version bf1d16b2 100%; VISUALLY NOT RUN (Chromium WebGL policy), OWNER NOT VERIFIED.
+
+## D49B — No learning-flow infographic / no canonical session-material PDF (2026-12-30)
+- Route/component: homepage #metodo + lesson overview /sesiones/b1/b1-1/0N/ + Repaso PDF.
+- Reproduction: overview was equal cards without minutes/speaking purpose; only PDF was generic Repaso activities on long lesson, not session material from canonical content.
+- Expected: 7-step 120-minute flow, textbook presentation, real A4 student PDF without hidden answers/teacher notes.
+- Actual/root cause: D49 unified visual tokens but did not add information-design/material owner.
+- Severity P1 learning/product. Fix: flow 15+30+15+20+25+10+5, homepage minutes, textbook layer in design-system owner, assets/swm-session-material.js single PDF owner from rendered same-origin lesson with answer/teacher/control/Arabic exclusion, captions/credits retained, page numbers.
+- Regression: tests/d49b-learning-experience.test.mjs 5/5 + guard html.d49b-learning-experience. Evidence docs/evidence/d49b-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview deployment recorded in final report; VISUALLY NOT RUN, OWNER NOT VERIFIED. Full visual e-book photos/Arabic remain pending, not claimed.
+
+## D49C — D48 closure: hidden bank/highlights/extraction controls/S08 images (2026-12-30)
+- Route/component: S06 section 04 bank; S04/S05/S07/S08 reading; canonical section shell both workers; S08 figures.
+- Reproduction: S06 TARJETAS held 24 words but rendered 12 essentials and dropped t[2] example; S05 plain <mark> had no class, S07/S08 reading lacked #bloqueLectura, S04 span.hl-* needed generic contract; extracted sections lost Presentar/Panel/بالعربي/Libro; ls-top nowrap squeezed 390px; S08 84 figures were the duplicated S03-S05-S08 pool, mismatch/unverified.
+- Expected: all existing source content reachable, highlight visible, original controls in extracted sections, mobile header wraps, no misleading image.
+- Root cause: essentials-only render; markup/CSS selector drift; theme/header layer stripped by extraction; image pool rotation.
+- Severity P1 learning/product. Fix: S06 remaining 12 in details + example on every card (24 total, 48 still source-pending, none fabricated); S05 mark.hl, S07/S08 #bloqueLectura, design-system .hl-vocab/.hl-que/mark.hl contract; lessonTools() in src+preview workers (Presentar fullscreen, Panel, بالعربي opens Arabic details, Libro overview, Descargar via single session-material owner), ls-top wraps ≤640px; S08 84 figures default-deny to text cards preserving caption sentence, photo credit removed with photo, alt-only text not retained.
+- Regression: tests/d49-closure.test.mjs 5/5; d47 parity updated for text cards. Evidence docs/evidence/d49c-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/screenshots/axe/Lighthouse NOT RUN (Chromium WebGL policy exit 13), OWNER NOT VERIFIED. S06 48/clips 5-8/keys, S07 reading/audio/usos, S08 bank source remain owner/source decisions.
+
+## D50 — Next action/teacher queue/search duplication (2026-12-30)
+- Route/component: student panel/mis-tareas; teacher-summary/profesor/tareas; teacher shell header/footer.
+- Reproduction: panel said "empieza por la primera" while my-tasks newest-first, no task/due/anchor; load failure fell through to Repaso; teacher KPI counted unreviewed only within latest 8, oldest buried, no deep link; local+global search both in header.
+- Expected: earliest-due named task deep-linked; honest unknown on failure; real FIFO review total/oldest assistant-scoped; one header search + contextual page filter.
+- Root cause: presentation used counts/latest slice instead of due/submitted ordering; two search owners shared header.
+- Severity P1 product/UX. Fix: student due sort + anchors + written due; worker review_queue predicate reviewed_at/status/feedback + gidFilter; Profesor CTA; Tareas ?submission= + FIFO pending; teacher-shell moves local search element to content toolbar; design-system footer/journey/search contract. Canonical identity preserved, no content/Zoom/auth change.
+- Regression: tests/d50-overnight-action-queue.test.mjs 5/5 + guard html.d50-overnight-action-queue. Evidence docs/evidence/d50-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN.
+
+## D52 — Public footer missing on niveles/unidades/privacidad; Preview privacidad 404 (2026-12-30)
+- Route/component: /niveles/, /unidades/, /privacidad/ + shared footer owner assets/swm-theme.js + tools/sync-preview-public.mjs.
+- Reproduction: open those public routes: no .swm-footer-pro; footer Privacidad href /privacidad/ absent from Preview public/.
+- Expected: one shared public footer on public routes, every footer destination resolves in Preview; lesson/app/login unchanged.
+- Actual/root cause: footer pub gate listed only /, sesiones, preguntas, contacto, es non-clase; sync DESTINATIONS omitted privacidad.
+- Severity P1 public coherence/dead Preview link. Fix: gate adds niveles/unidades/privacidad; sync adds privacidad. No copy/content/price/group/session-count change: 900/1000/1200, max-6 and 96-session claims remain unpublished pending explicit owner decision (standing offer hasta B1, B1.1 8, WhatsApp).
+- Regression tests/d52-public-footer-offer.test.mjs 5/5 + guard html.d52-public-footer-offer. Evidence docs/evidence/d52-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview in ledger/report; browser/owner NOT RUN.
+
+## D51 — B1.1 session catalog copied in six browser consumers (2026-12-30)
+- Route/component: student shell, catalog pages, calendario, herramientas, SWMStore, activity tracker.
+- Reproduction: grep for `b11-s01-anecdotas` found independent n/title/slug arrays (plus summaries in swm-pages) in six browser consumers; a title/slug correction had to be repeated and could drift.
+- Expected: one immutable published B1.1 catalog owner; every browser consumer derives from it; routes, titles, summaries, roles, scheduling and attendance unchanged.
+- Actual/root cause: each shell grew its own catalog copy before shared nav/entry owners existed.
+- Severity P1 architecture/drift. Fix: `assets/swm-session-catalog.js` single frozen owner (`SWM_B11_SESSIONS`, versioned URL), migrated student/pages/calendario/herramientas/store/activity; theme loaders chain catalog→store/activity after DOM parse to avoid duplicate injection; lesson workers emit catalog before activity; sync allowlist includes catalog. Server worker catalogs and static HTML/i18n/content-keyed maps remain separate scopes, not silently claimed migrated.
+- Regression: tests/d51-session-catalog.test.mjs 3/3 (exact n/title/slug/summary parity, frozen, six consumers, store copies/B1.1-only) + guard html.d51-session-catalog. Evidence docs/evidence/d51-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN.
+
+## D53 — Preview missing 13 canonical routes (2026-12-30)
+- Route/component: tools/sync-preview-public.mjs DESTINATIONS/sesionesTree.
+- Reproduction: root index inventory 144 vs public 131; app/bi/es/creditos/
+  gestion/mfa/profesor/reset-password/solicitudes/B2 routes 404 in Preview.
+- Expected: owner Preview serves every canonical route; B2 noindex/unadvertised.
+- Actual/root cause: sync allowlist omitted destinations and b2 tree.
+  Severity P1 owner measurement/product parity.
+- Fix: add exact destinations + b2 tree; creditos generated page drops
+  446KB Fraunces link, canonical unchanged. No auth/content/data change.
+- Regression tests/d53-preview-route-parity.test.mjs 3/3 + guard
+  html.d53-preview-route-parity. Evidence docs/evidence/d53-20261230/.
+- Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report;
+  browser/owner/production NOT RUN.
+
+## D54 — Extracted lesson tools duplicated and semantically drifted (2026-12-30)
+- Route/component: /sesiones/b1/b1-1/0N/0M-* lessonTools in preview/src workers.
+- Reproduction: fullscreen request rejection was unhandled; Escape outside fullscreen did not exit clean mode or restore scroll/focus; بالعربي closed manually opened details and missed S06 body.con-arabe; Panel navigated to /panel/ although original S06 Panel is in-session panelTablero.
+- Expected: one behaviour owner, honest fullscreen fallback, Escape/exit restoration, Arabic manual state preserved, Panel shows current session/step context.
+- Actual/root cause: D49C restored controls as duplicated inline scripts in both workers with simplified semantics. Severity P1 session UX/vinculación.
+- Fix: assets/swm-lesson-tools.js single owner; workers emit same markup + versioned script; clean-screen fallback; scroll/focus restore; Arabic snapshot + con-arabe; in-session Panel details; Preview sync allowlist.
+- Regression tests/d54-lesson-tools.test.mjs 5/5 + guard html.d54-lesson-tools. Evidence docs/evidence/d54-20261230/.
+- Status IMPLEMENTED+TESTED local; Preview bc5c336 deployment 9967586b version f71f9ecd 100%; browser/owner/production NOT RUN.
+
+## D55 — Authenticated API transport and teacher role gate copied across shells (2026-12-30)
+- Route/component: student shell + alumnos/tareas/calendario/acceso/rendimiento/profesor/herramientas.
+- Reproduction: grep getIdToken/fetch("/api") found independent token-race, abort, Authorization, JSON and /api/me role-gate copies with divergent timeout/error contracts.
+- Expected: one authenticated API/role owner; every consumer migrated; page messages, return-vs-throw, role sets and side effects preserved; unconfirmed identity never treated as student.
+- Actual/root cause: each shell grew its own transport before shared owners existed. Severity P1 architecture/security-consistency.
+- Fix: assets/swm-api-client.js frozen SWM_API.request/me; eight consumers migrated; Preview sync; audit-buttons canonical exclusions. Audio blob and cookie-clear remain distinct.
+- Regression: tests/d55-api-vinculacion.test.mjs 5/5 + guard html.d55-api-vinculacion; D40-D55 66/66; QA 224/0/3/5. Evidence docs/evidence/d55-20261230/.
+- Status: IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN.
+
+## D56 — Server lesson catalog/step-nav duplicated in both workers, S1 title drift (2026-12-30)
+- Route/component: /sesiones/b1/b1-1/0N/ overview + section shell in src/worker.js and preview/worker.js; S06 §04 heading; S08 reading highlights.
+- Reproduction: grep LESSONS showed Preview "Anécdotas: ¡qué me pasó!" vs production/catalog "Anécdotas"; SECTIONS/stepsNav/goalStrip copied verbatim in both workers. S06 heading said "Las 12 palabras" after D49C made 24 reachable. S08 had 7 span.hl and 0 <mark>.
+- Expected: one owner for server lesson data/nav; heading counts reachable bank; highlights semantic.
+- Actual/root cause: D51 unified browser catalog only; server copies remained hand-maintained. Severity P1 architecture/drift, P2 content count.
+- Fix: tools/sync-lesson-shell.mjs generates LESSONS (from D51 catalog) + SECTIONS + stepsNav + goalStrip between markers in both workers, --check drift gate; old hand copies removed. S06 heading 24. S08 span.hl→mark.hl (class/CSS preserved). No content invented/reduced; fundamentals preserved.
+- Regression: tests/d56-lesson-shell-owner.test.mjs 3/3 + guard html.d56-lesson-shell-owner. Evidence docs/evidence/d56-20261230/README.md.
+- Status FIXED-PREVIEW (commits 8656168b..f6bbf2637b03c9ef67817b5857526a7ab7f67f37, 17 files in 5 pushes after 413 split; deployment f1a2b6b2-fc99-421d-988c-fc34fcd0cab4, Version 90 cc85f347-8b61-429f-b2a0-a59b4a5f1323 100%, 2026-12-30T15:32:28Z, ASSETS only, Access 302; rollback Version 89 4c4455c3 / pre-batch Version 88 8878e67f); browser/owner/production NOT RUN. Remaining restructure stages (shell/CSS layers D17, S7/S8 source content, S6 clips/bank/keys) stay open owner/source-gated.
+- D56 addendum: Preview exact slugs/media rewrite/503, Presentar nav visible, IA 900px breakpoint; stage1/2 remaining P1/P2 in evidence README.
+
+## D57 — Urgent S07 PDF leak/task link/notification/S08 keys (2026-12-30)
+- Route: session PDF, /mis-tareas, teacher notifications, S08 sections, S07 04, S06 03.
+- Repro: S07 PDF Modelo x10 (details without resp class); D1 session submission did not mark task done; teacher notification had no submission link and unread counted latest 50; evaluations assistant SQL missing JOIN; S08 answers/data keys in student HTML; S07 bank 48 mismatched figures; S06 pending-video internal block student-visible.
+- Root: class-only sanitizer; Firestore-only done; notification schema lacked link; extraction served source verbatim.
+- Fix: summary-label sanitizer; source_id done; additive link/submission_id + true unread; JOIN; role-aware S08 strip (Preview always), S07 figures default-deny, duration/label/TTS/MIME honesty, S06 internal block removed, skill template + SKILL corrections. No content invented; S07 reading/clips/audio, S06 bank48/clips/keys, S08 bank remain source/owner blockers.
+- Regression tests/d57-urgent-s07.test.mjs + guard html.d57-urgent-s07. Evidence docs/evidence/d57-20261230/README.md. Status IMPLEMENTED+TESTED local; deployment in ledger/report; browser/owner NOT RUN.

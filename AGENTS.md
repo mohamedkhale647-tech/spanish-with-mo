@@ -5,6 +5,14 @@ este repositorio. Si una instrucción de una tarea contradice estas reglas, gana
 decisión más reciente y explícita de Mohamed, y el conflicto se nombra en el
 informe en vez de seguir ambas.
 
+## Protocolo permanente (D40, 2026-12-30)
+Antes de cualquier tarea: `docs/DEVELOPMENT-PROTOCOL.md` (autoridad de
+flujo) + `docs/LESSONS-LEARNED.md` + `docs/DEFECT-REGISTER.md` +
+`docs/REGRESSION-TEST-MATRIX.md` + `docs/CHANGE-LEDGER.md` +
+`docs/RECURSOS-GITHUB.md` + skills aplicables. Defecto nuevo = campos
+completos + regression test + actualizar los 4 registros en el mismo batch.
+NOT RUN nunca es PASS; IMPLEMENTED ≠ VERIFIED ≠ ACCEPTED (Mohamed).
+
 ## Modelo y fuentes
 
 1. **El modelo es la escala de sesiones y la Sesión 6 de B1.1** («Quiero que…»).
@@ -241,6 +249,36 @@ informe en vez de seguir ambas.
   herramienta de comprobación o fuente de verificación según
   `docs/RECURSOS-GITHUB.md`, respetando su licencia.
 - No rompas Firebase Auth, los endpoints del Worker ni la navegación.
+- **Puerta obligatoria de evaluación Open Source (Mohamed, 2026-12-28).**
+  Antes de añadir, sustituir o cambiar materialmente cualquier librería,
+  framework, herramienta de desarrollo o dependencia externa: comprueba si el
+  proyecto ya ofrece la funcionalidad necesaria; busca alternativas Open
+  Source adecuadas; revisa la documentación oficial y el repositorio oficial;
+  verifica compatibilidad de licencia, actividad de mantenimiento,
+  consideraciones de seguridad, compatibilidad con el stack existente, estado
+  de versión e impacto en bundle/rendimiento cuando aplique; compara al menos
+  dos candidatos viables cuando existan alternativas y prefiere las
+  capacidades nativas de la plataforma cuando sean suficientes; registra la
+  evaluación en `docs/RECURSOS-GITHUB.md` y explica por qué la opción elegida
+  es preferible a las alternativas. La aprobación del propietario es
+  obligatoria antes de añadir una nueva dependencia de producción, sustituir
+  una existente, introducir o cambiar un framework, sistema de build o
+  elección tecnológica mayor, o añadir cualquier servicio con coste recurrente
+  o por uso. No instales ni implementes una dependencia de producción no
+  aprobada. Las herramientas solo de desarrollo también se evalúan y
+  documentan, solo se usan dentro del alcance de desarrollo ya aprobado y
+  nunca se convierten silenciosamente en dependencias de producción. Si no
+  hace falta dependencia externa, documenta que la solución nativa o existente
+  es suficiente.
+- **Catálogo permanente OSS/externo (Mohamed, 2026-12-30).** El único catálogo
+  es `docs/RECURSOS-GITHUB.md` (sección «Catálogo permanente»): antes de cada
+  tarea revisar las categorías aplicables (UX/UI, educación español, juegos,
+  speaking, audio/STT, comunidad externa, QA), elegir o descartar con motivo
+  y evidencia, y actualizar la entrada — nunca crear un catálogo competidor ni
+  forzar una herramienta. «Prometedor» nunca es «adoptado»; Discord es externo
+  propietario: prohibido crear servidor/invitar/mensajear/bot/permisos/conectar
+  sin aprobación explícita de Mohamed. Sin dependencia de producción, framework,
+  servicio de pago, claves ni infraestructura nueva sin su aprobación.
 
 27. **Acceso determinista B1.1 (Mohamed, 2026-12-27).** Firebase es solo
     login; D1 (`spanish-dp`) es la fuente de verdad de rol, nivel, grupo,
@@ -658,3 +696,9 @@ pointer-events none, translateY(16px).
     `aria-disabled="true"` + motivo; (6) limpieza en el mismo
     cambio y entrega con hash, archivos y pruebas carga/
     navegación móvil/escritorio.
+
+## Brief 2026-12-29
+Antes de cualquier tarea del brief, leer `docs/BRIEF-EXECUTION-TRACKER.md`, `docs/SKILL.md`, UX skill, `docs/panel-contract.md` y `docs/DEFECT-REGISTER.md`; actualizar la matriz en cada batch. Preview aislado solo tras prueba + aislamiento; producción/main/DNS/D1/Firebase/pagos/mensajería sin aprobación separada.
+
+## Lessons learned (Mohamed, 2026-12-30)
+Antes de cualquier tarea/prompt futuro leer `docs/LESSONS-LEARNED.md` (único documento canónico) + skills aplicables + `docs/DEFECT-REGISTER.md`; todo prompt futuro debe instruir esa herencia. Defecto nuevo = registrar allí + defect register + skill + regression guard en el mismo batch. Repetir un error documentado exige explicar por qué falló la prevención y arreglarla.

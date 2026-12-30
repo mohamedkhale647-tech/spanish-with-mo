@@ -116,7 +116,7 @@ FROM students WHERE status='pending' ORDER BY requested_at DESC;
 Las columnas de la reserva se crean solas desde el Worker la primera vez;
 Mohamed no tiene que ejecutar SQL para que funcione.
 
-## Avisos, nivel sugerido, pago en 2 cuotas, registro manual y comunidad
+## Avisos, nivel sugerido, pago demo en 2 cuotas por confirmar, registro manual y comunidad
 
 - **Avisos del profesor** (`notifications` en D1): cada reserva, solicitud
   o evaluación rápida crea un aviso. Se ven con contador en Gestión de
@@ -127,12 +127,16 @@ Mohamed no tiene que ejecutar SQL para que funcione.
 - **Nivel sugerido** (`students.suggested_level`): si la evaluación rápida
   es menor del 60%, baja un escalón (B1.1→A2.3, A2.1→A1.3, A1.1 se queda).
   Mohamed lo ve antes de aprobar y puede cambiar el nivel al aprobar.
-- **Pago en 2 cuotas** (sin pago online, sin precios inventados): Mohamed
-  escribe el total y la moneda al aprobar o al registrar manualmente;
-  quedan `payment_total`, `payment_currency`, `payment_plan`
-  («mitad ahora, mitad al final del curso») y estado de cada cuota
-  (`pendiente`/`parcial`/`pagado`). El alumno lo ve en Resumen de Pagos
-  vía `GET /api/my-payments` (solo su propio correo).
+- **Pago demo en 2 cuotas, por confirmar** (sin pago online, sin precios
+  inventados ni proveedor): Mohamed decidió el 2026-12-29 **no aprobar
+  todavía** que cada cuota sea la mitad del total; queda demo hasta que
+  él decida y no debe presentarse como política aprobada. Mohamed escribe
+  el total y la moneda al aprobar o al registrar manualmente; quedan
+  `payment_total`, `payment_currency`, `payment_plan`
+  («Demo por confirmar: 2 cuotas, mitad ahora y mitad al final del
+  curso») y estado de cada cuota (`pendiente`/`parcial`/`pagado`). El
+  alumno lo ve etiquetado demo/por confirmar en Resumen de Pagos vía
+  `GET /api/my-payments` (allowlist, solo su propia identidad verificada).
 - **Registro manual**: botón «+ Registrar alumno» en Gestión de Alumnos →
   `POST /api/students` con grupo existente, estado y plan de pago.
   Correo duplicado devuelve 409 claro.

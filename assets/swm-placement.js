@@ -8,6 +8,19 @@
    /api/placement; Mo confirma el nivel en la primera conversación. */
 (function(){
 "use strict";
+/* swm-placement-recorder-visible-20261229: la toma vacía va a onError
+   (plugins) y la anterior sigue aquí; la vista previa revoca su URL.
+   swm-placement-send-visible-20261229: el envío tiene timeout y no
+   afirma enviado/no enviado sin prueba; sin error crudo en inglés;
+   resultado y fluidez validados antes de mostrarse.
+   swm-placement-core-shape-visible-20261229: contacto/nivel elegidos,
+   avance por tarea, transcripciones, respuestas, audio y respuesta del
+   servidor se validan por forma; una respuesta incompleta no se pinta
+   como resultado guardado ni inventa nivel, nota o fluidez. */
+function setPreview(el,blob){
+ if(el._swmUrl)URL.revokeObjectURL(el._swmUrl);
+ el._swmUrl=URL.createObjectURL(blob);el.src=el._swmUrl;el.hidden=false;
+}
 /* [habilidad, banda, estímulo, pregunta, opciones, correcta] */
 var POOL=[
 ["Lectura","A1","Ana trabaja de lunes a viernes. El sábado estudia español.","¿Cuándo estudia Ana?",["El sábado","El lunes","El viernes","Todos los días"],0],
@@ -85,7 +98,81 @@ var state={contact:"phone",
  band:1,sec:0,inSec:0,idx:0,answers:[],used:{},sel:null,cur:null,
  streakUp:0,streakDown:0,wrong:0,blob:null,mime:"",duration:0,
  rec:null,engine:null,taskTimer:null,phase:"answer",
- repeatText:"",readings:[],curReading:null,readRec:null,readSR:null};
+ repeatText:"",readings:[],curReading:null,readRec:null,readSR:null,
+ listenOk:true,speakSeq:0,timerLeft:0,timerLabel:"",timerDone:null,
+ timerPaused:false,advancing:false,fullName:"",contactValue:""};
+function isObjP(v){return !!v&&typeof v==="object"&&!Array.isArray(v)}
+function txtP(v,max){
+ if(typeof v!=="string")return "";
+ var s=v.trim().replace(/\s+/g," ");
+ return s&&s.length<=(max||240)?s:"";
+}
+function intP(v,min,max){
+ return typeof v==="number"&&Number.isInteger(v)&&v>=min&&v<=max?v:null;
+}
+function levelP(v){return BANDS.indexOf(v)>=0?v:""}
+function sublevelP(v){
+ return typeof v==="string"&&/^(A1|A2|B1)\.[123]$/.test(v)?v:"";
+}
+function weakP(v){
+ var skills=["Lectura","Vocabulario","Gramática","Escucha","Conversación"];
+ if(!Array.isArray(v))return null;
+ var out=[];
+ v.forEach(function(x){if(skills.indexOf(x)>=0&&out.indexOf(x)<0)out.push(x)});
+ return out;
+}
+function bySkillP(v){
+ var skills=["Lectura","Vocabulario","Gramática","Escucha","Conversación"],out={};
+ if(!isObjP(v))return out;
+ skills.forEach(function(k){
+  var row=v[k];
+  if(Array.isArray(row)&&row.length===2){
+   var total=intP(row[1],0,SCORED),correct=intP(row[0],0,SCORED);
+   if(total!==null&&correct!==null&&correct<=total)out[k]=[correct,total];
+  }
+ });
+ return out;
+}
+function fluencyP(v){
+ if(!isObjP(v))return null;
+ var labels=["en construcción","en desarrollo","fluida para tu nivel",
+  "muy fluida"],label=txtP(v.label,40),wpm=intP(v.wpm,0,400),
+  words=intP(v.words,1,1000),duration=intP(state.duration,20,60);
+ if(labels.indexOf(label)<0||wpm===null||words===null||duration===null)
+  return null;
+ var expected=Math.round(words/duration*60);
+ if(Math.abs(wpm-expected)>Math.max(15,expected*.35))return null;
+ return{label:label,wpm:wpm,words:words};
+}
+function resultP(j,r){
+ if(!isObjP(j)||j.ok!==true||intP(j.id,1,1000000000)===null||
+  j.total!==SCORED)return null;
+ var level=levelP(j.level),sub=sublevelP(j.sublevel),
+  score=intP(j.score,0,SCORED);
+ if(!level||!sub||sub.indexOf(level+".")!==0||score===null)return null;
+ var positions=["al principio del nivel","en la mitad del nivel",
+  "al final del nivel"],position=positions.indexOf(j.position)>=0
+  ?j.position:sub.slice(-1)==="1"?positions[0]
+  :sub.slice(-1)==="2"?positions[1]:positions[2];
+ var detail=txtP(j.detail,500);
+ if(!detail||/\b(D1|binding|Firebase|Firestore|token|Workers|settings_|tabla|interno|undefined|null)\b/i.test(detail))
+  detail=txtP(r&&r.detail,500);
+ var weak=weakP(j.weak);
+ if(weak===null)weak=weakP(r&&r.weak)||[];
+ return{level:level,sublevel:sub,score:score,total:SCORED,detail:detail,
+  position:position,weak:weak,bySkill:bySkillP(r&&r.bySkill),
+  fluency:fluencyP(j.fluency),message:txtP(j.message,180)};
+}
+function transcriptP(results){
+ if(!results||typeof results.length!=="number")return "";
+ var parts=[];
+ for(var i=0;i<Math.min(results.length,20);i++){
+  var alt=results[i]&&results[i][0],
+   text=alt?txtP(alt.transcript,500):"";
+  if(text)parts.push(text);
+ }
+ return txtP(parts.join(" "),500);
+}
 function $(id){return document.getElementById(id)}
 function chips(id,fn){
  var box=$(id);if(!box)return;
@@ -98,12 +185,15 @@ function chips(id,fn){
  }
  [].forEach.call(box.querySelectorAll("button"),function(b){
   b.addEventListener("click",function(e){e.preventDefault();choose(b)});
-  b.addEventListener("touchend",function(e){e.preventDefault();choose(b)},{passive:false});
  });
 }
-chips("contactType",function(v){state.contact=v;
+chips("contactType",function(v){
+ if(v!=="phone"&&v!=="gmail")return;
+ state.contact=v;
  $("phoneBox").hidden=v!=="phone";$("gmailBox").hidden=v!=="gmail"});
-chips("chosen",function(v){state.chosen=v});
+chips("chosen",function(v){
+ if(BANDS.indexOf(v)<0&&v!=="No sé")return;
+ state.chosen=v});
 [].forEach.call($("chosen").children,function(x){
  var on=x.dataset.v===state.chosen;
  x.setAttribute("aria-pressed",String(on));x.classList.toggle("sel",on)});
@@ -118,22 +208,115 @@ function pick(skill){
  var q=pool[Math.floor(Math.random()*pool.length)];
  state.used[POOL.indexOf(q)]=1;return q;
 }
-function speak(text){try{speechSynthesis.cancel();
- var u=new SpeechSynthesisUtterance(text);u.lang="es-ES";u.rate=.92;
- speechSynthesis.speak(u)}catch(e){}}
+/* swm-placement-audio-visible-20261229: la voz temporal nunca falla en
+   silencio; si no suena, se dice, el temporizador se pausa y el alumno
+   puede reintentarlo en vez de responder a ciegas y perder el punto. */
+function speakFail(status){
+ state.listenOk=false;
+ if(status&&status.isConnected){
+  status.setAttribute("role","alert");
+  status.textContent="No se pudo reproducir la voz temporal en este "+
+   "navegador. Sube el volumen y pulsa «Escuchar otra vez»; si sigue sin "+
+   "oírse, abre el test en Chrome o Safari actualizado. El tiempo está "+
+   "en pausa: no respondas a ciegas.";
+ }
+ pauseTimer();
+}
+function speak(text,status){
+ var seq=++state.speakSeq;
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+  speakFail(status);return false;
+ }
+ try{
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);u.lang="es-ES";u.rate=.92;
+  u.onstart=function(){
+   if(seq!==state.speakSeq||!status||!status.isConnected)return;
+   status.setAttribute("role","status");
+   status.textContent="Escuchando la frase… puedes escucharla otra vez "+
+    "con el botón.";
+  };
+  u.onend=function(){
+   if(seq!==state.speakSeq||!status||!status.isConnected)return;
+   status.setAttribute("role","status");
+   status.textContent="Frase escuchada. Puedes escucharla otra vez si "+
+    "lo necesitas.";
+  };
+  u.onerror=function(e){
+   if(seq!==state.speakSeq)return;
+   if(e&&(e.error==="canceled"||e.error==="interrupted"))return;
+   speakFail(status);
+  };
+  speechSynthesis.speak(u);
+  state.listenOk=true;
+  if(status&&status.isConnected){
+   status.setAttribute("role","status");
+   status.textContent="Reproduciendo la frase…";
+  }
+  resumeTimer();
+  return true;
+ }catch(e){speakFail(status);return false}
+}
+function stopSpeak(){
+ state.speakSeq++;
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+}
 function setTimer(sec,label,done){
  stopTimer();
+ state.timerLeft=sec;state.timerLabel=label;state.timerPaused=false;
+ state.timerDone=function(){
+  state.timerDone=null;state.timerPaused=false;done();
+ };
  if(P){state.taskTimer=P.get("timer").create({seconds:sec,
-  onTick:function(left){$("taskTimer").textContent=label+" · "+left+" s"},
-  onDone:done});state.taskTimer.start();return}
- var left=sec;$("taskTimer").textContent=label+" · "+left+" s";
- state.taskTimer=setInterval(function(){left--;
-  $("taskTimer").textContent=label+" · "+Math.max(0,left)+" s";
-  if(left<=0){clearInterval(state.taskTimer);done()}},1000);
+  onTick:function(left){state.timerLeft=left;
+   $("taskTimer").textContent=label+" · "+left+" s"},
+  onDone:state.timerDone});state.taskTimer.start();return}
+ /* swm-placement-timer-visible-20261229: respaldo sin plugins también
+    con reloj real; contar ticks estiraba la tarea en pestaña oculta. */
+ var endsAt=Date.now()+sec*1000;
+ var tickFallback=function(){
+  var left=Math.max(0,Math.ceil((endsAt-Date.now())/1000));
+  state.timerLeft=left;
+  $("taskTimer").textContent=label+" · "+left+" s";
+  if(left<=0){clearInterval(state.taskTimer);
+   document.removeEventListener("visibilitychange",tickFallback);
+   state.timerDone()}};
+ $("taskTimer").textContent=label+" · "+sec+" s";
+ state.taskTimer=setInterval(tickFallback,250);
+ document.addEventListener("visibilitychange",tickFallback);
+ state.taskTimerFallbackTick=tickFallback;
 }
-function stopTimer(){
+function clearTimerHandle(){
  if(state.taskTimer&&state.taskTimer.stop)state.taskTimer.stop();
  else clearInterval(state.taskTimer);
+ if(state.taskTimerFallbackTick){
+  document.removeEventListener("visibilitychange",state.taskTimerFallbackTick);
+  state.taskTimerFallbackTick=null;
+ }
+}
+function stopTimer(){
+ clearTimerHandle();
+ state.timerDone=null;state.timerPaused=false;
+}
+function pauseTimer(){
+ if(!state.timerDone||state.timerPaused)return;
+ if(state.taskTimer&&state.taskTimer.remaining){
+  state.timerLeft=state.taskTimer.remaining();
+ }
+ clearTimerHandle();state.timerPaused=true;
+ $("taskTimer").textContent=state.timerLabel+" · pausa: sin audio";
+}
+function resumeTimer(){
+ if(!state.timerPaused||!state.timerDone)return;
+ var left=state.timerLeft,label=state.timerLabel,done=state.timerDone;
+ state.timerPaused=false;
+ /* setTimer envuelve done otra vez; se pasa el done original guardado
+    en el envoltorio no es accesible, así que se rearma con el mismo. */
+ setTimer(left,label,function(){done()});
+}
+function scrollTop(){
+ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
 }
 function render(){
  var plan=PLAN[state.sec],skill=plan[0];
@@ -141,6 +324,9 @@ function render(){
  $("prog").textContent=skill+" · Tarea "+(state.idx+1)+" de "+TOTAL+
   " · Nivel "+state.cur.band;
  $("fill").style.width=(state.idx/TOTAL*100)+"%";
+ var progress=$("testProgress");
+ if(progress){progress.setAttribute("aria-valuenow",String(state.idx));
+  progress.setAttribute("aria-valuetext","Tarea "+(state.idx+1)+" de "+TOTAL)}
  $("stim").hidden=true;$("opts").textContent="";$("next").disabled=true;
  $("next").textContent=state.idx===SCORED-1?"Ir a mi grabación":"Siguiente";
  if(skill==="Lectura"){
@@ -152,15 +338,24 @@ function render(){
   state.phase="listen";
   $("q").textContent=skill==="Repite"
    ?"Escucha y repite la frase en voz alta.":"Escucha el audio y responde.";
-  var lb=document.createElement("button");lb.type="button";lb.className="btn ghost";
-  lb.textContent="Escuchar (voz temporal del navegador)";
-  lb.onclick=function(){speak(state.cur.stim)};
-  $("opts").appendChild(lb);speak(state.cur.stim);
+  var lb=document.createElement("button");lb.type="button";
+  lb.className="btn ghost listen-btn";
+  lb.textContent="Escuchar otra vez (voz temporal del navegador)";
+  lb.setAttribute("aria-label","Escuchar la frase otra vez (voz temporal del navegador)");
+  lb.setAttribute("aria-describedby","listenStatus");
+  var ls=document.createElement("p");ls.className="note listen-status";
+  ls.id="listenStatus";ls.setAttribute("role","status");
+  ls.setAttribute("aria-live","polite");
+  ls.textContent="Reproduciendo la frase…";
+  lb.onclick=function(){speak(state.cur.stim,ls)};
+  $("opts").appendChild(lb);$("opts").appendChild(ls);
   if(skill==="Repite")showRepeat(plan);else showQuestion(plan,true);
+  speak(state.cur.stim,ls);
  }else{
   $("q").textContent=state.cur.q;showOptions(plan);
  }
- window.scrollTo({top:0,behavior:"smooth"});
+ scrollTop();
+ $("q").focus({preventScroll:true});
 }
 
 function showReading(plan){
@@ -170,17 +365,22 @@ function showReading(plan){
   "Si terminas rápido, pulsa Ya leí y sigues sin esperar. Tu grabación "+
   "llega a Mo con tu resultado.";
  var status=document.createElement("p");status.className="readstatus";
- status.setAttribute("role","status");
+ status.id="readStatus";status.setAttribute("role","status");
+ status.setAttribute("aria-live","polite");
  status.textContent="Sin grabar todavía.";
  var row=document.createElement("div");row.className="readrow";
  var recBtn=document.createElement("button");recBtn.type="button";
  recBtn.className="btn";recBtn.textContent="Grabar mi lectura";
+ recBtn.setAttribute("aria-pressed","false");
+ recBtn.setAttribute("aria-describedby","readStatus");
  var doneBtn=document.createElement("button");doneBtn.type="button";
  doneBtn.className="btn ghost";doneBtn.textContent="Ya leí · Siguiente";
- doneBtn.disabled=true;
+ doneBtn.disabled=true;doneBtn.setAttribute("aria-describedby","readStatus");
  var skipBtn=document.createElement("button");skipBtn.type="button";
  skipBtn.className="btn ghost";skipBtn.textContent="Saltar grabación";
+ skipBtn.setAttribute("aria-describedby","readStatus");
  var preview=document.createElement("audio");preview.controls=true;
+ preview.preload="none";preview.setAttribute("aria-label","Escuchar tu lectura grabada");
  preview.hidden=true;
  row.appendChild(recBtn);row.appendChild(doneBtn);row.appendChild(skipBtn);
  box.appendChild(help);box.appendChild(status);box.appendChild(preview);
@@ -221,15 +421,14 @@ function showReading(plan){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(SR){try{
    var sr=new SR();sr.lang="es-ES";sr.interimResults=true;sr.continuous=true;
-   sr.onresult=function(e){
-    transcript=[].map.call(e.results,function(r){return r[0].transcript}).join(" ");
-   };
+   sr.onresult=function(e){transcript=transcriptP(e&&e.results)};
    sr.onerror=function(){};
    sr.start();state.readSR=sr;
   }catch(e){state.readSR=null}}
   state.readRec=P.get("recorder").create({maxSeconds:15,
    onStart:function(){
-    recBtn.textContent="Parar la grabación";doneBtn.disabled=true;
+    recBtn.textContent="Parar la grabación";
+    recBtn.setAttribute("aria-pressed","true");doneBtn.disabled=true;
     skipBtn.disabled=true;preview.hidden=true;
     status.textContent="Grabando tu lectura… lee la frase en voz alta.";
     startCountdown();
@@ -237,14 +436,27 @@ function showReading(plan){
    onTick:function(sec){
     status.textContent="Grabando tu lectura… "+sec+" s. Lee la frase en voz alta.";
    },
+   onError:function(){
+    recBtn.textContent=state.curReading&&state.curReading.blob
+     ?"Grabar otra vez":"Grabar mi lectura";
+    recBtn.setAttribute("aria-pressed","false");
+    if(state.readSR){try{state.readSR.stop()}catch(e){}state.readSR=null}
+    stopTimer();$("taskTimer").textContent="Grabación cortada";
+    skipBtn.disabled=false;
+    doneBtn.disabled=!(state.curReading&&state.curReading.blob);
+    preview.hidden=!(state.curReading&&state.curReading.blob);
+    status.textContent="La grabación se cortó y no se guardó esta toma. "+
+     "Pulsa Grabar otra vez o Saltar grabación.";
+   },
    onStop:function(r){
+    recBtn.setAttribute("aria-pressed","false");
     if(state.readSR){try{state.readSR.stop()}catch(e){}state.readSR=null}
     stopTimer();$("taskTimer").textContent="Lectura grabada";
     var match=transcript&&P?P.get("recorder").wordMatch(state.cur.stim,transcript):null;
     state.curReading={task:state.idx+1,band:state.cur.band,
      stimulus:state.cur.stim,blob:r.blob,mime:r.mime,duration:r.duration,
      transcript:transcript,match:match,skipped:false};
-    preview.src=URL.createObjectURL(r.blob);preview.hidden=false;
+    setPreview(preview,r.blob);
     recBtn.textContent="Grabar otra vez";skipBtn.disabled=false;
     doneBtn.disabled=false;
     status.textContent=match===null
@@ -253,6 +465,7 @@ function showReading(plan){
       Math.round(match*100)+"% de las palabras. Escúchala y pulsa Ya leí.";
    }});
   state.readRec.start().catch(function(){
+   recBtn.setAttribute("aria-pressed","false");
    if(state.readSR){try{state.readSR.stop()}catch(e){}state.readSR=null}
    status.textContent="No se abrió el micrófono. Permite el micrófono en "+
     "tu navegador y pulsa Grabar mi lectura otra vez, o pulsa Saltar grabación.";
@@ -273,11 +486,13 @@ function showOptions(plan){
   b.appendChild(n);b.appendChild(document.createTextNode(t));
   b.onclick=function(){state.sel=k;
    [].forEach.call($("opts").querySelectorAll(".opt"),function(x,j){
-    x.setAttribute("aria-pressed",String(j===k))});
+    x.setAttribute("aria-pressed",String(j===k));
+    x.classList.toggle("sel",j===k)});
    $("next").disabled=false};
   $("opts").appendChild(b);
  });
- setTimer(plan[3],"Tiempo para responder",function(){advance()});
+ var taskIdx=state.idx;
+ setTimer(plan[3],"Tiempo para responder",function(){advance(taskIdx)});
 }
 function norm(s){return s.toLowerCase().normalize("NFD")
  .replace(/[\u0300-\u036f]/g,"").replace(/[^a-zñ ]/g," ").split(/\s+/)
@@ -285,20 +500,41 @@ function norm(s){return s.toLowerCase().normalize("NFD")
 function showRepeat(plan){
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  var note=document.createElement("p");note.className="note";
+ note.id="repeatStatus";note.setAttribute("role","status");
+ note.setAttribute("aria-live","polite");
  if(SR){
   note.textContent="Pulsa Repetir y di la frase en 10 segundos.";
   var rb=document.createElement("button");rb.type="button";rb.className="btn";
-  rb.textContent="Repetir ahora";
+  rb.textContent="Repetir ahora";rb.setAttribute("aria-pressed","false");
+  rb.setAttribute("aria-describedby","repeatStatus");
   rb.onclick=function(){
-   var r=new SR();r.lang="es-ES";r.interimResults=false;
-   rb.disabled=true;note.textContent="Escuchando… repite la frase.";
-   setTimer(10,"Repite",function(){try{r.stop()}catch(e){}advance()});
-   r.onresult=function(e){state.repeatText=e.results[0][0].transcript||"";
-    stopTimer();advance()};
-   r.onerror=function(){stopTimer();
+   if(!state.listenOk){
+    note.textContent="Primero escucha la frase: pulsa «Escuchar otra vez» "+
+     "y, cuando la oigas, pulsa Repetir ahora.";
+    return;
+   }
+   var r=new SR(),taskIdx=state.idx;
+   r.lang="es-ES";r.interimResults=false;
+   rb.disabled=true;rb.setAttribute("aria-pressed","true");
+   note.textContent="Escuchando… repite la frase.";
+   setTimer(10,"Repite",function(){
+    try{r.stop()}catch(e){}advance(taskIdx)});
+   r.onresult=function(e){
+    if(state.idx!==taskIdx)return;
+    state.repeatText=transcriptP(e&&e.results);
+    stopTimer();
+    if(!state.repeatText){rb.remove();
+     note.textContent="No se oyó bien. Elige la frase que escuchaste:";
+     repeatFallback(plan);return}
+    advance(taskIdx)};
+   r.onerror=function(){
+    if(state.idx!==taskIdx)return;
+    stopTimer();rb.remove();
     note.textContent="No se oyó bien. Elige la frase que escuchaste:";
     repeatFallback(plan)};
-   try{r.start()}catch(e){repeatFallback(plan)}
+   try{r.start()}catch(e){rb.remove();
+    note.textContent="No se pudo abrir el reconocimiento de voz. Elige la frase que escuchaste:";
+    repeatFallback(plan)}
   };
   $("opts").appendChild(note);$("opts").appendChild(rb);
   $("taskTimer").textContent="Repite · 10 s";
@@ -323,7 +559,11 @@ function scoreCurrent(){
  }
  return state.sel!==null&&state.sel===state.cur.ok;
 }
-function advance(){
+function advance(taskIdx){
+ if(state.advancing||state.idx>=SCORED||!state.cur||
+  (typeof taskIdx==="number"&&taskIdx!==state.idx))return;
+ state.advancing=true;
+ stopSpeak();
  stopTimer();
  var correct=scoreCurrent();
  state.answers.push({task:state.idx+1,
@@ -349,6 +589,7 @@ function advance(){
    state.band--;state.streakDown=0;if(state.wrong>=5)state.wrong=0}}
  state.idx++;state.inSec++;
  if(state.inSec>=PLAN[state.sec][1]){state.sec++;state.inSec=0}
+ state.advancing=false;
  if(state.idx<SCORED){render();return}
  $("quiz").hidden=true;$("speak").hidden=false;
  var lvl=BANDS[state.band];
@@ -357,7 +598,7 @@ function advance(){
   :lvl==="A2"
   ?"Cuenta tu día de ayer y tus planes para mañana. Habla sin parar."
   :"Cuenta una meta importante para ti y qué quieres que pase en tu trabajo o tu vida. Da tu opinión.";
- window.scrollTo({top:0,behavior:"smooth"});
+ scrollTop();$("speak-titulo").focus({preventScroll:true});
 }
 function fieldError(id,msg){var el=$(id);["name","phone","gmail"].forEach(function(x){
   $(x).removeAttribute("aria-invalid")});el.setAttribute("aria-invalid","true");
@@ -384,119 +625,219 @@ $("start").onclick=function(){
   "Error: teléfono no válido. Escribe un móvil egipcio correcto, por ejemplo 01012345678, o un número internacional con + y código de país.");return}
  if(state.contact==="gmail"&&!validGmail(gmail)){fieldError("gmail",
   "Error: Gmail no válido. Debe terminar en @gmail.com; revisa cada letra o elige teléfono.");return}
+ if(state.contact!=="phone"&&state.contact!=="gmail"){
+  $("introMsg").textContent="Elige teléfono o Gmail para que Mo te contacte.";
+  return}
+ if(BANDS.indexOf(state.chosen)<0&&state.chosen!=="No sé"){
+  $("introMsg").textContent="Elige tu nivel: A1, A2, B1 o No sé.";return}
  $("name").value=name;
  if(state.contact==="phone")$("phone").value=phone;else $("gmail").value=gmail;
- if(!state.chosen){$("introMsg").textContent=
-  "Elige tu nivel: A1, A2, B1 o No sé.";return}
+ state.fullName=name;
+ state.contactValue=state.contact==="phone"?phone:gmail;
  state.band=state.chosen==="A1"?0:state.chosen==="B1"?2:1;
  if(P)state.engine=P.get("adaptive").create(BANDS,state.band);
  $("intro").hidden=true;$("quiz").hidden=false;render();
 };
-$("next").onclick=function(){if(state.sel!==null)advance()};
+$("next").onclick=function(){if(state.sel!==null)advance(state.idx)};
 function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 $("recBtn").onclick=function(){
  if(state.rec&&state.rec.recording()){state.rec.stop();return}
  if(!P||!P.get("recorder").supported()){
+  $("recBtn").setAttribute("aria-pressed","false");
   $("speakMsg").textContent="Tu navegador no permite grabar aquí. Abre el test en Chrome o Safari actualizado.";
   return}
  state.rec=P.get("recorder").create({maxSeconds:60,
   onStart:function(){$("recBtn").textContent="Parar la grabación";
+   $("recBtn").setAttribute("aria-pressed","true");
    $("send").disabled=true;
    $("speakMsg").textContent="Grabando… habla en español. Máximo 60 segundos."},
   onTick:function(sec){$("timer").textContent=fmt(sec)+" / 1:00"},
+  onError:function(){
+   $("recBtn").setAttribute("aria-pressed","false");
+   $("recBtn").textContent=state.blob?"Grabar otra vez":"Grabar mi voz";
+   $("send").disabled=!(state.blob&&state.duration>=20);
+   $("speakMsg").textContent="La grabación se cortó y no se guardó esta "+
+    "toma."+(state.blob?" Tu grabación anterior sigue aquí.":"")+
+    " Pulsa Grabar otra vez.";
+  },
   onStop:function(r){state.duration=r.duration;state.blob=r.blob;
-   state.mime=r.mime;
-   $("preview").src=URL.createObjectURL(state.blob);$("preview").hidden=false;
+   state.mime=r.mime;$("recBtn").setAttribute("aria-pressed","false");
+   setPreview($("preview"),state.blob);
    $("recBtn").textContent="Grabar otra vez";
-   if(state.duration<5){
+   if(state.duration<20){
     $("speakMsg").textContent="Muy corto: graba al menos 20 segundos hablando.";
     $("send").disabled=true}
    else{
     $("speakMsg").textContent="Grabación lista ("+state.duration+" segundos). Escúchala y envíala.";
     $("send").disabled=false}}});
  state.rec.start().catch(function(){
+  $("recBtn").setAttribute("aria-pressed","false");
   $("speakMsg").textContent="No se abrió el micrófono. Permite el micrófono en tu navegador y pulsa Grabar otra vez."});
 };
 var SKILLS=["Lectura","Vocabulario","Gramática","Escucha","Conversación"];
 function localResult(){
  if(P)return P.get("adaptive").result(state.answers,BANDS,SKILLS);
- return{level:"A1",sublevel:"A1.1",score:0,detail:"",bySkill:{},weak:[],
-  position:"al principio del nivel"};
+ var bySkill={},score=0,seen={};
+ state.answers.forEach(function(a){
+  if(!isObjP(a)||seen[a.task]||SKILLS.indexOf(a.skill)<0||
+   BANDS.indexOf(a.band)<0||typeof a.correct!=="boolean")return;
+  seen[a.task]=1;
+  bySkill[a.skill]=bySkill[a.skill]||[0,0];
+  bySkill[a.skill][1]++;
+  if(a.correct){score++;bySkill[a.skill][0]++}
+ });
+ return{level:"",sublevel:"",score:score,
+  detail:SKILLS.filter(function(k){return bySkill[k]}).map(function(k){
+   return k+": "+bySkill[k][0]+"/"+bySkill[k][1]}).join(" · "),
+  bySkill:bySkill,
+  weak:SKILLS.filter(function(k){
+   return bySkill[k]&&bySkill[k][0]/bySkill[k][1]<0.6}),
+  position:""};
 }
 function blobToDataUrl(blob){
  return new Promise(function(resolve,reject){
+  if(!blob||typeof blob.size!=="number"||blob.size<1024||
+   blob.size>2*1024*1024){reject(new Error("audio"));return}
   var fr=new FileReader();
-  fr.onload=function(){resolve(String(fr.result))};
+  fr.onload=function(){
+   var value=typeof fr.result==="string"?fr.result:"";
+   if(/^data:audio\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i.test(value))
+    resolve(value);
+   else reject(new Error("audio"));
+  };
   fr.onerror=reject;fr.readAsDataURL(blob);
  });
 }
+function answersP(){
+ if(!Array.isArray(state.answers)||state.answers.length!==SCORED)return null;
+ var seen={},out=[];
+ for(var i=0;i<state.answers.length;i++){
+  var a=state.answers[i];
+  if(!isObjP(a)||intP(a.task,1,SCORED)===null||seen[a.task]||
+   SKILLS.indexOf(a.skill)<0||BANDS.indexOf(a.band)<0||
+   typeof a.correct!=="boolean")return null;
+  seen[a.task]=1;out.push(a);
+ }
+ return out.sort(function(a,b){return a.task-b.task});
+}
 $("send").onclick=async function(){
- if(!state.blob)return;
- $("send").disabled=true;
+ var answers=answersP();
+ if(!state.blob||intP(state.duration,20,60)===null){
+  $("speakMsg").textContent="Graba entre 20 y 60 segundos hablando y "+
+   "después pulsa Enviar mi resultado a Mo.";
+  return}
+ if(!answers||!validName(state.fullName)||
+  (state.contact==="phone"&&!normalizePhone(state.contactValue))||
+  (state.contact==="gmail"&&!validGmail(state.contactValue))||
+  (state.contact!=="phone"&&state.contact!=="gmail")||
+  (BANDS.indexOf(state.chosen)<0&&state.chosen!=="No sé")){
+  $("speakMsg").textContent="No se envió nada: faltan datos del test o "+
+   "de contacto. Tu grabación sigue aquí; recarga la página y repite "+
+   "el test completo.";
+  return}
+ $("send").disabled=true;$("send").setAttribute("aria-busy","true");
+ $("recBtn").disabled=true;
  $("speakMsg").textContent="Enviando tu resultado y tus grabaciones a Mo…";
  try{
   var r=localResult();
-  var readings=[];
-  for(var i=0;i<state.readings.length;i++){
+  var readings=[],seenReading={};
+  for(var i=0;i<state.readings.length&&readings.length<5;i++){
    var rd=state.readings[i];
-   readings.push({task:rd.task,band:rd.band,stimulus:rd.stimulus,
-    audio_base64:await blobToDataUrl(rd.blob),
-    audio_mime:rd.mime||rd.blob.type,audio_duration:rd.duration,
-    transcript:rd.transcript||"",match:rd.match});
+   if(!isObjP(rd)||intP(rd.task,1,5)===null||seenReading[rd.task]||
+    BANDS.indexOf(rd.band)<0||!txtP(rd.stimulus,500)||
+    intP(rd.duration,1,15)===null)continue;
+   seenReading[rd.task]=1;
+   try{
+    readings.push({task:rd.task,band:rd.band,
+     stimulus:txtP(rd.stimulus,500),
+     audio_base64:await blobToDataUrl(rd.blob),
+     audio_mime:txtP(rd.mime,80)||txtP(rd.blob&&rd.blob.type,80),
+     audio_duration:rd.duration,
+     transcript:txtP(rd.transcript,500),
+     match:typeof rd.match==="number"&&isFinite(rd.match)&&
+      rd.match>=0&&rd.match<=1?rd.match:null});
+   }catch(e){/* una lectura corrupta no bloquea el resultado */}
   }
-  var payload={full_name:$("name").value.trim(),chosen_level:state.chosen,
-   answers:state.answers,speaking_prompt:$("prompt").textContent,
+  var payload={full_name:state.fullName,chosen_level:state.chosen,
+   answers:answers,speaking_prompt:txtP($("prompt").textContent,300),
    audio_base64:await blobToDataUrl(state.blob),
-   audio_mime:state.mime||state.blob.type,
+   audio_mime:txtP(state.mime,80)||txtP(state.blob.type,80),
    audio_duration:state.duration,readings:readings,
    website:$("website").value};
-  if(state.contact==="phone")payload.phone=normalizePhone($("phone").value);
-  else payload.email=$("gmail").value.trim().toLowerCase();
+  if(state.contact==="phone")payload.phone=normalizePhone(state.contactValue);
+  else payload.email=state.contactValue;
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var timedOut=false;
+  var killer=ctrl?setTimeout(function(){timedOut=true;ctrl.abort()},30000):null;
   try{
    var resp=await fetch("/api/placement",{method:"POST",
-    headers:{"content-type":"application/json"},body:JSON.stringify(payload)});
-   var j=await resp.json().catch(function(){return{}});
-   if(!resp.ok||j.ok===false)throw new Error(j.error||("Error "+resp.status));
-   showResult(j,r);
+    headers:{"content-type":"application/json"},body:JSON.stringify(payload),
+    signal:ctrl?ctrl.signal:undefined});
+   if(killer)clearTimeout(killer);
+   var j=await resp.json().catch(function(){return null});
+   if(!resp.ok||(isObjP(j)&&j.ok===false)){
+    $("speakMsg").textContent="No se pudo enviar tu resultado y Mo todavía no lo tiene."+
+     " Tu grabación sigue aquí; pulsa Enviar otra vez.";
+    $("send").disabled=false;$("send").setAttribute("aria-busy","false");
+    $("recBtn").disabled=false;return;
+   }
+   var confirmed=resultP(j,r);
+   if(!confirmed){
+    $("speakMsg").textContent="No se confirmó el envío: tu resultado "+
+     "puede haber llegado a Mo. No lo reenvíes todavía; tu grabación "+
+     "sigue aquí y puedes preguntarle por WhatsApp.";
+    $("send").disabled=false;$("send").setAttribute("aria-busy","false");
+    $("recBtn").disabled=false;return;
+   }
+   showResult(confirmed);
   }catch(e){
-   $("speakMsg").textContent="No se pudo enviar: "+e.message+
-    " Tu grabación sigue aquí; pulsa Enviar otra vez.";
-   $("send").disabled=false;
+   if(killer)clearTimeout(killer);
+   $("speakMsg").textContent=timedOut?
+    "No se confirmó el envío: tu resultado puede haber llegado a Mo."+
+    " No lo reenvíes todavía; tu grabación sigue aquí y puedes preguntarle por WhatsApp.":
+    "No se confirmó el envío: puede ser tu conexión y tu resultado puede haber llegado."+
+    " No lo reenvíes todavía; tu grabación sigue aquí y puedes preguntarle por WhatsApp.";
+   $("send").disabled=false;$("send").setAttribute("aria-busy","false");
+   $("recBtn").disabled=false;
   }
  }catch(e){
-  $("speakMsg").textContent="No se pudo preparar tu grabación: "+e.message+
+  $("speakMsg").textContent="No se pudo preparar tu grabación y todavía no se envió nada."+
    " Pulsa Enviar otra vez.";
-  $("send").disabled=false;
+  $("send").disabled=false;$("send").setAttribute("aria-busy","false");
+  $("recBtn").disabled=false;
  }
 };
-function showResult(j,r){
- var sub=j.sublevel||r.sublevel,
-     score=j.score!=null?j.score:r.score,
-     detail=j.detail||r.detail;
+function showResult(result){
+ var sub=result.sublevel,score=result.score,detail=result.detail;
  $("speak").hidden=true;$("res").hidden=false;
  $("lvl").textContent=sub;
- $("why").textContent="Estás "+(j.position||r.position)+" ("+sub+"). Acertaste "+
+ $("why").textContent="Estás "+result.position+" ("+sub+"). Acertaste "+
   score+" de "+SCORED+" tareas adaptativas con temporizador. Mo escucha tu "+
   "grabación y confirma tu nivel en la primera conversación.";
- var flu=j.fluency;
+ var flu=result.fluency;
  $("fluency").textContent=flu?
   "Fluidez al hablar: "+flu.label+" · "+flu.wpm+" palabras por minuto · "+
   flu.words+" palabras en "+state.duration+" segundos.":
   "Fluidez al hablar: Mo la confirma escuchando tu grabación de "+
   state.duration+" segundos.";
- if(P)P.get("dashboard").skillBars($("skillBars"),SKILLS,r.bySkill);
- $("weak").textContent=r.weak.length?
-  "A reforzar primero: "+r.weak.join(", ")+".":
+ if(P)P.get("dashboard").skillBars($("skillBars"),SKILLS,result.bySkill);
+ $("weak").textContent=result.weak.length?
+  "A reforzar primero: "+result.weak.join(", ")+".":
   "Sin puntos débiles claros en este test: a seguir hablando.";
- $("skills").textContent=detail+" · Conversación: grabación enviada";
- $("saveMsg").textContent=j.message||"Guardado en D1 ✓";
+ $("skills").textContent=(detail?detail+" · ":"")+
+  "Conversación: grabación enviada";
+ /* swm-server-message-visible-20261229 */
+ var okMsg=result.message;
+ $("saveMsg").textContent=(okMsg&&okMsg.length<=180&&/^(guardad|recibid|tu |mo |ya |listo)/i.test(okMsg)&&!/\b(D1|binding|Firebase|Firestore|token|Workers|settings_|tabla|interno|Failed|Network|fetch|undefined|null)\b/i.test(okMsg))?okMsg:"Tu resultado quedó guardado ✓";
  $("wa").href="https://wa.me/201093486391?text="+encodeURIComponent(
   "Hola Mo, hice el test de nivel. Resultado recomendado: "+sub+
   " ("+score+"/"+SCORED+"). "+detail+". Mi grabación ya está en el sitio.");
  try{localStorage.setItem("swm_assessment",JSON.stringify({
-  level:j.level||r.level,sublevel:sub,chosen_level:state.chosen,
-  score:score,total:SCORED,detail:detail,at:new Date().toISOString()}))}catch(e){}
- window.scrollTo({top:0,behavior:"smooth"});
+  level:result.level,sublevel:sub,chosen_level:state.chosen,
+  score:score,total:SCORED,detail:detail,at:new Date().toISOString()}))}
+ catch(e){$("saveMsg").textContent+=" (No se pudo guardar en este navegador; tu resultado ya está con Mo.)"}
+ $("send").setAttribute("aria-busy","false");
+ scrollTop();$("res-titulo").focus({preventScroll:true});
 }
 $("again").onclick=function(){location.reload()};
 })();
