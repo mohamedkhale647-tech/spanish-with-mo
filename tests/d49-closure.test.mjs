@@ -35,7 +35,8 @@ test('D49 closure extraction controls in both workers, mobile ls-top wraps', () 
     assert.match(s, /function lessonTools/, f);
     for (const label of ['Presentar', 'Panel', 'بالعربي', 'Libro · Repaso', 'Descargar material de la sesión'])
       assert.ok(s.includes(label), f + ' ' + label);
-    assert.match(s, /lessonTools\(sn,slug,name\)/, f);
+    assert.match(s, /lessonTools\(sn,slug,name,sec\)/, f);
+    assert.match(s, /swm-lesson-tools\.js\?v=20261230-d54/, f);
     assert.match(s, /@media\(max-width:640px\)\{\.ls-top\{flex-wrap:wrap\}/, f);
     assert.match(s, /data-swm-session-material/, f);
   }
