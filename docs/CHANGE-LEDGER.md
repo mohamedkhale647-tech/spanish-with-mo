@@ -6,6 +6,8 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 
 | Date | Batch | Commit (Preview branch unless noted) | Deployment/Version | Defect/Evidence |
 |---|---|---|---|---|
+| 2026-12-30 | D46 access/session/attendance | pending Preview push | pending | D46, evidence/d46-20261230 |
+| 2026-12-30 | D47 educational preservation | pending Preview push | pending | D47, evidence/d47-20261230 |
 | 2026-12-30 | D45 redesign integrity + registry | 5777ebe5b001dc97795dd1f87f183b3c9150c0b7 | 3cd6ec33 / e7bd8c02 100% | D45, evidence/d45-20261230 |
 | 2026-12-30 | D44 mobile-nav/drawer single owner | 8abb165ccb06d8a0fd0343f37b48175d4e7b635e | e61b6cb7 / 3a5ac26b 100% | D44, evidence/d44-20261230 |
 | 2026-12-30 | D42 footer/theme redesign | 28072182d60b3e466f3ad03e70bdff9465e526d5 | f0a3bddd / a16657c7 100% | D42, evidence/d42-20261230 |

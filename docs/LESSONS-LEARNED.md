@@ -158,3 +158,14 @@ guard/test where possible, same batch.
   UNRECOVERED stays explicit. Build Your Future rejected; B1.1-only honesty.
 - Redesign slice must fix placement/active state and dead controls together;
   parent-resource authorization is insufficient for nested submission ids.
+
+- D47: leave page ≠ close Zoom ≠ end session; state-aware controls + confirm end. Presentation strips must not enter section 04. Image pool rotation (580 slots/244 unique) teaches wrong associations; fallback is not a fix for mismatch.
+
+## D46 access/attendance/logout (2026-12-30)
+- Preview must honour the same client contract as production or the owner
+  cannot enter through the normal door; synthetic ≠ narrower shape.
+- Clearing your own cookie needs no auth; gating it behind Bearer made
+  logout impossible for every client that had already signed out.
+- Assistant guard must resolve ids nested in items[], not only top-level.
+- Attendance: one canonical writer (D1 batch, validate-all then batch),
+  legacy Firestore read-only fallback labelled, never invent today's session.

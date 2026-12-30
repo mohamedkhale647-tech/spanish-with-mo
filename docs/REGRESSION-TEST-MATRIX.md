@@ -29,8 +29,12 @@ B=browser. NOT RUN / SKIPPED never counts as PASS. Update same batch as fix.
 | d44 mobile nav drawer | D44 | F | `node --test tests/d44-mobile-nav-drawer.test.mjs` | mobile parity + drawer open/escape/inert/scrim | PASS 2/2 D44 |
 | html.d45-redesign-integrity | D45 | S | qa | catalog active/drawer, worker integrity, registry | PASS D45 |
 | d45 redesign integrity | D45 | F | `node --test tests/d45-redesign-integrity.test.mjs` | active/drawer/present/feedback/resubmit/registry | PASS 3/3 D45 |
+| html.d46-access-session-attendance | D46 | S | qa | preview contract, attendance, drawer, logout | PASS D46 |
+| d46 access/session/attendance | D46 | F | `node --test tests/d46-access-session-attendance.test.mjs` | logout missing/expired/valid, my-attendance, batch guards, already_live, preview contract | PASS 6/6 D46 |
 | owner PIN/phone | — | B | Mohamed | real rendered Preview/production | NOT RUN until Mohamed measures |
 
 Historical defects checked every batch: D15/D17/D18 OPEN decisions;
 D29 production gate; D36 scheduling/Zoom/progress; D37 shell;
 D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
+| html.d47-educational-preservation | D47 | S | qa | entry/exit, edu strip, parity doc | PASS D47 |
+| d47 educational preservation | D47 | F | `node --test tests/d47-educational-preservation.test.mjs` | student/teacher states, 8 lessons sections/alt/credit, workers | PASS 4/4 D47 |

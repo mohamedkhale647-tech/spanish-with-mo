@@ -21,6 +21,7 @@ const API = {
   "/api/my-notifications": () => json({ ok: true, unread: 0, items: [] }),
   "/api/my-activity": () => json({ ok: true, resumen: { hoy: 0, respuestas: 0, aciertos: 0, total: 0 }, por_sesion: [], errores_repetidos: [] }),
   "/api/my-sessions": () => { const d=new Date(Date.now()+2*864e5).toISOString().slice(0,10); return json({ ok: true, preview: true, items: [{id:"preview-1",group_id:"preview-b11",starts_at:d+"T18:30:00",ends_at:d+"T20:30:00",title:"Sesión 06 · Quiero que… (prueba)",topic:"Sesión 06 · Quiero que… (prueba)",status:"scheduled",group:"B1.1 mañana",grupo:"B1.1 mañana",session_num:6,zoom_url1:"https://example.invalid/zoom-prueba",zoom_url:"https://example.invalid/zoom-prueba"}],zoom_url1:"https://example.invalid/zoom-prueba",zoom_url2:"" }); }, // D36 synthetic class so calendario/panel verifiable
+  "/api/my-attendance": () => json({ ok:true, preview:true, source:"D1", items:[{id:1,session_id:103,student_id:1,status:"present",topic:"Sesión 04 · de prueba",session_num:4,date:new Date(Date.now()-2*864e5).toISOString().slice(0,10),starts_at:new Date(Date.now()-2*864e5).toISOString().slice(0,10)+"T18:30:00",source:"D1"}], summary:{present:1,absent:0,registered:1,pct:100} }),
   "/api/my-tasks": () => json({ ok: true, tasks: [], submissions: [], audio_limits: { used_today: 0, daily: 5 } }),
   "/api/my-payments": () => json({ ok: true, payment: null, payments: [] }),
   "/api/community/posts": () => json({ ok: true, posts: [], comments: [] }),
@@ -92,6 +93,17 @@ function extractPaso0(html){
   while((t=tag.exec(html))){if(t[0].startsWith("</")){depth--;if(depth===0)return html.slice(i,tag.lastIndex)}else if(!t[0].endsWith("/>"))depth++}
   return "";
 }
+
+// D47 educational addendum: presentation layer only. Original lesson
+// content/method/video/questions/conversation below are preserved.
+function educationStrip(sec,sn){
+ if(sec===3)return `<aside class="ls-goal ls-edu" aria-label="Cómo trabajar el vídeo"><b>Vídeo real · tu tarea:</b> mira a la persona, responde las preguntas del clip y después di en voz alta qué entendiste. Usa «↺ Repetir el fragmento» cuando lo necesites; no cambies de actividad hasta hablar 1 minuto.</aside>`;
+ if(sec===5)return `<aside class="ls-goal ls-edu" aria-label="Conversación interactiva"><b>Habla de verdad · preguntar · escuchar y resumir · responder.</b><p>1) Escribe tus 3 frases. 2) Habla 2 minutos. 3) Tu compañero pregunta 2 veces y resume. 4) Cambiad. Corrección después, nunca dentro del turno.</p><label> Tus 3 frases antes de hablar<textarea id="d47Conv" rows="3" style="width:100%;box-sizing:border-box" placeholder="1. … 2. … 3. …"></textarea></label><p><button type="button" id="d47Timer">▶ Turno de 2 minutos</button> <span id="d47Clock" role="status" aria-live="polite">02:00</span> <button type="button" id="d47Reset">↺ Repetir turno</button></p><p><label><input type="checkbox" class="d47check"> Pregunté 2 veces</label> <label><input type="checkbox" class="d47check"> Escuché y resumí</label> <label><input type="checkbox" class="d47check"> Respondí hablando</label></p><p>Salida: 3 frases corregidas + grabación de 1 minuto. Sin nota automática inventada.</p><script>(function(){var k="swm_d47_conv_"+${sn};var t=document.getElementById("d47Conv");try{t.value=localStorage.getItem(k)||""}catch(e){}t.addEventListener("input",function(){try{localStorage.setItem(k,t.value)}catch(e){}});var left=120,id=null,c=document.getElementById("d47Clock"),b=document.getElementById("d47Timer");function paint(){c.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")}b.onclick=function(){if(id){clearInterval(id);id=null;b.textContent="▶ Seguir turno";return}b.textContent="⏸ Pausar";id=setInterval(function(){left--;paint();if(left<=0){clearInterval(id);id=null;b.textContent="▶ Turno de 2 minutos";c.textContent="00:00 · Cambiad de turno"}},1000)};document.getElementById("d47Reset").onclick=function(){clearInterval(id);id=null;left=120;paint();b.textContent="▶ Turno de 2 minutos"}})();</script></aside>`;
+ return "";
+}
+function imageFallbackScript(){
+ return `<script>document.querySelectorAll("img").forEach(function(im){function fb(){if(im.dataset.d47fb)return;im.dataset.d47fb="1";var d=document.createElement("div");d.className="ls-img-fallback";d.setAttribute("role","img");d.setAttribute("aria-label",im.alt||"Imagen no disponible");d.textContent="Foto no disponible · "+(im.alt||"sigue con el texto de la tarjeta");im.replaceWith(d)}im.addEventListener("error",fb);if(im.complete&&im.naturalWidth===0&&im.src)fb()});</script>`;
+}
 function lessonShell(title,body,headExtra=""){
   return `<!doctype html><html lang="es" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escH(title)} — Spanish with Mo</title><meta name="robots" content="noindex,nofollow">${headExtra}<style>
 :root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--ink:#24344a}
@@ -114,7 +126,7 @@ a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 [dir=rtl] .ls-arrow{display:inline-block;transform:scaleX(-1)}
 .paso-seccion{display:block!important;visibility:visible!important}
 @media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
-</style></head><body>${body}<script src="/assets/swm-activity.js" defer></script></body></html>`;
+</style></head><body>${body}<script src="/assets/swm-activity.js" defer></script>${imageFallbackScript()}</body></html>`;
 }
 function stepsNav(sn,cur){
   return `<nav class="ls-steps" aria-label="Secciones de la sesión">${SECTIONS.map((s,i)=>`<a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/"${i===cur?' aria-current="step"':""}>0${i+1} ${s[1]}</a>`).join("")}</nav><script>document.querySelector(".ls-steps [aria-current]")?.scrollIntoView({block:"nearest",inline:"center"})</script>`;
@@ -125,7 +137,7 @@ async function lessonPage(request,env,path){
   if(!m)return null;
   const sn=+m[1],[slug,name]=LESSONS[sn-1];
   const crumb=`<p class="ls-crumb"><a href="/niveles/">Niveles</a> › <a href="/unidades/">B1.1</a> › <a href="/sesiones/b1/b1-1/">Sesiones</a> › Sesión ${sn}</p>`;
-  const top=`<header class="ls-top" style="background:#0F2744;color:#fff"><a href="/">Spanish with Mo</a><span class="ctx">B1.1 · Sesión ${sn} · ${escH(name)}</span></header>`;
+  const top=`<header class="ls-top" style="background:#0F2744;color:#fff"><a href="/">Spanish with Mo</a><span class="ctx">B1.1 · Sesión ${sn} · ${escH(name)}</span><a href="/sesiones/" style="margin-inline-start:auto">Salir a Mis sesiones</a></header>`;
   if(!m[2]){
     const cards=SECTIONS.map((s,i)=>`<article class="ls-card"><div class="num">0${i+1}</div><h2>${s[1]}</h2><p>${s[2]}</p><a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/" aria-label="Abrir 0${i+1} ${s[1]}">Abrir sección <span class="ls-arrow" aria-hidden="true">→</span></a></article>`).join("");
     const body=`${top}<main class="ls-wrap">${crumb}<h1>Sesión ${sn} · ${escH(name)}</h1><p>Elige una sección. Cada sección es su propia página: entras, trabajas y vuelves aquí cuando quieras.</p><div class="ls-cards">${cards}</div></main>`;
@@ -145,7 +157,7 @@ async function lessonPage(request,env,path){
   const next=sec<7?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec][0]}/">Siguiente: 0${sec+1} ${SECTIONS[sec][1]} <span class="ls-arrow" aria-hidden="true">→</span></a>`:`<a href="/sesiones/b1/b1-1/0${sn}/">Fin de la sesión · Volver <span class="ls-arrow" aria-hidden="true">→</span></a>`;
   const rewrite=`<script>(function(){var base="/sesiones/b1/b1-1/0${sn}/";var routes=${JSON.stringify(SECTIONS.map(s=>s[0]))};document.querySelectorAll('a[href^="#"]').forEach(function(a){var h=a.getAttribute("href");var m=h.match(/^#s([1-7])$/)||h.match(/^#\\/0([1-7])-/);if(m)a.setAttribute("href",base+routes[+m[1]-1]+"/")})})();</script>`;
   const guard=`<script>/* critical2 D28: lesson scripts build all 7 sections; on an independent section page other containers are absent and crashed (appendChild null). Missing ids get a hidden sink, never visible content. */(function(){var g=document.getElementById.bind(document);document.getElementById=function(id){var e=g(id);if(e)return e;var d=document.createElement(/pizarra|board|canvas/i.test(id)?"canvas":"div");d.id=id;d.hidden=true;d.setAttribute("aria-hidden","true");(document.body||document.documentElement).appendChild(d);return d}})();</script>`;
-  const body=`${top}<main class="ls-wrap">${crumb}${stepsNav(sn,sec-1)}<h1>0${sec} · ${SECTIONS[sec-1][1]}</h1>${sec===4?"":goalStrip(sec)}${section}<nav class="ls-nav" aria-label="Anterior y siguiente">${prev}${next}</nav></main>${guard}${scripts}${rewrite}`;
+  const body=`${top}<main class="ls-wrap">${crumb}${stepsNav(sn,sec-1)}<h1>0${sec} · ${SECTIONS[sec-1][1]}</h1>${sec===4?"":goalStrip(sec)+educationStrip(sec,sn)}${section}<nav class="ls-nav" aria-label="Anterior y siguiente">${prev}${next}</nav></main>${guard}${scripts}${rewrite}`;
   return new Response(lessonShell(`Sesión ${sn} · 0${sec} ${SECTIONS[sec-1][1]}`,body,head),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow"}});
 }
 
@@ -155,7 +167,8 @@ export default {
     const path = url.pathname;
     if (path.startsWith("/api/")) {
       if (path === "/api/access-cookie") {
-        if (request.method === "POST" || request.method === "DELETE") return json({ ok: true, preview: true });
+        if (request.method === "DELETE") { const r=json({ ok:true, preview:true, cleared:true }); r.headers.append("set-cookie","swm_access=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax"); return r; }
+        if (request.method === "POST") { const r=json({ ok:true, preview:true, role:"owner", teacher:true, access:{state:"owner",sessions:"b1-1",level:"B1.1"}, destination:"/app/profesor/" }); r.headers.append("set-cookie","swm_access=preview; Path=/; Max-Age=3600; HttpOnly; Secure; SameSite=Lax"); return r; }
         return json({ ok: false, error: "Método no permitido." }, 405);
       }
       if (path.startsWith("/api/my-notifications/")) {

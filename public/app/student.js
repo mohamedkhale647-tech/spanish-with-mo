@@ -1,4 +1,5 @@
 import{STUDENT_NAV,mobileNavHtml,initDrawer}from"/assets/swm-student-nav.js";
+import{studentZoomAction}from"/assets/swm-session-entry.js";
 import{initializeApp,getApps,getApp}from"/assets/preview-student-firebase-stub.js";
 import{getAuth,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail}from"/assets/preview-student-firebase-stub.js";
 import{getFirestore,collection,getDocs,doc,getDoc,setDoc,addDoc,updateDoc,serverTimestamp,query,where}from"/assets/preview-student-firebase-stub.js";
@@ -85,7 +86,7 @@ const slotStateOf=x=>{const st=(slotText(x&&(x.status||x.estado))).toLowerCase()
 const slotSessionOf=x=>{const raw=x&&(x.session??x.sesion??x.session_num);const n=typeof raw==="boolean"||raw===""||raw==null?null:Number(raw);if(Number.isInteger(n)&&n>=1&&n<=8)return n;const m=String((x&&(x.title||x.titulo||x.topic))||"").match(/Sesión 0?([1-8])\b/);return m?Number(m[1]):null};
 const slotEndOf=x=>{const e=slotText(x&&(x.ends_at||x.end_at));const m=e.slice(11,16).match(/^([01]\d|2[0-3]):[0-5]\d/);return m?m[0]:""};
 const classSlotsOf=(rows,group)=>{const g=slotText(group);if(!g||!Array.isArray(rows))return[];
- const mapped=rows.filter(x=>x&&typeof x==="object"&&!Array.isArray(x)).map(x=>({id:slotText(x.id),day:slotDayOf(x),time:slotTimeOf(x),end:slotEndOf(x),title:slotText(x.title)||slotText(x.titulo)||"Clase Zoom",group:slotText(x.group)||slotText(x.grupo),state:slotStateOf(x),session:slotSessionOf(x),zoom:slotText(x.zoom_url1)||slotText(x.zoom_url)||""})).filter(x=>x.day&&x.group===g);
+ const mapped=rows.filter(x=>x&&typeof x==="object"&&!Array.isArray(x)).map(x=>({id:slotText(x.id),day:slotDayOf(x),time:slotTimeOf(x),end:slotEndOf(x),title:slotText(x.title)||slotText(x.titulo)||"Clase Zoom",group:slotText(x.group)||slotText(x.grupo),state:slotStateOf(x),session:slotSessionOf(x),zoom:slotText(x.zoom_url1)||slotText(x.zoom_url)||"",endStr:""})).filter(x=>x.day&&x.group===g);
  const active=new Set(mapped.filter(x=>x.state!=="cancelada").map(x=>[x.day,x.time,x.title,x.group].join("|")));
  const seen=new Set();
  return mapped.filter(x=>{const base=[x.day,x.time,x.title,x.group].join("|");if(x.state==="cancelada"&&active.has(base))return false;const key=x.id?"id:"+x.id:base+"|"+x.state+"|"+(x.session||"");if(seen.has(key))return false;seen.add(key);return true})
@@ -270,6 +271,17 @@ async function groupAllInfo(name,u,group){
  return{rows:[...seen.values()],error:ok===0};
 }
 async function groupAll(name,u,group){return (await groupAllInfo(name,u,group)).rows}
+
+// D46 attendance canonical: D1 /api/my-attendance wins per session;
+// Firestore ent_Attendance/absences are legacy read-only fallback only.
+async function attendanceInfo(u){
+ const [d1,legacy,abs]=await Promise.all([apiD1(u,"GET","/api/my-attendance"),ownAllInfo("ent_Attendance",u),ownAllInfo("absences",u)]);
+ const d1rows=d1.ok&&Array.isArray(d1.items)?d1.items:[];
+ const d1sessions=new Set(d1rows.map(x=>attendanceSession(x)).filter(Boolean));
+ const rows=[...d1rows,...legacy.rows.filter(x=>!d1sessions.has(attendanceSession(x)))];
+ const absRows=abs.rows.filter(x=>!d1sessions.has(attendanceSession(x)));
+ return{att:{rows,error:!d1.ok&&legacy.error},abs:{rows:absRows,error:abs.error},d1ok:d1.ok};
+}
 // D36 canonical scheduling: D1 /api/my-sessions (teacher calendario source)
 // merged with legacy Firestore ent_ClassSlot until migration; D1 wins dedupe.
 async function slotsInfo(u,group){
@@ -786,7 +798,7 @@ async calendario(u,p){
  draw();
 },
 async asistencia(u,p){
- const [attI,absI,gcI]=await Promise.all([ownAllInfo("ent_Attendance",u),ownAllInfo("absences",u),groupAllInfo("group_content",u,groupOf(p))]);
+ const [attPack,gcI]=await Promise.all([attendanceInfo(u),groupAllInfo("group_content",u,groupOf(p))]);const attI=attPack.att,absI=attPack.abs;
  const open=openSessionsOf(gcI.rows,groupOf(p));
  const att=attI.rows.filter(x=>mine(x,u)),abs=absI.rows.filter(x=>mine(x,u));
  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
@@ -1031,7 +1043,7 @@ async panel(u,p){
   :{k:"Tu siguiente paso",t:"Repasa hablando 5 minutos",d:"Vuelve a tu última sesión y di tus 3 frases en voz alta.",href:"/repaso/",cta:"Ir a Repaso"};
  $("body").innerHTML=`<section class="home-hero" aria-labelledby="homeTitle"><div><p class="home-kicker">Curso ${esc(level)}${grp?" · "+esc(grp):""}</p><h2 id="homeTitle">Hola, ${esc(profileText(p.name)||profileText(u.displayName)||"estudiante")}</h2><p>${esc(nextAction.d)}</p></div><div class="home-next"><span>${esc(nextAction.k)}</span><strong>${esc(nextAction.t)}</strong><a class="btn gold home-next-cta" href="${nextAction.href}">${esc(nextAction.cta)} <span aria-hidden="true">→</span></a></div></section>
  <section class="kpis home-kpis" aria-label="Resumen de hoy">${kpi(slotsI.error?"—":nx?`${classTitleOf(nx)} · ${classWhenOf(nx)}`:"Sin fecha","Próxima clase")}${kpi(pending?pending.length:"—","Tareas pendientes")}${kpi(unread==null?"—":unread,"Avisos sin leer")}${kpi(actOk?`${completed}/8`:"—","Sesiones completadas",actOk?Math.round(100*steps/56):null)}</section>${loadAlert([gcI.error&&"las sesiones abiertas de tu grupo",slotsI.error&&"tus clases programadas",!tasksOk&&"tus tareas",unread===null&&"tus avisos",!actOk&&"tu progreso"].filter(Boolean))}
- ${nx?`<section class="card panel-next" aria-labelledby="panelNextTitle"><span class="tag panel-next-tag">Próxima clase · ${classWhenOf(nx)} · Zoom 120 min</span><h2 id="panelNextTitle">${esc(classTitleOf(nx))}</h2><p class="row panel-next-actions">${nxSession?(sessionStateOf(open,gcI.error,nxSession.n)==="abierta"?`<a class="btn panel-next-primary" href="/sesiones/b1/b1-1/0${nxSession.n}/">Abrir sesión</a>`:`<button class="btn panel-next-primary is-locked" type="button" disabled aria-disabled="true">${gcI.error?"Estado no cargado":"Aún no abierta"}</button>`):""}${nx.zoom?`<a class="btn panel-next-primary" href="${esc(nx.zoom)}" target="_blank" rel="noopener">Entrar a Zoom</a>`:""}<a class="btn panel-next-ghost" href="/calendario/">Calendario</a><a class="btn panel-next-ghost" href="/repaso/">Repaso de 5 min</a></p></section>`:slotsI.error?"":`<section class="card panel-next" aria-labelledby="panelNextTitle"><span class="tag panel-next-tag">Próxima clase</span><h2 id="panelNextTitle">Sin próxima clase programada</h2><p>Mo programa tu clase y aparece aquí con su fecha real.</p><p class="row panel-next-actions"><a class="btn panel-next-ghost" href="/calendario/">Calendario</a><a class="btn panel-next-ghost" href="/repaso/">Repaso de 5 min</a></p></section>`}
+ ${nx?`<section class="card panel-next" aria-labelledby="panelNextTitle"><span class="tag panel-next-tag">Próxima clase · ${classWhenOf(nx)} · ${esc(nx.group||grp||"Tu grupo")} · ${esc(nx.state)} · Zoom 120 min</span><h2 id="panelNextTitle">${esc(classTitleOf(nx))}</h2><p class="row panel-next-actions">${nxSession?(sessionStateOf(open,gcI.error,nxSession.n)==="abierta"?`<a class="btn panel-next-primary" href="/sesiones/b1/b1-1/0${nxSession.n}/">Abrir sesión</a>`:`<button class="btn panel-next-primary is-locked" type="button" disabled aria-disabled="true">${gcI.error?"Estado no cargado":"Aún no abierta"}</button>`):""}${(()=>{const za=studentZoomAction({...nx,endStr:slotEndStr(nx)},cairoNowStr());return za.kind==="join"?`<a class="btn panel-next-primary" href="${esc(nx.zoom)}" target="_blank" rel="noopener">${esc(za.label)}</a><span class="tag">${esc(za.help)}</span>`:`<button class="btn panel-next-primary is-locked" type="button" disabled aria-disabled="true">${esc(za.label)}</button><span class="tag">${esc(za.help)}</span>`})()}<a class="btn panel-next-ghost" href="/calendario/">Calendario</a><a class="btn panel-next-ghost" href="/repaso/">Repaso de 5 min</a><a class="btn panel-next-ghost" href="/panel/">Salir de la interfaz</a></p></section>`:slotsI.error?"":`<section class="card panel-next" aria-labelledby="panelNextTitle"><span class="tag panel-next-tag">Próxima clase</span><h2 id="panelNextTitle">Sin próxima clase programada</h2><p>Mo programa tu clase y aparece aquí con su fecha real.</p><p class="row panel-next-actions"><a class="btn panel-next-ghost" href="/calendario/">Calendario</a><a class="btn panel-next-ghost" href="/repaso/">Repaso de 5 min</a></p></section>`}
  <div class="home-section-head"><h2 class="panel-sessions-title">Tus sesiones${levelOf(p)?" "+esc(level):""}</h2><a href="/progreso/">Ver mi progreso →</a></div>
  <div class="grid panel-sessions">${SESSIONS.map(x=>`<section class="card panel-session${sessionStateOf(open,gcI.error,x.n)!=="abierta"?" is-locked":""}"><span class="panel-session-num" aria-hidden="true">0${x.n}</span><span class="tag${sessionStateOf(open,gcI.error,x.n)==="abierta"?" ok":""}">Sesión 0${x.n}${sessionTagOf(open,gcI.error,x.n,"Abierta para tu grupo")}</span><h3>${esc(x.t)}</h3><p>${sessionActionOf(open,gcI.error,x,"panel-session-link","Abrir sesión")}</p></section>`).join("")}</div>`;
 },
@@ -1200,7 +1212,7 @@ async recursos(u,p){
   m.textContent=avisoDe(r);b.disabled=false;b.removeAttribute("aria-busy");uso()};
 },
 async historial(u,p){
- const [subsI,attI,absI]=await Promise.all([ownAllInfo("ent_Submission",u),ownAllInfo("ent_Attendance",u),ownAllInfo("absences",u)]);
+ const [subsI,attPack]=await Promise.all([ownAllInfo("ent_Submission",u),attendanceInfo(u)]);const attI=attPack.att,absI=attPack.abs;
  const subs=subsI.rows,att=attI.rows,abs=absI.rows;
  // swm-historial-visible-20261229: una fila repetida o con nota/sesión rota
  // no puede inflar entregas ni mostrar «11 / 10» o una sesión inventada.
@@ -1240,7 +1252,7 @@ async historial(u,p){
   $("directoryCount").textContent=found.length+" resultado"+(found.length===1?"":"s")};
 }
 ,async progreso(u,p){
- const [subsI,attI,absI,gcI,actR]=await Promise.all([ownAllInfo("ent_Submission",u),ownAllInfo("ent_Attendance",u),ownAllInfo("absences",u),groupAllInfo("group_content",u,groupOf(p)),apiD1(u,"GET","/api/my-activity")]);
+ const [subsI,attPack,gcI,actR]=await Promise.all([ownAllInfo("ent_Submission",u),attendanceInfo(u),groupAllInfo("group_content",u,groupOf(p)),apiD1(u,"GET","/api/my-activity")]);const attI=attPack.att,absI=attPack.abs;
  const subs=subsI.rows,att=attI.rows,abs=absI.rows,gc=gcI.rows;
  const my=subs.filter(x=>mine(x,u));const scores=scoresOf(my);
  const avg=scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):"—";

@@ -369,9 +369,12 @@ function classModal(x){
  ${slug?`<a class="btn navy" href="/es/clase/${slug}/">Abrir contenido</a>`:""}
  ${zoom.zoom_url1?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(zoom.zoom_url1)}">Ir a Zoom · Parte 1</a>`:`<a class="btn gold" href="/app/acceso/">Añadir Zoom</a>`}
  ${zoom.zoom_url2?`<a class="btn" target="_blank" rel="noopener" href="${esc(zoom.zoom_url2)}">Zoom · Parte 2</a>`:""}
- ${x.status!=="done"&&x.status!=="cancelled"?`<button class="btn" id="startOne" type="button">▶ Iniciar esta clase</button>`:""}
- ${x.status!=="done"&&x.status!=="cancelled"?`<button class="btn" id="doneOne" type="button">✓ Terminar sesión</button>`:""}
- ${x.status!=="cancelled"?`<a class="btn" href="/app/alumnos/?tab=sesiones&session_id=${x.id}&group_id=${x.group_id}">Pasar lista</a>`:""}</div>`
+ ${x.status==="scheduled"||x.status==="postponed"?`<button class="btn" id="startOne" type="button">▶ ${x.status==="postponed"?"Reactivar e iniciar clase":"Iniciar clase"}</button>`:""}
+ ${x.status==="live"?`<span class="tag live">En vivo ahora</span>`:""}
+ ${x.status==="live"||x.status==="scheduled"?`<button class="btn" id="doneOne" type="button">✓ Terminar sesión</button>`:""}
+ ${x.status!=="cancelled"?`<a class="btn" href="/app/alumnos/?tab=sesiones&session_id=${x.id}&group_id=${x.group_id}">Pasar lista</a>`:""}
+ <button class="btn" id="exitView" type="button">Salir de esta vista (no termina la sesión)</button></div>
+ <p class="cal-sub">Salir de esta vista o cerrar Zoom no termina la sesión. Solo «Terminar sesión» cambia el estado.</p>`
  +classForm(x)+
  `<div class="m-actions"><button class="btn navy" id="saveEdit" type="button">Guardar cambios y avisar</button>
  ${x.status==="cancelled"
@@ -398,7 +401,8 @@ function classModal(x){
    closeModal();await reloadAfterSave("Clase reactivada y grupo avisado ✓.")}
   catch(err){mErr(err,"No se confirmó la reactivación ni el aviso al grupo. Revisa la clase antes de repetirlo.");busy(react,false,"Reactivar clase")}};
  const st=$("startOne");if(st)st.onclick=e=>startClass(x,e.currentTarget);
- const dn=$("doneOne");if(dn)dn.onclick=async()=>{busy(dn,true,"✓ Terminar sesión");
+ const ex=$("exitView");if(ex)ex.onclick=()=>closeModal();
+ const dn=$("doneOne");if(dn)dn.onclick=async()=>{if(!confirm("¿Terminar esta sesión? Quedará marcada Hecha. Salir de la vista o cerrar Zoom no hace esto."))return;busy(dn,true,"✓ Terminar sesión");
   try{await api("PATCH","/api/sessions/"+x.id,{status:"done"});closeModal();await reloadAfterSave("Sesión terminada ✓. Pasa lista en Alumnos si falta.")}
   catch(err){mErr(err,"No se confirmó el cierre de la sesión. Revisa antes de repetirlo.");busy(dn,false,"✓ Terminar sesión")}};
 }

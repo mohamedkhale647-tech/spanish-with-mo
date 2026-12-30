@@ -556,3 +556,40 @@ teacher shell separate by role (intentional), public header separate.
   html.d45-redesign-integrity. Evidence docs/evidence/d45-20261230/.
 - Status FIXED-PREVIEW for catalog/registry; worker FIXED-LOCAL candidate.
   NOT RUN browser/owner/production D1.
+
+## D47 — Educational preservation / session entry-exit (2026-12-30)
+- Route/component: student panel, teacher calendario modal, lesson overview/sections. Reproduction: Zoom shown before class; teacher start/end for every non-done state, no confirm, leave/end/Zoom confused; conversation/video next action unclear; broken image no fallback.
+- Expected: state-aware join/wait, teacher start only scheduled/postponed, enter live, end confirm, exit view distinct; original method/content preserved; 04 untouched.
+- Actual/root cause: panel rendered zoom whenever link existed; modal buttons by exclusion; lesson shell had no edu strip/fallback.
+- Severity P0 session UX / P1 presentation. Fix: assets/swm-session-entry.js, student panel, calendario modal, worker educationStrip sec03/05 + image fallback + Salir a Mis sesiones, CONTENT-PARITY-MATRIX. No generated images/faces (standing rule overrides suggestion).
+- Regression tests/d47-educational-preservation.test.mjs 4/4 + guard html.d47-educational-preservation. Evidence docs/evidence/d47-20261230/README.md. Status FIXED-PREVIEW pending deployment; worker production candidate local. NOT RUN browser/owner/production.
+
+## D46 — Preview access, session transitions, D1 attendance, niveles drawer, logout (2026-12-30)
+- Routes/components: Preview /login/ + POST/DELETE /api/access-cookie;
+  /api/my-attendance; POST /api/attendance(+/batch); PATCH /api/sessions/:id/start;
+  app/student.js panel/asistencia; app/alumnos, app/herramientas, app/calendario;
+  niveles/unidades + assets/swm-ia.js/css.
+- Reproduction: Preview login POST returned {ok,preview} without role/destination
+  so client stayed on login with error; logout DELETE required Bearer clients never
+  send (401, cookie lived up to 1h); student attendance read Firestore only, no
+  my-attendance; herramientas/alumnos parallel Firestore writes + invented
+  «Clase de hoy»; duplicate start re-notified; niveles/unidades replaced
+  document.body.innerHTML and mobile Más was a link to /aprendizaje/.
+- Expected: owner enters Preview via normal login to /app/profesor/; logout always
+  expires own cookie; D1 canonical attendance, legacy read-only fallback, atomic
+  batch, no future/pending/done/cancelled/cross-group records, no invented today;
+  duplicate start = enter already-live; niveles/unidades canonical drawer.
+- Root cause: Preview contract narrower than production client; DELETE behind
+  Bearer gate; attendance split D1 write/Firestore read; IA shell predates D44 owner.
+  Severity P0 access/logout/attendance integrity, P1 niveles nav.
+- Fix: preview POST full owner contract + synthetic cookie; DELETE before token
+  gate, same-origin if Origin present, always Max-Age=0; GET /api/my-attendance
+  active own group; batch validate-all-then-DB.batch; assistant guard resolves
+  items[].session_id; herramientas legacy read-only notice; alumnos no invented
+  session + one batch call; student attendanceInfo D1 wins, legacy fallback;
+  start already_live; niveles/unidades #ia-root mount + STUDENT_NAV/initDrawer Más.
+- Regression: tests/d46-access-session-attendance.test.mjs 6/6 + guard
+  html.d46-access-session-attendance. Evidence docs/evidence/d46-20261230/.
+- Status: FIXED-LOCAL production candidate (src/worker.js not on Preview branch,
+  D41 not bundled); Preview parts pending deployment verification below.
+  NOT RUN browser/Playwright/axe/Lighthouse, Mohamed PIN/phone, production D1.
