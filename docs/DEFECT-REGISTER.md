@@ -664,3 +664,21 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
   html.d53-preview-route-parity. Evidence docs/evidence/d53-20261230/.
 - Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report;
   browser/owner/production NOT RUN.
+
+## D54 — Extracted lesson tools duplicated and semantically drifted (2026-12-30)
+- Route/component: /sesiones/b1/b1-1/0N/0M-* lessonTools in preview/src workers.
+- Reproduction: fullscreen request rejection was unhandled; Escape outside fullscreen did not exit clean mode or restore scroll/focus; بالعربي closed manually opened details and missed S06 body.con-arabe; Panel navigated to /panel/ although original S06 Panel is in-session panelTablero.
+- Expected: one behaviour owner, honest fullscreen fallback, Escape/exit restoration, Arabic manual state preserved, Panel shows current session/step context.
+- Actual/root cause: D49C restored controls as duplicated inline scripts in both workers with simplified semantics. Severity P1 session UX/vinculación.
+- Fix: assets/swm-lesson-tools.js single owner; workers emit same markup + versioned script; clean-screen fallback; scroll/focus restore; Arabic snapshot + con-arabe; in-session Panel details; Preview sync allowlist.
+- Regression tests/d54-lesson-tools.test.mjs 4/4 + guard html.d54-lesson-tools. Evidence docs/evidence/d54-20261230/.
+- Status IMPLEMENTED+TESTED local; Preview bc5c336 deployment 9967586b version f71f9ecd 100%; browser/owner/production NOT RUN.
+
+## D55 — Authenticated API transport and teacher role gate copied across shells (2026-12-30)
+- Route/component: student shell + alumnos/tareas/calendario/acceso/rendimiento/profesor/herramientas.
+- Reproduction: grep getIdToken/fetch("/api") found independent token-race, abort, Authorization, JSON and /api/me role-gate copies with divergent timeout/error contracts.
+- Expected: one authenticated API/role owner; every consumer migrated; page messages, return-vs-throw, role sets and side effects preserved; unconfirmed identity never treated as student.
+- Actual/root cause: each shell grew its own transport before shared owners existed. Severity P1 architecture/security-consistency.
+- Fix: assets/swm-api-client.js frozen SWM_API.request/me; eight consumers migrated; Preview sync; audit-buttons canonical exclusions. Audio blob and cookie-clear remain distinct.
+- Regression: tests/d55-api-vinculacion.test.mjs 4/4 + guard html.d55-api-vinculacion; D40-D55 65/65; QA 224/0/3/5. Evidence docs/evidence/d55-20261230/.
+- Status: IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN.

@@ -53,3 +53,5 @@ D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | html.d51-session-catalog | D51 | S | qa | single catalog owner + six consumers + preview sync | PASS D51 |
 | d51 session catalog | D51 | F | `node --test tests/d51-session-catalog.test.mjs` | exact parity/frozen/consumers/store copies | PASS 3/3 D51 |
 | D53 Preview route parity | tests/d53-preview-route-parity.test.mjs + html.d53-preview-route-parity | node --test + qa all | 3/3; root/public 144/144 | browser/owner NOT RUN |
+| D54 lesson tools | tests/d54-lesson-tools.test.mjs + html.d54-lesson-tools | node --test + qa all | 4/4 | browser/owner NOT RUN |
+| D55 API vinculación | tests/d55-api-vinculacion.test.mjs + html.d55-api-vinculacion | node --test + qa all | 4/4; D40-D55 65/65; QA 224/0/3/5 | browser/owner NOT RUN |
