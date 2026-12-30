@@ -1,8 +1,9 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spanish with Mo · Gestión de alumnos</title>
-<meta name="description" content="Spanish with Mo · Gestión de alumnos — Command Center BI/UX: solicitudes, alumnos, niveles, sesiones Zoom y tareas.">
+<meta name="description" content="Spanish with Mo · Gestión de alumnos — Panel del profesor: solicitudes, alumnos, niveles, sesiones Zoom y tareas.">
 <link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
+<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1">
 <script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
 <script src="/assets/swm-store.js?v=20261229-catalogtitle1"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
@@ -234,7 +235,7 @@ html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
 <div class="shell" id="shell">
 <aside class="side" id="sideMenu" aria-label="Menú del profesor">
  <div class="side-scroll">
-  <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo" width="120" height="120"><div><b>Spanish with Mo</b><span>Command Center · Mohamed</span></div></div>
+  <div class="brand"><img src="/favicon.svg" alt="Spanish with Mo" width="120" height="120"><div><b>Spanish with Mo</b><span>Panel del profesor</span></div></div>
   <nav class="nav" id="sideNav" aria-label="Secciones"></nav>
  </div>
  <div class="side-foot">
@@ -244,15 +245,13 @@ html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
 <div class="main">
 <header class="top">
  <button class="btn sm" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sideMenu"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
- <div class="search"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="text" inputmode="search" autocomplete="off" placeholder="Buscar alumno, grupo, nivel…" aria-label="Buscar alumno"><button id="clearSearch" type="button" aria-label="Limpiar búsqueda">×</button></div>
+ <div class="search"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="text" inputmode="search" autocomplete="off" placeholder="En esta página: alumno, grupo, nivel…" aria-label="Buscar en esta página: alumno, grupo o nivel"><button id="clearSearch" type="button" aria-label="Limpiar búsqueda">×</button></div>
  <div class="actions"><button class="btn gold" id="actionsBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="actionsMenu">Acciones <svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="actions-menu" id="actionsMenu" role="menu" aria-label="Acciones de gestión">
    <button type="button" role="menuitem" id="manualStudentTop">+ Registrar alumno</button>
    <button type="button" role="menuitem" id="newGroupTop">+ Crear grupo</button>
    <button type="button" role="menuitem" id="goSolicitudes">Solicitudes</button>
-   <button type="button" role="menuitem" id="goSesionHoy">Sesión de hoy</button>
   </div></div>
- <button class="icon-btn swm-icon-btn" id="nightBtn" type="button" aria-label="Modo noche" aria-pressed="false"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
  <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1</small></div></div>
  <button class="icon-btn swm-icon-btn" id="logoutBtn" type="button" aria-label="Salir · Cerrar sesión" title="Salir"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
 </header>
@@ -970,7 +969,7 @@ const actions={
   let ses=sessions.find(x=>x.id&&x.group_id===group.id&&(x.status==="scheduled"||x.status==="live")&&String(x.starts_at).slice(0,10)===today)||null;
   if(!ses){
    const r=await apiD1("POST","/api/sessions",{group_id:group.id,
-    starts_at:new Date().toISOString(),topic:"Clase de hoy"});
+    starts_at:new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()).replace(" ","T"),topic:"Clase de hoy"}); // D36 Cairo wall, not UTC
    if(!r.ok){falloAccion("crear la sesión de hoy",r);return}
    ses=objAl(r.item)?{id:idAl(r.item.id)}:null}
   if(!ses||!ses.id){status("La sesión de hoy no quedó confirmada y no se pasó asistencia. Revisa el calendario antes de repetirlo.");return}
@@ -1090,9 +1089,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&aMenu.classList.con
 aMenu.addEventListener("click",()=>setActionsMenu(false));
 $("newGroupTop").onclick=()=>actions.newGroup();
 $("goSolicitudes").onclick=()=>{PanelState.tab="solicitudes";render()};
-$("goSesionHoy").onclick=()=>location.href="/app/calendario/";
-$("nightBtn").onclick=()=>{const h=document.documentElement,d=h.getAttribute("data-swm-theme")==="dark";h.setAttribute("data-swm-theme",d?"light":"dark");try{localStorage.setItem("swm-theme",d?"light":"dark")}catch(e){}$("nightBtn").innerHTML=svg(d?'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');$("nightBtn").setAttribute("aria-pressed",String(!d))};
-if(document.documentElement.getAttribute("data-swm-theme")==="dark"){$("nightBtn").innerHTML=svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');$("nightBtn").setAttribute("aria-pressed","true")}
 /* Salir lo gestiona teacher-shell.js: cierre honesto con cookie y reintento. */
 const syncBurger=()=>{const o=$("shell").classList.contains("open");$("burger").setAttribute("aria-expanded",String(o));$("burger").setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")};
 $("burger").onclick=()=>{$("shell").classList.toggle("open");syncBurger()};
@@ -1132,6 +1128,6 @@ onAuthStateChanged(auth,async u=>{
 if(PanelState.query)$("q").value=PanelState.query;
 render();
 </script>
-<script type="module" src="../teacher-shell.js?v=20261229-searchshape1"></script>
+<script type="module" src="../teacher-shell.js?v=20261230-d30teacher1"></script>
 <script type="module" src="/assets/swm-placement-teacher.js?v=20261229-placementshape1"></script>
 <script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script><!-- swm-teacher-audio-visible-20261229 --></body></html>

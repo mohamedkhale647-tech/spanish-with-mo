@@ -332,9 +332,11 @@ html body #burger{display:none;align-items:center;justify-content:center;min-wid
 /* Botones únicos: primario marino, secundario blanco, chip píldora */
 html body .btn,html body button.btn,html body a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--swm-line);background:#fff;color:var(--swm-marine);font-size:14px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;white-space:normal;text-align:center}
 html body .btn:hover{border-color:#B9CBDE;background:var(--swm-soft)}
-html body .btn.navy,html body .btn.primary,html body .btn.gold{background:var(--swm-marine);border-color:var(--swm-marine);color:#fff}
-html body .btn.navy:hover,html body .btn.primary:hover,html body .btn.gold:hover{background:var(--swm-deep)}
-html body .btn.sm{min-height:40px;padding:8px 14px;font-size:13px}
+html body .btn.navy,html body .btn.primary{background:var(--swm-marine);border-color:var(--swm-marine);color:#fff}
+html body .btn.gold{background:#C99A2E;border-color:#C99A2E;color:#0F2744}
+html body .btn.navy:hover,html body .btn.primary:hover{background:var(--swm-deep)}
+html body .btn.gold:hover{background:#B8891F;border-color:#B8891F}
+html body .btn.sm{min-height:44px;padding:8px 14px;font-size:13px}
 html body .icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--swm-line);background:#fff;color:var(--swm-marine);cursor:pointer}
 html body .chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--swm-line);background:#fff;color:var(--swm-ink);font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none}
 html body .chip:hover{border-color:#B9CBDE;background:var(--swm-soft)}
@@ -356,6 +358,7 @@ html body input:not([type=checkbox]):not([type=radio]),html body select,html bod
 html body textarea{min-height:104px;resize:vertical}
 html body input:focus,html body select:focus,html body textarea:focus{outline:3px solid rgba(11,61,110,.28);outline-offset:1px;border-color:var(--swm-marine)}
 html body .top .search input:focus{outline:none}
+html body .top .search:focus-within{outline:3px solid #0F2744;outline-offset:2px}
 html body .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 html body table{max-width:100%}
 html body th,html body td{padding:11px 10px;text-align:start;vertical-align:top}
@@ -426,7 +429,7 @@ body.swm-libro-final .topbar .wrap,body.swm-libro-final .cabecera{display:flex!i
 body.swm-libro-final .brand,body.swm-libro-final .logo{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;font-size:1rem;line-height:1.25;min-width:0}
 body.swm-libro-final .brand span,body.swm-libro-final .logo .sesion{display:block;color:var(--mut);font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 body.swm-libro-final .logo .nombre{color:var(--navy);font-size:1rem;font-weight:800}
-body.swm-libro-final .brand img,body.swm-libro-final .logo img{width:38px!important;height:38px!important;flex:0 0 38px;object-fit:contain!important;padding:0!important;background:#fff;border:1px solid var(--line);border-radius:50%}
+body.swm-libro-final .brand img,body.swm-libro-final .logo img{width:38px!important;height:38px!important;flex:0 0 38px;object-fit:contain!important;padding:3px!important;background:#fff;border:1px solid var(--line);border-radius:10px} /* D36 logo never circular-cropped */
 body.swm-libro-final .fechas-sesion{display:none!important}
 body.swm-libro-final .top-actions,body.swm-libro-final .derecha{display:flex!important;align-items:center;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
 body.swm-libro-final .top-actions :where(button,a),body.swm-libro-final .derecha :where(button,a),
@@ -466,7 +469,7 @@ body.swm-libro-final .orden>p,body.swm-libro-final .instrucciones-titulo{backgro
 body.swm-libro-final .instrucciones-titulo span{display:block;font-weight:500;font-size:.88rem;color:#CBD8E8;margin-top:1px}
 body.swm-libro-final .orden ol,body.swm-libro-final .flujo-clase{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:12px!important;list-style:none;margin:0!important;padding:0!important;counter-reset:orden}
 body.swm-libro-final .orden li,body.swm-libro-final .flujo-clase li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;margin:0!important}
-body.swm-libro-final .orden li a,body.swm-libro-final .flujo-clase li>button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);text-decoration:none;line-height:1.5;padding:0;font:inherit}
+body.swm-libro-final .orden li a,body.swm-libro-final .flujo-clase li>button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);text-decoration:none;padding:0;font:inherit;line-height:1.5}
 body.swm-libro-final .orden li::before{counter-increment:orden;content:counter(orden);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:8px;font-size:.9rem}
 body.swm-libro-final .flujo-clase .momento{display:block;font-weight:800;color:var(--navy);background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:6px 0 3px}
 body.swm-libro-final .flujo-clase .detalle{display:block;color:var(--mut);font-size:.9rem}
@@ -521,7 +524,7 @@ body.swm-libro-final table{display:block;max-width:100%;overflow-x:auto}
  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:max-content;max-width:calc(100% - 24px);
  background:rgba(255,255,255,.96);border:1px solid var(--line,#E2E8F0);border-radius:999px;
  padding:8px;box-shadow:0 18px 44px -20px rgba(15,39,68,.5);margin:0!important}
-.swm-repaso-bar button,.swm-repaso-bar a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border-radius:999px;border:1px solid #0F2744;background:#0F2744;color:#fff!important;font-weight:750;text-decoration:none;cursor:pointer;font:inherit}
+.swm-repaso-bar button,.swm-repaso-bar a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border-radius:999px;border:1px solid #0F2744;background:#0F2744;color:#fff!important;text-decoration:none;cursor:pointer;font:inherit;font-weight:750}
 .swm-repaso-bar a{background:#fff;color:#0F2744!important}
 /* Móvil: una columna, sin recorte */
 @media(max-width:1024px){

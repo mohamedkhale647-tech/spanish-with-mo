@@ -354,3 +354,29 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   Playwright/axe/Lighthouse NOT RUN (browser binary unavailable subagent).
 - Open: S06 model keys (Mohamed), S07 Q1/Q4/Q6 evidence, nav systems/
   orphans/sync gaps, CSS debt, dead-file deletion approval, D15/D17/D18.
+
+## D36 — Real functionality: scheduling canonical + buttons (2026-12-30)
+- Root cause: teacher calendario/alumnos wrote D1 class_sessions;
+  student panel/calendario + herramientas used Firestore ent_ClassSlot.
+  Teacher-scheduled class invisible to students and vice versa.
+- Fix IMPLEMENTED-LOCAL: GET /api/my-sessions (own group, active B1.1,
+  session_num from topic); student slotsInfo merges D1 (wins) + legacy
+  Firestore read-only; herramientas POST/cancel D1-aware + merge load.
+  NO silent migration, NO production data change; legacy cutover =
+  Mohamed decision.
+- Specialist P0s fixed same batch: slotsInfo infinite recursion;
+  ends_at TZ shift (naive Cairo wall arithmetic in calendario/
+  herramientas, alumnos Clase de hoy Cairo wall); conflict SQL
+  T-vs-space datetime() normalization + postponed blocking; reschedule
+  no longer forced postponed; assistant destination group by NAME
+  guard; strict naive format validation (Feb-31/offset/Z rejected);
+  POST requires group + https zoom; /start blocked from done/cancelled.
+- Visual-function: --swm-focus shadow value broke outline (contract)
+  -> #8A6A1F; student.css gold focus -> dark gold; night button
+  aria-label; logo circular crop removed; Herramientas nav label +
+  query-path icons; assistant nav hides Acceso + Pagos/Roles search.
+- Preview synthetic class in /api/my-sessions for visual check.
+- Guard html.d36-scheduling strengthened (no-recursion + normalize).
+- Open: cross-group teacher double-booking policy (Mohamed), legacy
+  ent_ClassSlot migration/cutover, next-class time-of-day grace,
+  Playwright/axe/Lighthouse NOT RUN, production exact approval only.

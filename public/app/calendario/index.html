@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
 <link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1">
 <link rel="stylesheet" href="/assets/swm-panel.css?v=20261229-panel1">
-<link rel="stylesheet" href="../teacher-shell.css?v=20261229-task1closure1">
+<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1">
 <script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
 <script src="/assets/swm-store.js?v=20261229-catalogtitle1"></script>
@@ -164,17 +164,17 @@ html[data-swm-theme="dark"] .day-open:hover{background:#1a1608}
 html[data-swm-theme="dark"] input.fi,html[data-swm-theme="dark"] select.fi{background:#000;color:#fff;border-color:#666}
 html[data-swm-theme="dark"] .cal-empty{background:#000;color:#fff}
 html[data-swm-theme="dark"] .prog-row{color:#fff;border-color:#444}
-@media(max-width:640px){.m-actions .btn{flex:1 1 100%}.day-open{min-width:36px;padding-inline:2px}.ev{min-height:32px}}
+@media(max-width:640px){.m-actions .btn{flex:1 1 100%}.day-open{min-width:44px;min-height:44px;padding-inline:2px}.ev{min-height:44px}}
 @media print{.side,.top,.cal-nav,.selbar,.toast,.modal{display:none!important}body,.shell{background:#fff!important}.cal-card,.side-card{box-shadow:none!important;break-inside:avoid}}
 </style><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><a class="swm-skip" href="#contenido">Saltar al contenido</a>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/favicon.svg" alt="" aria-hidden="true" width="40" height="40"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
 <nav class="nav" id="nav" aria-label="Panel del profesor"></nav></div>
-<div class="foot"><button class="foot-btn" id="nightBtn" type="button">☾ Modo noche</button><button class="foot-btn" id="langBtn" type="button">Español / بالعربية</button><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
+<div class="foot"><button class="foot-btn" id="langBtn" type="button">Español / بالعربية</button><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
 <div class="main"><header class="top">
 <button class="icon-btn" id="burger" type="button" aria-label="Menú">☰</button>
-<div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar sesión, grupo, palabra..." aria-label="Buscar en el calendario" aria-describedby="searchCount" autocomplete="off"><span id="searchCount" class="sr-only" role="status" aria-live="polite"></span></div>
-<button class="btn" id="todayTopBtn" type="button">Sesión de hoy</button>
+<div class="search"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="En esta página: sesión, grupo, palabra…" aria-label="Buscar en esta página: calendario" aria-describedby="searchCount" autocomplete="off"><span id="searchCount" class="sr-only" role="status" aria-live="polite"></span></div>
+<button class="btn" id="todayTopBtn" type="button">Abrir clase de hoy</button>
 <button class="btn" id="avisosBtn" type="button">Avisos</button>
 <button class="btn navy" id="startBtn" type="button">▶ Iniciar clase</button>
 <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
@@ -329,7 +329,7 @@ function readForm(){
  if(!validDayCal(date))invalid("fDate","falta la fecha de la clase");
  if(!validTimeCal(time))invalid("fTime","falta la hora de la clase");
  const start=date+"T"+time+":00";
- const end=new Date(Date.parse(start)+dur*60000).toISOString().slice(0,19);
+ const _p=start.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);const end=_p?new Date(Date.UTC(+_p[1],+_p[2]-1,+_p[3],+_p[4],+_p[5])+dur*60000).toISOString().slice(0,19):start; // D36 naive Cairo wall arithmetic, no TZ shift
  return{group_id:gid,topic,starts_at:start,ends_at:end,status:$("fStatus").value};
 }
 async function reload(keepMsg){
@@ -379,7 +379,7 @@ function classModal(x){
   $("fTopic").value="Sesión "+String(n).padStart(2,"0")+" · "+s.t}};
  $("saveEdit").onclick=async e=>{const btn=e.currentTarget;busy(btn,true,"Guardar cambios y avisar");
   try{const data=readForm();
-   if(data.starts_at!==String(x.starts_at).slice(0,19)&&data.status==="scheduled")data.status="postponed";
+   /* D36: reschedule with new date stays scheduled (explicit status select); postponed only when chosen */
    await api("PATCH","/api/sessions/"+x.id,data);view=data.starts_at.slice(0,7);
    closeModal();await reloadAfterSave("Clase actualizada y grupo avisado ✓.")}
   catch(err){mErr(err,"No se confirmó el cambio ni el aviso al grupo. Tus datos siguen aquí; revisa la clase antes de repetirlo.");busy(btn,false,"Guardar cambios y avisar")}};
@@ -473,10 +473,6 @@ async function toggleContent(sess,field){
  try{await saveContent(items,"Sesión "+String(sess.n).padStart(2,"0")+" actualizada")}
  catch(e){toast(knownCalMsg(e)||"No se confirmó el cambio de sesiones. Revisa el calendario antes de repetirlo.")}
 }
-$("nightBtn").onclick=()=>{const dark=document.documentElement.getAttribute("data-swm-theme")==="dark";
- document.documentElement.setAttribute("data-swm-theme",dark?"light":"dark");
- try{localStorage.setItem("swm_theme",dark?"light":"dark")}catch(e){}
- $("nightBtn").textContent=dark?"☾ Modo noche":"☀ Modo día"};
 $("langBtn").onclick=()=>{const ar=document.documentElement.lang!=="ar";
  document.documentElement.lang=ar?"ar":"es";document.documentElement.dir=ar?"rtl":"ltr";
  toast(ar?"العربية":"Español")};
@@ -508,7 +504,7 @@ function render(keepMsg){
   toast("Nivel "+levelCode+": "+catalog().length+" sesión(es) publicada(s) en tu cuenta"+(remembered?"":" · aplicado en esta visita; este navegador no pudo recordarlo"))}});
 
  const upcoming=list.filter(x=>dstr(x)>=today&&["scheduled","live","postponed"].includes(x.status));
- const next=upcoming.find(x=>x.status==="scheduled"||x.status==="live")||null;
+ const next=upcoming[0]||null; // D36 postponed-with-date is still next
  const monthList=list.filter(x=>dstr(x).slice(0,7)===view&&x.status!=="cancelled"&&x.status!=="unknown");
  const catNow=catalog();
  const doneNums=new Set(list.filter(x=>x.status==="done").map(sessNum).filter(n=>catNow.some(v=>v.n===n)));
@@ -615,7 +611,7 @@ siteStore.subscribe(st=>{
   reload(true).catch(()=>render(true))}});
 render(true);
 </script>
-<script type="module" src="../teacher-shell.js?v=20261229-searchshape1"></script>
+<script type="module" src="../teacher-shell.js?v=20261230-d30teacher1"></script>
 <script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script>
 <script>
 (function(){var b=document.getElementById('burger'),s=document.getElementById('shell');if(!b||!s)return;

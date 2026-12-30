@@ -1,0 +1,111 @@
+# Lessons Learned — Spanish with Mo (canonical, one document)
+
+Status rule: only Mohamed marks APPROVED/ACCEPTED. Agent lessons are
+PROVISIONAL until he measures. Every future task/prompt MUST start by
+reading this file + AGENTS.md + docs/SKILL.md + applicable
+.agents/skills/*/SKILL.md + docs/DEFECT-REGISTER.md +
+docs/RECURSOS-GITHUB.md, and must state that inheritance explicitly.
+A repeated documented mistake requires explaining why prevention
+failed and fixing the prevention (regression test/guard), not just
+the symptom.
+
+## Owner complaints (permanent)
+- Site looks unchanged despite reports; old/new pages coexist;
+  colors/type/numbers/spacing/buttons inconsistent; direction reversed;
+  navigation confusing; lesson = long scroll, hash switching not pages;
+  teacher dashboard duplicated/overlapping; search/sidebar crowded;
+  generic dashboard feel, weak identity; reports without visible change.
+- Delivery: Egyptian Arabic, complete copyable report automatically,
+  IMPLEMENTED≠TESTED≠PUSHED≠DEPLOYED≠VERIFIED≠ACCEPTED, his phone is
+  the gate, warn >5 credit points, no manual technical steps for him.
+
+## Confirmed defects & root causes (see DEFECT-REGISTER D15-D33)
+- Preview serves public/, root edits invisible (D26); teacher absent
+  from public/ = 404 in Preview (D28); hash router hid 6 sections in
+  one document, generic shells disconnected from es/clase content (D27).
+- Production gate must classify canonicalPath before ASSETS.fetch;
+  raw-path classification bypassed by //, %65, %2f, index.html (D30).
+  Owner provider password|google.com only; assistant = assigned
+  groups, never pagos. public/ must stay internal in production (D29).
+- IA injected late (FOUC), double-load, leaked into teacher nav
+  11→13 (D32/D33); aria-current and .on are one state.
+- Content copy errors: S08 answers copied from S07 8/8, S07 reading
+  26 words vs questions, S06 keys A/A (Mohamed decision, model),
+  option handler data-ok vs data-opcion made 210 buttons always red.
+- 04 rule: book text + questions + word bank only; no goal strip
+  inside 04 (D31 reversal after independent review).
+- CSS: 1471 !important, 298 selectors in >1 file, 6 .btn systems,
+  dead fonts.css 1.43MB; consolidate one component at a time,
+  preserve winning values, never add a competing layer / fourth shell.
+
+## Approved decisions (do not reinvent)
+- Vanilla HTML/CSS/JS + Cloudflare Worker/Assets + D1 + Firebase.
+  No React/Vite/Tailwind/framework migration, no paid service.
+- Palette #0F2744/#FAF8F3/#C99A2E (session palette preserved per
+  surface, D17 OPEN); Newsreader/Archivo + Tajawal/IBM Plex Arabic;
+  original logo; gold accent, dark-gold #8A6A1F for text/focus.
+- 12 sublevels A1.1-B2.3, only 8 B1.1 sessions active, 7 sections
+  Escucha/Gramática/Vídeo/Vocabulario y lectura/Conversación/
+  Práctica/Cierre as independent URLs; conversation =
+  preguntar·escuchar y resumir·responder; Arabic behind «بالعربي».
+- No invented content/prices/progress/KPIs; cuota = Demo por
+  confirmar; teacher guide never on student screen; real data only,
+  honest unavailable/empty, writes confirm before «guardado ✓».
+- Branch/preview first; production only with explicit approval for
+  the exact release; never synthetic Preview API/data in production;
+  never replace prod worker/wrangler with Preview versions.
+
+## Rejected approaches
+Blind Preview merge; cosmetic CSS layer on conflicts; hash-only
+sections; fake progress/chatbot; Anki/H5P/Moodle/Open edX as
+platforms/dependencies (patterns adapted native); bulk Prettier
+format; deleting old files without proving unused; claiming
+Playwright/axe/Lighthouse passed when NOT RUN/SKIPPED.
+
+## Tools/plugins actually used (verified, not listed-only)
+GitHub + Cloudflare connectors (commits/deployments/ASSETS-only
+checks), Chromium CDP local synthetic renders, node QA guards
+(tools/qa.mjs), check-site, audit-buttons, sync-preview-public
+drift=0, sync-skills drift=0. Dev-only pinned: Playwright 1.66.1,
+@axe-core/playwright 4.14.1, ESLint 10.17.0, Prettier 3.10.3,
+Stylelint 18.3.0, html-validate 11.30.0, ts-fsrs 6.0.1 prototype
+(catalog docs/RECURSOS-GITHUB.md §O). Browser binary unavailable in
+subagent env: Playwright/axe NOT RUN there. swm-plugins.js used only
+by es/test-nivel.html via swm-placement.js; timer/recorder/adaptive
+NOT integrated in lessons. No student data to external services.
+
+## Reference mapping (observed 2026-12-30, text fetch only)
+- watazawwado.academy teacher page: subjects + credentials bullets +
+  experience counts + first-lesson-free line, link to all teachers.
+  Supports: concise teacher identity block with verifiable facts only.
+  Unique to Mo: no copied claims; his credentials/counts only if he
+  provides them; no free-lesson promise without his decision.
+- spanishwithahmed.com: hero promise + group size, 20s intro video,
+  Arabic method story, testimonials, included list, PDF materials,
+  A1-B2 path 8 sessions/sublevel, plans/prices, 3-step start, FAQ.
+  Supports: clear next action, path visualization, included/what-you-
+  get, FAQ. Unique to Mo: no prices/discounts/recordings/WhatsApp
+  support claims (his policy: ask on WhatsApp, no on-site prices,
+  live not recorded), B2 not advertised, no invented testimonials.
+
+## Unresolved / owner decisions
+D15 Comunidad vs Conversación; D17 tokens/layers; D18 auth-mode
+oracle; S06 model keys; S07 reading/questions; cuota; Whisper
+student-audio policy; D1 review_state schema; production release
+approval for D30+D31+D32+D33 candidate; his PIN/phone measurement.
+
+## Regression prevention
+QA guards html.mandatory/critical2/d31-product, worker.d30-security-
+gate, sync drift=0, skills sync drift=0, check-site, audit-buttons.
+New defect => record here + DEFECT-REGISTER + relevant skill +
+guard/test where possible, same batch.
+
+- D32 completion: current lesson pill must scroll into view on mobile; gold focus outline 2.58:1 fails, use navy. Prettier legacy count changes as owned files are formatted (37->33); never bulk-format protected worker. Playwright installed != run without browser binary.
+- D36: one canonical scheduling source (D1 class_sessions); legacy
+  Firestore read-merge only, never silent migration. Naive Cairo wall
+  times need naive arithmetic (Date.UTC components), never
+  Date.parse+toISOString (TZ shift made ends==starts in Cairo).
+  SQLite datetime() space format vs stored T breaks string compare:
+  normalize replace(x,'T',' ') in conflict SQL. String-presence QA
+  guards pass infinite recursion: guard the anti-pattern explicitly.
+  Postponed-with-date is still upcoming everywhere or nowhere.

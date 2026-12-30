@@ -116,7 +116,7 @@ html[data-swm-theme="dark"] .bellitem p{color:#e5e7eb}
 .wa-name{display:block;color:#0F2744;font-size:13px;margin-bottom:4px}
 .wa-text{font-size:16px;line-height:1.5;white-space:normal}
 .wa-meta{position:absolute;inset-inline-end:10px;bottom:5px;font-size:11px;opacity:.75}
-.wa-delete{position:absolute;inset-inline-start:8px;bottom:3px;border:0;background:transparent;color:inherit;opacity:.65;font:inherit;font-size:11px;cursor:pointer;min-height:24px;padding:2px 4px}
+.wa-delete{position:absolute;inset-inline-start:8px;bottom:3px;border:0;background:transparent;color:inherit;opacity:.65;font:inherit;font-size:11px;cursor:pointer;min-height:44px;min-width:44px;padding:10px 8px}
 .wa-delete:hover{opacity:1;text-decoration:underline}
 .wa-photo{display:block;width:min(420px,100%);max-height:420px;object-fit:cover;border-radius:12px;margin-bottom:7px;background:#EAF1F8}
 .wa-img-broken{min-height:90px}
@@ -214,7 +214,7 @@ html[data-swm-theme="dark"] .panel-session-link{color:#fff;background:#1B1B1B;bo
 @media(prefers-reduced-motion:reduce){.panel-session{transition:none}.panel-session:hover,.panel-session:focus-within{transform:none}}
 
 /* visible-mis-tareas-20261228: student homework flow, contract palette */
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .tasks-kpis .kpi{border-top:5px solid #C99A2E;border-radius:18px;box-shadow:0 12px 30px rgba(15,39,68,.08)}
 .tasks-kpis .kpi b{color:#0F2744;font-size:clamp(28px,4vw,38px);line-height:1.05}
 .tasks-kpis .kpi span{color:#40566E;font-size:13px;margin-top:6px}
@@ -608,7 +608,7 @@ html[data-swm-theme="dark"] .bellitem p{color:#EDEDED}
 .home-section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .home-section-head a{color:var(--swm-navy);font-weight:800;min-height:44px;display:inline-flex;align-items:center}
 .faq-item{border-top:1px solid #E3E7EC;padding:8px 0}.faq-item summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:800;color:var(--swm-navy);font-size:18px}
-.faq-hit{margin-top:14px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.faq-hit{margin-top:14px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html[data-theme="dark"] body,body.dark{background:#000;color:#fff}
 html[data-theme="dark"] .content,body.dark .content{background:#000;color:#fff}
 html[data-theme="dark"] .card,body.dark .card,html[data-theme="dark"] .kpi,body.dark .kpi{background:#0a0a0a;color:#fff;border-color:#333}
@@ -619,7 +619,7 @@ html[data-theme="dark"] .home-section-head a,body.dark .home-section-head a{colo
 [dir="rtl"] .home-next-cta span,[dir="rtl"] .panel-session-link span{display:inline-block;transform:scaleX(-1)}
 
 /* 2026-12-29 batch2 conversation + assistant + tokens */
-:root{--swm-gold-text:#8A6A1F;--swm-focus:#C99A2E}
+:root{--swm-gold-text:#8A6A1F;--swm-focus:#8A6A1F}
 .assistant-human{border-top:5px solid var(--swm-gold)}
 .community-kpis .kpi b{overflow-wrap:anywhere}
 .wa-composer textarea:disabled,.community-share textarea:disabled{cursor:not-allowed;opacity:.75}

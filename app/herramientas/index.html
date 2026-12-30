@@ -8,7 +8,7 @@ input[type=url]{flex:1 1 220px}
 .list-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #F1EDE4;font-size:13px;color:#0F2744}
 .list-row:last-child{border-bottom:0}.list-row small{display:block;color:#64748b;font-size:11px}
 .bar{height:6px;background:#efeae0;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#0F2744}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261229-task1closure1"><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><style id="visible-teacher-herramientas-conversacion">
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1"><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><style id="visible-teacher-herramientas-conversacion">
 .swm-skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:99;background:#C99A2E;color:#0F2744;font-weight:800;padding:12px 18px;border-radius:12px;transition:top .2s}
 .swm-skip:focus{top:12px}
 :focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
@@ -82,13 +82,13 @@ html[data-swm-theme="dark"] #ccStatus,html[data-swm-theme="dark"] fieldset label
 @media print{#ccStart,#ccStop,#ccSave{display:none!important}}
 </style><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><a class="swm-skip" href="#contenido">Saltar al contenido</a>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
-<div class="brand"><img src="/favicon.svg" alt="" aria-hidden="true" width="120" height="120"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Power BI · Mohamed</div></div></div>
+<div class="brand"><img src="/favicon.svg" alt="" aria-hidden="true" width="120" height="120"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
 <nav class="nav" id="nav" aria-label="Principal"></nav></div>
 <div class="foot"><span class="foot-t">Spanish with Mo · Panel del profesor</span><button type="button" class="icon-btn" id="collapse" aria-label="Cerrar menú lateral" aria-expanded="true" aria-controls="shell"><span aria-hidden="true">⇄</span></button></div></aside>
 <div class="main"><header class="top">
 <button type="button" class="icon-btn" id="burger" aria-label="Abrir menú"><span aria-hidden="true">☰</span></button>
-<div class="search"><span aria-hidden="true">⌕</span><input id="q" aria-label="Buscar alumnos, tareas, sesiones, palabras" type="search" placeholder="Buscar alumnos, tareas, sesiones, palabras..."></div>
-<a class="btn" href="/app/calendario/">Sesión de hoy</a><a class="btn" href="/app/profesor/">Avisos</a>
+<div class="search"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" aria-label="Buscar en esta página: alumnos, tareas, sesiones, palabras" type="search" placeholder="En esta página: alumnos, tareas, sesiones, palabras…"></div>
+<a class="btn" href="/app/profesor/">Avisos</a>
 <a class="btn navy" href="/app/calendario/">Ir a Zoom ↗</a>
 <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
 </header>
@@ -108,9 +108,8 @@ html[data-swm-theme="dark"] #ccStatus,html[data-swm-theme="dark"] fieldset label
 <a class="btn" id="openSess" href="/es/clase/b11-s08-evaluacion/">Abrir escenas</a></div>
 <div class="focus" id="liveSt" role="status" aria-live="polite">Parte 1 activa al iniciar · Parte 2 pendiente hasta que la actives.</div>
 <h2 id="zoomTitle" style="margin-top:16px">Enlaces de Zoom</h2>
-<div class="frow"><label for="z1">Enlace 1</label><input type="url" id="z1" required aria-describedby="zoomSt" autocomplete="url" inputmode="url" placeholder="https://zoom.us/j/..."></div>
-<div class="frow"><label for="z2">Enlace 2</label><input type="url" id="z2" aria-describedby="zoomSt" autocomplete="url" inputmode="url" placeholder="https://zoom.us/j/... (Parte 2)"></div>
-<div class="frow"><button type="button" class="btn navy" id="saveZoom">Guardar enlaces</button><span class="sub" id="zoomSt" role="status" aria-live="polite"></span></div>
+<p class="sub" id="zoomSt" role="status" aria-live="polite">Comprobando los enlaces guardados…</p>
+<div class="frow"><a class="btn navy" href="/app/acceso/">Editar enlaces en Acceso y Zoom</a></div>
 </section>
 <section class="card" aria-labelledby="progTitle"><h2 id="progTitle">Programar clase</h2><p class="sub">Se guarda en el calendario y se avisa al grupo.</p>
 <div class="frow"><label for="pDate">Fecha <input type="date" id="pDate" required aria-describedby="progSt"></label><label for="pTime">Hora <input type="time" id="pTime" value="18:30" required aria-describedby="progSt"></label>
@@ -240,8 +239,12 @@ const slotTitle=x=>{const n=Number(x&&x.session);return txtHerr(x&&(x.title||x.t
 const slotWhen=x=>slotDay(x)+"T"+(slotTime(x)||"23:59");
 const slotSessionHerr=x=>{const raw=x&&x.session,n=typeof raw==="boolean"||raw===""||raw==null?null:Number(raw);return Number.isInteger(n)&&n>=1&&n<=8?n:null};
 const slotB11Herr=x=>{const l=levelHerr(x);return !l||l==="B1.1"};
+// D36 canonical scheduling D1: herramientas writes/reads /api/sessions like calendario.
+const apiHerr=async(method,path,body)=>{const u=auth.currentUser;if(!u)throw new Error("sin sesion");
+ const tk=await u.getIdToken();const r=await fetch(path,{method,headers:{Authorization:"Bearer "+tk,"content-type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw new Error(j.error||("HTTP "+r.status));return j};
 const nextClassHerr=()=>{if($("lvl").value!=="B1.1"||loadErrors.includes("clases programadas"))return null;
- return slots.filter(x=>slotGroup(x)===grp()&&slotB11Herr(x)&&slotDay(x)>=cairoToday()&&["programada","en vivo"].includes(slotStateHerr(x)))
+ return slots.filter(x=>slotGroup(x)===grp()&&slotB11Herr(x)&&slotDay(x)>=cairoToday()&&["programada","en vivo","aplazada"].includes(slotStateHerr(x)))
   .sort((a,b)=>slotWhen(a).localeCompare(slotWhen(b))||slotTitle(a).localeCompare(slotTitle(b)))[0]||null};
 const doneSessionsHerr=()=>new Set(slots.filter(x=>slotGroup(x)===grp()&&slotB11Herr(x)&&slotStateHerr(x)==="hecha"&&slotSessionHerr(x)).map(slotSessionHerr)).size;
 const nextTitleHerr=x=>{const n=slotSessionHerr(x);return n?"Sesión "+String(n).padStart(2,"0")+" · "+SESSIONS[n-1].t:slotTitle(x)};
@@ -249,11 +252,11 @@ const levelGuardHerr=(stId)=>{if($("lvl").value==="B1.1")return false;
  const m="Las sesiones de esta herramienta son B1.1. Cambia el nivel a B1.1 para iniciar, avisar o programar: todavía no se envió ni se guardó nada.";
  if(stId&&$(stId))$(stId).textContent=m;invalid("lvl",true);toast("Nivel B1.1 para estas sesiones");return true};
 const zoomUrlOkHerr=v=>{if(!v)return true;try{const u=new URL(v);return u.protocol==="https:"&&!u.username&&!u.password&&!/^(localhost|127\.|0\.0\.0\.0)/i.test(u.hostname)}catch(e){return false}};
-/* swm-herramientas-zoom-visible-20261229 */const zoomRequiredOkHerr=v=>!!v&&zoomUrlOkHerr(v);const zoomLinkBadHerr=(id,label)=>{invalid(id,true);$("liveSt").textContent="El "+label+" de Zoom debe ser una dirección https completa y válida. Todavía no se avisó al grupo ni se abrió Zoom.";toast("Revisa el "+label+" de Zoom")};
+/* swm-herramientas-zoom-visible-20261229 */const zoomRequiredOkHerr=v=>!!v&&zoomUrlOkHerr(v);const zoomLinkBadHerr=(id,label)=>{$("liveSt").textContent="El "+label+" de Zoom no está guardado o no es válido. Todavía no se avisó al grupo ni se abrió Zoom: corrígelo en Acceso y Zoom.";toast("Revisa el "+label+" en Acceso y Zoom")};
 const grp=()=>$("grp").value||"A";
 const setBusy=(id,on)=>{const b=$(id);if(!b)return;b.disabled=!!on;if(on)b.setAttribute("aria-busy","true");else b.removeAttribute("aria-busy")};
 const invalid=(id,bad)=>{const el=$(id);if(!el)return;if(bad){el.setAttribute("aria-invalid","true");el.focus()}else el.removeAttribute("aria-invalid")};
-["pDate","pTime","pGrp","pSess","absStu","z1","z2"].forEach(id=>{const el=$(id);if(el)el.addEventListener("input",()=>el.removeAttribute("aria-invalid"))});
+["pDate","pTime","pGrp","pSess","absStu"].forEach(id=>{const el=$(id);if(el)el.addEventListener("input",()=>el.removeAttribute("aria-invalid"))});
 /* swm-teacher-storage-visible-20261229 */
 const storeGet=(k,d="")=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const storeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
@@ -301,7 +304,7 @@ function render(){
  <span class="row" style="flex:0 1 auto"><a class="btn sm" href="/app/calendario/" aria-label="Ver en calendario ${esc(titulo)}, ${esc(cuando)}">Calendario</a>${txtHerr(x.id)&&estado!=="sin confirmar"?`<button type="button" class="btn sm" data-cancel="${esc(txtHerr(x.id))}" aria-label="Cancelar y avisar ${esc(titulo)}, ${esc(cuando)}" style="color:#b91c1c">Cancelar y avisar</button>`:""}</span></article>`}).join("")+(proximas.length>up.length?`<p class="sub">Mostrando las 6 próximas de ${proximas.length}. Las demás están en Calendario.</p>`:"")+(slotInvalidHerr?`<p class="sub">${slotInvalidHerr} clase(s) con fecha sin confirmar no se muestran como próximas.</p>`:"")
  :`<p class="sub">Sin clases programadas próximas.${slotInvalidHerr?" Hay "+slotInvalidHerr+" clase(s) con fecha sin confirmar.":" Las clases anteriores o canceladas no se muestran como próximas."}</p>`;
  document.querySelectorAll("[data-cancel]").forEach(b=>b.onclick=async()=>{if(!txtHerr(b.dataset.cancel)){toast("Esta clase no tiene un identificador válido: revísala en Calendario.");return}b.disabled=true;b.setAttribute("aria-busy","true");
-  try{await updateDoc(doc(db,"ent_ClassSlot",b.dataset.cancel),{status:"cancelada"});
+  try{if(String(b.dataset.cancel).startsWith("d1-"))await apiHerr("PATCH","/api/sessions/"+String(b.dataset.cancel).slice(3),{status:"cancelled"});else await updateDoc(doc(db,"ent_ClassSlot",b.dataset.cancel),{status:"cancelada"});
    slots=slots.map(x=>x.id===b.dataset.cancel?{...x,status:"cancelada"}:x);
    const slotCancel=slots.find(x=>String(x.id)===String(b.dataset.cancel))||{},grupoCancel=slotGroup(slotCancel);
    let avisado=true;try{await signal("cancelar","Clase cancelada desde Herramientas: "+slotTitle(slotCancel)+(grupoCancel?" · Grupo "+grupoCancel:""),{slot_id:b.dataset.cancel,group:grupoCancel||grp(),session:Number(slotCancel.session)||Number($("sess").value),level:levelHerr(slotCancel)||$("lvl").value})}catch(e){avisado=false}
@@ -320,20 +323,15 @@ function render(){
  $("footNote").textContent=noStu?"Grupo "+grp()+" · estudiantes no cargados · datos reales de tu cuenta":"Grupo "+grp()+" · "+activeStudents+" estudiante(s) activo(s) de "+students.length+" · datos reales de tu cuenta";
 }
 $("q").oninput=render;
-$("startBtn").onclick=async()=>{if(levelGuardHerr("liveSt"))return;setBusy("startBtn",true);try{if(!zoomRequiredOkHerr($("z1").value.trim())){zoomLinkBadHerr("z1","Enlace 1");return}const s=SESSIONS.find(x=>x.n==$("sess").value);
+$("startBtn").onclick=async()=>{if(levelGuardHerr("liveSt"))return;setBusy("startBtn",true);try{if(!zoomRequiredOkHerr(settings.zoom_url1||"")){zoomLinkBadHerr("z1","Enlace 1");return}const s=SESSIONS.find(x=>x.n==$("sess").value);
  try{await signal("iniciar_clase","Clase en vivo: Sesión "+s.n+" · "+s.t+" · Grupo "+grp());$("liveSt").textContent="✓ Clase iniciada: aviso enviado al Grupo "+grp()+" · Parte 1 activa, Parte 2 pendiente.";toast("Clase iniciada y grupo avisado")}
  catch(e){$("liveSt").textContent="No se pudo enviar el aviso de inicio: el grupo todavía no lo tiene. Zoom se abre igual; avisa por WhatsApp si hace falta."}
- /* swm-teacher-open-visible-20261229 */const z=$("z1").value.trim();if(z){if(!window.open(z,"_blank","noopener"))toast("El navegador bloqueó la ventana de Zoom: permite las ventanas emergentes y pulsa otra vez")}else toast("Sin Enlace 1 de Zoom: añádelo abajo y guarda")}finally{setBusy("startBtn",false)}};
-$("part2Btn").onclick=async()=>{if(levelGuardHerr("liveSt"))return;setBusy("part2Btn",true);try{if(!zoomRequiredOkHerr($("z2").value.trim())){zoomLinkBadHerr("z2","Enlace 2");return}const s=SESSIONS.find(x=>x.n==$("sess").value);
+ /* swm-teacher-open-visible-20261229 */const z=settings.zoom_url1||"";if(z){if(!window.open(z,"_blank","noopener"))toast("El navegador bloqueó la ventana de Zoom: permite las ventanas emergentes y pulsa otra vez")}else toast("Sin Enlace 1 de Zoom: añádelo en Acceso y Zoom")}finally{setBusy("startBtn",false)}};
+$("part2Btn").onclick=async()=>{if(levelGuardHerr("liveSt"))return;setBusy("part2Btn",true);try{if(!zoomRequiredOkHerr(settings.zoom_url2||"")){zoomLinkBadHerr("z2","Enlace 2");return}const s=SESSIONS.find(x=>x.n==$("sess").value);
  try{await signal("parte2","Parte 2 de la clase: Sesión "+s.n+" · Grupo "+grp());$("liveSt").textContent="✓ Parte 2 activa: aviso enviado al Grupo "+grp()+".";toast("Parte 2 activada y grupo avisado")}
  catch(e){$("liveSt").textContent="No se pudo enviar el aviso de Parte 2: el grupo todavía no lo tiene. Zoom se abre igual; avisa por WhatsApp si hace falta."}
- const z=$("z2").value.trim();if(z){if(!window.open(z,"_blank","noopener"))toast("El navegador bloqueó la ventana de Zoom: permite las ventanas emergentes y pulsa otra vez")}else toast("Sin Enlace 2 de Zoom: añádelo abajo y guarda")}finally{setBusy("part2Btn",false)}};
-$("saveZoom").onclick=async()=>{if(!zoomRequiredOkHerr($("z1").value.trim())){invalid("z1",true);$("zoomSt").textContent="El Enlace 1 de Zoom debe ser una dirección https completa y válida. Todavía no se guardó nada y los enlaces anteriores no cambiaron.";return}if(!zoomUrlOkHerr($("z2").value.trim())){invalid("z2",true);$("zoomSt").textContent="El Enlace 2 de Zoom debe ser una dirección https completa y válida o quedar vacío. Todavía no se guardó nada y los enlaces anteriores no cambiaron.";return}setBusy("saveZoom",true);settings={zoom_url1:$("z1").value.trim(),zoom_url2:$("z2").value.trim()};
- const localOk=storeSet("swm_class_settings",JSON.stringify(settings));
- try{await setDoc(doc(db,"class_settings","main"),{...settings,updated_at:new Date().toISOString()},{merge:true});
-  $("zoomSt").textContent="✓ Guardado para todos"+(localOk?"":" (este navegador no pudo guardar su copia)");toast(localOk?"Enlaces de Zoom guardados":"Zoom guardado para todos; sin copia en este navegador")}
- catch(e){if(localOk){$("zoomSt").textContent="Guardado solo en este navegador: no se guardó para todos. Inténtalo otra vez.";toast("Zoom guardado solo en este navegador")}else{$("zoomSt").textContent="No se pudo guardar para todos ni en este navegador. Los enlaces siguen escritos arriba; inténtalo otra vez.";toast("Zoom no guardado")}}finally{setBusy("saveZoom",false)}};
-$("progBtn").onclick=async()=>{const d=validDayHerr($("pDate").value),hora=validTimeHerr($("pTime").value),grupo=$("pGrp").value.trim(),s=SESSIONS.find(x=>x.n==$("pSess").value),z1=$("z1").value.trim(),z2=$("z2").value.trim();
+ const z=settings.zoom_url2||"";if(z){if(!window.open(z,"_blank","noopener"))toast("El navegador bloqueó la ventana de Zoom: permite las ventanas emergentes y pulsa otra vez")}else toast("Sin Enlace 2 de Zoom: añádelo en Acceso y Zoom")}finally{setBusy("part2Btn",false)}};
+$("progBtn").onclick=async()=>{const d=validDayHerr($("pDate").value),hora=validTimeHerr($("pTime").value),grupo=$("pGrp").value.trim(),s=SESSIONS.find(x=>x.n==$("pSess").value),z1=settings.zoom_url1||"",z2=settings.zoom_url2||"";
  const noProgramar=(id,msg)=>{invalid(id,true);$("progSt").textContent=msg+" Todavía no se guardó ni se avisó nada.";toast(msg)};
  if($("lvl").value!=="B1.1")return noProgramar("lvl","Las sesiones de esta herramienta son B1.1: cambia el nivel a B1.1.");
  if(!d)return noProgramar("pDate","Elige una fecha válida.");
@@ -341,13 +339,15 @@ $("progBtn").onclick=async()=>{const d=validDayHerr($("pDate").value),hora=valid
  if(!hora)return noProgramar("pTime","Elige una hora válida.");
  if(!grupo)return noProgramar("pGrp","Elige el grupo de la clase.");
  if(!s)return noProgramar("pSess","Elige la sesión de la clase.");
- if(!zoomUrlOkHerr(z1))return noProgramar("z1","El Enlace 1 de Zoom debe ser una dirección https válida o quedar vacío.");
- if(!zoomUrlOkHerr(z2))return noProgramar("z2","El Enlace 2 de Zoom debe ser una dirección https válida o quedar vacío.");
+ if(!zoomUrlOkHerr(z1))return noProgramar("progBtn","El Enlace 1 de Zoom guardado no es válido: corrígelo en Acceso y Zoom.");
+ if(!zoomUrlOkHerr(z2))return noProgramar("progBtn","El Enlace 2 de Zoom guardado no es válido: corrígelo en Acceso y Zoom.");
  if(slots.some(x=>["programada","en vivo"].includes(slotStateHerr(x))&&slotDay(x)===d&&slotTime(x)===hora&&slotGroup(x)===grupo))return noProgramar("pDate","Ese grupo ya tiene una clase ese día a esa hora.");
  setBusy("progBtn",true);
  const slot={date:d,time:hora,group:grupo,level:$("lvl").value,session:s.n,title:"Sesión "+String(s.n).padStart(2,"0")+" · "+s.t,zoom_url1:z1,zoom_url2:z2,status:"programada",created_at:new Date().toISOString()};
- try{const r=await addDoc(collection(db,"ent_ClassSlot"),slot);slots=slotsOfHerr([...slots,{id:r.id,...slot}]);
-  let avisado=true;try{await signal("programar","Clase programada: "+slot.title+" · "+d+" "+slot.time+" · Grupo "+slot.group,{slot_id:r.id,group:slot.group,session:slot.session,level:slot.level})}catch(e){avisado=false}
+ try{const _hp=(d+"T"+hora).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);const ends=new Date(Date.UTC(+_hp[1],+_hp[2]-1,+_hp[3],+_hp[4],+_hp[5])+120*60000); // D36 naive Cairo wall
+  const r=await apiHerr("POST","/api/sessions",{group:grupo,topic:slot.title,starts_at:d+"T"+hora+":00",ends_at:ends.toISOString().slice(0,19),status:"scheduled"});
+  slots=slotsOfHerr([...slots,{id:"d1-"+(r.item&&r.item.id),...slot}]);
+  let avisado=true;try{await signal("programar","Clase programada: "+slot.title+" · "+d+" "+slot.time+" · Grupo "+slot.group,{slot_id:r.item&&r.item.id,group:slot.group,session:slot.session,level:slot.level})}catch(e){avisado=false}
   toast(avisado?"Clase programada y grupo avisado":"Clase programada, pero no se pudo avisar al grupo");render()}
  catch(e){$("progSt").textContent="No se pudo programar la clase: no quedó guardada ni se avisó al grupo. Tus datos siguen aquí; inténtalo otra vez."}finally{setBusy("progBtn",false)}};
 $("absBtn").onclick=async()=>{const s=students.find(x=>txtHerr(x.id)&&txtHerr(x.id)===$("absStu").value&&stateHerr(x)==="activo");if(!s){invalid("absStu",true);toast("Sin estudiante activo elegido");return}
@@ -373,17 +373,30 @@ async function load(user){
  const grab=async(n,label)=>{try{const snap=await getDocs(collection(db,n));return snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e){loadErrors.push(label||n);return null}};
  const [studentsRaw,subsRaw,absRaw,slotsRaw]=await Promise.all([grab("students","estudiantes"),grab("ent_Submission","entregas"),grab("absences","ausencias"),grab("ent_ClassSlot","clases programadas")]);
  students=studentsOfHerr(studentsRaw);subs=subsOfHerr(subsRaw);abs=absOfHerr(absRaw);slots=slotsOfHerr(slotsRaw);
+ try{const d1=await apiHerr("GET","/api/sessions");const rows=(d1.items||[]).map(x=>({id:"d1-"+x.id,date:String(x.starts_at||"").slice(0,10),time:String(x.starts_at||"").slice(11,16),group:x.grupo,title:x.topic,status:x.status,session:Number((String(x.topic||"").match(/Sesión 0?([1-8])\b/)||[])[1])||undefined,level:"B1.1"}));
+  slots=slotsOfHerr([...rows,...slots]);loadErrors=loadErrors.filter(x=>x!=="clases programadas")}catch(e){}
  if(!students.length){const alt=await grab("allowed_students","estudiantes autorizados");
   if(alt!==null){students=studentsOfHerr(alt);loadErrors=loadErrors.filter(x=>x!=="estudiantes")}}
  /* critical2 D28: role already confirmed owner/teacher by swmIsTeacher;
     a student record with same email must not self-block the teacher. */
- settings={};
- try{const d=await getDoc(doc(db,"class_settings","main"));if(d.exists())settings=settingsHerr(d.data())||{}}catch(e){}
+ settings={};let zoomFuente="";
+ /* d30-teacher: Zoom se edita SOLO en Acceso y Zoom (/api/settings/zoom).
+    Aqui solo se lee: API real primero; si no responde, copia anterior o
+    este navegador, y se dice la fuente sin fingir que es la principal. */
+ try{const u=auth.currentUser;if(u){const ctl=("AbortController" in window)?new AbortController():null;
+  const timer=ctl?setTimeout(()=>ctl.abort(),10000):null;
+  const tk=await u.getIdToken();
+  const r=await fetch("/api/settings/zoom",{headers:{Authorization:"Bearer "+tk},signal:ctl?ctl.signal:undefined});
+  if(timer)clearTimeout(timer);
+  if(r.ok){const d=await r.json().catch(()=>null);const s=settingsHerr(d);
+   if(s&&(s.zoom_url1||s.zoom_url2)){settings=s;zoomFuente="tu cuenta"}}}}catch(e){}
+ if(!settings.zoom_url1){try{const d=await getDoc(doc(db,"class_settings","main"));if(d.exists()){settings=settingsHerr(d.data())||{};if(settings.zoom_url1||settings.zoom_url2)zoomFuente="la copia anterior"}}catch(e){}}
  if(!settings.zoom_url1){try{/* swm-gate-timeout-visible-20261229 */const ctl=("AbortController" in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),10000):null;const r=await fetch("/assets/class-settings.json",{cache:"no-store",signal:ctl?ctl.signal:undefined});if(timer)clearTimeout(timer);if(r.ok)settings={...settings,...(settingsHerr(await r.json())||{})}}catch(e){}}
- if(!settings.zoom_url1){try{settings={...settings,...(settingsHerr(JSON.parse(localStorage.getItem("swm_class_settings")||"{}"))||{})}}catch(e){}}
- $("z1").value=settings.zoom_url1||"";$("z2").value=settings.zoom_url2||"";
+ if(!settings.zoom_url1){try{settings={...settings,...(settingsHerr(JSON.parse(localStorage.getItem("swm_class_settings")||"{}"))||{})};if(settings.zoom_url1||settings.zoom_url2)zoomFuente="este navegador"}catch(e){}}
  const badZoom=(settings.zoom_url1&&!zoomUrlOkHerr(settings.zoom_url1))||(settings.zoom_url2&&!zoomUrlOkHerr(settings.zoom_url2));
- if(badZoom)$("zoomSt").textContent="Hay un enlace de Zoom guardado que no es válido: revísalo y guarda uno https completo antes de iniciar la clase.";
+ $("zoomSt").textContent=badZoom?"Hay un enlace de Zoom guardado que no es válido: corrígelo en Acceso y Zoom antes de iniciar la clase."
+  :settings.zoom_url1?("Enlace 1 listo"+(settings.zoom_url2?" · Enlace 2 listo":" · Enlace 2 pendiente")+(zoomFuente?" · Fuente: "+zoomFuente:"")+". Se edita en Acceso y Zoom.")
+  :"Todavía no hay enlace de Zoom confirmado. Añádelo en Acceso y Zoom.";
  render();
 }
 /* swm-gate-timeout-visible-20261229: un fallo al comprobar la cuenta
@@ -404,7 +417,7 @@ const swmGateError=()=>{const m=$("msg");m.setAttribute("role","alert");
  const b=$("gateRetry");if(b){b.onclick=()=>location.reload();b.focus()}};
 const swmStudentOut=()=>{location.replace("/panel/")};
 onAuthStateChanged(auth,async u=>{if(!u){$("msg").innerHTML=`Entra primero con tu cuenta de profesor. <a class="btn navy" href="/login/">Entrar</a>`;return}const esProf=await swmIsTeacher(u);if(esProf===null){swmGateError();return}if(!esProf){$("msg").textContent="Solo para el profesor. Te llevo a tu panel de alumno…";swmStudentOut();return}load(u)});
-</script><script type="module" src="../teacher-shell.js?v=20261229-searchshape1"></script><script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script><script>
+</script><script type="module" src="../teacher-shell.js?v=20261230-d30teacher1"></script><script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script><script>
 (function(){
 var prompts={factura:["Cliente: «Buenas tardes, me han cobrado dos veces este mes.»","Cliente impaciente: «Llevo veinte minutos esperando y nadie me explica el cargo.»","Cliente: «No acepto el reembolso en saldo; quiero el dinero en mi cuenta hoy.»"],
 reserva:["Cliente: «Quiero cambiar mi reserva del viernes al sábado.»","Cliente impaciente: «El hotel dice que no hay habitaciones, pero pagué la flexible.»","Cliente: «Somos cinco ahora, no dos, y llegamos a medianoche.»"],

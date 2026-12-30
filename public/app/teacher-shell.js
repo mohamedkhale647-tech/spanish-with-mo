@@ -24,10 +24,10 @@ var PAGES=[['/','Inicio','Página principal','inicio principal portada'],
 ['/app/tareas/','Tareas y entregas','Publicar y corregir tareas','tareas entregas corregir publicar deberes'],
 ['/app/calendario/','Calendario y clases','Programar y asignar clases','calendario clases programar horario zoom'],
 ['/sesiones/','Sesiones','Sesiones B1.1','sesiones sesion b1.1 clase leccion'],
-['/recursos/','Recursos','Material y busqueda','recursos material biblioteca busqueda'],
-['/comunidad/','Comunidad','Comunidad del grupo · envío desactivado','conversacion grupo comunidad mensajes'],
+['/recursos/?preview=alumno','Recursos','Material y busqueda','recursos material biblioteca busqueda'],
+['/comunidad/?preview=alumno','Comunidad','Comunidad del grupo · envío desactivado','conversacion grupo comunidad mensajes'],
 ['/app/acceso/','Acceso y Zoom','Enlaces de clase','acceso zoom enlaces invitacion'],
-['/app/herramientas/','Configuración','Herramientas del profesor','configuracion herramientas asistencia pasar lista call center ajustes']];
+['/app/herramientas/','Herramientas','Asistencia y clase en vivo','configuracion herramientas asistencia pasar lista call center ajustes']];
 var SEARCH_EXTRA=[
 ['/app/alumnos/?tab=solicitudes','Solicitudes','Pedidos de acceso pendientes','solicitudes pedidos acceso pendientes aprobar'],
 ['/app/alumnos/?tab=roles','Roles','Profesor, asistente y permisos','roles permisos asistente equipo'],
@@ -38,8 +38,39 @@ var SEARCH_EXTRA=[
 ['/es/videos/','Vídeos','Entrevistas y conversaciones reales','videos video entrevistas clips'],
 ['/es/test-nivel.html','Test de nivel','Comprueba tu nivel','test nivel examen prueba']];
 var nav=document.querySelector('.side .nav');
-if(nav){nav.innerHTML=PAGES.map(function(x){var on=location.pathname===x[0];
-return '<a href="'+x[0]+'"'+(on?' class="on" aria-current="page"':'')+'><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true">'+I[x[0]]+'</svg><span>'+x[1]+'</span></a>'}).join('')}
+/* d30-teacher: aria-current y .on son un solo estado; exacto gana y si no,
+   el prefijo mas largo (subrutas), nunca dos marcados a la vez. */
+var activePath='';PAGES.forEach(function(x){if(location.pathname===x[0])activePath=x[0];
+ else if(x[0]!=='/'&&location.pathname.indexOf(x[0])===0&&x[0].length>activePath.length&&activePath!==location.pathname)activePath=x[0]});
+if(nav){nav.setAttribute('aria-label','Secciones del panel');
+nav.innerHTML=PAGES.map(function(x){var on=activePath===x[0];
+return '<a href="'+x[0]+'"'+(on?' class="on" aria-current="page"':'')+'><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true">'+I[x[0].split('?')[0]]||I['/app/profesor/']+'</svg><span>'+x[1]+'</span></a>'}).join('')}
+/* d30-teacher: una sola identidad de marca y una sola ruta (breadcrumb)
+   en las 7 paginas; el grupo dinamico (#crumbGroup) se conserva. */
+document.querySelectorAll('.side .brand span span,.side .brand-t div:last-child').forEach(function(el){
+ if(/Command Center|Power BI/.test(el.textContent))el.textContent='Panel del profesor'});
+(function(){var cur=PAGES.filter(function(x){return x[0]===activePath})[0];
+ var label=cur?cur[1]:document.title.replace(/^Spanish with Mo · /,'');
+ var crumb=document.querySelector('.crumb');
+ if(!crumb){var h1=document.querySelector('.content h1');if(!h1)return;
+  crumb=document.createElement('nav');crumb.className='crumb';h1.parentNode.insertBefore(crumb,h1)}
+ var group=document.getElementById('crumbGroup');
+ crumb.setAttribute('aria-label','Ruta');crumb.classList.add('swm-breadcrumb');
+ crumb.innerHTML=(activePath==='/app/profesor/'
+  ?'<span aria-current="page">Panel del profesor</span>'
+  :'<a href="/app/profesor/">Panel del profesor</a><span aria-hidden="true">›</span><span aria-current="page">'+label+'</span>');
+ if(group){var sep=document.createElement('span');sep.setAttribute('aria-hidden','true');sep.textContent='›';
+  crumb.appendChild(sep);crumb.appendChild(group)}})();
+/* d30-teacher: busqueda local y global son dos cosas distintas.
+   #q filtra ESTA pagina (su handler vive en cada pagina) y jamas se
+   secuestra como global; la global vive en la cabecera con su etiqueta. */
+(function(){var q=document.getElementById('q');if(!q)return;
+ q.dataset.localSearch='1';
+ var lbl=q.getAttribute('aria-label')||'';
+ if(lbl&&lbl.indexOf('esta página')<0)q.setAttribute('aria-label','Buscar en esta página: '+lbl.replace(/^Buscar\s+/i,''));
+ var ph=q.getAttribute('placeholder')||'';
+ if(ph&&ph.indexOf('esta página')<0)q.setAttribute('placeholder','En esta página: '+ph.replace(/^Buscar\s+/i,''));
+ var wrap=q.closest('.search');if(wrap)wrap.classList.add('swm-local-search')})();
 // Busqueda global: escribe "tareas" y entra directo al resultado.
 function norm(s){return String(s==null?'':s).toLowerCase().replace(/ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'ñ')}
 function stemT(t){return t.length>4?t.replace(/(es|s)$/,''):t}
@@ -112,20 +143,49 @@ function attach(input){
   if(open&&(e.key==='Home'||e.key==='End')&&ls.length){e.preventDefault();select(e.key==='Home'?0:ls.length-1)}});
  document.addEventListener('click',function(e){if(!wrap.contains(e.target))close()});}
 document.querySelectorAll('[data-global-search]').forEach(attach);
+/* D36 assistant IA: no Acceso/Zoom settings, no Pagos/Roles/Solicitudes search (server already blocks) */
+function assistantFilter(){if(document.documentElement.dataset.swmRole!=="assistant"&&window.SWMRole!=="assistant")return;
+ document.querySelectorAll('.side .nav a[href="/app/acceso/"]').forEach(function(a){a.remove()});
+ for(var i=SEARCH_EXTRA.length-1;i>=0;i--){if(/Pagos|Roles|Solicitudes/.test(SEARCH_EXTRA[i][1]))SEARCH_EXTRA.splice(i,1)}
+ PAGES.forEach(function(p){if(p[0]==="/app/alumnos/"){p[2]="Alumnos de tus grupos";p[3]="alumnos estudiantes grupos"}})}
+document.addEventListener("swm-role",assistantFilter);assistantFilter();setTimeout(assistantFilter,600);setTimeout(assistantFilter,2000);
 var top=document.querySelector('.top');
-if(top&&!top.querySelector('[data-global-search],#q')){
+if(top&&!top.querySelector('[data-global-search]')){
  var s=document.createElement('div');s.className='swm-gsearch';
- s.innerHTML='<svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input data-global-search type="text" inputmode="search" autocomplete="off" placeholder="Buscar: tareas, alumnos, calendario…" aria-label="Buscar en el panel">';
+ s.innerHTML='<svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input data-global-search type="text" inputmode="search" autocomplete="off" placeholder="En todo el panel: tareas, alumnos…" aria-label="Buscar en todo el panel">';
  var burger=document.getElementById('burger');
  if(burger&&burger.parentNode===top)burger.after(s);else top.prepend(s);
  attach(s.querySelector('input'));}
-var q=document.getElementById('q');if(q)attach(q);
+/* #q local: nunca attach() global (d30-teacher) */
+/* d30-teacher: UN solo Modo noche/dia: el de la cabecera
+   (#swm-theme-btn de swm-theme.js). #nightBtn de alumnos/calendario era
+   un segundo boton con otra clave localStorage: se retira. */
+function dedupTheme(){var main=document.getElementById('swm-theme-btn');
+ var extra=document.getElementById('nightBtn');
+ if(main&&extra)extra.remove();
+ if(main){main.setAttribute('aria-label',document.documentElement.getAttribute('data-swm-theme')==='dark'?'Modo día':'Modo noche')}}
+dedupTheme();setTimeout(dedupTheme,0);setTimeout(dedupTheme,350);
 // Salir real, una sola vez por boton.
 // swm-teacher-salir-visible-20261229: cerrar sesion no se da por hecho.
 // Si Firebase falla, el profesor sigue dentro y puede reintentar; si la
 // cookie de acceso no confirma el cierre, se dice parcial (telefono compartido).
 var cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
-var logoutBtns=[].slice.call(document.querySelectorAll('.logout-btn,.logout-top,.side .logout,#logoutBtn,#logout'));
+/* d30-teacher: UN solo Salir, en el pie del menu lateral, en las 7
+   paginas. Los duplicados (cabecera) hacen lo mismo: se retiran; si una
+   pagina no tenia ninguno, se crea aqui y no en cada pagina. */
+(function(){var all=[].slice.call(document.querySelectorAll('.logout-btn,.logout-top,.side .logout,#logoutBtn,#logout'));
+ var side=document.querySelector('.side');
+ var keep=all.filter(function(b){return side&&side.contains(b)})[0]||all[0]||null;
+ all.forEach(function(b){if(b!==keep)b.remove()});
+ if(!keep){keep=document.createElement('button');keep.type='button'}
+ keep.className='logout-btn';keep.type='button';
+ keep.removeAttribute('id');keep.setAttribute('aria-label','Salir · Cerrar sesión');
+ keep.textContent='Salir · Cerrar sesión';
+ if(side){var foot=side.querySelector('.side-foot,.foot');
+  if(!foot){foot=document.createElement('div');foot.className='side-foot';side.appendChild(foot)}
+  foot.appendChild(keep)}
+ else if(top)top.appendChild(keep)})();
+var logoutBtns=[].slice.call(document.querySelectorAll('.logout-btn'));
 var closing=false;
 function logoutAlert(html,partial){
  var old=document.getElementById('swm-teacher-logout-alert');if(old)old.remove();
@@ -190,17 +250,46 @@ async function salir(){
  location.href='/';}
 logoutBtns.forEach(function(b){
  if(!b.dataset.shellLogout){b.dataset.shellLogout='1';b.addEventListener('click',salir)}});
-// Menu movil: velo + Escape, sin observers.
+// Menu movil: velo + Escape + inert + foco, una sola vez (d30-teacher).
 var shell=document.getElementById('shell');
-if(shell&&!document.querySelector('.swm-scrim')){
- var scrim=document.createElement('button');scrim.type='button';scrim.className='swm-scrim';
- scrim.setAttribute('aria-label','Cerrar menú');document.body.appendChild(scrim);
- function sync(){var open=shell.classList.contains('open');
+if(shell){
+ var scrim=document.querySelector('.swm-scrim');
+ if(!scrim){scrim=document.createElement('button');scrim.type='button';scrim.className='swm-scrim';
+  scrim.setAttribute('aria-label','Cerrar menú');document.body.appendChild(scrim)}
+ burger=document.getElementById('burger');
+ var sideEl=shell.querySelector('.side');
+ if(burger&&sideEl){if(!sideEl.id)sideEl.id='menu-profesor';
+  burger.setAttribute('aria-controls',sideEl.id)}
+ function sync(){var open=shell.classList.contains('open')&&window.innerWidth<=900;
   document.body.classList.toggle('swm-menu-open',open);
-  var b=document.getElementById('burger');if(b)b.setAttribute('aria-expanded',open?'true':'false')}
- scrim.addEventListener('click',function(){shell.classList.remove('open');sync()});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'){shell.classList.remove('open');sync()}});
- shell.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){shell.classList.remove('open');sync()})});
- var burger2=document.getElementById('burger');
- if(burger2)burger2.addEventListener('click',function(){setTimeout(sync,0)});}
+  document.body.style.overflow=open?'hidden':'';
+  if(burger){burger.setAttribute('aria-expanded',open?'true':'false');
+   burger.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')}
+  var main=shell.querySelector('.main');
+  if(main){if(open)main.setAttribute('inert','');else main.removeAttribute('inert')}}
+ function closeMenu(refocus){shell.classList.remove('open');sync();
+  if(refocus&&burger)burger.focus()}
+ scrim.addEventListener('click',function(){closeMenu(true)});
+ document.addEventListener('keydown',function(e){
+  /* Los handlers de pagina pueden cerrar antes: sincronizar siempre
+     para que inert/aria no queden colgados tras Escape. */
+  if(e.key==='Escape'){if(shell.classList.contains('open'))closeMenu(true);else sync();return}
+  if(!shell.classList.contains('open'))return;
+  if(e.key==='Tab'&&window.innerWidth<=900&&sideEl){
+   var f=[].slice.call(sideEl.querySelectorAll('a[href],button:not([disabled])'))
+    .filter(function(el){return el.offsetParent!==null});
+   if(!f.length)return;
+   var first=f[0],last=f[f.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+ shell.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){closeMenu(false)})});
+ /* Si el modulo de la pagina no cargo (red/Firebase), el burger no
+    puede quedar muerto: el shell pone el toggle solo si no hay handler. */
+ if(burger&&!burger.onclick)burger.onclick=function(){shell.classList.toggle('open')};
+ if(burger)burger.addEventListener('click',function(){setTimeout(function(){sync();
+  if(shell.classList.contains('open')&&window.innerWidth<=900&&sideEl){
+   var cur=sideEl.querySelector('.nav a.on')||sideEl.querySelector('.nav a');
+   if(cur)cur.focus()}},0)});
+ window.addEventListener('resize',function(){if(window.innerWidth>900)closeMenu(false);else sync()});
+ sync()}
 })();

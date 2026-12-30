@@ -81,16 +81,16 @@ const slotText=v=>typeof v==="string"?clean(v).trim():"";
 const slotDayOf=x=>validDayStr(x&&(x.date||x.fecha||x.start_at||x.starts_at));
 const slotTimeOf=x=>{const m=(slotText(x&&(x.time||x.hora))||slotText(x&&(x.start_at||x.starts_at)).slice(11,16)).match(/^([01]\d|2[0-3]):[0-5]\d/);return m?m[0]:""};
 const slotStateOf=x=>{const st=(slotText(x&&(x.status||x.estado))).toLowerCase();return /cancel/.test(st)?"cancelada":/aplaz|pospuest|postpon/.test(st)?"aplazada":/hecha|realizada|complet|done|finaliz/.test(st)?"hecha":/vivo|live|curso/.test(st)?"en vivo":(!st||/program|scheduled|pendiente|activa|active/.test(st))?"programada":"sin confirmar"};
-const slotSessionOf=x=>{const raw=x&&(x.session??x.sesion??x.session_num);const n=typeof raw==="boolean"||raw===""||raw==null?null:Number(raw);return Number.isInteger(n)&&n>=1&&n<=8?n:null};
+const slotSessionOf=x=>{const raw=x&&(x.session??x.sesion??x.session_num);const n=typeof raw==="boolean"||raw===""||raw==null?null:Number(raw);if(Number.isInteger(n)&&n>=1&&n<=8)return n;const m=String((x&&(x.title||x.titulo||x.topic))||"").match(/Sesión 0?([1-8])\b/);return m?Number(m[1]):null};
 const classSlotsOf=(rows,group)=>{const g=slotText(group);if(!g||!Array.isArray(rows))return[];
  const mapped=rows.filter(x=>x&&typeof x==="object"&&!Array.isArray(x)).map(x=>({id:slotText(x.id),day:slotDayOf(x),time:slotTimeOf(x),title:slotText(x.title)||slotText(x.titulo)||"Clase Zoom",group:slotText(x.group)||slotText(x.grupo),state:slotStateOf(x),session:slotSessionOf(x)})).filter(x=>x.day&&x.group===g);
  const active=new Set(mapped.filter(x=>x.state!=="cancelada").map(x=>[x.day,x.time,x.title,x.group].join("|")));
  const seen=new Set();
  return mapped.filter(x=>{const base=[x.day,x.time,x.title,x.group].join("|");if(x.state==="cancelada"&&active.has(base))return false;const key=x.id?"id:"+x.id:base+"|"+x.state+"|"+(x.session||"");if(seen.has(key))return false;seen.add(key);return true})
   .sort((a,b)=>a.day.localeCompare(b.day)||a.time.localeCompare(b.time)||(a.state==="cancelada")-(b.state==="cancelada")||a.title.localeCompare(b.title))};
-const nextClassOf=(slots,today)=>(Array.isArray(slots)?slots:[]).find(x=>x.day>=today&&["programada","en vivo"].includes(x.state))||null;
+const nextClassOf=(slots,today)=>(Array.isArray(slots)?slots:[]).find(x=>x.day>=today&&["programada","en vivo","aplazada"].includes(x.state))||null; // D36 postponed stays upcoming
 const sessionClassOf=(slots,n,today)=>{const mine=(Array.isArray(slots)?slots:[]).filter(x=>x.session===n&&x.state!=="cancelada");
- return mine.find(x=>x.day>=today&&["programada","en vivo"].includes(x.state))||mine.filter(x=>x.day<today).at(-1)||mine[0]||null};
+ return mine.find(x=>x.day>=today&&["programada","en vivo","aplazada"].includes(x.state))||mine.filter(x=>x.day<today).at(-1)||mine[0]||null};
 const classWhenOf=x=>x?x.day.slice(8)+"/"+x.day.slice(5,7)+(x.time?" · "+x.time:""):"";
 const classTitleOf=x=>x&&x.session?`Sesión 0${x.session} · ${SESSIONS[x.session-1].t}`:(x?x.title:"");
 // swm-comunidad-nombre-visible-20261229: destino Comunidad (comunidad del grupo, envío desactivado); Conversación es la práctica oral de la sesión, no esta pantalla.
@@ -259,6 +259,15 @@ async function groupAllInfo(name,u,group){
  return{rows:[...seen.values()],error:ok===0};
 }
 async function groupAll(name,u,group){return (await groupAllInfo(name,u,group)).rows}
+// D36 canonical scheduling: D1 /api/my-sessions (teacher calendario source)
+// merged with legacy Firestore ent_ClassSlot until migration; D1 wins dedupe.
+async function slotsInfo(u,group){
+ const [d1,legacy]=await Promise.all([apiD1(u,"GET","/api/my-sessions"),groupAllInfo("ent_ClassSlot",u,group)]);
+ const d1rows=d1.ok&&Array.isArray(d1.items)?d1.items.map(x=>({...x,id:"d1-"+x.id,group:x.grupo||x.group||group,title:x.topic||x.title})):[];
+ const seen=new Set(d1rows.map(x=>[String(x.starts_at||"").slice(0,16),x.title].join("|")));
+ const rows=[...d1rows,...legacy.rows.filter(x=>!seen.has([String(x.date||x.starts_at||"").slice(0,10)+"T"+String(x.time||String(x.starts_at||"").slice(11,16)),x.title].join("|")))];
+ return{rows,error:!d1.ok&&legacy.error};
+}
 // Aviso honesto: un fallo de carga nunca se presenta como cero real.
 function loadAlert(names){return names.length?`<p class="load-alert" role="alert"><b>No se pudo cargar: ${names.join(", ")}.</b> Los conteos visibles pueden estar incompletos; no son ceros reales. Recarga la página o avisa a Mo.</p>`:""}
 // swm-config-visible-20261229: Perfil y Configuración leen/guardan las
@@ -413,7 +422,7 @@ export function init(page,title,sub){
   $("uMeta").textContent=teacher?"Profesor":`${prof.level||prof.nivel||"B1.1"} · ${prof.group||prof.grupo||"Sin grupo"}`;
   bellInit(u);
   if(!teacher&&prof.access&&prof.access.state==="active_b11"&&groupOf(prof)){
-   groupAllInfo("ent_ClassSlot",u,groupOf(prof)).then(slotsI=>{
+   slotsInfo(u,groupOf(prof)).then(slotsI=>{
     const nx=slotsI.error?null:nextClassOf(classSlotsOf(slotsI.rows,groupOf(prof)),new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}));
     const lbl=$("nextLbl");if(!lbl)return;
     if(nx){lbl.hidden=false;lbl.textContent=`Próxima clase · ${classTitleOf(nx)} · ${classWhenOf(nx)}`}
@@ -626,8 +635,8 @@ async "mis-tareas"(u,p){
  <section class="card tasks-section" aria-labelledby="tasksSessionTitle"><div class="tasks-section-head"><span class="tasks-kicker">Después de cada sesión</span><h2 id="tasksSessionTitle">Tareas de sesión</h2></div><div class="grid tasks-grid">${pendLegacy.map((t,i)=>`<article class="card task-card is-pending"><span class="tag task-status">Sesión 0${t.s.n} · Tarea ${t.t}</span><h3>${esc(t.title)}</h3>
  <p class="task-desc">${esc(t.s.t)} — escribe tu respuesta y envíala para revisión.</p>
  <label for="a${i}">Tu respuesta</label><textarea id="a${i}" aria-describedby="m${i}" placeholder="Escribe aquí en español…"></textarea>
- <p class="row task-actions"><button class="btn navy task-send" type="button" data-send="${i}" aria-label="Enviar para revisión: ${esc(t.title)}">Enviar para revisión</button><a class="btn task-open" href="/es/clase/${t.s.slug}/">Abrir sesión</a></p><p class="task-msg" id="m${i}" role="status" aria-live="polite"></p></article>`).join("")||(subsI.error?"<p class=\"tasks-empty\">No se pudo comprobar qué tareas de sesión ya entregaste.</p>":"<p class=\"tasks-empty\">No tienes tareas de sesión pendientes.</p>")}</div>
- ${subs.length?`<h3 class="tasks-history-title">Entregas anteriores</h3><div class="tasks-table-wrap" tabindex="0" aria-label="Entregas anteriores"><table><caption class="sr-only">Entregas anteriores y comentarios de Mo</caption><thead><tr><th scope="col">Sesión</th><th scope="col">Tarea</th><th scope="col">Fecha</th><th scope="col">Nota</th><th scope="col">Comentarios de Mo</th></tr></thead><tbody>${subs.slice().sort((a,b)=>(ts(b.created_at||b.submitted_at)||0)-(ts(a.created_at||a.submitted_at)||0)).map(x=>`<tr><td>${Number.isInteger(Number(x.session||x.sesion))&&Number(x.session||x.sesion)>=1&&Number(x.session||x.sesion)<=8?Number(x.session||x.sesion):"—"}</td><td>${esc(x.task_title||x.title||x.tarea||"—")}</td><td>${fmt(x.created_at||x.submitted_at)}</td><td>${scoreOf(x)!==null?scoreOf(x)+" / 10":"—"}</td><td>${esc(clean(x.teacher_feedback||x.auto_feedback||"Esperando revisión"))}</td></tr>`).join("")}</tbody></table></div>`:""}</section>`;
+ <p class="row task-actions"><button class="btn navy task-send" type="button" data-send="${i}" aria-label="Enviar para revisión: ${esc(t.title)}">Enviar para revisión</button><a class="btn task-open" href="/sesiones/b1/b1-1/0${t.s.n}/">Abrir sesión</a></p><p class="task-msg" id="m${i}" role="status" aria-live="polite"></p></article>`).join("")||(subsI.error?"<p class=\"tasks-empty\">No se pudo comprobar qué tareas de sesión ya entregaste.</p>":"<p class=\"tasks-empty\">No tienes tareas de sesión pendientes.</p>")}</div>
+ ${subs.length?`<h3 class="tasks-history-title">Entregas anteriores</h3><div class="tasks-table-wrap" role="region" tabindex="0" aria-label="Entregas anteriores"><table><caption class="sr-only">Entregas anteriores y comentarios de Mo</caption><thead><tr><th scope="col">Sesión</th><th scope="col">Tarea</th><th scope="col">Fecha</th><th scope="col">Nota</th><th scope="col">Comentarios de Mo</th></tr></thead><tbody>${subs.slice().sort((a,b)=>(ts(b.created_at||b.submitted_at)||0)-(ts(a.created_at||a.submitted_at)||0)).map(x=>`<tr><td>${Number.isInteger(Number(x.session||x.sesion))&&Number(x.session||x.sesion)>=1&&Number(x.session||x.sesion)<=8?Number(x.session||x.sesion):"—"}</td><td>${esc(x.task_title||x.title||x.tarea||"—")}</td><td>${fmt(x.created_at||x.submitted_at)}</td><td>${scoreOf(x)!==null?scoreOf(x)+" / 10":"—"}</td><td>${esc(clean(x.teacher_feedback||x.auto_feedback||"Esperando revisión"))}</td></tr>`).join("")}</tbody></table></div>`:""}</section>`;
  bindD1Submissions(u);
  // swm-tareas-send-visible-20261229: grabar/enviar sin estados falsos ni
  // botones muertos; un fallo nunca se presenta como enviado.
@@ -745,7 +754,7 @@ async calendario(u,p){
  // mes no pierde el foco del botón que se pulsó.
  const txt=v=>typeof v==="string"?clean(v).trim():"";
  const groupTxt=txt(p.group)||txt(p.grupo);
- const [slotsI,gcI]=await Promise.all([groupAllInfo("ent_ClassSlot",u,groupTxt),groupAllInfo("group_content",u,groupTxt)]);
+ const [slotsI,gcI]=await Promise.all([slotsInfo(u,groupTxt),groupAllInfo("group_content",u,groupTxt)]);
  const open=openSessionsOf(gcI.rows,groupTxt);
  const slots=classSlotsOf(slotsI.rows,groupTxt);
  const cairoToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
@@ -998,7 +1007,7 @@ async comunidad(u,p){
   if(!rr.ok){$("mm"+id).textContent="No se pudo comentar: "+rr.error;b.disabled=false;b.removeAttribute("aria-busy");return}location.reload()});
 },
 async panel(u,p){
- const [subsI,gcI,slotsI,tasksR,notifR,actR]=await Promise.all([ownAllInfo("ent_Submission",u),groupAllInfo("group_content",u,groupOf(p)),groupAllInfo("ent_ClassSlot",u,groupOf(p)),apiD1(u,"GET","/api/my-tasks"),apiD1(u,"GET","/api/my-notifications"),apiD1(u,"GET","/api/my-activity")]);
+ const [subsI,gcI,slotsI,tasksR,notifR,actR]=await Promise.all([ownAllInfo("ent_Submission",u),groupAllInfo("group_content",u,groupOf(p)),slotsInfo(u,groupOf(p)),apiD1(u,"GET","/api/my-tasks"),apiD1(u,"GET","/api/my-notifications"),apiD1(u,"GET","/api/my-activity")]);
  const subs=subsI.rows,gc=gcI.rows;const mineSubs=subs.filter(x=>mine(x,u));
  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
  const grp=groupOf(p);
@@ -1247,7 +1256,7 @@ async historial(u,p){
 ,async biblioteca(u,p){
  const gcI=await groupAllInfo("group_content",u,groupOf(p));const gc=gcI.rows;const grp=groupOf(p);
  const open=openSessionsOf(gc,grp);
- $("body").innerHTML=`<section class="library-hero" aria-labelledby="libraryTitle"><div><p class="library-kicker">Spanish with Mo · B1.1</p><h2 id="libraryTitle">Tu biblioteca para hablar</h2><p>Todo tu material en un solo lugar: sesiones, recursos, expresiones y vídeos reales.</p></div><div class="library-hero-stat" aria-label="${gcI.error?"Sesiones abiertas no cargadas":open.size+" de 8 sesiones abiertas para tu grupo"}"><b>${gcI.error?"—":open.size} / 8</b><span>sesiones abiertas</span></div></section>${loadAlert(gcI.error?["las sesiones abiertas de tu grupo"]:[])}
+ $("body").innerHTML=`<section class="library-hero" aria-labelledby="libraryTitle"><div><p class="library-kicker">Spanish with Mo · B1.1</p><h2 id="libraryTitle">Tu biblioteca para hablar</h2><p>Todo tu material en un solo lugar: sesiones, recursos, expresiones y vídeos reales.</p></div><div class="library-hero-stat" role="group" aria-label="${gcI.error?"Sesiones abiertas no cargadas":open.size+" de 8 sesiones abiertas para tu grupo"}"><b>${gcI.error?"—":open.size} / 8</b><span>sesiones abiertas</span></div></section>${loadAlert(gcI.error?["las sesiones abiertas de tu grupo"]:[])}
  <div class="grid library-grid">
  <section class="card library-card"><span class="tag">Documentos</span><h2>Sesiones B1.1</h2><p>Material de las 8 sesiones: escucha, gramática, vídeo, vocabulario, conversación, práctica y cierre.</p><p><a class="btn navy library-action" href="/sesiones/b1/b1-1/">Abrir sesiones <span aria-hidden="true">→</span></a></p></section>
  <section class="card library-card"><span class="tag">Práctica</span><h2>Centro de Recursos</h2><p>Busca, pregunta y practica con material de tus sesiones.</p><p><a class="btn library-action" href="/recursos/">Abrir recursos <span aria-hidden="true">→</span></a></p></section>
@@ -1263,7 +1272,7 @@ async historial(u,p){
  const d1itemsNorm=d1n.ok?notifyItemsOf(d1n.items):null;
  const d1itemsOk=d1itemsNorm!==null;
  const d1items=d1itemsNorm||[];
- const [sigI,subsI,gcI,slotsI]=await Promise.all([groupAllInfo("ent_Signal",u,p.group||p.grupo),ownAllInfo("ent_Submission",u),groupAllInfo("group_content",u,groupOf(p)),groupAllInfo("ent_ClassSlot",u,groupOf(p))]);
+ const [sigI,subsI,gcI,slotsI]=await Promise.all([groupAllInfo("ent_Signal",u,p.group||p.grupo),ownAllInfo("ent_Submission",u),groupAllInfo("group_content",u,groupOf(p)),slotsInfo(u,groupOf(p))]);
  const sig=sigI.rows,subs=subsI.rows;
  const safeNotifyLink=v=>{const t=String(v||"").trim();return /^\/(?!\/)/.test(t)?t:""};
  const grp=groupOf(p);
@@ -1303,7 +1312,7 @@ async historial(u,p){
  document.querySelectorAll("[data-notify-read-one]").forEach(btn=>btn.onclick=async()=>{btn.disabled=true;btn.setAttribute("aria-busy","true");$("nStatus").textContent="Marcando como leída…";try{const r=await apiD1(u,"POST","/api/my-notifications/"+encodeURIComponent(btn.dataset.notifyReadOne)+"/read",{});if(!r.ok)throw new Error(r.error||"No se pudo completar");$("nStatus").textContent="Notificación marcada como leída ✓ Actualizando tu lista…";setTimeout(()=>location.reload(),900)}catch(e){btn.disabled=false;btn.removeAttribute("aria-busy");$("nStatus").textContent="No se pudo marcar como leída. Inténtalo otra vez."}});
 }
 ,async aprendizaje(u,p){
- const [gcI,slotsI]=await Promise.all([groupAllInfo("group_content",u,groupOf(p)),groupAllInfo("ent_ClassSlot",u,groupOf(p))]);const gc=gcI.rows;const grp=groupOf(p);
+ const [gcI,slotsI]=await Promise.all([groupAllInfo("group_content",u,groupOf(p)),slotsInfo(u,groupOf(p))]);const gc=gcI.rows;const grp=groupOf(p);
  const open=openSessionsOf(gc,grp);
  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
  const nx=slotsI.error?null:nextClassOf(classSlotsOf(slotsI.rows,grp),today);
@@ -1311,7 +1320,7 @@ async historial(u,p){
  const current=!nxSession&&!gcI.error?SESSIONS.filter(x=>open.has(x.n)).at(-1)||null:null;
  const focus=nxSession||current;
  const nxState=focus?sessionStateOf(open,gcI.error,focus.n):"";
- $("body").innerHTML=`<section class="library-hero" aria-labelledby="learnTitle"><div><p class="library-kicker">Mi aprendizaje · ${esc(levelOf(p)||"Nivel sin confirmar")}</p><h2 id="learnTitle">Tu ruta para hablar</h2><p>Clase en vivo, práctica corta y repaso en días separados. Una cosa cada vez.</p></div><div class="library-hero-stat" aria-label="${gcI.error?"Sesiones abiertas no cargadas":open.size+" de 8 sesiones abiertas para tu grupo"}"><b>${gcI.error?"—":open.size} / 8</b><span>sesiones abiertas</span></div></section>${loadAlert([gcI.error&&"las sesiones abiertas de tu grupo",slotsI.error&&"tus clases programadas"].filter(Boolean))}
+ $("body").innerHTML=`<section class="library-hero" aria-labelledby="learnTitle"><div><p class="library-kicker">Mi aprendizaje · ${esc(levelOf(p)||"Nivel sin confirmar")}</p><h2 id="learnTitle">Tu ruta para hablar</h2><p>Clase en vivo, práctica corta y repaso en días separados. Una cosa cada vez.</p></div><div class="library-hero-stat" role="group" aria-label="${gcI.error?"Sesiones abiertas no cargadas":open.size+" de 8 sesiones abiertas para tu grupo"}"><b>${gcI.error?"—":open.size} / 8</b><span>sesiones abiertas</span></div></section>${loadAlert([gcI.error&&"las sesiones abiertas de tu grupo",slotsI.error&&"tus clases programadas"].filter(Boolean))}
  <div class="grid library-grid">
  <section class="card library-card"><span class="tag${focus&&nxState==="abierta"?" ok":""}">${nx?"Próxima clase":current?"Sesión abierta":"Ahora"}</span><h2>${nx?esc(classTitleOf(nx)):current?`Sesión 0${current.n} · ${esc(current.t)}`:"Repasa hablando"}</h2><p>${nx?`Clase programada · ${classWhenOf(nx)}. ${nxSession?(nxState==="abierta"?"Su material completo está abierto.":gcI.error?"No pudimos comprobar si Mo la abrió. Recarga la página.":"Mo la abre para tu grupo paso a paso."):"Mira el detalle en Calendario."}`:slotsI.error?"No pudimos cargar tus clases programadas. Recarga la página.":current?"Es la sesión abierta más reciente de tu grupo. Sin próxima clase programada todavía.":"Sin próxima clase programada todavía. Repasa 5 minutos hablando."}</p><p>${focus?sessionActionOf(open,gcI.error,focus,"navy library-action","Continuar"):`<a class="btn navy library-action" href="${nx?"/calendario/":"/repaso/"}">${nx?"Ver Calendario":"Continuar"} <span aria-hidden="true">→</span></a>`}</p></section>
  <section class="card library-card"><span class="tag">Material</span><h2>Biblioteca y recursos</h2><p>Sesiones, expresiones, vídeos reales y búsqueda por significado.</p><p class="row"><a class="btn library-action" href="/biblioteca/">Biblioteca</a><a class="btn library-action" href="/recursos/">Recursos</a></p></section>
@@ -1443,7 +1452,7 @@ async historial(u,p){
  <section class="card" aria-labelledby="solicitudesTitle"><h2 id="solicitudesTitle">Nuevos estudiantes interesados</h2><p id="m" role="status" aria-live="polite"></p>
  ${pend.length?pend.map((x,i)=>`<article class="request-row" aria-label="Solicitud de ${esc(clean(x.name||x.nombre||"Estudiante"))}"><p><b>${esc(clean(x.name||x.nombre||"Estudiante"))}</b> · ${esc(x.email||"")} · <span class="tag">${esc(x.status||x.estado||"pendiente")}</span></p>
  <p class="row"><input id="lv${i}" value="${esc(x.level||x.nivel||"B1.1")}" autocomplete="off" aria-describedby="m" aria-label="Nivel de ${esc(clean(x.name||x.nombre||"Estudiante"))}"><input id="gr${i}" value="${esc(x.group||x.grupo||"")}" placeholder="Grupo" autocomplete="off" aria-describedby="m" aria-label="Grupo de ${esc(clean(x.name||x.nombre||"Estudiante"))}"><button type="button" class="btn navy" data-act="${i}" aria-describedby="m" aria-label="Activar a ${esc(clean(x.name||x.nombre||"Estudiante"))}">Activar estudiante</button></p></article>`).join(""):studentsI.error?"<p>No se pudieron cargar las solicitudes; no significa que no haya ninguna.</p>":"<p>No hay solicitudes pendientes.</p>"}
- <p class="row"><a class="btn" href="/app/profesor/">Panel del profesor</a><a class="btn" href="/gestion/">Gestión de estudiantes</a></p></section>`;
+ <p class="row"><a class="btn" href="/app/profesor/">Panel del profesor</a><a class="btn" href="/app/alumnos/">Gestión de estudiantes</a></p></section>`;
  pend.forEach((x,i)=>{const b=document.querySelector(`[data-act="${i}"]`);if(!b)return;const nombre=clean(x.name||x.nombre||"Estudiante");["lv","gr"].forEach(k=>$(k+i).addEventListener("input",()=>$(k+i).removeAttribute("aria-invalid")));b.onclick=async()=>{if(b.disabled)return;const lv=$("lv"+i),gr=$("gr"+i),level=nivelNormalizado(lv.value),group=gr.value.trim();lv.removeAttribute("aria-invalid");gr.removeAttribute("aria-invalid");
   if(!nivelesValidos.includes(level)){lv.setAttribute("aria-invalid","true");$("m").textContent="Escribe un nivel válido para "+nombre+" (por ejemplo B1.1). Todavía no se activó ni se guardó nada.";lv.focus();return}
   if(!group){gr.setAttribute("aria-invalid","true");$("m").textContent="Escribe el grupo de "+nombre+" antes de activarlo. Todavía no se activó ni se guardó nada.";gr.focus();return}
@@ -1574,7 +1583,7 @@ async historial(u,p){
  <article class="pay-installment"><span class="pay-step" aria-hidden="true">2</span><div><h3>Segunda cuota demo · mitad al final del curso, por confirmar</h3><p><b>${esc(moneyTxt(cuota))} ${esc(cur)}</b></p>${pill(payRaw.payment_second_status)}</div></article></div>
  <p class="pay-note">Demo por confirmar: Mo todavía no aprobó que cada cuota sea la mitad del total. Habla con Mo antes de pagar; aquí no se paga nada en línea.</p></section>`:""}
  <section class="card pay-card" aria-labelledby="payHistoryTitle"><p class="pay-kicker">Spanish with Mo · Pagos</p><h2 id="payHistoryTitle">Historial y estado de facturación académica</h2>
- ${rows.length?`<div class="pay-table-wrap" tabindex="0" aria-label="Tabla de pagos registrados"><table class="pay-table"><caption>Pagos registrados en tu cuenta</caption><thead><tr><th scope="col">Fecha</th><th scope="col">Concepto</th><th scope="col">Estado</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${fmt(x.when)}</td><td>${esc(x.concepto)}</td><td>${pill(x.estado,"Registrado")}</td></tr>`).join("")}</tbody></table></div>`
+ ${rows.length?`<div class="pay-table-wrap" role="region" tabindex="0" aria-label="Tabla de pagos registrados"><table class="pay-table"><caption>Pagos registrados en tu cuenta</caption><thead><tr><th scope="col">Fecha</th><th scope="col">Concepto</th><th scope="col">Estado</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${fmt(x.when)}</td><td>${esc(x.concepto)}</td><td>${pill(x.estado,"Registrado")}</td></tr>`).join("")}</tbody></table></div>`
  :(rowsI.error?'<p class="pay-empty" role="alert">No se pudo cargar tu historial de pagos. No significa que no tengas pagos registrados.</p>':'<p class="pay-empty">Aún no hay pagos registrados en tu cuenta.</p>')}
  <p class="pay-note">En esta página no se paga nada: los precios y el pago se hablan directamente con Mo. Si ya pagaste y no aparece aquí, escríbele.</p>
  <nav class="row pay-actions" aria-label="Ayuda con tu pago"><a class="btn navy pay-action" href="https://wa.me/201093486391" target="_blank" rel="noopener">Hablar con Mo por WhatsApp</a><a class="btn pay-action" href="/contacto/">Contacto administrativo</a><a class="btn pay-action" href="/perfil/">Mi perfil</a></nav></section>`;
