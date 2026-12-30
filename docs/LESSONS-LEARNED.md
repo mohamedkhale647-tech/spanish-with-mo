@@ -128,3 +128,9 @@ guard/test where possible, same batch.
   cancelled reactivates only to scheduled); attendance deep-link must carry
   session_id or context is lost; Preview synthetic must cover every status
   filter or owner cannot measure the workspace.
+
+- D41: authorization helpers fail closed (`canGroup(null)` must be
+  false); assistant reads by id must not distinguish nonexistent from
+  cross-group (existence oracle); filtering by parent resource group is
+  not enough — nested rows (submission's student) need their own group
+  filter. Functional JWT+mock-D1 tests beat static guards for RBAC.

@@ -470,3 +470,23 @@ teacher shell separate by role (intentional), public header separate.
   Evidencia: docs/evidence/d40-20261230/README.md. Estado: see ledger.
   NOT RUN: Playwright/axe/Lighthouse, owner PIN measurement.
 - D40 correction (specialist): Pasar lista canonical = alumnos D1 deep-link session_id+group_id, exact session, no phantom create; herramientas Firestore attendance legacy decision pending. Search Niveles→alumnos tab niveles, Avisos→calendario?avisos=1 modal. Live edit keeps live option. Attendance server group-match + cancelled 409 (candidate local).
+- ID D41 | Ruta: GET /api/groups/:id/previous-session +
+  GET /api/tasks/:id/submissions (src/worker.js) | Reproducción: assistant
+  grupo 1 pide grupo 2 / tarea de grupo 2 por id; tarea inexistente vs ajena;
+  entrega legacy de alumno grupo 2 en tarea grupo 1. Esperado: 403 servidor
+  sin datos ni oracle; owner/teacher intactos. Actual antes D38: sin
+  canGroup (fuga total). D38 añadió canGroup pero quedaba: canGroup(null)=true,
+  404-vs-403 oracle en submissions, sin filtro grupo del alumno anidado.
+  Severidad P0 seguridad. Causa raíz: guard no-GET no cubre lecturas por id;
+  filtro por recurso padre sin filas anidadas. Corrección D41: canGroup
+  fail-closed + Array.isArray, assistant 403 idéntico inexistente/ajena,
+  AND s.group_id=? en submissions assistant; previous-session assistant
+  AND (t.id IS NULL OR t.group_id=?) sin título tarea ajena; autorización
+  antes de ensureReviewSchema DDL. Prueba funcional:
+  tests/d41-security-groups.test.mjs (JWT RS256 firmado local + JWKS stub +
+  mock D1) owner/teacher/assistant asignado/cruzado/unauth 401/student/
+  sin grupo/allowed_groups inválido/inesperado — 7/7 PASS. Guard
+  html.d41-security-groups. Evidencia docs/evidence/d41-20261230/README.md.
+  Estado: FIXED-LOCAL (production candidate; Preview synthetic no prueba
+  D1; producción D29 hasta aprobación exacta de Mohamed). NOT RUN:
+  Playwright/axe/Lighthouse, cuenta real Mohamed.

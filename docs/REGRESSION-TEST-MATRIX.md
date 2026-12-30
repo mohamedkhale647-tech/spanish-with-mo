@@ -11,6 +11,8 @@ B=browser. NOT RUN / SKIPPED never counts as PASS. Update same batch as fix.
 | html.d38-baseline | D38 | S | qa | acceso/rendimiento D1, drafts, role tabs, bell/pending, upcoming datetime, assistant leaks | PASS |
 | html.d39-sessions-workspace | D39 | S | qa | Sesiones workspace statuses/complete/attendance, owner ops map | PASS |
 | html.d40-protocol | D40 | S | qa | protocol docs exist + pointers + search/deep-link/synthetic strings | PASS D40 |
+| html.d41-security-groups | D41 | S | qa | canGroup fail-closed, no oracle, nested filter strings | PASS D41 |
+| d41 security groups | D41 | F | `node --test tests/d41-security-groups.test.mjs` | signed JWT + mock D1: owner/teacher/assistant assigned/cross/unauth/student/invalid assignments, both endpoints, no leak | PASS 7/7 D41 |
 | d40 preview sessions | D40 | F | `node --test tests/d40-preview-sessions.test.mjs` | preview worker fetch: 5 synthetic sessions, 5 statuses, writes 403 saved:false | PASS D40 |
 | check-site | — | S | `node tools/check-site.mjs` | links/tags/clips | 0 hard, 72 links 0 broken, 6 clip warnings |
 | audit-buttons | — | S | `node tools/audit-buttons.mjs` | buttons/links/alt/duplicate IDs | 284 pages/4020 buttons/1769 links |
