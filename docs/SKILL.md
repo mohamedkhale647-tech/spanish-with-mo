@@ -1,12 +1,11 @@
 # SKILL · Spanish with Mo — reglas fijas de Mohamed
 
-> Este archivo guarda TODO lo que Mohamed ha fijado, para que cada sesión, página y arreglo salga igual, sin que tenga que repetirlo. Si algo aquí choca con una orden nueva suya, gana su orden nueva. Fuentes: ESCALA-SESIONES.md, ESCUCHA-PLANTILLA.md, skill live_lesson_pages, especificación de diseño final, y decisiones del 2026-12-23.
+> Este archivo guarda lo que Mohamed ha fijado. Precedencia Fase 0 (2026-12-30): decisión más reciente de Mohamed > AGENTS.md > docs/DEVELOPMENT-PROTOCOL.md > este SKILL > documentos de dominio > trackers/registros > evidencia. Texto viejo aquí que choque con un nivel superior o con las correcciones fechadas del final está SUPERSEDED, no se sigue. Fuentes históricas citadas (ESCALA-SESIONES.md, ESCUCHA-PLANTILLA.md, especificación de diseño final) no existen en el repo: no citarlas como gobernantes.
 
 ## 0. Cómo trabajar con Mohamed
 - Háblale en **árabe egipcio**, salvo que pida otro idioma. Sus notas de voz o instrucciones en español no cambian eso.
 - No es técnico y está aprendiendo: explica en palabras simples, un paso cada vez, sí/no claro, números exactos cuando existan, resultados visibles. Revisa mirando y midiendo, no leyendo textos largos.
-- **No esperes permiso para arreglos ya autorizados** (2026-12-23: «you are approved, haga lo que quieras», «no me esperes hasta que te permita, siempre estás permitido»). Haz el trabajo y reporta el resultado.
-- Pero: **no publicar ni modificar su sitio vivo ni sus cuentas sin su «sí» explícito** tras mostrarle el cambio. Nunca publicar sesiones solas sobre el dominio vivo (reemplazaría todo el sitio); publicar exige el árbol completo.
+- **No esperes permiso para arreglos ya autorizados** dentro del alcance dado; haz el trabajo y reporta. Eso NO es permiso permanente de publicar: rigen las puertas de AGENTS/D59 (rama Preview, producción autorizada solo tras puertas; datos/DNS/pagos/auth/schema/Firebase/secretos/Surge con aprobación separada). Nunca publicar sesiones solas sobre el dominio vivo; publicar exige el árbol completo.
 - **Crédito:** avisar antes de cualquier fase estimada en más de **5 puntos porcentuales del límite semanal**; decir porcentaje actual y estimación; nunca presentar la estimación como número exacto (no se conoce el denominador en tokens). Nada de generación nueva sin definir exactamente qué cambiará; un ítem cada vez; nada exploratorio; cada generación debe producir una pantalla utilizable; si algo no se va a usar, no se hace.
 - Una sesión autorizada cada vez: comparar con el modelo Sesión 6 antes de construir, decir en una línea qué falta sección por sección con números, completar hasta al menos el suelo medido sin parar a preguntar entre secciones, y parar para que Mohamed la mida antes de la siguiente.
 - Antes de sacar el output de una sección, revisar su archivo de comentarios punto por punto y decir qué cumple y qué no, sin dar por hecho que está bien.
@@ -18,18 +17,18 @@
 
 ## 1. Proyecto y sitio (decisiones 2026-12-23)
 - **Spanish with Mo · El Cervantino**: clases de español en vivo por Zoom para estudiantes egipcios/árabes, grupos pequeños, Mohamed es el profesor (poca experiencia explicando). Cada página sirve a la vez para enseñar en Zoom y para que el alumno repase después como libro descargable. Meta: conversación y fluidez, zona segura para hablar, errar, imaginar y preguntar; nada de clase académica aburrida. Clase de **120 minutos**.
-- Repo: `mohamedkhale647-tech/spanish-with-mo` (privado), rama `main`. Hosting nuevo: **Cloudflare** proyecto `spanish-with-mo-site` → https://spanish-with-mo-site.mohamedkhale647.workers.dev/ , conectado a ese repo (ojo: no al repo `mohamedkhale647-tech/mohamedkhale647-tech`, ese fue el error). `wrangler.jsonc` en la raíz: name `spanish-with-mo`, compatibility_date `2026-12-22`, assets.directory `./`. Build command vacío/None, deploy `npx wrangler deploy`, root `/`.
+- Repo: `mohamedkhale647-tech/spanish-with-mo` (visibilidad disputada: registrada privada y reportada pública el 2026-12-29; verificar owner-aware, no cambiarla sin Mohamed). Trabajo en rama Preview; `main` es producción. Hosting nuevo: **Cloudflare** proyecto `spanish-with-mo-site` → https://spanish-with-mo-site.mohamedkhale647.workers.dev/ , conectado a ese repo (ojo: no al repo `mohamedkhale647-tech/mohamedkhale647-tech`, ese fue el error). `wrangler.jsonc` en la raíz: name `spanish-with-mo-site`, main `src/worker.js`, compatibility_date `2026-12-22`, assets.directory `./`, `run_worker_first ["/*"]`. Build command vacío/None, deploy `npx wrangler deploy`, root `/`.
 - Sitio vivo antiguo en Surge (`spanishwithmo.surge.sh`) no se toca sin «sí».
 - **Sin las 94 sesiones viejas** (creadas por Instinct, cuenta bloqueada el 2026-12-22, no esperar nada de él): en GitHub/Cloudflare va el **esqueleto del sitio tal cual** (portada, páginas generales, código, diseño) + solo las **8 sesiones nuevas B1.1**. El resto se construye con Mohamed poco a poco, uno por uno.
 - Sesiones B1.1 nuevas en `es/clase/`: `b11-s01-anecdotas` Anécdotas: ¡qué me pasó! · `b11-s02-antes-y-ahora` Antes y ahora · `b11-s03-metas-y-suenos` Metas y sueños · `b11-s04-harias-tu` ¿Qué harías tú? · `b11-s05-oportunidad` Una oportunidad inesperada · `b11-s06-quiero-que` Quiero que… (modelo) · `b11-s07-te-recomiendo-que` Te recomiendo que… · `b11-s08-evaluacion` Mi evaluación B1.1.
 - **Navegación Sesiones:** cuadrados de niveles **A1 · A2 · B1 · B2** → tocar B1 muestra **B1.1 · B1.2 · B1.3** → tocar B1.1 muestra las **8 sesiones**. Mismo patrón en todos; 12 subniveles A1.1–B2.3, sin C1/C2; subniveles sin sesiones = «Próximamente», sin inventar. La app/panel del alumno muestra solo B1.1 (catálogo viejo de 94 eliminado).
 - **Login Firebase** proyecto `spanish-with-mo`: cada dominio nuevo debe añadirse en Authentication → Settings → Authorized domains → Add domain (no Add provider). Ya añadido `spanish-with-mo-site.mohamedkhale647.workers.dev`. Error «No pudimos entrar ahora» = `auth/unauthorized-domain`.
-- Medios: la subida por conector GitHub es de texto; logo/fuentes/imágenes de portada van **embebidos (data URI)** en las páginas. Rutas originales `/assets/logo-mo.png`, `/assets/fonts/*.woff2` no existen como archivos. Audio «rollo» de expresiones no existe en ninguna copia: pendiente de Mohamed.
+- Medios: `assets/logo-mo.png` SÍ existe hoy y es el logo original único (D59: servido también vía `src/media-data.js` en producción; verificar la ruta binaria en la URL viva, Preview con base64 no prueba producción). Prohibido sustituirlo por globo/burbuja/icono genérico. `/assets/fonts/*.woff2` no existe como archivo. Audio «rollo» de expresiones no existe en ninguna copia: pendiente de Mohamed.
 - Números reales: 12 subniveles A1.1–B2.3 («12 niveles · A1.1 a B2.3»), 94 sesiones en el sitio viejo (8 por subnivel salvo A2.2 con 6). Contenido hasta B2.3, pero marketing público hasta B1 los primeros seis meses; B2 no se anuncia en portada. Conversación = paso integrado y también producto independiente.
 
 ## 2. Identidad y diseño
-- Marca: **«Spanish with Mo»** únicamente. Pie: «© 2026 Spanish with Mo». Nunca «Aprende español hablando». Frase «Learn Spanish. Build Your Future.» completa y una sola vez en el hero principal.
-- Colores oficiales, ningún otro: azul marino `#0E3A6E`, hover `#1A5FA0`, fondo crema `#F8F6EF`, dorado `#C9A227`, dorado oscuro `#8A6A1F`, texto `#33404F`. Nada de turquesa.
+- Marca: **«Spanish with Mo»** únicamente. Pie: «© 2026 Spanish with Mo». Nunca «Aprende español hablando». «Build Your Future» RECHAZADA/SUPERSEDED (ver D57 al final): no restaurarla.
+- Colores por superficie, nunca mezclados al azar: sesiones `#0E3A6E`/`#1A5FA0`/`#F8F6EF`/`#C9A227`/`#8A6A1F`/texto `#33404F`; chrome del sitio `#0F2744`/`#FAF8F3`/`#C99A2E`. Nada de turquesa. Detalle: docs/DESIGN_SYSTEM.md.
 - **Logo original, nunca redibujado ni recortado**: mostrarlo completo (`object-contain`, sin círculo que lo corte) en cabeceras de portada, páginas generales, app/login y sesiones. Archivo original conocido `favicon-mo.png` 64×64; si hace falta mayor, pedirlo a Mohamed.
 - Pantallas simples, limpias, bonitas y llamativas, no solo ordenadas: mínimo texto pegado, título + una línea cuando baste, mucho espacio, jerarquía clara, dorado en un punto, contraste fuerte. Nada de bloques de texto duplicados o amontonados.
 - Portada: hero con título grande + dos botones + espacio; sin foto de Mohamed; sin árabe en ES/EN, árabe solo al elegir AR.
@@ -81,7 +80,7 @@ Canonical workflow: `docs/DEVELOPMENT-PROTOCOL.md` + REGRESSION-TEST-MATRIX
 update all registers same batch; NOT RUN ≠ PASS.
 
 ## Core product expansion (2026-12-28, documentation only)
-Governing expansion: MISSING in repo (CORE-PRODUCT-SKILL/CAPABILITY-MATRIX/PROFESSIONAL-SPEC do not exist, D40) — do not cite until created+approved; workflow authority is docs/DEVELOPMENT-PROTOCOL.md. Authority: Mohamed latest decision > AGENTS.md > core product skill/docs/SKILL.md > UX skill copies (identical, sync both) > custom skills > discovery evidence. No feature implementation, prices/trial/recording/cancellation terms, tracker Section 16, framework/paid service without owner approval.
+Governing expansion: MISSING in repo (CORE-PRODUCT-SKILL/CAPABILITY-MATRIX/PROFESSIONAL-SPEC do not exist, D40) — do not cite until created+approved; workflow authority is docs/DEVELOPMENT-PROTOCOL.md. Authority: Phase 0 precedence at top of this file. Skill copies: edit `.agents/skills/**` only, regenerate `.github/skills/**` mirror with tools/sync-skills.mjs. No feature implementation, prices/trial/recording/cancellation terms, tracker Section 16, framework/paid service without owner approval.
 
 ## Brief execution learning (2026-12-29, PROVISIONAL until Mohamed accepts)
 - Authoritative brief matrix: `docs/BRIEF-EXECUTION-TRACKER.md`; update every batch, never claim complete from docs/intention, no 95% without ≥95% independently verifiable evidence + safety/isolation pass.
@@ -163,5 +162,7 @@ Canonical: `docs/LESSONS-LEARNED.md`. Read it before every task; record new defe
   stripped from student HTML server-side (D57).
 - Canonical skill template: docs/SKILL-TEMPLATE.md. Future session
   generation must read it plus AGENTS/protocol/defects/lessons/matrix.
-- Production only on Mohamed explicit exact-release authorization;
-  reconcile file-by-file, never blind-merge Preview/synthetic worker.
+- Production per D59 (2026-12-30): deploy authorized after gates
+  (regression+QA, diff, rollback, served-version check); data/DNS/
+  payments/auth-weakening/schema/Firebase/secrets need separate explicit
+  approval. Reconcile file-by-file, never blind-merge Preview/synthetic.

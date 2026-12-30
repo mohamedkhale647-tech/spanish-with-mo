@@ -30,8 +30,11 @@ Only Mohamed marks OWNER VERIFIED/ACCEPTED; all rows below NOT RUN for owner.
 - B1 honesty: marketing hasta B1; only B1.1 8 sessions published;
   A1/A2/B1.2/B1.3 próximamente; B2 exists internally, not advertised;
   12 sublevels A1.1-B2.3, no C1/C2; 8x120=16h is not full-B1 equivalence.
-- Publishing: branch + Preview + exact-release production approval governs
-  over old direct-to-main rule. Palette is surface-specific (D17 open).
+- Publishing (Phase 0/D59): branch + Preview + production deploy authorized
+  after gates governs over old direct-to-main rule 34 (SUPERSEDED);
+  data/DNS/payments/auth-weakening/schema/Firebase/secrets still separate
+  explicit approval. Precedence: Mohamed > AGENTS > PROTOCOL > SKILL >
+  domain docs > trackers (this registry never authorizes). Palette is surface-specific (D17 open).
   Student password superseded by email-link/code; D15/D18 open.
 
 ## Brief requirements (traceable index)

@@ -11,3 +11,14 @@
 - Buttons primary/gold/ghost/destructive/disabled/busy; forms/tables/dialog/menu/nav/mobile/dark/RTL/reduced-motion contracts.
 - Alternate palette + Build Your Future REJECTED. Browser visual NOT RUN (WebGL launch policy).
 - D49B textbook/flow: 74ch measure, callouts, highlight, flow/time chips, session-material action, print rules; canonical palette only.
+
+## Phase 0 identity lock (2026-12-30)
+- Logo = Mohamed's original only (`assets/logo-mo.png`), object-contain,
+  never redrawn, stretched, circular-clipped, or replaced by a
+  globe/speech-bubble/generic icon. A larger version must come from him.
+- Palettes are surface-specific and never mixed randomly: site chrome
+  #0F2744/#FAF8F3/#C99A2E; sessions #0E3A6E/#F8F6EF/#C9A227 (hover
+  #1A5FA0, dark gold #8A6A1F, text #33404F). D17 layer audit still open.
+- One teacher shell + one student shell, same sidebar/icons/buttons,
+  current marked; mobile 390px first. Owner screenshot = regression
+  criterion (defect row + executable guard), not a cosmetic note.

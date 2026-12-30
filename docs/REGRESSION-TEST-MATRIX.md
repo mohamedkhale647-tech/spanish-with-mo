@@ -61,3 +61,14 @@ D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | D57 | node --test tests/d57-urgent-s07.test.mjs + QA html.d57-urgent-s07 | PDF Modelo=0 all sessions; S08 strip; notification link | see evidence/d57 |
 | D58 shell/home/lesson | tests/d58-shell-home-lesson.test.mjs | node --test | 4/4 PASS 2026-12-30 | browser NOT RUN |
 | D59 baseline/shell/media | tests/d59-baseline-shell-media.test.mjs | node --test | 5/5 PASS 2026-12-30 | browser NOT RUN |
+
+## Phase 0 screenshot-defect criteria (2026-12-30)
+Every owner screenshot becomes a regression criterion before closure:
+defect row (exact route, viewport, role, expected, actual, root cause) +
+executable guard reproducing that state (functional/browser where
+possible, static only if functional cannot run, then NOT RUN stated).
+Checklist per screenshot fix: same route+viewport re-measured, menus
+closed by default, no badge/toast covering controls, real API state
+(no false zero), 390px no clipping/overflow, day + true-black night,
+keyboard/focus, historical defects in scope not returned. D58/D59 rows
+above are the model; a local-only view never closes a screenshot defect.

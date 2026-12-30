@@ -736,3 +736,24 @@ IMPLEMENTED+TESTED local; production pending exact release.
 - Regression: tests/d59-baseline-shell-media.test.mjs 5/5; D40-D59
   83/83; QA html 212/0. Status: IMPLEMENTED+TESTED local; deployment
   recorded in CHANGE-LEDGER; NOT OWNER VERIFIED / NOT ACCEPTED.
+
+## PHASE0-DOCS — contradictory instruction/skill/docs (2026-12-30)
+- Route/component: AGENTS.md rule 34 vs branch/Preview/D59 production
+  gates; .agents vs .github duplicate skills; docs/SKILL.md stale
+  permission/repo/logo/palette/Build Your Future lines; panel-contract
+  stale swm-design.css + swm-v3 layer; UX skill citing missing
+  CORE-PRODUCT/CAPABILITY/PROFESSIONAL-SPEC docs; README without
+  precedence/reading order.
+- Expected: one precedence (Mohamed latest > AGENTS > DEVELOPMENT-
+  PROTOCOL > SKILL > domain docs > trackers > evidence), D59 production
+  boundary, canonical .agents skills + generated .github mirror, real
+  API/mobile/auth-privacy/status rules, screenshot defects as regression
+  criteria, original logo only (never globe/speech-bubble).
+- Actual/root cause: dated rules accumulated without superseding in
+  place; trackers and old skill text read as authorization.
+- Severity P1 process (wrong publish/auth decisions). Fix: Phase 0
+  in-place edits to instruction/skill/docs files only, no app code.
+- Regression: path/link existence script + sync-skills --check drift=0
+  + grep for superseded direct-publish wording outside SUPERSEDED notes.
+- Status IMPLEMENTED local (docs only); commit/deployment by parent;
+  NOT OWNER VERIFIED / NOT ACCEPTED.

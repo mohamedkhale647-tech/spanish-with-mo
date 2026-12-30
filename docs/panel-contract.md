@@ -56,7 +56,7 @@
 ## Sistema de diseño (tokens propios, sin bundle)
 
 - Librerías/patrones elegidos (2026-12-28): **tokens CSS propios**
-  en `assets/swm-design.css` (patrón Tailwind sin CDN ni build),
+  en `assets/swm-design-system.css` (patrón Tailwind sin CDN ni build; `swm-design.css` no existe),
   **iconos SVG inline tipo Lucide/Heroicons** (24×24, stroke 1.8,
   `currentColor`, clase `.swm-icon`; nunca emoji como icono ni
   fuente de iconos), y **modal nativo `<dialog>`** (patrón
@@ -88,7 +88,7 @@
   escritorio y una en móvil, media 16:9 sin desbordar, barra
   Repaso PDF/WhatsApp sin tapar contenido.
 - Antes de publicar un cambio en `assets/swm-theme.css` o
-  `assets/swm-design.css`, comprobar Sesión 6 y una sesión B1.1
+  `assets/swm-design-system.css`/`assets/swm-contract.css`, comprobar Sesión 6 y una sesión B1.1
   más (390px y escritorio, día y noche): pasos, audio, lectura,
   vídeo y cierre intactos. Si algo se rompe, se revierte la capa,
   no se parchea encima.
@@ -168,9 +168,10 @@ ocultando botones.
     (MIT): patron dialog/menu accesible con `<dialog>` nativo.
   - UI/UX Pro Max — https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
     (MIT): checklist 18b dentro de la identidad de Mohamed.
-- Capa unica `assets/swm-v3.css` + `assets/swm-v3.js`: sidebar
-  navy degradado, activo dorado, tarjetas radio 18 con sombra,
-  KPI con borde dorado. Al renovar se quita la capa anterior.
+- Capa `assets/swm-v3.css/js` SUPERSEDED y borrada (no existe): dueño
+  único `assets/swm-design-system.css` + `assets/swm-contract.css` +
+  `app/teacher-shell.css`. Al renovar se quita la capa anterior, nunca
+  old+new pegado ni una hoja que ninguna página carga (D59).
 
 ## Contrato de Ingeniería y UX (Mohamed, 2026-12-28, obligatorio)
 
@@ -204,3 +205,20 @@ ocultando botones.
    reemplazadas en el mismo cambio; reportar hash de commit,
    archivos tocados, pruebas de carga/navegación (móvil 390 y
    escritorio), qué no se comprobó y pasos manuales de Mohamed.
+
+## Fase 0: shell profesor / flujo alumno (2026-12-30)
+- Precedencia: Mohamed > AGENTS.md > DEVELOPMENT-PROTOCOL > SKILL.md >
+  este contrato/dominio > trackers. Producción según D59 tras puertas;
+  datos/DNS/pagos/debilitar auth/schema/Firebase/secretos, aprobación
+  separada. Regla 34 «publicar directo» SUPERSEDED.
+- Un solo shell profesor (sidebar/iconos/botones, actual marcado, menús
+  cerrados por defecto, tema Día/Noche/Sistema único, Salir a portada
+  pública) y un flujo alumno separado (solo su nivel/grupo/tareas);
+  datos del profesor jamás en pantalla de alumno. Toda página del shell
+  carga CSS+JS de tema juntos (D58: JS sin CSS = menús crudos abiertos).
+- Datos reales por API: fallo = error honesto + reintento, nunca cero
+  falso (D59); cada control responde procesando/éxito/error exacto.
+- Móvil 390px primero, drawer inerte cerrado, sin recorte. Captura de
+  Mohamed = criterio de regresión: fila de defecto + guard ejecutable
+  de esa ruta/viewport/estado antes de cerrar. Logo solo el original
+  (`assets/logo-mo.png`), nunca globo/burbuja/icono genérico.

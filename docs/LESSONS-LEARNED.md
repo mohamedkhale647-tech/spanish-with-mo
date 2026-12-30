@@ -201,3 +201,12 @@ guard/test where possible, same batch.
   bumping its version URL leaves the owner on the old build. A rule
   in a stylesheet no page loads fixes nothing. Swallowing a DB error
   into [] paints a false zero; null + errors is the honest shape.
+
+- Phase 0 docs (2026-12-30, PROVISIONAL): contradictory instructions are
+  a defect class. Rule 34 direct-publish vs branch/D59 gates, duplicate
+  .agents/.github skills hand-edited, stale paths (swm-design.css,
+  swm-v3.*, missing CORE-PRODUCT docs, logo path), old Build Your Future
+  line under its own rejection — each made agents follow the wrong rule.
+  Prevention: one precedence chain (Mohamed > AGENTS > PROTOCOL > SKILL >
+  domain > trackers), supersede in place with date, canonical skill copy
+  + generated mirror drift=0, path-existence validation in the batch.

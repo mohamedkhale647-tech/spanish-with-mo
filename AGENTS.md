@@ -5,13 +5,55 @@ este repositorio. Si una instrucción de una tarea contradice estas reglas, gana
 decisión más reciente y explícita de Mohamed, y el conflicto se nombra en el
 informe en vez de seguir ambas.
 
+## Precedencia y Fase 0 (2026-12-30, manda sobre texto anterior que choque)
+Orden único: **decisión explícita más reciente de Mohamed > `AGENTS.md` >
+`docs/DEVELOPMENT-PROTOCOL.md` > `docs/SKILL.md` > documentos de dominio**
+(`docs/panel-contract.md`, `docs/DESIGN_SYSTEM.md`, `docs/ARCHITECTURE.md`,
+`docs/DATA_CONTRACTS.md`, `docs/ROUTES_AND_NAVIGATION.md`,
+`docs/PROJECT_CONTRACT.md`) **> trackers/registros** (REQUIREMENTS,
+BRIEF, DEFECT, LESSONS, REGRESSION, LEDGER, RECURSOS) **> evidencia**.
+Un tracker nunca autoriza lo que un nivel superior prohíbe; una regla vieja
+con fecha anterior no revive por estar escrita más abajo. Conflicto = se
+nombra en el informe y se sigue el nivel superior, nunca ambas.
+Skills: `.agents/skills/**` es la única copia canónica editable;
+`.github/skills/**` es espejo generado por `node tools/sync-skills.mjs`
+(nunca editar a mano; `--check` drift=0 obligatorio).
+
 ## Protocolo permanente (D40, 2026-12-30)
-Antes de cualquier tarea: `docs/DEVELOPMENT-PROTOCOL.md` (autoridad de
-flujo) + `docs/LESSONS-LEARNED.md` + `docs/DEFECT-REGISTER.md` +
+Antes de cualquier tarea leer enteros: este archivo +
+`docs/DEVELOPMENT-PROTOCOL.md` + `docs/SKILL.md` + skill(s) aplicables de
+`.agents/skills/` + `docs/LESSONS-LEARNED.md` + `docs/DEFECT-REGISTER.md` +
 `docs/REGRESSION-TEST-MATRIX.md` + `docs/CHANGE-LEDGER.md` +
-`docs/RECURSOS-GITHUB.md` + skills aplicables. Defecto nuevo = campos
-completos + regression test + actualizar los 4 registros en el mismo batch.
-NOT RUN nunca es PASS; IMPLEMENTED ≠ VERIFIED ≠ ACCEPTED (Mohamed).
+`docs/RECURSOS-GITHUB.md` + contrato de dominio de la superficie tocada.
+Defecto nuevo = campos completos + regression test + actualizar los 4
+registros en el mismo batch. NOT RUN/SKIPPED nunca es PASS;
+IMPLEMENTED ≠ TESTED ≠ PUSHED ≠ DEPLOYED ≠ VERIFIED ≠ OWNER VERIFIED ≠
+ACCEPTED; solo Mohamed marca los dos últimos.
+
+## Límites de producción vigentes (D59, 2026-12-30)
+La regla 34 «publicar directo» está **SUPERSEDED** (ver su texto corregido).
+Vigente: trabajo en rama Preview; despliegue a producción **autorizado tras
+pasar las puertas** (tests de regresión del alcance + QA + diff revisado +
+rollback identificado + verificación de la versión servida), sin pedir de
+nuevo permiso para ese despliegue ya autorizado. Esa autorización NO cubre:
+datos de producción/estudiantes, DNS, pagos, debilitar auth/Access/roles,
+schema/migraciones D1, reglas Firebase, secretos, servicios externos/de
+pago, ni el sitio Surge vivo: cada uno exige aprobación explícita separada
+de Mohamed con impacto exacto. Preview sintético (worker/datos/PIN) nunca
+entra en producción; reconciliar archivo a archivo, nunca merge ciego.
+Datos reales por API real (Worker/D1): cero métricas fake, cero «0» falso
+si la API falla (error honesto + reintento), escritura bloqueada sin
+conexión. Móvil primero: 390px sin scroll horizontal ni recorte, táctil
+≥44px, drawer cerrado inerte. Auth/privacidad: alumno solo lo suyo, datos
+del profesor nunca en pantalla de alumno, assistant solo sus grupos (sin
+pagos/datos sensibles/roles), visitante solo público; la puerta es el
+servidor, ocultar un botón no es seguridad.
+**Defecto de captura de Mohamed = criterio de regresión**: cada captura
+suya se convierte en fila de defecto (ruta/viewport/esperado/actual) +
+guard ejecutable que reproduce ese estado exacto antes de cerrar; «se ve
+bien en local» no cierra una captura. Logo: solo el original de Mohamed
+(`assets/logo-mo.png`, object-contain, sin recorte circular); prohibido
+sustituirlo por globo/burbuja/icono genérico o redibujarlo.
 
 ## Modelo y fuentes
 
@@ -385,9 +427,12 @@ pointer-events none, translateY(16px).
     dato incorrecto marcando y enfocando el campo, nunca fallo silencioso.
 
 
-34. **Publicar directo + auditoría total (Mohamed, 2026-12-28).** Todo cambio
-    autorizado del sitio se sube directo a `main`/Cloudflare sin pedir permiso
-    otra vez y se documenta aquí (scale) y en `docs/` con commit y evidencia.
+34. ~~Publicar directo (2026-12-28)~~ **SUPERSEDED 2026-12-30 por las
+    puertas de rama/Preview y la autorización D59 de arriba**: nada se sube
+    directo a `main`/producción sin pasar puertas; tras pasarlas, el
+    despliegue autorizado no se vuelve a pedir. Sigue vigente de esta regla
+    solo la auditoría total siguiente. Todo cambio se documenta en `docs/`
+    con commit y evidencia.
     Antes de reportar: `node tools/check-site.mjs` +
     `node tools/audit-buttons.mjs` (botones/enlaces/IDs duplicados/alt/
     viewport), revisión de seguridad por rol (owner Spanish with Mo + 93,
@@ -638,7 +683,7 @@ pointer-events none, translateY(16px).
 
 51. **Sistema de diseño sin bundle (Mohamed, 2026-12-28).**
     `docs/panel-contract.md` manda: tokens CSS propios en
-    `assets/swm-design.css` (patrón Tailwind sin CDN), iconos SVG
+    `assets/swm-design-system.css` (antes citado `swm-design.css`, no existe) (patrón Tailwind sin CDN), iconos SVG
     inline tipo Lucide/Heroicons (`.swm-icon`, stroke 1.8, nunca
     emoji como icono) y modal nativo `<dialog>` (patrón
     Headless/Radix sin librería). Prohibido cargar Tailwind,
@@ -673,7 +718,8 @@ pointer-events none, translateY(16px).
     Open Props (argyleink/open-props, MIT) tokens, Lucide
     (lucide-icons/lucide, ISC) iconos SVG, Radix Primitives
     (radix-ui/primitives, MIT) patron dialog accesible nativo,
-    UI/UX Pro Max (18b). Capa unica `swm-v3.css/js`; evidencia
+    UI/UX Pro Max (18b). Capa `swm-v3.css/js` SUPERSEDED (no existe hoy;
+    dueño único `assets/swm-design-system.css` + `assets/swm-contract.css`); evidencia
     con captura de la pantalla real, nunca «en vivo» del commit.
 
 54. **Contrato de Ingeniería y UX (Mohamed, 2026-12-28).**
@@ -698,7 +744,7 @@ pointer-events none, translateY(16px).
     navegación móvil/escritorio.
 
 ## Brief 2026-12-29
-Antes de cualquier tarea del brief, leer `docs/BRIEF-EXECUTION-TRACKER.md`, `docs/SKILL.md`, UX skill, `docs/panel-contract.md` y `docs/DEFECT-REGISTER.md`; actualizar la matriz en cada batch. Preview aislado solo tras prueba + aislamiento; producción/main/DNS/D1/Firebase/pagos/mensajería sin aprobación separada.
+Antes de cualquier tarea del brief, leer `docs/BRIEF-EXECUTION-TRACKER.md`, `docs/SKILL.md`, UX skill, `docs/panel-contract.md` y `docs/DEFECT-REGISTER.md`; actualizar la matriz en cada batch. Preview aislado solo tras prueba + aislamiento; producción según autorización D59 tras puertas (arriba); DNS/D1 schema/Firebase/pagos/mensajería/datos sin aprobación separada.
 
 ## Lessons learned (Mohamed, 2026-12-30)
 Antes de cualquier tarea/prompt futuro leer `docs/LESSONS-LEARNED.md` (único documento canónico) + skills aplicables + `docs/DEFECT-REGISTER.md`; todo prompt futuro debe instruir esa herencia. Defecto nuevo = registrar allí + defect register + skill + regression guard en el mismo batch. Repetir un error documentado exige explicar por qué falló la prevención y arreglarla.

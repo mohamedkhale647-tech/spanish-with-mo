@@ -25,7 +25,7 @@ contrastar contenido, sin copiarlo en bloque.
 | 10 | Wiktionary / wiktextract (kaikki.org) | CC BY-SA 4.0 | Verificar palabras, género, plurales y conjugaciones | Solo verificación. Cautela: CC BY-SA es share-alike; no copiar definiciones al contenido comercial sin revisar la licencia | Verificación con cautela |
 | 11 | LanguageTool | LGPL-2.1+ | Revisión de gramática/ortografía en español antes de publicar | Servicio/herramienta externa de revisión; no se incrusta en el sitio | Comprobación |
 | 12 | spaCy | MIT | Nivel y frecuencia de vocabulario para que el contenido coincida con B1.1 | Análisis externo sobre el texto de las sesiones | Comprobación |
-| 13 | ESLint + Prettier | MIT | Errores de JS y formato consistente del código | Herramientas de desarrollo; sin `package.json` en el repo para no tocar el deploy de Cloudflare | Comprobación |
+| 13 | ESLint + Prettier | MIT | Errores de JS y formato consistente del código | Herramientas dev-only en `package.json` (pinneadas, nada se despliega a alumnos) | Comprobación |
 | 14 | html-validate | MIT | Etiquetas rotas (`<div>` sin cerrar) y HTML inválido | Equivalente ligero ya incluido: `node tools/check-site.mjs` (Node built-in, sin dependencias) | Aplicado ahora (versión ligera propia) |
 | 15 | AGENTS.md de este repo | — | Reglas vinculantes para cualquier AI agent: modelo Sesión 6, fuentes, verificación e informe | Es el archivo `AGENTS.md` en la raíz; se lee antes de tocar nada | Aplicado ahora |
 
@@ -37,8 +37,8 @@ contrastar contenido, sin copiarlo en bloque.
 node tools/check-site.mjs
 ```
 
-Sin dependencias ni `package.json`: usa solo Node built-in, así que no cambia
-el build (`None`) ni el deploy (`npx wrangler deploy`) de Cloudflare. Verifica
+check-site usa solo Node built-in; el `package.json` del repo es dev-only
+(QA toolchain pinneada) y no cambia el deploy de Cloudflare. Verifica
 en las sesiones B1.1: etiquetas `div`/`section`/`details` sin cerrar,
 distribución de claves A/B/C por sesión, placeholders `DESDE EL INICIO` /
 frase literal pendiente, y enlaces internos obvios rotos. Sale con código 1 si
