@@ -5,7 +5,7 @@
 <link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
 
-<link rel="stylesheet" href="../teacher-shell.css?v=20261229-task1closure1">
+<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1">
 
 <script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
@@ -124,7 +124,7 @@ html[data-swm-theme="dark"] .msg[role=alert]{background:#000}
 <header class="top">
 <button class="btn" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-profesor"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="swm-gsearch"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-<input data-global-search type="text" inputmode="search" autocomplete="off" placeholder="Buscar: tareas, alumnos, calendario..." aria-label="Buscar en el panel"></div>
+<input data-global-search type="text" inputmode="search" autocomplete="off" placeholder="En todo el panel: tareas, alumnos…" aria-label="Buscar en todo el panel"></div>
 <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1</small></div></div>
 </header>
 <main class="content" id="contenido" tabindex="-1">
@@ -133,7 +133,6 @@ html[data-swm-theme="dark"] .msg[role=alert]{background:#000}
 <p class="sub" id="today">Datos reales de tu escuela, en una sola carga ligera.</p>
 <div class="quick">
 <a class="btn gold" href="/app/alumnos/">Gestión de alumnos</a>
-<a class="btn navy" href="/app/calendario/">Sesión de hoy</a>
 <a class="btn" href="/app/tareas/">Tareas y entregas</a>
 <a class="btn" href="/app/rendimiento/">Rendimiento</a>
 <a class="btn" href="/sesiones/">Sesiones B1.1</a>
@@ -153,7 +152,7 @@ html[data-swm-theme="dark"] .msg[role=alert]{background:#000}
 <p class="hint">Pulsa un nivel para ver sus alumnos.</p><div class="niveles" id="niveles"></div></section>
 <section class="card" aria-labelledby="t-sols"><h2 id="t-sols">Solicitudes nuevas</h2>
 <p class="hint">Pendientes de aprobar en Gestión de alumnos.</p><div id="sols"></div>
-<p><a class="btn navy" href="/app/alumnos/">Aprobar solicitudes</a></p></section>
+<p><a class="btn navy" href="/app/alumnos/?tab=solicitudes">Aprobar solicitudes</a></p></section>
 </div>
 <section class="card" aria-labelledby="t-subs"><h2 id="t-subs">Últimas entregas</h2><div id="subs"></div>
 <p><a class="btn" href="/app/tareas/">Revisar en Tareas</a></p></section>
@@ -236,6 +235,6 @@ onAuthStateChanged(auth,async u=>{
  }catch(e){gateError("No se pudo cargar el resumen.","Revisa tu sesión o pulsa Reintentar.")}finally{if(timer)clearTimeout(timer)}
 });
 </script>
-<script type="module" src="../teacher-shell.js?v=20261229-searchshape1"></script>
+<script type="module" src="../teacher-shell.js?v=20261230-d30teacher1"></script>
 <script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script><!-- swm-teacher-plain-visible-20261229 -->
 </body></html>

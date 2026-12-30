@@ -262,7 +262,7 @@ const storeGet=(k,d="")=>{try{return localStorage.getItem(k)||d}catch(e){return 
 const storeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 async function signal(type,text,extra={}){await addDoc(collection(db,"ent_Signal"),{type,group:grp(),level:$("lvl").value,session:Number($("sess").value),text,from:"profesor",created_at:new Date().toISOString(),...extra})}
 function fillSelects(){
- const groups=[...new Set(["A","B","C","D",...students.map(groupHerr)].filter(Boolean))].sort();
+ const groups=[...new Set([...(window.__d1Groups||[]),...students.map(groupHerr)].filter(Boolean))].sort(); if(!groups.length)groups.push("A"); // D36 real D1 group names
  const saved=storeGet("swm_alumnos_group","A");
  for(const id of["grp","pGrp"]){const el=$(id),cur=el.value||saved;el.innerHTML=groups.map(g=>`<option ${g===cur?"selected":""}>${esc(g)}</option>`).join("")}
  const nxAuto=nextClassHerr(),autoSess=String((nxAuto&&slotSessionHerr(nxAuto))||1);
@@ -373,7 +373,7 @@ async function load(user){
  const grab=async(n,label)=>{try{const snap=await getDocs(collection(db,n));return snap.docs.map(d=>({id:d.id,...d.data()}))}catch(e){loadErrors.push(label||n);return null}};
  const [studentsRaw,subsRaw,absRaw,slotsRaw]=await Promise.all([grab("students","estudiantes"),grab("ent_Submission","entregas"),grab("absences","ausencias"),grab("ent_ClassSlot","clases programadas")]);
  students=studentsOfHerr(studentsRaw);subs=subsOfHerr(subsRaw);abs=absOfHerr(absRaw);slots=slotsOfHerr(slotsRaw);
- try{const d1=await apiHerr("GET","/api/sessions");const rows=(d1.items||[]).map(x=>({id:"d1-"+x.id,date:String(x.starts_at||"").slice(0,10),time:String(x.starts_at||"").slice(11,16),group:x.grupo,title:x.topic,status:x.status,session:Number((String(x.topic||"").match(/Sesión 0?([1-8])\b/)||[])[1])||undefined,level:"B1.1"}));
+ try{const gg=await apiHerr("GET","/api/groups");window.__d1Groups=(gg.items||[]).map(x=>x.name).filter(Boolean)}catch(e){} try{const d1=await apiHerr("GET","/api/sessions");const rows=(d1.items||[]).map(x=>({id:"d1-"+x.id,date:String(x.starts_at||"").slice(0,10),time:String(x.starts_at||"").slice(11,16),group:x.grupo,title:x.topic,status:x.status,session:Number((String(x.topic||"").match(/Sesión 0?([1-8])\b/)||[])[1])||undefined,level:"B1.1"}));
   slots=slotsOfHerr([...rows,...slots]);loadErrors=loadErrors.filter(x=>x!=="clases programadas")}catch(e){}
  if(!students.length){const alt=await grab("allowed_students","estudiantes autorizados");
   if(alt!==null){students=studentsOfHerr(alt);loadErrors=loadErrors.filter(x=>x!=="estudiantes")}}

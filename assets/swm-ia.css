@@ -1,5 +1,5 @@
 /* swm-ia-redesign-20261230: smallest IA layer. Patterns: Open edX/Moodle course discovery (study only, AGPL/GPL), shadcn tokens/states (MIT), Radix focus/dialog behavior (MIT), Lucide inline icons (ISC). Vanilla, no dependency. */
-:root{--ia-navy:#0F2744;--ia-cream:#FAF8F3;--ia-gold:#C99A2E;--ia-gold-dark:#8A6A1F;--ia-ink:#243447;--ia-muted:#52677D;--ia-line:#E7DFC8;--ia-radius:20px}
+:root{--ia-navy:#0F2744;--ia-cream:#FAF8F3;--ia-gold:#C99A2E;--ia-gold-dark:#8A6A1F;--ia-ink:#243447;--ia-muted:#52677D;--ia-line:#E7DFC8;--ia-radius:20px;--ia-space-1:4px;--ia-space-2:8px;--ia-space-3:12px;--ia-space-4:16px;--ia-space-5:24px;--ia-space-6:32px;--ia-space-7:48px;--ia-radius-sm:12px;--ia-radius-md:16px;--ia-shadow:0 14px 36px rgba(15,39,68,.12);--ia-focus:0 0 0 3px rgba(201,154,46,.55);--ia-touch:48px;--ia-content:1180px}
 .ia-discovery{margin:8px 0 34px;background:var(--ia-navy);color:#fff;border-radius:28px;padding:clamp(24px,4vw,44px);overflow:hidden}
 .ia-discovery .ia-kicker{color:#E3C565;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
 .ia-discovery h2{color:#fff;margin:0 0 10px;font-size:clamp(30px,4.5vw,50px);line-height:1.05;max-width:16ch}
@@ -9,7 +9,7 @@
 .ia-level b{display:block;color:var(--ia-navy);font-size:44px;line-height:1}
 .ia-level span{display:block;font-weight:800;color:var(--ia-gold-dark);margin:10px 0 6px}
 .ia-level p{line-height:1.55;margin:0}.ia-level em{display:inline-flex;margin-top:16px;font-style:normal;font-weight:800;color:var(--ia-navy)}
-.ia-level:focus-visible,.ia-card a:focus-visible,.ia-crumb a:focus-visible,.ia-mobile a:focus-visible,.ia-mobile button:focus-visible{outline:3px solid var(--ia-gold);outline-offset:3px}
+.ia-level:focus-visible,.ia-card a:focus-visible,.ia-crumb a:focus-visible,.ia-mobile a:focus-visible,.ia-mobile button:focus-visible{outline:3px solid var(--ia-gold-dark);outline-offset:3px}
 .ia-shell{min-height:100vh;background:var(--ia-cream);color:var(--ia-ink)}
 .ia-top{position:sticky;top:0;z-index:40;background:rgba(250,248,243,.96);border-bottom:1px solid var(--ia-line);backdrop-filter:blur(10px)}
 .ia-top-in{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
@@ -49,10 +49,10 @@ html[data-swm-theme="dark"] .ia-card:not(.is-active),html[data-theme="dark"] .ia
    Patterns adapted, no dependency: Web Awesome/Shoelace drawer+tokens,
    Spectrum/USWDS hierarchy+focus, Preline mobile nav, Radix dialog/menu
    behavior, shadcn states, Lucide inline icons. Brand tokens only. */
-:root{--ia-space-1:4px;--ia-space-2:8px;--ia-space-3:12px;--ia-space-4:16px;--ia-space-5:24px;--ia-space-6:32px;--ia-space-7:48px;--ia-radius-sm:12px;--ia-radius-md:16px;--ia-shadow:0 14px 36px rgba(15,39,68,.12);--ia-focus:0 0 0 3px rgba(201,154,46,.55);--ia-touch:48px;--ia-content:1180px}
+/* D17: tokens merged into the single :root above (values preserved) */
 html{scroll-padding-top:96px}
 body{overflow-x:clip}
-:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--ia-gold);outline-offset:2px}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--ia-gold-dark);outline-offset:2px}
 :where(button,.btn,input,select,textarea){min-height:var(--ia-touch)}
 :where(input,select,textarea){font-size:16px}
 .ia-menu-btn{display:none}
@@ -157,7 +157,7 @@ html[data-swm-theme="dark"] .journey a b{background:var(--ia-gold);color:var(--i
 .ia-path{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 22px;padding:0}
 .ia-path a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--ia-line);border-radius:999px;background:#fff;color:var(--ia-navy);font-weight:800;text-decoration:none}
 .ia-path li.on a{background:var(--ia-navy);color:#fff;border-color:var(--ia-navy)}
-.ia-path a:focus-visible{outline:3px solid var(--ia-gold);outline-offset:2px}
+.ia-path a:focus-visible{outline:3px solid var(--ia-gold-dark);outline-offset:2px}
 html[data-swm-theme="dark"] .ia-path a{background:#111;color:#fff;border-color:#333}
 html[data-swm-theme="dark"] .ia-path li.on a{background:var(--ia-gold);color:var(--ia-navy)}
 /* Botones: un sistema, estados reales, sin fake */
@@ -194,3 +194,15 @@ p{text-wrap:pretty}
 [dir="rtl"] .ia-crumb,[dir="rtl"] .crumb{direction:rtl}
 [dir="rtl"] .ia-arrow,[dir="rtl"] .ls-arrow{display:inline-block;transform:scaleX(-1)}
 [dir="rtl"] input[type="email"],[dir="rtl"] input[type="url"],[dir="rtl"] input[type="tel"]{direction:ltr;text-align:left}
+
+/* D30 student/design: dark IA text was navy/muted on true black.
+   Same tokens, readable values only; light unchanged. */
+html[data-swm-theme="dark"] .ia-top nav a{color:#EAF1F8}
+html[data-swm-theme="dark"] .ia-top nav a[aria-current]{background:var(--ia-gold);color:var(--ia-navy)}
+html[data-swm-theme="dark"] .ia-lead,html[data-swm-theme="dark"] .ia-crumb{color:#C9D4E2}
+html[data-swm-theme="dark"] .ia-crumb a{color:#E3C565}
+html[data-swm-theme="dark"] .ia-card:not(.is-active) h2,html[data-swm-theme="dark"] .ia-card:not(.is-active) .ia-code{color:#fff}
+html[data-swm-theme="dark"] .ia-home-links a{background:#111;color:#fff;border-color:#333}
+.ia-crumb [aria-current="page"],.crumb [aria-current="page"]{font-weight:850}
+.ia-mobile a.on{background:var(--ia-gold);color:var(--ia-navy)}
+.mobile-nav button.on{background:var(--ia-gold);color:var(--ia-navy)}

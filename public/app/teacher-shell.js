@@ -32,8 +32,8 @@ var SEARCH_EXTRA=[
 ['/app/alumnos/?tab=solicitudes','Solicitudes','Pedidos de acceso pendientes','solicitudes pedidos acceso pendientes aprobar'],
 ['/app/alumnos/?tab=roles','Roles','Profesor, asistente y permisos','roles permisos asistente equipo'],
 ['/app/herramientas/','Asistencia','Pasar lista de la clase','asistencia pasar lista ausencias presentes'],
-['/app/alumnos/','Pagos y cuotas','En la ficha de cada alumno','pagos cuotas precio abonos'],
-['/app/alumnos/','Tests de nivel','Resultados nuevos por revisar','tests test nivel examen resultados'],
+['/app/alumnos/?tab=alumnos','Pagos y cuotas','En la ficha de cada alumno','pagos cuotas precio abonos'],
+['/app/alumnos/?tab=solicitudes','Tests de nivel','Resultados nuevos por revisar','tests test nivel examen resultados'],
 ['/expresiones/','Expresiones','Expresiones de la vida diaria','expresiones frases vocabulario'],
 ['/es/videos/','Vídeos','Entrevistas y conversaciones reales','videos video entrevistas clips'],
 ['/es/test-nivel.html','Test de nivel','Comprueba tu nivel','test nivel examen prueba']];

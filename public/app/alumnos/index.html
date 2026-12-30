@@ -642,7 +642,7 @@ function viewTareas(){
   +`<div class="card"><h2>Tareas y entregas</h2><p class="em">Acceso rápido a revisión, tarea grupal y registro de errores. Los comentarios IA siempre son borrador: tú apruebas antes de enviar.</p>
    <div class="row"><a class="btn navy" href="/app/tareas/">Abrir Tareas y entregas</a>
    <button class="btn" type="button" data-action="taskGroup"${d1Guard()}>Enviar tarea grupal</button>
-   <a class="btn" href="/app/profesor/" id="exportBi"${PanelState.canD1()?"":" aria-disabled=\"true\" title=\""+esc(PanelState.reasonD1())+"\""}>Exportar BI</a></div></div>`
+   <a class="btn" href="/app/profesor/" id="exportBi"${PanelState.canD1()?"":" aria-disabled=\"true\" title=\""+esc(PanelState.reasonD1())+"\""}>Resumen</a></div></div>`
   +`<div class="card"><h2>Entregas recientes</h2>${subList}</div>`
   +`<div class="card"><h2>Tareas publicadas</h2>${taskList}</div>`
   +`<div class="card"><h2>Registrar error en clase · rápido</h2>

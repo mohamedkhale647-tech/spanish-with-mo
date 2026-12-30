@@ -380,3 +380,13 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
 - Open: cross-group teacher double-booking policy (Mohamed), legacy
   ent_ClassSlot migration/cutover, next-class time-of-day grace,
   Playwright/axe/Lighthouse NOT RUN, production exact approval only.
+- D36 batch2 (specialist audits 1+2): teacher-*.js was internal+
+  assetsignored = staff shell dead in production candidate, Preview
+  hid it -> kind teacher + assistant asset allowed + guard updated.
+  Zoom join link now in /api/my-sessions (D1 settings) + panel
+  Entrar a Zoom. Fake 40% progreso removed. IA/pages focus dark
+  gold. Repaso dock lesson-only. Herramientas real D1 group names.
+  Assistant notifications read scope. Exportar BI->Resumen, deep
+  links solicitudes. Open: acceso Firestore duplicate form,
+  rendimiento Firestore-only, tareas draft wipe, alumnos role-aware
+  tabs, bell/pending nav, next-class time-of-day.

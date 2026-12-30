@@ -311,7 +311,7 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
    puede bloquearlo o el alumno cancelar); WhatsApp abre el chat pero el
    PDF no se adjunta solo: hay que adjuntarlo y pulsar enviar allí. */
 (function(){
- if(!/\/es\/clase\/b11-s0[1-8]-|\/sesiones\//.test(location.pathname))return;
+ if(!/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname))return; // D36 dock only inside a lesson
  var TXT={
   es:{region:'Repaso de la sesión',pdf:'Repaso PDF: descargar actividades',wa:'Compartir con Mo por WhatsApp',waLabel:'Compartir tu repaso con Mo por WhatsApp (se abre WhatsApp: adjunta el PDF y pulsa enviar allí)',no:'Repaso PDF no disponible ahora. Inténtalo otra vez.',creando:'Creando tu Repaso PDF…',abierta:'Se abrió la descarga del Repaso PDF: revisa tus descargas. Si no bajó, pulsa otra vez.',error:'No se pudo crear el Repaso PDF. Inténtalo otra vez.',waNota:'Si se abrió WhatsApp, adjunta tu Repaso PDF y pulsa enviar allí para que Mo lo reciba.',hola:'Hola Mo, te comparto mi repaso de '},
   en:{region:'Session review',pdf:'Review PDF: download activities',wa:'Share with Mo on WhatsApp',waLabel:'Share your review with Mo on WhatsApp (WhatsApp opens: attach the PDF and press send there)',no:'Review PDF is not available right now. Try again.',creando:'Creating your review PDF…',abierta:'The review PDF download started: check your downloads. If it did not download, press again.',error:'The review PDF could not be created. Try again.',waNota:'If WhatsApp opened, attach your review PDF and press send there so Mo receives it.',hola:'Hi Mo, here is my review of '},
