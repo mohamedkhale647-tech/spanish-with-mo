@@ -218,7 +218,7 @@ export default {
       if (request.method !== "GET") return json({ ok: false, error: "Vista previa: no se guarda nada." }, 403);
       return json({ ok: false, error: "No disponible en esta vista previa." }, 404);
     }
-    const media = swmMediaResponse(path);
+    const media = (request.method==="GET"||request.method==="HEAD") ? swmMediaResponse(path) : null;
     if (media) return media;
     const lesson = await lessonPage(request, env, path);
     if (lesson) return lesson;

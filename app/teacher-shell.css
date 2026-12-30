@@ -249,4 +249,4 @@ html body .swm-lang.open .swm-lang-menu{display:block}
 html body .swm-theme-menu.open .swm-theme-list{display:grid}
 html body .swm-theme-list .swm-theme-check{opacity:0}
 html body .swm-theme-list [aria-checked="true"] .swm-theme-check{opacity:1}
-html body .content h1{font-size:clamp(26px,4vw,34px);line-height:1.15}
+html body .content h1{font-size:clamp(26px,4vw,34px)!important;line-height:1.15}

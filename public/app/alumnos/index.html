@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spanish with Mo · Gestión de alumnos</title>
 <meta name="description" content="Spanish with Mo · Gestión de alumnos — Panel del profesor: solicitudes, alumnos, niveles, sesiones Zoom y tareas.">
-<link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="/assets/logo-mo.png"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
 <link rel="stylesheet" href="../teacher-shell.css?v=20261230-d59">
 <link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d59"><script src="/assets/swm-theme.js?v=20261230-d59"></script>
@@ -343,7 +343,7 @@ async function apiD1(method,path,body){
  const j=r.json||{};
  /* swm-teacher-raw-error-visible-20261229 */
  return r.ok&&j.ok!==false?{ok:true,...j}
-  :{ok:false,status:r.status,error:r.status===403?"tu correo de acceso no tiene permiso de profesor para esta acción":r.status===401?"vuelve a entrar con tu cuenta de profesor":"No se confirmó la acción; revisa antes de repetirla"};
+  :{ok:false,status:r.status,error:(r.status===409||r.status===400)&&typeof j.error==="string"&&j.error?j.error:r.status===403?"tu correo de acceso no tiene permiso de profesor para esta acción":r.status===401?"vuelve a entrar con tu cuenta de profesor":"No se confirmó la acción; revisa antes de repetirla"};
 }
 async function grabFB(name,label){
  try{const s=await withTimeout(getDocs(collection(db,name)),8000);
@@ -357,7 +357,7 @@ const phoneOf=s=>{const d=String((s&&typeof s==="object"?(s.phone||s.telefono||s
    duplicados una vez, estado/nivel sin inventar, ids y enlaces validados. */
 const objAl=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:null;
 const txtAl=(v,fb="")=>typeof v==="string"&&v.trim()?v.trim():fb;
-const normAl=v=>txtAl(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const normAl=v=>txtAl(v).toLowerCase().replace(/^grupo\s+/,"").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const emailAl=v=>{const e=txtAl(v).toLowerCase();return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)?e:""};
 const idAl=v=>{const n=typeof v==="number"?v:(typeof v==="string"&&/^\d+$/.test(v.trim())?Number(v):NaN);return Number.isInteger(n)&&n>0?n:null};
 const cntAl=v=>{const n=typeof v==="number"?v:(typeof v==="string"&&/^\d+$/.test(v.trim())?Number(v):NaN);return Number.isInteger(n)&&n>=0?n:null};
@@ -721,7 +721,7 @@ function render(){
  $("subtitle").textContent=new Date().toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"})
   +" · "+(loadErrors.some(x=>/alumnos de|accesos de/.test(x))?"—":students.length)+" alumno(s) · "+(loadErrors.some(x=>x.includes("alumnos de tu cuenta"))?"—":pending().length)+" solicitud(es) pendiente(s)";
  $("tabs").innerHTML=TABS.filter(t=>(PanelState.myRole!=="assistant"||!["roles","solicitudes"].includes(t[0]))&&(t[0]!=="roles"||PanelState.myRole==="owner")).map(t=>`<button class="tab ${PanelState.tab===t[0]?"on":""}" type="button" role="tab" aria-selected="${PanelState.tab===t[0]}" data-tab="${t[0]}">${svg(IC[t[0]])}${t[1]}${t[0]==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`).join("");
- $("sideNav").innerHTML=SIDE.filter(x=>PanelState.myRole!=="assistant"||!["TAB:solicitudes","/app/rendimiento/"].includes(x[0])).map(x=>{
+ $("sideNav").innerHTML=SIDE.filter(x=>PanelState.myRole!=="assistant"||!["TAB:solicitudes","/app/rendimiento/","/app/acceso/","/app/herramientas/"].includes(x[0])).map(x=>{
   if(x[0].startsWith("TAB:")){const tab=x[0].slice(4);
    return `<button type="button" class="${PanelState.tab===tab?"on":""}" ${PanelState.tab===tab?'aria-current="page"':""} data-tab="${tab}">${svg(IC[x[2]])}<span>${x[1]}</span>${tab==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`}
   return `<a href="${x[0]}">${svg(IC[x[2]])}<span>${x[1]}</span></a>`}).join("");

@@ -33,3 +33,13 @@ test('D59 duplicate controls removed, assistant cannot open Herramientas',()=>{
  assert.ok(!read('app/calendario/index.html').includes('langBtn'));
  assert.ok(!read('app/rendimiento/index.html').includes('collapseBtn'));
  assert.ok(read('app/teacher-shell.js').includes('a[href="/app/herramientas/"]'));});
+test('D59b review P1s: 409 message, assistant search, canonical nav, preview worker imports',async()=>{
+ assert.ok(read('app/alumnos/index.html').includes('r.status===409'));
+ assert.ok(read('app/teacher-shell.js').includes('Asistencia'));
+ for(const f of ['app/acceso/index.html','app/herramientas/index.html'])
+  assert.ok(read(f).includes('["Contenido B1.1","/sesiones/"]'),f);
+ const pw=(await import('../preview/worker.js')).default;
+ const r=await pw.fetch(new Request('https://x.invalid/assets/logo-mo.png'),{ASSETS:{fetch:async()=>new Response('x',{status:404})}});
+ assert.equal(r.status,200);assert.equal((await r.arrayBuffer()).byteLength,19306);
+ const post=await pw.fetch(new Request('https://x.invalid/assets/logo-mo.png',{method:'POST'}),{ASSETS:{fetch:async()=>new Response('x',{status:404})}});
+ assert.equal(post.status,404);});
