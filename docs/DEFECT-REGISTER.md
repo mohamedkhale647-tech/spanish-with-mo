@@ -526,3 +526,16 @@ teacher shell separate by role (intentional), public header separate.
   (worker producción candidato local). NOT RUN: Playwright/axe/Lighthouse,
   medición Mohamed, D1 producción. Pendiente decisión: herramientas legacy,
   cross-group, multi-teacher, dead-file deletion.
+
+## D44 — Mobile nav/drawer duplicated ownership (2026-12-30)
+- Route/component: student shells app/student.js + assets/swm-pages.js
+  (panel/sesiones/catalog mobile). Reproduction: same mobile-nav markup and
+  drawer logic copied in both; fixing one left the other stale.
+- Expected: one authoritative owner. Actual: two verbatim copies.
+- Root cause: D43 unified NAV data only; behaviour stayed duplicated.
+- Severity/priority: P1 architecture. Fix: MOBILE_NAV + mobileNavHtml +
+  initDrawer in assets/swm-student-nav.js; both consumers migrated, same
+  routes/icons/aria-current/inert/scrim/scroll-lock/focus-trap/Escape/900px.
+- Regression: tests/d44-mobile-nav-drawer.test.mjs (functional fake-DOM)
+  + guard html.d44-mobile-nav-drawer. Evidence docs/evidence/d44-20261230/.
+- Status: FIXED-PREVIEW pending deployment verification below.

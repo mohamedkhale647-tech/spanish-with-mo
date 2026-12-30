@@ -8,6 +8,7 @@ Counts at D43 inventory: 146 HTML, 35 JS, 17 CSS (excl. public/node_modules),
 | Function | Existing location | Data source | Roles | New destination | Migration | Regression |
 |---|---|---|---|---|---|---|
 | Public home/levels/method/FAQ/contact | index.html, niveles/, metodo/, preguntas/, contacto/ | static + D35 honest availability | visitor | same routes, footer/theme D42 | in progress D42 | d42 test, check-site |
+| Mobile nav + drawer | student.js + swm-pages.js copies | static | student | **swm-student-nav.js MOBILE_NAV/initDrawer (D44)** | migrated D44 | tests/d44-mobile-nav-drawer |
 | Student nav 14 destinations | app/student.js + assets/swm-pages.js | static NAV | student/staff preview | **assets/swm-student-nav.js single owner (D43)** | migrated D43 | tests/d43-architecture-parity |
 | Student panel/courses/calendar/tasks/progress/review/notifications/profile | app/student.js shells | D1 APIs + Firestore legacy read | active B1.1/pending | same shells, canonical nav | parity kept | qa d36-d38, audit-buttons |
 | Lessons B1.1 overview + 7 sections | es/clase/* + Worker extraction | static source, D1 gate | active B1.1/staff | /sesiones/b1/b1-1/0N/[section] | done D27/D29 | qa, check-site |
@@ -32,7 +33,6 @@ Counts at D43 inventory: 146 HTML, 35 JS, 17 CSS (excl. public/node_modules),
   preferences/drafts only; Preview synthetic isolated.
 - Ops: Preview branch + Access PIN, deployment/version verification,
   rollback = previous Worker version, production exact-release approval.
-- Remaining unification (next batches, parity-gated): swm-theme ownership
-  split, swm-ia niveles/unidades body replacement, lesson step-nav owners,
+- Remaining unification (next batches, parity-gated): swm-theme ownership split (mobile-nav/drawer migrated D44), swm-ia niveles/unidades body replacement, lesson step-nav owners,
   teacher-shell static nav rewrite, herramientas legacy writers, CSS tokens.
   Deletion of dead layers only with Mohamed batch approval.

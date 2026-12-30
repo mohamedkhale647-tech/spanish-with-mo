@@ -147,3 +147,8 @@ guard/test where possible, same batch.
   owner or they false-FAIL. Zoom host validation must be identical in
   POST/PATCH/start/settings. Assistant write guard must resolve every
   resource id in body (session_id), not only student_id.
+
+## D44 mobile nav/drawer (2026-12-30)
+- Unifying nav data is not unifying nav behaviour: markup + drawer state
+  machine must move to the same owner, with a functional test executing
+  open/close/Escape/inert, not only static includes.

@@ -5,7 +5,7 @@ B=browser. NOT RUN / SKIPPED never counts as PASS. Update same batch as fix.
 
 | ID | Defect | Type | Command | Covers | Last result |
 |---|---|---|---|---|---|
-| qa all | all | S+F | `node tools/qa.mjs all` | guards incl. below | 209 PASS/0 FAIL/3 SKIPPED/5 AVAILABLE (D42) |
+| qa all | all | S+F | `node tools/qa.mjs all` | guards incl. below | 211 PASS/0 FAIL/3 SKIPPED/5 AVAILABLE (D44) |
 | html.d36-scheduling | D36 | S | qa | canonical D1, no recursion anti-pattern, Cairo ends_at, conflict SQL | PASS |
 | html.d37-shell | D37 | S | qa | baked nav, no MutationObserver, 900 breakpoint, sticky Salir | PASS |
 | html.d38-baseline | D38 | S | qa | acceso/rendimiento D1, drafts, role tabs, bell/pending, upcoming datetime, assistant leaks | PASS |
@@ -25,6 +25,8 @@ B=browser. NOT RUN / SKIPPED never counts as PASS. Update same batch as fix.
 | lighthouse | — | B | — | performance | NOT RUN (not installed) |
 | html.d43-architecture-parity | D43 | S | qa | canonical nav/parity/assistant session guard | PASS D43 |
 | d43 architecture parity | D43 | F | `node --test tests/d43-architecture-parity.test.mjs` | nav 14 parity + session guards | PASS 2/2 D43 |
+| html.d44-mobile-nav-drawer | D44 | S | qa | single mobile-nav/drawer owner | PASS D44 |
+| d44 mobile nav drawer | D44 | F | `node --test tests/d44-mobile-nav-drawer.test.mjs` | mobile parity + drawer open/escape/inert/scrim | PASS 2/2 D44 |
 | owner PIN/phone | — | B | Mohamed | real rendered Preview/production | NOT RUN until Mohamed measures |
 
 Historical defects checked every batch: D15/D17/D18 OPEN decisions;
