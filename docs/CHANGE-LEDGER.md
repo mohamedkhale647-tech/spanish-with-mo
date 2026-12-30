@@ -46,3 +46,4 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 | D59 | 2026-12-30 | media 404 + cache + false zero + shell fallback | main 0f33c1d2ebb7b992129ee2c5a050e4dacafa1cdc / preview c871b79fa28d0d446d826e6fb7a72e0125903e20 | prod 61ed3fb2 v 95cfe7d5 100%; preview fb5b2619 v c51c469b 100% | d59 5/5, D40-D59 83/83, QA 212/0, live logo/photos 200 | DEPLOYED, NOT OWNER VERIFIED |
 
 | 2026-12-30 | PHASE0-DOCS instruction precedence/D59 boundary | pending parent commit | no deployment (docs only) | PHASE0-DOCS in DEFECT-REGISTER; path validation + sync-skills drift=0; NOT OWNER VERIFIED |
+| D60 | 2026-12-30 | Phase0 5458d9c1 + profesor nav/alumnos/lesson/logo 2ccbdccc | prod 86b3c395 v 1ef04bf8 100% 17:07:20Z; rollback 6ea8a631 v f3fb5b01 | D60, evidence/d60-20261230 | DEPLOYED, NOT OWNER VERIFIED |
