@@ -5,9 +5,9 @@
 <link rel="icon" href="/favicon.svg"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
 
-<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1">
+<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d59">
 
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d58"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d59"><script src="/assets/swm-theme.js?v=20261230-d59"></script>
 <script src="/assets/swm-api-client.js?v=20261230-d55"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
 <style>
@@ -114,12 +114,12 @@ html[data-swm-theme="dark"] .bar.hoy span{color:#C99A2E}
 html[data-swm-theme="dark"] .msg[role=alert]{background:#000}
 @media(max-width:640px){.msg .btn{width:100%;justify-content:center;margin-inline-end:0}}
 @media print{.msg .btn{display:none!important}}
-</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d59"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
 <a class="skip" href="#contenido">Saltar al resumen</a>
 <div class="shell" id="shell">
 <aside class="side" id="menu-profesor" aria-label="Menú del profesor"><div class="side-scroll">
-<a class="brand" href="/"><img src="/favicon.svg" alt="Spanish with Mo" width="120" height="120"><span><b>Spanish with Mo</b><span>Panel del profesor</span></span></a>
-<nav class="nav" aria-label="Secciones"></nav></div>
+<a class="brand" href="/"><img src="/assets/logo-mo.png" alt="Spanish with Mo" width="120" height="120"><span><b>Spanish with Mo</b><span>Panel del profesor</span></span></a>
+<nav class="nav" aria-label="Secciones"><a href="/"><span>Inicio</span></a><a href="/app/profesor/" class="on" aria-current="page"><span>Panel del profesor</span></a><a href="/app/alumnos/"><span>Gestión de alumnos</span></a><a href="/app/rendimiento/"><span>Rendimiento y notas</span></a><a href="/app/tareas/"><span>Tareas y entregas</span></a><a href="/app/calendario/"><span>Sesiones y calendario</span></a><a href="/sesiones/"><span>Contenido B1.1</span></a><a href="/recursos/?preview=alumno"><span>Recursos</span></a><a href="/comunidad/?preview=alumno"><span>Comunidad</span></a><a href="/app/acceso/"><span>Acceso y Zoom</span></a><a href="/app/herramientas/"><span>Herramientas</span></a></nav></div>
 <div class="side-foot"><button class="logout-btn" id="logout" type="button">Salir · Cerrar sesión</button></div></aside>
 <div class="main">
 <header class="top">
@@ -187,7 +187,7 @@ onAuthStateChanged(auth,async u=>{
   const r=await window.SWM_API.request({user:u,path:"/api/teacher-summary",jsonContentType:"never"});
   const j=r.json||{};
   if(!r.ok||!j.ok)throw new Error(j.error||("Error "+r.status));
-  const shapeOk=j.counts&&typeof j.counts==="object"&&["days","levels","pending","subs","attention"].every(k=>Array.isArray(j[k]));
+  const shapeOk=(j.counts===null||(j.counts&&typeof j.counts==="object"))&&["days","levels","pending","subs","attention"].every(k=>j[k]===null||Array.isArray(j[k]));
   if(!shapeOk)throw new Error("resumen incompleto");
   done=true;$("gate").hidden=true;$("panel").hidden=false;
   /* swm-profesor-shape-visible-20261229: counts/names/scores validated before paint; malformed rows never crash the panel nor paint NaN/[object Object] */
@@ -204,7 +204,7 @@ onAuthStateChanged(auth,async u=>{
   const kpi=(t,v,s)=>'<div class="kpi" aria-label="'+esc(t)+': '+esc(v)+', '+esc(s)+'"><div class="t" aria-hidden="true">'+esc(t)+'</div><div class="v" aria-hidden="true">'+esc(v)+'</div><div class="s" aria-hidden="true">'+esc(s)+'</div></div>';
   $("kpis").innerHTML=kpi("Alumnos activos",act===null?"—":act,act===null?"no se pudo confirmar el número":"en la escuela")
    +kpi("Solicitudes",pend===null?"—":pend,pend===null?"no se pudo confirmar el número":"pendientes de aprobar")
-   +kpi("Actividad 7 días",week,"sesiones, entregas y nuevos")
+   +kpi("Actividad 7 días",j.days===null?"—":week,"sesiones, entregas y nuevos")
    +kpi("Por corregir",rqTotal===null?"—":rqTotal,rqTotal===null?"no se pudo confirmar la cola":rqOldest?"la más antigua: "+txtP(rqOldest.full_name,"Alumno"):"sin entregas esperando");
   if(rqOldest)$("kpis").insertAdjacentHTML("afterend",'<p class="row"><a class="btn gold" href="/app/tareas/?submission='+encodeURIComponent(rqOldest.id)+'">Corregir la más antigua · '+esc(txtP(rqOldest.task_title,"Tarea"))+'</a></p>');
   const days=daysAll,max=Math.max(1,...days.map(d=>d.actividad+d.entregas+d.nuevos));
@@ -216,29 +216,29 @@ onAuthStateChanged(auth,async u=>{
    const esHoy=d.day===hoyCairo;
    const aria=larga+(esHoy?", hoy":"")+": total "+n+" (actividad en sesiones "+d.actividad+", entregas "+d.entregas+", alumnos nuevos "+d.nuevos+")";
    return '<div class="bar'+(esHoy?" hoy":"")+'" role="img" aria-label="'+esc(aria)+'" title="'+esc(aria)+'"><b aria-hidden="true">'+n+'</b><i aria-hidden="true" style="height:'+Math.max(4,Math.round(n/max*110))+'px"></i><span aria-hidden="true">'+esc(label)+(esHoy?" · hoy":"")+'</span></div>'}).join("")
-   ||empty("Sin actividad todavía","Cuando un alumno trabaje en una sesión, aparece aquí.");
+   ||empty(j.days===null?"No se pudo cargar la actividad":"Sin actividad todavía",j.days===null?"Vuelve a cargar el panel para reintentarlo.":"Cuando un alumno trabaje en una sesión, aparece aquí.");
   const tot=k=>days.reduce((a,d)=>a+d[k],0);
-  $("chartLegend").innerHTML="<li>Actividad en sesiones: <b>"+tot("actividad")+"</b></li><li>Entregas: <b>"+tot("entregas")+"</b></li><li>Alumnos nuevos: <b>"+tot("nuevos")+"</b></li>";
+  $("chartLegend").innerHTML=j.days===null?"<li>No se pudo cargar la actividad de la semana.</li>":"<li>Actividad en sesiones: <b>"+tot("actividad")+"</b></li><li>Entregas: <b>"+tot("entregas")+"</b></li><li>Alumnos nuevos: <b>"+tot("nuevos")+"</b></li>";
   $("atencion").innerHTML=objP(j.attention).map(a=>{const nom=txtP(a.full_name,"Alumno");
    return '<article class="item"><div class="grow"><b>'+esc(nom)+'</b><small>'+esc(txtP(a.level,"Nivel sin confirmar"))+" · "+esc(txtP(a.grupo,"Sin grupo"))+'</small></div>'+
    '<span>'+(cntP(a.errores)||0)+' errores · '+(cntP(a.sin_corregir)||0)+' sin corregir</span>'+
    '<a class="btn" href="/app/alumnos/?q='+encodeURIComponent(nom)+'" aria-label="Ver alumno '+esc(nom)+' en Gestión">Ver alumno</a></article>'}).join("")
-   ||empty("Nadie necesita atención ahora","Sin errores abiertos ni entregas sin corregir.");
+   ||empty(j.attention===null?"No se pudo cargar esta lista":"Nadie necesita atención ahora",j.attention===null?"Vuelve a cargar el panel para reintentarlo.":"Sin errores abiertos ni entregas sin corregir.");
   const byLevel={};objP(j.levels).forEach(l=>{const k=String(typeof l.level==="string"?l.level:"").toUpperCase().slice(0,2);if(!["A1","A2","B1","B2"].includes(k))return;if(!byLevel[k])byLevel[k]={n:0,activos:0};byLevel[k].n+=cntP(l.n)||0;byLevel[k].activos+=cntP(l.activos)||0});
-  $("niveles").innerHTML=["A1","A2","B1","B2"].map(k=>{const l=byLevel[k]||{n:0,activos:0};
+  $("niveles").innerHTML=j.levels===null?empty("No se pudo cargar los niveles","Vuelve a cargar el panel para reintentarlo."):["A1","A2","B1","B2"].map(k=>{const l=byLevel[k]||{n:0,activos:0};
    return '<a class="nivel" href="/app/alumnos/?level='+k+'" aria-label="Ver alumnos de '+k+'"><b>'+k+'</b><span class="n">'+l.n+'</span><span> alumnos · '+l.activos+' activos</span></a>'}).join("");
   $("sols").innerHTML=objP(j.pending).map(s=>
    '<article class="item"><div class="grow"><b>'+esc(txtP(s.full_name,"Solicitud"))+'</b><small>'+esc(txtP(s.email,"Sin correo"))+" · "+esc(txtP(s.level,"Nivel sin confirmar"))+'</small></div></article>').join("")
-   ||empty("Sin solicitudes nuevas","Cuando alguien pida acceso, aparece aquí.");
+   ||empty(j.pending===null?"No se pudo cargar las solicitudes":"Sin solicitudes nuevas",j.pending===null?"Vuelve a cargar el panel para reintentarlo.":"Cuando alguien pida acceso, aparece aquí.");
   const fmtFecha=v=>{/* swm-fecha-visible-20261229: submitted_at viene en UTC sin zona */let s=String(typeof v==="string"?v:"").trim();const m=s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)(\.\d+)?$/);if(m)s=m[1]+"T"+m[2]+(m[3]||"")+"Z";const d=new Date(s);return isNaN(d)?"Fecha sin confirmar":d.toLocaleString("es-ES",{timeZone:"Africa/Cairo",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})};
   const notaP=v=>{const n=(typeof v==="number"||(typeof v==="string"&&v.trim()!==""))?Number(v):NaN;return Number.isFinite(n)&&n>=0&&n<=10?n:null};
   $("subs").innerHTML=subs.map(s=>{const nota=notaP(s.score);
    return '<article class="item"><div class="grow"><b>'+esc(txtP(s.full_name,"Alumno"))+'</b><small>'+esc(fmtFecha(s.submitted_at))+'</small></div>'+
    '<span>'+(nota===null?"Sin nota":"Nota "+nota)+" · "+((s.reviewed_at||s.status==="reviewed"||s.feedback)?"Corregida":"Sin corregir")+'</span>'+(cntP(s.id)?'<a class="btn" href="/app/tareas/?submission='+encodeURIComponent(s.id)+'">Abrir entrega</a>':"")+'</article>'}).join("")
-   ||empty("Sin entregas todavía","Las tareas de los alumnos aparecen aquí.");
+   ||empty(j.subs===null?"No se pudo cargar las entregas":"Sin entregas todavía",j.subs===null?"Vuelve a cargar el panel para reintentarlo.":"Las tareas de los alumnos aparecen aquí.");
  }catch(e){gateError("No se pudo cargar el resumen.","Revisa tu sesión o pulsa Reintentar.")}
 });
 </script>
-<script type="module" src="../teacher-shell.js?v=20261230-d30teacher1"></script>
-<script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script><!-- swm-teacher-plain-visible-20261229 -->
+<script type="module" src="../teacher-shell.js?v=20261230-d59"></script>
+<script src="/assets/swm-contract.js?v=20261230-d59" defer></script><!-- swm-teacher-plain-visible-20261229 -->
 </body></html>

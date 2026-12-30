@@ -1,3 +1,4 @@
+import { swmMediaResponse } from "./media-data.js";
 // swm-student-repair-20261230 · PREVIEW WORKER (fuente canónica).
 // En la rama preview este archivo se publica como src/worker.js.
 // Aislamiento: solo binding ASSETS, datos sintéticos, sin D1/Firebase/
@@ -217,6 +218,8 @@ export default {
       if (request.method !== "GET") return json({ ok: false, error: "Vista previa: no se guarda nada." }, 403);
       return json({ ok: false, error: "No disponible en esta vista previa." }, 404);
     }
+    const media = swmMediaResponse(path);
+    if (media) return media;
     const lesson = await lessonPage(request, env, path);
     if (lesson) return lesson;
     const res = await env.ASSETS.fetch(request);

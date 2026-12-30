@@ -6,32 +6,34 @@
 <title>Spanish with Mo · Entrar</title>
 <meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1.">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261228-contract1">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-contract1">
-<script src="/assets/swm-theme.js?v=20261228-contract1"></script>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1">
+<script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-contract1">
-<link rel="stylesheet" href="/assets/swm-contract.css?v=20261228-contract1"></head>
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20261229-task1closure1">
+<link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d59"><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
-<main class="auth-wrap">
+<a class="skip-link" href="#contenido">Saltar al formulario</a>
+<main class="auth-wrap" id="contenido">
   <section class="auth-card" aria-labelledby="login-title">
-    <a class="auth-brand" href="/"><img src="/favicon.svg" alt=""><span>Spanish with Mo</span></a>
+    <a class="auth-brand" href="/"><img src="/assets/logo-mo.png" alt="" width="120" height="120"><span>Spanish with Mo</span></a>
     <h1 id="login-title">Entrar</h1>
     <p class="sub">Continúa con Google o escribe tu correo o tu teléfono.</p>
     <form id="login-form" novalidate>
       <button id="google" class="google-btn" type="button"><svg class="g-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg><span>Continuar con Google</span><span id="lastUsed" class="last-used" hidden>Último uso</span></button>
       <div class="or" aria-hidden="true">o</div>
       <label for="email">Correo o teléfono</label>
-      <input id="email" name="identifier" type="text" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com o +20 1xx xxx xxxx" aria-describedby="m" required>
+      <input id="email" name="identifier" type="text" dir="ltr" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com o +20 1xx xxx xxxx" maxlength="254" aria-describedby="m" required>
       <p id="lastAccount" class="last-account" hidden><span>Última cuenta: <b id="lastAccountId"></b></span><button type="button" id="switchAccount">Cambiar cuenta</button></p>
       <div id="phoneCode" hidden>
         <label for="smsCode">Código del SMS</label>
-        <input id="smsCode" name="smsCode" type="text" autocomplete="one-time-code" inputmode="numeric" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" pattern="[0-9]{6}" maxlength="6" placeholder="123456">
+        <input id="smsCode" name="smsCode" type="text" dir="ltr" autocomplete="one-time-code" inputmode="numeric" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" pattern="[0-9 ]{6,7}" maxlength="7" placeholder="123456" aria-describedby="smsHint m">
+        <p class="field-hint" id="smsHint">Escribe los 6 números del SMS.</p><button type="button" id="resendSms" class="resend-sms" hidden>Enviar un código nuevo</button>
       </div>
       <div id="recaptcha"></div>
       <div id="teacherPass" hidden>
         <label for="pass">Contraseña del profesor</label>
-        <div class="pass-wrap"><input id="pass" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="••••••••" aria-describedby="capsHint"><button type="button" class="pass-toggle" data-pass-toggle="pass" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="pass-wrap"><input id="pass" name="password" type="password" dir="ltr" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="••••••••" maxlength="128" aria-describedby="capsHint"><button type="button" class="pass-toggle" data-pass-toggle="pass" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
         <p class="caps-hint" id="capsHint" hidden>Bloq Mayús está activado.</p>
         <p class="auth-links" >
           <a href="/forgot-password/">Olvidé mi contraseña</a>
@@ -40,14 +42,14 @@
       <button id="go" type="submit">Continuar</button>
       <p class="msg" id="m" role="status" aria-live="polite"></p>
     </form>
-    <div class="or" aria-hidden="true">¿Aún no tienes acceso?</div>
+    <h2 class="or or-q"><span>¿Aún no tienes acceso?</span></h2>
     <form id="request-form" novalidate>
       <label for="reqEmail">Tu correo</label>
-      <input id="reqEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com" required>
+      <input id="reqEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com" maxlength="254" aria-describedby="reqM" required>
       <label for="reqMsg">Mensaje para Mo <span class="opt">(opcional)</span></label>
       <textarea id="reqMsg" name="message" rows="3" maxlength="1000" placeholder="Hola Mo, quiero entrar al curso…"></textarea>
-      <input id="reqWeb" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <button id="reqGo" type="submit">Request access · Solicitar acceso</button>
+      <input id="reqWeb" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap">
+      <button id="reqGo" type="submit">Solicitar acceso</button>
       <p class="msg" id="reqM" role="status" aria-live="polite"></p>
     </form>
   </section>
@@ -56,11 +58,33 @@
 (function(){
   var form=document.getElementById('login-form');
   var msg=document.getElementById('m');
-  document.getElementById('google').onclick=function(){msg.textContent='Abriendo Google… elige tu cuenta.';msg.className='msg'};
+  /* swm-login-shape-visible-20261229 + swm-login-load-visible-20261229: si el módulo de acceso no carga
+     (o authPage vuelve sin marcar listo), Google/Continuar no deben
+     prometer «Abriendo Google…» / «Un momento…» para siempre ni decir
+     que es la conexión sin saberlo. */
+  var accesoFallo=false;
+  function muestraFallo(foco){
+    accesoFallo=true;
+    msg.textContent='No se pudo cargar el acceso. No significa que no tengas cuenta ni acceso: puede ser tu conexión. Pulsa «Reintentar cargar el acceso».';
+    msg.className='msg err';
+    var b=document.getElementById('retryLoginLoad');
+    if(!b){
+      b=document.createElement('button');b.id='retryLoginLoad';b.type='button';
+      b.className='retry-access';b.textContent='Reintentar cargar el acceso';
+      b.onclick=function(){b.disabled=true;b.setAttribute('aria-busy','true');location.reload()};
+      msg.parentNode.insertBefore(b,msg.nextSibling);
+    }
+    b.hidden=false;
+    if(foco)b.focus();
+  }
+  document.getElementById('google').onclick=function(){
+    if(accesoFallo){muestraFallo(true);return}
+    msg.textContent='Abriendo Google… elige tu cuenta.';msg.className='msg'};
   form.addEventListener('submit',function(e){
+    if(accesoFallo){e.preventDefault();muestraFallo(true);return}
     if(!window.__swmLoginReady){
       e.preventDefault();
-      msg.textContent='Un momento…';
+      msg.textContent='Un momento… todavía se está cargando el acceso.';
       msg.className='msg';
     }
   });
@@ -71,6 +95,9 @@
     var v=e.target.value.trim();
     if(v.indexOf('@')>0&&!reqEmail.value)reqEmail.value=v;
   });
+  reqEmail.addEventListener('input',function(){reqEmail.removeAttribute('aria-invalid')});
+  /* swm-server-message-visible-20261229: solo guía útil en español. */
+  function mensajeServidor(raw,fallback){var m=String(raw||'').trim().replace(/^\d{3}:\s*/,'');return m&&m.length<=220&&/(solicitud|correo|acceso|cuenta|espera|demasiad|ya recibimos|revisa|escribe|válid|mo )/i.test(m)&&!/\b(D1|binding|Firebase|Firestore|token|Workers|settings_|tabla|interno|Failed|Network|fetch|undefined|null)\b/i.test(m)?m:fallback}
   reqForm.addEventListener('submit',function(e){
     e.preventDefault();
     var email=reqEmail.value.trim();
@@ -79,32 +106,40 @@
       reqMsg.textContent='Escribe un correo válido.';reqMsg.className='msg err';
       reqEmail.setAttribute('aria-invalid','true');reqEmail.focus();return;
     }
+    if(btn.disabled)return;
     reqEmail.removeAttribute('aria-invalid');
-    btn.disabled=true;reqMsg.textContent='Enviando…';reqMsg.className='msg';
+    btn.disabled=true;btn.setAttribute('aria-busy','true');reqForm.setAttribute('aria-busy','true');
+    reqMsg.textContent='Enviando…';reqMsg.className='msg';
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=ctl?setTimeout(function(){ctl.abort()},15000):null;
     fetch('/api/access-request',{method:'POST',headers:{'content-type':'application/json'},
+      signal:ctl?ctl.signal:undefined,
       body:JSON.stringify({request_access:true,email:email,
         message:document.getElementById('reqMsg').value.trim(),
         website:document.getElementById('reqWeb').value})})
-      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(r){return r.json().catch(function(){return null}).then(function(j){return{ok:r.ok,j:j}})})
       .then(function(x){
-        if(x.ok&&x.j&&x.j.ok){
-          reqMsg.textContent='✓ '+(x.j.message||'Solicitud recibida. Mo la revisa y te activa el acceso.');
-          reqMsg.className='msg ok';reqForm.reset();
+        if(x.ok&&x.j&&x.j.ok===true){
+          reqMsg.textContent='✓ '+mensajeServidor(x.j.message,'Solicitud recibida. Mo la revisa y te activa el acceso.');
+          reqMsg.className='msg ok';
+          document.getElementById('reqMsg').value='';reqEmail.value=email;
         }else{
-          reqMsg.textContent=(x.j&&x.j.error)||'No se pudo enviar. Inténtalo otra vez.';
+          reqMsg.textContent=mensajeServidor(x.j&&x.j.error,'Tu solicitud NO se envió.')+' Tus datos siguen aquí para reintentarlo.';
           reqMsg.className='msg err';
         }
       })
-      .catch(function(){reqMsg.textContent='No hay conexión. Revisa tu internet y prueba otra vez.';reqMsg.className='msg err'})
-      .finally(function(){btn.disabled=false});
+      .catch(function(err){
+        reqMsg.textContent=(err&&err.name==='AbortError')
+          ?'Tardó demasiado y tu solicitud NO se confirmó. Tus datos siguen aquí: inténtalo otra vez.'
+          :'No se pudo enviar tu solicitud: puede ser tu conexión. Tus datos siguen aquí para reintentarlo.';
+        reqMsg.className='msg err'})
+      .finally(function(){if(timer)clearTimeout(timer);btn.disabled=false;btn.removeAttribute('aria-busy');reqForm.removeAttribute('aria-busy')});
   });
-  import('/assets/swm-pages.js?v=20261228-contract1')
+  import('/assets/swm-pages.js?v=20261229-task1closure1')
     .then(function(mod){return mod.authPage('login')})
-    .catch(function(){
-      msg.textContent='No hay conexión. Revisa tu internet y recarga.';
-      msg.className='msg err';
-    });
+    .then(function(){if(!window.__swmLoginReady)muestraFallo(false)})
+    .catch(function(){muestraFallo(false)});
 })();
 </script>
-<script src="/assets/swm-contract.js?v=20261228-contract1" defer></script></body>
+<script src="/assets/swm-contract.js?v=20261230-d59" defer></script></body>
 </html>

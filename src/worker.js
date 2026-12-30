@@ -1,3 +1,4 @@
+import { swmMediaResponse } from "./media-data.js";
 // swm-student-repair-20261230 · PREVIEW WORKER (fuente canónica).
 // En la rama preview este archivo se publica como src/worker.js.
 // Aislamiento: solo binding ASSETS, datos sintéticos, sin D1/Firebase/
@@ -116,7 +117,7 @@ function lessonShell(title,body,headExtra=""){
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,system-ui,sans-serif}
 .ls-top{background:#0F2744;color:#fff;padding:6px 14px;display:flex;gap:10px;align-items:center;flex-wrap:nowrap}.ls-top .ctx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ls-wrap section h1,.ls-wrap .paso-seccion h1{font-size:clamp(21px,5.5vw,27px)!important;line-height:1.2}.ls-wrap section h2{font-size:clamp(18px,5vw,22px)}
 .ls-top a{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;min-height:44px}.ls-top .ctx{opacity:.85;font-weight:600}
-.ls-wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px;font-size:16px;line-height:1.6}.ls-wrap>h1{font-size:clamp(23px,6vw,30px);line-height:1.2;margin:10px 0}.ls-goal{background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0}.ls-goal b{color:var(--navy)}.ls-goal ol{margin:6px 0 0;padding-inline-start:20px}html[data-swm-theme=dark] .ls-goal{background:#111}html[data-swm-theme=dark] .ls-goal b{color:#E3C565}/*d31-lesson-density*/ .libro-lectura,.carta.lectura{max-width:68ch;margin-inline:auto}.parrafo-lectura{font-size:16px;line-height:1.75}.hl-vocab{background:rgba(201,154,46,.28);border-radius:4px;padding:0 2px}@media(max-width:640px){.ls-card{padding:16px}.ls-card .num{font-size:22px}.ls-steps a{padding:8px 10px;font-size:14px}}
+.ls-wrap{max-width:1080px;margin:0 auto;padding:16px 14px 40px;font-size:16px;line-height:1.6}.ls-wrap>h1{font-size:clamp(23px,6vw,30px);line-height:1.2;margin:10px 0}.ls-goal{background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0}.ls-goal b{color:var(--navy)}.ls-goal ol{margin:6px 0 0;padding-inline-start:20px}html[data-swm-theme=dark] .ls-goal{background:#111}html[data-swm-theme=dark] .ls-goal b{color:#E3C565}/*d31-lesson-density*/ .libro-lectura,.carta.lectura{max-width:68ch;margin-inline:auto}.parrafo-lectura{font-size:16px;line-height:1.75}.hl-vocab{background:rgba(201,154,46,.28);border-radius:4px;padding:0 2px}@media(max-width:640px){.ls-card{padding:16px}.ls-card .num{font-size:22px}.ls-steps a{padding:8px 10px;font-size:14px}}
 .ls-crumb{font-size:14px;margin:0 0 8px}.ls-crumb a{color:var(--navy);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .ls-steps{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}
 .ls-steps a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:700;background:#fff}
@@ -217,6 +218,8 @@ export default {
       if (request.method !== "GET") return json({ ok: false, error: "Vista previa: no se guarda nada." }, 403);
       return json({ ok: false, error: "No disponible en esta vista previa." }, 404);
     }
+    const media = swmMediaResponse(path);
+    if (media) return media;
     const lesson = await lessonPage(request, env, path);
     if (lesson) return lesson;
     const res = await env.ASSETS.fetch(request);

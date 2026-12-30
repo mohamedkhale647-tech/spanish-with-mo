@@ -195,3 +195,9 @@ guard/test where possible, same batch.
   shell page must load both, and closed-by-default menu rules belong in
   the design system. Absent count key at zero reads as unknown — default
   counts server-side. Internal version badges never overlay Salir.
+- D59 (PROVISIONAL): Preview-visible is not production-visible when
+  Preview embeds base64 and production serves root assets; verify the
+  binary route on the live URL. Changing shared JS/CSS without
+  bumping its version URL leaves the owner on the old build. A rule
+  in a stylesheet no page loads fixes nothing. Swallowing a DB error
+  into [] paints a false zero; null + errors is the honest shape.

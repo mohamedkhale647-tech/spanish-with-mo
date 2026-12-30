@@ -153,7 +153,7 @@ function attach(input){
 document.querySelectorAll('[data-global-search]').forEach(attach);
 /* D36 assistant IA: no Acceso/Zoom settings, no Pagos/Roles/Solicitudes search (server already blocks) */
 function assistantFilter(){if(document.documentElement.dataset.swmRole!=="assistant"&&window.SWMRole!=="assistant")return;
- document.querySelectorAll('.side .nav a[href="/app/acceso/"]').forEach(function(a){a.remove()});
+ document.querySelectorAll('a[href="/app/acceso/"],a[href="/app/herramientas/"]').forEach(function(a){a.remove()});
  for(var i=SEARCH_EXTRA.length-1;i>=0;i--){if(/Pagos|Roles|Solicitudes/.test(SEARCH_EXTRA[i][1]))SEARCH_EXTRA.splice(i,1)}
  PAGES.forEach(function(p){if(p[0]==="/app/alumnos/"){p[2]="Alumnos de tus grupos";p[3]="alumnos estudiantes grupos"}})}
 document.addEventListener("swm-role",assistantFilter);assistantFilter();setTimeout(assistantFilter,600);setTimeout(assistantFilter,2000);

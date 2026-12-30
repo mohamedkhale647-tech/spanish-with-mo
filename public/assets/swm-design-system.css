@@ -299,13 +299,12 @@ html[data-swm-theme="dark"] .journey a b{color:#000 !important;background:#C99A2
 /* D58 · urgent shell/lesson/home coherence. One layer, canonical tokens.
    Root cause of owner screenshot: profesor/alumnos loaded theme JS
    without theme CSS, so lang/theme menus rendered raw and open. These
-   closed-by-default rules live in the design system every shell loads. */
+   closed-by-default rules also live in app/teacher-shell.css (loaded by all teacher pages) and assets/swm-theme.css. */
 html body .swm-lang-menu,html body .swm-theme-list{display:none}
 html body .swm-lang.open .swm-lang-menu{display:block}
 html body .swm-theme-menu.open .swm-theme-list{display:grid}
 html body .swm-theme-list .swm-theme-check{opacity:0}
 html body .swm-theme-list [aria-checked="true"] .swm-theme-check{opacity:1}
-html body .swm-build-badge{display:none!important}
 html body .shell .side .nav{display:flex;flex-direction:column;gap:4px}
 html body .shell .side .nav a{min-height:48px}
 html body .top .swm-lang,html body .top .swm-theme-menu{flex:0 0 auto}

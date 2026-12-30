@@ -42,4 +42,5 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 - Tests D56 3/3, D40-D56 69/69, QA 225/0/3/5, check-site 0 hard/72 links. Browser/owner NOT RUN.
 
 | D57 | 2026-12-30 | urgent S07/PDF/tasks/notifications/S08 strip/skills | pending push | pending | d57 test + QA guard | IMPLEMENTED+TESTED local |
-| D58 | 2026-12-30 | teacher shell menus/badge/solicitudes + homepage hierarchy + lesson layout | pending | pending | d58 4/4, D40-D58 78/78, QA html 212/0 | IMPLEMENTED+TESTED local |
+| D58 | 2026-12-30 | teacher shell menus/badge/solicitudes + homepage hierarchy + lesson layout | main b11897b2 / preview 48c57707 | prod 3f4f6cb4 v cddfe617 100% | d58 4/4, D40-D58 78/78, QA html 212/0, live markers | DEPLOYED, NOT OWNER VERIFIED |
+| D59 | 2026-12-30 | media 404 + cache + false zero + shell fallback | pending push | pending | d59 5/5, D40-D59 83/83, QA 212/0 | IMPLEMENTED+TESTED local |

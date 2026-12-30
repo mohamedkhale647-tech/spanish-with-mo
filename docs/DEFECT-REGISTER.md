@@ -722,3 +722,17 @@ Fix: theme.css both pages, closed-by-default design-system rules, badge
 removed, counts:{active:0,pending:0,...}, homepage actions/nav/labels,
 lesson width/rhythm. Regression tests/d58 + QA html.d58. Status
 IMPLEMENTED+TESTED local; production pending exact release.
+
+## D59 — binary media 404 + cache versions + false zero (2026-12-30)
+- Route: production /assets/logo-mo.png + home photos 404; teacher
+  shell stale assets; /api/teacher-summary false zero on D1 failure.
+- Root cause: binaries never pushed (UTF-8 connector), Preview base64
+  masked it; D58 changed code without bumping asset version URLs;
+  closed-menu rules in a stylesheet teacher pages never load;
+  q() swallowed DB errors into counts 0.
+- Fix: src/media-data.js worker-served original media, ?v=20261230-d59,
+  rules in teacher-shell.css, badge CSS deleted, qOrNull+errors,
+  group duplicate 409, duplicate controls removed, fallback nav.
+- Regression: tests/d59-baseline-shell-media.test.mjs 5/5; D40-D59
+  83/83; QA html 212/0. Status: IMPLEMENTED+TESTED local; deployment
+  recorded in CHANGE-LEDGER; NOT OWNER VERIFIED / NOT ACCEPTED.
