@@ -213,3 +213,13 @@ html[data-swm-theme="dark"] .ia-home-links a{background:#111;color:#fff;border-c
 .side .foot{position:sticky;bottom:0;background:linear-gradient(180deg,#0F2744,#082F55);z-index:2}
 html[data-swm-theme="dark"] .side .foot{background:#000}
 @media(max-width:640px){.shell .top #uName{display:none}.shell .top .ava{display:none}}
+
+/* D46 niveles/unidades canonical drawer */
+.ia-drawer{position:fixed;inset-block:0;inset-inline-start:0;width:min(320px,86vw);background:var(--ia-navy);color:#fff;z-index:80;transform:translateX(-105%);transition:transform .2s ease;overflow:auto;padding:18px 14px 90px;box-shadow:0 0 40px rgba(0,0,0,.35)}
+[dir="rtl"] .ia-drawer{transform:translateX(105%)}
+.ia-shell.open .ia-drawer{transform:none}
+.ia-drawer-nav{display:grid;gap:4px}.ia-drawer-nav a{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 12px;border-radius:12px;color:#fff;text-decoration:none;font-weight:750}
+.ia-drawer-nav a.on,.ia-drawer-nav a[aria-current]{background:var(--ia-gold);color:var(--ia-navy)}
+.ia-drawer-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.swm-scrim{position:fixed;inset:0;z-index:75;background:rgba(15,39,68,.55);border:0}
+@media(min-width:901px){.ia-drawer{display:none}}

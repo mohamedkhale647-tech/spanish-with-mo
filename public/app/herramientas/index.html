@@ -353,20 +353,8 @@ $("progBtn").onclick=async()=>{const d=validDayHerr($("pDate").value),hora=valid
   let avisado=true;try{await signal("programar","Clase programada: "+slot.title+" · "+d+" "+slot.time+" · Grupo "+slot.group,{slot_id:r.item&&r.item.id,group:slot.group,session:slot.session,level:slot.level})}catch(e){avisado=false}
   toast(avisado?"Clase programada y grupo avisado":"Clase programada, pero no se pudo avisar al grupo");render()}
  catch(e){$("progSt").textContent="No se pudo programar la clase: no quedó guardada ni se avisó al grupo. Tus datos siguen aquí; inténtalo otra vez."}finally{setBusy("progBtn",false)}};
-$("absBtn").onclick=async()=>{const s=students.find(x=>txtHerr(x.id)&&txtHerr(x.id)===$("absStu").value&&stateHerr(x)==="activo");if(!s){invalid("absStu",true);toast("Sin estudiante activo elegido");return}
- if(abs.some(a=>a._day===cairoToday()&&a._label==="Ausente"&&(txtHerr(a.student_id)===txtHerr(s.id)||(emailHerr(s)&&txtHerr(a.student_email).toLowerCase()===emailHerr(s))))){$("absSt").textContent="La ausencia de "+nameHerr(s)+" ya está registrada hoy: no se duplicó.";toast("Ausencia ya registrada hoy");return}setBusy("absBtn",true);
- try{const rec={student_id:txtHerr(s.id),student_email:emailHerr(s),student_name:nameHerr(s),date:cairoToday(),created_at:new Date().toISOString(),...(attCtx?{class_session_id:attCtx.session_id}:{})};
-  const r=await addDoc(collection(db,"absences"),rec);abs=absOfHerr([...abs,{id:r.id,...rec}]);
-  $("absSt").textContent="✓ Ausencia registrada: "+nameHerr(s);toast("Ausencia registrada");render()}
- catch(e){$("absSt").textContent="No se pudo registrar la ausencia: no quedó guardada. Inténtalo otra vez."}finally{setBusy("absBtn",false)}};
-$("attBtn").onclick=async()=>{const absentToday=new Set(abs.filter(a=>a._day===cairoToday()&&a._label==="Ausente").flatMap(a=>[txtHerr(a.student_id),txtHerr(a.student_email).toLowerCase()]).filter(Boolean));
- const list=students.filter(s=>stateHerr(s)==="activo"&&groupHerr(s)===grp()&&(txtHerr(s.id)||emailHerr(s))&&!absentToday.has(txtHerr(s.id))&&!absentToday.has(emailHerr(s)));
- const skipped=students.filter(s=>stateHerr(s)==="activo"&&groupHerr(s)===grp()&&(absentToday.has(txtHerr(s.id))||absentToday.has(emailHerr(s)))).length;
- if(!list.length){$("absSt").textContent="No hay estudiantes activos del Grupo "+grp()+" para pasar asistencia"+(skipped?" ("+skipped+" con ausencia hoy)":"")+": no se registró nada.";toast("Sin asistencia que registrar");return}
- setBusy("attBtn",true);try{let ok=0,fail=0;
- for(const s of list){try{await addDoc(collection(db,"ent_Attendance"),{student_id:txtHerr(s.id),student_email:emailHerr(s),student_name:nameHerr(s),status:"presente",date:cairoToday(),created_at:new Date().toISOString(),...(attCtx?{class_session_id:attCtx.session_id}:{})});ok++}catch(e){fail++}}
- $("absSt").textContent="Asistencia del grupo "+grp()+": "+ok+" registrado(s)"+(skipped?", "+skipped+" con ausencia hoy no marcado(s) presente":"")+(fail?", "+fail+" no se pudo registrar":"")+".";
- toast("Asistencia pasada: "+ok+"/"+list.length)}finally{setBusy("attBtn",false)}};
+$("absBtn").onclick=()=>{$("absSt").innerHTML='La asistencia ya se registra solo en <a href="/app/alumnos/?tab=sesiones">Alumnos · Sesiones</a> (fuente principal). Esta copia anterior es solo lectura: no se guardó nada aquí.';toast("Registra la ausencia en Alumnos")};
+$("attBtn").onclick=()=>{$("absSt").innerHTML='La asistencia ya se registra solo en <a href="/app/alumnos/?tab=sesiones">Alumnos · Sesiones</a> (fuente principal). Esta copia anterior es solo lectura: no se guardó nada aquí.';toast("Pasa lista en Alumnos")};
 $("noticeBtn").onclick=async()=>{if(levelGuardHerr("liveSt"))return;setBusy("noticeBtn",true);const s=SESSIONS.find(x=>x.n==$("sess").value);
  try{await signal("pre_sesion","Hoy intentaremos saber: «"+s.t+"» (Sesión "+s.n+"). Repasa 2 minutos la sesión anterior y trae 3 frases tuyas.");
   toast("Aviso pre-sesión enviado al Grupo "+grp())}

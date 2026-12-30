@@ -971,18 +971,10 @@ const actions={
   let ses=attSessionId?sessions.find(x=>x.id===attSessionId&&x.group_id===group.id)||null
    :sessions.find(x=>x.id&&x.group_id===group.id&&(x.status==="scheduled"||x.status==="live")&&String(x.starts_at).slice(0,10)===today)||null;
   if(attSessionId&&!ses){status("⚠ La sesión indicada no es de este grupo o no existe: no se guardó asistencia ni se creó otra sesión.");return}
-  if(!ses){
-   const r=await apiD1("POST","/api/sessions",{group_id:group.id,
-    starts_at:new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()).replace(" ","T"),topic:"Clase de hoy"}); // D36 Cairo wall, not UTC
-   if(!r.ok){falloAccion("crear la sesión de hoy",r);return}
-   ses=objAl(r.item)?{id:idAl(r.item.id)}:null}
-  if(!ses||!ses.id){status("La sesión de hoy no quedó confirmada y no se pasó asistencia. Revisa el calendario antes de repetirlo.");return}
-  let ok=0,fail=0;
-  for(const s of list){
-   const r=await apiD1("POST","/api/attendance",{session_id:ses.id,student_id:s.d1_id,status:"present"});
-   r.ok?ok++:fail++}
-  if(!ok)status("No se guardó ninguna asistencia ("+fail+" sin confirmar). Revisa antes de repetirlo para no duplicar.");
-  else toast("✓ Asistencia guardada: "+ok+" presente(s)"+(fail?" · Sin confirmar: "+fail:"")+".");
+  if(!ses){status("⚠ No hay una sesión programada hoy para este grupo: programa la clase en Sesiones y calendario primero. No se creó ninguna sesión ni asistencia.");return}
+  const r=await apiD1("POST","/api/attendance/batch",{items:list.map(s=>({session_id:ses.id,student_id:s.d1_id,status:"present"}))});
+  if(!r.ok)status("No se guardó ninguna asistencia: la lista completa se rechazó sin guardar una parte. Revisa la sesión y repite.");
+  else toast("✓ Asistencia guardada: "+list.length+" presente(s).");
   load()}
 };
 function openWaStudent(s){
