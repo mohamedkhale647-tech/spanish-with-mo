@@ -14,4 +14,21 @@ Disallow: /reset-password/
 Disallow: /forgot-password/
 Disallow: /docs/
 
+Disallow: /aprendizaje/
+Disallow: /asistente/
+Disallow: /biblioteca/
+Disallow: /configuracion/
+Disallow: /directorio/
+Disallow: /expresiones/
+Disallow: /gestion/
+Disallow: /historial/
+Disallow: /metodo/
+Disallow: /notificaciones/
+Disallow: /pagos/
+Disallow: /profesor/
+Disallow: /progreso/
+Disallow: /recursos/
+Disallow: /repaso/
+Disallow: /solicitudes/
+
 Sitemap: https://spanish-with-mo-site.mohamedkhale647.workers.dev/sitemap.xml

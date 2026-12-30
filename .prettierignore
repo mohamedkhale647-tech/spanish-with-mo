@@ -1,0 +1,7 @@
+node_modules/
+public/
+docs/
+*.html
+assets/fonts.css
+assets/fraunces.css
+package-lock.json

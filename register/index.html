@@ -1,1 +1,42 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Crear cuenta</title><meta name="description" content="Spanish with Mo · Crear cuenta — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit"><link rel="stylesheet" href="/assets/swm-pages.css?v=20261227-revision-total"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261227-auditoria-total"><script src="/assets/swm-theme.js?v=20261227-auditoria-total"></script><meta name="robots" content="noindex,nofollow"></head><body><script type="module">import{authPage}from"/assets/swm-pages.js?v=20261228-copiar-pegar";authPage("register");</script></body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Solicitar acceso</title><meta name="description" content="Spanish with Mo · Solicitar acceso — Mo revisa tu solicitud y activa tu nivel y tu grupo."><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="/assets/swm-pages.css?v=20261229-task1closure1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><link rel="stylesheet" href="/assets/swm-auth.css?v=20261229-task1closure1"><meta name="robots" content="noindex,nofollow"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><a class="skip-link" href="#contenido">Saltar al formulario</a><main class="auth-wrap" id="contenido"><section class="auth-card" aria-labelledby="auth-title"><a class="auth-brand" href="/"><img src="/favicon.svg" alt="" width="120" height="120"><span>Spanish with Mo</span></a><p class="auth-kicker">Acceso con Mo</p><h1 id="auth-title">Solicitar acceso</h1><p class="sub">Escribe tus datos. Mo revisa tu solicitud y activa tu nivel y tu grupo. Sin contraseña.</p><p class="msg" id="m" role="status" aria-live="polite">Cargando el acceso…</p><nav class="auth-links" aria-label="Acceso"><a href="/login/">Ya tengo acceso · Entrar</a></nav></section></main><script>
+(function(){
+  /* swm-auth-aux-load-visible-20261229: si el módulo de acceso no carga (o authPage vuelve sin
+     dejar el botón listo), la página no debe quedar en blanco ni
+     prometer «Un momento…» para siempre ni culpar a la conexión
+     sin saberlo. */
+  var accesoFallo=false;
+  function msgEl(){return document.getElementById('m')}
+  function muestraFallo(foco){
+    accesoFallo=true;
+    var msg=msgEl();if(!msg)return;
+    msg.textContent='No se pudo cargar el acceso. No significa que no tengas cuenta ni acceso: puede ser tu conexión. Pulsa «Reintentar cargar el acceso».';
+    msg.className='msg err';msg.setAttribute('role','alert');
+    var b=document.getElementById('retryAuxLoad');
+    if(!b){
+      b=document.createElement('button');b.id='retryAuxLoad';b.type='button';
+      b.className='retry-access';b.textContent='Reintentar cargar el acceso';
+      b.onclick=function(){if(b.disabled)return;b.disabled=true;b.setAttribute('aria-busy','true');location.reload()};
+      msg.parentNode.insertBefore(b,msg.nextSibling);
+    }
+    b.hidden=false;
+    ['go','google'].forEach(function(id){var el=document.getElementById(id);
+      if(el&&!el.__auxGuard){el.__auxGuard=true;
+        el.addEventListener('click',function(e){if(accesoFallo){e.preventDefault();muestraFallo(true)}},true)}});
+    if(foco)b.focus();
+  }
+  var form=document.getElementById('auth-form');
+  if(form)form.addEventListener('submit',function(e){
+    if(window.__swmAuthReady)return;
+    e.preventDefault();
+    if(accesoFallo){muestraFallo(true);return}
+    var msg=msgEl();msg.textContent='Un momento… todavía se está cargando el acceso.';msg.className='msg';
+  });
+  import('/assets/swm-pages.js?v=20261229-task1closure1')
+    .then(function(mod){return mod.authPage('register')})
+    .then(function(){
+      var go=document.getElementById('go');
+      if(!window.__swmAuthReady&&!(go&&go.onclick))muestraFallo(false);
+    })
+    .catch(function(){muestraFallo(false)});
+})();
+</script></body></html>

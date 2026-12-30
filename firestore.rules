@@ -35,7 +35,8 @@ service cloud.firestore {
     }
     // RBAC dinámico: staff_roles/{email} espejo de D1 (panel del profesor).
     function staffVerified() {
-      return signedIn() && 'email' in request.auth.token &&
+      // fix-all-20261230: password sin email_verified no prueba el correo.
+      return hasVerifiedEmail() &&
         request.auth.token.firebase.sign_in_provider in ['password','google.com'];
     }
     function staffExists() {
@@ -60,8 +61,8 @@ service cloud.firestore {
     function staffGroup(data) { return isTeacher() || assistantGroup(data); }
     function ownDoc(data) {
       return verified() && (ownPhone(data) ||
-        (email() != '' && data.get('student_email', '').lower() == email()) ||
-        (email() != '' && data.get('email', '').lower() == email()) ||
+        (hasVerifiedEmail() && email() != '' && data.get('student_email', '').lower() == email()) ||
+        (hasVerifiedEmail() && email() != '' && data.get('email', '').lower() == email()) ||
         data.get('student_id', '') == request.auth.uid ||
         data.get('created_by_id', '') == request.auth.uid ||
         data.get('uid', '') == request.auth.uid);
@@ -77,7 +78,7 @@ service cloud.firestore {
     }
     function isActiveStudent() {
       return verified() && myStudentExists() &&
-        ((email() != '' && myStudent().get('email', '').lower() == email()) || ownPhone(myStudent())) &&
+        ((hasVerifiedEmail() && email() != '' && myStudent().get('email', '').lower() == email()) || ownPhone(myStudent())) &&
         myStudent().get('status', myStudent().get('estado', '')) in ['active', 'activo'] &&
         myGroup() != '';
     }

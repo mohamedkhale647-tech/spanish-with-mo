@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 const html = [];
-(function walk(d){ for (const n of readdirSync(d)) { if (n.startsWith('.')) continue;
+(function walk(d){ for (const n of readdirSync(d)) { if (n.startsWith('.') || n==='node_modules' || n==='public') continue;
   const p = join(d,n); if (statSync(p).isDirectory()) walk(p); else if (n.endsWith('.html')) html.push(p); } })(root);
 let buttons=0, links=0, onclick=0, imgs=0, noAlt=0, noViewport=0; const dup=[];
 for (const p of html) { const s = readFileSync(p,'utf8');

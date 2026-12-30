@@ -10,5 +10,18 @@ preview/
 AGENTS.md
 firestore.rules
 storage.rules
-app/teacher-*.js
 public/
+
+# D32 toolchain dev-only, never student assets
+node_modules/
+package.json
+package-lock.json
+tests/
+eslint.config.mjs
+stylelint.config.mjs
+playwright.config.mjs
+.prettierrc.json
+.prettierignore
+test-results/
+playwright-report/
+.gitignore

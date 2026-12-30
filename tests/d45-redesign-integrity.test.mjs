@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const r=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('catalog mobile active + drawer target',()=>{const s=r('assets/swm-pages.js');assert.match(s,/aside class="side" id="sideNav"/);assert.match(s,/mobileNavHtml\(\(STUDENT_NAV\.find/);assert.doesNotMatch(s,/mobileNavHtml\("sesiones"\)/)});
+test('worker present/feedback/resubmission/assistant guards',()=>{const w=r('src/worker.js');assert.match(w,/role: accP\.role/);assert.doesNotMatch(w,/role: acc\.role, state/);assert.match(w,/esa entrega no pertenece/);assert.equal((w.match(/score=NULL,feedback=NULL,reviewed_at=NULL/g)||[]).length>=3,true);assert.ok(w.includes('mistM'));assert.ok(w.includes('/api/notifications/read-all'))});
+test('registry honest counts/conflicts',()=>{const s=r('docs/REQUIREMENTS-REGISTRY.md');assert.match(s,/225 distinct/);assert.match(s,/110 UNRECOVERED/);assert.match(s,/Build Your Future/);assert.match(s,/only B1\.1 8 sessions/);assert.equal((s.match(/\| B\d+-\d+ \|/g)||[]).length,225)});

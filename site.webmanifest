@@ -1,16 +1,84 @@
 {
+  "id": "/",
   "name": "Spanish with Mo",
   "short_name": "Spanish with Mo",
-  "start_url": "/",
+  "start_url": "/panel/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#F8F6EF",
-  "theme_color": "#0E3A6E",
+  "background_color": "#FAF8F3",
+  "theme_color": "#0F2744",
+  "description": "Español para estudiantes egipcios y arabófonos, hasta B1.",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": [
+    "education"
+  ],
   "icons": [
+    {
+      "src": "/assets/logo-mo.png",
+      "sizes": "120x120",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Inicio",
+      "short_name": "Inicio",
+      "description": "Tu próxima clase y tu material completo.",
+      "url": "/panel/",
+      "icons": [
+        {
+          "src": "/assets/logo-mo.png",
+          "sizes": "120x120",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mis sesiones",
+      "short_name": "Sesiones",
+      "description": "Niveles y sesiones de Spanish with Mo.",
+      "url": "/sesiones/",
+      "icons": [
+        {
+          "src": "/assets/logo-mo.png",
+          "sizes": "120x120",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Test de nivel",
+      "short_name": "Test",
+      "description": "Test de nivel de Spanish with Mo.",
+      "url": "/es/test-nivel.html",
+      "icons": [
+        {
+          "src": "/assets/logo-mo.png",
+          "sizes": "120x120",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Contacto",
+      "short_name": "Contacto",
+      "description": "Habla con Mo.",
+      "url": "/contacto/",
+      "icons": [
+        {
+          "src": "/assets/logo-mo.png",
+          "sizes": "120x120",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
