@@ -604,4 +604,4 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Actual/root cause: page/shell CSS grew by copy; type/theme/contract/student/teacher/pages/ia/session/auth layers competed.
 - Severity P1 visual/product. Fix: assets/swm-design-system.css single token/component layer imported by swm-type+swm-theme, synced public; semantic tokens, compact type, 1240/74ch layout, logo 40/36 contain, buttons/forms/tables/nav/dialog/dark/RTL/reduced-motion. Alternate palette/Build Your Future rejected; no generated images/content change.
 - Regression: tests/d49-design-system.test.mjs 3/3 + guard html.d49-design-system. Evidence docs/evidence/d49-20261230/README.md + docs/VISUAL-PARITY-MATRIX.md.
-- Status IMPLEMENTED+TESTED local, Preview pending in this entry; VISUALLY NOT RUN (Chromium WebGL policy), OWNER NOT VERIFIED.
+- Status IMPLEMENTED+TESTED local, Preview a1638870 Deployment f85f0c15 Version bf1d16b2 100%; VISUALLY NOT RUN (Chromium WebGL policy), OWNER NOT VERIFIED.
