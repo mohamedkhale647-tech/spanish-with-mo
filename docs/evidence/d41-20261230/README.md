@@ -13,3 +13,9 @@ assistant assigned, assistant cross-group by id (both endpoints), unauth
 No real data touched. Preview synthetic does not prove production D1.
 Production unchanged (D29) pending Mohamed exact-release approval.
 NOT RUN: Playwright/axe/Lighthouse, Mohamed real account/PIN.
+
+Preview commit 5a88e1281b42028846c615ae0cc5dea9de47759f; deployment
+ebf0c3ad-f49d-4490-8e1e-085b59e7b7d8 2026-12-30T05:01:05Z, version
+b4c8c235-1b13-473a-82cf-a4b903a6fb5c 100%. src/worker.js fix itself is
+production candidate local only (not on Preview branch, synthetic worker
+there); Preview deployment proves docs/test batch served, not D1 fix.
