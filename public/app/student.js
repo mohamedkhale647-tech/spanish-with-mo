@@ -320,10 +320,30 @@ export function init(page,title,sub){
  <div class="main"><header class="top"><button type="button" class="btn" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="sideNav"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="teacherSlot"></span><span class="sp"></span><span id="nextLbl" class="tag" hidden></span><span class="bellwrap"><button class="btn bell" id="bellBtn" type="button" aria-label="Notificaciones" aria-haspopup="true" aria-expanded="false" aria-controls="bellPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 3H4zM10 21a2 2 0 0 0 4 0"/></svg><span class="bellbadge" id="bellBadge" hidden>0</span></button><div class="bellpanel" id="bellPanel" hidden><div class="bellhead"><b>Notificaciones</b><button class="btn" id="bellReadAll" type="button">Marcar leídas</button></div><div id="bellList"><p>Sin notificaciones todavía.</p></div><p><a href="/notificaciones/">Ver todas</a></p></div></span><div class="ava" id="ava">?</div><div><b id="uName">…</b><div style="color:#5B7186;font-size:12px" id="uMeta">Estudiante</div></div></header>
  <main class="content" id="contenido"><div class="crumb">Panel del estudiante › ${esc(title)}</div><div class="head"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div id="body"><div class="msg">Cargando tus datos reales…</div></div></main></div><nav class="mobile-nav" aria-label="Accesos principales">${[["Inicio","/panel/","inicio"],["Sesiones","/sesiones/","sesiones"],["Tareas","/mis-tareas/","tareas"],["Avisos","/notificaciones/","notificaciones"]].map(n=>{const on=n[2]===({panel:"inicio","mis-tareas":"tareas"}[page]||page);return `<a href="${n[1]}" class="${on?"on":""}"${on?' aria-current="page"':""}>${n[0]}</a>`}).join("")}<button type="button" id="mobileMore" aria-expanded="false" aria-controls="sideNav">Más</button></nav></div>`;
  cleanPlaceholders();
- const _burger=$("burger"),_shell=$("shell");
- const _setMenu=open=>{_shell.classList.toggle("open",open);_burger.setAttribute("aria-expanded",String(open));_burger.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú")};
- _burger.onclick=()=>_setMenu(!_shell.classList.contains("open"));const _more=$("mobileMore");if(_more)_more.onclick=()=>{const open=!_shell.classList.contains("open");_setMenu(open);_more.setAttribute("aria-expanded",String(open))};
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&_shell.classList.contains("open")){_setMenu(false);_burger.focus()}});
+ /* mandatory-20261230: drawer cerrado = inert+aria-hidden+visibility,
+    scrim, scroll-lock, foco atrapado, burger/Más sincronizados. */
+ const _burger=$("burger"),_shell=$("shell"),_side=_shell.querySelector(".side"),_more=$("mobileMore");
+ const _mq=window.matchMedia("(max-width:900px)");let _scrim=null,_lastFocus=null;
+ const _setMenu=open=>{
+  _shell.classList.toggle("open",!!open&&_mq.matches);
+  const isOpen=_shell.classList.contains("open");
+  [_burger,_more].forEach(x=>{if(x)x.setAttribute("aria-expanded",String(isOpen))});
+  _burger.setAttribute("aria-label",isOpen?"Cerrar menú":"Abrir menú");
+  if(_mq.matches&&!isOpen){_side.setAttribute("inert","");_side.setAttribute("aria-hidden","true")}
+  else{_side.removeAttribute("inert");_side.removeAttribute("aria-hidden")}
+  document.body.style.overflow=isOpen?"hidden":"";
+  if(isOpen&&!_scrim){_scrim=document.createElement("button");_scrim.type="button";_scrim.className="swm-scrim";_scrim.setAttribute("aria-label","Cerrar menú");_scrim.onclick=()=>{_setMenu(false);(_lastFocus||_burger).focus()};_shell.appendChild(_scrim)}
+  if(!isOpen&&_scrim){_scrim.remove();_scrim=null}
+ };
+ const _toggle=from=>{_lastFocus=from;const willOpen=!_shell.classList.contains("open");_setMenu(willOpen);if(willOpen){const f=_side.querySelector("a,button");if(f)f.focus()}};
+ _burger.onclick=()=>_toggle(_burger);if(_more)_more.onclick=()=>_toggle(_more);
+ document.addEventListener("keydown",e=>{
+  if(!_shell.classList.contains("open"))return;
+  if(e.key==="Escape"){_setMenu(false);(_lastFocus||_burger).focus()}
+  if(e.key==="Tab"){const f=[..._side.querySelectorAll("a[href],button:not([disabled])")].filter(x=>x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+ });
+ if(_mq.addEventListener)_mq.addEventListener("change",()=>_setMenu(false));
+ _setMenu(false);
  document.querySelectorAll(".side .nav a").forEach(a=>a.addEventListener("click",()=>_setMenu(false)));
  // swm-salir-visible-20261229: Salir siempre responde; un fallo no es un botón muerto
  // ni un cierre completo fingido.

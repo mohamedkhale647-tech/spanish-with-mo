@@ -25,7 +25,36 @@ function shell(title,sub,html,active){
  <div class="foot"><a class="logout" href="/login/">Entrar</a></div></aside>
  <a class="skip-link" href="#contenido">Saltar al contenido</a><main class="main"><div class="content" id="contenido"><button class="btn" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sideNav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Menú</button>
  <div class="crumb">Spanish with Mo</div><h1>${title}</h1><p class="sub">${sub}</p>${html}</div></main><nav class="mobile-nav" aria-label="Accesos principales"><a href="/panel/">Inicio</a><a href="/sesiones/" class="on" aria-current="page">Sesiones</a><a href="/mis-tareas/">Tareas</a><a href="/notificaciones/">Avisos</a><button type="button" id="mobileMore" aria-expanded="false" aria-controls="sideNav">Más</button></nav></div>`;
- const b=document.getElementById("burger");const mm=document.getElementById("mobileMore");if(mm)mm.onclick=()=>{const o=document.getElementById("shell").classList.toggle("open");mm.setAttribute("aria-expanded",String(o))};if(b){b.onclick=()=>{const o=document.getElementById("shell").classList.toggle("open");b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("shell").classList.contains("open")){document.getElementById("shell").classList.remove("open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Abrir menú");b.focus()}})}
+ /* mandatory-20261230: drawer cerrado = cerrado de verdad (inert +
+    aria-hidden + visibility), scrim, scroll-lock, foco atrapado,
+    burger/Más sincronizados, Escape/clic-fuera/enlace cierran. */
+ const b=document.getElementById("burger");const mm=document.getElementById("mobileMore");
+ const shellEl=document.getElementById("shell");const sideEl=shellEl?shellEl.querySelector(".side"):null;
+ let scrim=null,lastFocus=null;
+ const mq=window.matchMedia("(max-width:900px)");
+ function drawerState(open){
+  if(!shellEl||!sideEl)return;
+  shellEl.classList.toggle("open",open&&mq.matches);
+  const isOpen=shellEl.classList.contains("open");
+  [b,mm].forEach(x=>{if(x)x.setAttribute("aria-expanded",String(isOpen))});
+  if(b)b.setAttribute("aria-label",isOpen?"Cerrar menú":"Abrir menú");
+  if(mq.matches&&!isOpen){sideEl.setAttribute("inert","");sideEl.setAttribute("aria-hidden","true")}
+  else{sideEl.removeAttribute("inert");sideEl.removeAttribute("aria-hidden")}
+  document.body.style.overflow=isOpen?"hidden":"";
+  if(isOpen&&!scrim){scrim=document.createElement("button");scrim.type="button";scrim.className="swm-scrim";scrim.setAttribute("aria-label","Cerrar menú");scrim.onclick=()=>{drawerState(false);(lastFocus||b||mm)?.focus()};shellEl.appendChild(scrim)}
+  if(!isOpen&&scrim){scrim.remove();scrim=null}
+ }
+ function toggleDrawer(from){lastFocus=from;const willOpen=!shellEl.classList.contains("open");drawerState(willOpen);if(willOpen){const f=sideEl.querySelector("a,button");if(f)f.focus()}}
+ if(mm)mm.onclick=()=>toggleDrawer(mm);
+ if(b)b.onclick=()=>toggleDrawer(b);
+ if(sideEl)sideEl.addEventListener("click",e=>{if(e.target.closest("a"))drawerState(false)});
+ document.addEventListener("keydown",e=>{
+  if(!shellEl||!shellEl.classList.contains("open"))return;
+  if(e.key==="Escape"){drawerState(false);(lastFocus||b||mm)?.focus()}
+  if(e.key==="Tab"&&sideEl){const f=[...sideEl.querySelectorAll("a[href],button:not([disabled])")].filter(x=>x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+ });
+ const onMq=()=>drawerState(false); if(mq.addEventListener)mq.addEventListener("change",onMq);
+ drawerState(false);
 }
 const WA=t=>`https://wa.me/201093486391?text=${encodeURIComponent(t)}`;
 const METODO=`<p><b>Cómo es la clase:</b> 120 minutos en vivo por Zoom · siete pasos: escucha, gramática simple, vídeo real, vocabulario y lectura, conversación, práctica y cierre. Hablas desde la primera sesión y repasas después con tu material.</p>`;

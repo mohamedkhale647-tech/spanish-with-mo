@@ -128,3 +128,39 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
 - Regression: QA `html.fix-all-20261230` + sync drift=0. axe/Lighthouse
   NOT RUN. D15/D17/D18 siguen abiertos. Estado: PROVISIONAL; ACCEPTED
   solo Mohamed.
+
+## D25 — E2E UX 2026-12-30 (FIXED-LOCAL/PREVIEW-PENDING, not ACCEPTED)
+- Original: revisión E2E Mohamed — sidebar sin colapsar (320px fijos por
+  override IA en escritorio), titulares sin Newsreader/Tajawal (la regla
+  `*` Archivo ganaba por especificidad a `:where(h1)`), portada servida
+  `public/index.html` fuera de la sincronización determinista (drift
+  futuro + og:image embebido roto), ruta Niveles→Unidades→Sesiones sin
+  indicador de paso, botones/iconos sin sistema único de estados.
+- Root/files: `tools/sync-preview-public.mjs` (index.html generado desde
+  raíz, media embebida solo src/href locales, og absoluto intacto);
+  `assets/swm-ia.js` (`sideCollapse` persistente + `ia-path`);
+  `assets/swm-ia.css` (colapso 272→78px ≥1025px, botones/iconos, 360px);
+  `assets/swm-type.css` (Tajawal titulares AR + IBM texto, Newsreader
+  Latin con especificidad real). Public sincronizado drift=0.
+- Test: QA `html.e2e-ux-20261230` (193 PASS/0 FAIL/9 SKIPPED);
+  rendered local sintético 36 renders (6 rutas × 360/390/430/768/1024/
+  1440) overflow 0, controles <44 = 0, consola 0; drawer Escape+foco;
+  RTL drawer cerrado/abierto correcto; colapso 272→78 persistente.
+  axe/Lighthouse NOT RUN. D15/D17/D18 siguen abiertos.
+- Estado: PROVISIONAL; VERIFIED/ACCEPTED solo Mohamed (PIN/visual).
+
+## D26 — Mandatory execution 2026-12-30 (FIXED-LOCAL/PREVIEW-PENDING, not ACCEPTED)
+- Preview public/ solo tenía Sesión 6 de B1.1: S01–S05/S07/S08 daban 404
+  en preview. Causa: tools/sync-preview-public.mjs no generaba es/clase/.
+  Corrección: sync genera índice + 8 sesiones desde raíz (Firebase→stub
+  sintético, sin gstatic import), session-router.js y foto S07 binaria;
+  drift=0. Cada sesión 1.8–4.5MB (media inline): subida en lotes <16MiB.
+- Drawer alumno cerrado seguía alcanzable por teclado (solo transform):
+  inert+aria-hidden+visibility al cerrar en móvil, scrim clic-fuera,
+  scroll-lock, foco atrapado Tab, Escape devuelve foco, burger/Más
+  aria-expanded sincronizados, enlace cierra, resize limpia.
+- Grupos nav Aprende/Tu curso/Cuenta fijos en español: ahora ES/EN/AR.
+- Catálogo §M: 16 recursos ausentes + Heroicons/Open Props/Headless/
+  Dependabot/node:test con decisión; filas viejas SUPERSEDED donde choquen.
+- D15/D17/D18 siguen OPEN (decisión Mohamed). axe/Lighthouse/Playwright
+  NOT RUN/SKIPPED. Estado PROVISIONAL; ACCEPTED solo Mohamed.

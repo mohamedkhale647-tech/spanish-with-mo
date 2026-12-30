@@ -593,4 +593,4 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
 })();
 
 /* swm-ia-redesign-20261230 loader */
-(function(){if(window.__swmIALoad)return;window.__swmIALoad=1;var c=document.createElement('link');c.rel='stylesheet';c.href='/assets/swm-ia.css?v=20261230-ux2';document.head.appendChild(c);var s=document.createElement('script');s.src='/assets/swm-ia.js?v=20261230-ux2';s.defer=true;document.head.appendChild(s)})();
+(function(){if(window.__swmIALoad)return;window.__swmIALoad=1;var c=document.createElement('link');c.rel='stylesheet';c.href='/assets/swm-ia.css?v=20261230-e2e1';document.head.appendChild(c);var s=document.createElement('script');s.src='/assets/swm-ia.js?v=20261230-e2e1';s.defer=true;document.head.appendChild(s)})();

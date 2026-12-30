@@ -1,0 +1,1054 @@
+{
+ "results": [
+  {
+   "width": 360,
+   "route": "/",
+   "url": "/",
+   "title": "Spanish with Mo",
+   "h1": "Learn Spanish.Habla desde la primera sesión.",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 360,
+   "innerW": 360,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [
+    "Spanish with Mo"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 360,
+   "route": "/panel/",
+   "url": "/panel/",
+   "title": "Spanish with Mo · Mi panel",
+   "h1": "Mi panel",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 360,
+   "innerW": 360,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": -325,
+    "w": 310,
+    "right": -15
+   },
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Inicio",
+    "Inicio"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 360,
+   "route": "/niveles/",
+   "url": "/niveles/",
+   "title": "Spanish with Mo · Niveles",
+   "h1": "Niveles hasta B1",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 360,
+   "innerW": 360,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Niveles",
+    "Niveles",
+    "1 · Niveles",
+    "Niveles"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 360,
+   "route": "/unidades/",
+   "url": "/unidades/",
+   "title": "Spanish with Mo · Unidades",
+   "h1": "Unidades A1.1 a B1.3",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 360,
+   "innerW": 360,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Unidades",
+    "Unidades",
+    "2 · Unidades"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 360,
+   "route": "/sesiones/",
+   "url": "/sesiones/",
+   "title": "Spanish with Mo · Niveles y sesiones",
+   "h1": "Niveles y sesiones",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 360,
+   "innerW": 360,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": -325,
+    "w": 310,
+    "right": -15
+   },
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Mis sesiones",
+    "Sesiones"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 360,
+   "route": "/login/",
+   "url": "/login/",
+   "title": "Spanish with Mo · Entrar",
+   "h1": "Entrar",
+   "dir": "",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 360,
+   "innerW": 360,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "route": "/",
+   "url": "/",
+   "title": "Spanish with Mo",
+   "h1": "Learn Spanish.Habla desde la primera sesión.",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 390,
+   "innerW": 390,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [
+    "Spanish with Mo"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "route": "/panel/",
+   "url": "/panel/",
+   "title": "Spanish with Mo · Mi panel",
+   "h1": "Mi panel",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 390,
+   "innerW": 390,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": -336,
+    "w": 320,
+    "right": -16
+   },
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Inicio",
+    "Inicio"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "route": "/niveles/",
+   "url": "/niveles/",
+   "title": "Spanish with Mo · Niveles",
+   "h1": "Niveles hasta B1",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 390,
+   "innerW": 390,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Niveles",
+    "Niveles",
+    "1 · Niveles",
+    "Niveles"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "route": "/unidades/",
+   "url": "/unidades/",
+   "title": "Spanish with Mo · Unidades",
+   "h1": "Unidades A1.1 a B1.3",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 390,
+   "innerW": 390,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Unidades",
+    "Unidades",
+    "2 · Unidades"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "route": "/sesiones/",
+   "url": "/sesiones/",
+   "title": "Spanish with Mo · Niveles y sesiones",
+   "h1": "Niveles y sesiones",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 390,
+   "innerW": 390,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": -336,
+    "w": 320,
+    "right": -16
+   },
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Mis sesiones",
+    "Sesiones"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "route": "/login/",
+   "url": "/login/",
+   "title": "Spanish with Mo · Entrar",
+   "h1": "Entrar",
+   "dir": "",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 390,
+   "innerW": 390,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 430,
+   "route": "/",
+   "url": "/",
+   "title": "Spanish with Mo",
+   "h1": "Learn Spanish.Habla desde la primera sesión.",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 430,
+   "innerW": 430,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [
+    "Spanish with Mo"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 430,
+   "route": "/panel/",
+   "url": "/panel/",
+   "title": "Spanish with Mo · Mi panel",
+   "h1": "Mi panel",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 430,
+   "innerW": 430,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": -336,
+    "w": 320,
+    "right": -16
+   },
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Inicio",
+    "Inicio"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 430,
+   "route": "/niveles/",
+   "url": "/niveles/",
+   "title": "Spanish with Mo · Niveles",
+   "h1": "Niveles hasta B1",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 430,
+   "innerW": 430,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Niveles",
+    "Niveles",
+    "1 · Niveles",
+    "Niveles"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 430,
+   "route": "/unidades/",
+   "url": "/unidades/",
+   "title": "Spanish with Mo · Unidades",
+   "h1": "Unidades A1.1 a B1.3",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 430,
+   "innerW": 430,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Unidades",
+    "Unidades",
+    "2 · Unidades"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 430,
+   "route": "/sesiones/",
+   "url": "/sesiones/",
+   "title": "Spanish with Mo · Niveles y sesiones",
+   "h1": "Niveles y sesiones",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 430,
+   "innerW": 430,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": -336,
+    "w": 320,
+    "right": -16
+   },
+   "mnav": {
+    "y": 783,
+    "h": 61,
+    "bottom": 844
+   },
+   "active": [
+    "Mis sesiones",
+    "Sesiones"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 430,
+   "route": "/login/",
+   "url": "/login/",
+   "title": "Spanish with Mo · Entrar",
+   "h1": "Entrar",
+   "dir": "",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 430,
+   "innerW": 430,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "route": "/",
+   "url": "/",
+   "title": "Spanish with Mo",
+   "h1": "Learn Spanish.Habla desde la primera sesión.",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 753,
+   "innerW": 768,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [
+    "Spanish with Mo"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "route": "/panel/",
+   "url": "/panel/",
+   "title": "Spanish with Mo · Mi panel",
+   "h1": "Mi panel",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 753,
+   "innerW": 768,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": -336,
+    "w": 320,
+    "right": -16
+   },
+   "mnav": {
+    "y": 839,
+    "h": 61,
+    "bottom": 900
+   },
+   "active": [
+    "Inicio",
+    "Inicio"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "route": "/niveles/",
+   "url": "/niveles/",
+   "title": "Spanish with Mo · Niveles",
+   "h1": "Niveles hasta B1",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 753,
+   "innerW": 768,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": {
+    "y": 839,
+    "h": 61,
+    "bottom": 900
+   },
+   "active": [
+    "Niveles",
+    "Niveles",
+    "1 · Niveles",
+    "Niveles"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "route": "/unidades/",
+   "url": "/unidades/",
+   "title": "Spanish with Mo · Unidades",
+   "h1": "Unidades A1.1 a B1.3",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 753,
+   "innerW": 768,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": {
+    "y": 839,
+    "h": 61,
+    "bottom": 900
+   },
+   "active": [
+    "Unidades",
+    "Unidades",
+    "2 · Unidades"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "route": "/sesiones/",
+   "url": "/sesiones/",
+   "title": "Spanish with Mo · Niveles y sesiones",
+   "h1": "Niveles y sesiones",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 753,
+   "innerW": 768,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": -336,
+    "w": 320,
+    "right": -16
+   },
+   "mnav": {
+    "y": 839,
+    "h": 61,
+    "bottom": 900
+   },
+   "active": [
+    "Mis sesiones",
+    "Sesiones"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "route": "/login/",
+   "url": "/login/",
+   "title": "Spanish with Mo · Entrar",
+   "h1": "Entrar",
+   "dir": "",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 753,
+   "innerW": 768,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 1024,
+   "route": "/",
+   "url": "/",
+   "title": "Spanish with Mo",
+   "h1": "Learn Spanish.Habla desde la primera sesión.",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1009,
+   "innerW": 1024,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [
+    "Spanish with Mo"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 1024,
+   "route": "/panel/",
+   "url": "/panel/",
+   "title": "Spanish with Mo · Mi panel",
+   "h1": "Mi panel",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1009,
+   "innerW": 1024,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": 0,
+    "w": 320,
+    "right": 320
+   },
+   "mnav": null,
+   "active": [
+    "Inicio",
+    "Inicio"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 1024,
+   "route": "/niveles/",
+   "url": "/niveles/",
+   "title": "Spanish with Mo · Niveles",
+   "h1": "Niveles hasta B1",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1009,
+   "innerW": 1024,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [
+    "Niveles",
+    "Niveles",
+    "1 · Niveles",
+    "Niveles"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 1024,
+   "route": "/unidades/",
+   "url": "/unidades/",
+   "title": "Spanish with Mo · Unidades",
+   "h1": "Unidades A1.1 a B1.3",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1009,
+   "innerW": 1024,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [
+    "Unidades",
+    "Unidades",
+    "2 · Unidades"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 1024,
+   "route": "/sesiones/",
+   "url": "/sesiones/",
+   "title": "Spanish with Mo · Niveles y sesiones",
+   "h1": "Niveles y sesiones",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1009,
+   "innerW": 1024,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": 0,
+    "w": 320,
+    "right": 320
+   },
+   "mnav": null,
+   "active": [
+    "Mis sesiones",
+    "Sesiones"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 1024,
+   "route": "/login/",
+   "url": "/login/",
+   "title": "Spanish with Mo · Entrar",
+   "h1": "Entrar",
+   "dir": "",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1009,
+   "innerW": 1024,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 1440,
+   "route": "/",
+   "url": "/",
+   "title": "Spanish with Mo",
+   "h1": "Learn Spanish.Habla desde la primera sesión.",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1425,
+   "innerW": 1440,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [
+    "Spanish with Mo"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 1440,
+   "route": "/panel/",
+   "url": "/panel/",
+   "title": "Spanish with Mo · Mi panel",
+   "h1": "Mi panel",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1425,
+   "innerW": 1440,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": 0,
+    "w": 272,
+    "right": 272
+   },
+   "mnav": null,
+   "active": [
+    "Inicio",
+    "Inicio"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Newsreader, Georgia, serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 1440,
+   "route": "/niveles/",
+   "url": "/niveles/",
+   "title": "Spanish with Mo · Niveles",
+   "h1": "Niveles hasta B1",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1425,
+   "innerW": 1440,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [
+    "Niveles",
+    "Niveles",
+    "1 · Niveles",
+    "Niveles"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 1440,
+   "route": "/unidades/",
+   "url": "/unidades/",
+   "title": "Spanish with Mo · Unidades",
+   "h1": "Unidades A1.1 a B1.3",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1425,
+   "innerW": 1440,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [
+    "Unidades",
+    "Unidades",
+    "2 · Unidades"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  },
+  {
+   "width": 1440,
+   "route": "/sesiones/",
+   "url": "/sesiones/",
+   "title": "Spanish with Mo · Niveles y sesiones",
+   "h1": "Niveles y sesiones",
+   "dir": "ltr",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1425,
+   "innerW": 1440,
+   "small": [],
+   "smallCount": 0,
+   "side": {
+    "x": 0,
+    "w": 272,
+    "right": 272
+   },
+   "mnav": null,
+   "active": [
+    "Mis sesiones",
+    "Sesiones"
+   ],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": true,
+   "consoleErrors": []
+  },
+  {
+   "width": 1440,
+   "route": "/login/",
+   "url": "/login/",
+   "title": "Spanish with Mo · Entrar",
+   "h1": "Entrar",
+   "dir": "",
+   "lang": "es",
+   "overflow": 0,
+   "scrollW": 1425,
+   "innerW": 1440,
+   "small": [],
+   "smallCount": 0,
+   "side": null,
+   "mnav": null,
+   "active": [],
+   "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "h1Font": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "collapseBtn": false,
+   "consoleErrors": []
+  }
+ ],
+ "drawer": {
+  "btn": true,
+  "open": {
+   "x": 0,
+   "right": 320,
+   "expanded": "true"
+  },
+  "afterEscape": {
+   "x": -336,
+   "right": -16,
+   "focus": "burger"
+  }
+ },
+ "rtl": {
+  "url": "/panel/",
+  "title": "Spanish with Mo · لوحتي",
+  "h1": "لوحتي",
+  "dir": "rtl",
+  "lang": "ar",
+  "overflow": 0,
+  "scrollW": 390,
+  "innerW": 390,
+  "small": [],
+  "smallCount": 0,
+  "side": {
+   "x": 406,
+   "w": 320,
+   "right": 726
+  },
+  "mnav": {
+   "y": 783,
+   "h": 61,
+   "bottom": 844
+  },
+  "active": [
+   "الرئيسية",
+   "الرئيسية"
+  ],
+  "bodyFont": "Archivo, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+  "h1Font": "Tajawal, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+  "collapseBtn": true
+ },
+ "rtlDrawer": {
+  "closed": {
+   "x": 406,
+   "right": 726
+  },
+  "open": {
+   "x": 70,
+   "right": 390
+  }
+ },
+ "lesson": {
+  "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+  "hash": "",
+  "steps": [
+   "01Escucha15 min",
+   "02Gramática30 min",
+   "03Vídeo15 min",
+   "04Vocabulario y lectura20 min",
+   "05Conversación25 min",
+   "06Práctica10 min",
+   "07Cierre5 min"
+  ],
+  "overflow": 0
+ },
+ "collapse": {
+  "btn": true,
+  "before": 272,
+  "after": 78,
+  "expanded": "false",
+  "labelVisible": false,
+  "saved": "1"
+ },
+ "lesson2": {
+  "hash": "#/02-gramatica",
+  "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+  "visible": 52,
+  "overflow": 0
+ }
+}

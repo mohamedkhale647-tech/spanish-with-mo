@@ -132,3 +132,58 @@ html[data-swm-theme="dark"] .journey a b{background:var(--ia-gold);color:var(--i
 
 /* fix-all-20261230: touch targets >=44px (home links + breadcrumb) */
 .ia-home-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ia-home-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid var(--ia-line);border-radius:999px;color:var(--ia-navy);font-weight:800;text-decoration:none;background:#fff}.ia-crumb a{min-width:44px;justify-content:center;padding-inline:8px}
+
+/* e2e-20261230 · sidebar colapsable escritorio (patrón Notion, sin
+   dependencia), ruta de aprendizaje, sistema botones/iconos, 360px.
+   Tokens de marca existentes; nada de paleta nueva. */
+.side-collapse{display:none}
+@media(min-width:1025px){
+ .shell .side{width:272px!important;flex-basis:272px!important;transition:width .18s ease,flex-basis .18s ease}
+ .side-collapse{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:8px 12px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:transparent;color:#EAF1F8;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+ .side-collapse svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+ .side-collapse:hover{background:rgba(255,255,255,.12);color:#fff}
+ body.swm-side-collapsed .shell .side{width:78px!important;flex-basis:78px!important}
+ body.swm-side-collapsed .side .brand span,body.swm-side-collapsed .side .brand small,
+ body.swm-side-collapsed .side .nav a span,body.swm-side-collapsed .side .ia-group,
+ body.swm-side-collapsed .side .foot,body.swm-side-collapsed .side-collapse span{display:none}
+ body.swm-side-collapsed .side .nav a{justify-content:center;padding-inline:8px}
+ body.swm-side-collapsed .side .brand{justify-content:center}
+ body.swm-side-collapsed .side-collapse{justify-content:center;width:100%}
+ .side-collapse{margin:0 0 14px}
+ body.swm-side-collapsed .side-collapse svg{transform:scaleX(-1)}
+ [dir="rtl"] body.swm-side-collapsed .side-collapse svg{transform:none}
+ [dir="rtl"] .side-collapse svg{transform:scaleX(-1)}
+}
+.ia-path{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 22px;padding:0}
+.ia-path a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--ia-line);border-radius:999px;background:#fff;color:var(--ia-navy);font-weight:800;text-decoration:none}
+.ia-path li.on a{background:var(--ia-navy);color:#fff;border-color:var(--ia-navy)}
+.ia-path a:focus-visible{outline:3px solid var(--ia-gold);outline-offset:2px}
+html[data-swm-theme="dark"] .ia-path a{background:#111;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] .ia-path li.on a{background:var(--ia-gold);color:var(--ia-navy)}
+/* Botones: un sistema, estados reales, sin fake */
+.btn,.ia-card a,.hero-actions .btn{border-radius:12px;font-weight:800;line-height:1.25}
+.btn.small,.btn-sm{min-height:44px;padding:10px 16px;font-size:14px}
+.btn.gold{background:var(--ia-gold);color:var(--ia-navy);border-color:var(--ia-gold)}
+.btn:active,.ia-card a:active{transform:translateY(1px)}
+.btn[disabled],.btn[aria-disabled="true"],button[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.btn svg,.ia-card a svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.side .nav a svg{width:20px;height:20px;flex:0 0 20px;stroke-width:1.9}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+@media(max-width:430px){
+ .ia-mobile a,.ia-mobile button,.mobile-nav a,.mobile-nav button{font-size:11px;padding-inline:1px}
+ .journey a{padding:10px;font-size:14px}
+ .shell .top #uName{max-width:20vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .ia-main h1{font-size:clamp(32px,9.5vw,40px)}
+ .hero-actions .btn{padding:14px 16px}
+}
+@media(prefers-reduced-motion:reduce){.shell .side,.side-collapse svg{transition:none}}
+
+@media(max-width:430px){
+ header .wrap.nav{flex-wrap:nowrap!important;gap:6px;padding:10px 12px!important}
+ header .brand{font-size:15px!important;gap:6px;min-width:0;white-space:nowrap}
+ header .brand img{width:34px;height:34px}
+ header .swm-entrar{padding:10px 12px!important;font-size:14px}
+ .ia-menu-btn{width:44px;height:44px;flex:0 0 44px}
+ header .swm-lang-btn,header #swm-theme-btn{width:44px!important;height:44px!important;min-height:44px!important;flex:0 0 44px}
+}

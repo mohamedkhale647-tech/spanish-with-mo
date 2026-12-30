@@ -42,3 +42,21 @@ Status PROVISIONAL until Mohamed accepts; owner only APPROVED. Hierarchy Home→
 
 ## UX repair + catalog rule (2026-12-30, PROVISIONAL)
 Public route nav vs in-page journey anchors must look different («En esta página» label); mobile public header = menu drawer + brand + Entrar + icon lang/theme; student mobile nav icon+label Inicio/Niveles/Sesiones/Tareas/Más, secondary in drawer; floating Repaso bar above bottom nav, never covering it. Regression html.ia-redesign-visible (ux2 markers); evidence docs/evidence/ux-repair-20261230/. Activity/game UX rules: docs/RECURSOS-GITHUB.md §Catálogo permanente (objective first, 390px, keyboard/screen-reader, feedback states, no decorative answers).
+
+## E2E UX rule (2026-12-30, PROVISIONAL)
+Sidebar escritorio colapsable a iconos (persistente, aria-expanded,
+title por destino), 272px expandido; móvil drawer + bottom nav sin
+cambio. Ruta visible 1 Niveles → 2 Unidades → 3 Sesiones con
+aria-current="step". Titulares Latin Newsreader, árabe Tajawal +
+IBM Plex Sans Arabic texto; especificidad real, nunca `:where` contra
+regla global `*`. Botones un sistema (gold/navy/ghost, small ≥44px,
+disabled honesto), iconos SVG 20px stroke 1.9. Evidence
+docs/evidence/e2e-20261230/; regression html.e2e-ux-20261230.
+
+## Mandatory execution rule (2026-12-30, PROVISIONAL)
+Preview public/ se genera entero con tools/sync-preview-public.mjs,
+incluidas las 8 sesiones B1.1 es/clase/ (S06 sola = 404 en las demás).
+Drawer cerrado = inert+aria-hidden+visibility+scrim+scroll-lock+foco;
+cerrado visual sin inert sigue alcanzable por teclado. Catálogo
+RECURSOS-GITHUB §M cierra filas ausentes; filas 1-16 SUPERSEDED donde
+choquen. Regression html.mandatory-20261230. D26.

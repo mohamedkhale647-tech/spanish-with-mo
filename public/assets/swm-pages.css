@@ -204,3 +204,7 @@ img{max-width:100%!important;break-inside:avoid}
 .tag.lock{display:inline-flex;align-items:center;gap:6px}
 #burger{display:inline-flex;align-items:center;gap:8px;min-height:48px}
 
+
+/* mandatory-20261230: drawer cerrado invisible e inalcanzable; scrim */
+@media(max-width:900px){.side{visibility:hidden;z-index:80}.shell.open .side{visibility:visible}.swm-scrim{position:fixed;inset:0;z-index:70;background:rgba(10,25,45,.55);border:0;cursor:pointer;padding:0}}
+@media(min-width:901px){.swm-scrim{display:none}}

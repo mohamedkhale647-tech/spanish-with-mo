@@ -1,0 +1,72 @@
+{
+  "routes": [
+    {
+      "c": "b11-s01-anecdotas",
+      "overflow": 0,
+      "title": "B1.1 · Sesión 1 · Anécdotas: ¡qué me pasó! — Spanish with Mo · 01 Escucha",
+      "steps": 13
+    },
+    {
+      "c": "b11-s02-antes-y-ahora",
+      "overflow": 0,
+      "title": "B1.1 · Sesión 2 · Antes y ahora — Spanish with Mo · 01 Escucha",
+      "steps": 16
+    },
+    {
+      "c": "b11-s03-metas-y-suenos",
+      "overflow": 0,
+      "title": "01 Escucha · Sesión 3",
+      "steps": 16
+    },
+    {
+      "c": "b11-s04-harias-tu",
+      "overflow": 0,
+      "title": "01 Escucha · Sesión 4",
+      "steps": 14
+    },
+    {
+      "c": "b11-s05-oportunidad",
+      "overflow": 0,
+      "title": "01 Escucha · Sesión 5",
+      "steps": 14
+    },
+    {
+      "c": "b11-s06-quiero-que",
+      "overflow": 0,
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "steps": 41
+    },
+    {
+      "c": "b11-s07-te-recomiendo-que",
+      "overflow": 0,
+      "title": "B1.1 · Sesión 7 · Te recomiendo que… — Spanish with Mo",
+      "steps": 32
+    },
+    {
+      "c": "b11-s08-evaluacion",
+      "overflow": 0,
+      "title": "01 Escucha · Sesión 8",
+      "steps": 14
+    }
+  ],
+  "drawer": {
+    "closedInert": true,
+    "closedVis": "hidden",
+    "open": {
+      "scrim": true,
+      "overflow": "hidden",
+      "expanded": "true",
+      "focusInSide": true
+    },
+    "afterEscape": {
+      "inert": true,
+      "scrim": false,
+      "expanded": "false"
+    }
+  },
+  "rtl": {
+    "dir": "rtl",
+    "overflow": 0
+  },
+  "home1440overflow": -15
+}

@@ -25,7 +25,7 @@ const EXACT_ASSETS = [
   "assets/swm-ia.css", "assets/swm-ia.js", "assets/swm-auth.css",
   "assets/swm-redirect.css", "assets/swm-redirect.js",
   "assets/swm-session-shell.css", "assets/swm-session-shell.js",
-  "assets/swm-activity.js", "assets/swm-present.js",
+  "assets/swm-activity.js", "assets/swm-present.js", "assets/session-router.js",
   "assets/swm-plugins.js", "assets/swm-placement.js", "core/site-guards.css",
   "favicon.svg", "site.webmanifest",
 ];
@@ -48,11 +48,27 @@ function transform(rel, text) {
   // conservaban el Firebase real dentro del preview).
   if (rel === "assets/swm-theme.js")
     return text.replace(FIREBASE, "/assets/preview-firebase-stub.js");
+  // e2e-20261230: la portada servida se genera desde la raíz canónica.
+  // Solo se embeben los src/href locales de logo y fotos de sesión (el
+  // preview no sirve esos binarios); og:/twitter: absolutos quedan intactos.
+  if (rel === "index.html") {
+    const media = [["assets/logo-mo.png", "image/png"],
+      ...[1, 2, 3, 4, 5, 6, 7, 8].map(i => [`assets/home-sesion-${i}.jpg`, "image/jpeg"])];
+    for (const [f, mime] of media) {
+      const uri = `data:${mime};base64,${readFileSync(join(root, f)).toString("base64")}`;
+      text = text.split(`"/${f}"`).join(`"${uri}"`);
+    }
+    return text;
+  }
   return text.replace(FIREBASE, "/assets/preview-student-firebase-stub.js");
 }
 const jobs = [];
 for (const d of DESTINATIONS) jobs.push(`${d}/index.html`);
-jobs.push(...sesionesTree(), ...EXACT_ASSETS, "app/student.js", "assets/swm-pages.js", "assets/swm-theme.js", "es/videos/index.html", "es/test-nivel.html", "es/expresiones/index.html");
+// mandatory-20261230: las 8 sesiones B1.1 + índice es/clase se generan
+// desde la raíz (antes solo S06 existía en public/ y S01-S05/S07/S08
+// daban 404 en preview). Firebase -> stub sintético vía transform().
+const CLASES = ["b11-s01-anecdotas","b11-s02-antes-y-ahora","b11-s03-metas-y-suenos","b11-s04-harias-tu","b11-s05-oportunidad","b11-s06-quiero-que","b11-s07-te-recomiendo-que","b11-s08-evaluacion"];
+jobs.push("index.html", ...sesionesTree(), ...EXACT_ASSETS, "app/student.js", "assets/swm-pages.js", "assets/swm-theme.js", "es/videos/index.html", "es/test-nivel.html", "es/expresiones/index.html", "es/clase/index.html", ...CLASES.map(c => `es/clase/${c}/index.html`));
 let drift = 0, written = 0;
 for (const rel of [...new Set(jobs)]) {
   const src = join(root, rel), dst = join(root, "public", rel);
@@ -74,7 +90,8 @@ for (const stubName of ["preview-student-firebase-stub.js", "preview-firebase-st
     else { mkdirSync(dirname(dst), { recursive: true }); writeFileSync(dst, want); written++; console.log(`SYNC assets/${stubName}`); }
   }
 }
-{ const src=join(root,"assets/logo-mo.png"),dst=join(root,"public/assets/logo-mo.png");
-  if(!existsSync(dst)||!readFileSync(src).equals(readFileSync(dst))){drift++;if(check)console.log("DRIFT assets/logo-mo.png");else{mkdirSync(dirname(dst),{recursive:true});writeFileSync(dst,readFileSync(src));written++;console.log("SYNC assets/logo-mo.png");}} }
+for (const bin of ["assets/logo-mo.png", "assets/s07-foto-compartida.webp"]) {
+  const src=join(root,bin),dst=join(root,"public",bin);
+  if(!existsSync(dst)||!readFileSync(src).equals(readFileSync(dst))){drift++;if(check)console.log(`DRIFT ${bin}`);else{mkdirSync(dirname(dst),{recursive:true});writeFileSync(dst,readFileSync(src));written++;console.log(`SYNC ${bin}`);}} }
 console.log(check ? `check drift=${drift}` : `sync written=${written} drift=${drift}`);
 process.exit(check && drift ? 1 : 0);

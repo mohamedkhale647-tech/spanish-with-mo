@@ -153,6 +153,8 @@ estado.
 | Playwright | playwright.dev | Apache-2.0 | dev-only, no instalado ahora | QA SKIPPED 2026-12-30; evidencia actual = Chromium headless shell/CDP; reinstalar fijado = aprobación Mohamed |
 | axe-core | github.com/dequelabs/axe-core | MPL-2.0 | review dev-only | NOT RUN: falta instalación fijada aprobada |
 | Lighthouse | github.com/GoogleChrome/lighthouse | Apache-2.0 | review dev-only | NOT RUN: falta instalación fijada aprobada |
+| Tajawal + IBM Plex Sans Arabic | fonts.google.com | OFL-1.1 | adapt, usado 2026-12-30 | Titulares AR Tajawal, texto IBM; Latin Newsreader/Archivo; fallback system-ui, display=swap |
+| Notion (patrón sidebar) | notion.so | propietario | study patrón | Sidebar colapsable a iconos persistente reimplementado vanilla; sin código/assets Notion |
 
 Referencias públicas (no copiar): Watazawwado — adopt jerarquía
 políticas/soporte numerada y «qué pasa si falto/cancelo»; reject modelo
@@ -295,3 +297,36 @@ punteros y categorías en cada tarea.
   mantenimiento, privacidad, coste, fecha de evidencia, uso concreto) en
   varias entradas; completar antes de adoptar cualquiera. Estado:
   PROVISIONAL (solo Mohamed aprueba = APPROVED).
+
+### M. Cierre mandatory-20261230 (filas que faltaban; presencia ≠ uso)
+Estados: ADOPT/ADAPT/STUDY/EXPERIMENTAL/DEFER/REJECT. Sin instalación nueva;
+licencias verificadas 2026-12-30 en fuente oficial donde se indica, resto
+pendiente de reverificar antes de adoptar. Nativo primero (AGENTS puerta OSS).
+| Nombre | Licencia | Decisión | Razón / disparador |
+|---|---|---|---|
+| Heroicons | MIT | DEFER | Sin fila propia antes; un solo set de iconos (Lucide adaptado), procedencia por icono pendiente igual que Lucide |
+| Tabler Icons | MIT | DEFER | Alternativa de comparación si falla la procedencia Lucide; stroke 2 vs 1.8–1.9 actual |
+| Open Props | MIT | ADAPT patrón | Tokens ya citados en AGENTS 53 sin fila; escala propia, sin CDN |
+| Headless UI | MIT | REJECT código / ADAPT patrón | React/Vue; `<dialog>` nativo ya cubre foco/Escape |
+| pa11y | LGPL-3.0-only (verificado github.com/pa11y/pa11y) | REJECT ahora | Segundo Chromium duplicando axe-vía-Playwright |
+| Vitest | MIT (verificado) | DEFER | Añade package.json/build; alternativa nativa primero: `node:test` (sin dependencia) |
+| Testing Library (DOM) | MIT (verificado) | DEFER/REJECT | Solo con Vitest+jsdom; Playwright locators por rol cubren |
+| Chromatic | propietario SaaS | REJECT ahora | Sin Storybook; subida externa + coste recurrente |
+| BackstopJS | MIT | REJECT | Playwright screenshots es superconjunto mantenido |
+| WebPageTest | NO OSS: Polyform Shield 1.0.0 (verificado LICENSE_FAQ) | DEFER/EXPERIMENTAL | Solo URLs públicas manuales; nunca autenticadas al servicio alojado |
+| MDN | prosa CC BY-SA 2.5+, código CC0 (verificado) | ADOPT referencia | dialog/foco/RTL/forms; copiar prosa = atribución+share-alike |
+| web.dev | contenido CC BY 4.0, código Apache-2.0 (verificado) | ADOPT referencia | CWV/perf/a11y tras Lighthouse; citar si se copia |
+| OWASP Cheat Sheets/ASVS | CC BY-SA 4.0 (por proyecto) | ADOPT referencia / ADAPT | Auth/sesión/headers Worker+D1+Firebase; D18 oracle |
+| ZAP (Checkmarx, ex-OWASP 2023) | Apache-2.0 | EXPERIMENTAL/DEFER | DAST solo local/preview sintético, nunca producción |
+| Socket | propietario SaaS | REJECT ahora | Sin package.json/lockfile no hay nada que escanear |
+| Renovate | AGPL-3.0-only | DEFER | Disparador: primer lockfile; comparar antes Dependabot (nativo GitHub) |
+| Dependabot | nativo GitHub | DEFER | Alternativa nativa a Renovate cuando exista lockfile |
+| Conventional Commits | spec CC BY 3.0 | ADAPT convención | type(scope): en mensajes; sin commitlint/hooks |
+| Keep a Changelog | formato, licencia sin verificar | ADAPT con fuente única | Solo derivado de defect register + brief tracker, nunca tercer log competidor |
+| Mermaid | MIT | ADAPT solo docs | Diagramas en Markdown (GitHub renderiza); ningún JS a alumnos |
+| Markdownlint | MIT | DEFER dev-only | Docs bilingües enormes = ruido; reglas estrechas + pin si se adopta |
+| node:test | nativo Node | ADOPT dev | Alternativa nativa a Vitest sin dependencia |
+Correcciones: filas 1–16 y registros 2026-12-29 quedan SUPERSEDED por
+§A–M donde choquen (axe/Lighthouse NOT RUN, Lucide procedencia sin
+verificar, Playwright no instalado). Whisper IMPLEMENTED vía Workers AI
+con política de datos de Mohamed ABIERTA: no ampliar sin su decisión.
