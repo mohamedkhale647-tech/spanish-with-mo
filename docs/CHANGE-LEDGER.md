@@ -30,3 +30,9 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 | D53 | 2026-12-30 | Preview route parity 144/144 | 4c16a45bf11b53f9092c8f10d977e334f59bd32c | Deployment cfbc9d3e-f88a-4c0d-8ec2-94458cf61b10, Version 2c9cd596-b5b6-4052-be56-a5c77786fefe 100%, 2026-12-30T06:20:28Z | d53 3/3; QA 222/0/3/5 | IMPLEMENTED+TESTED+PREVIEW DEPLOYED; NOT OWNER VERIFIED; production unchanged |
 | 2026-12-30 | D51 | preview/owner-visible-20261229 | 9ce4858b8ec372c5980c91d4e6554652670d03a1 + 5044284d9e4553eb0aad7ba163d462471d63be5a | Deployment 06abac59-12b0-4401-96e4-5c4b55b5a819 / Version c666c7af-1941-4e14-b459-ff435fa72a7b 100% | single frozen B1.1 catalog owner, six browser consumers migrated | IMPLEMENTED+TESTED+PUSHED+PREVIEW DEPLOYED; browser/owner/production NOT RUN |
 | D54 | 2026-12-30 | lesson tools single owner + Presentar/Arabic/Panel semantics | bc5c33612854772eb4588f6f2fd5f146928a9514 | deployment 9967586b-5a72-4cd1-9019-6def599f6cc9 version f71f9ecd-457b-475c-b1c0-b79b2a2ecc1c 100% | d54 4/4 | IMPLEMENTED+TESTED; NOT OWNER VERIFIED; production unchanged |
+
+## D55 — 2026-12-30 — Section 27 vinculación API/role single owner
+- Commit preview/owner-visible-20261229: 8c8175a9752d3273020a9c412ab8178968a9244e.
+- Preview deployment ffbb401f-c0fc-4ecf-92db-fb0b2a3907d4, Version e7fd3509-2e00-4509-a845-b4d304066817 100%, 2026-12-30T06:29:06Z, bindings ASSETS only. Unauthenticated 302 Cloudflare Access.
+- Production unchanged D29 deployment da94a7bc-f8e7-4ebc-9f07-7c49a0215469 / Version 80f69886-1e71-4181-b048-738530d8f1ee.
+- Tests D55 5/5, D40-D55 66/66, QA 224/0/3/5. Browser/owner NOT RUN.

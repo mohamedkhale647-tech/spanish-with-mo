@@ -1,7 +1,6 @@
 # D55 — Section 27 vinculación: authenticated API/role single owner
 
-Date: 2026-12-30. Status: IMPLEMENTED + TESTED local; Preview deployment
-identity recorded in CHANGE-LEDGER after push. Browser/axe/Lighthouse and
+Date: 2026-12-30. Status: IMPLEMENTED + TESTED local; Commit 8c8175a9752d3273020a9c412ab8178968a9244e; Preview deployment ffbb401f-c0fc-4ecf-92db-fb0b2a3907d4, Version e7fd3509-2e00-4509-a845-b4d304066817 100%, ASSETS only. Browser/axe/Lighthouse and
 Mohamed PIN/phone measurement NOT RUN. Production unchanged.
 
 ## Audit and slice
