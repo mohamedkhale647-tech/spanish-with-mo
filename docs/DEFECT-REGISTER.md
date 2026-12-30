@@ -164,3 +164,18 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   Dependabot/node:test con decisión; filas viejas SUPERSEDED donde choquen.
 - D15/D17/D18 siguen OPEN (decisión Mohamed). axe/Lighthouse/Playwright
   NOT RUN/SKIPPED. Estado PROVISIONAL; ACCEPTED solo Mohamed.
+
+## D27 — Critical directive 2026-12-30 (FIXED-LOCAL, Preview push pending, not ACCEPTED)
+- Secciones de sesión no eran páginas independientes: un documento con
+  7 secciones ocultas por hash (session-router display:none) y shells
+  genéricos sesiones() en /sesiones/b1/b1-1/0N/. Corrección Preview:
+  el Worker sirve /sesiones/b1/b1-1/0N/ como overview con 7 enlaces
+  reales y /0N/0M-slug/ renderiza SOLO esa sección, extraída en
+  servidor de la fuente única es/clase/ (sin duplicar contenido, sin
+  placeholder, sin guía del profesor). Prev/next/back/refresh/direct
+  son URLs reales. Verificado local: 8 sesiones × (overview 7 cards +
+  7 secciones own=true others=[]) FAIL 0; QA 194/0/9 SKIPPED.
+- La sección extraída queda oculta por CSS legacy hasta que el router
+  la muestra: la página de sección fuerza .paso-seccion visible y
+  retira session-router/swm-session-shell/swm-theme (inyectaban
+  header/footer duplicados). D15/D17/D18 siguen OPEN.

@@ -30,6 +30,75 @@ const API = {
   "/api/settings/contact": () => json({ ok: true, whatsapp: "", email: "" }),
   "/api/auth-mode": () => json({ ok: true, mode: "student" }),
 };
+// critical-20261230 · Independent lesson sections (Preview).
+// Root cause fixed: sections were one document hidden by hash router.
+// Now /sesiones/b1/b1-1/0N/ = overview with 7 real links and
+// /sesiones/b1/b1-1/0N/0M-slug/ renders ONLY that section, extracted
+// server-side from the single authoritative es/clase/ source. No
+// duplicated content, no placeholder, teacher guide never included.
+const LESSONS=[["b11-s01-anecdotas","Anécdotas: ¡qué me pasó!"],["b11-s02-antes-y-ahora","Antes y ahora"],["b11-s03-metas-y-suenos","Metas y sueños"],["b11-s04-harias-tu","¿Qué harías tú?"],["b11-s05-oportunidad","Una oportunidad inesperada"],["b11-s06-quiero-que","Quiero que…"],["b11-s07-te-recomiendo-que","Te recomiendo que…"],["b11-s08-evaluacion","Mi evaluación B1.1"]];
+const SECTIONS=[["01-escucha","Escucha","Escucha primero, sin leer. Después lee y habla."],["02-gramatica","Gramática","La estructura de hoy, paso a paso, con ejemplos."],["03-video","Vídeo","Personas reales hablando. Mira, escucha y responde."],["04-vocabulario","Vocabulario y lectura","Lee el texto y guarda las palabras útiles."],["05-conversacion","Conversación","Preguntar, escuchar y resumir, responder."],["06-practica","Práctica","Practica y comprueba lo que aprendiste."],["07-cierre","Cierre","Tu tarea y tu reto para la semana."]];
+const escH=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function extractSection(html,n){
+  const re=new RegExp('<section[^>]*\\bid="s'+n+'"[^>]*>');const m=html.match(re);if(!m)return null;
+  let i=m.index,depth=0;const tag=/<\/?section\b[^>]*>/g;tag.lastIndex=i;let t;
+  while((t=tag.exec(html))){if(t[0].startsWith("</")){depth--;if(depth===0)return html.slice(i,tag.lastIndex)}else if(!t[0].endsWith("/>"))depth++}
+  return null;
+}
+function lessonShell(title,body,headExtra=""){
+  return `<!doctype html><html lang="es" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escH(title)} — Spanish with Mo</title><meta name="robots" content="noindex,nofollow">${headExtra}<style>
+:root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--ink:#24344a}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,system-ui,sans-serif}
+.ls-top{background:#0F2744!important;color:#fff!important;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ls-top a{color:#fff;text-decoration:none;font-weight:800}.ls-top .ctx{opacity:.85;font-weight:600}
+.ls-wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+.ls-crumb{font-size:14px;margin:0 0 8px}.ls-crumb a{color:var(--navy);font-weight:700}
+.ls-steps{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}
+.ls-steps a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:700;background:#fff}
+.ls-steps a[aria-current]{background:var(--navy);color:#fff;border-color:var(--gold)}
+.ls-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.ls-card{background:#fff;border:1px solid #e3ddcf;border-radius:16px;padding:20px}
+.ls-card .num{font-size:32px;font-weight:900;color:var(--gold)}
+.ls-card a{display:inline-flex;min-height:44px;align-items:center;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
+.ls-nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:36px}
+.ls-nav a{min-height:48px;display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border:2px solid var(--gold)}
+.ls-nav a.ghost{background:#fff;color:var(--navy)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[dir=rtl] .ls-arrow{display:inline-block;transform:scaleX(-1)}
+.paso-seccion{display:block!important;visibility:visible!important}
+@media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
+</style></head><body>${body}</body></html>`;
+}
+function stepsNav(sn,cur){
+  return `<nav class="ls-steps" aria-label="Secciones de la sesión">${SECTIONS.map((s,i)=>`<a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/"${i===cur?' aria-current="step"':""}>0${i+1} ${s[1]}</a>`).join("")}</nav>`;
+}
+async function lessonPage(request,env,path){
+  const m=path.match(/^\/sesiones\/b1\/b1-1\/0([1-8])\/(?:(0[1-7])-[a-z-]+\/)?$/);
+  if(!m)return null;
+  const sn=+m[1],[slug,name]=LESSONS[sn-1];
+  const crumb=`<p class="ls-crumb"><a href="/niveles/">Niveles</a> › <a href="/unidades/">B1.1</a> › <a href="/sesiones/b1/b1-1/">Sesiones</a> › Sesión ${sn}</p>`;
+  const top=`<header class="ls-top" style="background:#0F2744;color:#fff"><a href="/">Spanish with Mo</a><span class="ctx">B1.1 · Sesión ${sn} · ${escH(name)}</span></header>`;
+  if(!m[2]){
+    const cards=SECTIONS.map((s,i)=>`<article class="ls-card"><div class="num">0${i+1}</div><h2>${s[1]}</h2><p>${s[2]}</p><a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/" aria-label="Abrir 0${i+1} ${s[1]}">Abrir sección <span class="ls-arrow" aria-hidden="true">→</span></a></article>`).join("");
+    const body=`${top}<main class="ls-wrap">${crumb}<h1>Sesión ${sn} · ${escH(name)}</h1><p>Elige una sección. Cada sección es su propia página: entras, trabajas y vuelves aquí cuando quieras.</p><div class="ls-cards">${cards}</div></main>`;
+    return new Response(lessonShell(`Sesión ${sn} · ${name}`,body),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow"}});
+  }
+  const sec=+m[2][1];
+  const src=await env.ASSETS.fetch(new Request(new URL(`/es/clase/${slug}/`,request.url)));
+  if(!src.ok)return null;
+  const html=await src.text();
+  const section=extractSection(html,sec);
+  if(!section)return new Response(lessonShell("Sección pendiente",`${top}<main class="ls-wrap">${crumb}<h1>0${sec} ${SECTIONS[sec-1][1]}</h1><p>Esta sección está pendiente de contenido aprobado. No hay contenido inventado.</p><p><a href="/sesiones/b1/b1-1/0${sn}/">← Volver a la sesión</a></p></main>`),{status:200,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});
+  let head=(html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)||[])[1]||"";
+  head=head.replace(/<title>[\s\S]*?<\/title>/i,"").replace(/<script[^>]*(?:session-router|swm-session-shell|swm-theme)[^>]*><\/script>/gi,"");
+  const scripts=[...html.matchAll(/<script(?![^>]*(?:session-router|swm-session-shell|swm-theme))[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]).join("\n");
+  const prev=sec>1?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec-2][0]}/"><span class="ls-arrow" aria-hidden="true">←</span> Anterior: 0${sec-1} ${SECTIONS[sec-2][1]}</a>`:`<a class="ghost" href="/sesiones/b1/b1-1/0${sn}/"><span class="ls-arrow" aria-hidden="true">←</span> Volver a la sesión</a>`;
+  const next=sec<7?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec][0]}/">Siguiente: 0${sec+1} ${SECTIONS[sec][1]} <span class="ls-arrow" aria-hidden="true">→</span></a>`:`<a href="/sesiones/b1/b1-1/0${sn}/">Fin de la sesión · Volver <span class="ls-arrow" aria-hidden="true">→</span></a>`;
+  const rewrite=`<script>(function(){var base="/sesiones/b1/b1-1/0${sn}/";var routes=${JSON.stringify(SECTIONS.map(s=>s[0]))};document.querySelectorAll('a[href^="#"]').forEach(function(a){var h=a.getAttribute("href");var m=h.match(/^#s([1-7])$/)||h.match(/^#\\/0([1-7])-/);if(m)a.setAttribute("href",base+routes[+m[1]-1]+"/")})})();</script>`;
+  const body=`${top}<main class="ls-wrap">${crumb}${stepsNav(sn,sec-1)}<h1>0${sec} · ${SECTIONS[sec-1][1]}</h1>${section}<nav class="ls-nav" aria-label="Anterior y siguiente">${prev}${next}</nav></main>${scripts}${rewrite}`;
+  return new Response(lessonShell(`Sesión ${sn} · 0${sec} ${SECTIONS[sec-1][1]}`,body,head),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow"}});
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -50,6 +119,8 @@ export default {
       if (request.method !== "GET") return json({ ok: false, error: "Vista previa: no se guarda nada." }, 403);
       return json({ ok: false, error: "No disponible en esta vista previa." }, 404);
     }
+    const lesson = await lessonPage(request, env, path);
+    if (lesson) return lesson;
     const res = await env.ASSETS.fetch(request);
     const headers = new Headers(res.headers);
     headers.set("x-robots-tag", "noindex, nofollow");

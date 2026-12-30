@@ -102,3 +102,10 @@ Single catalog: `docs/RECURSOS-GITHUB.md` §Catálogo permanente. Pre-task: revi
   8, no asumir S06=todo. Sesiones 1.8-4.5MB: subir en lotes <16MiB.
 - Drawer cerrado exige inert/visibility/scrim/scroll-lock/foco (D26).
 - Catálogo §M: decisión por recurso ausente; SUPERSEDED explícito.
+
+## Critical lesson sections (2026-12-30, PROVISIONAL)
+- Hash-hiding 7 sections in one document is NOT independent pages.
+  Preview Worker serves overview + per-section real URLs, extracting
+  only that section server-side from the single es/clase/ source.
+- Extracted section is hidden by legacy CSS and shell/theme scripts
+  inject duplicate chrome: force visible, strip those scripts. D27.

@@ -60,3 +60,8 @@ Drawer cerrado = inert+aria-hidden+visibility+scrim+scroll-lock+foco;
 cerrado visual sin inert sigue alcanzable por teclado. Catálogo
 RECURSOS-GITHUB §M cierra filas ausentes; filas 1-16 SUPERSEDED donde
 choquen. Regression html.mandatory-20261230. D26.
+
+## Critical lesson sections (2026-12-30, PROVISIONAL)
+Overview /sesiones/b1/b1-1/0N/ with 7 real links; each section own
+URL rendering only its content (Worker extraction from es/clase/).
+Hash display:none switching is not a page. D27.
