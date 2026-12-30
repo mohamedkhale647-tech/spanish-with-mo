@@ -93,7 +93,10 @@ const classSlotsOf=(rows,group)=>{const g=slotText(group);if(!g||!Array.isArray(
 // (fin = ends_at o inicio+120min) deja de ser «próxima»; la que está
 // en curso sigue siendo la próxima/actual. Aplazada con fecha futura sí.
 const cairoNowStr=()=>{try{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return `${g("year")}-${g("month")}-${g("day")}T${g("hour")==="24"?"00":g("hour")}:${g("minute")}`}catch(e){return new Date().toISOString().slice(0,16)}};
-const slotEndStr=x=>{if(!x||!x.day)return"";if(x.end)return x.day+"T"+x.end;if(!x.time)return x.day+"T23:59";const[h,m]=x.time.split(":").map(Number);const t=h*60+m+120;return x.day+"T"+String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+const slotEndStr=x=>{if(!x||!x.day)return"";const addDays=(d,n)=>{const t=new Date(d+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+ if(x.end)return (x.time&&x.end<=x.time?addDays(x.day,1):x.day)+"T"+x.end;
+ if(!x.time)return x.day+"T23:59";const[h,m]=x.time.split(":").map(Number);const t=h*60+m+120;
+ return addDays(x.day,Math.floor(t/1440))+"T"+String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
 const slotUpcoming=(x,now)=>["programada","en vivo","aplazada"].includes(x.state)&&slotEndStr(x)>now;
 const nextClassOf=(slots,today,now=cairoNowStr())=>(Array.isArray(slots)?slots:[]).find(x=>slotUpcoming(x,now))||null;
 const sessionClassOf=(slots,n,today,now=cairoNowStr())=>{const mine=(Array.isArray(slots)?slots:[]).filter(x=>x.session===n&&x.state!=="cancelada");

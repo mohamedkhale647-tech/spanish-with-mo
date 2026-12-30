@@ -489,7 +489,7 @@ async function load(){
  const [dg,ds,dn,dwa,fb1,fb2]=await Promise.all([
   apiD1("GET","/api/groups"),apiD1("GET","/api/students"),
   apiD1("GET","/api/notifications"),
-  apiD1("GET","/api/settings/whatsapp"),grabFB("students","alumnos de la copia anterior"),grabFB("allowed_students","accesos de la copia anterior")]);
+  apiD1("GET","/api/settings/whatsapp"),PanelState.myRole==="assistant"?Promise.resolve({rows:[]}):grabFB("students","alumnos de la copia anterior"),PanelState.myRole==="assistant"?Promise.resolve({rows:[]}):grabFB("allowed_students","accesos de la copia anterior")]);
  const dse={ok:false},dt={ok:false},dsub={ok:false};
  const fb=[...fb1.rows,...fb2.rows];
  loadErrors=[fb1.error,fb2.error].filter(Boolean);
@@ -722,7 +722,7 @@ function render(){
  $("manualStudentTop").title=PanelState.canD1()?"":PanelState.reasonD1();
  $("subtitle").textContent=new Date().toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"})
   +" · "+(loadErrors.some(x=>/alumnos de|accesos de/.test(x))?"—":students.length)+" alumno(s) · "+(loadErrors.some(x=>x.includes("alumnos de tu cuenta"))?"—":pending().length)+" solicitud(es) pendiente(s)";
- $("tabs").innerHTML=TABS.filter(t=>PanelState.myRole!=="assistant"||!["roles","solicitudes"].includes(t[0])).map(t=>`<button class="tab ${PanelState.tab===t[0]?"on":""}" type="button" role="tab" aria-selected="${PanelState.tab===t[0]}" data-tab="${t[0]}">${svg(IC[t[0]])}${t[1]}${t[0]==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`).join("");
+ $("tabs").innerHTML=TABS.filter(t=>(PanelState.myRole!=="assistant"||!["roles","solicitudes"].includes(t[0]))&&(t[0]!=="roles"||PanelState.myRole==="owner")).map(t=>`<button class="tab ${PanelState.tab===t[0]?"on":""}" type="button" role="tab" aria-selected="${PanelState.tab===t[0]}" data-tab="${t[0]}">${svg(IC[t[0]])}${t[1]}${t[0]==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`).join("");
  $("sideNav").innerHTML=SIDE.filter(x=>PanelState.myRole!=="assistant"||!["TAB:solicitudes","/app/rendimiento/"].includes(x[0])).map(x=>{
   if(x[0].startsWith("TAB:")){const tab=x[0].slice(4);
    return `<button type="button" class="${PanelState.tab===tab?"on":""}" ${PanelState.tab===tab?'aria-current="page"':""} data-tab="${tab}">${svg(IC[x[2]])}<span>${x[1]}</span>${tab==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`}
@@ -926,8 +926,7 @@ const actions={
    Object.keys(templates).forEach(k=>{if(waTemplates[k])waTemplates[k].text=templates[k]});
    closeModal();toast("✓ Plantillas WhatsApp guardadas.");}finally{done()}};},
  taskGroup(){
-  const gLabel=groupOfId(PanelState.selectedGroup)?.name||"Todos los grupos";
-  openModal("Enviar tarea grupal",`<p>Grupo: <b>${esc(gLabel)}</b></p>
+  openModal("Enviar tarea grupal",`<label>Grupo</label><select id="tgGroup">${groups.map(g=>`<option value="${g.id}" ${String(g.id)===String(PanelState.selectedGroup)?"selected":""}>${esc(groupLabelAl(g))}</option>`).join("")}</select>
   <label>Título</label><input id="tgTitle" placeholder="Ej.: Graba 1 minuto">
   <label>Entrega</label><select id="tgType"><option value="audio">Grabación de audio · 1 minuto</option><option value="escrita">Escrita</option></select>
   <label>Tipo</label><select id="tgCat"><option value="grammar">Grammar · gramática</option><option value="vocab">Vocab · vocabulario</option><option value="escucha">Escucha</option><option value="lectura">Lectura</option><option value="conversación">Conversación</option><option value="escritura">Escritura</option><option value="otro">Otro</option></select>
@@ -939,14 +938,14 @@ const actions={
   $("tgSave").onclick=async()=>{
    const title=$("tgTitle").value.trim();
    if(!title){status("⚠ Escribe el título de la tarea primero. Todavía no se publicó nada.");$("tgTitle").focus();return}
-   if(!groupOfId(PanelState.selectedGroup)){status("⚠ Elige primero el grupo de la tarea en la vista Alumnos. Todavía no se publicó nada.");return}
+   if(!groupOfId($("tgGroup").value)){status("⚠ Elige el grupo de la tarea. Todavía no se publicó nada.");$("tgGroup").focus();return}
    const done=busyOnce($("tgSave"));if(!done)return;
    try{status("Publicando tarea para el grupo…");
-   const r=await apiD1("POST","/api/tasks",{group_id:Number(PanelState.selectedGroup),
+   const r=await apiD1("POST","/api/tasks",{group_id:Number($("tgGroup").value),
     title,description:$("tgDesc").value.trim(),due_at:$("tgDue").value||undefined,category:$("tgCat").value,
     session_num:$("tgSession").value?Number($("tgSession").value):undefined,task_type:$("tgType").value,status:"published"});
    if(!r.ok){falloAccion("publicar la tarea",r);return}
-   closeModal();toast("✓ Tarea «"+title+"» publicada para el grupo.");load()}finally{done()}};},
+   closeModal();toast("✓ Tarea «"+title+"» publicada para el grupo.");delete tabDataLoaded.tareas;load();ensureTabData("tareas")}finally{done()}};},
  /* swm-score-visible-20261229: error del modal en español claro, sin texto crudo del servidor; forma validada */
  async prevSession(){
   const gid=(groupOfId(PanelState.selectedGroup)||{}).id||0;

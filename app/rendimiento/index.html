@@ -186,8 +186,9 @@ async function load(){
  const grab=async(n,label)=>{try{const s=await getDocs(collection(db,n));return s.docs.map(d=>({id:d.id,...(objR(d.data())||{})}))}catch(e){if(!loadErrors.includes(label))loadErrors.push(label);return[]}};
  // D38: D1 canónico (alumnos+entregas) + Firestore legacy lectura;
  // D1 gana por correo/source_id, sin inventar ni migrar en silencio.
+ const asst=window.__swmRole==="assistant";
  const [loaded,d1Students,d1Subs]=await Promise.all([
-  Promise.all([grab("students","estudiantes"),grab("ent_Submission","entregas"),grab("ent_Mistake","errores")]),
+  asst?Promise.resolve([[],[],[]]):Promise.all([grab("students","estudiantes"),grab("ent_Submission","entregas"),grab("ent_Mistake","errores")]),
   apiD1R("/api/students"),apiD1R("/api/submissions")]);
  if(d1Students===null&&!loadErrors.includes("alumnos de tu cuenta"))loadErrors.push("alumnos de tu cuenta");
  if(d1Subs===null&&!loadErrors.includes("entregas"))loadErrors.push("entregas");
@@ -219,7 +220,7 @@ const swmIsTeacher=async u=>{const ctl=("AbortController" in window)?new AbortCo
   const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t},signal:ctl?ctl.signal:undefined});
   const j=await r.json().catch(()=>null);
   if(!r.ok||!j||typeof j.role!=="string")return null;
-  return j.role==="owner"||j.role==="teacher"||j.role==="assistant";
+  window.__swmRole=j.role;return j.role==="owner"||j.role==="teacher"||j.role==="assistant";
  }catch(e){return null}finally{if(timer)clearTimeout(timer)}};
 const swmGateError=()=>{const m=$("msg");m.setAttribute("role","alert");
  m.innerHTML='No se pudo comprobar tu cuenta de profesor. No significa que seas alumno ni que hayas perdido el acceso: puede ser tu conexión. <button type="button" class="btn navy" id="gateRetry">Reintentar</button> <a class="btn" href="/login/">Entrar otra vez</a>';

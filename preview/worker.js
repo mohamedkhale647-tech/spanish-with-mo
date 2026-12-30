@@ -20,7 +20,7 @@ const API = {
   }),
   "/api/my-notifications": () => json({ ok: true, unread: 0, items: [] }),
   "/api/my-activity": () => json({ ok: true, resumen: { hoy: 0, respuestas: 0, aciertos: 0, total: 0 }, por_sesion: [], errores_repetidos: [] }),
-  "/api/my-sessions": () => { const d=new Date(Date.now()+2*864e5).toISOString().slice(0,10); return json({ ok: true, preview: true, items: [{id:"preview-1",group_id:"preview-b11",starts_at:d+"T18:30:00",ends_at:d+"T20:30:00",title:"Sesión 06 · Quiero que… (prueba)",topic:"Sesión 06 · Quiero que… (prueba)",status:"scheduled",group:"B1.1 mañana",grupo:"B1.1 mañana",session_num:6}] }); }, // D36 synthetic class so calendario/panel verifiable
+  "/api/my-sessions": () => { const d=new Date(Date.now()+2*864e5).toISOString().slice(0,10); return json({ ok: true, preview: true, items: [{id:"preview-1",group_id:"preview-b11",starts_at:d+"T18:30:00",ends_at:d+"T20:30:00",title:"Sesión 06 · Quiero que… (prueba)",topic:"Sesión 06 · Quiero que… (prueba)",status:"scheduled",group:"B1.1 mañana",grupo:"B1.1 mañana",session_num:6,zoom_url1:"https://example.invalid/zoom-prueba",zoom_url:"https://example.invalid/zoom-prueba"}],zoom_url1:"https://example.invalid/zoom-prueba",zoom_url2:"" }); }, // D36 synthetic class so calendario/panel verifiable
   "/api/my-tasks": () => json({ ok: true, tasks: [], submissions: [], audio_limits: { used_today: 0, daily: 5 } }),
   "/api/my-payments": () => json({ ok: true, payment: null, payments: [] }),
   "/api/community/posts": () => json({ ok: true, posts: [], comments: [] }),

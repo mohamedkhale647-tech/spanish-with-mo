@@ -335,8 +335,8 @@ function scoped(){return subs.filter(x=>{const s=stuOf(x);return !sel||(sel==="_
 // D38: borradores fb-/err- sobreviven a render (buscar/filtrar/ordenar)
 // y a recargar: se capturan antes de repintar y se restauran después.
 const draftStore=(()=>{try{return JSON.parse(localStorage.getItem("swm_tareas_drafts")||"{}")}catch(e){return{}}})();
-function captureDrafts(){document.querySelectorAll('textarea[id^="fb-"],textarea[id^="err-"]').forEach(el=>{if(el.value)draftStore[el.id]=el.value;else delete draftStore[el.id]});try{localStorage.setItem("swm_tareas_drafts",JSON.stringify(draftStore))}catch(e){}}
-function restoreDrafts(){document.querySelectorAll('textarea[id^="fb-"],textarea[id^="err-"]').forEach(el=>{if(draftStore[el.id]!=null&&el.value!==draftStore[el.id])el.value=draftStore[el.id];el.addEventListener("input",captureDrafts)})}
+function captureDrafts(){document.querySelectorAll('textarea[id^="fb-"],textarea[id^="err-"],input[id^="sc-"]').forEach(el=>{if(el.value)draftStore[el.id]=el.value;else delete draftStore[el.id]});try{localStorage.setItem("swm_tareas_drafts",JSON.stringify(draftStore))}catch(e){}}
+function restoreDrafts(){document.querySelectorAll('textarea[id^="fb-"],textarea[id^="err-"],input[id^="sc-"]').forEach(el=>{if(draftStore[el.id]!=null&&el.value!==draftStore[el.id])el.value=draftStore[el.id];el.addEventListener("input",captureDrafts)})}
 function render(){captureDrafts();
  const groups=[...new Set(students.map(groupKey).filter(Boolean))].sort();
  if(sel&&sel!=="__none"&&!groups.includes(sel))sel="";
