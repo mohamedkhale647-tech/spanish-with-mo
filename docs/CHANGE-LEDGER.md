@@ -19,4 +19,4 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 | 2026-12-30 | D37 shell coherence | 8123363c67afdd13bd3fb1dff917be975035c86d | (see evidence) | D37, evidence/d37-20261230 |
 | 2026-12-30 | D36 real functionality | 89cbb736 + 9797de55 | b1dc40bf / 57d72727 100% | D36, evidence/d36-20261230 |
 | 2026-12-30 | D29 production lessons gate | main b1c9b5de42e1f62f95724582bf67b2e43333a899 | da94a7bc / 80f69886 100% | D29 |
-| 2026-12-30 | D48 session Zoom window | pending Preview push | pending | D48, evidence/d48-20261230 |
+| 2026-12-30 | D48 session Zoom window | b3400b9d + 124e0c96 | 36f61817 / 91de8092 100% | D48, evidence/d48-20261230 |
