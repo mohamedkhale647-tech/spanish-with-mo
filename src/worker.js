@@ -6,6 +6,7 @@ const PROJECT = "spanish-with-mo";
 const JWKS_URL =
   "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 let jwksCache = null;
+const authModeHits = new Map(); // swm-task1-closure-20261229 D18
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -36,12 +37,18 @@ async function verifyFirebaseTokenValue(token) {
   if (payload.aud !== PROJECT) return null;
   if (payload.iss !== `https://securetoken.google.com/${PROJECT}`) return null;
   if (!payload.exp || payload.exp <= now || !payload.sub) return null;
+  if (payload.iat && payload.iat > now + 300) return null;
   if (!jwksCache || jwksCache.exp < now) {
     const r = await fetch(JWKS_URL);
     if (!r.ok) return null;
     jwksCache = { keys: (await r.json()).keys || [], exp: now + 3600 };
   }
-  const jwk = jwksCache.keys.find((k) => k.kid === header.kid);
+  let jwk = jwksCache.keys.find((k) => k.kid === header.kid);
+  if (!jwk) { // rotación de claves: refrescar una vez antes de rechazar
+    const r = await fetch(JWKS_URL);
+    if (r.ok) { jwksCache = { keys: (await r.json()).keys || [], exp: now + 3600 };
+      jwk = jwksCache.keys.find((k) => k.kid === header.kid); }
+  }
   if (!jwk) return null;
   const key = await crypto.subtle.importKey(
     "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
@@ -64,10 +71,13 @@ const normPhone = (v) => {
 };
 // Identidad probada: correo verificado, Google, o teléfono con código SMS
 // (Firebase phone). El teléfono nunca da owner: isOwner exige el correo.
-const identityVerified = (payload) => !!payload &&
-  (payload.email_verified === true ||
-   (payload.firebase && (payload.firebase.sign_in_provider === "google.com" ||
-    (payload.firebase.sign_in_provider === "phone" && !!normPhone(payload.phone_number)))));
+const providerOf = (payload) => payload && payload.firebase &&
+  payload.firebase.sign_in_provider;
+const emailProven = (payload) => !!payload && !!normEmail(payload.email) &&
+  (payload.email_verified === true || providerOf(payload) === "google.com");
+const phoneProven = (payload) => providerOf(payload) === "phone" &&
+  !!normPhone(payload && payload.phone_number);
+const identityVerified = (payload) => emailProven(payload) || phoneProven(payload);
 // Ni una variable de entorno puede convertir al STUDENT 647 en owner.
 const isOwner = (env, payload) => identityVerified(payload) &&
   !STUDENT_ONLY_EMAILS.includes(normEmail(payload && payload.email)) &&
@@ -89,7 +99,7 @@ const parseGroups=(v)=>{try{const a=JSON.parse(v||"[]");return Array.isArray(a)?
 async function roleFor(env,payload){
   const email=normEmail(payload&&payload.email);
   if(isOwner(env,payload)) return {role:"owner",allowedGroups:[],staff:true,owner:true};
-  if(!identityVerified(payload)||!email) return {role:"student",allowedGroups:[],staff:false,owner:false};
+  if(!emailProven(payload)||!email) return {role:"student",allowedGroups:[],staff:false,owner:false};
   await ensureStaffRoles(env).catch(()=>{});
   const row=await env.DB.prepare("SELECT email,role,allowed_groups,active FROM staff_roles WHERE email=?")
     .bind(email).first().catch(()=>null);
@@ -107,6 +117,26 @@ const canGroup=(acc,gid)=>!acc||acc.role==="owner"||acc.role==="teacher"||
   (acc.role==="assistant"&&acc.allowedGroups.includes(Number(gid)));
 const stripPayments=(rows)=> (rows||[]).map(r=>{const x={...r};
   for(const k of Object.keys(x)) if(/payment|pago|cuota/i.test(k)) delete x[k]; return x;});
+// swm-my-payments-allowlist-20261229 + swm-pagos-demo-visible-20261229:
+// vista del alumno con allowlist explícita. Nunca se devuelve la fila
+// students completa ni notas internas. La cuota mitad/mitad es demo por
+// confirmar: Mohamed decidió el 2026-12-29 no aprobarla todavía.
+const PAY_VIEW_STATUSES=["pendiente","parcial","pagado"];
+function paymentView(row){
+  if(!row) return null;
+  const total=typeof row.payment_total==="number"&&isFinite(row.payment_total)&&
+    row.payment_total>=0&&row.payment_total<=10000000?row.payment_total:null;
+  const text=(v,max)=>typeof v==="string"&&v.trim()?v.trim().slice(0,max):null;
+  const status=(v)=>PAY_VIEW_STATUSES.includes(v)?v:null;
+  const plan=text(row.payment_plan,120);
+  return { payment_total:total,
+    payment_currency:text(row.payment_currency,8)?.toUpperCase()||null,
+    payment_plan:total===null?null:(plan&&/demo/i.test(plan)&&/por confirmar/i.test(plan)
+      ?plan:`Demo por confirmar: ${plan||"2 cuotas, mitad ahora y mitad al final del curso"}`.slice(0,160)),
+    payment_first_status:status(row.payment_first_status),
+    payment_second_status:status(row.payment_second_status),
+    cuota:total===null?null:Math.floor(total*50)/100 };
+}
 // B1 sin subnivel = B1.1 (único B1 activo). El grupo manda: si el grupo
 // es B1.1, el alumno queda B1.1 aunque el formulario trajera otro nivel.
 const normLevel = (v) => {
@@ -151,8 +181,8 @@ async function accessFor(env, payload) {
   const teacher = verified && rbac.staff;
   // Alumno por correo o por teléfono verificado con SMS: D1 decide igual.
   const student = teacher ? null
-    : (payload && payload.email ? await studentByEmail(env, payload.email) : null) ||
-      await studentByPhone(env, payload && payload.phone_number);
+    : (emailProven(payload) ? await studentByEmail(env, payload.email) : null) ||
+      (phoneProven(payload) ? await studentByPhone(env, payload.phone_number) : null);
   const level = student ? normLevel(student.group_id ? student.group_level : student.level) : null;
   const activeB11 = !!(verified && student && student.status === "active" &&
     student.group_id && level === "B1.1");
@@ -198,8 +228,8 @@ async function ensureReservaSchema(env) {
   return ok;
 }
 
-// Features D1: notificaciones del profesor, nivel sugerido, plan de pago
-// en 2 cuotas (sin pago online) y comunidad. Tablas/columnas solas.
+// Features D1: notificaciones del profesor, nivel sugerido, plan demo de
+// pago en 2 cuotas por confirmar (sin pago online) y comunidad.
 async function ensureFeatureSchema(env) {
   await ensureReservaSchema(env);
   for (const col of ["suggested_level TEXT", "payment_total REAL",
@@ -281,14 +311,17 @@ function paymentFields(b, cur) {
     return { error: "Monto total no válido" };
   const cur2 = String(b.payment_currency ?? (cur ? cur.payment_currency : "") ?? "")
     .trim().toUpperCase().slice(0, 8) || null;
+  if (cur2 && !/^[A-Z]{3}$/.test(cur2)) return { error: "Moneda no válida (código de 3 letras)" };
   const first = b.payment_first_status === undefined
     ? (cur ? cur.payment_first_status : null) : String(b.payment_first_status || "");
   const second = b.payment_second_status === undefined
     ? (cur ? cur.payment_second_status : null) : String(b.payment_second_status || "");
   if (first && !PAY_STATUSES.includes(first)) return { error: "Estado de la primera cuota no válido" };
   if (second && !PAY_STATUSES.includes(second)) return { error: "Estado de la segunda cuota no válido" };
+  if (total === null && (first || second))
+    return { error: "Sin monto total no se marca estado de cuota" };
   return { payment_total: total, payment_currency: cur2,
-    payment_plan: total !== null ? "2 cuotas: mitad ahora, mitad al final del curso" : null,
+    payment_plan: total !== null ? "Demo por confirmar: 2 cuotas, mitad ahora y mitad al final del curso" : null,
     payment_first_status: first || null, payment_second_status: second || null,
     payment_notes: b.payment_notes === undefined
       ? (cur ? cur.payment_notes : null)
@@ -963,7 +996,7 @@ async function activeStudent(env, payload) {
 // Si no, usa embeddings guardados en D1 (coseno en el Worker) y, si la
 // cuota IA se agotó, búsqueda por palabras en D1. Nunca se rompe.
 const SEARCH_CATALOG=[
- {id:"s1",type:"Sesión B1.1",title:"Sesión 1 · Anécdotas: ¡qué me pasó!",url:"/sesiones/b1/b1-1/01/",desc:"Contar una anécdota: qué pasó, sorpresa, pretérito y había + participio.",kw:"anécdota historia pasado sorpresa accidente cuento حكاية قصة ماضي مفاجأة حصل"},
+ {id:"s1",type:"Sesión B1.1",title:"Sesión 1 · Anécdotas",url:"/sesiones/b1/b1-1/01/",desc:"Contar una anécdota: qué pasó, sorpresa, pretérito y había + participio.",kw:"anécdota historia pasado sorpresa accidente cuento حكاية قصة ماضي مفاجأة حصل"},
  {id:"s2",type:"Sesión B1.1",title:"Sesión 2 · Antes y ahora",url:"/sesiones/b1/b1-1/02/",desc:"Comparar antes y ahora: barrio, infancia, imperfecto y cambios.",kw:"antes ahora barrio infancia imperfecto cambio مقارنة زمان دلوقتي حي طفولة تغير"},
  {id:"s3",type:"Sesión B1.1",title:"Sesión 3 · Metas y sueños",url:"/sesiones/b1/b1-1/03/",desc:"Metas, sueños y planes: futuro, pienso, me gustaría, viajar y trabajar.",kw:"metas sueños futuro planes viaje trabajo objetivo حلم هدف مستقبل سفر شغل خطة"},
  {id:"s4",type:"Sesión B1.1",title:"Sesión 4 · ¿Qué harías tú?",url:"/sesiones/b1/b1-1/04/",desc:"Condicional: qué harías en una situación difícil, decisiones e hipótesis.",kw:"condicional haría decisión hipótesis situación لو كنت قرار افتراض ماذا تفعل"},
@@ -981,7 +1014,8 @@ const SEARCH_CATALOG=[
  {id:"niveles",type:"Niveles",title:"Niveles A1 · A2 · B1",url:"/sesiones/",desc:"Nueve subniveles de A1.1 a B1.3; B1.1 publicado con 8 sesiones.",kw:"niveles curso a1 a2 b1 sesiones مستويات كورس جلسات"},
  {id:"recursos",type:"Recursos",title:"Centro de Recursos",url:"/recursos/",desc:"Material de sesiones, expresiones, vídeos y práctica con IA gratuita.",kw:"recursos material práctica ia موارد مواد تدريب"},
  {id:"biblioteca",type:"Recursos",title:"Biblioteca de Materiales",url:"/biblioteca/",desc:"Sesiones, recursos, expresiones y vídeos de tu grupo.",kw:"biblioteca materiales libros مكتبة مواد كتب"},
- {id:"comunidad",type:"Comunidad",title:"Comunidad y sala de grupo",url:"/comunidad/",desc:"Publica, comenta y habla en vivo con tu grupo.",kw:"comunidad grupo chat hablar مجتمع مجموعة محادثة"},
+ /* swm-conversacion-search-visible-20261229: el envío sigue desactivado; la búsqueda no promete publicar ni hablar en vivo */
+ {id:"comunidad",type:"Comunidad",title:"Comunidad de tu grupo",url:"/comunidad/",desc:"Lee los avances guardados de tu grupo. El envío de mensajes está desactivado por ahora.",kw:"conversación comunidad grupo avances leer محادثة مجتمع مجموعة تحديثات"},
  {id:"preguntas",type:"Ayuda",title:"Preguntas frecuentes",url:"/preguntas/",desc:"Clases por Zoom de 120 minutos, acceso, tareas y pagos.",kw:"preguntas zoom clase pago acceso أسئلة حصة دفع دخول"},
  {id:"tareas",type:"Tareas",title:"Mis tareas",url:"/mis-tareas/",desc:"Tus tareas de gramática y vocabulario, entregas y comentarios de Mo.",kw:"tareas gramática vocabulario entrega واجب مهام قواعد مفردات"},
  {id:"progreso",type:"Progreso",title:"Mi progreso",url:"/progreso/",desc:"Tu actividad, respuestas, notas y qué repasar.",kw:"progreso notas actividad errores تقدم درجات أخطاء نشاط"},
@@ -1526,8 +1560,20 @@ async function api(request, env, url) {
 
   if (url.pathname === "/api/auth-mode" && request.method === "GET") {
     // Solo dice si ese correo entra como staff (contraseña) o alumno
-    // (enlace/SMS). No devuelve rol ni grupos.
+    // (enlace/SMS). No devuelve rol ni grupos. D18: sin uso cross-site y
+    // con límite por IP+correo en este isolate; el oráculo en sí es
+    // decisión de Mohamed (revelar contraseña solo a staff conocido).
+    if (request.headers.get("sec-fetch-site") === "cross-site")
+      return json({ ok:false, staff:false }, 403);
     const email=normEmail(url.searchParams.get("email")||"");
+    const ip=request.headers.get("cf-connecting-ip") ||
+      (request.headers.get("x-forwarded-for")||"").split(",")[0].trim() || "unknown";
+    const hitKey=ip+"|"+email, nowMs=Date.now();
+    if (authModeHits.size>5000)
+      for (const [k,v] of authModeHits) if (nowMs-v.start>60000) authModeHits.delete(k);
+    const hit=authModeHits.get(hitKey);
+    if (!hit || nowMs-hit.start>60000) authModeHits.set(hitKey,{start:nowMs,count:1});
+    else if (++hit.count>20) return json({ ok:false, staff:false }, 429);
     if(OWNER_EMAILS.includes(email)) return json({ok:true,staff:true});
     await ensureStaffRoles(env).catch(()=>{});
     const row=email?await env.DB.prepare(
@@ -1876,7 +1922,8 @@ async function api(request, env, url) {
     // user_profiles guarda datos+preferencias de cualquier cuenta;
     // si hay fila en students se sincronizan nombre y WhatsApp.
     const email = (payload.email || "").toLowerCase();
-    if (!email) return json({ ok: false, error: "Tu cuenta no tiene correo; entra otra vez" }, 400);
+    if (!emailProven(payload))
+      return json({ ok: false, error: "403: verifica tu correo para guardar tu perfil" }, 403);
     const b = await request.json().catch(() => ({}));
     const name = b.name === undefined ? null : String(b.name || "").trim().slice(0, 120);
     const phone = b.phone === undefined ? null
@@ -1924,16 +1971,20 @@ async function api(request, env, url) {
           goal: next.prefs_goal } },
       message: "Guardado en D1 ✓" });
   }
-  if (url.pathname === "/api/me" || url.pathname === "/api/my-payments") {
+  if (url.pathname === "/api/my-payments") {
+    if (request.method !== "GET")
+      return json({ ok: false, error: "405: método no permitido" }, 405);
+    await ensureFeatureSchema(env);
+    const acc0 = await accessFor(env, payload);
+    // Identidad solo del token verificado; ningún id/correo del cliente manda.
+    if (!acc0.verified || acc0.teacher)
+      return json({ ok: false, error: "403: pagos solo para el alumno de la cuenta" }, 403);
+    return json({ ok: true, payment: paymentView(acc0.student) });
+  }
+  if (url.pathname === "/api/me") {
     await ensureFeatureSchema(env);
     const acc0 = await accessFor(env, payload);
     const row = acc0.student;
-    if (url.pathname === "/api/my-payments") {
-      if (!row) return json({ ok: true, payment: null });
-      const half = row.payment_total !== null && row.payment_total !== undefined
-        ? Math.round(row.payment_total * 50) / 100 : null;
-      return json({ ok: true, payment: { ...row, cuota: half } });
-    }
     const teacher = acc0.teacher;
     await ensureProfileSchema(env);
     const prof = await env.DB.prepare(
@@ -1946,7 +1997,16 @@ async function api(request, env, url) {
       .bind((payload.email || "").toLowerCase(), row ? row.id : null, row ? row.id : null)
       .first().catch(() => null);
     const access = acc0.access;
-    const studentOut = row ? { ...row, level: acc0.level } : null;
+    if (!acc0.verified)
+      return json({ ok: true, role: "student", teacher: false, staff: false,
+        owner: false, allowed_groups: [], email: normEmail(payload.email),
+        phone: null, access, destination: "/panel/", student: null,
+        placement: null, profile: null });
+    const studentOut = row ? { id: row.id, full_name: row.full_name,
+      email: row.email, phone: row.phone, level: acc0.level, title: row.title,
+      status: row.status, group_id: row.group_id,
+      suggested_level: row.suggested_level, grupo: row.grupo,
+      group_level: row.group_level } : null;
     return json({ ok: true, role: acc0.role, teacher, staff: teacher, owner: acc0.owner, allowed_groups: acc0.allowedGroups,
       email: normEmail(payload.email), phone: normPhone(payload.phone_number) || (row ? row.phone : null), access, destination: acc0.destination,
       student: studentOut, placement,
@@ -2015,7 +2075,10 @@ async function api(request, env, url) {
   if (url.pathname === "/api/my-activity" && request.method === "GET") {
     // Solo la actividad propia: resumen para el panel del alumno.
     await ensureActivitySchema(env);
-    const email = (payload.email || "").toLowerCase();
+    const accA = await accessFor(env, payload);
+    if (!accA.verified || (!accA.teacher && !accA.student))
+      return json({ ok: false, error: "403: actividad solo con cuenta verificada" }, 403);
+    const email = normEmail(accA.student ? accA.student.email : payload.email);
     const agg = await env.DB.prepare(
       "SELECT COUNT(*) AS total," +
       "SUM(CASE WHEN date(created_at,'+2 hours')=date('now','+2 hours') THEN 1 ELSE 0 END) AS hoy," +
@@ -2920,6 +2983,10 @@ async function api(request, env, url) {
       if(!canGroup(accR,gid)) return json({ok:false,error:"403: ese grupo no está asignado a tu cuenta assistant"},403);
       if(p==="/api/students"&&request.method==="POST")
         return json({ok:false,error:"403: assistant no crea alumnos ni aprueba accesos"},403);
+      if(stuM&&request.method!=="GET"&&
+          ["email","correo","status","group_id","group","grupo","level","nivel"]
+            .some(k=>b[k]!==undefined))
+        return json({ok:false,error:"403: assistant no cambia correo, estado, grupo ni nivel"},403);
     }
   }
 
@@ -3371,10 +3438,15 @@ async function api(request, env, url) {
     }
     // Notificaciones del profesor: solicitudes y evaluaciones nuevas.
     if (path === "/api/notifications" && method === "GET") {
-      const { results } = await env.DB.prepare(
-        "SELECT id,type,title,body,student_id,read_at,created_at FROM notifications " +
-        "ORDER BY id DESC LIMIT 50").all();
-      const pend = await env.DB.prepare(
+      const asst = accR.role === "assistant";
+      const { results } = asst && !accR.allowedGroups.length ? { results: [] }
+        : await env.DB.prepare(
+        "SELECT n.id,n.type,n.title,n.body,n.student_id,n.read_at,n.created_at FROM notifications n " +
+        (asst ? "JOIN students s ON s.id=n.student_id WHERE s.group_id IN (" +
+          accR.allowedGroups.map(() => "?").join(",") + ") " : "") +
+        "ORDER BY n.id DESC LIMIT 50")
+        .bind(...(asst ? accR.allowedGroups : [])).all();
+      const pend = accR.role === "assistant" ? { n: 0 } : await env.DB.prepare(
         "SELECT COUNT(*) AS n FROM students WHERE status='pending'").first();
       const unread = results.filter((n) => !n.read_at).length;
       return json({ ok: true, items: results, unread, pending_students: pend ? pend.n : 0 });
@@ -3398,6 +3470,12 @@ async function api(request, env, url) {
       const gid = posInt(url.searchParams.get("group"));
       const snum = posInt(url.searchParams.get("session"));
       const where = [], binds = [];
+      if (accR.role === "assistant") {
+        if (!accR.allowedGroups.length)
+          return json({ ok: true, items: [], hoy: null });
+        where.push("a.group_id IN (" + accR.allowedGroups.map(() => "?").join(",") + ")");
+        binds.push(...accR.allowedGroups);
+      }
       if (gid) { where.push("a.group_id=?"); binds.push(gid); }
       if (snum && snum <= 8) { where.push("a.session_num=?"); binds.push(snum); }
       const q = "SELECT a.id,a.author_name,a.session_num,a.section,a.activity_type," +
@@ -3440,6 +3518,8 @@ async function api(request, env, url) {
       if (method === "GET") {
         const gid = posInt(url.searchParams.get("group_id"));
         if (!gid) return bad("Falta group_id");
+        if (!canGroup(accR, gid))
+          return json({ ok: false, error: "403: ese grupo no está asignado a tu cuenta assistant" }, 403);
         const group = await env.DB.prepare("SELECT id,name,level FROM groups WHERE id=?").bind(gid).first();
         if (!group) return notFound("El grupo");
         const { results } = await env.DB.prepare(
@@ -3755,18 +3835,27 @@ async function api(request, env, url) {
     }
     // Asistencia y evaluación oral
     if (path === "/api/attendance" && method === "GET") {
-      const { results } = await env.DB.prepare(
+      const asst = accR.role === "assistant";
+      const { results } = asst && !accR.allowedGroups.length ? { results: [] }
+        : await env.DB.prepare(
         "SELECT a.id,a.session_id,a.student_id,a.status,a.notes,a.created_at," +
         "s.full_name,cs.topic FROM attendance a JOIN students s ON s.id=a.student_id " +
         "LEFT JOIN class_sessions cs ON cs.id=a.session_id " +
-        "ORDER BY a.created_at DESC LIMIT 500").all();
+        (asst ? "WHERE s.group_id IN (" + accR.allowedGroups.map(() => "?").join(",") + ") " : "") +
+        "ORDER BY a.created_at DESC LIMIT 500")
+        .bind(...(asst ? accR.allowedGroups : [])).all();
       return json({ ok: true, items: results });
     }
     if (path === "/api/evaluations" && method === "GET") {
-      const { results } = await env.DB.prepare(
+      const asst = accR.role === "assistant";
+      const { results } = asst && !accR.allowedGroups.length ? { results: [] }
+        : await env.DB.prepare(
         "SELECT pe.id,pe.student_id,pe.session_id,pe.type,pe.score,pe.max_score,pe.notes," +
         "pe.evaluated_at,s.full_name FROM progress_evaluations pe " +
-        "JOIN students s ON s.id=pe.student_id ORDER BY pe.evaluated_at DESC LIMIT 500").all();
+        "JOIN students s ON s.id=pe.student_id " +
+        (asst ? "WHERE s.group_id IN (" + accR.allowedGroups.map(() => "?").join(",") + ") " : "") +
+        "ORDER BY pe.evaluated_at DESC LIMIT 500")
+        .bind(...(asst ? accR.allowedGroups : [])).all();
       return json({ ok: true, items: results });
     }
     // Entregas en D1: lectura completa, importación idempotente desde
@@ -4068,8 +4157,18 @@ const B11_PREFIXES = ["/mis-tareas/", "/notificaciones/", "/comunidad/",
   "/recursos/", "/biblioteca/", "/calendario/", "/asistencia/",
   "/directorio/", "/historial/", "/pagos/", "/progreso/"];
 const AUTH_PREFIXES = ["/panel/", "/perfil/", "/configuracion/"];
+const INTERNAL_PREFIXES = ["/docs/", "/tools/", "/preview/", "/src/", "/public/",
+  "/.agents/", "/.github/"];
 function protectedKind(path) {
-  if (/^\/es\/clase\/b11-s0[1-8]-[^/]+\/?$/.test(path)) return "b11";
+  // fix-all-20261230: subrutas de sesión (index.html, audio) también
+  // protegidas; archivos internos nunca se sirven como assets públicos.
+  if (/^\/es\/clase\/b11-s0[1-8]-[^/]+(\/|$)/.test(path)) return "b11";
+  // production-integration-20261230 D29: overview + independent sections
+  // carry the SAME B1.1 gate as es/clase; never ASSETS before auth.
+  if (/^\/sesiones\/b1\/b1-1\/0[1-8]\/(0[1-7]-[a-z-]+\/)?$/.test(path)) return "b11";
+  if (INTERNAL_PREFIXES.some((x) => path.startsWith(x)) ||
+      /^\/(AGENTS\.md|firestore\.rules|storage\.rules|wrangler\.jsonc)$/.test(path) ||
+      /^\/app\/teacher-[^/]+\.js$/.test(path)) return "internal";
   if (TEACHER_PREFIXES.some((x) => path === x.slice(0, -1) || path.startsWith(x)))
     return "teacher";
   if (B11_PREFIXES.some((x) => path === x.slice(0, -1) || path.startsWith(x)))
@@ -4193,15 +4292,103 @@ async function protectedAsset(request, env, url, kind) {
   const payload = token ? await verifyFirebaseTokenValue(token) : null;
   if (!payload) return gatePage(request, kind, "visitor");
   const acc = await accessFor(env, payload);
-  const allowed = kind === "auth" || acc.teacher ||
-    (kind === "b11" && acc.activeB11);
+  const allowed = kind !== "internal" &&
+    ((kind === "auth" && acc.verified) || acc.teacher ||
+    (kind === "b11" && acc.activeB11));
   if (!allowed) return gatePage(request, kind, acc.state);
+  const lesson = await lessonPage(request, env, url.pathname);
+  if (lesson) { const o=new Response(lesson.body, lesson);
+    o.headers.set("x-swm-access", acc.state); return o; }
   const res = await env.ASSETS.fetch(request);
   const out = new Response(res.body, res);
   out.headers.set("cache-control", "private, no-store");
   out.headers.set("vary", "Cookie");
   out.headers.set("x-swm-access", acc.state);
+  out.headers.set("x-content-type-options", "nosniff");
+  out.headers.set("referrer-policy", "same-origin");
   return out;
+}
+
+// production-integration-20261230 D29 · Independent lesson sections in
+// PRODUCTION, ported from Preview D27 only (no synthetic API/banner).
+// Authorization happens in protectedAsset BEFORE this producer runs and
+// before any ASSETS.fetch of the lesson source.
+const LESSONS=[["b11-s01-anecdotas","Anécdotas"],["b11-s02-antes-y-ahora","Antes y ahora"],["b11-s03-metas-y-suenos","Metas y sueños"],["b11-s04-harias-tu","¿Qué harías tú?"],["b11-s05-oportunidad","Una oportunidad inesperada"],["b11-s06-quiero-que","Quiero que…"],["b11-s07-te-recomiendo-que","Te recomiendo que…"],["b11-s08-evaluacion","Mi evaluación B1.1"]];
+const SECTIONS=[["01-escucha","Escucha","Escucha primero, sin leer. Después lee y habla."],["02-gramatica","Gramática","La estructura de hoy, paso a paso, con ejemplos."],["03-video","Vídeo","Personas reales hablando. Mira, escucha y responde."],["04-vocabulario","Vocabulario y lectura","Lee el texto y guarda las palabras útiles."],["05-conversacion","Conversación","Preguntar, escuchar y resumir, responder."],["06-practica","Práctica","Practica y comprueba lo que aprendiste."],["07-cierre","Cierre","Tu tarea y tu reto para la semana."]];
+const escH=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function extractSection(html,n){
+  const re=new RegExp('<section[^>]*\\bid="s'+n+'"[^>]*>');const m=html.match(re);if(!m)return null;
+  let i=m.index,depth=0;const tag=/<\/?section\b[^>]*>/g;tag.lastIndex=i;let t;
+  while((t=tag.exec(html))){if(t[0].startsWith("</")){depth--;if(depth===0)return html.slice(i,tag.lastIndex)}else if(!t[0].endsWith("/>"))depth++}
+  return null;
+}
+function lessonShell(title,body,headExtra=""){
+  const prefs=`<script>try{var t=localStorage.getItem("swm_theme");if(t==="dark")document.documentElement.setAttribute("data-swm-theme","dark");var L=localStorage.getItem("swm_lang")||"es";if(L==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}else if(L==="en"){document.documentElement.lang="en"}}catch(e){}</script>`;
+  return `<!doctype html><html lang="es" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escH(title)} — Spanish with Mo</title><meta name="robots" content="noindex,nofollow">${prefs}${headExtra}<style>
+:root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--ink:#24344a}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,system-ui,sans-serif}
+html[data-swm-theme=dark] body{background:#000;color:#fff}
+html[data-swm-theme=dark] .ls-card{background:#111;border-color:#2b2b2b}
+html[data-swm-theme=dark] .ls-steps a{background:#111;color:#fff;border-color:#fff}
+html[data-swm-theme=dark] .ls-steps a[aria-current]{background:#fff;color:#000}
+html[data-swm-theme=dark] .ls-crumb a{color:#fff}
+.ls-top{background:#0F2744;color:#fff;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ls-top a{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.ls-top img{width:40px;height:40px;object-fit:contain}
+.ls-top .ctx{opacity:.85;font-weight:600}
+.ls-theme{margin-inline-start:auto;min-height:44px;min-width:44px;border:2px solid var(--gold);background:transparent;color:#fff;border-radius:999px;font-weight:800;cursor:pointer;padding:8px 14px}
+.ls-wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+.ls-crumb{font-size:14px;margin:0 0 8px}.ls-crumb a{color:var(--navy);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.ls-steps{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}
+.ls-steps a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:700;background:#fff}
+.ls-steps a[aria-current]{background:var(--navy);color:#fff;border-color:var(--gold)}
+.ls-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.ls-card{background:#fff;border:1px solid #e3ddcf;border-radius:16px;padding:20px}
+.ls-card .num{font-size:32px;font-weight:900;color:var(--gold)}
+.ls-card a{display:inline-flex;min-height:44px;align-items:center;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
+.ls-nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:36px}
+.ls-nav a{min-height:48px;display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border:2px solid var(--gold)}
+.ls-nav a.ghost{background:#fff;color:var(--navy)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[dir=rtl] .ls-arrow{display:inline-block;transform:scaleX(-1)}
+section.paso,.paso-seccion{display:block!important;visibility:visible!important}
+img{max-width:100%}
+@media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
+</style></head><body>${body}<script>document.getElementById("lsTheme").addEventListener("click",function(){var d=document.documentElement.getAttribute("data-swm-theme")==="dark";if(d){document.documentElement.removeAttribute("data-swm-theme");try{localStorage.setItem("swm_theme","light")}catch(e){}}else{document.documentElement.setAttribute("data-swm-theme","dark");try{localStorage.setItem("swm_theme","dark")}catch(e){}}})</script></body></html>`;
+}
+function stepsNav(sn,cur){
+  return `<nav class="ls-steps" aria-label="Secciones de la sesión">${SECTIONS.map((s,i)=>`<a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/"${i===cur?' aria-current="step"':""}>0${i+1} ${s[1]}</a>`).join("")}</nav>`;
+}
+async function lessonPage(request,env,path){
+  const m=path.match(/^\/sesiones\/b1\/b1-1\/0([1-8])\/(?:(0[1-7])-[a-z-]+\/)?$/);
+  if(!m)return null;
+  const sn=+m[1],[slug,name]=LESSONS[sn-1];
+  const crumb=`<p class="ls-crumb"><a href="/niveles/">Niveles</a> › <a href="/unidades/">B1.1</a> › <a href="/sesiones/b1/b1-1/">Sesiones</a> › Sesión ${sn}</p>`;
+  const top=`<header class="ls-top"><a href="/"><img src="/assets/logo-mo.png" alt="">Spanish with Mo</a><span class="ctx">B1.1 · Sesión ${sn} · ${escH(name)}</span><button class="ls-theme" id="lsTheme" type="button" aria-label="Cambiar tema claro u oscuro">◐</button></header>`;
+  const hdrs={"content-type":"text/html; charset=utf-8","cache-control":"private, no-store","vary":"Cookie","x-robots-tag":"noindex, nofollow","x-content-type-options":"nosniff","referrer-policy":"same-origin"};
+  if(!m[2]){
+    const cards=SECTIONS.map((s,i)=>`<article class="ls-card"><div class="num">0${i+1}</div><h2>${s[1]}</h2><p>${s[2]}</p><a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/" aria-label="Abrir 0${i+1} ${s[1]}">Abrir sección <span class="ls-arrow" aria-hidden="true">→</span></a></article>`).join("");
+    const body=`${top}<main class="ls-wrap">${crumb}<h1>Sesión ${sn} · ${escH(name)}</h1><p>Elige una sección. Cada sección es su propia página: entras, trabajas y vuelves aquí cuando quieras.</p><div class="ls-cards">${cards}</div></main>`;
+    return new Response(lessonShell(`Sesión ${sn} · ${name}`,body),{headers:hdrs});
+  }
+  const sec=+m[2][1];
+  const src=await env.ASSETS.fetch(new Request(new URL(`/es/clase/${slug}/`,request.url)));
+  if(!src.ok)return new Response(lessonShell("Sección pendiente",`${top}<main class="ls-wrap">${crumb}<h1>0${sec} ${SECTIONS[sec-1][1]}</h1><p>Esta sección está pendiente de contenido aprobado. No hay contenido inventado.</p><p><a href="/sesiones/b1/b1-1/0${sn}/">← Volver a la sesión</a></p></main>`),{status:503,headers:hdrs});
+  const html=await src.text();
+  let section=extractSection(html,sec);
+  if(!section)return new Response(lessonShell("Sección pendiente",`${top}<main class="ls-wrap">${crumb}<h1>0${sec} ${SECTIONS[sec-1][1]}</h1><p>Esta sección está pendiente de contenido aprobado. No hay contenido inventado.</p><p><a href="/sesiones/b1/b1-1/0${sn}/">← Volver a la sesión</a></p></main>`),{status:503,headers:hdrs});
+  // relative media (audio-historia.mp3 etc.) must resolve to the gated source dir
+  section=section.replace(/(src|href)="(?!https?:|\/|#|data:|mailto:)([^"]+)"/g,`$1="/es/clase/${slug}/$2"`);
+  let head=(html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)||[])[1]||"";
+  head=head.replace(/<title>[\s\S]*?<\/title>/i,"").replace(/<script[^>]*(?:session-router|swm-session-shell|swm-theme)[^>]*><\/script>/gi,"");
+  const bodyHtml=(html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)||[])[1]||"";
+  const scripts=[...bodyHtml.matchAll(/<script(?![^>]*(?:session-router|swm-session-shell|swm-theme))[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]).join("\n");
+  const prev=sec>1?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec-2][0]}/"><span class="ls-arrow" aria-hidden="true">←</span> Anterior: 0${sec-1} ${SECTIONS[sec-2][1]}</a>`:`<a class="ghost" href="/sesiones/b1/b1-1/0${sn}/"><span class="ls-arrow" aria-hidden="true">←</span> Volver a la sesión</a>`;
+  const next=sec<7?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec][0]}/">Siguiente: 0${sec+1} ${SECTIONS[sec][1]} <span class="ls-arrow" aria-hidden="true">→</span></a>`:`<a href="/sesiones/b1/b1-1/0${sn}/">Fin de la sesión · Volver <span class="ls-arrow" aria-hidden="true">→</span></a>`;
+  const rewrite=`<script>(function(){var base="/sesiones/b1/b1-1/0${sn}/";var routes=${JSON.stringify(SECTIONS.map(s=>s[0]))};document.querySelectorAll('a[href^="#"]').forEach(function(a){var h=a.getAttribute("href");var m=h.match(/^#s([1-7])$/)||h.match(/^#\\/0([1-7])-/);if(m)a.setAttribute("href",base+routes[+m[1]-1]+"/")})})();</script>`;
+  const guard=`<script>(function(){var g=document.getElementById.bind(document);document.getElementById=function(id){var e=g(id);if(e)return e;var d=document.createElement(/pizarra|board|canvas/i.test(id)?"canvas":"div");d.id=id;d.hidden=true;d.setAttribute("aria-hidden","true");(document.body||document.documentElement).appendChild(d);return d}})();</script>`;
+  const body=`${top}<main class="ls-wrap">${crumb}${stepsNav(sn,sec-1)}<h1>0${sec} · ${SECTIONS[sec-1][1]}</h1>${section}<nav class="ls-nav" aria-label="Anterior y siguiente">${prev}${next}</nav></main>${guard}${scripts}${rewrite}`;
+  return new Response(lessonShell(`Sesión ${sn} · 0${sec} ${SECTIONS[sec-1][1]}`,body,head),{headers:hdrs});
 }
 
 export default {
@@ -4254,8 +4441,29 @@ export default {
       catch (e) { return gatePage(request, kind, "error"); }
     }
     const res = await env.ASSETS.fetch(request);
+    // Página 404 con identidad: un enlace mal escrito no debe terminar en
+    // el 404 pelado de Assets. Solo navegación HTML (GET/HEAD); la API ya
+    // respondió JSON arriba y las rutas protegidas pasaron por su puerta.
+    if (res.status === 404 &&
+        (request.method === "GET" || request.method === "HEAD")) {
+      const accept = request.headers.get("accept") || "";
+      if (accept.includes("text/html") ||
+          !/\.[a-z0-9]+$/i.test(url.pathname)) {
+        const page = await env.ASSETS.fetch(new URL("/404.html", url));
+        if (page.ok) {
+          return new Response(
+            request.method === "HEAD" ? null : page.body,
+            { status: 404, headers: {
+              "content-type": "text/html; charset=utf-8",
+              "cache-control": "no-store, no-cache, must-revalidate",
+              "x-swm-build": "v3-20261228" } });
+        }
+      }
+    }
     const out = new Response(res.body, res);
     out.headers.set("x-swm-build", "v3-20261228");
+    out.headers.set("x-content-type-options", "nosniff");
+    out.headers.set("referrer-policy", "same-origin");
     const ct = out.headers.get("content-type") || "";
     if (ct.includes("text/html") || url.pathname.endsWith("/") || !/\.[a-z0-9]+$/i.test(url.pathname)) {
       out.headers.set("cache-control", "no-store, no-cache, must-revalidate");

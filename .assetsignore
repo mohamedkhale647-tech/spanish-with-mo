@@ -1,2 +1,14 @@
 src/
 wrangler.jsonc
+tools/.qa/
+# fix-all-20261230: internos nunca como assets públicos
+docs/
+tools/
+preview/
+.agents/
+.github/
+AGENTS.md
+firestore.rules
+storage.rules
+app/teacher-*.js
+public/
