@@ -162,12 +162,12 @@ políticas/soporte numerada y «qué pasa si falto/cancelo»; reject modelo
 ### B. Educación español / LMS / ejercicios
 | Nombre | URL | Licencia | Estado | Patrón / limitación |
 |---|---|---|---|---|
-| LibreLingo | librelingo.app · github.com/kantord/LibreLingo | AGPL-3.0 | study | Curso→habilidad→ejercicio corto, vocabulario/SRS; no copiar código/contenido sin revisión AGPL |
+| LibreLingo | github.com/kantord/LibreLingo | AGPL-3.0 (contenido aparte) | deprecated/study | Repo original archivado 2026-06-19; solo ideas curso→habilidad→ejercicio/SRS, no depender |
 | Openwords | — | — | review | Proyecto ambiguo sin URL canónica verificada 2026-12-30; no usar hasta identificar |
 | Open edX | openedx.org | AGPL-3.0 core | study | IA curso→nivel→sesión→sección, «continúa donde ibas»; plataforma rechazada |
 | Moodle | moodle.org | GPL-3.0+ | study | Finalización explícita, gradebook/tareas/calendario; plataforma rechazada |
-| H5P | h5p.org | MIT (core; tipos varían) | adapt patrón | Tipos de actividad abajo en vanilla; runtime H5P exige servidor/LMS, no en Worker |
-| Lumi | lumi.education | GPL-3.0 (verificar por release) | study | Autoría offline H5P; exportar ideas, no incrustar sin revisión licencia |
+| H5P | h5p.org | mixta: mayormente MIT, partes GPL; cada tipo se verifica | adapt/experimental | Tipos abajo en vanilla; export HTML posible, editor/host fuera del Worker; respuestas visibles en cliente |
+| Lumi | lumi.education | AGPL-3.0 desktop (verificar artefacto) | experimental | Autoría H5P, export HTML/SCORM; probar peso/a11y antes de usar |
 
 ### C. Pedagogía (validar, no inventar)
 CEFR/MCER (coe.int) + Plan Curricular Cervantes/PCIC (cvc.cervantes.es):
@@ -220,7 +220,7 @@ segmentos, hablante identificado, bajo ancho de banda.
 | Whisper (OpenAI) | github.com/openai/whisper | MIT | study | Servidor/GPU; español peninsular y árabe a validar con audio real |
 | faster-whisper | github.com/SYSTRAN/faster-whisper | MIT | study | Más rápido, sigue servidor |
 | whisper.cpp | github.com/ggml-org/whisper.cpp | MIT | experimental | Posible local/navegador según modelo; tamaño/móvil a medir |
-| WhisperLiveKit | — | — | review | Repo/licencia/mantenimiento por verificar antes de citar como opción |
+| WhisperLiveKit | github.com/QuentinFuxa/WhisperLiveKit | Apache-2.0 código; modelos aparte | experimental | ASR streaming servidor propio; rápido cambio, fijar versión; no en Worker |
 Interferencia árabe egipcio→español: tratar con ejemplos de Mohamed, no
 inventar diagnósticos ASR. Coste/privacidad/latencia se miden antes de aprobar.
 

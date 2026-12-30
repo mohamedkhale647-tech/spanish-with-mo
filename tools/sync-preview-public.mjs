@@ -16,7 +16,7 @@ const DESTINATIONS = [
   "repaso", "notificaciones", "comunidad", "asistente", "perfil",
   "configuracion", "niveles", "unidades", "login", "register",
   "forgot-password", "recursos", "preguntas", "contacto", "metodo",
-  "biblioteca", "pagos", "asistencia", "historial", "directorio",
+  "biblioteca", "pagos", "asistencia", "historial", "directorio", "expresiones",
 ];
 const EXACT_ASSETS = [
   "app/student.css", "assets/swm-pages.css", "assets/swm-theme.css",
@@ -50,7 +50,7 @@ function transform(rel, text) {
 }
 const jobs = [];
 for (const d of DESTINATIONS) jobs.push(`${d}/index.html`);
-jobs.push(...sesionesTree(), ...EXACT_ASSETS, "app/student.js", "assets/swm-pages.js", "assets/swm-theme.js");
+jobs.push(...sesionesTree(), ...EXACT_ASSETS, "app/student.js", "assets/swm-pages.js", "assets/swm-theme.js", "es/videos/index.html", "es/test-nivel.html");
 let drift = 0, written = 0;
 for (const rel of [...new Set(jobs)]) {
   const src = join(root, rel), dst = join(root, "public", rel);
