@@ -54,4 +54,4 @@ html body{font-size:16px}
 html body :where(h1){font-size:clamp(26px,4vw,40px)}
 html body :where(h2){font-size:clamp(21px,3vw,30px)}
 html body :where(h3){font-size:clamp(18px,2vw,22px)}
-@media(max-width:640px){html body{font-size:15px}html body :where(h1){font-size:clamp(23px,7vw,28px)}html body :where(h2){font-size:clamp(19px,5.5vw,23px)}html body :where(h3){font-size:17px}html body .card,html body .kpi{padding:16px;border-radius:14px}}
+@media(max-width:640px){html body{font-size:16px}html body :where(h1){font-size:clamp(23px,7vw,28px)}html body :where(h2){font-size:clamp(19px,5.5vw,23px)}html body :where(h3){font-size:17px}html body .card,html body .kpi{padding:16px;border-radius:14px}}
