@@ -73,3 +73,4 @@ closed by default, no badge/toast covering controls, real API state
 keyboard/focus, historical defects in scope not returned. D58/D59 rows
 above are the model; a local-only view never closes a screenshot defect.
 | D60 teacher/student | tests/d60-teacher + d60-student | node --test | nav label precedence, cards, logo bytes, S08 111 Arabic | PASS local; browser NOT RUN |
+| D62 teacher-shell dedup | tests/d62-teacher-shell-dedup.test.mjs | node --test | 3/3 PASS 2026-12-30, winner map 920/920 identical | browser NOT RUN |

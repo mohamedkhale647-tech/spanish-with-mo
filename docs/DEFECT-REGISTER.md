@@ -775,3 +775,16 @@ IMPLEMENTED+TESTED local; production pending exact release.
   /api/me via guard (SWMTeacherIdentity); icon in flex flow;
   3 independent activity queries + retry + console.error; cache d61.
 - Regression: tests/d61-teacher-shell-owner.test.mjs.
+
+## D62 — teacher-shell.css duplicate layers / !important (2026-12-30)
+- Route: 7 teacher areas loading app/teacher-shell.css (274 lines,
+  227 !important occurrences) — remaining D60 gap.
+- Root cause: dated restyle layers stacked; earlier declarations
+  shadowed by later same-selector/context winners.
+- Fix: dependency check (per-page CSS order differs, JS injects
+  styles) then dead-declaration elimination only; winner map
+  920/920 identical; 244 lines, 190 !important; cache d62.
+- Regression: tests/d62-teacher-shell-dedup.test.mjs; D40-D62
+  101/101; QA 226/1 (preview drift intentional, public preserved).
+- Status IMPLEMENTED+TESTED; deployment in ledger; browser NOT RUN;
+  NOT OWNER VERIFIED/ACCEPTED.
