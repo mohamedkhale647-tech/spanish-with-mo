@@ -1,5 +1,6 @@
 # D53 — Preview route parity (2026-12-30)
-Status: IMPLEMENTED + LOCALLY TESTED; Preview identity in ledger/report.
+Status: IMPLEMENTED + LOCALLY TESTED + PREVIEW DEPLOYED.
+Commit 4c16a45bf11b53f9092c8f10d977e334f59bd32c; Deployment cfbc9d3e-f88a-4c0d-8ec2-94458cf61b10; Version 2c9cd596-b5b6-4052-be56-a5c77786fefe 100%, 2026-12-30T06:20:28Z.
 OWNER NOT VERIFIED. Production unchanged.
 - Focused slice only: canonical index routes 144, Preview public was 131.
 - Missing app, app/bi, es, es/creditos, gestion, mfa, profesor,
