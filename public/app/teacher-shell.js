@@ -37,9 +37,9 @@ var SEARCH_EXTRA=[
 ['/expresiones/','Expresiones','Expresiones de la vida diaria','expresiones frases vocabulario'],
 ['/es/videos/','Vídeos','Entrevistas y conversaciones reales','videos video entrevistas clips'],
 ['/es/test-nivel.html','Test de nivel','Comprueba tu nivel','test nivel examen prueba'],
-['/niveles/','Niveles','Ruta A1 a B1 y unidades','niveles nivel ruta unidades a1 a2 b1'],
+['/app/alumnos/?tab=niveles','Niveles','Escuela por nivel · alumnos y grupos por nivel','niveles nivel escuela unidades'],
 ['/app/alumnos/?tab=alumnos','Grupos','Grupos y alumnos por grupo','grupos grupo clases alumnos'],
-['/app/alumnos/?tab=alumnos','Avisos','Avisos y notificaciones del profesor','avisos notificaciones mensajes campana']];
+['/app/calendario/?avisos=1','Avisos','Solicitudes y avisos del profesor','avisos notificaciones campana']];
 var nav=document.querySelector('.side .nav');
 /* d30-teacher: aria-current y .on son un solo estado; exacto gana y si no,
    el prefijo mas largo (subrutas), nunca dos marcados a la vez. */

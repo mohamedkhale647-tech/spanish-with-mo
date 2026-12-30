@@ -313,7 +313,7 @@ function classForm(x,presetDate){
  <div><label class="fl" for="fDur">Duración (minutos)</label>
  <input class="fi" type="number" id="fDur" min="15" max="600" step="15" inputmode="numeric" aria-describedby="modalStatus" value="${dur}"></div>
  <div><label class="fl" for="fStatus">Estado</label><select class="fi" id="fStatus">
- ${["scheduled","postponed","done","cancelled"].map(s=>`<option value="${s}" ${x&&x.status===s?"selected":""}>${statusLbl(s)}</option>`).join("")}
+ ${(x&&x.status==="live"?["live","scheduled","postponed","done","cancelled"]:["scheduled","postponed","done","cancelled"]).map(s=>`<option value="${s}" ${x&&x.status===s?"selected":""}>${statusLbl(s)}</option>`).join("")}
  </select></div></div>`;
 }
 function invalid(id,message){const el=$(id);if(el){el.setAttribute("aria-invalid","true");el.focus({preventScroll:true});
@@ -371,7 +371,7 @@ function classModal(x){
  ${zoom.zoom_url2?`<a class="btn" target="_blank" rel="noopener" href="${esc(zoom.zoom_url2)}">Zoom · Parte 2</a>`:""}
  <button class="btn" id="startOne" type="button">▶ Iniciar esta clase</button>
  ${x.status!=="done"&&x.status!=="cancelled"?`<button class="btn" id="doneOne" type="button">✓ Terminar sesión</button>`:""}
- <a class="btn" href="/app/herramientas/?session_id=${x.id}&group=${encodeURIComponent(x.grupo||"")}&topic=${encodeURIComponent(x.topic||"")}">Pasar lista</a></div>`
+ <a class="btn" href="/app/alumnos/?tab=sesiones&session_id=${x.id}&group_id=${x.group_id}">Pasar lista</a></div>`
  +classForm(x)+
  `<div class="m-actions"><button class="btn navy" id="saveEdit" type="button">Guardar cambios y avisar</button>
  ${x.status==="cancelled"
@@ -610,6 +610,7 @@ onAuthStateChanged(auth,async u=>{
    $("msg").textContent="Esta página es solo para el profesor. Te llevo a tu calendario…";
    setTimeout(()=>location.replace("/calendario/"),900);return}
   await reload();
+  if(new URLSearchParams(location.search).get("avisos")==="1")avisosModal();
  }catch(err){d1Online=false;render(true);$("msg").style.display="";$("msg").className="cal-msg err";$("msg").setAttribute("role","alert");
   $("msg").textContent="No se pudo cargar el calendario. No significa que no haya clases: revisa tu sesión o recarga la página."}
 });

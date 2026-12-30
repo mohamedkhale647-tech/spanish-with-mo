@@ -311,7 +311,8 @@ const WA_DEFAULTS={bienvenida:{label:"Bienvenida al grupo",text:"¡Hola {nombre}
  cuota:{label:"Cuota demo por confirmar",text:"Hola {nombre}, tu cuota demo de Spanish with Mo, todavía por confirmar, sería {cuota}. Mo aún no aprobó que sea la mitad ahora y la mitad al final del curso; confírmalo con Mo antes de pagar."}};
 waTemplates=JSON.parse(JSON.stringify(WA_DEFAULTS));
 /* Estado central único: guards de TODOS los botones leen de aquí */
-const PanelState={myRole:"",authOk:false,d1Online:false,selectedGroup:(window.SWMStore&&SWMStore.get().groupId)||"",dirtyRow:null,tab:(["solicitudes","alumnos","roles","niveles","sesiones","tareas"].includes(new URLSearchParams(location.search).get("tab"))?new URLSearchParams(location.search).get("tab"):"alumnos"),levelFilter:new URLSearchParams(location.search).get("level")||"",query:new URLSearchParams(location.search).get("q")||"",
+const attSessionId=(()=>{const n=Number(new URLSearchParams(location.search).get("session_id"));return Number.isInteger(n)&&n>0?n:null})();
+const PanelState={myRole:"",authOk:false,d1Online:false,selectedGroup:new URLSearchParams(location.search).get("group_id")||(window.SWMStore&&SWMStore.get().groupId)||"",dirtyRow:null,tab:(["solicitudes","alumnos","roles","niveles","sesiones","tareas"].includes(new URLSearchParams(location.search).get("tab"))?new URLSearchParams(location.search).get("tab"):"alumnos"),levelFilter:new URLSearchParams(location.search).get("level")||"",query:new URLSearchParams(location.search).get("q")||"",
  set(patch){Object.assign(this,patch);render()},
  canD1(){return this.authOk&&this.d1Online},
  reasonD1(){return !this.authOk?"Entra con tu cuenta de profesor para usar esta acción.":"Sin conexión con tu cuenta: pulsa Reintentar."}};
@@ -967,7 +968,9 @@ const actions={
   if(!confirm("¿Marcar presentes hoy a los "+list.length+" estudiantes activos del grupo?"))return;
   status("Pasando asistencia rápida…");
   const today=new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
-  let ses=sessions.find(x=>x.id&&x.group_id===group.id&&(x.status==="scheduled"||x.status==="live")&&String(x.starts_at).slice(0,10)===today)||null;
+  let ses=attSessionId?sessions.find(x=>x.id===attSessionId&&x.group_id===group.id)||null
+   :sessions.find(x=>x.id&&x.group_id===group.id&&(x.status==="scheduled"||x.status==="live")&&String(x.starts_at).slice(0,10)===today)||null;
+  if(attSessionId&&!ses){status("⚠ La sesión indicada no es de este grupo o no existe: no se guardó asistencia ni se creó otra sesión.");return}
   if(!ses){
    const r=await apiD1("POST","/api/sessions",{group_id:group.id,
     starts_at:new Intl.DateTimeFormat("sv-SE",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()).replace(" ","T"),topic:"Clase de hoy"}); // D36 Cairo wall, not UTC

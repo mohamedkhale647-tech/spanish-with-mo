@@ -469,3 +469,4 @@ teacher shell separate by role (intentional), public header separate.
   node --test tests/d40-preview-sessions.test.mjs (functional fetch).
   Evidencia: docs/evidence/d40-20261230/README.md. Estado: see ledger.
   NOT RUN: Playwright/axe/Lighthouse, owner PIN measurement.
+- D40 correction (specialist): Pasar lista canonical = alumnos D1 deep-link session_id+group_id, exact session, no phantom create; herramientas Firestore attendance legacy decision pending. Search Niveles→alumnos tab niveles, Avisos→calendario?avisos=1 modal. Live edit keeps live option. Attendance server group-match + cancelled 409 (candidate local).
