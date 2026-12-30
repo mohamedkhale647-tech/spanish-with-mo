@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="/assets/swm-panel.css?v=20261229-panel1">
 <link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1">
 <script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
+<script src="/assets/swm-api-client.js?v=20261230-d55"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
 <script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-store.js?v=20261229-catalogtitle1"></script>
 <style>
@@ -248,15 +249,9 @@ const sessNum=x=>{const m=String((x&&x.topic)||"").match(/sesi[oó]n\s*0?([1-8])
 const slugOf=x=>{const s=SESSIONS.find(v=>v.n===sessNum(x));return s?s.slug:""};
 async function api(method,path,body){/* swm-api-timeout-visible-20261229 */
  if(!user)throw new Error("Entra primero con tu cuenta de profesor");
- const ctl=("AbortController" in window)?new AbortController():null;
- let timedOut=false;const timer=ctl?setTimeout(()=>{timedOut=true;ctl.abort()},15000):null;
- let r;try{const t=await Promise.race([user.getIdToken(),
-  new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))]);
- r=await fetch(path,{method,signal:ctl?ctl.signal:undefined,headers:{authorization:"Bearer "+t,"content-type":"application/json"},
-  body:body===undefined?undefined:JSON.stringify(body)});}catch(e){if(timer)clearTimeout(timer);
- throw new Error(timedOut||(e&&e.message==="timeout")?"timeout":"sin conexión")}
- if(timer)clearTimeout(timer);
- const j=await r.json().catch(()=>({}));
+ const r=await window.SWM_API.request({user,method,path,body,jsonContentType:"always"});
+ if(r.errorKind)throw new Error(r.errorKind==="timeout"?"timeout":"sin conexión");
+ const j=r.json||{};
  if(!r.ok||j.ok===false)throw new Error(j.error||"sin confirmar");
  return j;
 }

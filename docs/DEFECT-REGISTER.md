@@ -562,7 +562,7 @@ teacher shell separate by role (intentional), public header separate.
 - Expected: state-aware join/wait, teacher start only scheduled/postponed, enter live, end confirm, exit view distinct; original method/content preserved; 04 untouched.
 - Actual/root cause: panel rendered zoom whenever link existed; modal buttons by exclusion; lesson shell had no edu strip/fallback.
 - Severity P0 session UX / P1 presentation. Fix: assets/swm-session-entry.js, student panel, calendario modal, worker educationStrip sec03/05 + image fallback + Salir a Mis sesiones, CONTENT-PARITY-MATRIX. No generated images/faces (standing rule overrides suggestion).
-- Regression tests/d47-educational-preservation.test.mjs 4/4 + guard html.d47-educational-preservation. Evidence docs/evidence/d47-20261230/README.md. Status FIXED-PREVIEW pending deployment; worker production candidate local. NOT RUN browser/owner/production.
+- Regression tests/d47-educational-preservation.test.mjs 5/5 + guard html.d47-educational-preservation. Evidence docs/evidence/d47-20261230/README.md. Status FIXED-PREVIEW pending deployment; worker production candidate local. NOT RUN browser/owner/production.
 
 ## D46 — Preview access, session transitions, D1 attendance, niveles drawer, logout (2026-12-30)
 - Routes/components: Preview /login/ + POST/DELETE /api/access-cookie;
@@ -612,7 +612,7 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Expected: 7-step 120-minute flow, textbook presentation, real A4 student PDF without hidden answers/teacher notes.
 - Actual/root cause: D49 unified visual tokens but did not add information-design/material owner.
 - Severity P1 learning/product. Fix: flow 15+30+15+20+25+10+5, homepage minutes, textbook layer in design-system owner, assets/swm-session-material.js single PDF owner from rendered same-origin lesson with answer/teacher/control/Arabic exclusion, captions/credits retained, page numbers.
-- Regression: tests/d49b-learning-experience.test.mjs 4/4 + guard html.d49b-learning-experience. Evidence docs/evidence/d49b-20261230/README.md.
+- Regression: tests/d49b-learning-experience.test.mjs 5/5 + guard html.d49b-learning-experience. Evidence docs/evidence/d49b-20261230/README.md.
 - Status IMPLEMENTED+TESTED local; Preview deployment recorded in final report; VISUALLY NOT RUN, OWNER NOT VERIFIED. Full visual e-book photos/Arabic remain pending, not claimed.
 
 ## D49C — D48 closure: hidden bank/highlights/extraction controls/S08 images (2026-12-30)
@@ -621,7 +621,7 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Expected: all existing source content reachable, highlight visible, original controls in extracted sections, mobile header wraps, no misleading image.
 - Root cause: essentials-only render; markup/CSS selector drift; theme/header layer stripped by extraction; image pool rotation.
 - Severity P1 learning/product. Fix: S06 remaining 12 in details + example on every card (24 total, 48 still source-pending, none fabricated); S05 mark.hl, S07/S08 #bloqueLectura, design-system .hl-vocab/.hl-que/mark.hl contract; lessonTools() in src+preview workers (Presentar fullscreen, Panel, بالعربي opens Arabic details, Libro overview, Descargar via single session-material owner), ls-top wraps ≤640px; S08 84 figures default-deny to text cards preserving caption sentence, photo credit removed with photo, alt-only text not retained.
-- Regression: tests/d49-closure.test.mjs 4/4; d47 parity updated for text cards. Evidence docs/evidence/d49c-20261230/README.md.
+- Regression: tests/d49-closure.test.mjs 5/5; d47 parity updated for text cards. Evidence docs/evidence/d49c-20261230/README.md.
 - Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/screenshots/axe/Lighthouse NOT RUN (Chromium WebGL policy exit 13), OWNER NOT VERIFIED. S06 48/clips 5-8/keys, S07 reading/audio/usos, S08 bank source remain owner/source decisions.
 
 ## D50 — Next action/teacher queue/search duplication (2026-12-30)
@@ -630,7 +630,7 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Expected: earliest-due named task deep-linked; honest unknown on failure; real FIFO review total/oldest assistant-scoped; one header search + contextual page filter.
 - Root cause: presentation used counts/latest slice instead of due/submitted ordering; two search owners shared header.
 - Severity P1 product/UX. Fix: student due sort + anchors + written due; worker review_queue predicate reviewed_at/status/feedback + gidFilter; Profesor CTA; Tareas ?submission= + FIFO pending; teacher-shell moves local search element to content toolbar; design-system footer/journey/search contract. Canonical identity preserved, no content/Zoom/auth change.
-- Regression: tests/d50-overnight-action-queue.test.mjs 4/4 + guard html.d50-overnight-action-queue. Evidence docs/evidence/d50-20261230/README.md.
+- Regression: tests/d50-overnight-action-queue.test.mjs 5/5 + guard html.d50-overnight-action-queue. Evidence docs/evidence/d50-20261230/README.md.
 - Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN.
 
 ## D52 — Public footer missing on niveles/unidades/privacidad; Preview privacidad 404 (2026-12-30)
@@ -639,7 +639,7 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Expected: one shared public footer on public routes, every footer destination resolves in Preview; lesson/app/login unchanged.
 - Actual/root cause: footer pub gate listed only /, sesiones, preguntas, contacto, es non-clase; sync DESTINATIONS omitted privacidad.
 - Severity P1 public coherence/dead Preview link. Fix: gate adds niveles/unidades/privacidad; sync adds privacidad. No copy/content/price/group/session-count change: 900/1000/1200, max-6 and 96-session claims remain unpublished pending explicit owner decision (standing offer hasta B1, B1.1 8, WhatsApp).
-- Regression tests/d52-public-footer-offer.test.mjs 4/4 + guard html.d52-public-footer-offer. Evidence docs/evidence/d52-20261230/README.md.
+- Regression tests/d52-public-footer-offer.test.mjs 5/5 + guard html.d52-public-footer-offer. Evidence docs/evidence/d52-20261230/README.md.
 - Status IMPLEMENTED+TESTED local; Preview in ledger/report; browser/owner NOT RUN.
 
 ## D51 — B1.1 session catalog copied in six browser consumers (2026-12-30)
@@ -671,7 +671,7 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Expected: one behaviour owner, honest fullscreen fallback, Escape/exit restoration, Arabic manual state preserved, Panel shows current session/step context.
 - Actual/root cause: D49C restored controls as duplicated inline scripts in both workers with simplified semantics. Severity P1 session UX/vinculación.
 - Fix: assets/swm-lesson-tools.js single owner; workers emit same markup + versioned script; clean-screen fallback; scroll/focus restore; Arabic snapshot + con-arabe; in-session Panel details; Preview sync allowlist.
-- Regression tests/d54-lesson-tools.test.mjs 4/4 + guard html.d54-lesson-tools. Evidence docs/evidence/d54-20261230/.
+- Regression tests/d54-lesson-tools.test.mjs 5/5 + guard html.d54-lesson-tools. Evidence docs/evidence/d54-20261230/.
 - Status IMPLEMENTED+TESTED local; Preview bc5c336 deployment 9967586b version f71f9ecd 100%; browser/owner/production NOT RUN.
 
 ## D55 — Authenticated API transport and teacher role gate copied across shells (2026-12-30)
@@ -680,5 +680,5 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Expected: one authenticated API/role owner; every consumer migrated; page messages, return-vs-throw, role sets and side effects preserved; unconfirmed identity never treated as student.
 - Actual/root cause: each shell grew its own transport before shared owners existed. Severity P1 architecture/security-consistency.
 - Fix: assets/swm-api-client.js frozen SWM_API.request/me; eight consumers migrated; Preview sync; audit-buttons canonical exclusions. Audio blob and cookie-clear remain distinct.
-- Regression: tests/d55-api-vinculacion.test.mjs 4/4 + guard html.d55-api-vinculacion; D40-D55 65/65; QA 224/0/3/5. Evidence docs/evidence/d55-20261230/.
+- Regression: tests/d55-api-vinculacion.test.mjs 5/5 + guard html.d55-api-vinculacion; D40-D55 66/66; QA 224/0/3/5. Evidence docs/evidence/d55-20261230/.
 - Status: IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN.

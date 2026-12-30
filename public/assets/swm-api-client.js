@@ -34,7 +34,12 @@
         headers,
         body: hasBody ? JSON.stringify(o.body) : undefined,
       });
-      const json = await response.json().catch(() => (o.jsonFallback === null ? null : {}));
+      let json;
+      try { json = await response.json(); }
+      catch (error) {
+        if (timedOut) throw error;
+        json = o.jsonFallback === null ? null : {};
+      }
       return { ok: response.ok, status: response.status, json, timedOut: false, errorKind: "" };
     } catch (error) {
       const timeout = timedOut || (error && (error.message === "timeout" || error.name === "AbortError"));

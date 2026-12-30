@@ -108,7 +108,8 @@ html body .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  html body .tabs{gap:12px}
 }
 html[data-swm-theme="dark"] body .stu-name,html[data-swm-theme="dark"] body .stu-meta{color:#fff!important}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><style id="visible-teacher-tareas">
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-api-client.js?v=20261230-d55"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><style id="visible-teacher-tareas">
 .swm-skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:99;background:#C99A2E;color:#0F2744;font-weight:800;padding:12px 18px;border-radius:12px;transition:top .2s}
 .swm-skip:focus{top:12px}
 :focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
@@ -596,16 +597,9 @@ $("exportBtn").onclick=()=>{const rows=scoped().map(x=>[nameOf(stuOf(x)),txtT(x.
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="tareas-entregas.csv";a.click()};
 async function apiD1(method,path,bodyObj){/* swm-api-timeout-visible-20261229 */
  if(!curUser)throw new Error("sin sesión de profesor");
- const ms=String(path).includes("/api/ai/")?45000:15000;
- const ctl=("AbortController" in window)?new AbortController():null;
- let timedOut=false;const timer=ctl?setTimeout(()=>{timedOut=true;ctl.abort()},ms):null;
- let r;try{const token=await Promise.race([curUser.getIdToken(),
-  new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
- r=await fetch(path,{method,signal:ctl?ctl.signal:undefined,headers:{"content-type":"application/json",authorization:"Bearer "+token},body:bodyObj?JSON.stringify(bodyObj):undefined});}
- catch(e){if(timer)clearTimeout(timer);
- throw new Error(timedOut||(e&&e.message==="timeout")?"timeout":"sin conexión")}
- if(timer)clearTimeout(timer);
- const d=await r.json().catch(()=>({}));
+ const r=await window.SWM_API.request({user:curUser,method,path,body:bodyObj,omitFalsyBody:true,jsonContentType:"always"});
+ if(r.errorKind)throw new Error(r.errorKind==="timeout"?"timeout":"sin conexión");
+ const d=r.json||{};
  if(!r.ok||d.ok===false)throw new Error(d.error||"sin confirmar");
  return d}
 const mapD1=raw=>{const it=objT(raw)||{};return{id:idT(it.id)?"d1-"+idT(it.id):"",d1_id:idT(it.id)||null,
@@ -679,14 +673,7 @@ $("q").oninput=render;$("sort").onchange=render;$("ftype").onchange=render;
    confirmado sin rol de profesor. Antes cualquier fallo de red
    expulsaba al profesor a /panel/ diciendo «Solo para el profesor»,
    y sin timeout la comprobación podía colgar para siempre. */
-const swmIsTeacher=async u=>{const ctl=("AbortController" in window)?new AbortController():null;
- const timer=ctl?setTimeout(()=>ctl.abort(),15000):null;
- try{const t=await Promise.race([u.getIdToken(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))]);
-  const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t},signal:ctl?ctl.signal:undefined});
-  const j=await r.json().catch(()=>null);
-  if(!r.ok||!j||typeof j.role!=="string")return null;
-  return j.role==="owner"||j.role==="teacher"||j.role==="assistant";
- }catch(e){return null}finally{if(timer)clearTimeout(timer)}};
+const swmIsTeacher=u=>window.SWM_API.me(u,{roles:["owner","teacher","assistant"]});
 const swmGateError=()=>{const m=$("msg");m.setAttribute("role","alert");
  m.innerHTML='No se pudo comprobar tu cuenta de profesor. No significa que seas alumno ni que hayas perdido el acceso: puede ser tu conexión. <button type="button" class="btn navy" id="gateRetry">Reintentar</button> <a class="btn" href="/login/">Entrar otra vez</a>';
  const b=$("gateRetry");if(b){b.onclick=()=>location.reload();b.focus()}};

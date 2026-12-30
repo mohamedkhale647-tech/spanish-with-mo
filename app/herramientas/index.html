@@ -8,7 +8,8 @@ input[type=url]{flex:1 1 220px}
 .list-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #F1EDE4;font-size:13px;color:#0F2744}
 .list-row:last-child{border-bottom:0}.list-row small{display:block;color:#64748b;font-size:11px}
 .bar{height:6px;background:#efeae0;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#0F2744}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1"><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><style id="visible-teacher-herramientas-conversacion">
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1"><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-api-client.js?v=20261230-d55"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><style id="visible-teacher-herramientas-conversacion">
 .swm-skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:99;background:#C99A2E;color:#0F2744;font-weight:800;padding:12px 18px;border-radius:12px;transition:top .2s}
 .swm-skip:focus{top:12px}
 :focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
@@ -233,8 +234,9 @@ const slotSessionHerr=x=>{const raw=x&&x.session,n=typeof raw==="boolean"||raw==
 const slotB11Herr=x=>{const l=levelHerr(x);return !l||l==="B1.1"};
 // D36 canonical scheduling D1: herramientas writes/reads /api/sessions like calendario.
 const apiHerr=async(method,path,body)=>{const u=auth.currentUser;if(!u)throw new Error("sin sesion");
- const tk=await u.getIdToken();const r=await fetch(path,{method,headers:{Authorization:"Bearer "+tk,"content-type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
- const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw new Error(j.error||("HTTP "+r.status));return j};
+ const r=await window.SWM_API.request({user:u,method,path,body,jsonContentType:"always"});
+ if(r.errorKind)throw new Error(r.errorKind==="timeout"?"timeout":"sin conexión");
+ const j=r.json||{};if(!r.ok||j.ok===false)throw new Error(j.error||("HTTP "+r.status));return j};
 const nextClassHerr=()=>{if($("lvl").value!=="B1.1"||loadErrors.includes("clases programadas"))return null;
  return slots.filter(x=>slotGroup(x)===grp()&&slotB11Herr(x)&&slotDay(x)>=cairoToday()&&["programada","en vivo","aplazada"].includes(slotStateHerr(x)))
   .sort((a,b)=>slotWhen(a).localeCompare(slotWhen(b))||slotTitle(a).localeCompare(slotTitle(b)))[0]||null};
@@ -366,12 +368,9 @@ async function load(user){
  /* d30-teacher: Zoom se edita SOLO en Acceso y Zoom (/api/settings/zoom).
     Aqui solo se lee: API real primero; si no responde, copia anterior o
     este navegador, y se dice la fuente sin fingir que es la principal. */
- try{const u=auth.currentUser;if(u){const ctl=("AbortController" in window)?new AbortController():null;
-  const timer=ctl?setTimeout(()=>ctl.abort(),10000):null;
-  const tk=await u.getIdToken();
-  const r=await fetch("/api/settings/zoom",{headers:{Authorization:"Bearer "+tk},signal:ctl?ctl.signal:undefined});
-  if(timer)clearTimeout(timer);
-  if(r.ok){const d=await r.json().catch(()=>null);const s=settingsHerr(d);
+ try{const u=auth.currentUser;if(u){
+  const r=await window.SWM_API.request({user:u,path:"/api/settings/zoom",timeoutMs:10000,jsonContentType:"never",jsonFallback:null});
+  if(r.ok){const s=settingsHerr(r.json);
    if(s&&(s.zoom_url1||s.zoom_url2)){settings=s;zoomFuente="tu cuenta"}}}}catch(e){}
  if(!settings.zoom_url1){try{const d=await getDoc(doc(db,"class_settings","main"));if(d.exists()){settings=settingsHerr(d.data())||{};if(settings.zoom_url1||settings.zoom_url2)zoomFuente="la copia anterior"}}catch(e){}}
  if(!settings.zoom_url1){try{/* swm-gate-timeout-visible-20261229 */const ctl=("AbortController" in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),10000):null;const r=await fetch("/assets/class-settings.json",{cache:"no-store",signal:ctl?ctl.signal:undefined});if(timer)clearTimeout(timer);if(r.ok)settings={...settings,...(settingsHerr(await r.json())||{})}}catch(e){}}
@@ -387,14 +386,7 @@ async function load(user){
    confirmado sin rol de profesor. Antes cualquier fallo de red
    expulsaba al profesor a /panel/ diciendo «Solo para el profesor»,
    y sin timeout la comprobación podía colgar para siempre. */
-const swmIsTeacher=async u=>{const ctl=("AbortController" in window)?new AbortController():null;
- const timer=ctl?setTimeout(()=>ctl.abort(),15000):null;
- try{const t=await Promise.race([u.getIdToken(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))]);
-  const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t},signal:ctl?ctl.signal:undefined});
-  const j=await r.json().catch(()=>null);
-  if(!r.ok||!j||typeof j.role!=="string")return null;
-  return j.role==="owner"||j.role==="teacher";
- }catch(e){return null}finally{if(timer)clearTimeout(timer)}};
+const swmIsTeacher=u=>window.SWM_API.me(u,{roles:["owner","teacher"]});
 const swmGateError=()=>{const m=$("msg");m.setAttribute("role","alert");
  m.innerHTML='No se pudo comprobar tu cuenta de profesor. No significa que seas alumno ni que hayas perdido el acceso: puede ser tu conexión. <button type="button" class="btn navy" id="gateRetry">Reintentar</button> <a class="btn" href="/login/">Entrar otra vez</a>';
  const b=$("gateRetry");if(b){b.onclick=()=>location.reload();b.focus()}};

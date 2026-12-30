@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1">
 
 <script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
+<script src="/assets/swm-api-client.js?v=20261230-d55"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden;background:#FAF8F3;color:#243447;font-family:Archivo,Inter,system-ui,sans-serif}
@@ -179,16 +180,12 @@ setTimeout(()=>{if(!done)gateError("La carga tarda demasiado.","No se pudo confi
 onAuthStateChanged(auth,async u=>{
  if(!u){done=true;$("gate").innerHTML='Entra con tu cuenta de profesor. <a href="/login/"><b>Entrar</b></a>';return}
  /* swm-gate-timeout-visible-20261229 */
- const ctl=("AbortController" in window)?new AbortController():null;
- const timer=ctl?setTimeout(()=>ctl.abort(),15000):null;
  try{
-  const t=await Promise.race([u.getIdToken(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))]);
-  const meR=await fetch("/api/me",{headers:{Authorization:"Bearer "+t},signal:ctl?ctl.signal:undefined});
-  const me=await meR.json().catch(()=>null);
-  if(!meR.ok||!me||typeof me.role!=="string"){/* swm-teacher-raw-error-visible-20261229 */gateError("No se pudo confirmar tu cuenta de profesor.","La comprobación de acceso no se confirmó. No te hemos enviado al panel del alumno.");return}
-  if(!["owner","teacher","assistant"].includes(me.role)){done=true;location.replace("/panel/");return}
-  const r=await fetch("/api/teacher-summary",{headers:{Authorization:"Bearer "+t},signal:ctl?ctl.signal:undefined});
-  const j=await r.json().catch(()=>({}));
+  const esProf=await window.SWM_API.me(u,{roles:["owner","teacher","assistant"]});
+  if(esProf===null){/* swm-teacher-raw-error-visible-20261229 */gateError("No se pudo confirmar tu cuenta de profesor.","La comprobación de acceso no se confirmó. No te hemos enviado al panel del alumno.");return}
+  if(!esProf){done=true;location.replace("/panel/");return}
+  const r=await window.SWM_API.request({user:u,path:"/api/teacher-summary",jsonContentType:"never"});
+  const j=r.json||{};
   if(!r.ok||!j.ok)throw new Error(j.error||("Error "+r.status));
   const shapeOk=j.counts&&typeof j.counts==="object"&&["days","levels","pending","subs","attention"].every(k=>Array.isArray(j[k]));
   if(!shapeOk)throw new Error("resumen incompleto");
@@ -239,7 +236,7 @@ onAuthStateChanged(auth,async u=>{
    return '<article class="item"><div class="grow"><b>'+esc(txtP(s.full_name,"Alumno"))+'</b><small>'+esc(fmtFecha(s.submitted_at))+'</small></div>'+
    '<span>'+(nota===null?"Sin nota":"Nota "+nota)+" · "+((s.reviewed_at||s.status==="reviewed"||s.feedback)?"Corregida":"Sin corregir")+'</span>'+(cntP(s.id)?'<a class="btn" href="/app/tareas/?submission='+encodeURIComponent(s.id)+'">Abrir entrega</a>':"")+'</article>'}).join("")
    ||empty("Sin entregas todavía","Las tareas de los alumnos aparecen aquí.");
- }catch(e){gateError("No se pudo cargar el resumen.","Revisa tu sesión o pulsa Reintentar.")}finally{if(timer)clearTimeout(timer)}
+ }catch(e){gateError("No se pudo cargar el resumen.","Revisa tu sesión o pulsa Reintentar.")}
 });
 </script>
 <script type="module" src="../teacher-shell.js?v=20261230-d30teacher1"></script>

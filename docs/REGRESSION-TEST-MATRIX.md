@@ -37,7 +37,7 @@ Historical defects checked every batch: D15/D17/D18 OPEN decisions;
 D29 production gate; D36 scheduling/Zoom/progress; D37 shell;
 D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | html.d47-educational-preservation | D47 | S | qa | entry/exit, edu strip, parity doc | PASS D47 |
-| d47 educational preservation | D47 | F | `node --test tests/d47-educational-preservation.test.mjs` | student/teacher states, 8 lessons sections/alt/credit, workers | PASS 4/4 D47 |
+| d47 educational preservation | D47 | F | `node --test tests/d47-educational-preservation.test.mjs` | student/teacher states, 8 lessons sections/alt/credit, workers | PASS 5/5 D47 |
 
 | D48 zoom window | F | node --test tests/d48-session-zoom-window.test.mjs | 3/3 PASS 2026-12-30 |
 
@@ -45,13 +45,13 @@ D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | d49 design system | D49 | F | `node --test tests/d49-design-system.test.mjs` | tokens/contrast/route coverage 74+72/sync/identity | PASS 3/3 D49 |
 | browser screenshots/axe | D49 | B | Playwright | desktop/mobile/RTL/dark | NOT RUN WebGL launch policy |
 | html.d49b-learning-experience | D49B | S | qa | flow/PDF owner/sync | PASS D49B |
-| d49b learning experience | D49B | F | `node --test tests/d49b-learning-experience.test.mjs` | 120-min flow, answer exclusion, A4 PDF accents/pages, sync | PASS 4/4 D49B |
-| d49 closure | D49C | F | `node --test tests/d49-closure.test.mjs` | S06 24 bank, highlights, extraction controls, S08 text cards | PASS 4/4 D49C |
-| D50 action queue/shell | tests/d50-overnight-action-queue.test.mjs + html.d50-overnight-action-queue | node --test + qa all | 4/4; QA 219/0/3/5 | browser/owner NOT RUN |
+| d49b learning experience | D49B | F | `node --test tests/d49b-learning-experience.test.mjs` | 120-min flow, answer exclusion, A4 PDF accents/pages, sync | PASS 5/5 D49B |
+| d49 closure | D49C | F | `node --test tests/d49-closure.test.mjs` | S06 24 bank, highlights, extraction controls, S08 text cards | PASS 5/5 D49C |
+| D50 action queue/shell | tests/d50-overnight-action-queue.test.mjs + html.d50-overnight-action-queue | node --test + qa all | 5/5; QA 219/0/3/5 | browser/owner NOT RUN |
 
-| D52 public footer/offer | tests/d52-public-footer-offer.test.mjs + html.d52-public-footer-offer | node --test + qa all | 4/4 | browser/owner NOT RUN |
+| D52 public footer/offer | tests/d52-public-footer-offer.test.mjs + html.d52-public-footer-offer | node --test + qa all | 5/5 | browser/owner NOT RUN |
 | html.d51-session-catalog | D51 | S | qa | single catalog owner + six consumers + preview sync | PASS D51 |
 | d51 session catalog | D51 | F | `node --test tests/d51-session-catalog.test.mjs` | exact parity/frozen/consumers/store copies | PASS 3/3 D51 |
 | D53 Preview route parity | tests/d53-preview-route-parity.test.mjs + html.d53-preview-route-parity | node --test + qa all | 3/3; root/public 144/144 | browser/owner NOT RUN |
-| D54 lesson tools | tests/d54-lesson-tools.test.mjs + html.d54-lesson-tools | node --test + qa all | 4/4 | browser/owner NOT RUN |
-| D55 API vinculación | tests/d55-api-vinculacion.test.mjs + html.d55-api-vinculacion | node --test + qa all | 4/4; D40-D55 65/65; QA 224/0/3/5 | browser/owner NOT RUN |
+| D54 lesson tools | tests/d54-lesson-tools.test.mjs + html.d54-lesson-tools | node --test + qa all | 5/5 | browser/owner NOT RUN |
+| D55 API vinculación | tests/d55-api-vinculacion.test.mjs + html.d55-api-vinculacion | node --test + qa all | 5/5; D40-D55 66/66; QA 224/0/3/5 | browser/owner NOT RUN |

@@ -1,6 +1,7 @@
 import{STUDENT_NAV,mobileNavHtml,initDrawer}from"/assets/swm-student-nav.js";
 import{studentZoomAction}from"/assets/swm-session-entry.js";
 import"/assets/swm-session-catalog.js?v=20261230-d51";
+import"/assets/swm-api-client.js?v=20261230-d55";
 import{initializeApp,getApps,getApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,collection,getDocs,doc,getDoc,setDoc,addDoc,updateDoc,serverTimestamp,query,where}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -221,22 +222,13 @@ const knownOkMsg=(raw,fallback)=>{const m=String(raw||"").trim();return m&&m.len
 // colgado para siempre. La IA tiene más margen; un timeout de escritura
 // NO prueba que no llegó, así que se dice «no se confirmó».
 async function apiD1(u,method,path,body){
- const ms=String(path).includes("/api/ai/")?45000:15000;
- const ctl=("AbortController" in window)?new AbortController():null;
- let timedOut=false;const timer=ctl?setTimeout(()=>{timedOut=true;ctl.abort()},ms):null;
- try{const t=await Promise.race([u.getIdToken(),
-   new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
-  const r=await fetch(path,{method,signal:ctl?ctl.signal:undefined,
-   headers:{Authorization:"Bearer "+t,"content-type":"application/json"},
-   body:body===undefined?undefined:JSON.stringify(body)});
-  if(timer)clearTimeout(timer);
-  const j=await r.json().catch(()=>({}));
-  return r.ok&&j.ok!==false?{ok:true,...j}:{...j,ok:false,error:knownApiMsg(j.error,r.status)}}
- catch(e){if(timer)clearTimeout(timer);
-  if(timedOut||(e&&e.message==="timeout"))return{ok:false,timeout:true,
-   error:method==="GET"?"la carga tardó demasiado; revisa tu conexión e inténtalo otra vez"
-    :"no se confirmó la acción: puede haber llegado; revisa antes de repetirla"};
-  return{ok:false,error:"sin conexión ahora; revisa tu internet e inténtalo otra vez"}}}
+ const r=await window.SWM_API.request({user:u,method,path,body,jsonContentType:"always"});
+ if(r.errorKind==="timeout")return{ok:false,timeout:true,
+  error:method==="GET"?"la carga tardó demasiado; revisa tu conexión e inténtalo otra vez"
+   :"no se confirmó la acción: puede haber llegado; revisa antes de repetirla"};
+ if(r.errorKind)return{ok:false,error:"sin conexión ahora; revisa tu internet e inténtalo otra vez"};
+ const j=r.json||{};
+ return r.ok&&j.ok!==false?{ok:true,...j}:{...j,ok:false,error:knownApiMsg(j.error,r.status)}}
 const withTimeout=(p,ms=10000)=>Promise.race([p,
  new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
 async function allInfo(name){try{const s=await withTimeout(getDocs(collection(db,name)));return{rows:s.docs.map(d=>({id:d.id,...d.data()})),error:false}}catch(e){return{rows:[],error:true}}}

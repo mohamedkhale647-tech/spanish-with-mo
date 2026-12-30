@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1">
 <script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
 <script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-store.js?v=20261229-catalogtitle1"></script>
+<script src="/assets/swm-api-client.js?v=20261230-d55"></script>
 <script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
 <style>
 :root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--card:#FFFFFF;--line:#E2E8F0;--ink:#243447;--mut:#64748b}
@@ -335,18 +336,14 @@ const closeModal=()=>{const d=$("modal");if(d.open)d.close();else restoreModalFo
 $("modal").addEventListener("close",restoreModalFocus);
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
 async function apiD1(method,path,body){
- try{
-  if(!auth.currentUser)return{ok:false,error:"Entra con tu cuenta de profesor"};
-  const t=await Promise.race([auth.currentUser.getIdToken(),
-   new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),10000))]);
-  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),10000);
-  let r;try{r=await fetch(path,{method,signal:ctl.signal,headers:{Authorization:"Bearer "+t,"content-type":"application/json"},
-   body:body===undefined?undefined:JSON.stringify(body)})}finally{clearTimeout(timer)}
-  const j=await r.json().catch(()=>({}));
-  /* swm-teacher-raw-error-visible-20261229 */
-  return r.ok&&j.ok!==false?{ok:true,...j}
-   :{ok:false,status:r.status,error:r.status===403?"tu correo de acceso no tiene permiso de profesor para esta acción":r.status===401?"vuelve a entrar con tu cuenta de profesor":"No se confirmó la acción; revisa antes de repetirla"};
- }catch(e){return{ok:false,error:(e.name==="AbortError"||e.message==="timeout")?"Tardó más de 10 segundos y no confirmó la acción":"no se pudo conectar en este intento"}}
+ if(!auth.currentUser)return{ok:false,error:"Entra con tu cuenta de profesor"};
+ const r=await window.SWM_API.request({user:auth.currentUser,method,path,body,timeoutMs:10000,jsonContentType:"always"});
+ if(r.errorKind==="timeout")return{ok:false,error:"Tardó más de 10 segundos y no confirmó la acción"};
+ if(r.errorKind)return{ok:false,error:"no se pudo conectar en este intento"};
+ const j=r.json||{};
+ /* swm-teacher-raw-error-visible-20261229 */
+ return r.ok&&j.ok!==false?{ok:true,...j}
+  :{ok:false,status:r.status,error:r.status===403?"tu correo de acceso no tiene permiso de profesor para esta acción":r.status===401?"vuelve a entrar con tu cuenta de profesor":"No se confirmó la acción; revisa antes de repetirla"};
 }
 async function grabFB(name,label){
  try{const s=await withTimeout(getDocs(collection(db,name)),8000);
@@ -1101,14 +1098,7 @@ setTimeout(()=>{if(!loaded)status("La carga tarda más de lo normal. Revisa tu c
    confirmado sin rol de profesor. Antes cualquier fallo de red
    expulsaba al profesor a /panel/ diciendo «Solo para el profesor»,
    y sin timeout la comprobación podía colgar para siempre. */
-const swmIsTeacher=async u=>{const ctl=("AbortController" in window)?new AbortController():null;
- const timer=ctl?setTimeout(()=>ctl.abort(),15000):null;
- try{const t=await Promise.race([u.getIdToken(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))]);
-  const r=await fetch("/api/me",{headers:{Authorization:"Bearer "+t},signal:ctl?ctl.signal:undefined});
-  const j=await r.json().catch(()=>null);
-  if(!r.ok||!j||typeof j.role!=="string")return null;
-  PanelState.myRole=j.role;return j.role==="owner"||j.role==="teacher"||j.role==="assistant";
- }catch(e){return null}finally{if(timer)clearTimeout(timer)}};
+const swmIsTeacher=u=>window.SWM_API.me(u,{roles:["owner","teacher","assistant"],onRole:role=>{PanelState.myRole=role}});
 const swmGateError=()=>{loaded=true;status("No se pudo comprobar tu cuenta de profesor.");const m=$("view");m.setAttribute("role","alert");
  m.innerHTML='<div class="empty"><b>No se pudo comprobar tu cuenta de profesor</b>No significa que seas alumno ni que hayas perdido el acceso: puede ser tu conexión.<div class="row" style="justify-content:center"><button type="button" class="btn navy" id="gateRetry">Reintentar</button> <a class="btn" href="/login/">Entrar otra vez</a></div></div>';
  const b=$("gateRetry");if(b){b.onclick=()=>location.reload();b.focus()}};
