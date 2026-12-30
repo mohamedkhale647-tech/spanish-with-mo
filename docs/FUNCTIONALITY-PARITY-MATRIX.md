@@ -40,3 +40,4 @@ Counts at D43 inventory: 146 HTML, 35 JS, 17 CSS (excl. public/node_modules),
 
 - D49 visual layer: routes/features/permissions/content preserved; design owner assets/swm-design-system.css via type/theme imports; browser NOT RUN.
 - D49B learning flow/material: overview destinations preserved as 7-step flow; Descargar material de la sesión added, same-origin canonical source, no external service/student-data egress.
+- D50 action queue: student earliest-due deep link; teacher FIFO review_queue assistant-scoped; legacy counting unchanged pending owner decision.

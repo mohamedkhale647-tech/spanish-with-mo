@@ -623,3 +623,21 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Severity P1 learning/product. Fix: S06 remaining 12 in details + example on every card (24 total, 48 still source-pending, none fabricated); S05 mark.hl, S07/S08 #bloqueLectura, design-system .hl-vocab/.hl-que/mark.hl contract; lessonTools() in src+preview workers (Presentar fullscreen, Panel, بالعربي opens Arabic details, Libro overview, Descargar via single session-material owner), ls-top wraps ≤640px; S08 84 figures default-deny to text cards preserving caption sentence, photo credit removed with photo, alt-only text not retained.
 - Regression: tests/d49-closure.test.mjs 4/4; d47 parity updated for text cards. Evidence docs/evidence/d49c-20261230/README.md.
 - Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/screenshots/axe/Lighthouse NOT RUN (Chromium WebGL policy exit 13), OWNER NOT VERIFIED. S06 48/clips 5-8/keys, S07 reading/audio/usos, S08 bank source remain owner/source decisions.
+
+## D50 — Next action/teacher queue/search duplication (2026-12-30)
+- Route/component: student panel/mis-tareas; teacher-summary/profesor/tareas; teacher shell header/footer.
+- Reproduction: panel said "empieza por la primera" while my-tasks newest-first, no task/due/anchor; load failure fell through to Repaso; teacher KPI counted unreviewed only within latest 8, oldest buried, no deep link; local+global search both in header.
+- Expected: earliest-due named task deep-linked; honest unknown on failure; real FIFO review total/oldest assistant-scoped; one header search + contextual page filter.
+- Root cause: presentation used counts/latest slice instead of due/submitted ordering; two search owners shared header.
+- Severity P1 product/UX. Fix: student due sort + anchors + written due; worker review_queue predicate reviewed_at/status/feedback + gidFilter; Profesor CTA; Tareas ?submission= + FIFO pending; teacher-shell moves local search element to content toolbar; design-system footer/journey/search contract. Canonical identity preserved, no content/Zoom/auth change.
+- Regression: tests/d50-overnight-action-queue.test.mjs 4/4 + guard html.d50-overnight-action-queue. Evidence docs/evidence/d50-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN.
+
+## D52 — Public footer missing on niveles/unidades/privacidad; Preview privacidad 404 (2026-12-30)
+- Route/component: /niveles/, /unidades/, /privacidad/ + shared footer owner assets/swm-theme.js + tools/sync-preview-public.mjs.
+- Reproduction: open those public routes: no .swm-footer-pro; footer Privacidad href /privacidad/ absent from Preview public/.
+- Expected: one shared public footer on public routes, every footer destination resolves in Preview; lesson/app/login unchanged.
+- Actual/root cause: footer pub gate listed only /, sesiones, preguntas, contacto, es non-clase; sync DESTINATIONS omitted privacidad.
+- Severity P1 public coherence/dead Preview link. Fix: gate adds niveles/unidades/privacidad; sync adds privacidad. No copy/content/price/group/session-count change: 900/1000/1200, max-6 and 96-session claims remain unpublished pending explicit owner decision (standing offer hasta B1, B1.1 8, WhatsApp).
+- Regression tests/d52-public-footer-offer.test.mjs 3/3 + guard html.d52-public-footer-offer. Evidence docs/evidence/d52-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview in ledger/report; browser/owner NOT RUN.

@@ -1046,3 +1046,6 @@ html body .content .card.resources-search h2{color:#fff!important}
 /* mandatory-20261230 drawer */
 @media(max-width:900px){.side{visibility:hidden;z-index:80}.shell.open .side{visibility:visible}.swm-scrim{position:fixed;inset:0;z-index:70;background:rgba(10,25,45,.55);border:0;cursor:pointer;padding:0}}
 @media(min-width:901px){.swm-scrim{display:none}}
+
+/* D50 action queue deep link */
+.task-card:target,.task-card:focus{outline:3px solid #8A6A1F;outline-offset:3px;scroll-margin-top:88px}

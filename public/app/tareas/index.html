@@ -244,6 +244,7 @@ const _cb=$("collapse");if(_cb)_cb.onclick=()=>$("shell").classList.toggle("coll
 const storeGet=(k,d="")=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
 const storeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
 let students=[],subs=[],fbSubs=[],curUser=null,d1Mode=false,loadErrors=[],sel=storeGet("swm_alumnos_group"),ftab="",recs={};
+const deepSubmission=(()=>{const v=new URLSearchParams(location.search).get("submission");return /^\d+$/.test(v||"")?v:null})();let deepHandled=false;
 const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3500)};
 /* swm-teacher-tareas-shape-visible-20261229: filas duplicadas o con forma rota
    no cuentan dos veces ni se pintan como datos reales. Sin nota no es 0,
@@ -358,10 +359,10 @@ function render(){captureDrafts();
  let rows=all.filter(x=>(!ftab||(ftab==="oral"?isOral(x):ftab==="escrita"?!isOral(x):ftab==="pend"?!done(x):done(x)))&&(!ft||(ft==="oral"?isOral(x):!isOral(x))));
  if(q){const words=q.split(/\s+/).filter(Boolean);rows=rows.filter(x=>{const s=stuOf(x),hay=normSearchT([nameOf(s),x.student_email,titleOf(x),sessionT(x.session)||"",levelT(s.level||s.nivel),groupOf(s),done(x)?"corregida":"pendiente"].join(" "));return words.every(w=>hay.includes(w))})}
  const so=$("sort").value;
- rows.sort((a,b)=>so==="new"?when(b)-when(a):so==="old"?when(a)-when(b):so==="nombre"?nameOf(stuOf(a)).localeCompare(nameOf(stuOf(b))):(done(a)-done(b))||when(b)-when(a));
+ rows.sort((a,b)=>so==="new"?when(b)-when(a):so==="old"?when(a)-when(b):so==="nombre"?nameOf(stuOf(a)).localeCompare(nameOf(stuOf(b))):(done(a)-done(b))||when(a)-when(b));
  $("grid").innerHTML=rows.length?rows.map(x=>{const s=stuOf(x),ini=nameOf(s).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"?";
   const audio=safeAudioT(x.file_uri)||safeAudioT(x.audio)||safeAudioT(x.audio_url),phone=txtT(s.phone||s.telefono||s.whatsapp).replace(/\D/g,""),score=scoreT(x.score),sess=sessionT(x.session),dur=durationT(x.audio_duration),expiry=expiryT(x.audio_expires_at);
-  return`<article class="stu" data-id="${esc(x.id)}" aria-labelledby="stu-name-${esc(x.id)}"><div class="stu-h"><div class="stu-ava" aria-hidden="true">${esc(ini)}</div><div class="stu-id"><b class="stu-name" id="stu-name-${esc(x.id)}" title="${esc(nameOf(s))}">${esc(nameOf(s))}</b><span class="em stu-meta" title="${esc(x.student_email||emailOf(s))}">${esc(txtT(x.student_email)||emailOf(s))} · ${esc(levelT(s.level||s.nivel))}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""} · ${ago(when(x))}</span></div>
+  return`<article class="stu" id="entrega-${esc(x.id)}" tabindex="-1" data-id="${esc(x.id)}" aria-labelledby="stu-name-${esc(x.id)}"><div class="stu-h"><div class="stu-ava" aria-hidden="true">${esc(ini)}</div><div class="stu-id"><b class="stu-name" id="stu-name-${esc(x.id)}" title="${esc(nameOf(s))}">${esc(nameOf(s))}</b><span class="em stu-meta" title="${esc(x.student_email||emailOf(s))}">${esc(txtT(x.student_email)||emailOf(s))} · ${esc(levelT(s.level||s.nivel))}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""} · ${ago(when(x))}</span></div>
   <span class="badge ${done(x)?"ok":"late"}">${done(x)?"Corregida ✓":"Pendiente"}</span></div>
   <div class="task"><span>${isOral(x)?"Oral":"Escrita"}${sess?" · Sesión "+sess:""} — <b>${esc(titleOf(x))}</b>${score!=null?" · Nota: <b>"+score+" / 10</b>":""}</span></div>
   ${audioAvailT(x)?`<button class="btn sm navy" type="button" data-d1-audio="${esc(x.d1_id)}" aria-label="Escuchar grabación de ${esc(nameOf(s))} · ${esc(titleOf(x))}">Escuchar grabación del estudiante${dur?" ("+dur+" s)":""}</button><span id="d1audio-${esc(x.id)}"></span><div class="em">Audio privado en tu cuenta${expiry?" · se borra el "+expiry+" (40 días)":""}</div>`
@@ -408,6 +409,12 @@ function render(){captureDrafts();
     a.play().catch(()=>{note.textContent="La grabación está lista: pulsa ▶ en el reproductor para oírla."})}
    catch(e){cb.disabled=false;cb.removeAttribute("aria-busy");cb.textContent="Reintentar escuchar";st0("No se pudo cargar la grabación (borrada a los 40 días o sin permiso). La entrega sigue guardada.",x)}}});
  restoreDrafts();
+ if(deepSubmission&&!deepHandled){const target=subs.find(x=>String(x.d1_id||"")===deepSubmission||String(x.id)===deepSubmission||String(x.id)==="d1-"+deepSubmission);
+  if(!target){deepHandled=true;toast("Esa entrega no está en tu lista autorizada.")}
+  else{const card=document.getElementById("entrega-"+target.id);
+   if(card){deepHandled=true;card.scrollIntoView({block:"start"});card.focus({preventScroll:true})}
+   else{sel="";ftab="";$("q").value="";$("ftype").value="";deepHandled=true;render();
+    const again=document.getElementById("entrega-"+target.id);if(again){again.scrollIntoView({block:"start"});again.focus({preventScroll:true})}}}}
 }
 const st0=(msg,x)=>{const el=$("st-"+x.id);if(el){el.setAttribute("role","alert");el.textContent=msg}};
 const parseErrors=id=>String(($("err-"+id)||{}).value||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{

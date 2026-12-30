@@ -201,12 +201,15 @@ onAuthStateChanged(auth,async u=>{
   const daysAll=objP(j.days).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d.day||""))&&!isNaN(new Date(d.day+"T12:00:00"))).map(d=>({day:d.day,actividad:cntP(d.actividad)||0,entregas:cntP(d.entregas)||0,nuevos:cntP(d.nuevos)||0}));
   const week=daysAll.reduce((a,d)=>a+d.actividad+d.entregas+d.nuevos,0);
   const subs=objP(j.subs);
-  const sinCorregir=subs.filter(s=>!s.reviewed_at).length;
+  const rq=j.review_queue&&typeof j.review_queue==="object"&&!Array.isArray(j.review_queue)?j.review_queue:null;
+  const rqTotal=rq?cntP(rq.total):null;
+  const rqOldest=rq&&rq.oldest&&typeof rq.oldest==="object"&&cntP(rq.oldest.id)?rq.oldest:null;
   const kpi=(t,v,s)=>'<div class="kpi" aria-label="'+esc(t)+': '+esc(v)+', '+esc(s)+'"><div class="t" aria-hidden="true">'+esc(t)+'</div><div class="v" aria-hidden="true">'+esc(v)+'</div><div class="s" aria-hidden="true">'+esc(s)+'</div></div>';
   $("kpis").innerHTML=kpi("Alumnos activos",act===null?"—":act,act===null?"no se pudo confirmar el número":"en la escuela")
    +kpi("Solicitudes",pend===null?"—":pend,pend===null?"no se pudo confirmar el número":"pendientes de aprobar")
    +kpi("Actividad 7 días",week,"sesiones, entregas y nuevos")
-   +kpi("Entregas recientes",subs.length,sinCorregir+" sin corregir de las últimas");
+   +kpi("Por corregir",rqTotal===null?"—":rqTotal,rqTotal===null?"no se pudo confirmar la cola":rqOldest?"la más antigua: "+txtP(rqOldest.full_name,"Alumno"):"sin entregas esperando");
+  if(rqOldest)$("kpis").insertAdjacentHTML("afterend",'<p class="row"><a class="btn gold" href="/app/tareas/?submission='+encodeURIComponent(rqOldest.id)+'">Corregir la más antigua · '+esc(txtP(rqOldest.task_title,"Tarea"))+'</a></p>');
   const days=daysAll,max=Math.max(1,...days.map(d=>d.actividad+d.entregas+d.nuevos));
   const hoyCairo=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   $("chart").innerHTML=days.map(d=>{const n=d.actividad+d.entregas+d.nuevos;
@@ -234,7 +237,7 @@ onAuthStateChanged(auth,async u=>{
   const notaP=v=>{const n=(typeof v==="number"||(typeof v==="string"&&v.trim()!==""))?Number(v):NaN;return Number.isFinite(n)&&n>=0&&n<=10?n:null};
   $("subs").innerHTML=subs.map(s=>{const nota=notaP(s.score);
    return '<article class="item"><div class="grow"><b>'+esc(txtP(s.full_name,"Alumno"))+'</b><small>'+esc(fmtFecha(s.submitted_at))+'</small></div>'+
-   '<span>'+(nota===null?"Sin nota":"Nota "+nota)+" · "+(s.reviewed_at?"Corregida":"Sin corregir")+'</span></article>'}).join("")
+   '<span>'+(nota===null?"Sin nota":"Nota "+nota)+" · "+((s.reviewed_at||s.status==="reviewed"||s.feedback)?"Corregida":"Sin corregir")+'</span>'+(cntP(s.id)?'<a class="btn" href="/app/tareas/?submission='+encodeURIComponent(s.id)+'">Abrir entrega</a>':"")+'</article>'}).join("")
    ||empty("Sin entregas todavía","Las tareas de los alumnos aparecen aquí.");
  }catch(e){gateError("No se pudo cargar el resumen.","Revisa tu sesión o pulsa Reintentar.")}finally{if(timer)clearTimeout(timer)}
 });

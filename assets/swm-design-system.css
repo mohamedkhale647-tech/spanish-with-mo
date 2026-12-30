@@ -253,3 +253,42 @@ html body :where(.session-material [role="status"]){flex:1 1 240px;color:var(--s
   html body :where(.ls-wrap,main){max-width:none;padding:0}
   html body :where(section,article,.card){break-inside:avoid}
 }
+
+/* D50 overnight shell coherence: one header search, contextual page
+   filter, connected footer. Patterns: Babbel/Busuu one next step,
+   Khan/Coursera course hierarchy, USWDS measure/focus; vanilla only. */
+html body :where(.top,.ia-top,.shell-top){gap:12px;align-items:center}
+html body :where(.swm-gsearch){position:relative;flex:1 1 280px;min-width:0;max-width:560px}
+html body :where(.swm-gsearch>svg){position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--swm-accent-strong)}
+html body :where(.swm-gsearch input){padding-inline:44px 14px}
+html body :where(.swm-context-search){
+  display:flex;align-items:center;gap:12px;margin-block:16px;padding:12px;
+  background:var(--swm-surface);border:1px solid var(--swm-border);
+  border-radius:var(--swm-radius-lg);box-shadow:var(--swm-shadow-sm);
+}
+html body :where(.swm-context-search>span){font-size:13px;font-weight:800;color:var(--swm-accent-strong);white-space:nowrap}
+html body :where(.swm-context-search .search){position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+html body :where(.swm-context-search .search>svg){position:absolute;inset-inline-start:14px;pointer-events:none;color:var(--swm-accent-strong)}
+html body :where(.swm-context-search input){padding-inline:44px 14px}
+html body :where(.swm-footer-pro){
+  margin-top:clamp(48px,7vw,80px);border-top:4px solid var(--swm-accent);
+  background:linear-gradient(180deg,var(--swm-surface),var(--swm-bg));color:var(--swm-text);
+}
+html body :where(.swm-foot-top,.swm-foot-grid,.swm-foot-bottom){
+  width:min(100%,var(--swm-content));margin-inline:auto;padding-inline:var(--swm-gutter);
+}
+html body :where(.swm-footer-pro nav a,.swm-foot-contact a){min-height:44px}
+html[data-swm-theme="dark"] body :where(.swm-footer-pro){background:#000;color:#fff}
+html body :where(.journey){display:flex;flex-wrap:wrap;gap:8px;margin-block:20px}
+html body :where(.journey a){
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 13px;
+  border:1px solid var(--swm-border);border-radius:999px;background:var(--swm-surface);
+  color:var(--swm-text);font-size:14px;font-weight:700;text-decoration:none;
+}
+html body :where(.journey a:hover){border-color:var(--swm-accent);color:var(--swm-primary)}
+html body :where(.journey b){display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--swm-primary);color:var(--swm-bg);font-size:12px}
+@media(max-width:640px){
+  html body :where(.swm-context-search){align-items:stretch;flex-direction:column;gap:8px}
+  html body :where(.swm-gsearch){flex-basis:100%;order:5;max-width:none}
+  html body :where(.journey a){flex:1 1 calc(50% - 8px);justify-content:center}
+}

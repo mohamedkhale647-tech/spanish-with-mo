@@ -22,7 +22,7 @@ const API = {
   "/api/my-activity": () => json({ ok: true, resumen: { hoy: 0, respuestas: 0, aciertos: 0, total: 0 }, por_sesion: [], errores_repetidos: [] }),
   "/api/my-sessions": () => { const d=new Date(Date.now()+2*864e5).toISOString().slice(0,10); return json({ ok: true, preview: true, items: [{id:"preview-1",group_id:"preview-b11",starts_at:d+"T18:30:00",ends_at:d+"T20:30:00",title:"Sesión 06 · Quiero que… (prueba)",topic:"Sesión 06 · Quiero que… (prueba)",status:"scheduled",group:"B1.1 mañana",grupo:"B1.1 mañana",session_num:6,zoom_available:false,zoom_url1:"",zoom_url:""}],zoom_url1:"",zoom_url2:"" }); }, // D36 synthetic class so calendario/panel verifiable
   "/api/my-attendance": () => json({ ok:true, preview:true, source:"D1", items:[{id:1,session_id:103,student_id:1,status:"present",topic:"Sesión 04 · de prueba",session_num:4,date:new Date(Date.now()-2*864e5).toISOString().slice(0,10),starts_at:new Date(Date.now()-2*864e5).toISOString().slice(0,10)+"T18:30:00",source:"D1"}], summary:{present:1,absent:0,registered:1,pct:100} }),
-  "/api/my-tasks": () => json({ ok: true, tasks: [], submissions: [], audio_limits: { used_today: 0, daily: 5 } }),
+  "/api/my-tasks": () => { const d=o=>new Date(Date.now()+o*864e5).toISOString(); return json({ ok:true,preview:true,tasks:[{id:902,title:"Tarea escrita de prueba · más tarde",category:"escrita",due_at:d(3)},{id:901,title:"Tarea de prueba · entregar primero",category:"escrita",due_at:d(1)}],submissions:[],audio_limits:{used_today:0,daily:5} }); },
   "/api/my-payments": () => json({ ok: true, payment: null, payments: [] }),
   "/api/community/posts": () => json({ ok: true, posts: [], comments: [] }),
   "/api/chat/rooms": () => json({ ok: true, rooms: [], disabled: true }),
@@ -45,7 +45,7 @@ const T_SUBS=[{id:1,d1_id:1,student_id:1,full_name:"Alumno de prueba",email:"alu
 function teacherApi(path,method){
   const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return{day:d.toISOString().slice(0,10),actividad:i===6?1:0,entregas:i===6?1:0,nuevos:i===6?1:0}});
   const GET={
-   "/api/teacher-summary":()=>json({ok:true,preview:true,counts:{active:1,pending:1},days,levels:[{level:"B1.1",n:2,activos:1}],pending:[T_STUDENTS[1]],subs:T_SUBS,attention:[{full_name:"Alumno de prueba",level:"B1.1",grupo:"B1.1 mañana",errores:0,sin_corregir:1}]}),
+   "/api/teacher-summary":()=>json({ok:true,preview:true,counts:{active:1,pending:1},days,levels:[{level:"B1.1",n:2,activos:1}],pending:[T_STUDENTS[1]],subs:T_SUBS,review_queue:{total:1,oldest:{id:1,student_id:1,full_name:"Alumno de prueba",task_title:"Tarea de prueba",submitted_at:"2026-12-30 10:00:00"}},attention:[{full_name:"Alumno de prueba",level:"B1.1",grupo:"B1.1 mañana",errores:0,sin_corregir:1}]}),
    "/api/groups":()=>json({ok:true,preview:true,items:T_GROUPS}),
    "/api/students":()=>json({ok:true,preview:true,items:T_STUDENTS}),
    "/api/notifications":()=>json({ok:true,preview:true,items:[{id:1,type:"solicitud",title:"Solicitud de prueba",body:"Alumno de prueba quiere entrar (prueba).",unread:true,created_at:new Date().toISOString()}],unread:1,pending_students:1}),
@@ -127,7 +127,7 @@ a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 [dir=rtl] .ls-arrow{display:inline-block;transform:scaleX(-1)}
 .paso-seccion{display:block!important;visibility:visible!important}
 .ls-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.ls-tools button,.ls-tools a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:2px solid #0F2744;background:#fff;color:#0F2744;font-weight:800;text-decoration:none;cursor:pointer;font:inherit}.ls-tools button[aria-pressed=true]{background:#C99A2E;border-color:#C99A2E;color:#0F2744}.ls-tools [role=status]{font-size:13px;color:#52657A}body.presentando .ls-crumb,body.presentando .ls-steps,body.presentando .ls-goal{display:none}body.ls-arabe-on .arabe,body.ls-arabe-on .apoyo-arabe{display:block!important}@media(max-width:640px){.ls-top{flex-wrap:wrap}.ls-top .ctx{order:3;flex:1 1 100%}.ls-tools button,.ls-tools a{flex:1 1 auto;justify-content:center}}@media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
-</style></head><body>${body}<script src="/assets/swm-activity.js" defer></script>${imageFallbackScript()}</body></html>`;
+</style></head><body>${body}<script src="/assets/swm-session-catalog.js"></script><script src="/assets/swm-activity.js" defer></script>${imageFallbackScript()}</body></html>`;
 }
 
 // D49 closure: extraction controls restored in the lesson shell itself.

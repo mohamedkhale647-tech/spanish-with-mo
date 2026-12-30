@@ -73,7 +73,12 @@ document.querySelectorAll('.side .brand span span,.side .brand-t div:last-child'
  if(lbl&&lbl.indexOf('esta página')<0)q.setAttribute('aria-label','Buscar en esta página: '+lbl.replace(/^Buscar\s+/i,''));
  var ph=q.getAttribute('placeholder')||'';
  if(ph&&ph.indexOf('esta página')<0)q.setAttribute('placeholder','En esta página: '+ph.replace(/^Buscar\s+/i,''));
- var wrap=q.closest('.search');if(wrap)wrap.classList.add('swm-local-search')})();
+ var wrap=q.closest('.search');if(wrap){wrap.classList.add('swm-local-search');
+  var content=document.querySelector('.content');
+  if(content&&wrap.closest('.top')){var bar=document.createElement('div');bar.className='swm-context-search';
+   bar.setAttribute('role','search');bar.setAttribute('aria-label','Buscar en esta página');
+   var label=document.createElement('span');label.textContent='En esta página';bar.appendChild(label);bar.appendChild(wrap);
+   var anchor=content.querySelector('.head,.crumb,h1');if(anchor&&anchor.parentNode===content)anchor.after(bar);else content.prepend(bar)}}})();
 // Busqueda global: escribe "tareas" y entra directo al resultado.
 function norm(s){return String(s==null?'':s).toLowerCase().replace(/ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'ñ')}
 function stemT(t){return t.length>4?t.replace(/(es|s)$/,''):t}

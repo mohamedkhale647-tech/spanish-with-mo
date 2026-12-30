@@ -47,3 +47,6 @@ D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | html.d49b-learning-experience | D49B | S | qa | flow/PDF owner/sync | PASS D49B |
 | d49b learning experience | D49B | F | `node --test tests/d49b-learning-experience.test.mjs` | 120-min flow, answer exclusion, A4 PDF accents/pages, sync | PASS 4/4 D49B |
 | d49 closure | D49C | F | `node --test tests/d49-closure.test.mjs` | S06 24 bank, highlights, extraction controls, S08 text cards | PASS 4/4 D49C |
+| D50 action queue/shell | tests/d50-overnight-action-queue.test.mjs + html.d50-overnight-action-queue | node --test + qa all | 4/4; QA 219/0/3/5 | browser/owner NOT RUN |
+
+| D52 public footer/offer | tests/d52-public-footer-offer.test.mjs + html.d52-public-footer-offer | node --test + qa all | 3/3 | browser/owner NOT RUN |
