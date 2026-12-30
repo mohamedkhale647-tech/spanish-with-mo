@@ -26,34 +26,8 @@ function sideCollapse(){
  set(saved);
  btn.addEventListener('click',function(){set(!document.body.classList.contains('swm-side-collapsed'))});
 }
-function enhanceNav(){
- if(document.querySelector('.side .nav a[href="/aprendizaje/"]'))sideCollapse();
- document.querySelectorAll('.side .nav').forEach(function(nav){
-  if(nav.dataset.ia)return;
-  var links=[].slice.call(nav.querySelectorAll('a'));
-  var learn=links.find(function(a){return a.getAttribute('href')==='/aprendizaje/'}); if(!learn)return; nav.dataset.ia='1'; /* D32: teacher nav untouched */
-  [['/niveles/',T.levels,icons.levels],['/unidades/',T.units,icons.units]].forEach(function(x){
-   if(nav.querySelector('a[href="'+x[0]+'"]'))return;
-   var a=document.createElement('a');a.href=x[0];a.innerHTML=icon(x[2])+'<span>'+x[1]+'</span>';
-   if(location.pathname===x[0]){a.className='on';a.setAttribute('aria-current','page')}
-   if(learn&&learn.nextSibling)nav.insertBefore(a,learn.nextSibling);else nav.appendChild(a); learn=a;
-  });
-  var groups=[[0,lang==='ar'?'اتعلم':lang==='en'?'Learn':'Aprende'],[5,lang==='ar'?'كورسك':lang==='en'?'Your course':'Tu curso'],[12,lang==='ar'?'الحساب':lang==='en'?'Account':'Cuenta']]; /* mandatory-20261230 i18n grupos */
-  var all=[].slice.call(nav.querySelectorAll('a'));
-  groups.slice().reverse().forEach(function(g){if(all[g[0]]){var s=document.createElement('span');s.className='ia-group';s.textContent=g[1];nav.insertBefore(s,all[g[0]])}});
- });
- document.querySelectorAll('.mobile-nav').forEach(function(nav){
-  if(nav.dataset.ia)return; if(!nav.querySelector('a[href="/panel/"],a[href="/mis-tareas/"]'))return; nav.dataset.ia='1';
-  var more=nav.querySelector('button');
-  nav.innerHTML='';
-  [[T.home,'/panel/',icons.home],[T.levels,'/niveles/',icons.levels],[T.sessions,'/sesiones/',icons.sessions],[T.tasks,'/mis-tareas/',icons.tasks]].forEach(function(x){
-   var a=document.createElement('a');a.href=x[1];a.innerHTML=icon(x[2])+'<span>'+x[0]+'</span>';
-   if(location.pathname===x[1]||(x[1]==='/sesiones/'&&location.pathname.indexOf('/sesiones/')===0)||(x[1]==='/niveles/'&&location.pathname==='/unidades/')){a.className='on';a.setAttribute('aria-current','page')}
-   nav.appendChild(a);
-  });
-  if(more){more.innerHTML=icon(icons.more)+'<span>'+T.more+'</span>';if(!nav.querySelector('a.on'))more.classList.add('on');nav.appendChild(more)}
- });
-}
+/* D37: nav baked into shells (student.js/swm-pages.js); no mutation, no observer. */
+function enhanceNav(){sideCollapse()}
 function publicNav(){
  var header=document.querySelector('header .wrap.nav'); if(!header||header.dataset.iaMenu)return; header.dataset.iaMenu='1';
  var menu=header.querySelector('.menu'); if(!menu)return; menu.id=menu.id||'menu-principal';
@@ -108,5 +82,5 @@ function sesiones(){
 }
 function run(){page();publicNav();home();enhanceNav();sesiones()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-new MutationObserver(function(){enhanceNav();sesiones()}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('swm:shell',function(){enhanceNav();sesiones()});
 })();

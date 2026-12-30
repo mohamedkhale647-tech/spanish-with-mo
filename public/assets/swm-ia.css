@@ -15,7 +15,7 @@
 .ia-top-in{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
 .ia-brand{display:flex;align-items:center;gap:10px;color:var(--ia-navy);font-weight:900;text-decoration:none;min-height:48px}.ia-brand img{width:42px;height:42px;object-fit:contain}
 .ia-top nav{display:flex;gap:4px;margin-inline-start:auto}.ia-top nav a{min-height:48px;display:inline-flex;align-items:center;padding:10px 14px;border-radius:999px;color:var(--ia-navy);font-weight:750;text-decoration:none}.ia-top nav a[aria-current]{background:var(--ia-navy);color:#fff}
-.ia-main{max-width:1180px;margin:auto;padding:clamp(26px,5vw,58px) 20px 110px}
+.ia-main{max-width:1180px;margin:auto;padding:clamp(26px,5vw,58px) 20px 56px}
 .ia-crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--ia-muted);font-size:14px;font-weight:700;margin-bottom:18px}.ia-crumb a{color:var(--ia-gold-dark);min-height:44px;display:inline-flex;align-items:center}
 .ia-main h1{color:var(--ia-navy);font-size:clamp(38px,6vw,68px);line-height:1.02;margin:0 0 14px;max-width:15ch}.ia-lead{font-size:clamp(17px,2vw,21px);line-height:1.65;color:var(--ia-muted);max-width:68ch}
 .ia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
@@ -89,7 +89,7 @@ details summary{min-height:52px;display:flex;align-items:center;cursor:pointer;f
 html[data-swm-theme="dark"] .library-hero p,html[data-swm-theme="dark"] .home-hero p,html[data-swm-theme="dark"] .card p{color:#D7E4F2!important}
 .mobile-nav a,.mobile-nav button,.ia-mobile a,.ia-mobile button{flex-direction:column;gap:2px;font-size:12px;line-height:1.1}
 .mobile-nav svg,.ia-mobile svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.shell .side{width:min(320px,86vw)!important;flex-basis:min(320px,86vw)!important}
+@media(max-width:900px){.shell .side{width:min(320px,86vw)!important;flex-basis:min(320px,86vw)!important}}
 @media(max-width:1024px){.journey{grid-template-columns:repeat(3,1fr)}.ia-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:860px){
  header .wrap.nav{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px!important}
@@ -145,7 +145,8 @@ html[data-swm-theme="dark"] .journey a b{background:var(--ia-gold);color:var(--i
  body.swm-side-collapsed .shell .side{width:78px!important;flex-basis:78px!important}
  body.swm-side-collapsed .side .brand span,body.swm-side-collapsed .side .brand small,
  body.swm-side-collapsed .side .nav a span,body.swm-side-collapsed .side .ia-group,
- body.swm-side-collapsed .side .foot,body.swm-side-collapsed .side-collapse span{display:none}
+ body.swm-side-collapsed .side-collapse span{display:none}
+ body.swm-side-collapsed .side .foot{padding:12px 8px}body.swm-side-collapsed .side .logout{font-size:0;gap:0}body.swm-side-collapsed .side .foot>:not(.logout){display:none}
  body.swm-side-collapsed .side .nav a{justify-content:center;padding-inline:8px}
  body.swm-side-collapsed .side .brand{justify-content:center}
  body.swm-side-collapsed .side-collapse{justify-content:center;width:100%}
@@ -206,3 +207,9 @@ html[data-swm-theme="dark"] .ia-home-links a{background:#111;color:#fff;border-c
 .ia-crumb [aria-current="page"],.crumb [aria-current="page"]{font-weight:850}
 .ia-mobile a.on{background:var(--ia-gold);color:var(--ia-navy)}
 .mobile-nav button.on{background:var(--ia-gold);color:var(--ia-navy)}
+
+/* D37-20261230 shell coherence: one breakpoint, sticky Salir, no blank */
+@media(max-width:900px){.ia-mobile{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:70;background:var(--ia-navy);border-top:3px solid var(--ia-gold);padding-bottom:env(safe-area-inset-bottom)}.ia-mobile a,.ia-mobile button{min-height:58px;display:flex;align-items:center;justify-content:center;color:#fff;background:transparent;border:0;font:inherit;font-weight:750;text-decoration:none;padding:6px 2px;text-align:center}.ia-mobile a[aria-current]{background:var(--ia-gold);color:var(--ia-navy)}.ia-main{padding-bottom:110px}}
+.side .foot{position:sticky;bottom:0;background:linear-gradient(180deg,#0F2744,#082F55);z-index:2}
+html[data-swm-theme="dark"] .side .foot{background:#000}
+@media(max-width:640px){.shell .top #uName{display:none}.shell .top .ava{display:none}}

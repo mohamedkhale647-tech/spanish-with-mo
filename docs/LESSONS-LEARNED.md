@@ -109,3 +109,6 @@ guard/test where possible, same batch.
   normalize replace(x,'T',' ') in conflict SQL. String-presence QA
   guards pass infinite recursion: guard the anti-pattern explicitly.
   Postponed-with-date is still upcoming everywhere or nowhere.
+- D37: nav ownership in shells, never late mutation/observer; one shell
+  breakpoint (900) for drawer+bottom-nav; sticky Salir; collapsed rail
+  must keep logout; route inventory docs/evidence/d37-20261230/.

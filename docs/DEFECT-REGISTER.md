@@ -390,3 +390,15 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   links solicitudes. Open: acceso Firestore duplicate form,
   rendimiento Firestore-only, tareas draft wipe, alumnos role-aware
   tabs, bell/pending nav, next-class time-of-day.
+
+## D37 — App architecture / sidebar coherence (2026-12-30)
+Root causes: 3 shells + late-injected IA layer mutating nav (observer),
+860 vs 900 breakpoint gap (no sidebar, no bottom nav 861-900), sidebar
+content ~1100px with Salir below fold, collapsed state hid Salir,
+320px width rule at all widths, ia-main 110px desktop blank.
+Fix: Niveles/Unidades+groups+mobile baked into student.js/swm-pages.js,
+enhanceNav mutation + MutationObserver removed (swm:shell event),
+900 breakpoint unified, width rule drawer-only, sticky foot, collapsed
+keeps Salir icon, pages labels in span, ia-main padding, top shrink.
+QA guard html.d37-shell. Remaining: acceso/rendimiento/tareas drafts,
+teacher shell separate by role (intentional), public header separate.

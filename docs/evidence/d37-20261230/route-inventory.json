@@ -1,0 +1,586 @@
+[
+ {
+  "route": "/404.html",
+  "layout_owner": "static"
+ },
+ {
+  "route": "/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/es/test-nivel.html",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/clase/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/clase/b11-s01-anecdotas/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/clase/b11-s02-antes-y-ahora/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/clase/b11-s03-metas-y-suenos/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/clase/b11-s04-harias-tu/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/clase/b11-s05-oportunidad/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/clase/b11-s06-quiero-que/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/clase/b11-s07-te-recomiendo-que/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/clase/b11-s08-evaluacion/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/videos/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/expresiones/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/es/creditos/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/app/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/app/bi/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/app/alumnos/",
+  "layout_owner": "app/teacher-shell.js"
+ },
+ {
+  "route": "/app/rendimiento/",
+  "layout_owner": "app/teacher-shell.js"
+ },
+ {
+  "route": "/app/tareas/",
+  "layout_owner": "app/teacher-shell.js"
+ },
+ {
+  "route": "/app/calendario/",
+  "layout_owner": "app/teacher-shell.js"
+ },
+ {
+  "route": "/app/herramientas/",
+  "layout_owner": "app/teacher-shell.js"
+ },
+ {
+  "route": "/app/profesor/",
+  "layout_owner": "app/teacher-shell.js"
+ },
+ {
+  "route": "/app/acceso/",
+  "layout_owner": "app/teacher-shell.js"
+ },
+ {
+  "route": "/expresiones/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/perfil/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/mis-tareas/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/calendario/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/asistencia/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/comunidad/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/login/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/register/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/forgot-password/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/reset-password/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/mfa/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/a1/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/a1/a1-1/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/a1/a1-1/01/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-1/02/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-1/03/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-1/04/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-1/05/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-1/06/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-1/07/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-1/08/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-2/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/a1/a1-2/01/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-2/02/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-2/03/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-2/04/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-2/05/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-2/06/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-2/07/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-2/08/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-3/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/a1/a1-3/01/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-3/02/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-3/03/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-3/04/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-3/05/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-3/06/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-3/07/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a1/a1-3/08/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/a2/a2-1/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/a2/a2-1/01/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-1/02/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-1/03/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-1/04/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-1/05/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-1/06/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-1/07/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-1/08/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-2/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/a2/a2-2/01/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-2/02/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-2/03/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-2/04/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-2/05/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-2/06/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-2/07/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-2/08/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-3/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/a2/a2-3/01/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-3/02/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-3/03/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-3/04/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-3/05/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-3/06/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-3/07/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/a2/a2-3/08/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-1/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-1/01/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-1/02/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-1/03/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-1/04/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-1/05/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-1/06/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-1/07/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-1/08/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-2/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-2/01/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-2/02/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-2/03/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-2/04/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-2/05/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-2/06/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-2/07/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-2/08/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-3/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b1/b1-3/01/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-3/02/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-3/03/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-3/04/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-3/05/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-3/06/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-3/07/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b1/b1-3/08/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/sesiones/b2/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b2/b2-1/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b2/b2-2/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/sesiones/b2/b2-3/",
+  "layout_owner": "assets/swm-pages.js shell"
+ },
+ {
+  "route": "/profesor/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/panel/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/recursos/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/historial/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/directorio/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/solicitudes/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/progreso/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/gestion/",
+  "layout_owner": "redirect stub"
+ },
+ {
+  "route": "/biblioteca/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/notificaciones/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/configuracion/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/preguntas/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/pagos/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/contacto/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/metodo/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/aprendizaje/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/repaso/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/asistente/",
+  "layout_owner": "app/student.js shell"
+ },
+ {
+  "route": "/privacidad/",
+  "layout_owner": "static/theme"
+ },
+ {
+  "route": "/niveles/",
+  "layout_owner": "assets/swm-ia.js page()"
+ },
+ {
+  "route": "/unidades/",
+  "layout_owner": "assets/swm-ia.js page()"
+ }
+]

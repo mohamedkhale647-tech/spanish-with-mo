@@ -615,7 +615,7 @@ html[data-theme="dark"] .card,body.dark .card,html[data-theme="dark"] .kpi,body.
 html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,body.dark h1,body.dark h2,body.dark h3{color:#fff}
 html[data-theme="dark"] .faq-item summary,body.dark .faq-item summary{color:#fff}
 html[data-theme="dark"] .home-section-head a,body.dark .home-section-head a{color:var(--swm-gold)}
-@media(max-width:860px){.home-hero{grid-template-columns:1fr;padding:20px}.content{padding-bottom:96px}.mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--swm-navy);border-top:3px solid var(--swm-gold);padding-bottom:env(safe-area-inset-bottom)}.mobile-nav a,.mobile-nav button{min-height:56px;display:flex;align-items:center;justify-content:center;color:#fff;background:transparent;border:0;font:inherit;font-weight:700;text-decoration:none}.mobile-nav a.on{background:var(--swm-gold);color:var(--swm-navy)}}
+@media(max-width:900px){.home-hero{grid-template-columns:1fr;padding:20px}.content{padding-bottom:96px}.mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:60;background:var(--swm-navy);border-top:3px solid var(--swm-gold);padding-bottom:env(safe-area-inset-bottom)}.mobile-nav a,.mobile-nav button{min-height:56px;display:flex;align-items:center;justify-content:center;color:#fff;background:transparent;border:0;font:inherit;font-weight:700;text-decoration:none}.mobile-nav a.on{background:var(--swm-gold);color:var(--swm-navy)}}
 [dir="rtl"] .home-next-cta span,[dir="rtl"] .panel-session-link span{display:inline-block;transform:scaleX(-1)}
 
 /* 2026-12-29 batch2 conversation + assistant + tokens */
