@@ -44,3 +44,5 @@ D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | html.d49-design-system | D49 | S | qa | canonical tokens/type/logo/import/sync | PASS D49 |
 | d49 design system | D49 | F | `node --test tests/d49-design-system.test.mjs` | tokens/contrast/route coverage 74+72/sync/identity | PASS 3/3 D49 |
 | browser screenshots/axe | D49 | B | Playwright | desktop/mobile/RTL/dark | NOT RUN WebGL launch policy |
+| html.d49b-learning-experience | D49B | S | qa | flow/PDF owner/sync | PASS D49B |
+| d49b learning experience | D49B | F | `node --test tests/d49b-learning-experience.test.mjs` | 120-min flow, answer exclusion, A4 PDF accents/pages, sync | PASS 4/4 D49B |

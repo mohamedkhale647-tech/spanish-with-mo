@@ -173,3 +173,4 @@ guard/test where possible, same batch.
 - D48: hiding Zoom in UI is not security; every endpoint returning the URL must enforce the same entry window, including settings and legacy merges.
 
 - D49: redesign through one imported token/component owner reaching every real route family; do not add another page sheet or restore rejected palette/tagline. Browser binary existing ≠ launchable; WebGL policy failure means screenshots NOT RUN, never visual PASS.
+- D49B: a PDF button is not material; generate from rendered canonical lesson, strip .resp/.pv-respuesta/teacher/hidden before bytes, test secret exclusion + A4/page numbers. WinAnsi cannot carry Arabic/photos honestly—label online remainder instead of silent glyph loss.

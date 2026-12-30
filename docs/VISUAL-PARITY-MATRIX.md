@@ -42,3 +42,4 @@ Browser evidence: NOT RUN. Playwright launch with
 `/opt/meta-chromium/chrome` failed before page creation:
 `Hatch WebGL domain policy is required for browser startup`, exit 13.
 No before/after screenshots are claimed. Owner PIN/phone measurement pending.
+- D49B: homepage method minutes + lesson overview learning-flow infographic + textbook measure/callout/highlight/print layer in same design-system owner; browser NOT RUN.

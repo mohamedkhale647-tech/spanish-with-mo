@@ -605,3 +605,12 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Severity P1 visual/product. Fix: assets/swm-design-system.css single token/component layer imported by swm-type+swm-theme, synced public; semantic tokens, compact type, 1240/74ch layout, logo 40/36 contain, buttons/forms/tables/nav/dialog/dark/RTL/reduced-motion. Alternate palette/Build Your Future rejected; no generated images/content change.
 - Regression: tests/d49-design-system.test.mjs 3/3 + guard html.d49-design-system. Evidence docs/evidence/d49-20261230/README.md + docs/VISUAL-PARITY-MATRIX.md.
 - Status IMPLEMENTED+TESTED local, Preview a1638870 Deployment f85f0c15 Version bf1d16b2 100%; VISUALLY NOT RUN (Chromium WebGL policy), OWNER NOT VERIFIED.
+
+## D49B — No learning-flow infographic / no canonical session-material PDF (2026-12-30)
+- Route/component: homepage #metodo + lesson overview /sesiones/b1/b1-1/0N/ + Repaso PDF.
+- Reproduction: overview was equal cards without minutes/speaking purpose; only PDF was generic Repaso activities on long lesson, not session material from canonical content.
+- Expected: 7-step 120-minute flow, textbook presentation, real A4 student PDF without hidden answers/teacher notes.
+- Actual/root cause: D49 unified visual tokens but did not add information-design/material owner.
+- Severity P1 learning/product. Fix: flow 15+30+15+20+25+10+5, homepage minutes, textbook layer in design-system owner, assets/swm-session-material.js single PDF owner from rendered same-origin lesson with answer/teacher/control/Arabic exclusion, captions/credits retained, page numbers.
+- Regression: tests/d49b-learning-experience.test.mjs 4/4 + guard html.d49b-learning-experience. Evidence docs/evidence/d49b-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview deployment recorded in final report; VISUALLY NOT RUN, OWNER NOT VERIFIED. Full visual e-book photos/Arabic remain pending, not claimed.

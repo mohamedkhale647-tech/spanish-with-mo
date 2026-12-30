@@ -10,3 +10,4 @@
 - Logo original only, 40px desktop/36px mobile, object-fit contain, never redrawn/stretched/circular-clipped by D49 layer.
 - Buttons primary/gold/ghost/destructive/disabled/busy; forms/tables/dialog/menu/nav/mobile/dark/RTL/reduced-motion contracts.
 - Alternate palette + Build Your Future REJECTED. Browser visual NOT RUN (WebGL launch policy).
+- D49B textbook/flow: 74ch measure, callouts, highlight, flow/time chips, session-material action, print rules; canonical palette only.

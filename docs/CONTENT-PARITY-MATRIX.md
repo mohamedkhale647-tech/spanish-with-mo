@@ -36,3 +36,4 @@ Regression: tests/d47-educational-preservation.test.mjs + guard
 html.d47-educational-preservation.
 
 - D49: lesson content/method/questions/video/vocabulary unchanged; presentation tokens only. Image mismatch remains reviewed-allowlist work.
+- D49B: no lesson content rewritten; overview flow + printable material derived from canonical rendered lesson, hidden answers/teacher excluded. Photos/Arabic remain online; full visual e-book pending.

@@ -228,3 +228,28 @@ html body :where(.skip-link:focus,.skip:focus){top:0}
   html body{background:#fff!important;color:#000}
   html body :where(.btn,.mobile-nav,.ia-mobile,.bottom-nav){box-shadow:none!important}
 }
+
+/* D49B · textbook + learning-flow presentation (presentation only).
+   Patterns: USWDS measure/line-height, GOV.UK simple structure, shadcn
+   semantic variants adapted in vanilla CSS. No content/image change. */
+html body :where(.ls-wrap section p,.ls-wrap section li,.bloque-lectura p,.libro-lectura p){max-width:74ch}
+html body :where(.ls-wrap blockquote,.callout,.nota,.regla,.ejemplo){
+  border-inline-start:4px solid var(--swm-accent);background:var(--swm-accent-soft);
+  border-radius:0 var(--swm-radius) var(--swm-radius) 0;padding:14px 16px;margin-block:16px;
+}
+html[dir="rtl"] body :where(.ls-wrap blockquote,.callout,.nota,.regla,.ejemplo){border-radius:var(--swm-radius) 0 0 var(--swm-radius)}
+html body :where(.hl-vocab,.hl-que,mark.hl){background:rgba(201,154,46,.30);color:inherit;border-radius:4px;padding-inline:2px}
+html[data-swm-theme="dark"] body :where(.hl-vocab,.hl-que,mark.hl){background:rgba(227,197,101,.32);color:#fff}
+html body :where(.ls-flow,.learning-flow){list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
+html body :where(.ls-flow li,.learning-flow li){max-width:none}
+html body :where(.flow-time,.ls-flow-time){
+  display:inline-flex;align-items:center;min-height:28px;padding:3px 9px;border-radius:999px;
+  background:var(--swm-secondary);color:var(--swm-primary);font-size:12px;font-weight:800;white-space:nowrap;
+}
+html body :where(.session-material){display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+html body :where(.session-material [role="status"]){flex:1 1 240px;color:var(--swm-text-secondary);font-size:14px}
+@media print{
+  html body :where(.ls-top,.ls-steps,.ls-nav,.session-material,.mobile-nav,.bottom-nav){display:none!important}
+  html body :where(.ls-wrap,main){max-width:none;padding:0}
+  html body :where(section,article,.card){break-inside:avoid}
+}
