@@ -182,3 +182,10 @@ guard/test where possible, same batch.
 - D53: route parity must be measured as canonical index inventory versus generated Preview inventory, not by checking only linked destinations; allowlists silently strand auth/redirect/noindex routes and make owner measurement impossible.
 - D54: restoring a control is not restoring its semantics. Extracted lesson tools need one behaviour owner shared by Preview/production candidate, original in-session Panel meaning, fullscreen rejection fallback, and preservation of manually opened Arabic details.
 - D55: vinculación means one transport/role owner with all consumers migrated, while page adapters preserve messages and role sets; unconfirmed identity (null) must stay distinct from confirmed outside-role (false). String guards must move to the new owner in the same batch. Audit counts must exclude generated public/ and node_modules or they measure duplicates, not the product.
+
+## D56 restructure order (2026-12-30, PROVISIONAL)
+- Design→sessions→content order confirmed by Mohamed; execute in that
+  order, small viewable Preview batches, no cosmetic layer.
+- Browser catalog owner (D51) does not stop server drift: generate
+  worker copies from the same owner with a drift check, or they diverge
+  (S1 title). Count headings must follow reachable content (12→24).

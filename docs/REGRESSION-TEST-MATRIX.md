@@ -55,3 +55,5 @@ D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | D53 Preview route parity | tests/d53-preview-route-parity.test.mjs + html.d53-preview-route-parity | node --test + qa all | 3/3; root/public 144/144 | browser/owner NOT RUN |
 | D54 lesson tools | tests/d54-lesson-tools.test.mjs + html.d54-lesson-tools | node --test + qa all | 5/5 | browser/owner NOT RUN |
 | D55 API vinculación | tests/d55-api-vinculacion.test.mjs + html.d55-api-vinculacion | node --test + qa all | 5/5; D40-D55 66/66; QA 224/0/3/5 | browser/owner NOT RUN |
+| html.d56-lesson-shell-owner | D56 | S | qa | generated block parity both workers + S6 24 + S8 mark | PASS D56 |
+| d56 lesson shell owner | D56 | F | node --test tests/d56-lesson-shell-owner.test.mjs | sync drift, overview/section fetch, content fixes | 3/3 PASS D56 |

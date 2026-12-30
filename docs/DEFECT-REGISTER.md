@@ -693,3 +693,13 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Fix: assets/swm-api-client.js frozen SWM_API.request/me; eight consumers migrated; Preview sync; audit-buttons canonical exclusions. Audio blob and cookie-clear remain distinct.
 - Regression: tests/d55-api-vinculacion.test.mjs 5/5 + guard html.d55-api-vinculacion; D40-D55 66/66; QA 224/0/3/5. Evidence docs/evidence/d55-20261230/.
 - Status: IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN.
+
+## D56 — Server lesson catalog/step-nav duplicated in both workers, S1 title drift (2026-12-30)
+- Route/component: /sesiones/b1/b1-1/0N/ overview + section shell in src/worker.js and preview/worker.js; S06 §04 heading; S08 reading highlights.
+- Reproduction: grep LESSONS showed Preview "Anécdotas: ¡qué me pasó!" vs production/catalog "Anécdotas"; SECTIONS/stepsNav/goalStrip copied verbatim in both workers. S06 heading said "Las 12 palabras" after D49C made 24 reachable. S08 had 7 span.hl and 0 <mark>.
+- Expected: one owner for server lesson data/nav; heading counts reachable bank; highlights semantic.
+- Actual/root cause: D51 unified browser catalog only; server copies remained hand-maintained. Severity P1 architecture/drift, P2 content count.
+- Fix: tools/sync-lesson-shell.mjs generates LESSONS (from D51 catalog) + SECTIONS + stepsNav + goalStrip between markers in both workers, --check drift gate; old hand copies removed. S06 heading 24. S08 span.hl→mark.hl (class/CSS preserved). No content invented/reduced; fundamentals preserved.
+- Regression: tests/d56-lesson-shell-owner.test.mjs 3/3 + guard html.d56-lesson-shell-owner. Evidence docs/evidence/d56-20261230/README.md.
+- Status IMPLEMENTED+TESTED local; Preview deployment in ledger/report; browser/owner/production NOT RUN. Remaining restructure stages (shell/CSS layers D17, S7/S8 source content, S6 clips/bank/keys) stay open owner/source-gated.
+- D56 addendum: Preview exact slugs/media rewrite/503, Presentar nav visible, IA 900px breakpoint; stage1/2 remaining P1/P2 in evidence README.

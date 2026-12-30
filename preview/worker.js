@@ -75,8 +75,14 @@ function teacherApi(path,method){
 // /sesiones/b1/b1-1/0N/0M-slug/ renders ONLY that section, extracted
 // server-side from the single authoritative es/clase/ source. No
 // duplicated content, no placeholder, teacher guide never included.
-const LESSONS=[["b11-s01-anecdotas","Anécdotas: ¡qué me pasó!"],["b11-s02-antes-y-ahora","Antes y ahora"],["b11-s03-metas-y-suenos","Metas y sueños"],["b11-s04-harias-tu","¿Qué harías tú?"],["b11-s05-oportunidad","Una oportunidad inesperada"],["b11-s06-quiero-que","Quiero que…"],["b11-s07-te-recomiendo-que","Te recomiendo que…"],["b11-s08-evaluacion","Mi evaluación B1.1"]];
+// <generated:lesson-shell D56 tools/sync-lesson-shell.mjs — do not edit by hand>
+const LESSONS=[["b11-s01-anecdotas","Anécdotas"],["b11-s02-antes-y-ahora","Antes y ahora"],["b11-s03-metas-y-suenos","Metas y sueños"],["b11-s04-harias-tu","¿Qué harías tú?"],["b11-s05-oportunidad","Una oportunidad inesperada"],["b11-s06-quiero-que","Quiero que…"],["b11-s07-te-recomiendo-que","Te recomiendo que…"],["b11-s08-evaluacion","Mi evaluación B1.1"]];
 const SECTIONS=[["01-escucha","Escucha","Escucha primero, sin leer. Después lee y habla."],["02-gramatica","Gramática","La estructura de hoy, paso a paso, con ejemplos."],["03-video","Vídeo","Personas reales hablando. Mira, escucha y responde."],["04-vocabulario","Vocabulario y lectura","Lee el texto y guarda las palabras útiles."],["05-conversacion","Conversación","Preguntar, escuchar y resumir, responder."],["06-practica","Práctica","Practica y comprueba lo que aprendiste."],["07-cierre","Cierre","Tu tarea y tu reto para la semana."]];
+function stepsNav(sn,cur){
+  return `<nav class="ls-steps" aria-label="Secciones de la sesión">${SECTIONS.map((s,i)=>`<a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/"${i===cur?' aria-current="step"':""}>0${i+1} ${s[1]}</a>`).join("")}</nav><script>document.querySelector(".ls-steps [aria-current]")?.scrollIntoView({block:"nearest",inline:"center"})</script>`;
+}
+function goalStrip(sec){const g={"1":"Escucha sin leer. Después di en voz alta lo que entendiste.","2":"Nota la estructura en los ejemplos. Después crea tu frase y dila.","3":"Mira a la persona real. Después responde hablando, no solo eligiendo.","4":"Lee el texto completo, responde las preguntas y usa 3 palabras del banco en frases tuyas en voz alta.","5":"Pregunta, escucha y resume, responde. Escribe tus 3 frases antes de hablar.","6":"Intenta primero sin mirar la respuesta. Corrige después y repite en voz alta.","7":"Di tu reto de la semana en voz alta y déjalo listo para la próxima sesión."}[sec];return `<aside class="ls-goal" aria-label="Meta de esta sección"><b>Tu meta aquí:</b> ${g}</aside>`}
+// </generated:lesson-shell>
 const escH=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function extractSection(html,n){
   const re=new RegExp('<section[^>]*\\bid="s'+n+'"[^>]*>');const m=html.match(re);if(!m)return null;
@@ -126,7 +132,7 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,syste
 a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 [dir=rtl] .ls-arrow{display:inline-block;transform:scaleX(-1)}
 .paso-seccion{display:block!important;visibility:visible!important}
-.ls-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.ls-tools button,.ls-tools a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:2px solid #0F2744;background:#fff;color:#0F2744;font-weight:800;text-decoration:none;cursor:pointer;font:inherit}.ls-tools button[aria-pressed=true]{background:#C99A2E;border-color:#C99A2E;color:#0F2744}.ls-tools [role=status]{font-size:13px;color:#52657A}body.presentando .ls-crumb,body.presentando .ls-steps,body.presentando .ls-goal,body.presentando .ls-top,body.presentando .ls-nav,body.presentando .ls-tools>*:not(#lsPresentar):not(#lsToolsEstado){display:none}body.ls-arabe-on .arabe,body.ls-arabe-on .apoyo-arabe,body.ls-arabe-on .modo-arabe{display:block!important}.ls-panel{flex:1 1 100%;border:2px solid #0F2744;border-radius:14px;background:#FAF8F3;padding:0 14px}.ls-panel summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.ls-panel ul{margin:0 0 14px;padding-inline-start:20px}.ls-panel a{color:#0F2744;font-weight:800}@media(max-width:640px){.ls-top{flex-wrap:wrap}.ls-top .ctx{order:3;flex:1 1 100%}.ls-tools button,.ls-tools a{flex:1 1 auto;justify-content:center}}@media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
+.ls-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.ls-tools button,.ls-tools a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:2px solid #0F2744;background:#fff;color:#0F2744;font-weight:800;text-decoration:none;cursor:pointer;font:inherit}.ls-tools button[aria-pressed=true]{background:#C99A2E;border-color:#C99A2E;color:#0F2744}.ls-tools [role=status]{font-size:13px;color:#52657A}body.presentando .ls-crumb,body.presentando .ls-steps,body.presentando .ls-goal,body.presentando .ls-top,body.presentando .ls-tools>*:not(#lsPresentar):not(#lsToolsEstado){display:none}body.ls-arabe-on .arabe,body.ls-arabe-on .apoyo-arabe,body.ls-arabe-on .modo-arabe{display:block!important}.ls-panel{flex:1 1 100%;border:2px solid #0F2744;border-radius:14px;background:#FAF8F3;padding:0 14px}.ls-panel summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.ls-panel ul{margin:0 0 14px;padding-inline-start:20px}.ls-panel a{color:#0F2744;font-weight:800}@media(max-width:640px){.ls-top{flex-wrap:wrap}.ls-top .ctx{order:3;flex:1 1 100%}.ls-tools button,.ls-tools a{flex:1 1 auto;justify-content:center}}@media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
 </style></head><body>${body}<script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-activity.js" defer></script>${imageFallbackScript()}</body></html>`;
 }
 
@@ -137,12 +143,8 @@ a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 function lessonTools(sn,slug,name,sec){
  return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/">Libro · Repaso</a><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}">Descargar material de la sesión</button><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script><script src="/assets/swm-lesson-tools.js?v=20261230-d54" defer></script>`;
 }
-function stepsNav(sn,cur){
-  return `<nav class="ls-steps" aria-label="Secciones de la sesión">${SECTIONS.map((s,i)=>`<a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/"${i===cur?' aria-current="step"':""}>0${i+1} ${s[1]}</a>`).join("")}</nav><script>document.querySelector(".ls-steps [aria-current]")?.scrollIntoView({block:"nearest",inline:"center"})</script>`;
-}
-function goalStrip(sec){const g={1:"Escucha sin leer. Después di en voz alta lo que entendiste.",2:"Nota la estructura en los ejemplos. Después crea tu frase y dila.",3:"Mira a la persona real. Después responde hablando, no solo eligiendo.",4:"Lee el texto completo, responde las preguntas y usa 3 palabras del banco en frases tuyas en voz alta.",5:"Pregunta, escucha y resume, responde. Escribe tus 3 frases antes de hablar.",6:"Intenta primero sin mirar la respuesta. Corrige después y repite en voz alta.",7:"Di tu reto de la semana en voz alta y déjalo listo para la próxima sesión."}[sec];return `<aside class="ls-goal" aria-label="Meta de esta sección"><b>Tu meta aquí:</b> ${g}</aside>`}
 async function lessonPage(request,env,path){
-  const m=path.match(/^\/sesiones\/b1\/b1-1\/0([1-8])\/(?:(0[1-7])-[a-z-]+\/)?$/);
+  const m=path.match(new RegExp("^/sesiones/b1/b1-1/0([1-8])/(?:("+SECTIONS.map(x=>x[0]).join("|")+")/)?$"));
   if(!m)return null;
   const sn=+m[1],[slug,name]=LESSONS[sn-1];
   const crumb=`<p class="ls-crumb"><a href="/niveles/">Niveles</a> › <a href="/unidades/">B1.1</a> › <a href="/sesiones/b1/b1-1/">Sesiones</a> › Sesión ${sn}</p>`;
@@ -153,13 +155,15 @@ async function lessonPage(request,env,path){
     const body=`${top}<main class="ls-wrap">${crumb}<h1>Sesión ${sn} · ${escH(name)}</h1><p>Tu ruta de hoy: 7 pasos en 120 minutos, de la escucha a hablar. Cada sección es su propia página.</p><ol class="ls-flow" aria-label="Ruta de aprendizaje de la sesión, 120 minutos">${cards}</ol><div class="session-material"><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}" aria-describedby="material-estado">Descargar material de la sesión</button><span id="material-estado" role="status" aria-live="polite">PDF A4 con el texto de la sesión, sin respuestas ocultas.</span></div></main><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script>`;
     return new Response(lessonShell(`Sesión ${sn} · ${name}`,body),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow"}});
   }
-  const sec=+m[2][1];
+  const sec=SECTIONS.findIndex(x=>x[0]===m[2])+1;
   const src=await env.ASSETS.fetch(new Request(new URL(`/es/clase/${slug}/`,request.url)));
   if(!src.ok)return null;
   const html=await src.text();
   let section=extractSection(html,sec);
   if(sec===1&&section)section=extractPaso0(html)+section;
-  if(!section)return new Response(lessonShell("Sección pendiente",`${top}<main class="ls-wrap">${crumb}<h1>0${sec} ${SECTIONS[sec-1][1]}</h1><p>Esta sección está pendiente de contenido aprobado. No hay contenido inventado.</p><p><a href="/sesiones/b1/b1-1/0${sn}/">← Volver a la sesión</a></p></main>`),{status:200,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});
+  if(!section)return new Response(lessonShell("Sección pendiente",`${top}<main class="ls-wrap">${crumb}<h1>0${sec} ${SECTIONS[sec-1][1]}</h1><p>Esta sección está pendiente de contenido aprobado. No hay contenido inventado.</p><p><a href="/sesiones/b1/b1-1/0${sn}/">← Volver a la sesión</a></p></main>`),{status:503,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});
+  // D56: relative media must resolve to the source dir (parity with src worker)
+  section=section.replace(/(src|href)="(?!https?:|\/|#|data:|mailto:)([^"]+)"/g,`$1="/es/clase/${slug}/$2"`);
   let head=(html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)||[])[1]||"";
   head=head.replace(/<title>[\s\S]*?<\/title>/i,"").replace(/<script[^>]*(?:session-router|swm-session-shell|swm-theme)[^>]*><\/script>/gi,"");
   const scripts=[...html.matchAll(/<script(?![^>]*(?:session-router|swm-session-shell|swm-theme))[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]).join("\n");

@@ -36,3 +36,7 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 - Preview deployment ffbb401f-c0fc-4ecf-92db-fb0b2a3907d4, Version e7fd3509-2e00-4509-a845-b4d304066817 100%, 2026-12-30T06:29:06Z, bindings ASSETS only. Unauthenticated 302 Cloudflare Access.
 - Production unchanged D29 deployment da94a7bc-f8e7-4ebc-9f07-7c49a0215469 / Version 80f69886-1e71-4181-b048-738530d8f1ee.
 - Tests D55 5/5, D40-D55 66/66, QA 224/0/3/5. Browser/owner NOT RUN.
+
+## D56 — 2026-12-30 — Restructure: server lesson-shell single owner
+- Commit/deployment recorded in final report; Preview only, production unchanged.
+- Tests D56 3/3, D40-D56 69/69, QA 225/0/3/5, check-site 0 hard/72 links. Browser/owner NOT RUN.
