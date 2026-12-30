@@ -2,7 +2,7 @@
 
 Derived index only: source of truth is DEFECT-REGISTER + evidence +
 BRIEF-EXECUTION-TRACKER. Never a competing log; each row points there.
-Newest first. Production only with Mohamed explicit exact-release approval.
+Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; see AGENTS.md.
 
 | Date | Batch | Commit (Preview branch unless noted) | Deployment/Version | Defect/Evidence |
 |---|---|---|---|---|
