@@ -816,3 +816,5 @@ html[data-swm-theme="dark"] .swm-foot-bottom{border-top-color:#2b2b2b}
  .swm-foot-bottom{padding-inline:16px}
 }
 @media(max-width:360px){.swm-foot-top{grid-template-columns:1fr}.swm-foot-nav{border-top:1px solid #E3EBF4;padding-top:20px}}
+/* D52: fixed IA mobile bar must not cover the shared footer bottom. */
+@media(max-width:900px){body[data-ia-page] .swm-footer-pro,body:has(.ia-mobile) .swm-footer-pro{padding-bottom:calc(85px + env(safe-area-inset-bottom))}}

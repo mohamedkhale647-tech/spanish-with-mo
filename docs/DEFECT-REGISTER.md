@@ -639,7 +639,7 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Expected: one shared public footer on public routes, every footer destination resolves in Preview; lesson/app/login unchanged.
 - Actual/root cause: footer pub gate listed only /, sesiones, preguntas, contacto, es non-clase; sync DESTINATIONS omitted privacidad.
 - Severity P1 public coherence/dead Preview link. Fix: gate adds niveles/unidades/privacidad; sync adds privacidad. No copy/content/price/group/session-count change: 900/1000/1200, max-6 and 96-session claims remain unpublished pending explicit owner decision (standing offer hasta B1, B1.1 8, WhatsApp).
-- Regression tests/d52-public-footer-offer.test.mjs 3/3 + guard html.d52-public-footer-offer. Evidence docs/evidence/d52-20261230/README.md.
+- Regression tests/d52-public-footer-offer.test.mjs 4/4 + guard html.d52-public-footer-offer. Evidence docs/evidence/d52-20261230/README.md.
 - Status IMPLEMENTED+TESTED local; Preview in ledger/report; browser/owner NOT RUN.
 
 ## D51 — B1.1 session catalog copied in six browser consumers (2026-12-30)
