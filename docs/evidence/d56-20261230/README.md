@@ -1,8 +1,11 @@
 # D56 — Restructure batch 1: server lesson-shell single owner
 
 Date: 2026-12-30. Order: design/structure → sessions → content
-(Mohamed confirmed). Status: IMPLEMENTED + TESTED local; Preview
-deployment in final report/ledger. Browser/screenshots/axe/Lighthouse
+(Mohamed confirmed). Status: FIXED-PREVIEW. Commits 8656168b..f6bbf263 (17 files, 5 pushes
+after HTTP 413 split), deployment f1a2b6b2-fc99-421d-988c-fc34fcd0cab4,
+Version 90 cc85f347-8b61-429f-b2a0-a59b4a5f1323 100%
+2026-12-30T15:32:28Z, ASSETS only, unauthenticated 302 Access,
+rollback Version 89 4c4455c3 (pre-batch v88 8878e67f). Browser/screenshots/axe/Lighthouse
 NOT RUN (Playwright browser binary missing in agent env). Mohamed
 PIN/phone NOT VERIFIED; nothing ACCEPTED. Production unchanged.
 
