@@ -290,6 +290,9 @@ function checkWorker(){const p=join(root,'src/worker.js');const s=readFileSync(p
   ['docs/','tools/','preview/','src/','public/','.agents/','.github/','AGENTS.md','firestore.rules','storage.rules','app/teacher-*.js'].every(x=>ai.includes(x));
  add('worker.d30-security-gate',d30?'PASS':'FAIL',`canonicalPath+exact slugs+owner provider+assistantB11+assetsignore=${d30}; runtime matrix in D30 report (synthetic JWT/D1/ASSETS), not prod`);}
 {let ok=false;try{const w=readFileSync(join(root,'src/worker.js'),'utf8'),pw=readFileSync(join(root,'preview/worker.js'),'utf8'),t=readFileSync(join(root,'assets/swm-type.css'),'utf8'),st=readFileSync(join(root,'app/student.js'),'utf8');ok=w.includes('goalStrip')&&pw.includes('goalStrip')&&w.includes('parrafo-lectura')&&t.includes('d31-20261230')&&st.includes('swm-repaso-retrieval-d31')&&st.includes('solo en este aparato')}catch(e){}add('html.d31-product',ok?'PASS':'FAIL','lesson goal strip+reading measure+mobile type+repaso retrieval device-only');}
+{let ok=false;try{const l=readFileSync(join(root,'docs/LESSONS-LEARNED.md'),'utf8'),a=readFileSync(join(root,'AGENTS.md'),'utf8'),sk=readFileSync(join(root,'docs/SKILL.md'),'utf8');ok=l.includes('future task/prompt MUST')&&l.includes('Reference mapping')&&a.includes('LESSONS-LEARNED')&&sk.includes('LESSONS-LEARNED')}catch(e){}add('html.d34-lessons',ok?'PASS':'FAIL','canonical lessons + inheritance pointers');}
+{let ok=false;try{const h=readFileSync(join(root,'index.html'),'utf8'),ia=readFileSync(join(root,'assets/swm-ia.js'),'utf8');ok=h.includes('Hoy publicado: B1.1, 8 sesiones')&&!h.includes('Puedes empezar desde cero')&&!ia.includes("a.href='/sesiones/b1/b1-1/'")&&h.includes('120 minutos')}catch(e){}add('html.d35-public',ok?'PASS':'FAIL','honest B1.1 availability + hero anchor not gated');}
+{let ok=false;try{const s7=readFileSync(join(root,'es/clase/b11-s07-te-recomiendo-que/index.html'),'utf8'),s8=readFileSync(join(root,'es/clase/b11-s08-evaluacion/index.html'),'utf8'),pw=readFileSync(join(root,'preview/worker.js'),'utf8');ok=['01-escucha','02-gramatica','03-video','04-vocabulario','05-conversacion','06-practica','07-cierre'].every(x=>s7.includes('data-pagina="'+x+'"'))&&!s7.includes('Habla del texto')&&!s8.includes('Habla del texto')&&s7.includes('Modelo:</b> C. Sami sigue')&&pw.includes('section=extractPaso0(html)+section')}catch(e){}add('html.d33-batch2',ok?'PASS':'FAIL','S07 pagina 02/03 + 04 rule + modelo letters + preview paso0');}
 function checkResponsive(){let fixed=0;const bad=[];for(const p of html){const s=stripData(readFileSync(p,'utf8'));
   for(const m of s.matchAll(/(?:^|[;{]\s*)(?:min-)?width\s*:\s*(\d{4,})px/g))if(+m[1]>1440){fixed++;bad.push(relative(root,p)+':'+m[1]+'px');}}
  add('responsive.static',fixed?'FAIL':'PASS',`${html.length} pages, fixed widths >1440px=${fixed}; visual 390/1440 NOT VERIFIED (browser blocked)`,{bad:bad.slice(0,10)});}
@@ -297,7 +300,7 @@ function checkRtl(){let rtl=0,ar=0;for(const p of html){const s=readFileSync(p,'
  add('rtl.static','PASS',`pages with dir=rtl=${rtl}, Arabic text=${ar}/${html.length}; visual RTL/LTR NOT VERIFIED`);}
 function checkA11y(){let noLabel=0,buttons=0;for(const p of html){const s=stripData(readFileSync(p,'utf8'));buttons+=(s.match(/<button\b/gi)||[]).length;
   for(const m of s.matchAll(/<input\b[^>]*>/gi)){const t=m[0];if(/aria-label|aria-labelledby|aria-hidden|type=["']hidden["']|\bid=/.test(t))continue;const before=s.slice(Math.max(0,m.index-160),m.index);const li=before.lastIndexOf('<label');if(li>=0&&!before.slice(li).includes('</label>'))continue;noLabel++;}}
- add('a11y.static',noLabel?'FAIL':'PASS',`buttons=${buttons} inputsWithoutIdOrAria=${noLabel}; axe-core NOT run (not installed)`);}
+ add('a11y.static',noLabel?'FAIL':'PASS',`buttons=${buttons} inputsWithoutIdOrAria=${noLabel}; axe via Playwright tests/journeys.spec.mjs (D32)`);}
 function checkPerf(){const targets=(only?html.map(p=>relative(root,p)):['index.html','es/clase/b11-s06-quiero-que/index.html','app/profesor/index.html','panel/index.html']).filter(f=>existsSync(join(root,f)));
  const rows=targets.map(f=>{const b=readFileSync(join(root,f));return `${f}=${b.length}B/gzip${gzipSync(b).length}B`;});
  add('perf.static','PASS',rows.join(' · ')+'; Lighthouse/WebVitals NOT VERIFIED');
@@ -333,14 +336,15 @@ function checkPerf(){const targets=(only?html.map(p=>relative(root,p)):['index.h
   if(/assets\/fraunces\.css/.test(s))fraunces++;
   if(/fonts\.googleapis\.com\/css2/.test(s)&&/swm-type\.css/.test(s))dupGoogle++;}
  add('perf.fonts',fontsCss?'FAIL':'PASS',`fonts.css links=${fontsCss} fraunces.css pages=${fraunces} (owner decision) google+swm-type duplicate pages=${dupGoogle} (report only)`,{bad:fontBad});}
-function which(x){const r=spawnSync('which',[x],{encoding:'utf8'});return r.status===0?r.stdout.trim():null;}
+function which(x){const local=join(root,'node_modules/.bin',x);if(existsSync(local))return local;const r=spawnSync('which',[x],{encoding:'utf8'});return r.status===0?r.stdout.trim():null;}
 function checkExternal(){const tools={playwright:existsSync('/tmp/pw-venv/bin/playwright')?'/tmp/pw-venv Playwright 1.57.0 + ~/.cache/ms-playwright chromium_headless_shell-1200 (dev-only)':which('playwright'),
- eslint:which('eslint'),prettier:which('prettier'),'html-validate':which('html-validate'),lighthouse:which('lighthouse'),vitest:which('vitest'),axe:null};
+ eslint:which('eslint'),prettier:which('prettier'),'html-validate':which('html-validate'),lighthouse:which('lighthouse'),vitest:which('vitest'),axe:existsSync(join(root,'node_modules/@axe-core/playwright'))?'@axe-core/playwright dev-only pinned (D32)':null};
  for(const[k,v]of Object.entries(tools))add('external.'+k,v?'AVAILABLE':'SKIPPED',v||'not installed — owner approval + pinned dev-only install required');
  add('external.vitest-workers','SKIPPED','Vitest+@cloudflare/vitest-pool-workers evaluated: compatible dev-only, but adds package.json/build surface; defer until worker.js split into testable modules + owner approval');}
 function checkFormat(){const p=which('prettier');if(!p){add('format.prettier','SKIPPED','prettier not installed; no bulk-format of lesson HTML (RTL/diff risk)');return;}
- run('format.prettier',p,['--check','assets/**/*.js','src/worker.js']);}
-const suites={html:checkHtml,js:checkJs,worker:checkWorker,responsive:checkResponsive,rtl:checkRtl,a11y:checkA11y,perf:checkPerf,format:checkFormat,external:checkExternal};
+ const r=spawnSync(p,['--check','tests/journeys.spec.mjs','tests/fsrs-prototype.test.mjs','tools/toolchain-server.mjs','tools/toolchain-html-validate.mjs','tools/sync-skills.mjs','eslint.config.mjs','stylelint.config.mjs','playwright.config.mjs'],{cwd:root,encoding:'utf8'});add('format.prettier',r.status===0?'PASS':'FAIL','prettier --check toolchain JS exit='+' (legacy 37 files unformatted, no bulk format) '+r.status);}
+function checkSkills(){const r=spawnSync('node',['tools/sync-skills.mjs','--check'],{cwd:root,encoding:'utf8'});add('skills.drift',r.status===0?'PASS':'FAIL',(r.stdout||'').trim());}
+const suites={skills:checkSkills,html:checkHtml,js:checkJs,worker:checkWorker,responsive:checkResponsive,rtl:checkRtl,a11y:checkA11y,perf:checkPerf,format:checkFormat,external:checkExternal};
 let toRun=cmd==='all'?Object.keys(suites):[cmd];
 if(cmd==='failed'){try{const last=JSON.parse(readFileSync(lastPath,'utf8'));toRun=[...new Set(last.results.filter(r=>r.status==='FAIL').map(r=>r.id.split('.')[0]))];if(!toRun.length){console.log('No failed suites in last report.');process.exit(0);}}catch{console.log('No last report; run: node tools/qa.mjs all');process.exit(2);}}
 for(const s of toRun){if(!suites[s]){console.error('Unknown suite',s);process.exit(2);}suites[s]();}

@@ -244,3 +244,113 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   adapt, SM-2/Leitner-lite native), device-only localStorage labelled
   not official progress; D1 review_state/log needs schema approval.
 - QA guard html.d31-product. Production NOT deployed (D30 approval pending).
+
+## D32 — Full product actualization batch 1 (IMPLEMENTED-LOCAL, NOT PROD)
+- Specialists found P0 content copy errors: S08 §06 answers 8/8 copied
+  from S07 (fixed), S07 reading 26 words vs questions + model letters,
+  S08 vocab bank copied/duplicated, S06 model keys A/A (Mohamed decision).
+- Fixed: IA double-load guard, IA nav scoped off teacher, S02/S03
+  "¿Puedes decir", S05 option prefixes, S07/S08 reflexive/vosotros,
+  S08 dictado/descanso models. Evidence docs/evidence/d32-20261230/.
+- QA 197/0/9 SKIPPED, sync drift=0, check-site 0 hard. Production NOT
+  deployed; D15/D17/D18 OPEN.
+
+## D32 — Skills/toolchain (IMPLEMENTED-LOCAL, NOT DEPLOYED)
+- 8 explicit skills added .agents (canonical) + .github mirror, sync gate
+  tools/sync-skills.mjs --check drift=0 (9 skills incl. UX).
+- Dev-only pinned toolchain installed (package.json): Playwright 1.66.1,
+  axe 4.14.1, ESLint 10.17.0, Prettier 3.10.3, Stylelint 18.3.0,
+  html-validate 11.30.0, ts-fsrs 6.0.1 prototype. .assetsignore excludes
+  all dev files from student assets. Lighthouse/Pa11y/Lucide-pkg/H5P/LWT
+  evaluated, not installed (catalog §O).
+- Findings (real, unfixed): ESLint 3 errors (dupe keys app/tareas.js:9,
+  assets/swm-i18n.js:2; redeclare burger app/teacher-shell.js:253),
+  408 warnings; html-validate 146 files 88 errors/30 warnings
+  (unique-landmark 30, aria-label-misuse 21, no-redundant-for 16,
+  prefer-tbody 16); Stylelint 6 (deprecated property 4, shorthand
+  override 2); Prettier 37 files unformatted (no bulk format).
+- swm-plugins.js: loaded only es/test-nivel.html, used only
+  assets/swm-placement.js; timer/recorder/adaptive/dashboard/i18n NOT
+  integrated in lessons — do not claim otherwise. No student data in registry.
+- Conflicts named: AGENTS rule34 direct-publish vs preview gate (newest
+  Mohamed directive wins: dedicated non-main branch, preview only);
+  A/B/C balance vs clave A; palettes per surface D17 OPEN; D15/D18 OPEN.
+- D32 second review: option-handler P0 (210 buttons always red) fixed
+  in S05/S07/S08; S08 descanso x4 fixed; IA collapse student-only.
+
+## D33 — D30.2 design recovery batch 1 (IMPLEMENTED-LOCAL, NOT PROD)
+- Route inventory: 146 HTML, 70 redirect stubs, 2018 buttons;
+  docs/evidence/d33-20261230/route-inventory.json (css/js per route).
+- Search: 5 teacher pages used glyph ⌕ vs SVG elsewhere -> unified
+  Lucide-pattern SVG; .top .search focus-within navy ring (was
+  invisible keyboard focus); student.js /gestion/ stub link -> direct
+  /app/alumnos/.
+- Buttons/focus/touch: .btn.gold now gold/navy-text (was navy, opposite
+  semantics vs contract pages); .btn.sm 40->44px; focus-visible gold
+  2.58:1 -> navy #0F2744 in swm-type; .wa-delete 24->44px.
+- ESLint errors 3->0 (dupe authDomain app/tareas.js, dupe 'Tu cuenta'
+  swm-i18n.js, burger redeclare teacher-shell.js). Stylelint 4->0 on
+  theme/type/student/teacher-shell (font shorthand overrides restored
+  intended line-height/weight; clip -> clip-path).
+- QA 198 PASS / 0 FAIL / 3 SKIPPED / 5 AVAILABLE. html-validate
+  146 files 88 errors/30 warnings (unchanged, open). Playwright/axe
+  NOT RUN this batch: browser binary unavailable in subagent env
+  (24 tests fail at launch, not assertions) — not counted as pass.
+- Open: 1471 !important, 298 selectors in >1 file, 6 .btn systems,
+  sidebar active 4 designs, dead CSS fonts.css 1.43MB/brand-watermark/
+  old Tailwind (delete needs batch approval), D15/D17/D18.
+- Preview publish: pending coordination with concurrent toolchain
+  agent on same tree; Production NOT deployed.
+
+## D34 — Strict execution / lessons system (IMPLEMENTED-LOCAL, NOT PROD)
+- Canonical docs/LESSONS-LEARNED.md created (complaints, root causes,
+  decisions, rejected, tools actually used, reference mapping observed
+  2026-12-30 text-fetch only, unresolved, regression prevention);
+  AGENTS.md + docs/SKILL.md point to it; future prompts must inherit.
+- QA guard html.d34-lessons. References: no copied branding/text/
+  prices/claims; Mo-unique constraints recorded.
+- Production NOT deployed; Preview publish pending coordination.
+- A11y Batch A (specialist): S03 7 landmark names + role=group + 4 tbody, student.js region/group roles x4, test-nivel quiz label. html-validate 88/30 -> 76/29 exactly predicted; sync drift=0. Batch B (S05/S06 parser + rest) open.
+- UX specialist batch: IA loader student-only (never /app/* teacher), unidades mobile aria-current conditional, teacher .btn.gold navy override removed (gold canonical), calendario touch 44px. QA 200/0/3 skipped/5 available, sync drift=0. Open P1: assistant nav/search filtering + pending/visitor nav pruning (assistant destinations = Mohamed decision), student search, sesiones shell parity.
+- D33 addendum (specialists): teacher nav Recursos/Comunidad ->
+  ?preview=alumno (was bounce loop to panel); student Abrir sesión ->
+  D29 overview (was old long es/clase); Preview /api/search synthetic
+  labelled result (was always empty); Paso 0 (esc0/reto) now prepended
+  to section 01 extraction in src+preview worker (was dropped:
+  S02-S05,S07,S08 verified lengths 235-2562 chars; S01/S06 none).
+  Open P0: S07 internal router data-pagina missing 02/03, S07-04
+  questions not in text + Modelo letters, S06 model below floor
+  (Mohamed decision), 5 nav systems, 9 orphan student destinations,
+  Preview missing 14 routes in sync, dead assets deletion approval.
+
+## D35 — Public recovery sections 10-23 batch 1 (IMPLEMENTED-LOCAL, NOT PROD)
+- Homepage promised start-from-zero/A1 while only B1.1 published;
+  hero/journey anchors rewritten by swm-ia.js to gated routes;
+  static footer gated links. Fixed index.html + swm-ia.js, guard
+  html.d35-public. Gold text contrast: #C99A2E on cream 2.43/white
+  2.58 FAIL, #8A6A1F 4.75/5.05 PASS, gold on navy 5.84 PASS.
+- Open: metodo/contacto/preguntas student shell for visitors,
+  scheduling timezone/conflicts, S06/S07 keys (Mohamed/content),
+  theme/floating duplicates. Production NOT deployed.
+
+## D32 completion verification (2026-12-30)
+- Second-review fixes verified present; lesson pill scrollIntoView + navy focus in src/preview worker. QA 201/0/3 skipped/5 available. Prettier 33 legacy remain. Playwright/axe NOT RUN browser blocker; Lighthouse NOT RUN. S06/S07/S08 source decisions BLOCKED owner. Preview publish BLOCKED concurrent divergence/no .git; production unchanged D29.
+
+## D33 Batch 2 — stabilization (IMPLEMENTED-LOCAL, Preview publish pending coordination)
+- D33 Batch1 verified 11/12 groups PASS; FAIL: preview extractPaso0 defined
+  but never called -> fixed preview/worker.js (let + prepend, mirrors src).
+- S07 internal router: pagina-seccion wrappers missing 02/03 (s2/s3 inside
+  pagina 01) -> wrapped, pagina01 closed, s3 section/div closed; all 7
+  data-pagina present. Guard html.d33-batch2.
+- S07-04 Modelo letters all A vs correct C/B/B/A/C/A -> letters fixed to
+  match options (Q1 C, Q2 B, Q3 B, Q5 C). Q1/Q4/Q6 evidence absent from
+  26-word text (follow/improve, mother, ending) = owner decision, not invented.
+- S07/S08 04 "Habla del texto" block after bank removed (04 rule:
+  TEXT+QUESTIONS+BANK ONLY). Incident: first removal script deleted whole
+  s4 (rfind bloque mismatch); restored s4 from GitHub preview 2c886562,
+  reapplied fixes, img width/height restored from image data (48+48).
+  Lesson: balanced-div removal by exact id only, verify section counts.
+- QA 202 PASS / 0 FAIL / 3 SKIPPED / 5 AVAILABLE; check-site 0 hard.
+  Playwright/axe/Lighthouse NOT RUN (browser binary unavailable subagent).
+- Open: S06 model keys (Mohamed), S07 Q1/Q4/Q6 evidence, nav systems/
+  orphans/sync gaps, CSS debt, dead-file deletion approval, D15/D17/D18.

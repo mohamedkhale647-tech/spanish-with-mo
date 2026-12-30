@@ -25,7 +25,7 @@ const API = {
   "/api/community/posts": () => json({ ok: true, posts: [], comments: [] }),
   "/api/chat/rooms": () => json({ ok: true, rooms: [], disabled: true }),
   "/api/chat/messages": () => json({ ok: true, messages: [], disabled: true }),
-  "/api/search": () => json({ ok: true, results: [] }),
+  "/api/search": () => json({ ok: true, results: [{ title: "Resultado de prueba (Preview)", url: "/sesiones/b1/b1-1/06/", snippet: "Datos de prueba: la búsqueda real vive en producción." }] }),
   "/api/ai/usage": () => json({ ok: true, disabled: true, used: 0, limit: 0 }),
   "/api/settings/contact": () => json({ ok: true, whatsapp: "", email: "" }),
   "/api/auth-mode": () => json({ ok: true, mode: "student" }),
@@ -81,13 +81,22 @@ function extractSection(html,n){
   while((t=tag.exec(html))){if(t[0].startsWith("</")){depth--;if(depth===0)return html.slice(i,tag.lastIndex)}else if(!t[0].endsWith("/>"))depth++}
   return null;
 }
+
+function extractPaso0(html){
+  const m=html.match(/<section[^>]*\bid="esc0"[^>]*>/)||html.match(/<div class="reto"><h2>Paso 0[\s\S]*?<\/h2>/);
+  if(!m)return "";
+  const tagName=m[0].startsWith("<section")?"section":"div";
+  let i=m.index,depth=0;const tag=new RegExp("<\\/?"+tagName+"\\b[^>]*>","g");tag.lastIndex=i;let t;
+  while((t=tag.exec(html))){if(t[0].startsWith("</")){depth--;if(depth===0)return html.slice(i,tag.lastIndex)}else if(!t[0].endsWith("/>"))depth++}
+  return "";
+}
 function lessonShell(title,body,headExtra=""){
   return `<!doctype html><html lang="es" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escH(title)} — Spanish with Mo</title><meta name="robots" content="noindex,nofollow">${headExtra}<style>
 :root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--ink:#24344a}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,system-ui,sans-serif}
 .ls-top{background:#0F2744;color:#fff;padding:6px 14px;display:flex;gap:10px;align-items:center;flex-wrap:nowrap}.ls-top .ctx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ls-wrap section h1,.ls-wrap .paso-seccion h1{font-size:clamp(21px,5.5vw,27px)!important;line-height:1.2}.ls-wrap section h2{font-size:clamp(18px,5vw,22px)}
 .ls-top a{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;min-height:44px}.ls-top .ctx{opacity:.85;font-weight:600}
-.ls-wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px;font-size:16px;line-height:1.6}.ls-wrap>h1{font-size:clamp(23px,6vw,30px);line-height:1.2;margin:10px 0}.ls-goal{background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0}.ls-goal b{color:var(--navy)}.ls-goal ol{margin:6px 0 0;padding-inline-start:20px}html[data-swm-theme=dark] .ls-goal{background:#111}/*d31-lesson-density*/ .libro-lectura,.carta.lectura{max-width:68ch;margin-inline:auto}.parrafo-lectura{font-size:16px;line-height:1.75}.hl-vocab{background:rgba(201,154,46,.28);border-radius:4px;padding:0 2px}@media(max-width:640px){.ls-card{padding:16px}.ls-card .num{font-size:22px}.ls-steps a{padding:8px 10px;font-size:14px}}
+.ls-wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px;font-size:16px;line-height:1.6}.ls-wrap>h1{font-size:clamp(23px,6vw,30px);line-height:1.2;margin:10px 0}.ls-goal{background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0}.ls-goal b{color:var(--navy)}.ls-goal ol{margin:6px 0 0;padding-inline-start:20px}html[data-swm-theme=dark] .ls-goal{background:#111}html[data-swm-theme=dark] .ls-goal b{color:#E3C565}/*d31-lesson-density*/ .libro-lectura,.carta.lectura{max-width:68ch;margin-inline:auto}.parrafo-lectura{font-size:16px;line-height:1.75}.hl-vocab{background:rgba(201,154,46,.28);border-radius:4px;padding:0 2px}@media(max-width:640px){.ls-card{padding:16px}.ls-card .num{font-size:22px}.ls-steps a{padding:8px 10px;font-size:14px}}
 .ls-crumb{font-size:14px;margin:0 0 8px}.ls-crumb a{color:var(--navy);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .ls-steps{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}
 .ls-steps a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:700;background:#fff}
@@ -99,14 +108,14 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,syste
 .ls-nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:36px}
 .ls-nav a{min-height:48px;display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;border:2px solid var(--gold)}
 .ls-nav a.ghost{background:#fff;color:var(--navy)}
-a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 [dir=rtl] .ls-arrow{display:inline-block;transform:scaleX(-1)}
 .paso-seccion{display:block!important;visibility:visible!important}
 @media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
 </style></head><body>${body}<script src="/assets/swm-activity.js" defer></script></body></html>`;
 }
 function stepsNav(sn,cur){
-  return `<nav class="ls-steps" aria-label="Secciones de la sesión">${SECTIONS.map((s,i)=>`<a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/"${i===cur?' aria-current="step"':""}>0${i+1} ${s[1]}</a>`).join("")}</nav>`;
+  return `<nav class="ls-steps" aria-label="Secciones de la sesión">${SECTIONS.map((s,i)=>`<a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/"${i===cur?' aria-current="step"':""}>0${i+1} ${s[1]}</a>`).join("")}</nav><script>document.querySelector(".ls-steps [aria-current]")?.scrollIntoView({block:"nearest",inline:"center"})</script>`;
 }
 function goalStrip(sec){const g={1:"Escucha sin leer. Después di en voz alta lo que entendiste.",2:"Nota la estructura en los ejemplos. Después crea tu frase y dila.",3:"Mira a la persona real. Después responde hablando, no solo eligiendo.",4:"Lee el texto completo, responde las preguntas y usa 3 palabras del banco en frases tuyas en voz alta.",5:"Pregunta, escucha y resume, responde. Escribe tus 3 frases antes de hablar.",6:"Intenta primero sin mirar la respuesta. Corrige después y repite en voz alta.",7:"Di tu reto de la semana en voz alta y déjalo listo para la próxima sesión."}[sec];return `<aside class="ls-goal" aria-label="Meta de esta sección"><b>Tu meta aquí:</b> ${g}</aside>`}
 async function lessonPage(request,env,path){
@@ -124,7 +133,8 @@ async function lessonPage(request,env,path){
   const src=await env.ASSETS.fetch(new Request(new URL(`/es/clase/${slug}/`,request.url)));
   if(!src.ok)return null;
   const html=await src.text();
-  const section=extractSection(html,sec);
+  let section=extractSection(html,sec);
+  if(sec===1&&section)section=extractPaso0(html)+section;
   if(!section)return new Response(lessonShell("Sección pendiente",`${top}<main class="ls-wrap">${crumb}<h1>0${sec} ${SECTIONS[sec-1][1]}</h1><p>Esta sección está pendiente de contenido aprobado. No hay contenido inventado.</p><p><a href="/sesiones/b1/b1-1/0${sn}/">← Volver a la sesión</a></p></main>`),{status:200,headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store"}});
   let head=(html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)||[])[1]||"";
   head=head.replace(/<title>[\s\S]*?<\/title>/i,"").replace(/<script[^>]*(?:session-router|swm-session-shell|swm-theme)[^>]*><\/script>/gi,"");
