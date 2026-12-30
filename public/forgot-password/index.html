@@ -6,16 +6,18 @@
 <title>Spanish with Mo · Recuperar contraseña</title>
 <meta name="description" content="Spanish with Mo · Recuperar contraseña del profesor.">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261226-audit">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261228-ojo">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20261228-ojo">
-<script src="/assets/swm-theme.js?v=20261228-ojo"></script>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1">
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20261229-task1closure1">
+<script src="/assets/swm-theme.js?v=20261229-task1closure1"></script>
 <meta name="robots" content="noindex,nofollow">
-</head>
+<!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
-<main class="auth-wrap">
+<a class="skip-link" href="#contenido">Saltar al formulario</a>
+<main class="auth-wrap" id="contenido">
   <section class="auth-card" aria-labelledby="forgot-title">
     <a class="auth-brand" href="/"><img src="/favicon.svg" alt="" width="120" height="120"><span>Spanish with Mo</span></a>
+    <p class="auth-kicker">Solo profesor</p>
     <h1 id="forgot-title">Recuperar contraseña</h1>
     <p class="sub">Solo profesor. Escribe tu correo y te enviamos un enlace seguro. El alumno entra sin contraseña.</p>
     <form id="auth-form" novalidate>
@@ -24,20 +26,51 @@
       <button id="go" type="submit">Enviar enlace</button>
       <p class="msg" id="m" role="status" aria-live="polite"></p>
     </form>
-    <div class="auth-links">
+    <nav class="auth-links" aria-label="Acceso">
       <a href="/login/">Volver a Entrar</a>
-    </div>
+    </nav>
   </section>
 </main>
 <script>
 (function(){
-  var msg=document.getElementById('m');
-  document.getElementById('auth-form').addEventListener('submit',function(e){
-    if(!window.__swmAuthReady){e.preventDefault();msg.textContent='Un momento…';msg.className='msg';}
+  /* swm-auth-aux-load-visible-20261229: si el módulo de acceso no carga (o authPage vuelve sin
+     dejar el botón listo), la página no debe quedar en blanco ni
+     prometer «Un momento…» para siempre ni culpar a la conexión
+     sin saberlo. */
+  var accesoFallo=false;
+  function msgEl(){return document.getElementById('m')}
+  function muestraFallo(foco){
+    accesoFallo=true;
+    var msg=msgEl();if(!msg)return;
+    msg.textContent='No se pudo cargar el acceso. No significa que no tengas cuenta ni acceso: puede ser tu conexión. Pulsa «Reintentar cargar el acceso».';
+    msg.className='msg err';msg.setAttribute('role','alert');
+    var b=document.getElementById('retryAuxLoad');
+    if(!b){
+      b=document.createElement('button');b.id='retryAuxLoad';b.type='button';
+      b.className='retry-access';b.textContent='Reintentar cargar el acceso';
+      b.onclick=function(){if(b.disabled)return;b.disabled=true;b.setAttribute('aria-busy','true');location.reload()};
+      msg.parentNode.insertBefore(b,msg.nextSibling);
+    }
+    b.hidden=false;
+    ['go','google'].forEach(function(id){var el=document.getElementById(id);
+      if(el&&!el.__auxGuard){el.__auxGuard=true;
+        el.addEventListener('click',function(e){if(accesoFallo){e.preventDefault();muestraFallo(true)}},true)}});
+    if(foco)b.focus();
+  }
+  var form=document.getElementById('auth-form');
+  if(form)form.addEventListener('submit',function(e){
+    if(window.__swmAuthReady)return;
+    e.preventDefault();
+    if(accesoFallo){muestraFallo(true);return}
+    var msg=msgEl();msg.textContent='Un momento… todavía se está cargando el acceso.';msg.className='msg';
   });
-  import('/assets/swm-pages.js?v=20261228-ojo')
+  import('/assets/swm-pages.js?v=20261229-task1closure1')
     .then(function(mod){return mod.authPage('forgot')})
-    .catch(function(){msg.textContent='No hay conexión. Revisa tu internet y recarga.';msg.className='msg err';});
+    .then(function(){
+      var go=document.getElementById('go');
+      if(!window.__swmAuthReady&&!(go&&go.onclick))muestraFallo(false);
+    })
+    .catch(function(){muestraFallo(false)});
 })();
 </script>
 </body>

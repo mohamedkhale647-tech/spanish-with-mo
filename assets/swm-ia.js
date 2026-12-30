@@ -37,13 +37,24 @@ function enhanceNav(){
 }
 function home(){
  if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
- if(document.querySelector('.ia-discovery'))return;
- var hero=document.querySelector('.hero'); if(!hero)return;
- var s=document.createElement('section');s.className='ia-discovery';s.setAttribute('aria-labelledby','ia-route-title');
- s.innerHTML='<p class="ia-kicker">'+T.levels+' · A1 · A2 · B1</p><h2 id="ia-route-title">'+T.route+'</h2><p>'+T.routeSub+'</p><div class="ia-levels">'+
- [['A1',T.a1,'/sesiones/a1/',T.soon],['A2',T.a2,'/sesiones/a2/',T.soon],['B1',T.b1,'/sesiones/b1/',T.active]].map(function(x){
-  return '<a class="ia-level" href="'+x[2]+'"><b>'+x[0]+'</b><span>'+x[3]+'</span><p>'+x[1]+'</p><em>'+T.seeLevel+' →</em></a>'}).join('')+'</div>';
- hero.after(s);
+ /* swm-student-repair-20261230: la portada ya tiene una sola sección
+    #niveles; no se inserta otra ruta duplicada. Sus subniveles dejan de
+    ser placeholders y enlazan a su unidad honesta (B1.1 activo). */
+ var niveles=document.getElementById('niveles');
+ if(niveles&&!niveles.dataset.ia){
+  niveles.dataset.ia='1';
+  niveles.querySelectorAll('.subcard').forEach(function(card){
+   var code=(card.querySelector('b')||{}).textContent||'';
+   var unit=unitData.find(function(u){return u[0]===code.trim()});
+   if(!unit||card.tagName==='A')return;
+   var a=document.createElement('a');a.className=card.className;a.href=unit[1];
+   a.setAttribute('aria-label',code.trim()+(unit[2]?' activo, ver las 8 sesiones':', próximamente, ver la unidad'));
+   a.innerHTML=card.innerHTML;card.replaceWith(a);
+  });
+  var links=document.createElement('p');links.className='ia-home-links';
+  links.innerHTML='<a href="/niveles/">'+T.levels+' →</a> <a href="/unidades/">'+T.units+' →</a>';
+  niveles.appendChild(links);
+ }
  document.querySelectorAll('a[href="#niveles"]').forEach(function(a){a.href='/niveles/'});
  document.querySelectorAll('a[href="#curso-b11"]').forEach(function(a){if(a.textContent.indexOf('Ver el curso')>-1)a.href='/sesiones/b1/b1-1/'});
 }
@@ -60,8 +71,6 @@ function sesiones(){
  if(location.pathname!=='/sesiones/'&&location.pathname!=='/sesiones')return;
  var content=document.querySelector('.content'); if(!content||content.dataset.ia)return; content.dataset.ia='1';
  var crumb=content.querySelector('.crumb'); if(crumb)crumb.innerHTML='<a href="/niveles/">'+T.levels+'</a> › <a href="/unidades/">'+T.units+'</a> › '+T.sessions;
- content.querySelectorAll('.sessions-section-kicker,.sessions-section-title').forEach(function(el){el.hidden=true});
- var grids=content.querySelectorAll('.grid'); if(grids[1])grids[1].hidden=true;
 }
 function run(){page();home();enhanceNav();sesiones()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();

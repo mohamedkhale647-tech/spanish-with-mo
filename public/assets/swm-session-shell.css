@@ -645,3 +645,53 @@ html[data-theme="dark"] #s4 .parrafo-texto,html[data-theme="dark"] #s4 .libro-te
 html[data-theme="dark"] #s4 .libro-leyenda,html[data-theme="dark"] #s4 .retro,html[data-theme="dark"] #s4 .libro-timer{background:#111;color:#E6EDF5}
 @media print{#s4 .carta.lectura,#s4 .libro-lectura,#s4 .card.pregunta{box-shadow:none;break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){#s4 .opcion{transition:none;transform:none}}
+
+/* 2026-12-29 lesson navigation */
+.swm-lesson-nav{max-width:1200px;margin:28px auto 96px;padding:18px;background:#fff;border:1px solid #E2E8F0;border-top:5px solid #C99A2E;border-radius:20px;box-shadow:0 14px 34px rgba(15,39,68,.12)}
+.swm-lesson-step{font-weight:800;color:#0F2744}.swm-lesson-bar{height:10px;background:#E8EDF3;border-radius:99px;overflow:hidden;margin:10px 0 16px}.swm-lesson-bar i{display:block;height:100%;background:linear-gradient(90deg,#C99A2E,#0F2744);transition:width .25s}
+.swm-lesson-actions{display:flex;gap:10px;flex-wrap:wrap}.swm-lesson-actions button,.swm-lesson-actions a,.swm-lesson-switch a{min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:14px;border:2px solid #0F2744;background:#fff;color:#0F2744;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.swm-lesson-actions .swm-lesson-next{background:#C99A2E;border-color:#C99A2E;color:#0F2744}.swm-lesson-actions button:disabled{opacity:.45;cursor:not-allowed}
+.swm-lesson-actions button:focus-visible,.swm-lesson-actions a:focus-visible,.swm-lesson-switch a:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.swm-lesson-switch{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+@media(max-width:640px){.swm-lesson-actions>*{flex:1 1 42%}.swm-lesson-switch a{flex:1}}
+html[data-theme="dark"] .swm-lesson-nav,body.dark .swm-lesson-nav{background:#0a0a0a;color:#fff;border-color:#333}html[data-theme="dark"] .swm-lesson-step,body.dark .swm-lesson-step{color:#fff}
+@media(prefers-reduced-motion:reduce){.swm-lesson-bar i{transition:none}}
+
+/* 2026-12-29 batch2 lesson tokens */
+:root{--swm-gold:#C99A2E;--swm-gold-dark:#8A6A1F;--swm-navy:#0F2744}
+.swm-lesson-nav{margin-inline:auto}
+[dir="rtl"] .swm-lesson-actions,[dir="rtl"] .swm-lesson-switch{direction:rtl}
+@media(max-width:768px){.swm-lesson-nav{margin-inline:12px}.swm-lesson-actions>*{flex:1 1 42%}}
+html[data-theme="dark"] .swm-lesson-actions a,html[data-theme="dark"] .swm-lesson-switch a{background:#111;color:#fff;border-color:#C99A2E}
+
+/* 2026-12-29 print Libro: paper is white even from night mode; controls stay on screen */
+@media print{
+ @page{size:A4;margin:15mm 14mm 17mm}
+ html,body.swm-libro-final,html[data-theme="dark"] body.swm-libro-final,html[data-swm-theme="dark"] body.swm-libro-final{background:#fff!important;color:#111!important}
+ body.swm-libro-final :where(main,.wrap,.libro-shell){background:#fff!important;color:#111!important;max-width:none!important;width:auto!important;padding:0!important;margin:0!important;box-shadow:none!important}
+ body.swm-libro-final :where(header.topbar,.stepbar,.menu-pasos,.swm-lesson-nav,.floating-dock,.swm-repaso-bar,.top-actions,.derecha,.swm-theme-float,.swm-theme-btn,.skip){display:none!important}
+ body.swm-libro-final :where(section,article,details,.card,.carta,.bloque,.preg-card,.uso-card,.pv-reto,.turno,.libro,.libro-lectura){background:#fff!important;color:#111!important;border-color:#D8DEE6!important;box-shadow:none!important}
+ body.swm-libro-final :where(h1,h2,h3,h4,strong,b,p,li,td,th,label,small,figcaption){color:#111!important}
+ body.swm-libro-final :where(h1,h2,h3){color:#0F2744!important;break-after:avoid}
+ body.swm-libro-final a{color:#0F2744!important;text-decoration:underline;text-decoration-color:#C99A2E;text-underline-offset:2px}
+ body.swm-libro-final :where(.paso,.paso-seccion){break-before:page}
+ body.swm-libro-final :where(#s1){break-before:auto}
+ body.swm-libro-final :where(.bloque,.carta,.card,figure,table,details){break-inside:avoid}
+ body.swm-libro-final img{max-width:100%!important;max-height:72mm;object-fit:cover;break-inside:avoid}
+ body.swm-libro-final details>summary{background:#fff!important;color:#0F2744!important;border:1px solid #D8DEE6!important;box-shadow:none!important;min-height:0!important;padding:8px 12px!important}
+ body.swm-libro-final details>summary::after{display:none!important;content:none!important}
+ body.swm-libro-final details:not([open])>*:not(summary){display:none!important}
+ body.swm-libro-final :where(input,select,textarea){background:#fff!important;color:#111!important;border:1px solid #B9C2CE!important}
+ body.swm-libro-final :where(mark,.hl-vocab,.gramatica-en-texto){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* swm-session-shell-date-nav-visible-20261229: real Hoy pill in the
+   seven sessions that had no Fecha; lesson nav night is true black. */
+.swm-fecha-hoy{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;background:#FAF8F3;color:#0F2744;border:1px solid #E2E8F0;font-weight:700;font-size:14px;white-space:nowrap}
+.swm-fecha-hoy time{font-variant-numeric:tabular-nums}
+html[data-theme="dark"] .swm-fecha-hoy,html[data-swm-theme="dark"] .swm-fecha-hoy,body.dark .swm-fecha-hoy{background:#000;color:#fff;border-color:#C99A2E}
+html[data-theme="dark"] .swm-lesson-nav,html[data-swm-theme="dark"] .swm-lesson-nav,body.dark .swm-lesson-nav{background:#000;color:#fff;border-color:#333}
+html[data-theme="dark"] .swm-lesson-actions button,html[data-theme="dark"] .swm-lesson-actions a,html[data-theme="dark"] .swm-lesson-switch a,html[data-swm-theme="dark"] .swm-lesson-actions button,html[data-swm-theme="dark"] .swm-lesson-actions a,html[data-swm-theme="dark"] .swm-lesson-switch a,body.dark .swm-lesson-actions button,body.dark .swm-lesson-actions a,body.dark .swm-lesson-switch a{background:#000;color:#fff;border-color:#C99A2E}
+html[data-theme="dark"] .swm-lesson-actions .swm-lesson-next,html[data-swm-theme="dark"] .swm-lesson-actions .swm-lesson-next,body.dark .swm-lesson-actions .swm-lesson-next{background:#C99A2E;color:#0F2744}
+@media(max-width:640px){.swm-fecha-hoy{font-size:13px;padding:6px 10px}}
+@media print{.swm-fecha-hoy{display:none}}

@@ -1,40 +1,53 @@
-
-const json=(x,s=200)=>new Response(JSON.stringify({ok:true,preview:true,...x}),{status:s,headers:{'content-type':'application/json','cache-control':'no-store','x-robots-tag':'noindex, nofollow'}});
-const now=new Date().toISOString();
-const notifications=[
- {id:1,type:'clase_recordatorio',title:'Sesión 6 · Quiero que…',body:'Vista previa: tu próxima clase de prueba.',link:'/es/clase/b11-s06-quiero-que/',created_at:now,read_at:null},
- {id:2,type:'tarea_nueva',title:'Tarea de prueba',body:'Habla un minuto usando quiero que…',link:'/mis-tareas/',created_at:now,read_at:null},
- {id:3,type:'feedback',title:'Comentario de prueba',body:'Buen trabajo hablando.',link:'/notificaciones/',created_at:now,read_at:now}];
-async function api(req,url){
- const p=url.pathname;
- if(p==='/api/me')return json({student:{full_name:'Alumno de prueba',email:'preview@spanishwithmo.local',level:'B1.1',grupo:'Grupo preview',group_id:1,status:'active'},access:{state:'active_b11',level:'B1.1'},profile:{name:'Alumno de prueba',phone:'',prefs:{}}});
- if(p==='/api/my-notifications')return json({items:notifications,unread:2});
- if(p.startsWith('/api/my-notifications/'))return json({updated:true});
- if(p==='/api/my-activity')return json({resumen:{hoy:3,respuestas:24,aciertos:19,total:42},por_sesion:[{session_num:6,secciones:4,respuestas:12,aciertos:10,completada:0}],errores_repetidos:[]});
- if(p==='/api/my-tasks')return json({tasks:[{id:1,title:'Habla un minuto',task_title:'Habla un minuto',category:'Conversación',task_type:'audio',session_num:6,due_at:now,status:'pending'}],submissions:[{id:1,tarea:'Tarea de prueba',session_num:6,submitted_at:now,status:'reviewed',score:9,answer_text:'Quiero que practiquemos hablando.',feedback:'Muy bien.',audio_available:0}]});
- if(p.startsWith('/api/my-tasks/')||p==='/api/my-session-submission')return json({saved:false,message:'Preview: no se guardó ningún dato.'});
- if(p==='/api/community/posts')return json({posts:[{id:1,author_name:'Alumno de prueba',body:'Hoy practiqué: quiero que hablemos más.',created_at:now}],comments:{}});
- if(p.startsWith('/api/community/posts/'))return json({saved:false,message:'Preview: publicación desactivada.'});
- if(p==='/api/chat/rooms')return json({rooms:[{id:1,name:'Grupo preview'}]});
- if(p.startsWith('/api/chat/'))return json({messages:[],ticket:'preview-disabled'});
- if(p==='/api/my-payments')return json({payments:[],installments:[]});
- if(p==='/api/search')return json({results:[{title:'Sesión 6 · Quiero que…',url:'/es/clase/b11-s06-quiero-que/',snippet:'Vista previa'}]});
- if(p==='/api/ai/usage')return json({usage:{},limits:{}});
- if(p.startsWith('/api/ai/'))return json({answer:'Preview: IA desactivada.',text:'Preview: IA desactivada.',translation:'Preview: IA desactivada.'});
- if(p==='/api/auth-mode')return json({staff:false});
- if(p==='/api/access-request'||p==='/api/reserva')return json({message:'Preview: solicitud no enviada ni guardada.'});
- if(p==='/api/access-cookie')return json({});
- return json({items:[],results:[],message:'Preview synthetic API'});
-}
-export default{async fetch(req,env){
- const url=new URL(req.url);
- if(url.pathname.startsWith('/api/'))return api(req,url);
- let res=await env.ASSETS.fetch(req);
- const ct=res.headers.get('content-type')||'';
- const headers=new Headers(res.headers);headers.set('x-robots-tag','noindex, nofollow');headers.set('cache-control','private, no-store');
- res=new Response(res.body,{status:res.status,statusText:res.statusText,headers});
- if(ct.includes('text/html')){
-  return new HTMLRewriter().on('body',{element(e){e.prepend('<div role="status" style="position:sticky;top:0;z-index:9999;background:#0F2744;color:#fff;padding:10px 16px;text-align:center;font:600 14px system-ui">PREVIEW PRIVADO · Datos de prueba · No es producción</div>',{html:true})}}).transform(res);
- }
- return res;
-}};
+// swm-student-repair-20261230 · PREVIEW WORKER (fuente canónica).
+// En la rama preview este archivo se publica como src/worker.js.
+// Aislamiento: solo binding ASSETS, datos sintéticos, sin D1/Firebase/
+// secretos/rutas de producción. Cloudflare Access (PIN del propietario)
+// protege el hostname; esta API sintética NO es autenticación real.
+const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
+  status,
+  headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" },
+});
+const STUDENT = {
+  id: "preview-student", full_name: "Alumno de prueba", name: "Alumno de prueba",
+  email: "alumno@preview.invalid", level: "B1.1", grupo: "B1.1 mañana",
+  group: "B1.1 mañana", group_id: "preview-b11", status: "active",
+};
+const API = {
+  "/api/me": () => json({
+    ok: true, teacher: false, student: STUDENT,
+    profile: { name: STUDENT.name, phone: "", prefs: { lang: "es", notif: "si", goal: "" } },
+    access: { state: "active_b11", sessions: "b1-1", level: "B1.1" },
+  }),
+  "/api/my-notifications": () => json({ ok: true, unread: 0, items: [] }),
+  "/api/my-activity": () => json({ ok: true, resumen: { hoy: 0, respuestas: 0, aciertos: 0, total: 0 }, por_sesion: [], errores_repetidos: [] }),
+  "/api/my-tasks": () => json({ ok: true, tasks: [], submissions: [], audio_limits: { used_today: 0, daily: 5 } }),
+  "/api/my-payments": () => json({ ok: true, payment: null, payments: [] }),
+  "/api/community/posts": () => json({ ok: true, posts: [], comments: [] }),
+  "/api/chat/rooms": () => json({ ok: true, rooms: [], disabled: true }),
+  "/api/chat/messages": () => json({ ok: true, messages: [], disabled: true }),
+  "/api/search": () => json({ ok: true, results: [] }),
+  "/api/ai/usage": () => json({ ok: true, disabled: true, used: 0, limit: 0 }),
+  "/api/settings/contact": () => json({ ok: true, whatsapp: "201093486391", email: "" }),
+  "/api/auth-mode": () => json({ ok: true, mode: "student" }),
+};
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname;
+    if (path.startsWith("/api/")) {
+      if (path === "/api/access-cookie") return json({ ok: true, preview: true });
+      if (path.startsWith("/api/my-notifications/")) return json({ ok: true, preview: true });
+      if (path.startsWith("/api/ai/")) return json({ ok: false, error: "La IA está desactivada en esta vista previa." }, 503);
+      if (path.startsWith("/api/chat/")) return json({ ok: false, error: "Los mensajes están desactivados por ahora.", disabled: true }, 403);
+      const handler = API[path];
+      if (handler && request.method === "GET") return handler();
+      if (request.method !== "GET") return json({ ok: false, error: "Vista previa: no se guarda nada." }, 403);
+      return json({ ok: false, error: "No disponible en esta vista previa." }, 404);
+    }
+    const res = await env.ASSETS.fetch(request);
+    const headers = new Headers(res.headers);
+    headers.set("x-robots-tag", "noindex, nofollow");
+    headers.set("cache-control", "no-store");
+    return new Response(res.body, { status: res.status, headers });
+  },
+};

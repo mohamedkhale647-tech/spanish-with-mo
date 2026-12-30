@@ -53,3 +53,29 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
 - Futuro: leer este registro + `docs/panel-contract.md` + `AGENTS.md`
   antes de cambios de fundación/login; la orden más reciente de Mohamed
   manda sobre reglas viejas de publicación directa.
+
+## D22 · Student experience repair (2026-12-30) — FIXED-PREVIEW, not ACCEPTED
+
+- Causa raíz: el preview sirve `public/` y no existía build/sync raíz→public.
+  El trabajo canónico del alumno nunca llegó al preview: `/aprendizaje/`,
+  `/repaso/` y `/asistente/` no existían en el preview; el resto servía
+  shells/JS/CSS viejos (student.js 102,783B frente a 202,069B canónico) y la
+  API sintética `/api/me` no traía `ok/teacher/access.sessions`, así que el
+  alumno sintético caía en «sin acceso B1.1» fuera del panel.
+- Corrección: `tools/sync-preview-public.mjs` determinista (15 destinos +
+  academia A1/A2/B1 + cierre de dependencias; transformaciones solo preview:
+  Firebase→stub sintético, visitas no-op, media portada embebida) con guard
+  QA `html.preview-student-sync-visible` (drift=0). Fuente del Worker de
+  preview en `preview/worker.js` (ASSETS-only, API sintética con forma
+  canónica); stub de alumno en `preview/preview-student-firebase-stub.js`.
+  Producción/main/D1/Firebase sin tocar.
+- Duplicados: la portada insertaba una segunda ruta de niveles sobre
+  `#niveles` (placeholders sin enlace); ahora una sola sección con los 9
+  subniveles enlazando a su unidad. `/sesiones/` repetía la rejilla B1.1
+  oculta por IA; eliminada de la fuente. A2.2 no tenía stubs 07/08; creados.
+- Evidencia local (sintética, no preview autenticado): 19 rutas ×
+  390/768/1024/1440 = 76, HTTP 200, overflow 0, sin gate/placeholder,
+  nav 14, móvil 4–5, journey home→niveles→B1→B1.1 + back/refresh/directo,
+  RTL árabe sin overflow. Capturas en
+  `docs/evidence/student-repair-20261230/`. QA 191 PASS / 0 FAIL /
+  9 SKIPPED (axe/Lighthouse NOT RUN). D15 sigue abierto.
