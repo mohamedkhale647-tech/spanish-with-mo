@@ -3522,17 +3522,24 @@ async function api(request, env, url) {
       const gidFilter = accR.role==="assistant"
         ? " AND s.group_id IN ("+((accR.allowedGroups||[]).map(Number).filter(Boolean).join(",")||"0")+")" : "";
       /* D59: un fallo D1 nunca se pinta como cero real */
-      const qOrNull=async(sql)=>{try{return (await env.DB.prepare(sql).all()).results||[]}catch(e){return null}};
+      const qOrNull=async(sql)=>{try{return (await env.DB.prepare(sql).all()).results||[]}catch(e){console.error("teacher-summary query failed:",String(e&&e.message||e).slice(0,200));return null}};
       const [counts,levels,days,attention,pending,subs,queueRows,groupRows,nextRows]=await Promise.all([
         qOrNull("SELECT status,COUNT(*) AS n FROM students s WHERE 1=1"+gidFilter+" GROUP BY status"),
         qOrNull("SELECT COALESCE(s.level,'Sin nivel') AS level,COUNT(*) AS n,"+
           "SUM(CASE WHEN s.status='active' THEN 1 ELSE 0 END) AS activos "+
           "FROM students s WHERE 1=1"+gidFilter+" GROUP BY s.level ORDER BY s.level"),
-        qOrNull("SELECT date(d,'+2 hours') AS day,"+
-          "(SELECT COUNT(*) FROM session_activity a JOIN students s ON s.id=a.student_id WHERE date(a.created_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+") AS actividad,"+
-          "(SELECT COUNT(*) FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE date(ts.submitted_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+") AS entregas,"+
-          "(SELECT COUNT(*) FROM students s WHERE date(s.registered_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+") AS nuevos "+
-          "FROM (SELECT date('now','-6 days') AS d UNION ALL SELECT date('now','-5 days') UNION ALL SELECT date('now','-4 days') UNION ALL SELECT date('now','-3 days') UNION ALL SELECT date('now','-2 days') UNION ALL SELECT date('now','-1 days') UNION ALL SELECT date('now'))"),
+        /* D61: 7-day activity in 3 independent queries; one bad table
+           (e.g. legacy session_activity shape) no longer kills all. */
+        (async()=>{const base="SELECT date(d,'+2 hours') AS day,COUNT(*) AS n FROM (SELECT date('now','-6 days') AS d UNION ALL SELECT date('now','-5 days') UNION ALL SELECT date('now','-4 days') UNION ALL SELECT date('now','-3 days') UNION ALL SELECT date('now','-2 days') UNION ALL SELECT date('now','-1 days') UNION ALL SELECT date('now')) LEFT JOIN ";
+          const [act,ent,nue]=await Promise.all([
+            qOrNull(base+"session_activity a JOIN students s ON s.id=a.student_id AND date(a.created_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+" GROUP BY day"),
+            qOrNull(base+"task_submissions ts JOIN students s ON s.id=ts.student_id AND date(ts.submitted_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+" GROUP BY day"),
+            qOrNull(base+"students s ON date(s.registered_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+" GROUP BY day")]);
+          if(act===null&&ent===null&&nue===null)return null;
+          const pick=(rows,day)=>{const r=(rows||[]).find(x=>x.day===day);return r?Number(r.n)||0:0};
+          const ref=act||ent||nue;
+          return ref.map(r=>({day:r.day,actividad:act===null?null:pick(act,r.day),
+            entregas:ent===null?null:pick(ent,r.day),nuevos:nue===null?null:pick(nue,r.day)}))})(),
         qOrNull("SELECT s.id,s.full_name,s.level,g.name AS grupo,"+
           "(SELECT COUNT(*) FROM student_mistakes m WHERE m.student_id=s.id AND (m.status IS NULL OR m.status='open')) AS errores,"+
           "(SELECT COUNT(*) FROM task_submissions ts WHERE ts.student_id=s.id AND ts.reviewed_at IS NULL AND COALESCE(ts.status,'')<>'reviewed' AND COALESCE(TRIM(ts.feedback),'')='') AS sin_corregir "+

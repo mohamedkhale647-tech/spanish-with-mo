@@ -64,7 +64,7 @@
   else if(opts.focusMsg){var m=o.querySelector(".msg");if(m)m.focus({preventScroll:true})}
  }
  function reveal(){var o=document.getElementById("swm-role-guard");if(o)o.remove();
-  css.remove();document.documentElement.dataset.swmRole=window.SWMRole||"teacher";document.dispatchEvent(new CustomEvent("swm-role",{detail:window.SWMRole||"teacher"}))}
+  css.remove();document.documentElement.dataset.swmRole=window.SWMRole||"teacher";document.dispatchEvent(new CustomEvent("swm-role",{detail:{role:window.SWMRole||"teacher",identity:window.SWMTeacherIdentity||null}}))}
  var deadline=Date.now()+3500,running=false;
  function plazo(p){return Promise.race([p,new Promise(function(_,rej){
   setTimeout(function(){rej(new Error("plazo"))},
@@ -78,7 +78,7 @@
    if(!j||typeof j!=="object")j={};
    var role=j.role,state=j.access&&j.access.state;
    if(r.ok&&(role==="owner"||role==="teacher"||role==="assistant")){
-    window.SWMTeacherState=state||role;window.SWMRole=role;return true}
+    window.SWMTeacherState=state||role;window.SWMRole=role;window.SWMTeacherIdentity={name:(j.profile&&j.profile.name)||(j.student&&j.student.full_name)||String(j.email||"").split("@")[0]||"Tu cuenta",role:role,email:j.email||null};return true}
    if(state){window.SWMTeacherState=state;return false}
    if(r.ok&&role==="student"){window.SWMTeacherState="student";return false}
    window.SWMTeacherState="error";return false}catch(e){

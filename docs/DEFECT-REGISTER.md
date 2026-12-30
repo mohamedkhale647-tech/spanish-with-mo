@@ -765,3 +765,13 @@ IMPLEMENTED+TESTED local; production pending exact release.
 - Fix: parentheses, compact cards, static fallback nav 7 routes, original logo bytes via media-data + transparent brand, search padding, group name exact, KPI groups/next honest, attendance POST /api/attendance/batch, lesson-tools owner (Sistema/LTR/Arabic RTL block/aria-live/touch44/mobile prev-next), S08 Arabic preserved keys stripped, cache d60.
 - Regression: tests/d60-teacher.test.mjs + d60-student.test.mjs; D40-D60 96/96; QA 227/0/3/5.
 - Status IMPLEMENTED+TESTED local; deployment in ledger; browser/Playwright/axe/Lighthouse NOT RUN (no browser binary/WebGL); NOT OWNER VERIFIED/ACCEPTED.
+
+## D61 — competing nav owners + hardcoded identity + actividad (2026-12-30)
+- Root: static fallback nav AND JS innerHTML rewrite (two owners);
+  hardcoded Mohamed/Profesor B1.1 in 7 routes; local-search icon
+  absolute (design-system) overlapped placeholder; one failing
+  activity subquery killed the whole 7-day chart with no retry/log.
+- Fix: static HTML sole nav owner, JS enhances only; identity from
+  /api/me via guard (SWMTeacherIdentity); icon in flex flow;
+  3 independent activity queries + retry + console.error; cache d61.
+- Regression: tests/d61-teacher-shell-owner.test.mjs.

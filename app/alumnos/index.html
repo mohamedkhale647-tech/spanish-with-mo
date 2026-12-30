@@ -3,11 +3,11 @@
 <meta name="description" content="Spanish with Mo · Gestión de alumnos — Panel del profesor: solicitudes, alumnos, niveles, sesiones Zoom y tareas.">
 <link rel="icon" type="image/png" href="/assets/logo-mo.png"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
-<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d60">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d60"><script src="/assets/swm-theme.js?v=20261230-d60"></script>
+<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d61">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d61"><script src="/assets/swm-theme.js?v=20261230-d61"></script>
 <script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-store.js?v=20261229-catalogtitle1"></script>
 <script src="/assets/swm-api-client.js?v=20261230-d55"></script>
-<script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261230-d61"></script>
 <style>
 :root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--card:#FFFFFF;--line:#E2E8F0;--ink:#243447;--mut:#64748b}
 *{box-sizing:border-box}html,body{overflow-x:hidden;margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,Inter,system-ui,sans-serif}
@@ -232,12 +232,12 @@ html[data-swm-theme="dark"] .modal-actions{background:#000;border-color:#3A3A3A}
 html[data-swm-theme="dark"] body .load-alert{background:#000;color:#fff;border-color:#C99A2E}
 html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
 @media print{.load-alert{break-inside:avoid}}
-</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d60"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d61"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
 <a class="swm-skip2" href="#contenido">Saltar al contenido</a>
 <div class="shell" id="shell">
 <aside class="side" id="sideMenu" aria-label="Menú del profesor">
  <div class="side-scroll">
-  <div class="brand"><img src="/assets/logo-mo.png?v=20261230-d60" alt="Spanish with Mo" width="48" height="48"><div><b>Spanish with Mo</b><span>Panel del profesor</span></div></div>
+  <div class="brand"><img src="/assets/logo-mo.png?v=20261230-d61" alt="Spanish with Mo" width="48" height="48"><div><b>Spanish with Mo</b><span>Panel del profesor</span></div></div>
   <nav class="nav" id="sideNav" aria-label="Secciones"><a href="/"><span>Inicio</span></a><a href="/app/profesor/"><span>Panel del profesor</span></a><a href="/app/alumnos/" class="on" aria-current="page"><span>Gestión de alumnos</span></a><a href="/app/rendimiento/"><span>Rendimiento y notas</span></a><a href="/app/tareas/"><span>Tareas y entregas</span></a><a href="/app/calendario/"><span>Sesiones y calendario</span></a><a href="/sesiones/"><span>Contenido B1.1</span></a><a href="/recursos/?preview=alumno"><span>Recursos</span></a><a href="/comunidad/?preview=alumno"><span>Comunidad</span></a><a href="/app/acceso/"><span>Acceso y Zoom</span></a><a href="/app/herramientas/"><span>Herramientas</span></a></nav>
  </div>
  <div class="side-foot">
@@ -254,7 +254,7 @@ html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
    <button type="button" role="menuitem" id="newGroupTop">+ Crear grupo</button>
    <button type="button" role="menuitem" id="goSolicitudes">Solicitudes</button>
   </div></div>
- <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1</small></div></div>
+ <div class="user" data-swm-user><div class="ava" aria-hidden="true">·</div><div><b>Tu cuenta</b><small>Comprobando…</small></div></div>
  <button class="icon-btn swm-icon-btn" id="logoutBtn" type="button" aria-label="Salir · Cerrar sesión" title="Salir"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
 </header>
 <div class="statusbar" id="panelStatus" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="panelStatusText"></span><button id="reconnectBtn" type="button">Reintentar</button></div>
@@ -1115,6 +1115,6 @@ onAuthStateChanged(auth,async u=>{
 if(PanelState.query)$("q").value=PanelState.query;
 render();
 </script>
-<script type="module" src="../teacher-shell.js?v=20261230-d60"></script>
+<script type="module" src="../teacher-shell.js?v=20261230-d61"></script>
 <script type="module" src="/assets/swm-placement-teacher.js?v=20261229-placementshape1"></script>
-<script src="/assets/swm-contract.js?v=20261230-d60" defer></script><!-- swm-teacher-audio-visible-20261229 --></body></html>
+<script src="/assets/swm-contract.js?v=20261230-d61" defer></script><!-- swm-teacher-audio-visible-20261229 --></body></html>

@@ -264,3 +264,11 @@ html body .swm-theme-menu.open .swm-theme-list{display:grid}
 html body .swm-theme-list .swm-theme-check{opacity:0}
 html body .swm-theme-list [aria-checked="true"] .swm-theme-check{opacity:1}
 html body .content h1{font-size:clamp(26px,4vw,34px)!important;line-height:1.15}
+
+/* D61: local-search icon stays in flex flow (design-system absolute
+   positioning overlapped the placeholder); brand logo one size. */
+html body .swm-context-search .search>svg,html body .swm-local-search>svg{position:static;flex:0 0 20px;width:20px;height:20px}
+html body .swm-context-search .search input,html body .swm-local-search input{padding-inline:4px 8px}
+html body .side .brand img{width:48px;height:48px;flex:0 0 48px}
+.top .user small{display:block;color:#64748b;font-size:13px}
+html[data-swm-theme="dark"] .top .user small{color:#B9C4D0}

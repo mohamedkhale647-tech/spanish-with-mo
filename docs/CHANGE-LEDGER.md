@@ -47,3 +47,4 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 
 | 2026-12-30 | PHASE0-DOCS instruction precedence/D59 boundary | pending parent commit | no deployment (docs only) | PHASE0-DOCS in DEFECT-REGISTER; path validation + sync-skills drift=0; NOT OWNER VERIFIED |
 | D60 | 2026-12-30 | Phase0 5458d9c1 + profesor nav/alumnos/lesson/logo 2ccbdccc | prod 86b3c395 v 1ef04bf8 100% 17:07:20Z; rollback 6ea8a631 v f3fb5b01 | D60, evidence/d60-20261230 | DEPLOYED, NOT OWNER VERIFIED |
+| D61 | 2026-12-30 | one nav owner + auth identity + actividad partial | main->production (see evidence/d61) | D61 | DEPLOYING, NOT OWNER VERIFIED |

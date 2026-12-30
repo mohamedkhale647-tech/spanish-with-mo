@@ -5,12 +5,12 @@ const TEACHER=['profesor','alumnos','tareas','calendario','rendimiento','herrami
 const NAV=['/','/app/profesor/','/app/alumnos/','/app/rendimiento/','/app/tareas/','/app/calendario/','/sesiones/','/recursos/?preview=alumno','/comunidad/?preview=alumno','/app/acceso/','/app/herramientas/'];
 test('D60 one shell: static fallback nav (no JS), original square logo, d60 cache on all 7 routes',()=>{
  for(const t of TEACHER){const h=read(`app/${t}/index.html`);
-  assert.ok(h.includes('teacher-shell.css?v=20261230-d60'),t+' shell css d60');
-  assert.ok(h.includes('teacher-shell.js?v=20261230-d60'),t+' shell js d60');
+  assert.ok(h.includes('teacher-shell.css?v=20261230-d61'),t+' shell css d60');
+  assert.ok(h.includes('teacher-shell.js?v=20261230-d61'),t+' shell js d60');
   const nav=h.match(/<nav class="nav"[^>]*>(.*?)<\/nav>/s)[1];
   assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),NAV,t+' static nav order');
   assert.equal((nav.match(/aria-current="page"/g)||[]).length,1,t+' one current');
-  assert.ok(h.includes('<img src="/assets/logo-mo.png?v=20261230-d60"'),t+' original logo');
+  assert.ok(h.includes('<img src="/assets/logo-mo.png?v=20261230-d61"'),t+' original logo');
   assert.ok(!/brand img\{[^}]*border-radius:50%/.test(h),t+' logo not circularly clipped');
   assert.ok(!h.includes('src="/favicon.svg"'),t+' no globe/favicon logo');}});
 test('D60 compact student cards: no letter-by-letter name, avatar never squeezed, badge wraps',()=>{
@@ -57,4 +57,4 @@ test('D60 attendance/search/review/calendar wired to real API, no dead attendanc
  assert.ok(!he.includes('"Cerrar menú lateral")};'),'orphan fragment killed herramientas module');
  assert.ok(he.includes('const _cb=$("collapse");if(_cb)'));});
 
-test('D60 P0 profesor nav text renders (operator precedence) + search padding + original logo bytes',()=>{const js=read('app/teacher-shell.js');assert.ok(js.includes("+(I[x[0].split('?')[0]]||I['/app/profesor/'])+'</svg><span>'"),'nav label must not be swallowed by ||');const sh=read('app/teacher-shell.css');assert.ok(sh.includes('.top .swm-gsearch input{padding-inline:46px 14px!important}'));assert.ok(sh.includes('background:transparent'));});
+test('D60 P0 profesor nav text renders (operator precedence) + search padding + original logo bytes',()=>{const js=read('app/teacher-shell.js');assert.ok(!js.includes('nav.innerHTML'),'D61: static nav owner, labels cannot be swallowed');const sh=read('app/teacher-shell.css');assert.ok(sh.includes('.top .swm-gsearch input{padding-inline:46px 14px!important}'));assert.ok(sh.includes('background:transparent'));});
