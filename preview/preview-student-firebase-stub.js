@@ -53,3 +53,20 @@ export const getDocs = async (q) => {
   return { docs: rows.map((r) => ({ id: r.id, data: () => r })) };
 };
 export const onSnapshot = (q, cb) => { queueMicrotask(() => cb({ docs: [] })); return () => {}; };
+
+// fix-all-20261230: exports que authPage() usa al inicializar; sin ellos
+// /login/ del preview caía en «No se pudo cargar el acceso».
+export class GoogleAuthProvider { setCustomParameters() {} }
+export class RecaptchaVerifier { constructor() {} render() { return Promise.resolve(0); } clear() {} }
+export const TotpMultiFactorGenerator = { FACTOR_ID: "totp" };
+export const multiFactor = () => ({ enrolledFactors: [] });
+export const getRedirectResult = async () => null;
+export const isSignInWithEmailLink = () => false;
+export const signInWithPopup = async () => ({ user });
+export const signInWithRedirect = async () => {};
+export const signInWithEmailAndPassword = async () => ({ user });
+export const signInWithEmailLink = async () => ({ user });
+export const signInWithPhoneNumber = async () => ({ confirm: async () => ({ user }) });
+export const sendSignInLinkToEmail = async () => {};
+export const confirmPasswordReset = async () => {};
+export const updatePassword = async () => {};

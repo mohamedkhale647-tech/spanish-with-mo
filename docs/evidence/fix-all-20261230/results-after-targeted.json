@@ -1,0 +1,246 @@
+{
+  "base": "http://127.0.0.1:36607",
+  "note": "local synthetic public/ tree, not deployed authenticated preview",
+  "results": [
+    {
+      "width": 390,
+      "route": "/expresiones/",
+      "url": "/es/expresiones/",
+      "title": "Expresiones · Spanish with Mo",
+      "h1": "Expresiones",
+      "overflow": 0,
+      "theme": {
+        "x": 12,
+        "y": 232,
+        "w": 129,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/es/videos/",
+      "url": "/es/videos/",
+      "title": "Vídeos · Spanish with Mo",
+      "h1": "Español en la calle",
+      "overflow": 0,
+      "theme": {
+        "x": 12,
+        "y": 232,
+        "w": 129,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 8,
+      "active": [
+        "Vídeos"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/niveles/",
+      "url": "/niveles/",
+      "title": "Spanish with Mo · Niveles",
+      "h1": "Niveles hasta B1",
+      "overflow": 0,
+      "theme": {
+        "x": 318,
+        "y": 16,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Niveles",
+        "Niveles",
+        "Niveles"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/login/",
+      "url": "/login/",
+      "title": "Spanish with Mo · Entrar",
+      "h1": "Entrar",
+      "overflow": 0,
+      "theme": {
+        "x": 314,
+        "y": 37,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": [
+        "404 /api/access-cookie"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "url": "/",
+      "title": "Spanish with Mo",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "overflow": 0,
+      "theme": {
+        "x": 310,
+        "y": 66,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Spanish with Mo"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/expresiones/",
+      "url": "/es/expresiones/",
+      "title": "Expresiones · Spanish with Mo",
+      "h1": "Expresiones",
+      "overflow": 0,
+      "theme": {
+        "x": 1274,
+        "y": 10,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/es/videos/",
+      "url": "/es/videos/",
+      "title": "Vídeos · Spanish with Mo",
+      "h1": "Español en la calle",
+      "overflow": 0,
+      "theme": {
+        "x": 1274,
+        "y": 10,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 8,
+      "active": [
+        "Vídeos"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/niveles/",
+      "url": "/niveles/",
+      "title": "Spanish with Mo · Niveles",
+      "h1": "Niveles hasta B1",
+      "overflow": 0,
+      "theme": {
+        "x": 1149,
+        "y": 20,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Niveles",
+        "Niveles",
+        "Niveles"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/login/",
+      "url": "/login/",
+      "title": "Spanish with Mo · Entrar",
+      "h1": "Entrar",
+      "overflow": 0,
+      "theme": {
+        "x": 762,
+        "y": 53,
+        "w": 154,
+        "h": 47,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": [
+        "404 /api/access-cookie"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "url": "/",
+      "title": "Spanish with Mo",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "overflow": 0,
+      "theme": {
+        "x": 1268,
+        "y": 10,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Spanish with Mo"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    }
+  ]
+}

@@ -18,7 +18,7 @@ contrastar contenido, sin copiarlo en bloque.
 | 3 | Playwright (microsoft/playwright) | Apache-2.0 | Clic real, móvil 390px, capturas y regresión visual antes de decir «hecho» | Se ejecuta en el entorno del agent/CI, no en el sitio; no se añade al deploy | Comprobación |
 | 4 | axe-core (dequelabs/axe-core) | MPL-2.0 | Accesibilidad y contraste día/noche | Auditoría externa sobre las páginas publicadas | Comprobación |
 | 5 | Lighthouse (GoogleChrome/lighthouse) | Apache-2.0 | Velocidad, SEO y buenas prácticas antes del lanzamiento | Auditoría externa; los arreglos entran como commits normales | Comprobación |
-| 6 | Paged.js (pagedjs/pagedjs) | MIT | E-book imprimible: paginación A4 de HTML/CSS para el repaso PDF de cada sesión | Referencia de CSS de impresión (`@page`, saltos, highlight) ya reforzado en `assets/swm-theme.css`; la librería solo si un PDF lo exige | Aplicado ahora (CSS de impresión) |
+| 6 | Paged.js (pagedjs/pagedjs) | MIT | E-book imprimible: paginación A4 de HTML/CSS para el repaso PDF de cada sesión | Referencia de CSS de impresión (`@page`, saltos, highlight) ya reforzado en `assets/swm-theme.css`; la librería solo si un PDF lo exige | CSS de impresión propio aplicado; librería Paged.js NO usada |
 | 7 | WeasyPrint (Kozea/WeasyPrint) | BSD-3-Clause | Alternativa para generar PDF de sesión desde HTML/CSS fuera del sitio | Herramienta de generación local/CI; el PDF resultante es el que se publica | Comprobación / generación |
 | 8 | Tatoeba | CC BY 2.0 FR (por frase, con autor) | Frases españolas reales para verificar ejemplos y «¿Cómo lo dirías…?» | Verificación frase a frase con crédito al autor; nunca volcado masivo sin crédito | Verificación |
 | 9 | Common Voice (Mozilla) | CC0 | Audio español real para contrastar escucha y pronunciación | Verificación/respaldo; el audio de las sesiones sigue siendo el de Mohamed | Verificación |
@@ -119,8 +119,8 @@ verificado sin evidencia.
 | Moodle | GPL-3.0-or-later | Study-only | explicit completion criteria; PHP/copyleft incompatible | none | future criterion tests |
 | shadcn/ui | MIT | Adapt pattern | tokens/composition; reject React/Tailwind | none | keyboard/RTL/shell |
 | Radix | MIT | Adapt behavior | dialog/tabs focus/ARIA native | none | keyboard/axe pending |
-| Lucide | ISC (+Feather MIT subset) | Adopt inline selective | consistent SVG, notices | inline only | names/render |
-| Playwright | Apache-2.0 | Dev-only | browser/screenshots; synthetic auth only | local existing | Batch1 browser |
+| Lucide | ISC (+Feather MIT subset) | Adapted, provenance UNVERIFIED | iconos inline tipo Lucide/Heroicons sin aviso ISC/MIT en código; no afirmar subset aprobado hasta procedencia por icono + avisos | inline only | names/render |
+| Playwright | Apache-2.0 | Dev-only, paquete NO disponible 2026-12-30 | browser/screenshots; synthetic auth only; QA lo reporta SKIPPED; reinstalación fijada necesita aprobación | none now | Chromium headless shell vía CDP (no paquete Playwright) |
 | axe-core | MPL-2.0 | Dev-only pending approval/install | a11y scans, incomplete manual | none | NOT RUN |
 | Lighthouse | Apache-2.0 | Dev-only pending approval/install | perf/a11y/SEO raw reports | none | NOT RUN |
 | mobile-agent-testers | MIT | Reject now | Claude Code /plugin, secrets/model cost, native-app fit poor; persona matrix only | none | Playwright personas |
@@ -144,13 +144,13 @@ estado.
 |---|---|---|---|---|
 | Web Awesome (sucesor Shoelace) | webawesome.com | MIT core / Pro comercial | study/adapt patrón | Contrato drawer/dialog/tabs con `<dialog>`/`<details>` nativos; no CDN autoloader ni Pro |
 | Adobe Spectrum SWC | github.com/adobe/spectrum-web-components | Apache-2.0 | rejected código, study tokens | Identidad Adobe, grafo pesado; solo matriz de estados/foco |
-| USWDS | designsystem.digital.gov | CC0 | adapt | Skip link, error summary, accordion, step indicator en CSS propio |
-| Preline | preline.co | MIT+Fair Use/Pro | rejected | Exige Tailwind; solo ideas de layout reescritas semánticas |
+| USWDS | designsystem.digital.gov | CC0 (código; fuentes/iconos OFL/Apache/MIT) | adapt patrón | Skip link, error summary, accordion, step indicator en CSS propio; sin identidad/assets del gobierno EE. UU. |
+| Preline | preline.co | MIT + Preline UI Fair Use; Pro de pago | rejected código | Exige Tailwind; solo ideas de layout reescritas semánticas |
 | Radix | radix-ui.com | MIT | rejected código, study conducta | React-only; checklist foco/Esc/flechas nativo |
 | shadcn/ui | ui.shadcn.com | MIT | rejected código, adapt modelo | React+Tailwind; snippets propios button/card/field/alert |
-| Lucide | github.com/lucide-icons/lucide | ISC | adopted-approved (inline subset) | SVG inline + etiqueta visible, aviso licencia, sin paquete |
+| Lucide | github.com/lucide-icons/lucide | ISC (+MIT Feather) | adapt, procedencia sin verificar | SVG inline con etiqueta visible; aviso de licencia NO encontrado en código 2026-12-30 — pendiente procedencia por icono |
 | Storybook | storybook.js.org | MIT | study/deferred | Catálogo estático de estados en preview basta hoy |
-| Playwright | playwright.dev | Apache-2.0 | adopted dev-only | Screenshots/regresión local sintética; baseline sensible a fuentes |
+| Playwright | playwright.dev | Apache-2.0 | dev-only, no instalado ahora | QA SKIPPED 2026-12-30; evidencia actual = Chromium headless shell/CDP; reinstalar fijado = aprobación Mohamed |
 | axe-core | github.com/dequelabs/axe-core | MPL-2.0 | review dev-only | NOT RUN: falta instalación fijada aprobada |
 | Lighthouse | github.com/GoogleChrome/lighthouse | Apache-2.0 | review dev-only | NOT RUN: falta instalación fijada aprobada |
 
@@ -163,11 +163,11 @@ políticas/soporte numerada y «qué pasa si falto/cancelo»; reject modelo
 | Nombre | URL | Licencia | Estado | Patrón / limitación |
 |---|---|---|---|---|
 | LibreLingo | github.com/kantord/LibreLingo | AGPL-3.0 (contenido aparte) | deprecated/study | Repo original archivado 2026-06-19; solo ideas curso→habilidad→ejercicio/SRS, no depender |
-| Openwords | — | — | review | Proyecto ambiguo sin URL canónica verificada 2026-12-30; no usar hasta identificar |
+| Openwords | openwords.com | sin licencia/repo canónico verificado | review/unused | Aparentemente dormido 2026-12-30; no usar ni copiar contenido |
 | Open edX | openedx.org | AGPL-3.0 core | study | IA curso→nivel→sesión→sección, «continúa donde ibas»; plataforma rechazada |
 | Moodle | moodle.org | GPL-3.0+ | study | Finalización explícita, gradebook/tareas/calendario; plataforma rechazada |
-| H5P | h5p.org | mixta: mayormente MIT, partes GPL; cada tipo se verifica | adapt/experimental | Tipos abajo en vanilla; export HTML posible, editor/host fuera del Worker; respuestas visibles en cliente |
-| Lumi | lumi.education | AGPL-3.0 desktop (verificar artefacto) | experimental | Autoría H5P, export HTML/SCORM; probar peso/a11y antes de usar |
+| H5P | h5p.org | mixta por artefacto: core/editor PHP GPL-3.0, plugin WordPress MIT, cada content type su licencia (a menudo MIT), H5P.com SaaS de pago | adapt patrón/experimental, unused | Tipos abajo reimplementados en vanilla con alternativa teclado + «por qué»; respuestas visibles en cliente; sin copiar contenido |
+| Lumi | lumi.education | desktop AGPL-3.0; @lumieducation/h5p-server GPL-3.0-or-later | experimental/unused | Autoría H5P, export HTML/SCORM; probar peso/a11y antes de usar |
 
 ### C. Pedagogía (validar, no inventar)
 CEFR/MCER (coe.int) + Plan Curricular Cervantes/PCIC (cvc.cervantes.es):
@@ -217,10 +217,10 @@ política de Mohamed. Accesible: transcripción, velocidad, repetición,
 segmentos, hablante identificado, bajo ancho de banda.
 | Nombre | URL | Licencia | Estado | Nota |
 |---|---|---|---|---|
-| Whisper (OpenAI) | github.com/openai/whisper | MIT | study | Servidor/GPU; español peninsular y árabe a validar con audio real |
+| Whisper (OpenAI) | github.com/openai/whisper | MIT (repo) ≠ términos del servicio alojado | IMPLEMENTED vía Cloudflare Workers AI `@cf/openai/whisper` en src/worker.js | El audio del alumno sale a Cloudflare AI (cuota/coste por llamada, transcripción cacheada); transcripción ≠ puntuación de pronunciación/fluidez; aprobación/política de Mohamed para este flujo = ABIERTA, registrar antes de ampliar |
 | faster-whisper | github.com/SYSTRAN/faster-whisper | MIT | study | Más rápido, sigue servidor |
 | whisper.cpp | github.com/ggml-org/whisper.cpp | MIT | experimental | Posible local/navegador según modelo; tamaño/móvil a medir |
-| WhisperLiveKit | github.com/QuentinFuxa/WhisperLiveKit | Apache-2.0 código; modelos aparte | experimental | ASR streaming servidor propio; rápido cambio, fijar versión; no en Worker |
+| WhisperLiveKit | github.com/QuentinFuxa/WhisperLiveKit | licencia SIN VERIFICAR (reclamos secundarios en conflicto) | experimental/unused | ASR streaming servidor propio; verificar repo antes de cualquier uso; no en Worker |
 Interferencia árabe egipcio→español: tratar con ejemplos de Mohamed, no
 inventar diagnósticos ASR. Coste/privacidad/latencia se miden antes de aprobar.
 
@@ -256,3 +256,42 @@ dev-only tras aprobación de instalación. Ninguno es feature ni adopción.
 punteros en AGENTS.md §Límites, docs/SKILL.md y skills UX (.agents/.github
 idénticas). Mención ≠ catálogo; existencia ≠ descubribilidad: verificar
 punteros y categorías en cada tarea.
+
+
+### L. Correcciones fix-all 2026-12-30 (presencia en catálogo ≠ uso)
+- Stack real: HTML/CSS/JS vanilla para trabajo nuevo + Worker + D1 + KV +
+  Workers AI + Firebase Auth; existe bundle React legacy en `app/assets/`.
+  «Vanilla» es la regla de trabajo nuevo, no descripción de todo el árbol.
+- Zoom (propietario, externo): IMPLEMENTED vía enlaces guardados en D1
+  `settings` y endpoint con puerta en el Worker; sin SDK en el sitio;
+  cuenta/plan de Mohamed. Jitsi (Apache-2.0) y LiveKit (Apache-2.0
+  servidor/SDK, Cloud comercial): study/unused; media no corre en Worker;
+  autoalojar = servidor/coste/privacidad aparte, decisión de Mohamed.
+- Discord (propietario): unused. Sin servidor/invitación/mensaje/bot/
+  webhook/conexión sin decisión explícita de Mohamed (D15 abierto).
+- UI/UX Pro Max: repo MIT gratuito, Premium de pago aparte; adaptado como
+  checklist/reglas, repo no instalado ni copiado.
+- shadcn/ui (MIT) y Radix (MIT): patrón/conducta adaptados en vanilla
+  (`<dialog>` nativo), código React/Tailwind rechazado. Web Awesome: MIT
+  core/Pro comercial, patrón estudiado, sin `wa-`/CDN. Spectrum SWC
+  (Apache-2.0): dependencia rechazada, tokens/estados estudiados.
+  Storybook (MIT): study/deferred; sustituto = catálogo estático de estados.
+- axe-core (MPL-2.0), Lighthouse (Apache-2.0), html-validate (MIT),
+  ESLint/Prettier (MIT): unused/NOT RUN 2026-12-30; checks propios no
+  equivalen. Vitest + Workers pool (MIT): study/deferred (superficie de
+  build). mobile-agent-testers: rejected (plugin/secrets/coste); solo
+  matriz de personas.
+- Open edX (AGPL-3.0 core, Apache-2.0 libs) y Moodle (GPL-3.0-or-later):
+  study; plataforma rechazada para Worker/D1. LibreLingo (AGPL-3.0,
+  contenido aparte, archivado 2026): deprecated/study, nunca depender.
+- faster-whisper (MIT) study/unused (servidor); whisper.cpp (MIT)
+  experimental/unused (WASM local posible, tamaño/latencia móvil sin medir;
+  prueba sintética antes de prometer). WeasyPrint/Tatoeba/Common Voice/
+  Wiktionary-wiktextract/LanguageTool/spaCy: study/unused; no copiar
+  contenido ni enviar texto de alumnos fuera sin decisión.
+- Interno implementado: `assets/swm-plugins.js`, `tools/check-site.mjs`,
+  `tools/qa.mjs` (código propio/dev).
+- Las filas son resúmenes: faltan campos del esquema prometido (URL,
+  mantenimiento, privacidad, coste, fecha de evidencia, uso concreto) en
+  varias entradas; completar antes de adoptar cualquiera. Estado:
+  PROVISIONAL (solo Mohamed aprueba = APPROVED).

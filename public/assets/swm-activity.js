@@ -131,8 +131,8 @@
 
   /* Auth Firebase (mismo proyecto que el resto del sitio), sin bloquear. */
   Promise.all([
-    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
+    import("/assets/preview-student-firebase-stub.js"),
+    import("/assets/preview-student-firebase-stub.js")
   ]).then(function (mods) {
     var app;
     try { app = mods[0].initializeApp(CFG, "swm-activity"); }

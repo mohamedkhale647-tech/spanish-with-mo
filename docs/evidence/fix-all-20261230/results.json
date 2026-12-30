@@ -1,0 +1,4048 @@
+{
+  "base": "http://127.0.0.1:43473",
+  "results": [
+    {
+      "width": 390,
+      "route": "/",
+      "url": "/",
+      "title": "Spanish with Mo",
+      "h1": "Learn Spanish.\nHabla desde la primera sesión.",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 310,
+          "y": 66,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [
+        {
+          "t": "Niveles →",
+          "w": 84,
+          "h": 24
+        },
+        {
+          "t": "Unidades →",
+          "w": 103,
+          "h": 24
+        },
+        {
+          "t": "INPUT",
+          "w": 34,
+          "h": 54
+        }
+      ],
+      "smallCount": 3,
+      "navText": [
+        "1\nCómo funciona",
+        "2\nEl método",
+        "3\nQué recibes",
+        "4\nMuestra de una sesión",
+        "5\nNiveles",
+        "6\nReserva tu plaza",
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [
+        {
+          "t": "Spanish with Mo",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\n▾\nEntrar\n\n● ESCUELA DE ESPAÑOL POR ZOOM\n\nLearn Spanish.\nHabla desde la primera sesión.\n\nPara universitarios que quieren más oportunidades: entrevistas, trabajo, call center y vida diaria en español.\n\n8 sesiones publicadas, paso a paso\n\nVer el curso B1.1\nEntrar con",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/panel/",
+      "url": "/panel/",
+      "title": "Spanish with Mo · Mi panel",
+      "h1": "Mi panel",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Inicio",
+          "v": "page"
+        },
+        {
+          "t": "Inicio",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/aprendizaje/",
+      "url": "/aprendizaje/",
+      "title": "Spanish with Mo · Mi aprendizaje",
+      "h1": "Mi aprendizaje",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 295,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Mi aprendizaje",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/sesiones/",
+      "url": "/sesiones/",
+      "title": "Spanish with Mo · Niveles y sesiones",
+      "h1": "Niveles y sesiones",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 133,
+          "y": 23,
+          "w": 129,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas",
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [
+        {
+          "t": "Mis sesiones",
+          "v": "page"
+        },
+        {
+          "t": "Sesiones",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Spanish with Mo\nHabla desde la primera sesión\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nEntrar\nSaltar al contenido\nMenú\nModo noche\nNIVELES › UNIDADES › SESIONES\nNivel",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/calendario/",
+      "url": "/calendario/",
+      "title": "Spanish with Mo · Calendario académico",
+      "h1": "Calendario académico",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Calendario",
+          "v": "page"
+        },
+        {
+          "t": "30Hoy",
+          "v": "date"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/mis-tareas/",
+      "url": "/mis-tareas/",
+      "title": "Spanish with Mo · Mis tareas",
+      "h1": "Mis tareas",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Tareas",
+          "v": "page"
+        },
+        {
+          "t": "Tareas",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/progreso/",
+      "url": "/progreso/",
+      "title": "Spanish with Mo · Progreso Académico",
+      "h1": "Progreso Académico",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Progreso",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/repaso/",
+      "url": "/repaso/",
+      "title": "Spanish with Mo · Repaso",
+      "h1": "Repaso",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Repaso",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/notificaciones/",
+      "url": "/notificaciones/",
+      "title": "Spanish with Mo · Notificaciones",
+      "h1": "Notificaciones",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Notificaciones",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/comunidad/",
+      "url": "/comunidad/",
+      "title": "Spanish with Mo · Comunidad de tu grupo",
+      "h1": "Comunidad de tu grupo",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Comunidad",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/asistente/",
+      "url": "/asistente/",
+      "title": "Spanish with Mo · Asistente",
+      "h1": "Asistente",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Asistente",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/perfil/",
+      "url": "/perfil/",
+      "title": "Spanish with Mo · Mi perfil",
+      "h1": "Mi perfil",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Perfil",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/configuracion/",
+      "url": "/configuracion/",
+      "title": "Spanish with Mo · Configuración de Cuenta",
+      "h1": "Configuración de Cuenta",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 32,
+          "w": 38,
+          "h": 36,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 330,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Mi perfil",
+        "Notificaciones",
+        "Resumen de pagos",
+        "Contacto administrativo",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Configuración",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nPANEL DEL ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/niveles/",
+      "url": "/niveles/",
+      "title": "Spanish with Mo · Niveles",
+      "h1": "Niveles hasta B1",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": -16,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 24,
+          "y": 19,
+          "w": 42,
+          "h": 42,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 8,
+          "y": 72,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [
+        {
+          "t": "Inicio",
+          "w": 39,
+          "h": 44
+        }
+      ],
+      "smallCount": 1,
+      "navText": [
+        "Inicio",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas",
+        "Más"
+      ],
+      "active": [
+        {
+          "t": "Niveles",
+          "v": "page"
+        },
+        {
+          "t": "Niveles",
+          "v": "page"
+        },
+        {
+          "t": "Niveles",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\n▾\nInicio\n›\nNiveles\nNiveles hasta B1\n\nTres niveles para descubrir paso a paso. Solo B1.1 está activo ahora; A1 y A2 se muestran como ruta, sin prometer fechas.\n\nPróximamente\nA1\nA1.1 · A1.2 · A1.3\n\nEmpiezas desde cero y hablas de ti, tu familia y tu día.\n\nVer nivel ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/unidades/",
+      "url": "/unidades/",
+      "title": "Spanish with Mo · Unidades",
+      "h1": "Unidades A1.1 a B1.3",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": -16,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 24,
+          "y": 19,
+          "w": 42,
+          "h": 42,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 8,
+          "y": 72,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [
+        {
+          "t": "Inicio",
+          "w": 39,
+          "h": 44
+        }
+      ],
+      "smallCount": 1,
+      "navText": [
+        "Inicio",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas",
+        "Más"
+      ],
+      "active": [
+        {
+          "t": "Unidades",
+          "v": "page"
+        },
+        {
+          "t": "Unidades",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\n▾\nInicio\n›\nUnidades\nUnidades A1.1 a B1.3\n\nCada unidad tiene su propia página. B1.1 abre sus 8 sesiones; las demás quedan marcadas Próximamente.\n\nPróximamente\nA1.1\nA1.1\n\nVista breve · Próximamente\n\nVer unidad →\nPróximamente\nA1.2\nA1.2\n\nVista breve · Próximamente\n\nVe",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/expresiones/",
+      "url": "/es/expresiones/",
+      "title": "",
+      "h1": "404",
+      "lang": "",
+      "dir": "",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [],
+      "night": [],
+      "small": [],
+      "smallCount": 0,
+      "navText": [],
+      "active": [],
+      "broken": [],
+      "text": "404",
+      "consoleErr": [],
+      "netFail": [],
+      "netBad": [
+        "404 http://127.0.0.1:43473/es/expresiones/"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/es/videos/",
+      "url": "/es/videos/",
+      "title": "Vídeos · Spanish with Mo",
+      "h1": "Español en la calle",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [],
+      "night": [],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Niveles",
+        "Sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Cómo funciona",
+        "Preguntas",
+        "Entrar",
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [
+        {
+          "t": "Vídeos",
+          "v": "page"
+        }
+      ],
+      "broken": [
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/CoIL9IsJXiA/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/bQp-7WrU9ow/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/_F-6gxFsCtg/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/2WGnDrVPG8A/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/X0vBgA76qGY/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/tEU1bxbxpYQ/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/XGvdnpPCceQ/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/ArKVIJcAawM/hqdefault.jpg"
+      ],
+      "text": "Saltar al contenido\nSaltar al contenido\nSpanish with Mo\nNiveles\nSesiones\nExpresiones\nVídeos\nCómo funciona\nPreguntas\nبالعربي\nEntrar\nEspañol\n▾\n←\nVolver al inicio\n\nVÍDEOS\n\nEspañol en la calle\n\nGente real hablando, sin guion. Cada vídeo abre en YouTube para ver y escuchar a gente real hablando.\n\nA1.2 · ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": [
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/CoIL9IsJXiA/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/bQp-7WrU9ow/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/_F-6gxFsCtg/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/2WGnDrVPG8A/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/X0vBgA76qGY/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/tEU1bxbxpYQ/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/XGvdnpPCceQ/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/ArKVIJcAawM/hqdefault.jpg"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/es/test-nivel.html",
+      "url": "/es/test-nivel.html",
+      "title": "Test de nivel · Spanish with Mo",
+      "h1": "Test de nivel",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 86,
+          "y": 13,
+          "w": 42,
+          "h": 42,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 312,
+          "y": 10,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\n\nTEST DE NIVEL · HASTA B1\n\nTest de nivel\n\n21 tareas con temporizador en unos 12 a 20 minutos: lectura en voz alta grabada (5 frases), vocabulario y gramática (5 y 5), escucha difícil (3), escucha y repite (2) y tu grabación hablando.\n\nÍtems originales orientados p",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_ABORTED",
+        "net::ERR_ABORTED",
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": [
+        "404 http://127.0.0.1:43473/assets/swm-plugins.js?v=20261229-pluginsshape1",
+        "404 http://127.0.0.1:43473/assets/swm-placement.js?v=20261229-placementcore1"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/login/",
+      "url": "/login/",
+      "title": "Spanish with Mo · Entrar",
+      "h1": "Entrar",
+      "lang": "es",
+      "dir": "",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 36,
+          "y": 49,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [],
+      "small": [
+        {
+          "t": "reqWeb",
+          "w": 30,
+          "h": 48
+        }
+      ],
+      "smallCount": 1,
+      "navText": [],
+      "active": [],
+      "broken": [],
+      "text": "Saltar al formulario\nSpanish with Mo\nEntrar\n\nContinúa con Google o escribe tu correo o tu teléfono.\n\nContinuar con Google\no\nCorreo o teléfono\nContinuar\n\nNo se pudo cargar el acceso. No significa que no tengas cuenta ni acceso: puede ser tu conexión. Pulsa «Reintentar cargar el acceso».\n\nReintentar c",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "url": "/",
+      "title": "Spanish with Mo",
+      "h1": "Learn Spanish.\nHabla desde la primera sesión.",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 665,
+          "y": 10,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [
+        {
+          "t": "Niveles →",
+          "w": 84,
+          "h": 24
+        },
+        {
+          "t": "Unidades →",
+          "w": 103,
+          "h": 24
+        },
+        {
+          "t": "INPUT",
+          "w": 34,
+          "h": 54
+        }
+      ],
+      "smallCount": 3,
+      "navText": [
+        "1\nCómo funciona",
+        "2\nEl método",
+        "3\nQué recibes",
+        "4\nMuestra de una sesión",
+        "5\nNiveles",
+        "6\nReserva tu plaza",
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [
+        {
+          "t": "Spanish with Mo",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\n▾\nEntrar\n\n● ESCUELA DE ESPAÑOL POR ZOOM\n\nLearn Spanish.\nHabla desde la primera sesión.\n\nPara universitarios que quieren más oportunidades: entrevistas, trabajo, call center y vida diaria en español.\n\n8 sesiones publicadas, paso a paso\n\nVer el curso B1.1\nEntrar con",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/panel/",
+      "url": "/panel/",
+      "title": "Spanish with Mo · Mi panel",
+      "h1": "Mi panel",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 693,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Inicio",
+          "v": "page"
+        },
+        {
+          "t": "Inicio",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/aprendizaje/",
+      "url": "/aprendizaje/",
+      "title": "Spanish with Mo · Mi aprendizaje",
+      "h1": "Mi aprendizaje",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 693,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Mi aprendizaje",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/sesiones/",
+      "url": "/sesiones/",
+      "title": "Spanish with Mo · Niveles y sesiones",
+      "h1": "Niveles y sesiones",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 27,
+          "w": 42,
+          "h": 42,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 133,
+          "y": 23,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas",
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [
+        {
+          "t": "Mis sesiones",
+          "v": "page"
+        },
+        {
+          "t": "Sesiones",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Spanish with Mo\nHabla desde la primera sesión\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nEntrar\nSaltar al contenido\nMenú\nModo noche\nNIVELES › UNIDADES › SESIONES\nNivel",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/calendario/",
+      "url": "/calendario/",
+      "title": "Spanish with Mo · Calendario académico",
+      "h1": "Calendario académico",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 693,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Calendario",
+          "v": "page"
+        },
+        {
+          "t": "30Hoy",
+          "v": "date"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/mis-tareas/",
+      "url": "/mis-tareas/",
+      "title": "Spanish with Mo · Mis tareas",
+      "h1": "Mis tareas",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 693,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Tareas",
+          "v": "page"
+        },
+        {
+          "t": "Tareas",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/progreso/",
+      "url": "/progreso/",
+      "title": "Spanish with Mo · Progreso Académico",
+      "h1": "Progreso Académico",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 693,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Progreso",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/repaso/",
+      "url": "/repaso/",
+      "title": "Spanish with Mo · Repaso",
+      "h1": "Repaso",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 693,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Repaso",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/notificaciones/",
+      "url": "/notificaciones/",
+      "title": "Spanish with Mo · Notificaciones",
+      "h1": "Notificaciones",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 693,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Notificaciones",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/comunidad/",
+      "url": "/comunidad/",
+      "title": "Spanish with Mo · Comunidad de tu grupo",
+      "h1": "Comunidad de tu grupo",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 708,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Comunidad",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/asistente/",
+      "url": "/asistente/",
+      "title": "Spanish with Mo · Asistente",
+      "h1": "Asistente",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 693,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Asistente",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/perfil/",
+      "url": "/perfil/",
+      "title": "Spanish with Mo · Mi perfil",
+      "h1": "Mi perfil",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 693,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Perfil",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/configuracion/",
+      "url": "/configuracion/",
+      "title": "Spanish with Mo · Configuración de Cuenta",
+      "h1": "Configuración de Cuenta",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": -320,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 693,
+          "y": 8,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Mi perfil",
+        "Notificaciones",
+        "Resumen de pagos",
+        "Contacto administrativo",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ],
+      "active": [
+        {
+          "t": "Configuración",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/niveles/",
+      "url": "/niveles/",
+      "title": "Spanish with Mo · Niveles",
+      "h1": "Niveles hasta B1",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -31,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 24,
+          "y": 19,
+          "w": 42,
+          "h": 42,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 8,
+          "y": 72,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [
+        {
+          "t": "Inicio",
+          "w": 39,
+          "h": 44
+        }
+      ],
+      "smallCount": 1,
+      "navText": [
+        "Inicio",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas",
+        "Más"
+      ],
+      "active": [
+        {
+          "t": "Niveles",
+          "v": "page"
+        },
+        {
+          "t": "Niveles",
+          "v": "page"
+        },
+        {
+          "t": "Niveles",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\n▾\nInicio\n›\nNiveles\nNiveles hasta B1\n\nTres niveles para descubrir paso a paso. Solo B1.1 está activo ahora; A1 y A2 se muestran como ruta, sin prometer fechas.\n\nPróximamente\nA1\nA1.1 · A1.2 · A1.3\n\nEmpiezas desde cero y hablas de ti, tu familia y tu día.\n\nVer nivel ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/unidades/",
+      "url": "/unidades/",
+      "title": "Spanish with Mo · Unidades",
+      "h1": "Unidades A1.1 a B1.3",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -31,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 24,
+          "y": 19,
+          "w": 42,
+          "h": 42,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 8,
+          "y": 72,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [
+        {
+          "t": "Inicio",
+          "w": 39,
+          "h": 44
+        }
+      ],
+      "smallCount": 1,
+      "navText": [
+        "Inicio",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas",
+        "Más"
+      ],
+      "active": [
+        {
+          "t": "Unidades",
+          "v": "page"
+        },
+        {
+          "t": "Unidades",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\n▾\nInicio\n›\nUnidades\nUnidades A1.1 a B1.3\n\nCada unidad tiene su propia página. B1.1 abre sus 8 sesiones; las demás quedan marcadas Próximamente.\n\nPróximamente\nA1.1\nA1.1\n\nVista breve · Próximamente\n\nVer unidad →\nPróximamente\nA1.2\nA1.2\n\nVista breve · Próximamente\n\nVe",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/expresiones/",
+      "url": "/es/expresiones/",
+      "title": "",
+      "h1": "404",
+      "lang": "",
+      "dir": "",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [],
+      "night": [],
+      "small": [],
+      "smallCount": 0,
+      "navText": [],
+      "active": [],
+      "broken": [],
+      "text": "404",
+      "consoleErr": [],
+      "netFail": [],
+      "netBad": [
+        "404 http://127.0.0.1:43473/es/expresiones/"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/es/videos/",
+      "url": "/es/videos/",
+      "title": "Vídeos · Spanish with Mo",
+      "h1": "Español en la calle",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [],
+      "night": [],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Niveles",
+        "Sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Cómo funciona",
+        "Preguntas",
+        "Entrar",
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [
+        {
+          "t": "Vídeos",
+          "v": "page"
+        }
+      ],
+      "broken": [
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/CoIL9IsJXiA/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/bQp-7WrU9ow/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/_F-6gxFsCtg/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/2WGnDrVPG8A/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/X0vBgA76qGY/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/tEU1bxbxpYQ/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/XGvdnpPCceQ/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/ArKVIJcAawM/hqdefault.jpg"
+      ],
+      "text": "Saltar al contenido\nSaltar al contenido\nSpanish with Mo\nNiveles\nSesiones\nExpresiones\nVídeos\nCómo funciona\nPreguntas\nبالعربي\nEntrar\nEspañol\n▾\n←\nVolver al inicio\n\nVÍDEOS\n\nEspañol en la calle\n\nGente real hablando, sin guion. Cada vídeo abre en YouTube para ver y escuchar a gente real hablando.\n\nA1.2 · ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": [
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/CoIL9IsJXiA/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/bQp-7WrU9ow/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/_F-6gxFsCtg/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/2WGnDrVPG8A/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/X0vBgA76qGY/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/tEU1bxbxpYQ/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/XGvdnpPCceQ/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/ArKVIJcAawM/hqdefault.jpg"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/es/test-nivel.html",
+      "url": "/es/test-nivel.html",
+      "title": "Test de nivel · Spanish with Mo",
+      "h1": "Test de nivel",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 32,
+          "y": 11,
+          "w": 46,
+          "h": 46,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 607,
+          "y": 10,
+          "w": 48,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\n\nTEST DE NIVEL · HASTA B1\n\nTest de nivel\n\n21 tareas con temporizador en unos 12 a 20 minutos: lectura en voz alta grabada (5 frases), vocabulario y gramática (5 y 5), escucha difícil (3), escucha y repite (2) y tu grabación hablando.\n\nÍtems originales orientados p",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_ABORTED",
+        "net::ERR_ABORTED",
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": [
+        "404 http://127.0.0.1:43473/assets/swm-placement.js?v=20261229-placementcore1",
+        "404 http://127.0.0.1:43473/assets/swm-plugins.js?v=20261229-pluginsshape1"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/login/",
+      "url": "/login/",
+      "title": "Spanish with Mo · Entrar",
+      "h1": "Entrar",
+      "lang": "es",
+      "dir": "",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 189,
+          "y": 69,
+          "w": 52,
+          "h": 52,
+          "vis": true
+        }
+      ],
+      "night": [],
+      "small": [
+        {
+          "t": "reqWeb",
+          "w": 30,
+          "h": 48
+        }
+      ],
+      "smallCount": 1,
+      "navText": [],
+      "active": [],
+      "broken": [],
+      "text": "Saltar al formulario\nSpanish with Mo\nEntrar\n\nContinúa con Google o escribe tu correo o tu teléfono.\n\nContinuar con Google\no\nCorreo o teléfono\nContinuar\n\nNo se pudo cargar el acceso. No significa que no tengas cuenta ni acceso: puede ser tu conexión. Pulsa «Reintentar cargar el acceso».\n\nReintentar c",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "url": "/",
+      "title": "Spanish with Mo",
+      "h1": "Learn Spanish.\nHabla desde la primera sesión.",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1268,
+          "y": 10,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [
+        {
+          "t": "Niveles →",
+          "w": 84,
+          "h": 24
+        },
+        {
+          "t": "Unidades →",
+          "w": 103,
+          "h": 24
+        },
+        {
+          "t": "INPUT",
+          "w": 34,
+          "h": 54
+        }
+      ],
+      "smallCount": 3,
+      "navText": [
+        "Expresiones",
+        "Vídeos",
+        "Cómo funciona",
+        "Test de nivel",
+        "Preguntas",
+        "1\nCómo funciona",
+        "2\nEl método",
+        "3\nQué recibes",
+        "4\nMuestra de una sesión",
+        "5\nNiveles",
+        "6\nReserva tu plaza",
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [
+        {
+          "t": "Spanish with Mo",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nNiveles\nExpresiones\nVídeos\nCómo funciona\nTest de nivel\nPreguntas\nEspañol\n▾\nEntrar\nModo noche\n\n● ESCUELA DE ESPAÑOL POR ZOOM\n\nLearn Spanish.\nHabla desde la primera sesión.\n\nPara universitarios que quieren más oportunidades: entrevistas, trabajo, call center y vida ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/panel/",
+      "url": "/panel/",
+      "title": "Spanish with Mo · Mi panel",
+      "h1": "Mi panel",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1263,
+          "y": 8,
+          "w": 134,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración"
+      ],
+      "active": [
+        {
+          "t": "Inicio",
+          "v": "page"
+        },
+        {
+          "t": "Inicio",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/aprendizaje/",
+      "url": "/aprendizaje/",
+      "title": "Spanish with Mo · Mi aprendizaje",
+      "h1": "Mi aprendizaje",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1264,
+          "y": 8,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración"
+      ],
+      "active": [
+        {
+          "t": "Mi aprendizaje",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/sesiones/",
+      "url": "/sesiones/",
+      "title": "Spanish with Mo · Niveles y sesiones",
+      "h1": "Niveles y sesiones",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 27,
+          "w": 42,
+          "h": 42,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 356,
+          "y": 40,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [
+        {
+          "t": "Mis sesiones",
+          "v": "page"
+        },
+        {
+          "t": "Sesiones",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Spanish with Mo\nHabla desde la primera sesión\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nEntrar\nSaltar al contenido\nModo noche\nNIVELES › UNIDADES › SESIONES\nNiveles y ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/calendario/",
+      "url": "/calendario/",
+      "title": "Spanish with Mo · Calendario académico",
+      "h1": "Calendario académico",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1264,
+          "y": 8,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración"
+      ],
+      "active": [
+        {
+          "t": "Calendario",
+          "v": "page"
+        },
+        {
+          "t": "30Hoy",
+          "v": "date"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/mis-tareas/",
+      "url": "/mis-tareas/",
+      "title": "Spanish with Mo · Mis tareas",
+      "h1": "Mis tareas",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1264,
+          "y": 8,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración"
+      ],
+      "active": [
+        {
+          "t": "Tareas",
+          "v": "page"
+        },
+        {
+          "t": "Tareas",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/progreso/",
+      "url": "/progreso/",
+      "title": "Spanish with Mo · Progreso Académico",
+      "h1": "Progreso Académico",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1264,
+          "y": 8,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración"
+      ],
+      "active": [
+        {
+          "t": "Progreso",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/repaso/",
+      "url": "/repaso/",
+      "title": "Spanish with Mo · Repaso",
+      "h1": "Repaso",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1264,
+          "y": 8,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración"
+      ],
+      "active": [
+        {
+          "t": "Repaso",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/notificaciones/",
+      "url": "/notificaciones/",
+      "title": "Spanish with Mo · Notificaciones",
+      "h1": "Notificaciones",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1264,
+          "y": 8,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración"
+      ],
+      "active": [
+        {
+          "t": "Notificaciones",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/comunidad/",
+      "url": "/comunidad/",
+      "title": "Spanish with Mo · Comunidad de tu grupo",
+      "h1": "Comunidad de tu grupo",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1278,
+          "y": 8,
+          "w": 134,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración"
+      ],
+      "active": [
+        {
+          "t": "Comunidad",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/asistente/",
+      "url": "/asistente/",
+      "title": "Spanish with Mo · Asistente",
+      "h1": "Asistente",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1264,
+          "y": 8,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración"
+      ],
+      "active": [
+        {
+          "t": "Asistente",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/perfil/",
+      "url": "/perfil/",
+      "title": "Spanish with Mo · Mi perfil",
+      "h1": "Mi perfil",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1264,
+          "y": 8,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración"
+      ],
+      "active": [
+        {
+          "t": "Perfil",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/configuracion/",
+      "url": "/configuracion/",
+      "title": "Spanish with Mo · Configuración de Cuenta",
+      "h1": "Configuración de Cuenta",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 48,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1264,
+          "y": 8,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Mi perfil",
+        "Notificaciones",
+        "Resumen de pagos",
+        "Contacto administrativo"
+      ],
+      "active": [
+        {
+          "t": "Configuración",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nPanel del estudiante\nAPRENDE\nInicio\nMi aprendizaje\nNiveles\nUnidades\nMis sesiones\nTU CURSO\nCalendario\nTareas\nProgreso\nRepaso\nNotificaciones\nComunidad\nCUENTA\nAsistente\nPerfil\nConfiguración\nEspañol\n▾\nSalir · Cerrar sesión\nSpanish with Mo\nA\nAlumno de prueba\nB1.1 · B1.",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/niveles/",
+      "url": "/niveles/",
+      "title": "Spanish with Mo · Niveles",
+      "h1": "Niveles hasta B1",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -31,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 143,
+          "y": 23,
+          "w": 42,
+          "h": 42,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 8,
+          "y": 80,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [
+        {
+          "t": "Inicio",
+          "w": 39,
+          "h": 44
+        }
+      ],
+      "smallCount": 1,
+      "navText": [
+        "Inicio",
+        "Niveles",
+        "Unidades",
+        "Sesiones",
+        "Inicio"
+      ],
+      "active": [
+        {
+          "t": "Niveles",
+          "v": "page"
+        },
+        {
+          "t": "Niveles",
+          "v": "page"
+        },
+        {
+          "t": "Niveles",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nInicio\nNiveles\nUnidades\nSesiones\nModo noche\nEspañol\n▾\nInicio\n›\nNiveles\nNiveles hasta B1\n\nTres niveles para descubrir paso a paso. Solo B1.1 está activo ahora; A1 y A2 se muestran como ruta, sin prometer fechas.\n\nPróximamente\nA1\nA1.1 · A1.2 · A1.3\n\nEmpiezas desde c",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/unidades/",
+      "url": "/unidades/",
+      "title": "Spanish with Mo · Unidades",
+      "h1": "Unidades A1.1 a B1.3",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -31,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 143,
+          "y": 23,
+          "w": 42,
+          "h": 42,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 8,
+          "y": 80,
+          "w": 133,
+          "h": 48,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [
+        {
+          "t": "Inicio",
+          "w": 39,
+          "h": 44
+        }
+      ],
+      "smallCount": 1,
+      "navText": [
+        "Inicio",
+        "Niveles",
+        "Unidades",
+        "Sesiones",
+        "Inicio"
+      ],
+      "active": [
+        {
+          "t": "Unidades",
+          "v": "page"
+        },
+        {
+          "t": "Unidades",
+          "v": "page"
+        }
+      ],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nInicio\nNiveles\nUnidades\nSesiones\nModo noche\nEspañol\n▾\nInicio\n›\nUnidades\nUnidades A1.1 a B1.3\n\nCada unidad tiene su propia página. B1.1 abre sus 8 sesiones; las demás quedan marcadas Próximamente.\n\nPróximamente\nA1.1\nA1.1\n\nVista breve · Próximamente\n\nVer unidad →\nPr",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/expresiones/",
+      "url": "/es/expresiones/",
+      "title": "",
+      "h1": "404",
+      "lang": "",
+      "dir": "",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "logos": [],
+      "night": [],
+      "small": [],
+      "smallCount": 0,
+      "navText": [],
+      "active": [],
+      "broken": [],
+      "text": "404",
+      "consoleErr": [],
+      "netFail": [],
+      "netBad": [
+        "404 http://127.0.0.1:43473/es/expresiones/"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/es/videos/",
+      "url": "/es/videos/",
+      "title": "Vídeos · Spanish with Mo",
+      "h1": "Español en la calle",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [],
+      "night": [],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Niveles",
+        "Sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Cómo funciona",
+        "Preguntas",
+        "Entrar",
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [
+        {
+          "t": "Vídeos",
+          "v": "page"
+        }
+      ],
+      "broken": [
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/CoIL9IsJXiA/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/bQp-7WrU9ow/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/_F-6gxFsCtg/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/2WGnDrVPG8A/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/X0vBgA76qGY/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/tEU1bxbxpYQ/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/XGvdnpPCceQ/hqdefault.jpg",
+        "http://127.0.0.1:43473/cdn-cgi/image/width=480,format=auto,quality=75/https://i.ytimg.com/vi/ArKVIJcAawM/hqdefault.jpg"
+      ],
+      "text": "Saltar al contenido\nSaltar al contenido\nSpanish with Mo\nNiveles\nSesiones\nExpresiones\nVídeos\nCómo funciona\nPreguntas\nبالعربي\nEntrar\nEspañol\n▾\n←\nVolver al inicio\n\nVÍDEOS\n\nEspañol en la calle\n\nGente real hablando, sin guion. Cada vídeo abre en YouTube para ver y escuchar a gente real hablando.\n\nA1.2 · ",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": [
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/CoIL9IsJXiA/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/bQp-7WrU9ow/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/_F-6gxFsCtg/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/2WGnDrVPG8A/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/X0vBgA76qGY/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/tEU1bxbxpYQ/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/XGvdnpPCceQ/hqdefault.jpg",
+        "404 http://127.0.0.1:43473/cdn-cgi/image/width=320,format=auto,quality=75/https://i.ytimg.com/vi/ArKVIJcAawM/hqdefault.jpg"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/es/test-nivel.html",
+      "url": "/es/test-nivel.html",
+      "title": "Test de nivel · Spanish with Mo",
+      "h1": "Test de nivel",
+      "lang": "es",
+      "dir": "ltr",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 283,
+          "y": 13,
+          "w": 46,
+          "h": 46,
+          "vis": true
+        }
+      ],
+      "night": [
+        {
+          "id": "swm-theme-btn",
+          "cls": "swm-theme-btn",
+          "x": 1009,
+          "y": 14,
+          "w": 133,
+          "h": 44,
+          "vis": true,
+          "pressed": "false"
+        }
+      ],
+      "small": [],
+      "smallCount": 0,
+      "navText": [
+        "Sesiones",
+        "Expresiones",
+        "Entrar",
+        "A1 · Principiante",
+        "A2 · Elemental",
+        "B1 · Intermedio",
+        "Curso B1.1 · 8 sesiones",
+        "Expresiones",
+        "Vídeos",
+        "Test de nivel",
+        "Preguntas frecuentes",
+        "Entrar",
+        "Solicitar acceso",
+        "Contacto",
+        "Privacidad"
+      ],
+      "active": [],
+      "broken": [],
+      "text": "Saltar al contenido\nSpanish with Mo\nSesiones\nExpresiones\nEntrar\nEspañol\n▾\nModo noche\n\nTEST DE NIVEL · HASTA B1\n\nTest de nivel\n\n21 tareas con temporizador en unos 12 a 20 minutos: lectura en voz alta grabada (5 frases), vocabulario y gramática (5 y 5), escucha difícil (3), escucha y repite (2) y tu g",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_ABORTED",
+        "net::ERR_ABORTED",
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": [
+        "404 http://127.0.0.1:43473/assets/swm-plugins.js?v=20261229-pluginsshape1",
+        "404 http://127.0.0.1:43473/assets/swm-placement.js?v=20261229-placementcore1"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/login/",
+      "url": "/login/",
+      "title": "Spanish with Mo · Entrar",
+      "h1": "Entrar",
+      "lang": "es",
+      "dir": "",
+      "overflow": -15,
+      "bodyOverflow": -15,
+      "logos": [
+        {
+          "src": "/assets/logo-mo.png",
+          "x": 525,
+          "y": 69,
+          "w": 52,
+          "h": 52,
+          "vis": true
+        }
+      ],
+      "night": [],
+      "small": [
+        {
+          "t": "reqWeb",
+          "w": 30,
+          "h": 48
+        }
+      ],
+      "smallCount": 1,
+      "navText": [],
+      "active": [],
+      "broken": [],
+      "text": "Saltar al formulario\nSpanish with Mo\nEntrar\n\nContinúa con Google o escribe tu correo o tu teléfono.\n\nContinuar con Google\no\nCorreo o teléfono\nContinuar\n\nNo se pudo cargar el acceso. No significa que no tengas cuenta ni acceso: puede ser tu conexión. Pulsa «Reintentar cargar el acceso».\n\nReintentar c",
+      "consoleErr": [],
+      "netFail": [
+        "net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "netBad": []
+    }
+  ],
+  "homeInteract": {
+    "buttons": [
+      {
+        "id": "",
+        "t": "Niveles",
+        "label": null,
+        "expanded": "false"
+      },
+      {
+        "id": "",
+        "t": "▾",
+        "label": "Idioma / Language / اللغة",
+        "expanded": "false"
+      },
+      {
+        "id": "",
+        "t": "Español ES",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "English EN",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "العربية AR",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "",
+        "label": "Abrir menú",
+        "expanded": "false"
+      },
+      {
+        "id": "swm-theme-btn",
+        "t": "",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "A1 Principiante",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "A2 Elemental",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "B1 Intermedio",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Conversación",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Empiezo desde cero",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Sé algunas frases",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Puedo conversar",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "No estoy seguro",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Enviar mi solicitud",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "reservaWa",
+        "t": "Enviar por WhatsApp",
+        "label": null,
+        "expanded": null
+      }
+    ],
+    "afterBurger": {
+      "expanded": "true",
+      "active": true,
+      "visibleLinks": [
+        "Saltar al contenido",
+        "Spanish with Mo",
+        "Expresiones",
+        "Vídeos",
+        "Cómo funciona",
+        "Test de nivel",
+        "Preguntas",
+        "Entrar",
+        "Ver el curso B1.1",
+        "Entrar con mi cuenta",
+        "1\nCómo funciona",
+        "2\nEl método",
+        "3\nQué recibes",
+        "4\nMuestra de una sesión",
+        "5\nNiveles",
+        "6\nReserva tu plaza",
+        "Hacer el test de nivel",
+        "Hacer el test de nivel",
+        "Ver preguntas frecuentes",
+        "A1.1\nPRÓXIMAMENTE",
+        "A1.2\nPRÓXIMAMENTE",
+        "A1.3\nPRÓXIMAMENTE",
+        "A2.1\nPRÓXIMAMENTE",
+        "A2.2\nPRÓXIMAMENTE",
+        "A2.3\nPRÓXIMAMENTE",
+        "B1.1\nPUBLICADO · 8 SESIONES",
+        "B1.2\nPRÓXIMAMENTE",
+        "B1.3\nPRÓXIMAMENTE",
+        "Niveles →",
+        "Unidades →",
+        "Entrar con mi cuenta",
+        "Pedir acceso",
+        "Entrar con mi cuenta",
+        "Pedir acceso",
+        "Entrar con mi cuenta",
+        "Pedir acceso",
+        "Entrar con mi cuenta",
+        "Pedir acceso",
+        "Entrar con mi cuenta",
+        "Pedir acceso"
+      ]
+    },
+    "afterEscape": {
+      "expanded": "false"
+    }
+  },
+  "panelInteract": {
+    "buttons": [
+      {
+        "id": "",
+        "t": "Español\n▾",
+        "label": "Idioma / Language / اللغة",
+        "expanded": "false"
+      },
+      {
+        "id": "",
+        "t": "Español ES",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "English EN",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "العربية AR",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "logout",
+        "t": "Salir · Cerrar sesión",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "burger",
+        "t": "",
+        "label": "Abrir menú",
+        "expanded": "false"
+      },
+      {
+        "id": "bellBtn",
+        "t": "",
+        "label": "Notificaciones",
+        "expanded": "false"
+      },
+      {
+        "id": "bellReadAll",
+        "t": "Marcar leídas",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "swm-theme-btn",
+        "t": "",
+        "label": null,
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Aún no abierta",
+        "label": "Sesión 02: aún no abierta",
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Aún no abierta",
+        "label": "Sesión 03: aún no abierta",
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Aún no abierta",
+        "label": "Sesión 04: aún no abierta",
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Aún no abierta",
+        "label": "Sesión 05: aún no abierta",
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Aún no abierta",
+        "label": "Sesión 06: aún no abierta",
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Aún no abierta",
+        "label": "Sesión 07: aún no abierta",
+        "expanded": null
+      },
+      {
+        "id": "",
+        "t": "Aún no abierta",
+        "label": "Sesión 08: aún no abierta",
+        "expanded": null
+      },
+      {
+        "id": "mobileMore",
+        "t": "Más",
+        "label": null,
+        "expanded": "false"
+      }
+    ],
+    "afterMore": {
+      "expanded": "true",
+      "links": [
+        "Saltar al contenido",
+        "Spanish with Mo\nPanel del estudiante",
+        "Inicio",
+        "Mi aprendizaje",
+        "Niveles",
+        "Unidades",
+        "Mis sesiones",
+        "Calendario",
+        "Tareas",
+        "Progreso",
+        "Repaso",
+        "Notificaciones",
+        "Comunidad",
+        "Asistente",
+        "Perfil",
+        "Configuración",
+        "Ir a Repaso\n→",
+        "Calendario",
+        "Repaso de 5 min",
+        "Ver mi progreso →",
+        "Abrir sesión\n→",
+        "Inicio",
+        "Niveles",
+        "Sesiones",
+        "Tareas"
+      ]
+    },
+    "afterEscape": {
+      "expanded": "false"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "dir": "rtl",
+    "overflow": 0,
+    "h1": "اتعلم إسباني.\nاتكلم من أول جلسة.",
+    "nav": [
+      "تخطي للمحتوى",
+      "Spanish with Mo",
+      "دخول",
+      "شوف كورس B1.1",
+      "ادخل بحسابي",
+      "1\nبيشتغل إزاي",
+      "2\nالطريقة",
+      "3\nهتاخد إيه",
+      "4\nنموذج جلسة",
+      "5\nالمستويات",
+      "6\nاحجز مكانك",
+      "اعمل اختبار المستوى",
+      "اعمل اختبار المستوى",
+      "شوف الأسئلة الشائعة",
+      "A1.1\nقريبًا",
+      "A1.2\nقريبًا",
+      "A1.3\nقريبًا",
+      "A2.1\nقريبًا",
+      "A2.2\nقريبًا",
+      "A2.3\nقريبًا",
+      "B1.1\nمنشور · 8 جلسات",
+      "B1.2\nقريبًا",
+      "B1.3\nقريبًا",
+      "المستويات →",
+      "الوحدات →",
+      "ادخل بحسابي",
+      "اطلب الدخول",
+      "ادخل بحسابي",
+      "اطلب الدخول",
+      "ادخل بحسابي"
+    ]
+  }
+}

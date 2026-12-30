@@ -160,3 +160,7 @@ html[data-swm-theme="dark"] #m.err,html[data-swm-theme="dark"] #reqM.err{color:#
 html[data-swm-theme="dark"] #m.ok,html[data-swm-theme="dark"] #reqM.ok{color:#7EE2A8}
 .auth-card .resend-sms{width:auto;min-height:44px;margin:-8px 0 16px;padding:8px 14px;border:1px solid #C99A2E;background:#fff;color:#0F2744;font-size:14px}
 html[data-swm-theme="dark"] .auth-card .resend-sms{background:#0D0D0D;color:#E3C565}
+
+/* fix-all-20261230: theme visible dentro de la tarjeta (antes float oculto por contract) */
+.auth-card{position:relative}.auth-brand{margin-inline-end:132px}.auth-card #swm-theme-btn{position:absolute;top:16px;inset-inline-end:16px;width:auto;min-height:44px;padding:10px 14px}
+@media(max-width:520px){.auth-brand{margin-inline-end:56px}.auth-card #swm-theme-btn{top:12px;inset-inline-end:12px;width:48px;height:48px;padding:0}.auth-card #swm-theme-btn span{display:none}}

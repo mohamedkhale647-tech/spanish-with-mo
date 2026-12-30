@@ -1,0 +1,1362 @@
+{
+  "base": "http://127.0.0.1:36501",
+  "note": "local synthetic public/ tree, not deployed authenticated preview",
+  "results": [
+    {
+      "width": 390,
+      "route": "/",
+      "url": "/",
+      "title": "Spanish with Mo",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "overflow": 0,
+      "theme": {
+        "x": 310,
+        "y": 66,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Spanish with Mo"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/panel/",
+      "url": "/panel/",
+      "title": "Spanish with Mo · Mi panel",
+      "h1": "Mi panel",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Inicio",
+        "Inicio"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/aprendizaje/",
+      "url": "/aprendizaje/",
+      "title": "Spanish with Mo · Mi aprendizaje",
+      "h1": "Mi aprendizaje",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Mi aprendizaje"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/sesiones/",
+      "url": "/sesiones/",
+      "title": "Spanish with Mo · Niveles y sesiones",
+      "h1": "Niveles y sesiones",
+      "overflow": 0,
+      "theme": {
+        "x": 133,
+        "y": 23,
+        "w": 129,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Mis sesiones",
+        "Sesiones"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/calendario/",
+      "url": "/calendario/",
+      "title": "Spanish with Mo · Calendario académico",
+      "h1": "Calendario académico",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Calendario"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/mis-tareas/",
+      "url": "/mis-tareas/",
+      "title": "Spanish with Mo · Mis tareas",
+      "h1": "Mis tareas",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Tareas",
+        "Tareas"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/progreso/",
+      "url": "/progreso/",
+      "title": "Spanish with Mo · Progreso Académico",
+      "h1": "Progreso Académico",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Progreso"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/repaso/",
+      "url": "/repaso/",
+      "title": "Spanish with Mo · Repaso",
+      "h1": "Repaso",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Repaso"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/notificaciones/",
+      "url": "/notificaciones/",
+      "title": "Spanish with Mo · Notificaciones",
+      "h1": "Notificaciones",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Notificaciones"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/comunidad/",
+      "url": "/comunidad/",
+      "title": "Spanish with Mo · Comunidad de tu grupo",
+      "h1": "Comunidad de tu grupo",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Comunidad"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/asistente/",
+      "url": "/asistente/",
+      "title": "Spanish with Mo · Asistente",
+      "h1": "Asistente",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Asistente"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/perfil/",
+      "url": "/perfil/",
+      "title": "Spanish with Mo · Mi perfil",
+      "h1": "Mi perfil",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Perfil"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/configuracion/",
+      "url": "/configuracion/",
+      "title": "Spanish with Mo · Configuración de Cuenta",
+      "h1": "Configuración de Cuenta",
+      "overflow": 0,
+      "theme": {
+        "x": 330,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Configuración"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/niveles/",
+      "url": "/niveles/",
+      "title": "Spanish with Mo · Niveles",
+      "h1": "Niveles hasta B1",
+      "overflow": 0,
+      "theme": {
+        "x": 318,
+        "y": 16,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Niveles",
+        "Niveles",
+        "Niveles"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/unidades/",
+      "url": "/unidades/",
+      "title": "Spanish with Mo · Unidades",
+      "h1": "Unidades A1.1 a B1.3",
+      "overflow": 0,
+      "theme": {
+        "x": 318,
+        "y": 16,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Unidades",
+        "Unidades"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/expresiones/",
+      "url": "/es/expresiones/",
+      "title": "Expresiones · Spanish with Mo",
+      "h1": "Expresiones",
+      "overflow": 0,
+      "theme": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "vis": false
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/es/videos/",
+      "url": "/es/videos/",
+      "title": "Vídeos · Spanish with Mo",
+      "h1": "Español en la calle",
+      "overflow": 0,
+      "theme": null,
+      "themeCount": 0,
+      "small": [],
+      "broken": 8,
+      "active": [
+        "Vídeos"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/es/test-nivel.html",
+      "url": "/es/test-nivel.html",
+      "title": "Test de nivel · Spanish with Mo",
+      "h1": "Test de nivel",
+      "overflow": 0,
+      "theme": {
+        "x": 312,
+        "y": 10,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 390,
+      "route": "/login/",
+      "url": "/login/",
+      "title": "Spanish with Mo · Entrar",
+      "h1": "Entrar",
+      "overflow": 0,
+      "theme": {
+        "x": 314,
+        "y": 37,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": [
+        "404 /api/access-cookie"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "url": "/",
+      "title": "Spanish with Mo",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "overflow": 0,
+      "theme": {
+        "x": 665,
+        "y": 10,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Spanish with Mo"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/panel/",
+      "url": "/panel/",
+      "title": "Spanish with Mo · Mi panel",
+      "h1": "Mi panel",
+      "overflow": 0,
+      "theme": {
+        "x": 693,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Inicio",
+        "Inicio"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/aprendizaje/",
+      "url": "/aprendizaje/",
+      "title": "Spanish with Mo · Mi aprendizaje",
+      "h1": "Mi aprendizaje",
+      "overflow": 0,
+      "theme": {
+        "x": 693,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Mi aprendizaje"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/sesiones/",
+      "url": "/sesiones/",
+      "title": "Spanish with Mo · Niveles y sesiones",
+      "h1": "Niveles y sesiones",
+      "overflow": 0,
+      "theme": {
+        "x": 133,
+        "y": 23,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Mis sesiones",
+        "Sesiones"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/calendario/",
+      "url": "/calendario/",
+      "title": "Spanish with Mo · Calendario académico",
+      "h1": "Calendario académico",
+      "overflow": 0,
+      "theme": {
+        "x": 693,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Calendario"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/mis-tareas/",
+      "url": "/mis-tareas/",
+      "title": "Spanish with Mo · Mis tareas",
+      "h1": "Mis tareas",
+      "overflow": 0,
+      "theme": {
+        "x": 693,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Tareas",
+        "Tareas"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/progreso/",
+      "url": "/progreso/",
+      "title": "Spanish with Mo · Progreso Académico",
+      "h1": "Progreso Académico",
+      "overflow": 0,
+      "theme": {
+        "x": 693,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Progreso"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/repaso/",
+      "url": "/repaso/",
+      "title": "Spanish with Mo · Repaso",
+      "h1": "Repaso",
+      "overflow": 0,
+      "theme": {
+        "x": 693,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Repaso"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/notificaciones/",
+      "url": "/notificaciones/",
+      "title": "Spanish with Mo · Notificaciones",
+      "h1": "Notificaciones",
+      "overflow": 0,
+      "theme": {
+        "x": 693,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Notificaciones"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/comunidad/",
+      "url": "/comunidad/",
+      "title": "Spanish with Mo · Comunidad de tu grupo",
+      "h1": "Comunidad de tu grupo",
+      "overflow": 0,
+      "theme": {
+        "x": 708,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Comunidad"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/asistente/",
+      "url": "/asistente/",
+      "title": "Spanish with Mo · Asistente",
+      "h1": "Asistente",
+      "overflow": 0,
+      "theme": {
+        "x": 693,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Asistente"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/perfil/",
+      "url": "/perfil/",
+      "title": "Spanish with Mo · Mi perfil",
+      "h1": "Mi perfil",
+      "overflow": 0,
+      "theme": {
+        "x": 693,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Perfil"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/configuracion/",
+      "url": "/configuracion/",
+      "title": "Spanish with Mo · Configuración de Cuenta",
+      "h1": "Configuración de Cuenta",
+      "overflow": 0,
+      "theme": {
+        "x": 693,
+        "y": 8,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Configuración"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/niveles/",
+      "url": "/niveles/",
+      "title": "Spanish with Mo · Niveles",
+      "h1": "Niveles hasta B1",
+      "overflow": 0,
+      "theme": {
+        "x": 681,
+        "y": 16,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Niveles",
+        "Niveles",
+        "Niveles"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/unidades/",
+      "url": "/unidades/",
+      "title": "Spanish with Mo · Unidades",
+      "h1": "Unidades A1.1 a B1.3",
+      "overflow": 0,
+      "theme": {
+        "x": 681,
+        "y": 16,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Unidades",
+        "Unidades"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/expresiones/",
+      "url": "/es/expresiones/",
+      "title": "Expresiones · Spanish with Mo",
+      "h1": "Expresiones",
+      "overflow": 0,
+      "theme": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "vis": false
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/es/videos/",
+      "url": "/es/videos/",
+      "title": "Vídeos · Spanish with Mo",
+      "h1": "Español en la calle",
+      "overflow": 0,
+      "theme": null,
+      "themeCount": 0,
+      "small": [],
+      "broken": 8,
+      "active": [
+        "Vídeos"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/es/test-nivel.html",
+      "url": "/es/test-nivel.html",
+      "title": "Test de nivel · Spanish with Mo",
+      "h1": "Test de nivel",
+      "overflow": 0,
+      "theme": {
+        "x": 607,
+        "y": 10,
+        "w": 48,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 768,
+      "route": "/login/",
+      "url": "/login/",
+      "title": "Spanish with Mo · Entrar",
+      "h1": "Entrar",
+      "overflow": 0,
+      "theme": {
+        "x": 426,
+        "y": 53,
+        "w": 154,
+        "h": 47,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": [
+        "404 /api/access-cookie"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "url": "/",
+      "title": "Spanish with Mo",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "overflow": 0,
+      "theme": {
+        "x": 1268,
+        "y": 10,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Spanish with Mo"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/panel/",
+      "url": "/panel/",
+      "title": "Spanish with Mo · Mi panel",
+      "h1": "Mi panel",
+      "overflow": 0,
+      "theme": {
+        "x": 1263,
+        "y": 8,
+        "w": 134,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Inicio",
+        "Inicio"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/aprendizaje/",
+      "url": "/aprendizaje/",
+      "title": "Spanish with Mo · Mi aprendizaje",
+      "h1": "Mi aprendizaje",
+      "overflow": 0,
+      "theme": {
+        "x": 1264,
+        "y": 8,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Mi aprendizaje"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/sesiones/",
+      "url": "/sesiones/",
+      "title": "Spanish with Mo · Niveles y sesiones",
+      "h1": "Niveles y sesiones",
+      "overflow": 0,
+      "theme": {
+        "x": 356,
+        "y": 40,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Mis sesiones",
+        "Sesiones"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/calendario/",
+      "url": "/calendario/",
+      "title": "Spanish with Mo · Calendario académico",
+      "h1": "Calendario académico",
+      "overflow": 0,
+      "theme": {
+        "x": 1264,
+        "y": 8,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Calendario"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/mis-tareas/",
+      "url": "/mis-tareas/",
+      "title": "Spanish with Mo · Mis tareas",
+      "h1": "Mis tareas",
+      "overflow": 0,
+      "theme": {
+        "x": 1264,
+        "y": 8,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Tareas",
+        "Tareas"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/progreso/",
+      "url": "/progreso/",
+      "title": "Spanish with Mo · Progreso Académico",
+      "h1": "Progreso Académico",
+      "overflow": 0,
+      "theme": {
+        "x": 1264,
+        "y": 8,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Progreso"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/repaso/",
+      "url": "/repaso/",
+      "title": "Spanish with Mo · Repaso",
+      "h1": "Repaso",
+      "overflow": 0,
+      "theme": {
+        "x": 1264,
+        "y": 8,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Repaso"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/notificaciones/",
+      "url": "/notificaciones/",
+      "title": "Spanish with Mo · Notificaciones",
+      "h1": "Notificaciones",
+      "overflow": 0,
+      "theme": {
+        "x": 1264,
+        "y": 8,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Notificaciones"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/comunidad/",
+      "url": "/comunidad/",
+      "title": "Spanish with Mo · Comunidad de tu grupo",
+      "h1": "Comunidad de tu grupo",
+      "overflow": 0,
+      "theme": {
+        "x": 1278,
+        "y": 8,
+        "w": 134,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Comunidad"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/asistente/",
+      "url": "/asistente/",
+      "title": "Spanish with Mo · Asistente",
+      "h1": "Asistente",
+      "overflow": 0,
+      "theme": {
+        "x": 1264,
+        "y": 8,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Asistente"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/perfil/",
+      "url": "/perfil/",
+      "title": "Spanish with Mo · Mi perfil",
+      "h1": "Mi perfil",
+      "overflow": 0,
+      "theme": {
+        "x": 1264,
+        "y": 8,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Perfil"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/configuracion/",
+      "url": "/configuracion/",
+      "title": "Spanish with Mo · Configuración de Cuenta",
+      "h1": "Configuración de Cuenta",
+      "overflow": 0,
+      "theme": {
+        "x": 1264,
+        "y": 8,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Configuración"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/niveles/",
+      "url": "/niveles/",
+      "title": "Spanish with Mo · Niveles",
+      "h1": "Niveles hasta B1",
+      "overflow": 0,
+      "theme": {
+        "x": 1149,
+        "y": 20,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Niveles",
+        "Niveles",
+        "Niveles"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/unidades/",
+      "url": "/unidades/",
+      "title": "Spanish with Mo · Unidades",
+      "h1": "Unidades A1.1 a B1.3",
+      "overflow": 0,
+      "theme": {
+        "x": 1149,
+        "y": 20,
+        "w": 133,
+        "h": 48,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [
+        "Unidades",
+        "Unidades"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/expresiones/",
+      "url": "/es/expresiones/",
+      "title": "Expresiones · Spanish with Mo",
+      "h1": "Expresiones",
+      "overflow": 0,
+      "theme": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "vis": false
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/es/videos/",
+      "url": "/es/videos/",
+      "title": "Vídeos · Spanish with Mo",
+      "h1": "Español en la calle",
+      "overflow": 0,
+      "theme": null,
+      "themeCount": 0,
+      "small": [],
+      "broken": 8,
+      "active": [
+        "Vídeos"
+      ],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/es/test-nivel.html",
+      "url": "/es/test-nivel.html",
+      "title": "Test de nivel · Spanish with Mo",
+      "h1": "Test de nivel",
+      "overflow": 0,
+      "theme": {
+        "x": 1009,
+        "y": 14,
+        "w": 133,
+        "h": 44,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": []
+    },
+    {
+      "width": 1440,
+      "route": "/login/",
+      "url": "/login/",
+      "title": "Spanish with Mo · Entrar",
+      "h1": "Entrar",
+      "overflow": 0,
+      "theme": {
+        "x": 762,
+        "y": 53,
+        "w": 154,
+        "h": 47,
+        "vis": true
+      },
+      "themeCount": 1,
+      "small": [],
+      "broken": 0,
+      "active": [],
+      "loginErr": false,
+      "consoleErr": 0,
+      "netBad": [
+        "404 /api/access-cookie"
+      ]
+    }
+  ]
+}

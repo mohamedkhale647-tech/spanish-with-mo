@@ -27,7 +27,7 @@ const API = {
   "/api/chat/messages": () => json({ ok: true, messages: [], disabled: true }),
   "/api/search": () => json({ ok: true, results: [] }),
   "/api/ai/usage": () => json({ ok: true, disabled: true, used: 0, limit: 0 }),
-  "/api/settings/contact": () => json({ ok: true, whatsapp: "201093486391", email: "" }),
+  "/api/settings/contact": () => json({ ok: true, whatsapp: "", email: "" }),
   "/api/auth-mode": () => json({ ok: true, mode: "student" }),
 };
 export default {
@@ -35,8 +35,14 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     if (path.startsWith("/api/")) {
-      if (path === "/api/access-cookie") return json({ ok: true, preview: true });
-      if (path.startsWith("/api/my-notifications/")) return json({ ok: true, preview: true });
+      if (path === "/api/access-cookie") {
+        if (request.method === "POST" || request.method === "DELETE") return json({ ok: true, preview: true });
+        return json({ ok: false, error: "Método no permitido." }, 405);
+      }
+      if (path.startsWith("/api/my-notifications/")) {
+        if (request.method === "POST" || request.method === "PATCH") return json({ ok: true, preview: true });
+        return json({ ok: false, error: "Método no permitido." }, 405);
+      }
       if (path.startsWith("/api/ai/")) return json({ ok: false, error: "La IA está desactivada en esta vista previa." }, 503);
       if (path.startsWith("/api/chat/")) return json({ ok: false, error: "Los mensajes están desactivados por ahora.", disabled: true }, 403);
       const handler = API[path];

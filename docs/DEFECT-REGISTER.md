@@ -89,3 +89,42 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
   sintético 76 renders 390/768/1024/1440 HTTP200 overflow0 gate0 broken0
   (errores solo ERR_TUNNEL de fuentes externas en sandbox). axe/Lighthouse
   NOT RUN. Catálogo permanente en docs/RECURSOS-GITHUB.md; D15/D17/D18 abiertos.
+
+## D24 · Fix-all defects (2026-12-30) — FIXED-LOCAL/PREVIEW-PENDING, not ACCEPTED
+- Preview servido: faltaban `es/expresiones/index.html`,
+  `assets/swm-plugins.js`, `assets/swm-placement.js` en `public/` (sync no
+  los incluía); miniaturas de vídeos usaban `/cdn-cgi/image/` sin binding
+  de transformación en preview → URLs directas `i.ytimg.com`.
+- IA Niveles/Unidades: `page()` reemplazaba `body` y dejaba tema/idioma
+  fuera del header; ahora se conservan dentro de `.ia-top-in`; nav móvil
+  con iconos. Touch targets: `.ia-home-links` y breadcrumb ≥44px.
+- Login: tema flotante oculto por contract → host `.auth-card` visible;
+  stub synthetic sin exports de auth → `/login/` caía en error de carga;
+  exports añadidos solo en stub de preview.
+- Preview API: `access-cookie`/`my-notifications/*` aceptaban cualquier
+  método con éxito falso → 405; WhatsApp real hardcodeado en respuesta
+  synthetic → vacío. Transform Firebase del sync ahora cubre TODO archivo
+  servido (antes `swm-activity`/`swm-present` conservaban Firebase real).
+- Seguridad (código en rama, producción sin desplegar): identidad ligada
+  por canal (correo solo si probado, teléfono solo si provider phone);
+  `/api/me` sin verificar no devuelve alumno/perfil/placement;
+  `/api/me/profile` y `/api/my-activity` exigen verificación; assistant
+  con lecturas filtradas por sus grupos y sin cambiar
+  correo/estado/grupo/nivel; subrutas de sesión protegidas; rutas internas
+  (`docs/ tools/ preview/ src/ AGENTS.md *.rules app/teacher-*.js`) nunca
+  assets públicos (`.assetsignore` + `protectedKind=internal`); puerta
+  `auth` exige verificado; headers nosniff/referrer; JWKS refresca ante
+  kid desconocido; `iat` futuro rechazado. `firestore.rules`:
+  `staffVerified`/`ownDoc` exigen correo probado (publicar reglas =
+  acción de Mohamed, no hecho).
+- D1/pagos: sin tabla de cuotas (sigue demo por confirmar, decisión
+  Mohamed); moneda código 3 letras, estado de cuota exige total, cuota
+  redondeada a la baja para que 2×cuota ≤ total. Sin migración ni datos
+  de producción tocados.
+- Catálogo: correcciones de estado/licencia (Lucide procedencia sin
+  verificar, Playwright no instalado, H5P/Lumi, USWDS/Preline, Openwords,
+  Whisper IMPLEMENTED vía Workers AI con flujo de datos abierto, Zoom
+  IMPLEMENTED, stack real) en `docs/RECURSOS-GITHUB.md` §L.
+- Regression: QA `html.fix-all-20261230` + sync drift=0. axe/Lighthouse
+  NOT RUN. D15/D17/D18 siguen abiertos. Estado: PROVISIONAL; ACCEPTED
+  solo Mohamed.

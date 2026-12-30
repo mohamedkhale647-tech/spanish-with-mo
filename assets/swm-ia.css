@@ -129,3 +129,6 @@ html[data-swm-theme="dark"] .journey a b{background:var(--ia-gold);color:var(--i
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .ia-top-in{flex-wrap:nowrap}.ia-mobile svg,.mobile-nav svg{display:block;flex:0 0 21px}
 @media(max-width:860px){.swm-repaso-bar{display:flex;gap:8px;padding:8px!important}.swm-repaso-bar a,.swm-repaso-bar button{min-height:48px!important;flex:1;font-size:14px!important;line-height:1.25!important}}
+
+/* fix-all-20261230: touch targets >=44px (home links + breadcrumb) */
+.ia-home-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ia-home-links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid var(--ia-line);border-radius:999px;color:var(--ia-navy);font-weight:800;text-decoration:none;background:#fff}.ia-crumb a{min-width:44px;justify-content:center;padding-inline:8px}

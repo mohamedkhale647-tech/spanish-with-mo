@@ -25,7 +25,8 @@ const EXACT_ASSETS = [
   "assets/swm-ia.css", "assets/swm-ia.js", "assets/swm-auth.css",
   "assets/swm-redirect.css", "assets/swm-redirect.js",
   "assets/swm-session-shell.css", "assets/swm-session-shell.js",
-  "assets/swm-activity.js", "assets/swm-present.js", "core/site-guards.css",
+  "assets/swm-activity.js", "assets/swm-present.js",
+  "assets/swm-plugins.js", "assets/swm-placement.js", "core/site-guards.css",
   "favicon.svg", "site.webmanifest",
 ];
 function sesionesTree() {
@@ -42,15 +43,16 @@ function sesionesTree() {
 }
 const FIREBASE = /https:\/\/www\.gstatic\.com\/firebasejs\/10\.12\.2\/firebase-(app|auth|firestore)\.js/g;
 function transform(rel, text) {
-  if (rel === "app/student.js" || rel === "assets/swm-pages.js")
-    return text.replace(FIREBASE, "/assets/preview-student-firebase-stub.js");
+  // fix-all-20261230: TODO archivo servido en public/ que importe Firebase
+  // se sustituye por el stub sintético (antes swm-activity/swm-present
+  // conservaban el Firebase real dentro del preview).
   if (rel === "assets/swm-theme.js")
     return text.replace(FIREBASE, "/assets/preview-firebase-stub.js");
-  return text;
+  return text.replace(FIREBASE, "/assets/preview-student-firebase-stub.js");
 }
 const jobs = [];
 for (const d of DESTINATIONS) jobs.push(`${d}/index.html`);
-jobs.push(...sesionesTree(), ...EXACT_ASSETS, "app/student.js", "assets/swm-pages.js", "assets/swm-theme.js", "es/videos/index.html", "es/test-nivel.html");
+jobs.push(...sesionesTree(), ...EXACT_ASSETS, "app/student.js", "assets/swm-pages.js", "assets/swm-theme.js", "es/videos/index.html", "es/test-nivel.html", "es/expresiones/index.html");
 let drift = 0, written = 0;
 for (const rel of [...new Set(jobs)]) {
   const src = join(root, rel), dst = join(root, "public", rel);
