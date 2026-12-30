@@ -17,7 +17,7 @@ test('D49 closure reading highlights connected S04 S05 S07 S08', () => {
   const s04 = read('es/clase/b11-s04-harias-tu/index.html');
   assert.match(s04, /class="hl-vocab"/); assert.match(s04, /class="hl-que"/);
   const s05 = read('es/clase/b11-s05-oportunidad/index.html');
-  assert.equal((s05.match(/<mark class="hl">/g) || []).length, 4);
+  assert.equal((s05.match(/<mark class="hl-vocab">/g) || []).length, 4);
   assert.doesNotMatch(s05, /<mark>/);
   for (const f of ['es/clase/b11-s07-te-recomiendo-que/index.html', 'es/clase/b11-s08-evaluacion/index.html']) {
     const s = read(f);
