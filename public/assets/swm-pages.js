@@ -20,12 +20,12 @@ const SUBDESC={"a1-1":"Primeras palabras y frases: saludar, presentarte y hablar
 "b1-2":"Próximamente: se construye sesión a sesión con el mismo método de B1.1.","b1-3":"Próximamente: cierre de B1 con más conversación y fluidez.",
 "b2-1":"Próximamente: se abrirá más adelante, tras B1.","b2-2":"Próximamente: se abrirá más adelante, tras B1.","b2-3":"Próximamente: se abrirá más adelante, tras B1."};
 function shell(title,sub,html,active){
- document.body.innerHTML=`<div class="shell" id="shell"><aside class="side"><div class="side-top">
+ document.body.innerHTML=`<div class="shell" id="shell"><aside class="side" id="sideNav"><div class="side-top">
  <a class="brand" href="/"><img src="/assets/logo-mo.png" width="120" height="120" alt="Spanish with Mo"><span><b>Spanish with Mo</b><br><small>Habla desde la primera sesión</small></span></a>
- <nav class="nav" aria-label="Principal" id="sideNav">${NAV.map((n,i)=>(i===0?'<span class="ia-group">Aprende</span>':i===5?'<span class="ia-group">Tu curso</span>':i===12?'<span class="ia-group">Cuenta</span>':"")+`<a href="${n[1]}" class="${n[1]===active?"on":""}"${n[1]===active?' aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n[2]}"/></svg><span>${n[0]}</span></a>`).join("")}</nav></div>
+ <nav class="nav" aria-label="Principal">${NAV.map((n,i)=>(i===0?'<span class="ia-group">Aprende</span>':i===5?'<span class="ia-group">Tu curso</span>':i===12?'<span class="ia-group">Cuenta</span>':"")+`<a href="${n[1]}" class="${n[1]===active?"on":""}"${n[1]===active?' aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n[2]}"/></svg><span>${n[0]}</span></a>`).join("")}</nav></div>
  <div class="foot"><a class="logout" href="/login/">Entrar</a></div></aside>
  <a class="skip-link" href="#contenido">Saltar al contenido</a><main class="main"><div class="content" id="contenido"><button class="btn" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sideNav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Menú</button>
- <div class="crumb">Spanish with Mo</div><h1>${title}</h1><p class="sub">${sub}</p>${html}</div></main>${mobileNavHtml("sesiones")}</div>`;
+ <div class="crumb">Spanish with Mo</div><h1>${title}</h1><p class="sub">${sub}</p>${html}</div></main>${mobileNavHtml((STUDENT_NAV.find(n=>n[1]===active)||[])[3]||"")}</div>`;
  /* D44: drawer owned by swm-student-nav initDrawer (parity). */
  const shellEl=document.getElementById("shell");
  initDrawer({shell:shellEl,side:shellEl?shellEl.querySelector(".side"):null,burger:document.getElementById("burger"),more:document.getElementById("mobileMore")});

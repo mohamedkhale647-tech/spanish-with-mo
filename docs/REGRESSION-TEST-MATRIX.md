@@ -27,6 +27,8 @@ B=browser. NOT RUN / SKIPPED never counts as PASS. Update same batch as fix.
 | d43 architecture parity | D43 | F | `node --test tests/d43-architecture-parity.test.mjs` | nav 14 parity + session guards | PASS 2/2 D43 |
 | html.d44-mobile-nav-drawer | D44 | S | qa | single mobile-nav/drawer owner | PASS D44 |
 | d44 mobile nav drawer | D44 | F | `node --test tests/d44-mobile-nav-drawer.test.mjs` | mobile parity + drawer open/escape/inert/scrim | PASS 2/2 D44 |
+| html.d45-redesign-integrity | D45 | S | qa | catalog active/drawer, worker integrity, registry | PASS D45 |
+| d45 redesign integrity | D45 | F | `node --test tests/d45-redesign-integrity.test.mjs` | active/drawer/present/feedback/resubmit/registry | PASS 3/3 D45 |
 | owner PIN/phone | — | B | Mohamed | real rendered Preview/production | NOT RUN until Mohamed measures |
 
 Historical defects checked every batch: D15/D17/D18 OPEN decisions;

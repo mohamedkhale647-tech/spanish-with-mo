@@ -539,3 +539,20 @@ teacher shell separate by role (intentional), public header separate.
 - Regression: tests/d44-mobile-nav-drawer.test.mjs (functional fake-DOM)
   + guard html.d44-mobile-nav-drawer. Evidence docs/evidence/d44-20261230/.
 - Status: FIXED-PREVIEW, deployment e61b6cb7/version 3a5ac26b 100%.
+
+## D45 — Redesign integrity + requirements registry (2026-12-30)
+- Routes/components: catalog shell assets/swm-pages.js; /api/present;
+  /api/feedback; written/session resubmission; assistant mistakes/notifications.
+- Reproduction: catalog mobile always Sesiones + aria-controls nav not aside;
+  present GET ReferenceError acc; feedback cross-student submission; resubmit
+  kept old score/feedback; assistant body-less writes always 403.
+- Expected: route active, drawer target aside, present 200, feedback own
+  submission only, resubmit clears review, assistant own-group actions work.
+- Root cause: hardcoded mobile key; acc/accP rename miss; parent-only guard;
+  update omitted review fields; guard could not derive group. Severity P0/P1.
+- Fix: active key from STUDENT_NAV, aside id, accP.role, submission ownership
+  403, score/feedback/reviewed_at NULL, guard derives mistake/notification.
+- Regression: tests/d45-redesign-integrity.test.mjs 3/3 + guard
+  html.d45-redesign-integrity. Evidence docs/evidence/d45-20261230/.
+- Status FIXED-PREVIEW for catalog/registry; worker FIXED-LOCAL candidate.
+  NOT RUN browser/owner/production D1.

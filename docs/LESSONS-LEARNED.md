@@ -152,3 +152,9 @@ guard/test where possible, same batch.
 - Unifying nav data is not unifying nav behaviour: markup + drawer state
   machine must move to the same owner, with a functional test executing
   open/close/Escape/inert, not only static includes.
+
+## D45 redesign/registry (2026-12-30)
+- Registry is an index over existing trackers, never a competing log;
+  UNRECOVERED stays explicit. Build Your Future rejected; B1.1-only honesty.
+- Redesign slice must fix placement/active state and dead controls together;
+  parent-resource authorization is insufficient for nested submission ids.
