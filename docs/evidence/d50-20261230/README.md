@@ -1,5 +1,5 @@
 # D50 — Overnight action queue + shell coherence (2026-12-30)
-Status: IMPLEMENTED + LOCALLY TESTED; Preview identity in ledger/report.
+Status: IMPLEMENTED + LOCALLY TESTED; Preview commits 237ed9a3+bbc64511; Deployment 5a0738b9-4b19-4d0a-b2c9-0aa843fe4364; Version 212ac874-2dcb-4419-b38e-106d3d45cdae 100% 2026-12-30T06:16:00Z; unauthenticated Access 302.
 OWNER NOT VERIFIED. Production unchanged.
 - Research patterns adapted vanilla: Babbel/Busuu one next step, Khan/Coursera hierarchy/resume, USWDS measure/focus. Canonical navy/cream/gold; alternate palette + Build Your Future rejected; no React/Tailwind.
 - Student: earliest-due pending task named with due/overdue, deep link #tarea-id, written due shown, load failure honest unknown.
