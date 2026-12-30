@@ -6,7 +6,7 @@ const b64u=b=>Buffer.from(b).toString("base64url");
 async function token(email,expOff=3600){const now=Math.floor(Date.now()/1000);const h=b64u(JSON.stringify({alg:"RS256",kid:"d46"}));const b=b64u(JSON.stringify({aud:"spanish-with-mo",iss:"https://securetoken.google.com/spanish-with-mo",sub:"u-"+email,email,email_verified:true,iat:now-10,exp:now+expOff,firebase:{sign_in_provider:"password"}}));const s=await crypto.subtle.sign("RSASSA-PKCS1-v1_5",pair.privateKey,new TextEncoder().encode(h+"."+b));return h+"."+b+"."+b64u(s)}
 const past=new Date(Date.now()-864e5).toISOString().slice(0,10)+"T18:30:00";
 const future=new Date(Date.now()+864e5).toISOString().slice(0,10)+"T18:30:00";
-const sessions={1:{id:1,group_id:1,status:"live",starts_at:past,topic:"Sesión 04 · x",zoom_url:"https://zoom.us/j/1"},2:{id:2,group_id:1,status:"scheduled",starts_at:future,topic:"Sesión 05 · x"},3:{id:3,group_id:1,status:"done",starts_at:past,topic:"Sesión 03 · x"},4:{id:4,group_id:2,status:"live",starts_at:past,topic:"Sesión 04 · y"}};
+const sessions={1:{id:1,group_id:1,status:"live",starts_at:past,topic:"Sesión 04 · x",zoom_url:"https://zoom.us/j/1"},2:{id:2,group_id:1,status:"scheduled",starts_at:future,topic:"Sesión 05 · x"},3:{id:3,group_id:1,status:"done",starts_at:past,topic:"Sesión 03 · x"},4:{id:4,group_id:2,status:"live",starts_at:past,topic:"Sesión 04 · y"},5:{id:5,group_id:1,status:"cancelled",starts_at:past,topic:"Sesión 02 · x"},6:{id:6,group_id:1,status:"postponed",starts_at:past,topic:"Sesión 02 · x"}};
 const students={7:{id:7,group_id:1,status:"active"},8:{id:8,group_id:1,status:"pending"},9:{id:9,group_id:2,status:"active"}};
 let batchCalls=0;
 function mockDB(){const stmt=(sql,args=[])=>({sql,bind:(...a)=>stmt(sql,a),run:async()=>({meta:{last_row_id:1}}),
@@ -37,9 +37,10 @@ test("my-attendance D1 own only, unauth denied",async()=>{
  assert.equal((await call("/api/my-attendance",{})).status,401)});
 test("attendance batch atomic guards future/pending/done/cross-group",async()=>{
  const ok=await call("/api/attendance/batch",{email:ASST,method:"POST",body:{items:[{session_id:1,student_id:7,status:"present"}]}});assert.equal(ok.status,201,ok.text);assert.equal(batchCalls,1);
- for(const [email,item,code] of [[TEACHER,{session_id:2,student_id:7},409],[TEACHER,{session_id:1,student_id:8},403],[TEACHER,{session_id:3,student_id:7},409],[ASST,{session_id:4,student_id:9},403],[STUDENT,{session_id:1,student_id:7},403]]){
+ for(const [email,item,code] of [[TEACHER,{session_id:2,student_id:7},409],[TEACHER,{session_id:1,student_id:8},403],[TEACHER,{session_id:5,student_id:7},409],[TEACHER,{session_id:6,student_id:7},409],[ASST,{session_id:4,student_id:9},403],[STUDENT,{session_id:1,student_id:7},403]]){
   const r=await call("/api/attendance/batch",{email,method:"POST",body:{items:[item]}});assert.equal(r.status,code,r.text)}
- assert.equal(batchCalls,1,"rejected batch must not write")});
+ assert.equal(batchCalls,1,"rejected batch must not write");
+ const doneOk=await call("/api/attendance/batch",{email:TEACHER,method:"POST",body:{items:[{session_id:3,student_id:7,status:"present"}]}});assert.equal(doneOk.status,201,"done session attendance correction allowed: "+doneOk.text)});
 test("session start duplicate is enter/no invalid transition",async()=>{
  const r=await call("/api/sessions/1/start",{email:TEACHER,method:"PATCH",body:{part:1}});assert.equal(r.status,200,r.text);assert.match(r.text,/"already_live":true/);
  const bad=await call("/api/sessions/3/start",{email:TEACHER,method:"PATCH",body:{}});assert.equal(bad.status,409);
@@ -50,7 +51,7 @@ test("niveles canonical drawer + legacy attendance read-only + controls",()=>{
  assert.match(r("assets/swm-ia.js"),/mobileMore/);assert.match(r("niveles/index.html"),/ia-root/);
  assert.doesNotMatch(r("app/herramientas/index.html"),/addDoc\(collection\(db,"ent_Attendance"\)/);
  assert.doesNotMatch(r("app/alumnos/index.html"),/Clase de hoy/);
- assert.match(r("app/student.js"),/Salir de la interfaz/);
+ assert.match(r("app/student.js"),/Salir de la interfaz/);assert.match(r("app/student.js"),/session_num/);
  assert.match(r("app/calendario/index.html"),/Salir de esta vista/)});
 
 test("preview login contract owner destination + cookie",async()=>{

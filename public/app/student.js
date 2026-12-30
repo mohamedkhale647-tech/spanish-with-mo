@@ -165,8 +165,8 @@ const directoryStudentsOf=(rows,teacherView,u)=>{if(!Array.isArray(rows))return 
 // misma sesión es «Sin confirmar», nunca una ausencia inventada; un registro
 // de una sesión futura todavía no cuenta como asistencia ni ausencia.
 const validDayStr=v=>{const m=String(v||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return"";const y=+m[1],mo=+m[2],d=+m[3],dt=new Date(Date.UTC(y,mo-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===d?`${m[1]}-${m[2]}-${m[3]}`:""};
-const attendanceDay=x=>validDayStr(x&&(x.date||x.fecha))||(()=>{const d=ts(x&&(x.created_at||x.submitted_at));return d?d.toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}):""})();
-const attendanceSession=x=>{const raw=x&&(x.session??x.sesion);const n=typeof raw==="boolean"||raw===""||raw==null?null:Number(raw);return Number.isInteger(n)&&n>=1&&n<=8?n:null};
+const attendanceDay=x=>validDayStr(x&&(x.date||x.fecha||x.starts_at))||(()=>{const d=ts(x&&(x.created_at||x.submitted_at));return d?d.toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"}):""})();
+const attendanceSession=x=>{const raw=x&&(x.session??x.sesion??x.session_num);const n=typeof raw==="boolean"||raw===""||raw==null?null:Number(raw);return Number.isInteger(n)&&n>=1&&n<=8?n:null};
 const attendanceState=(x,absence)=>{const raw=x&&(x.status??x.estado);const t=typeof raw==="string"?raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase():"";
  if(/^(presente|present|asistio|asistencia)$/.test(t))return absence?"Sin confirmar":"Presente";
  if(/^(tarde|late|retraso|con retraso)$/.test(t))return absence?"Sin confirmar":"Tarde";
@@ -276,7 +276,7 @@ async function groupAll(name,u,group){return (await groupAllInfo(name,u,group)).
 // Firestore ent_Attendance/absences are legacy read-only fallback only.
 async function attendanceInfo(u){
  const [d1,legacy,abs]=await Promise.all([apiD1(u,"GET","/api/my-attendance"),ownAllInfo("ent_Attendance",u),ownAllInfo("absences",u)]);
- const d1rows=d1.ok&&Array.isArray(d1.items)?d1.items:[];
+ const d1rows=d1.ok&&Array.isArray(d1.items)?d1.items.map(x=>({...x,session:x.session??x.session_num,date:x.date||String(x.starts_at||"").slice(0,10),email:u&&u.email,uid:u&&u.uid,source:"D1"})):[];
  const d1sessions=new Set(d1rows.map(x=>attendanceSession(x)).filter(Boolean));
  const rows=[...d1rows,...legacy.rows.filter(x=>!d1sessions.has(attendanceSession(x)))];
  const absRows=abs.rows.filter(x=>!d1sessions.has(attendanceSession(x)));

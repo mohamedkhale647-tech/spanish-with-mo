@@ -43,3 +43,14 @@ Unauthenticated Preview 302 Access; production session 06 unauthenticated 401.
 QA 214/0/3 skipped/5 available; check-site 0 hard/6 warnings/72 links 0 broken;
 audit-buttons 284 pages/4026 buttons/1783 links/alt 0/duplicate IDs 0;
 sync drift=0; ESLint owned 0 errors/36 warnings.
+
+## Specialist follow-up fixes (same batch)
+- Student client dropped D1 attendance (session_num/mine mismatch): fixed
+  normalization session/date/email/uid + attendanceSession/Day readers.
+- Done-session attendance now allowed (end -> pass/correct list);
+  cancelled/postponed/future still 409.
+- my-attendance: notes removed (allowlist), historical own records kept
+  after group move, summary counts held sessions only.
+- Preview branch executed src/worker.js was a stale preview copy;
+  preview/worker.js content republished as src/worker.js on Preview
+  branch only (synthetic, ASSETS-only). Production src/worker.js untouched.
