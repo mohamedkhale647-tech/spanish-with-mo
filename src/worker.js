@@ -1,3 +1,4 @@
+import { swmMediaResponse } from "./media-data.js";
 // Spanish with Mo · API mínima D1 (spanish-dp).
 // Solo intercepta /api/*; el resto lo sirven los assets estáticos.
 // Firebase sigue siendo el login: los datos exigen token Firebase válido
@@ -3520,26 +3521,26 @@ async function api(request, env, url) {
       await ensureActivitySchema(env).catch(()=>{});
       const gidFilter = accR.role==="assistant"
         ? " AND s.group_id IN ("+((accR.allowedGroups||[]).map(Number).filter(Boolean).join(",")||"0")+")" : "";
-      const q=async(sql)=>{try{return (await env.DB.prepare(sql).all()).results||[]}catch(e){return[]}};
+      /* D59: un fallo D1 nunca se pinta como cero real */
       const qOrNull=async(sql)=>{try{return (await env.DB.prepare(sql).all()).results||[]}catch(e){return null}};
       const [counts,levels,days,attention,pending,subs,queueRows]=await Promise.all([
-        q("SELECT status,COUNT(*) AS n FROM students s WHERE 1=1"+gidFilter+" GROUP BY status"),
-        q("SELECT COALESCE(s.level,'Sin nivel') AS level,COUNT(*) AS n,"+
+        qOrNull("SELECT status,COUNT(*) AS n FROM students s WHERE 1=1"+gidFilter+" GROUP BY status"),
+        qOrNull("SELECT COALESCE(s.level,'Sin nivel') AS level,COUNT(*) AS n,"+
           "SUM(CASE WHEN s.status='active' THEN 1 ELSE 0 END) AS activos "+
           "FROM students s WHERE 1=1"+gidFilter+" GROUP BY s.level ORDER BY s.level"),
-        q("SELECT date(d,'+2 hours') AS day,"+
+        qOrNull("SELECT date(d,'+2 hours') AS day,"+
           "(SELECT COUNT(*) FROM session_activity a JOIN students s ON s.id=a.student_id WHERE date(a.created_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+") AS actividad,"+
           "(SELECT COUNT(*) FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE date(ts.submitted_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+") AS entregas,"+
           "(SELECT COUNT(*) FROM students s WHERE date(s.registered_at,'+2 hours')=date(d,'+2 hours')"+gidFilter+") AS nuevos "+
           "FROM (SELECT date('now','-6 days') AS d UNION ALL SELECT date('now','-5 days') UNION ALL SELECT date('now','-4 days') UNION ALL SELECT date('now','-3 days') UNION ALL SELECT date('now','-2 days') UNION ALL SELECT date('now','-1 days') UNION ALL SELECT date('now'))"),
-        q("SELECT s.id,s.full_name,s.level,g.name AS grupo,"+
+        qOrNull("SELECT s.id,s.full_name,s.level,g.name AS grupo,"+
           "(SELECT COUNT(*) FROM student_mistakes m WHERE m.student_id=s.id AND (m.status IS NULL OR m.status='open')) AS errores,"+
           "(SELECT COUNT(*) FROM task_submissions ts WHERE ts.student_id=s.id AND ts.reviewed_at IS NULL AND COALESCE(ts.status,'')<>'reviewed' AND COALESCE(TRIM(ts.feedback),'')='') AS sin_corregir "+
           "FROM students s LEFT JOIN groups g ON g.id=s.group_id "+
           "WHERE s.status='active'"+gidFilter+" ORDER BY errores DESC,sin_corregir DESC LIMIT 8"),
-        q("SELECT s.id,s.full_name,s.email,s.level,s.registered_at FROM students s "+
+        qOrNull("SELECT s.id,s.full_name,s.email,s.level,s.registered_at FROM students s "+
           "WHERE s.status='pending'"+gidFilter+" ORDER BY s.id DESC LIMIT 8"),
-        q("SELECT ts.id,s.full_name,ts.score,ts.submitted_at,ts.reviewed_at,ts.status,ts.feedback "+
+        qOrNull("SELECT ts.id,s.full_name,ts.score,ts.submitted_at,ts.reviewed_at,ts.status,ts.feedback "+
           "FROM task_submissions ts JOIN students s ON s.id=ts.student_id WHERE 1=1"+gidFilter+
           " ORDER BY ts.submitted_at DESC LIMIT 8"),
         qOrNull("SELECT ts.id,ts.student_id,s.full_name,COALESCE(ts.task_title,t.title) AS task_title,ts.submitted_at,"+
@@ -3548,10 +3549,11 @@ async function api(request, env, url) {
           "WHERE ts.reviewed_at IS NULL AND COALESCE(ts.status,'')<>'reviewed' AND COALESCE(TRIM(ts.feedback),'')=''"+gidFilter+
           " ORDER BY ts.submitted_at IS NULL,ts.submitted_at ASC,ts.id ASC LIMIT 1"),
       ]);
-      const byStatus={};counts.forEach(r=>byStatus[r.status]=r.n);
+      const byStatus={};(counts||[]).forEach(r=>byStatus[r.status]=r.n);
+      const errors=[["counts",counts],["levels",levels],["days",days],["attention",attention],["pending",pending],["subs",subs],["review_queue",queueRows]].filter(x=>x[1]===null).map(x=>x[0]);
       const oldest=queueRows&&queueRows[0]?queueRows[0]:null;
-      return json({ok:true,fuente:"D1",counts:{active:0,pending:0,...byStatus},levels,days,
-        attention:attention.filter(a=>a.errores||a.sin_corregir),pending,subs,
+      return json({ok:true,fuente:"D1",errors,counts:counts===null?null:{active:0,pending:0,...byStatus},levels,days,
+        attention:attention===null?null:attention.filter(a=>a.errores||a.sin_corregir),pending,subs,
         review_queue:queueRows===null?null:{total:oldest?Number(oldest.total)||0:0,
           oldest:oldest?{id:oldest.id,student_id:oldest.student_id,full_name:oldest.full_name,
             task_title:oldest.task_title||null,submitted_at:oldest.submitted_at}:null}});
@@ -3638,6 +3640,13 @@ async function api(request, env, url) {
       const b = await body(), name = str(b.name || b.nombre, 80), level = normLevel(b.level || b.nivel);
       if (!name) return bad("Falta el nombre del grupo");
       if (!LEVELS.includes(level)) return bad("Nivel no válido (A1.1–B2.3, sin C1/C2)");
+      // D59: no crear otro grupo casi igual (B1.1 vs Grupo B1.1); el
+      // existente se nombra y no se borra ni se fusiona nada en silencio.
+      const normG=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/^grupo\s+/,"").replace(/\s+/g," ").trim();
+      const { results: existing } = await env.DB.prepare(
+        "SELECT id,name,level FROM groups WHERE upper(level)=?").bind(level).all();
+      const dup=(existing||[]).find(g=>normG(g.name)===normG(name));
+      if (dup) return json({ ok:false, error:"Ya existe el grupo «"+dup.name+"» ("+dup.level+"). Usa ese grupo; no se creó otro." },409);
       const r = await env.DB.prepare("INSERT INTO groups(name,level) VALUES(?,?)").bind(name, level).run();
       const item = await env.DB.prepare("SELECT id,name,level,created_at FROM groups WHERE id=?")
         .bind(r.meta.last_row_id).first();
@@ -4752,6 +4761,8 @@ export default {
           url.pathname.split("/").slice(0, 3).join("/"));
         return json({ ok: false, error: "500: error interno; inténtalo otra vez" }, 500); }
     }
+    const media = swmMediaResponse(url.pathname);
+    if (media) return media;
     const kind = protectedKind(url.pathname);
     if (kind) {
       try { return await protectedAsset(request, env, url, kind); }

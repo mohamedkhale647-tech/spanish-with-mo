@@ -108,8 +108,8 @@ html body .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  html body .tabs{gap:12px}
 }
 html[data-swm-theme="dark"] body .stu-name,html[data-swm-theme="dark"] body .stu-meta{color:#fff!important}
-</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="../teacher-shell.css?v=20261230-d30teacher1"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261229-task1closure1"><script src="/assets/swm-theme.js?v=20261229-task1closure1"></script><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-api-client.js?v=20261230-d55"></script>
-<script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261229-task1closure1"><style id="visible-teacher-tareas">
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="../teacher-shell.css?v=20261230-d59"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d59"><script src="/assets/swm-theme.js?v=20261230-d59"></script><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-api-client.js?v=20261230-d55"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d59"><style id="visible-teacher-tareas">
 .swm-skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:99;background:#C99A2E;color:#0F2744;font-weight:800;padding:12px 18px;border-radius:12px;transition:top .2s}
 .swm-skip:focus{top:12px}
 :focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
@@ -181,8 +181,8 @@ html[data-swm-theme="dark"] .grid .msg[role="alert"]{background:#000;color:#FFB4
 @media print{.side,.top,.head .row,.selbar,.tabs,.fb-row,.ctrl-row,.toast,.swm-skip{display:none!important}.content{padding:0!important}.stu,.kpi{box-shadow:none!important;break-inside:avoid}}
 </style><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><a class="swm-skip" href="#contenido">Saltar al contenido</a>
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
-<div class="brand"><img src="/favicon.svg" alt="Spanish with Mo" width="120" height="120"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
-<nav class="nav" id="nav" aria-label="Panel del profesor"></nav></div>
+<div class="brand"><img src="/assets/logo-mo.png" alt="Spanish with Mo" width="120" height="120"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
+<nav class="nav" id="nav" aria-label="Panel del profesor"><a href="/"><span>Inicio</span></a><a href="/app/profesor/"><span>Panel del profesor</span></a><a href="/app/alumnos/"><span>Gestión de alumnos</span></a><a href="/app/rendimiento/"><span>Rendimiento y notas</span></a><a href="/app/tareas/" class="on" aria-current="page"><span>Tareas y entregas</span></a><a href="/app/calendario/"><span>Sesiones y calendario</span></a><a href="/sesiones/"><span>Contenido B1.1</span></a><a href="/recursos/?preview=alumno"><span>Recursos</span></a><a href="/comunidad/?preview=alumno"><span>Comunidad</span></a><a href="/app/acceso/"><span>Acceso y Zoom</span></a><a href="/app/herramientas/"><span>Herramientas</span></a></nav></div>
 <div class="foot"><button class="logout-btn" type="button">Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
 <div class="main"><header class="top">
 <button type="button" class="icon-btn" id="burger" aria-label="Menú">☰</button>
@@ -679,7 +679,7 @@ const swmGateError=()=>{const m=$("msg");m.setAttribute("role","alert");
  const b=$("gateRetry");if(b){b.onclick=()=>location.reload();b.focus()}};
 const swmStudentOut=()=>{location.replace("/panel/")};
 onAuthStateChanged(auth,async u=>{curUser=u;if(!u){$("msg").innerHTML=`Entra primero con tu cuenta de profesor. <a class="btn navy" href="/login/">Entrar</a>`;return}const esProf=await swmIsTeacher(u);if(esProf===null){swmGateError();return}if(!esProf){$("msg").textContent="Solo para el profesor. Te llevo a tu panel de alumno…";swmStudentOut();return}load()});
-</script><script type="module" src="../teacher-shell.js?v=20261230-d30teacher1"></script><script src="/assets/swm-contract.js?v=20261229-contractbadge1" defer></script>
+</script><script type="module" src="../teacher-shell.js?v=20261230-d59"></script><script src="/assets/swm-contract.js?v=20261230-d59" defer></script>
 <script>(function(){var b=document.getElementById('burger'),s=document.getElementById('shell');if(!b||!s)return;
 b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','shell');
 function sync(){var o=s.classList.contains('open');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}

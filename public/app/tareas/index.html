@@ -1,0 +1,689 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Tareas y entregas</title><meta name="description" content="Spanish with Mo · Tareas y entregas — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><style>
+/* Tareas 2026-12-26 · identidad: marino #0F2744, crema #FAF8F3, dorado #C99A2E, tarjetas blancas.
+   Principios UI/UX (ref. ui-ux-pro-max, sin copiar código): sin overflow horizontal,
+   targets >=44px, foco visible, contraste AA, grid consistente, 1 CTA principal por tarjeta. */
+:root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--ink:#243447;--mut:#5B6B7D;--line:#E5DFD3}
+html,body{overflow-x:clip;max-width:100%}
+body{background:var(--cream)}
+.shell{display:flex;min-height:100vh;max-width:100%}
+.shell .side{flex:0 0 264px;width:264px;position:sticky;top:0;height:100dvh;align-self:flex-start;background:var(--navy)!important}
+.main{flex:1 1 auto;min-width:0;max-width:100%}
+.top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:12px 24px!important;background:#fff;border-bottom:1px solid var(--line)}
+.top .search{flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:8px}
+.top .search input{flex:1;min-width:0;width:100%}
+.top .btn{flex:0 1 auto;white-space:nowrap}
+.top .user{display:flex;align-items:center;gap:10px;margin-inline-start:auto;min-width:0}
+.content{max-width:1440px;margin:0 auto;padding:28px 32px 48px!important;box-sizing:border-box}
+.head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 20px}
+.head .row{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:6px 0 20px}
+.tabs button{background:none;border:0;padding:10px 2px;min-height:44px;font-weight:600;color:var(--mut);cursor:pointer;font-size:14px}
+.tabs button.on{color:var(--navy);border-bottom:3px solid var(--gold)}
+.bar{height:6px;background:#EFE7D6;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--gold)}
+textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink);resize:vertical}
+audio{width:100%;max-width:100%;margin:8px 0}
+.resp{background:var(--cream);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;margin:10px 0;line-height:1.65;color:var(--ink)}
+.resp-t{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.grid .msg{grid-column:1/-1}
+.stu{display:flex;flex-direction:column;height:100%;box-sizing:border-box;background:#fff!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 1px 3px rgba(15,39,68,.06);padding:24px!important;min-width:0;overflow-wrap:anywhere}
+.stu-h{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.stu-h .badge{margin-inline-start:auto;white-space:nowrap;flex:0 0 auto}
+.stu-h .em{overflow-wrap:anywhere}
+.task{margin:14px 0 4px;color:var(--ink);overflow-wrap:anywhere}
+.focus{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.selbar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:18px}
+.selrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+.selbar select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--navy);font:inherit;min-height:44px;max-width:100%}
+.chip{min-height:44px}
+.ctrl-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;margin-top:10px;align-items:stretch}
+.ctrl-row input{border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;min-height:44px;box-sizing:border-box;width:100%}
+.ctrl-row .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:13.5px;font-weight:700;cursor:pointer}
+.ctrl-row .btn.danger{border-color:#B42318;color:#B42318}
+.ctrl-row .btn:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:560px){.ctrl-row{grid-template-columns:minmax(0,1fr)}}
+.fb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:14px}
+.fb-row .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:13.5px;font-weight:700;line-height:1.2;text-align:center;cursor:pointer;white-space:normal}
+.fb-row .btn:hover{background:var(--cream)}
+.fb-row .btn.primary{background:var(--navy);color:#fff}
+.fb-row .btn.primary:hover{background:#16365D}
+.fb-row .btn.wa{border-color:var(--gold);color:var(--navy)}
+.fb-row .btn.rec{background:var(--gold)!important;color:var(--navy)!important;border-color:var(--gold)!important}
+.fb-row .btn:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html[data-swm-theme="dark"] .stu,html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .selbar{background:#111!important;border-color:#333!important;color:#fff}
+html[data-swm-theme="dark"] .resp,html[data-swm-theme="dark"] .focus{background:#1A1A1A;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] .resp-t,html[data-swm-theme="dark"] .task{color:#fff}
+html[data-swm-theme="dark"] textarea{background:#1A1A1A;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] .top{background:#000;border-bottom-color:#333}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){
+ .shell .side{position:fixed;inset-inline-start:0;top:0;z-index:40;transform:translateX(-105%);transition:transform .2s}
+ .shell.open .side{transform:none}
+ .content{padding:20px 16px 40px!important}
+ .top{padding:12px 16px!important}
+ .kpis{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+ .fb-row{grid-template-columns:minmax(0,1fr)}
+ .top .user{margin-inline-start:0}
+ .top .btn{flex:1 1 auto}
+ .stu{padding:18px!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Tareas fit 2026-12-27: la capa global no debe estrechar las tarjetas.
+   UI/UX Pro Max dentro de la identidad: 2 tarjetas anchas, identidad sin
+   partir nombre/correo, botones 44px+, móvil 390 y noche negra. */
+html body #grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;align-items:stretch}
+html body .head .row{align-items:stretch}
+html body .head .row .btn{min-height:48px;white-space:nowrap}
+html body .stu{min-width:0;overflow:hidden}
+html body .stu-h{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:start;gap:12px}
+html body .stu-ava{width:48px;height:48px;flex:none}
+html body .stu-id{min-width:0}
+html body .stu-name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+html body .stu-meta{display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
+html body .stu-h .badge{margin:0;white-space:nowrap}
+html body .fb-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body .ctrl-row{grid-template-columns:110px minmax(0,1fr) minmax(0,1fr)!important}
+html body .selbar .selrow label{display:inline-flex;align-items:center;gap:8px;min-width:0}
+html body .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:1180px){html body #grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:760px){
+ html body .kpis{grid-template-columns:minmax(0,1fr)!important}
+ html body .head .row,html body .head .row .btn{width:100%}
+ html body .stu-h{grid-template-columns:44px minmax(0,1fr)}
+ html body .stu-ava{width:44px;height:44px}
+ html body .stu-h .badge{grid-column:2;justify-self:start}
+ html body .ctrl-row{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:430px){
+ html body .content{padding:18px 14px 40px!important}
+ html body .stu{padding:18px!important}
+ html body .fb-row{grid-template-columns:minmax(0,1fr)!important}
+ html body .tabs{gap:12px}
+}
+html[data-swm-theme="dark"] body .stu-name,html[data-swm-theme="dark"] body .stu-meta{color:#fff!important}
+</style><link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1"><link rel="stylesheet" href="../teacher-shell.css?v=20261230-d59"><link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d59"><script src="/assets/swm-theme.js?v=20261230-d59"></script><meta name="robots" content="noindex,nofollow"><script src="/assets/swm-api-client.js?v=20261230-d55"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d59"><style id="visible-teacher-tareas">
+.swm-skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:99;background:#C99A2E;color:#0F2744;font-weight:800;padding:12px 18px;border-radius:12px;transition:top .2s}
+.swm-skip:focus{top:12px}
+:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.side{border-inline-end:3px solid #C99A2E}
+.brand img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px #C99A2E}
+.nav a{min-height:48px}
+.top{box-shadow:0 6px 24px rgba(15,39,68,.08)}
+.top .btn,.icon-btn,.logout-top{min-height:48px;border-radius:14px}
+.search{min-height:48px;border-radius:14px}
+.search:focus-within{box-shadow:0 0 0 3px rgba(201,154,46,.45)}
+.ava{background:#C99A2E!important;color:#0F2744!important;width:48px;height:48px}
+.crumb{color:#8A6A1F!important;font-weight:700}
+.head h1{font-size:clamp(34px,5vw,52px);color:#0F2744;line-height:1.05;margin:.1em 0}
+.head .sub{font-size:16px;line-height:1.6;max-width:68ch}
+.head .row .btn{min-height:52px;border-radius:14px;padding-inline:18px}
+.head .row .btn:hover{border-color:#C99A2E;transform:translateY(-1px)}
+.msg{border-inline-start:4px solid #C99A2E;border-radius:14px}
+.kpi{border-top:4px solid #C99A2E!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(15,39,68,.07);padding:22px}
+.kpi .v{font-size:clamp(34px,4vw,46px);color:#0F2744}
+.toast{border:2px solid #C99A2E}
+@media(max-width:640px){.head .row,.head .row .btn{width:100%}.kpis{grid-template-columns:1fr!important}}
+html[data-swm-theme="dark"] .head h1,html[data-swm-theme="dark"] .kpi .v{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.selbar{border-top:4px solid #C99A2E!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(15,39,68,.07);padding:20px 22px}
+.chip{min-height:48px;border-radius:99px;padding-inline:16px}
+.chip:hover{border-color:#C99A2E}
+.selbar select{min-height:48px;border-radius:12px;background:#FAF8F3;font-size:16px}
+.selbar select:focus{border-color:#C99A2E;box-shadow:0 0 0 3px rgba(201,154,46,.35);outline:none}
+.tabs{gap:10px;border-bottom:2px solid #E5DFD3}
+.tabs button{min-height:50px;padding-inline:14px;border-radius:12px 12px 0 0}
+.tabs button:hover{color:#0F2744;background:#FAF3DF}
+.tabs button.on{background:#0F2744;color:#fff;border-bottom:4px solid #C99A2E}
+.stu{border-top:4px solid #C99A2E!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(15,39,68,.07);transition:transform .18s,box-shadow .18s}
+.stu:hover,.stu:focus-within{transform:translateY(-2px);box-shadow:0 16px 38px rgba(15,39,68,.12)}
+.stu-name{color:#0F2744;font-size:19px}
+.stu-ava{background:#C99A2E!important;color:#0F2744!important;box-shadow:0 0 0 2px #0F2744}
+.badge{border-radius:99px;padding:5px 11px;font-weight:800}
+.task{font-size:16px;line-height:1.6}
+.focus{background:#FAF8F3;border-inline-start:4px solid #C99A2E;border-radius:14px;padding:14px 16px}
+.resp{border-inline-start:4px solid #C99A2E;border-radius:14px;padding:14px 16px}
+.bar{height:10px;background:#EFE7D6}
+.bar i{background:linear-gradient(90deg,#C99A2E,#0F2744)}
+textarea{min-height:52px;border-radius:14px;background:#FAF8F3;font-size:16px;padding:13px 14px}
+textarea:focus{border-color:#C99A2E;box-shadow:0 0 0 3px rgba(201,154,46,.35);outline:none}
+.ctrl-row input{min-height:52px;border-radius:14px;background:#FAF8F3;font-size:16px}
+.ctrl-row input:focus{border-color:#C99A2E;box-shadow:0 0 0 3px rgba(201,154,46,.35);outline:none}
+.ctrl-row .btn,.fb-row .btn{min-height:52px;border-radius:14px}
+.fb-row .btn:hover{border-color:#C99A2E;transform:translateY(-1px)}
+audio{min-height:48px}
+.grid .msg{border:2px dashed #C99A2E;background:#FAF8F3;padding:22px;text-align:center}
+@media(max-width:900px){[dir=rtl] .shell .side{transform:translateX(105%)}[dir=rtl] .shell.open .side{transform:none}}
+@media(max-width:640px){.selbar{padding:16px}.tabs button{flex:1}.ctrl-row .btn,.fb-row .btn{width:100%}}
+html[data-swm-theme="dark"] .stu-name{color:#fff}
+html[data-swm-theme="dark"] .tabs button.on{background:#C99A2E;color:#0F2744}
+html[data-swm-theme="dark"] textarea,html[data-swm-theme="dark"] .ctrl-row input,html[data-swm-theme="dark"] .selbar select{background:#1A1A1A;color:#fff}
+
+/* swm-tareas-visible-20261229 */
+.chip[aria-pressed="true"]{background:#0F2744;color:#fff;border-color:#C99A2E}
+.tabs button[aria-pressed="true"]{background:#0F2744;color:#fff;border-bottom:4px solid #C99A2E}
+.stu-ava[aria-hidden="true"]{display:grid;place-items:center;font-weight:900}
+.fb-row .btn[aria-pressed="true"]{background:#B42318!important;color:#fff!important;border-color:#B42318!important}
+.btn[aria-busy="true"]{opacity:.65;cursor:wait}
+.grid .msg[role="alert"]{border-color:#B42318;background:#FFF4F2;color:#7A271A}
+html[data-swm-theme="dark"] .stu,html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .selbar{background:#000!important;border-color:#333!important;color:#fff}
+html[data-swm-theme="dark"] .resp,html[data-swm-theme="dark"] .focus,html[data-swm-theme="dark"] textarea,html[data-swm-theme="dark"] .ctrl-row input,html[data-swm-theme="dark"] .selbar select{background:#000;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] .chip[aria-pressed="true"],html[data-swm-theme="dark"] .tabs button[aria-pressed="true"]{background:#C99A2E;color:#0F2744}
+html[data-swm-theme="dark"] .grid .msg[role="alert"]{background:#000;color:#FFB4A8}
+@media print{.side,.top,.head .row,.selbar,.tabs,.fb-row,.ctrl-row,.toast,.swm-skip{display:none!important}.content{padding:0!important}.stu,.kpi{box-shadow:none!important;break-inside:avoid}}
+</style><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><a class="swm-skip" href="#contenido">Saltar al contenido</a>
+<div class="shell" id="shell"><aside class="side"><div class="side-top">
+<div class="brand"><img src="/assets/logo-mo.png" alt="Spanish with Mo" width="120" height="120"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
+<nav class="nav" id="nav" aria-label="Panel del profesor"><a href="/"><span>Inicio</span></a><a href="/app/profesor/"><span>Panel del profesor</span></a><a href="/app/alumnos/"><span>Gestión de alumnos</span></a><a href="/app/rendimiento/"><span>Rendimiento y notas</span></a><a href="/app/tareas/" class="on" aria-current="page"><span>Tareas y entregas</span></a><a href="/app/calendario/"><span>Sesiones y calendario</span></a><a href="/sesiones/"><span>Contenido B1.1</span></a><a href="/recursos/?preview=alumno"><span>Recursos</span></a><a href="/comunidad/?preview=alumno"><span>Comunidad</span></a><a href="/app/acceso/"><span>Acceso y Zoom</span></a><a href="/app/herramientas/"><span>Herramientas</span></a></nav></div>
+<div class="foot"><button class="logout-btn" type="button">Salir · Cerrar sesión</button><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
+<div class="main"><header class="top">
+<button type="button" class="icon-btn" id="burger" aria-label="Menú">☰</button>
+<div class="search"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" autocomplete="off" aria-label="Buscar en esta página: tareas y entregas" aria-describedby="footNote" placeholder="En esta página: estudiante, tarea, sesión…"></div>
+<a class="btn" href="/app/profesor/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg> Pendientes</a>
+<a class="btn navy" href="/app/alumnos/">Gestión de alumnos</a>
+<div class="user"><div class="ava">M</div><div><b>Mohamed</b><div style="color:#64748b">Profesor · B1.1 · <span class="ok-t">En línea</span></div></div></div>
+</header>
+<main class="content" id="contenido"><section style="overflow-x:clip">
+<div class="crumb">Panel del profesor › Tareas y entregas › <span id="crumbGroup">Todos</span></div>
+<div class="head"><div><h1>Tareas y entregas</h1><p class="sub" id="subtitle">Entregas reales · envía comentarios en audio o texto al estudiante y por WhatsApp</p></div>
+<div class="row"><button type="button" class="btn navy" id="syncBtn">Sincronizar entregas</button><button type="button" class="btn" id="exportBtn">Exportar reporte</button><a class="btn" href="/app/alumnos/?tab=tareas">Crear tarea grupal</a></div></div>
+<div class="msg" id="msg" role="status" aria-live="polite">Cargando entregas reales…</div>
+<section class="kpis" id="kpis" aria-label="Resumen"></section>
+<section class="selbar" aria-labelledby="grupoLabel"><div class="selrow"><b id="grupoLabel" style="font-size:12px;display:inline-flex;align-items:center;gap:6px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Grupo</b><span id="tabs" class="selrow" style="display:contents"></span><span style="flex:1"></span>
+<label for="ftype">Tipo: <select id="ftype"><option value="">Todos</option><option value="oral">Orales</option><option value="escrita">Escritas</option></select></label>
+<label for="sort">Ordenar: <select id="sort"><option value="pend">Pendientes primero</option><option value="new">Más recientes</option><option value="old">Más antiguas</option><option value="nombre">Nombre</option></select></label></div></section>
+<div class="tabs" id="ftabs" role="group" aria-label="Filtrar entregas"></div>
+<section class="grid" id="grid" aria-label="Entregas"></section>
+<p class="foot-note" id="footNote" role="status" aria-live="polite"></p>
+</section></main></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module">
+import{initializeApp,getApps,getApp}from"/assets/preview-student-firebase-stub.js";
+import{getAuth,onAuthStateChanged}from"/assets/preview-student-firebase-stub.js";
+import{getFirestore,collection,getDocs,doc,getDoc,updateDoc,addDoc,deleteDoc}from"/assets/preview-student-firebase-stub.js";
+import{esc as _esc,clean,ts,nameOf,emailOf,levelOf,groupOf,groupKey,isTest}from"../teacher-bi-state.js?v=20261229-bistate1";
+const esc=v=>_esc(clean(v));
+/* Respuesta legible: parsea string/JSON/objeto/array sin mostrar JSON crudo ni caracteres corruptos */
+function fixText(t){let x=String(t).replace(/\uFFFD/g,"").replace(/\\n/g,"\n").replace(/\\r/g,"").replace(/\\t/g," ");
+ if(/[ÃÂ]/.test(x)){try{const y=decodeURIComponent(escape(x));if(!/[ÃÂ]/.test(y))x=y}catch(e){}}
+ return x.replace(/\u([0-9a-fA-F]{4})/g,(m,h)=>String.fromCharCode(parseInt(h,16))).trim()}
+function fmtVal(v,depth){
+ depth=depth||0;if(v==null||depth>4)return"";
+ if(typeof v==="number"||typeof v==="boolean")return String(v);
+ if(typeof v==="string"){const raw=v.trim();if(!raw)return"";
+  if(/^[{\[]/.test(raw)){try{const p=JSON.parse(raw);if(p&&typeof p==="object")return fmtVal(p,depth+1)}catch(e){
+   const pairs=[...raw.matchAll(/"([^"]+)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)];
+   if(pairs.length)return pairs.map(m=>{let val=m[2];try{val=JSON.parse('"'+val+'"')}catch(_){}
+    const label=m[1].replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
+    return /^(text|texto|respuesta|response|answer)$/i.test(m[1])?fixText(val):label+": "+fixText(val)}).join("\n")}}
+  if(/^".*"$/.test(raw)){try{return fixText(JSON.parse(raw))}catch(e){}}
+  return fixText(raw)}
+ if(Array.isArray(v)){const items=v.map(i=>fmtVal(i,depth+1)).filter(Boolean);
+  return items.length>1&&items.every(i=>!i.includes("\n"))?items.map(i=>"• "+i).join("\n"):items.join("\n\n")}
+ if(typeof v==="object"){
+  if(v.seconds!=null&&Object.keys(v).length<=2){const d=new Date(v.seconds*1000);return isNaN(d)?"":d.toLocaleString("es-ES",{timeZone:"Africa/Cairo"})}/* swm-fecha-visible-20261229 */
+  const keys=Object.keys(v).filter(k=>!/^(id|student_id|student_email|email|created_at|timestamp|file_uri|audio|audio_url)$/i.test(k));
+  const solo=keys.length===1&&/^(text|texto|respuesta|response|answer|content|contenido|value)$/i.test(keys[0]);
+  if(solo)return fmtVal(v[keys[0]],depth+1);
+  return keys.map(k=>{const val=fmtVal(v[k],depth+1);if(!val)return"";
+   if(/^(text|texto|respuesta|response|answer|content|contenido)$/i.test(k))return val;
+   const label=k.replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
+   return val.includes("\n")?label+":\n"+val:label+": "+val}).filter(Boolean).join("\n")}
+ return fixText(v)}
+const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=getApps().length?getApp():initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const _cb=$("collapse");if(_cb)_cb.onclick=()=>$("shell").classList.toggle("collapsed");$("burger").onclick=()=>$("shell").classList.toggle("open");
+/* swm-teacher-storage-visible-20261229 */
+const storeGet=(k,d="")=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+const storeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+let students=[],subs=[],fbSubs=[],curUser=null,d1Mode=false,loadErrors=[],sel=storeGet("swm_alumnos_group"),ftab="",recs={};
+const deepSubmission=(()=>{const v=new URLSearchParams(location.search).get("submission");return /^\d+$/.test(v||"")?v:null})();let deepHandled=false,deepReady=false;
+const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3500)};
+/* swm-teacher-tareas-shape-visible-20261229: filas duplicadas o con forma rota
+   no cuentan dos veces ni se pintan como datos reales. Sin nota no es 0,
+   reviewed="false" no es corregida y el nivel ausente no se inventa. */
+const objT=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:null;
+const txtT=v=>typeof v==="string"?clean(v).trim():"";
+const idT=v=>(typeof v==="string"||typeof v==="number")&&String(v).trim()?String(v).trim():"";
+const boolT=v=>v===true||v===1||v==="1"||(typeof v==="string"&&v.trim().toLowerCase()==="true");
+const scoreT=v=>{if(typeof v==="boolean"||v==null||v==="")return null;const n=Number(v);return Number.isFinite(n)&&n>=0&&n<=10?n:null};
+const sessionT=v=>{const n=Number(v);return Number.isInteger(n)&&n>=1&&n<=8?n:null};
+const levelT=v=>{const x=txtT(v).toUpperCase();return /^(A1|A2|B1|B2)\.[123]$/.test(x)?x:"Nivel sin confirmar"};
+const feedbackT=x=>txtT(x.teacher_feedback)||txtT(x.feedback);
+const reviewedT=x=>String(x.status||"").trim().toLowerCase()==="reviewed"||boolT(x.reviewed)||boolT(x.revisado)||!!feedbackT(x);
+const audioAvailT=x=>boolT(x.audio_available)&&!!idT(x.d1_id);
+const durationT=v=>{if(typeof v==="boolean"||v==null||v==="")return "";const n=Number(v);return Number.isFinite(n)&&n>0&&n<=3600?(n<1?"<1":String(Math.floor(n))):""};
+const expiryT=v=>{const x=txtT(v).slice(0,10),m=x.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return "";const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));return d.toISOString().slice(0,10)===x?x:""};
+const safeAudioT=v=>{const x=txtT(v);return /^(data:audio\/|https:\/\/|blob:|\/(?!\/))/.test(x)||x.startsWith("clip:")?x:""};
+const normSearchT=v=>txtT(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const countT=v=>{if(typeof v==="boolean"||v==null||v==="")return null;const n=Number(v);return Number.isFinite(n)&&n>=0?Math.floor(n):null};
+function studentsOfT(rows){
+ if(!Array.isArray(rows))return null;
+ const map=new Map();
+ for(const raw of rows){const x=objT(raw);if(!x)continue;
+  const email=txtT(x.email||x.correo).toLowerCase();
+  const name=txtT(x.name||x.nombre||x.displayName)||(email?email.split("@")[0]:"Alumno");
+  const group=txtT(x.group||x.grupo||x.groupId);
+  const key=email||idT(x.id)||normSearchT(name)+"|"+normSearchT(group);
+  const cleanS={...x,id:idT(x.id)||email||key,name,email,level:levelT(x.level||x.nivel),
+   group,grupo:group,phone:txtT(x.phone||x.telefono||x.whatsapp)};
+  if(isTest(cleanS))continue;
+  const prev=map.get(key);
+  if(!prev)map.set(key,cleanS);
+  else for(const [k,v] of Object.entries(cleanS))
+   if((prev[k]==null||prev[k]===""||prev[k]==="Nivel sin confirmar")&&v!=null&&v!=="")prev[k]=v;
+ }
+ return [...map.values()];
+}
+function subsOfT(rows){
+ if(!Array.isArray(rows))return null;
+ const map=new Map();
+ for(const raw of rows){const x0=objT(raw);if(!x0)continue;
+  const d1Id=idT(x0.d1_id)||(String(x0.id||"").startsWith("d1-")?idT(String(x0.id).slice(3)):"");
+  const sourceId=idT(x0.source_id)||(!d1Id?idT(x0.id):"");
+  const rawId=idT(x0.id)||(d1Id?"d1-"+d1Id:"")||sourceId;
+  const email=txtT(x0.student_email||x0.email).toLowerCase();
+  const titleRaw=x0.task_title||x0.title||x0.task||x0.tarea||x0.prompt;
+  const comp=[email||idT(x0.student_id),txtT(titleRaw),
+   txtT(x0.submitted_at||x0.created_at||x0.timestamp),
+   fmtVal(x0.response??x0.respuesta??x0.answer??x0.texto??x0.text),
+   txtT(x0.file_uri||x0.audio||x0.audio_url)].join("|");
+  const key=rawId||comp;
+  if(!key.replace(/\|/g,""))continue;
+  const safeBase=(rawId||"entrega").replace(/[^A-Za-z0-9_-]+/g,"-").replace(/^-+|-+$/g,"")||"entrega";
+  const reviewed=reviewedT(x0);
+  const x={...x0,id:safeBase,source_id:sourceId||null,d1_id:d1Id||null,
+   student_id:(typeof x0.student_id==="number"||idT(x0.student_id))?x0.student_id:undefined,
+   student_email:email,student_name:txtT(x0.student_name||x0.name),
+   level:levelT(x0.level||x0.nivel),grupo:txtT(x0.grupo||x0.group),group:txtT(x0.group||x0.grupo),
+   session:sessionT(x0.session??x0.sesion??x0.session_num),score:scoreT(x0.score),
+   teacher_feedback:feedbackT(x0),feedback:feedbackT(x0),reviewed,
+   status:reviewed?"reviewed":"pending",audio_available:boolT(x0.audio_available),
+   audio_duration:durationT(x0.audio_duration),audio_expires_at:expiryT(x0.audio_expires_at),
+   file_uri:safeAudioT(x0.file_uri),audio:safeAudioT(x0.audio),audio_url:safeAudioT(x0.audio_url),
+   teacher_feedback_audio:safeAudioT(x0.teacher_feedback_audio||x0.teacher_audio),
+   type:txtT(x0.type||x0.tipo),task_type:txtT(x0.task_type)};
+  const prev=map.get(key);
+  if(!prev){map.set(key,x);continue}
+  for(const [k,v] of Object.entries(x))
+   if((prev[k]==null||prev[k]===""||prev[k]===false||prev[k]==="Nivel sin confirmar")&&v!=null&&v!==""&&v!==false)prev[k]=v;
+  if(x.reviewed)prev.reviewed=true;
+  if(prev.reviewed)prev.status="reviewed";
+  if(prev.score==null&&x.score!=null)prev.score=x.score;
+  if(!prev.teacher_feedback&&x.teacher_feedback)prev.teacher_feedback=prev.feedback=x.teacher_feedback;
+ }
+ const out=[...map.values()],seen=new Set();
+ for(const x of out){let id=x.id,n=2;while(seen.has(id))id=x.id+"-"+(n++);x.id=id;seen.add(id)}
+ return out;
+}
+const stuOf=x=>{const email=txtT(x.student_email||x.email).toLowerCase(),sid=idT(x.student_id);
+ const f=students.find(s=>(email&&emailOf(s)===email)||(sid&&idT(s.id)===sid));
+ return f||{name:txtT(x.student_name)||(email?email.split("@")[0]:"Alumno"),email,
+  level:levelT(x.level||x.nivel),group:txtT(x.grupo||x.group),grupo:txtT(x.grupo||x.group),phone:""}};
+const when=x=>ts(x.submitted_at||x.created_at||x.creado_en||x.timestamp);
+const isOral=x=>!!(safeAudioT(x.file_uri)||safeAudioT(x.audio)||safeAudioT(x.audio_url)||boolT(x.audio_available))||/oral|audio|graba/i.test([x.type,x.tipo,x.task_type,txtT(x.task),txtT(x.title)].join(" "));
+const done=x=>reviewedT(x);
+const titleOf=x=>fmtVal(x.task_title||x.title||x.task||x.tarea||x.prompt||"Tarea sin título")||"Tarea sin título";
+function ago(t){if(!t)return"—";if(t>Date.now()+864e5)return"fecha futura sin confirmar";const d=Math.floor((Date.now()-t)/864e5);return d<=0?"hoy":d===1?"hace 1 día":"hace "+d+" días"}
+function scoped(){return subs.filter(x=>{const s=stuOf(x);return !sel||(sel==="__none"?!groupKey(s):groupKey(s)===sel)})}
+// D38: borradores fb-/err- sobreviven a render (buscar/filtrar/ordenar)
+// y a recargar: se capturan antes de repintar y se restauran después.
+const draftStore=(()=>{try{return JSON.parse(localStorage.getItem("swm_tareas_drafts")||"{}")}catch(e){return{}}})();
+function captureDrafts(){document.querySelectorAll('textarea[id^="fb-"],textarea[id^="err-"],input[id^="sc-"]').forEach(el=>{if(el.value)draftStore[el.id]=el.value;else delete draftStore[el.id]});try{localStorage.setItem("swm_tareas_drafts",JSON.stringify(draftStore))}catch(e){}}
+function restoreDrafts(){document.querySelectorAll('textarea[id^="fb-"],textarea[id^="err-"],input[id^="sc-"]').forEach(el=>{if(draftStore[el.id]!=null&&el.value!==draftStore[el.id])el.value=draftStore[el.id];el.addEventListener("input",captureDrafts)})}
+function render(){captureDrafts();
+ const groups=[...new Set(students.map(groupKey).filter(Boolean))].sort();
+ if(sel&&sel!=="__none"&&!groups.includes(sel))sel="";
+ const cnt=g=>students.filter(s=>groupKey(s)===g).length;
+ $("tabs").innerHTML=`<button type="button" class="chip ${!sel?"on":""}" aria-pressed="${!sel}" data-g="">Todos (${students.length})</button>`+groups.map(g=>`<button type="button" class="chip ${sel===g?"on":""}" aria-pressed="${sel===g}" data-g="${esc(g)}">Grupo ${esc(g)} (${cnt(g)})</button>`).join("")+(students.some(s=>!groupKey(s))?`<button type="button" class="chip ${sel==="__none"?"on":""}" aria-pressed="${sel==="__none"}" data-g="__none">Sin grupo</button>`:"");
+ document.querySelectorAll("#tabs .chip").forEach(c=>c.onclick=()=>{sel=c.dataset.g;const remembered=storeSet("swm_alumnos_group",sel);render();if(!remembered)toast("Grupo aplicado en esta visita; este navegador no pudo recordarlo.")});
+ const all=scoped(),pend=all.filter(x=>!done(x)),sent=all.filter(done);
+ const gLabel=sel==="__none"?"Sin grupo":sel?"Grupo "+sel:"Todos los grupos";
+ $("crumbGroup").textContent=gLabel;$("msg").style.display="none";
+ const pct=all.length?Math.round(sent.length/all.length*100):0;
+ $("kpis").innerHTML=`
+ <div class="kpi" aria-label="Pendientes · ${esc(gLabel)}: ${pend.length} entregas por corregir"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 11h6M9 15h4"/></svg><span>Pendientes · ${esc(gLabel)}</span></div><div class="v">${pend.length}</div><div class="s">entregas por corregir</div><div class="bar" role="progressbar" aria-label="Entregas pendientes" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${pend.length}" aria-valuetext="${pend.length} de ${all.length} pendientes"><i style="width:${all.length?pend.length/all.length*100:0}%"></i></div></div>
+ <div class="kpi" aria-label="Corregidas: ${sent.length} con comentarios enviados"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Corregidas</span></div><div class="v">${sent.length}</div><div class="s">con comentarios enviados</div><div class="bar" role="progressbar" aria-label="Entregas corregidas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-valuetext="${pct}% corregidas"><i style="width:${pct}%"></i></div></div>
+ <div class="kpi" aria-label="Progreso: ${pct}%, ${sent.length} de ${all.length} entregas corregidas"><div class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg><span>Progreso</span></div><div class="v">${pct}%</div><div class="s">${sent.length} / ${all.length} entregas corregidas</div><div class="bar" role="progressbar" aria-label="Entregas corregidas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-valuetext="${pct}% corregidas"><i style="width:${pct}%"></i></div></div>`;
+ const T=[["","Todas",all.length],["oral","Orales",all.filter(isOral).length],["escrita","Escritas",all.filter(x=>!isOral(x)).length],["pend","Pendientes",pend.length],["sent","Corregidas",sent.length]];
+ $("ftabs").innerHTML=T.map(t=>`<button type="button" data-t="${t[0]}" aria-pressed="${ftab===t[0]}" class="${ftab===t[0]?"on":""}">${t[1]} (${t[2]})</button>`).join("");
+ document.querySelectorAll("#ftabs button").forEach(b=>b.onclick=()=>{ftab=b.dataset.t;render()});
+ const q=normSearchT($("q").value),ft=$("ftype").value;
+ let rows=all.filter(x=>(!ftab||(ftab==="oral"?isOral(x):ftab==="escrita"?!isOral(x):ftab==="pend"?!done(x):done(x)))&&(!ft||(ft==="oral"?isOral(x):!isOral(x))));
+ if(q){const words=q.split(/\s+/).filter(Boolean);rows=rows.filter(x=>{const s=stuOf(x),hay=normSearchT([nameOf(s),x.student_email,titleOf(x),sessionT(x.session)||"",levelT(s.level||s.nivel),groupOf(s),done(x)?"corregida":"pendiente"].join(" "));return words.every(w=>hay.includes(w))})}
+ const so=$("sort").value;
+ rows.sort((a,b)=>so==="new"?when(b)-when(a):so==="old"?when(a)-when(b):so==="nombre"?nameOf(stuOf(a)).localeCompare(nameOf(stuOf(b))):(done(a)-done(b))||when(a)-when(b));
+ $("grid").innerHTML=rows.length?rows.map(x=>{const s=stuOf(x),ini=nameOf(s).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase()||"?";
+  const audio=safeAudioT(x.file_uri)||safeAudioT(x.audio)||safeAudioT(x.audio_url),phone=txtT(s.phone||s.telefono||s.whatsapp).replace(/\D/g,""),score=scoreT(x.score),sess=sessionT(x.session),dur=durationT(x.audio_duration),expiry=expiryT(x.audio_expires_at);
+  return`<article class="stu" id="entrega-${esc(x.id)}" tabindex="-1" data-id="${esc(x.id)}" aria-labelledby="stu-name-${esc(x.id)}"><div class="stu-h"><div class="stu-ava" aria-hidden="true">${esc(ini)}</div><div class="stu-id"><b class="stu-name" id="stu-name-${esc(x.id)}" title="${esc(nameOf(s))}">${esc(nameOf(s))}</b><span class="em stu-meta" title="${esc(x.student_email||emailOf(s))}">${esc(txtT(x.student_email)||emailOf(s))} · ${esc(levelT(s.level||s.nivel))}${groupOf(s)?" · Grupo "+esc(groupOf(s)):""} · ${ago(when(x))}</span></div>
+  <span class="badge ${done(x)?"ok":"late"}">${done(x)?"Corregida ✓":"Pendiente"}</span></div>
+  <div class="task"><span>${isOral(x)?"Oral":"Escrita"}${sess?" · Sesión "+sess:""} — <b>${esc(titleOf(x))}</b>${score!=null?" · Nota: <b>"+score+" / 10</b>":""}</span></div>
+  ${audioAvailT(x)?`<button class="btn sm navy" type="button" data-d1-audio="${esc(x.d1_id)}" aria-label="Escuchar grabación de ${esc(nameOf(s))} · ${esc(titleOf(x))}">Escuchar grabación del estudiante${dur?" ("+dur+" s)":""}</button><span id="d1audio-${esc(x.id)}"></span><div class="em">Audio privado en tu cuenta${expiry?" · se borra el "+expiry+" (40 días)":""}</div>`
+   :audio?(audio.startsWith("clip:")?`<button type="button" class="btn sm navy" data-clip="${esc(audio.slice(5))}" aria-label="Escuchar grabación de ${esc(nameOf(s))} · ${esc(titleOf(x))}">Escuchar grabación del estudiante</button><span id="clip-${esc(x.id)}"></span>`:`<audio controls preload="none" aria-label="Grabación de ${esc(nameOf(s))} · ${esc(titleOf(x))}" src="${esc(audio)}"></audio>`)
+   :txtT(x.type)==="audio"||txtT(x.task_type)==="audio"?`<div class="em">Audio borrado a los 40 días; quedan nota y comentarios.</div>`:""}
+  ${(()=>{const r=fmtVal(x.response??x.respuesta??x.answer??x.texto??x.text);return r?`<p class="resp-t">Respuesta del estudiante</p><div class="resp">${esc(r)}</div>`:""})()}
+  ${x.auto_feedback?`<div class="focus">Automático: ${esc(fmtVal(x.auto_feedback))}</div>`:""}
+  ${feedbackT(x)?`<div class="focus">Tus feedback: ${esc(feedbackT(x))}</div>`:""}
+  ${safeAudioT(x.teacher_feedback_audio)?`<audio controls preload="none" aria-label="Tus comentarios en audio para ${esc(nameOf(s))}" src="${esc(safeAudioT(x.teacher_feedback_audio))}"></audio>`:""}
+  <div class="em" id="tr-${esc(x.id)}" role="status"></div>
+  <textarea rows="3" aria-label="Comentarios para ${esc(nameOf(s))} · ${esc(titleOf(x))}" placeholder="1 · Escucha la grabación · 2 · Borrador IA editable…" id="fb-${esc(x.id)}">${esc(feedbackT(x))}</textarea>
+  <textarea rows="3" aria-label="Errores de ${esc(nameOf(s))}, uno por línea" placeholder="3 · Errores que añades tú (uno por línea: categoría | nota | mal → bien)" id="err-${esc(x.id)}"></textarea>
+  <div class="em">Categorías: gramática, vocabulario, pronunciación, comprensión, fluidez, escritura, ortografía, otro. Al enviar en el sitio llega aviso a la campana; WhatsApp abre el mensaje listo. Nada se envía solo.</div>
+  <div class="fb-row">
+   <button type="button" class="btn" data-act="ai" aria-label="Borrador IA para ${esc(nameOf(s))} · ${esc(titleOf(x))}">Borrador IA</button>
+   <button type="button" class="btn" data-act="rec" aria-pressed="false" aria-describedby="st-${esc(x.id)}" aria-label="Grabar comentarios para ${esc(nameOf(s))} · ${esc(titleOf(x))}">Grabar comentarios</button>
+   <button type="button" class="btn primary" data-act="send" aria-label="Enviar comentarios a ${esc(nameOf(s))} · ${esc(titleOf(x))}">Enviar al estudiante</button>
+   <button type="button" class="btn wa" data-act="wa" aria-label="WhatsApp para ${esc(nameOf(s))} · ${esc(titleOf(x))}">${phone?"WhatsApp":"WhatsApp (sin número)"}</button>
+  </div>
+  <div class="ctrl-row">
+   <input type="number" min="0" max="10" step="0.5" aria-label="Nota 0 a 10 para ${esc(nameOf(s))}" inputmode="decimal" placeholder="Nota /10" id="sc-${esc(x.id)}" value="${score!=null?score:""}">
+   <button type="button" class="btn" data-act="mark" aria-label="Guardar nota y comentarios de ${esc(nameOf(s))} · ${esc(titleOf(x))}">${done(x)?"Guardar nota y comentarios":"Marcar corregida"}</button>
+   <button type="button" class="btn danger" data-act="del" aria-label="Eliminar entrega de ${esc(nameOf(s))} · ${esc(titleOf(x))}">Eliminar entrega</button>
+  </div><div class="em" id="st-${esc(x.id)}" role="status"></div></article>`}).join("")
+  :`<div class="msg" ${loadErrors.length?'role="alert"':""}>${loadErrors.length?"No se pudo cargar: "+esc(loadErrors.join(", "))+". Los conteos visibles pueden estar incompletos.":"Sin entregas con este grupo/filtro. Los conteos son reales."}</div>`;
+ $("footNote").textContent=(d1Mode?"Fuente: tu cuenta · ":"Fuente: la copia anterior (tu cuenta vacía o sin conexión) · ")+"Viendo "+gLabel+" · "+rows.length+" de "+all.length+" entrega(s) · comentarios guardados en la entrega y aviso al estudiante"+(loadErrors.length?" · conteos pueden estar incompletos: no se pudo cargar "+loadErrors.join(", "):"");
+ document.querySelectorAll("#grid .stu").forEach(card=>{const id=card.dataset.id,x=subs.find(s=>s.id===id);
+  card.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act,x,card,b));
+  const db=card.querySelector("[data-d1-audio]");if(db)db.onclick=async()=>{db.disabled=true;db.setAttribute("aria-busy","true");db.textContent="Cargando audio…";
+   /* swm-gate-timeout-visible-20261229 */
+   const ctl=("AbortController" in window)?new AbortController():null;
+   const timer=ctl?setTimeout(()=>ctl.abort(),30000):null;
+   try{const token=await Promise.race([curUser.getIdToken(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),30000))]);
+    const r=await fetch("/api/submissions/"+encodeURIComponent(db.dataset.d1Audio)+"/audio",{headers:{authorization:"Bearer "+token},signal:ctl?ctl.signal:undefined});
+    if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error||("Error "+r.status))}
+    const a=document.createElement("audio");a.controls=true;a.preload="metadata";a.setAttribute("aria-label","Grabación de "+nameOf(stuOf(x)));a.src=URL.createObjectURL(await r.blob());
+    const note=document.createElement("p");note.className="em";note.setAttribute("role","status");db.replaceWith(a,note);
+    a.play().catch(()=>{note.textContent="La grabación está lista: pulsa ▶ en el reproductor para oírla."})}
+   /* swm-teacher-raw-error-visible-20261229 */catch(e){db.disabled=false;db.removeAttribute("aria-busy");db.textContent="Reintentar escuchar";st0("No se pudo cargar la grabación. La entrega sigue guardada; pulsa «Reintentar escuchar».",x)}finally{if(timer)clearTimeout(timer)}};
+  const cb=card.querySelector("[data-clip]");if(cb)cb.onclick=async()=>{cb.disabled=true;cb.setAttribute("aria-busy","true");cb.textContent="Cargando audio…";
+   try{const d=await getDoc(doc(db,"voice_clips",cb.dataset.clip));if(!d.exists())throw new Error("borrado");
+    const a=document.createElement("audio");a.controls=true;a.preload="metadata";a.setAttribute("aria-label","Grabación de "+nameOf(stuOf(x)));a.src=d.data().data;
+    const note=document.createElement("p");note.className="em";note.setAttribute("role","status");cb.replaceWith(a,note);
+    a.play().catch(()=>{note.textContent="La grabación está lista: pulsa ▶ en el reproductor para oírla."})}
+   catch(e){cb.disabled=false;cb.removeAttribute("aria-busy");cb.textContent="Reintentar escuchar";st0("No se pudo cargar la grabación (borrada a los 40 días o sin permiso). La entrega sigue guardada.",x)}}});
+ restoreDrafts();
+ if(deepSubmission&&deepReady&&!deepHandled){const target=subs.find(x=>String(x.d1_id||"")===deepSubmission||String(x.id)===deepSubmission||String(x.id)==="d1-"+deepSubmission);
+  if(!target){deepHandled=true;toast("Esa entrega no está en tu lista autorizada.")}
+  else{const card=document.getElementById("entrega-"+target.id);
+   if(card){deepHandled=true;card.scrollIntoView({block:"start"});card.focus({preventScroll:true})}
+   else{sel="";ftab="";$("q").value="";$("ftype").value="";deepHandled=true;render();
+    const again=document.getElementById("entrega-"+target.id);if(again){again.scrollIntoView({block:"start"});again.focus({preventScroll:true})}}}}
+}
+const st0=(msg,x)=>{const el=$("st-"+x.id);if(el){el.setAttribute("role","alert");el.textContent=msg}};
+const parseErrors=id=>String(($("err-"+id)||{}).value||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+ const parts=l.split("|").map(v=>v.trim()),ex=(parts[2]||"").split("→").map(v=>v.trim());
+ return{category:(parts[0]||"otro").toLowerCase(),note:parts[1]||parts[0]||"",
+  example_wrong:ex[0]||"",example_right:ex[1]||""};});
+const errorsText=id=>parseErrors(id).map(m=>"• "+m.category+": "+(m.note||"")+
+ (m.example_wrong?" («"+m.example_wrong+"» → «"+(m.example_right||"")+"»)":"")).join("\n");
+async function saveFeedbackD1(x,txt,channel){
+ if(!x.student_id)return null;
+ return apiD1("POST","/api/feedback",{student_id:x.student_id,
+  submission_id:x.d1_id||undefined,body:txt,channel,status:"sent",
+  ai_assisted:!!x._aiUsed,mistakes:parseErrors(x.id)});}
+async function act(kind,x,card,btn){
+ const st=$("st-"+x.id),txt=($("fb-"+x.id)||{}).value.trim(),s=stuOf(x);
+ if(kind==="rec"){
+  /* swm-record-timer-visible-20261229: reloj real de 60 s, errores de
+     micrófono/grabación en español claro y audio anterior conservado. */
+  if(recs[x.id]){if(recs[x.id].stop)recs[x.id].stop();return}
+  const prevAudio=x._fbAudio||null;
+  const restorePrev=message=>{st.textContent=message+(prevAudio?" Tu audio anterior sigue listo para enviar.":"");
+   if(prevAudio){const a=document.createElement("audio");a.controls=true;a.preload="metadata";a.src=prevAudio;
+    a.setAttribute("aria-label","Escuchar comentarios grabados para "+nameOf(s));st.appendChild(a)}};
+  if(!navigator.mediaDevices||typeof MediaRecorder==="undefined"){
+   restorePrev("Este navegador no graba audio: escribe los comentarios o usa Chrome o Safari actualizado. No se envió nada.");return}
+  recs[x.id]={starting:true};btn.disabled=true;btn.setAttribute("aria-busy","true");
+  st.textContent="Pidiendo permiso para el micrófono…";
+  let stream=null;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+   let mr;try{mr=new MediaRecorder(stream,{audioBitsPerSecond:32000,...(mime?{mimeType:mime}:{})})}catch(e){mr=new MediaRecorder(stream)}
+   const ch=[],started=Date.now(),endsAt=started+60000;let settled=false;
+   const stopClock=()=>{clearInterval(mr._timer);clearTimeout(mr._timeout);
+    document.removeEventListener("visibilitychange",tick)};
+   const tick=()=>{if(settled||mr.state!=="recording")return;
+    const sec=Math.min(60,Math.floor((Date.now()-started)/1000));
+    st.textContent="Grabando… "+sec+" s / 60 s";
+    if(Date.now()>=endsAt)mr.stop()};
+   const finishButton=()=>{btn.disabled=false;btn.removeAttribute("aria-busy");
+    btn.setAttribute("aria-pressed","false");btn.textContent="Grabar comentarios";btn.classList.remove("rec")};
+   recs[x.id]=mr;
+   mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+   mr.onerror=()=>{if(settled)return;settled=true;stopClock();
+    stream.getTracks().forEach(t=>t.stop());delete recs[x.id];finishButton();
+    restorePrev("La grabación se cortó y no se envió nada. Puedes grabar otra vez.")};
+   mr.onstop=()=>{if(settled)return;settled=true;stopClock();
+    stream.getTracks().forEach(t=>t.stop());delete recs[x.id];finishButton();
+    const elapsed=Date.now()-started;
+    const blob=new Blob(ch,{type:mr.mimeType||mime||"audio/webm"});
+    if(elapsed>61000){restorePrev("La grabación pasó de 60 s y no se guardó ni se envió nada. Graba otra vez sin cambiar de pestaña.");return}
+    if(!blob.size){restorePrev("No se grabó audio y no se envió nada. Graba otra vez cerca del micrófono.");return}
+    const secText=elapsed<1000?"menos de 1 s":Math.floor(elapsed/1000)+" s";
+    const r=new FileReader();
+    r.onerror=r.onabort=()=>restorePrev("No se pudo leer tu grabación y no se envió nada. Graba otra vez.");
+    r.onload=()=>{if(typeof r.result!=="string"||!r.result.startsWith("data:")){
+      restorePrev("No se pudo leer tu grabación y no se envió nada. Graba otra vez.");return}
+     x._fbAudio=r.result;
+     if(x._fbPreviewUrl)URL.revokeObjectURL(x._fbPreviewUrl);
+     x._fbPreviewUrl=URL.createObjectURL(blob);
+     st.textContent="Audio listo ✓ ("+secText+") Escúchalo y pulsa «Enviar al estudiante». ";
+     const a=document.createElement("audio");a.controls=true;a.preload="metadata";a.src=x._fbPreviewUrl;
+     a.setAttribute("aria-label","Escuchar comentarios grabados para "+nameOf(s));
+     a.onerror=()=>{const n=document.createElement("span");
+      n.textContent=" No se pudo reproducir la vista previa; tu audio sigue listo para enviar o grabar otra vez.";
+      st.appendChild(n)};
+     st.appendChild(a)};
+    try{r.readAsDataURL(blob)}catch(e){restorePrev("No se pudo leer tu grabación y no se envió nada. Graba otra vez.")}};
+   mr.start(250);btn.disabled=false;btn.removeAttribute("aria-busy");
+   btn.setAttribute("aria-pressed","true");btn.textContent="Detener grabación";btn.classList.add("rec");
+   st.textContent="Grabando… 0 s / 60 s";
+   mr._timer=setInterval(tick,250);mr._timeout=setTimeout(tick,60000);
+   document.addEventListener("visibilitychange",tick);tick();
+  }catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());delete recs[x.id];
+   btn.disabled=false;btn.removeAttribute("aria-busy");btn.setAttribute("aria-pressed","false");
+   restorePrev(e&&e.name==="NotAllowedError"?"El micrófono está bloqueado: permite el micrófono en el navegador y pulsa Grabar otra vez. No se envió nada."
+    :e&&e.name==="NotFoundError"?"No se encontró micrófono en este dispositivo. No se envió nada; escribe los comentarios o prueba en el móvil."
+    :e&&e.name==="NotReadableError"?"El micrófono está ocupado por otra app o pestaña: ciérrala y pulsa Grabar otra vez. No se envió nada."
+    :"No se pudo usar el micrófono en este dispositivo. No se envió nada; inténtalo otra vez o escribe los comentarios.")}
+  return}
+ if(kind==="ai"){
+  if(!x.student_id){st.textContent="Esta entrega aún no está en tu cuenta: sincroniza las entregas primero.";return}
+  btn.disabled=true;btn.setAttribute("aria-busy","true");st.textContent="Escuchando/transcribiendo y generando borrador… nada se envía sin tu aprobación.";
+  try{
+   const hasAudio=audioAvailT(x);
+   const d=hasAudio
+    ?await apiD1("POST","/api/ai/submission-feedback",{submission_id:x.d1_id})
+    :await apiD1("POST","/api/ai/feedback-draft",
+      {student_id:x.student_id,submission_id:x.d1_id||undefined,
+       text:fmtVal(x.response??x.respuesta??x.answer??x.texto??x.text)||undefined});
+   const draft=txtT(d.draft),transcript=txtT(d.transcript);
+   const mistakes=(Array.isArray(d.suggested_mistakes)?d.suggested_mistakes:[])
+    .map(m=>objT(m)?{category:txtT(m.category)||"otro",note:txtT(m.note)}:null).filter(m=>m&&m.note);
+   if(!draft&&!transcript&&!mistakes.length)throw new Error("borrador vacío");
+   x._aiUsed=!!d.ai;
+   ($("fb-"+x.id)||{}).value=draft;
+   const tr=$("tr-"+x.id);
+   if(tr)tr.textContent=transcript?("Transcripción: "+transcript):"";
+   if(mistakes.length&&$("err-"+x.id))
+    $("err-"+x.id).value=mistakes.map(m=>m.category+" | "+m.note).join("\n");
+   const used=countT(d.used),limit=countT(d.limit),remaining=countT(d.remaining);
+   st.textContent="✓ Borrador listo ("+(d.ai?"IA automática":"reglas de la escuela")+
+    (d.cached?", guardado de antes sin consumir cuota":"")+
+    "). Revísalo, añade tus errores y pulsa Enviar tú. "+
+    (used!=null&&limit!=null&&remaining!=null?"Comentarios IA hoy: "+used+"/"+limit+" · quedan "+remaining+". ":"")+
+    txtT(d.note)+" "+txtT(d.aviso);
+  }catch(e){st.textContent="No se pudo crear el borrador y no se envió nada al alumno. Tu texto sigue aquí; inténtalo otra vez o escribe los comentarios tú."}
+  btn.disabled=false;btn.removeAttribute("aria-busy");return}
+ if(kind==="wa"){
+  const phone=txtT(s.phone||s.telefono||s.whatsapp).replace(/\D/g,"");
+  const errs=errorsText(x.id);
+  const body=txt||feedbackT(x)||"míralo en tu panel de Spanish with Mo.";
+  const msg="Hola "+nameOf(s)+", soy Mo. Comentarios de tu tarea «"+titleOf(x)+"»: "+body+
+   (errs?"\n\nErrores para practicar:\n"+errs:"");
+  const saveKey=msg+"|"+JSON.stringify(parseErrors(x.id));
+  btn.disabled=true;btn.setAttribute("aria-busy","true");
+  try{
+   if(x.student_id&&txt&&x._waSavedFor!==saveKey){
+    const saved=await saveFeedbackD1(x,txt,"whatsapp");
+    x._waSavedFor=saveKey;
+    const savedMistakes=countT(saved&&saved.mistakes_saved);
+    if(savedMistakes)
+     st.textContent="✓ "+savedMistakes+" error(es) guardado(s) para la próxima clase. ";
+   }
+   /* swm-teacher-open-visible-20261229 */
+   if(phone){const w=window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank","noopener");
+    st.textContent=(st.textContent||"")+(w?"WhatsApp abierto con el mensaje listo: pulsa enviar tú.":"El navegador bloqueó la ventana de WhatsApp: permite las ventanas emergentes y pulsa otra vez. Nada se envió todavía.");}
+   else if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(msg);
+    st.textContent=(st.textContent||"")+"Sin teléfono registrado: mensaje copiado para pegarlo en WhatsApp."}
+    catch(_){st.textContent=(st.textContent||"")+"Sin teléfono registrado y no se pudo copiar el mensaje: cópialo de la caja de comentarios."}}
+   else st.textContent=(st.textContent||"")+"Sin teléfono registrado y este navegador no permite copiar el mensaje: cópialo de la caja de comentarios."
+  }catch(e){st.textContent="No se confirmó que el feedback quedara guardado y WhatsApp no se abrió: nada se envió al alumno. Tu texto sigue aquí; revisa la entrega antes de repetirlo."}
+  btn.disabled=false;btn.removeAttribute("aria-busy");return}
+ if(kind==="mark"||kind==="del"){
+  const scoreRaw=($("sc-"+x.id)||{}).value;
+  if(kind==="del"&&!confirm("¿Eliminar esta entrega de "+nameOf(s)+"? Se borra de tu cuenta y de la copia anterior y no vuelve al sincronizar."))return;
+  btn.disabled=true;btn.setAttribute("aria-busy","true");st.textContent=kind==="del"?"Eliminando…":"Guardando en tu cuenta…";
+  try{
+   if(kind==="mark"){
+    if(scoreRaw!==""&&(isNaN(Number(scoreRaw))||Number(scoreRaw)<0||Number(scoreRaw)>10))throw new Error("nota no válida (0–10)");
+    if(x.d1_id)await apiD1("PATCH","/api/submissions/"+encodeURIComponent(x.d1_id),{status:"reviewed",score:scoreRaw===""?null:Number(scoreRaw),feedback:txt||feedbackT(x)||null});
+    if(x.source_id)await updateDoc(doc(db,"ent_Submission",x.source_id),{teacher_feedback:txt||feedbackT(x)||"",reviewed:true,score:scoreRaw===""?null:Number(scoreRaw)}).catch(e=>{if(!x.d1_id)throw e});
+    Object.assign(x,{reviewed:true,status:"reviewed",score:scoreRaw===""?null:Number(scoreRaw),teacher_feedback:txt||feedbackT(x),feedback:txt||feedbackT(x)});
+    delete draftStore["fb-"+x.id];delete draftStore["err-"+x.id];try{localStorage.setItem("swm_tareas_drafts",JSON.stringify(draftStore))}catch(e){} toast("Entrega corregida y guardada");render();
+   }else{
+    let fbNote="";
+    if(x.d1_id)await apiD1("DELETE","/api/submissions/"+encodeURIComponent(x.d1_id));
+    if(x.source_id)await deleteDoc(doc(db,"ent_Submission",x.source_id)).catch(e=>{fbNote=" (la copia original no se borró y puede reaparecer al sincronizar; inténtalo otra vez)"});
+    subs=subs.filter(y=>y.id!==x.id);fbSubs=fbSubs.filter(y=>y.id!==x.source_id);
+    toast("Entrega eliminada"+fbNote);render();
+   }
+  }catch(e){btn.disabled=false;btn.removeAttribute("aria-busy");st.textContent=String(e&&e.message||"")==="nota no válida (0–10)"?"Revisa la nota: debe estar entre 0 y 10. Todavía no se guardó nada.":kind==="del"?"No se confirmó que la entrega quedara eliminada. Sigue visible aquí; revisa antes de repetirlo.":"No se confirmó que la nota y los comentarios quedaran guardados. Tus datos siguen aquí; revisa la entrega antes de repetirlo."}
+  return}
+ if(kind==="send"){
+  if(!txt&&!x._fbAudio){st.textContent="Escribe o graba los comentarios primero.";return}
+  const sendScoreRaw=($("sc-"+x.id)||{}).value;
+  if(sendScoreRaw!==""&&sendScoreRaw!=null&&scoreT(sendScoreRaw)==null){
+   st.textContent="Revisa la nota: debe estar entre 0 y 10. Todavía no se envió nada.";
+   const sc=$("sc-"+x.id);if(sc)sc.focus();return}
+  btn.disabled=true;btn.setAttribute("aria-busy","true");st.textContent="Enviando…";
+  try{
+   const upd={teacher_feedback:txt,reviewed:true,feedback_at:new Date().toISOString()};
+   if(x._fbAudio){if(x._fbAudio.length>800000)throw new Error("audio demasiado largo, graba uno más corto");upd.teacher_feedback_audio=x._fbAudio}
+   let bell=null;
+   if(x.student_id&&txt)bell=await saveFeedbackD1(x,txt,"site");
+   if(x.d1_id)await apiD1("PATCH","/api/submissions/"+encodeURIComponent(x.d1_id),{status:"reviewed",feedback:txt,score:sendScoreRaw===""||sendScoreRaw==null?scoreT(x.score):Number(sendScoreRaw)});
+   if(x.source_id)await updateDoc(doc(db,"ent_Submission",x.source_id),upd).catch(e=>{if(!x.d1_id)throw e});
+   let signalOk=true;
+   await addDoc(collection(db,"ent_Signal"),{type:"feedback",student_email:x.student_email||emailOf(s),submission_id:x.source_id||x.id,text:txt,created_at:new Date().toISOString()}).catch(()=>{signalOk=false});
+   Object.assign(x,upd);const bellMistakes=countT(bell&&bell.mistakes_saved);
+   toast("Comentarios enviados a "+nameOf(s)+(signalOk?"":" · aviso al alumno no enviado")+
+    (bell&&bell.notified?" · aviso en su campana":"")+
+    (bellMistakes?" · "+bellMistakes+" error(es) para la próxima clase":""));render();
+  }catch(e){/* swm-teacher-error-visible-20261229 */btn.disabled=false;btn.removeAttribute("aria-busy");st.textContent="No se confirmó el envío completo del feedback a "+nameOf(s)+". Tu texto sigue aquí; revisa su entrega antes de reenviar para no duplicarlo."}
+ }
+}
+$("exportBtn").onclick=()=>{const rows=scoped().map(x=>[nameOf(stuOf(x)),txtT(x.student_email),titleOf(x),sessionT(x.session)||"",scoreT(x.score)??"",done(x)?"corregida":"pendiente",feedbackT(x)]);
+ const cell=v=>{let t=String(v??"");if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+ const csv="\ufeffEstudiante,Email,Tarea,Sesión,Nota,Estado,Comentarios\n"+rows.map(r=>r.map(cell).join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="tareas-entregas.csv";a.click()};
+async function apiD1(method,path,bodyObj){/* swm-api-timeout-visible-20261229 */
+ if(!curUser)throw new Error("sin sesión de profesor");
+ const r=await window.SWM_API.request({user:curUser,method,path,body:bodyObj,omitFalsyBody:true,jsonContentType:"always"});
+ if(r.errorKind)throw new Error(r.errorKind==="timeout"?"timeout":"sin conexión");
+ const d=r.json||{};
+ if(!r.ok||d.ok===false)throw new Error(d.error||"sin confirmar");
+ return d}
+const mapD1=raw=>{const it=objT(raw)||{};return{id:idT(it.id)?"d1-"+idT(it.id):"",d1_id:idT(it.id)||null,
+ source_id:idT(it.source_id)||null,student_id:it.student_id,student_email:txtT(it.email),
+ student_name:txtT(it.full_name),level:levelT(it.level),grupo:txtT(it.grupo),
+ task_title:txtT(it.task_title||it.tarea),session:sessionT(it.session),type:txtT(it.type),
+ response:it.answer_text,audio_url:safeAudioT(it.audio_url),audio_available:boolT(it.audio_available),
+ audio_duration:durationT(it.audio_duration),audio_expires_at:expiryT(it.audio_expires_at),
+ audio_deleted_at:it.audio_deleted_at,task_type:txtT(it.task_type),status:txtT(it.status),
+ reviewed:String(it.status||"").trim().toLowerCase()==="reviewed",score:scoreT(it.score),
+ teacher_feedback:txtT(it.feedback),auto_feedback:it.auto_feedback,
+ teacher_feedback_audio:safeAudioT(it.teacher_audio),submitted_at:it.submitted_at}};
+const importPayload=()=>fbSubs.map(x=>{const s=stuOf(x),lvl=levelT(s.level||s.nivel);return{
+ source_id:x.source_id||x.id,student_email:txtT(x.student_email)||emailOf(s),student_name:nameOf(s),
+ level:/^[AB][12]\.[123]$/.test(lvl)?lvl:null,task_title:titleOf(x),session:sessionT(x.session),
+ type:isOral(x)?"oral":"escrita",
+ answer_text:fmtVal(x.response??x.respuesta??x.answer??x.texto??x.text),
+ audio_url:(safeAudioT(x.file_uri)&&!safeAudioT(x.file_uri).startsWith("clip:"))?safeAudioT(x.file_uri)
+  :((safeAudioT(x.audio_url)&&!safeAudioT(x.audio_url).startsWith("/api/"))?safeAudioT(x.audio_url):(safeAudioT(x.audio)||null)),
+ reviewed:done(x),score:scoreT(x.score),feedback:feedbackT(x)||null,
+ auto_feedback:fmtVal(x.auto_feedback||"")||null,teacher_audio:safeAudioT(x.teacher_feedback_audio)||null,
+ submitted_at:when(x)?new Date(when(x)).toISOString():null}});
+async function syncD1(manual){
+ const btn=$("syncBtn");if(btn){btn.disabled=true;btn.setAttribute("aria-busy","true")}
+ try{
+  const res=await apiD1("POST","/api/submissions/import",{items:importPayload()});
+  const d=await apiD1("GET","/api/submissions");
+  if(!Array.isArray(d.items))throw new Error("respuesta sin forma válida");
+  const mapped=subsOfT(d.items.map(mapD1));
+  if(mapped&&mapped.length){subs=mapped;d1Mode=true;
+   loadErrors=loadErrors.filter(n=>n!=="entregas de tu cuenta")}
+  const imp=countT(res.imported),upd=countT(res.updated),skip=countT(res.skipped),aviso=txtT(res.aviso);
+  toast(imp!=null&&upd!=null&&skip!=null
+   ?"Sincronización: "+imp+" nuevas · "+upd+" ya estaban · "+skip+" omitidas"+(aviso?" · "+aviso:"")
+   :"Sincronización terminada; revisa las entregas antes de repetirla.");
+  render();return true;
+ }catch(e){if(manual)toast("No se confirmó la sincronización completa. No borres nada; revisa las entregas antes de repetirla.");return false}
+ finally{if(btn){btn.disabled=false;btn.removeAttribute("aria-busy")}}}
+$("syncBtn").onclick=()=>syncD1(true);
+async function load(){
+ const grab=async(n,label)=>{try{const s=await getDocs(collection(db,n));
+   return s.docs.map(d=>({id:d.id,...(objT(d.data())||{})}))}
+  catch(e){loadErrors.push(label);return[]}};
+ loadErrors=[];
+ const [studentsRaw,fbRaw]=await Promise.all([
+  grab("students","la lista de estudiantes"),
+  grab("ent_Submission","las entregas anteriores")]);
+ students=studentsOfT(studentsRaw)||[];
+ if(!students.length){const alt=studentsOfT(await grab("allowed_students","estudiantes autorizados"))||[];
+  if(alt.length){students=alt;
+   loadErrors=loadErrors.filter(n=>n!=="la lista de estudiantes"&&n!=="estudiantes autorizados")}}
+ fbSubs=subsOfT(fbRaw)||[];subs=fbSubs;d1Mode=false;render();
+ // D1 primero: si ya hay entregas en D1 se usan; si está vacío y Firebase
+ // tiene entregas, se importan una vez (idempotente) y se lee de D1.
+ try{
+  const d=await apiD1("GET","/api/submissions");
+  if(Array.isArray(d.items)&&d.items.length){
+   const mapped=subsOfT(d.items.map(mapD1));
+   if(mapped&&mapped.length){subs=mapped;d1Mode=true;
+    loadErrors=loadErrors.filter(n=>n!=="entregas de tu cuenta");render()}
+   else{loadErrors.push("entregas de tu cuenta");render()}
+  }
+  else if(!Array.isArray(d.items)){loadErrors.push("entregas de tu cuenta");render()}
+  else if(fbSubs.length)await syncD1(false);
+ }catch(e){if(!loadErrors.includes("entregas de tu cuenta"))loadErrors.push("entregas de tu cuenta")}
+ deepReady=true;render();
+}
+$("q").oninput=render;$("sort").onchange=render;$("ftype").onchange=render;
+/* swm-gate-timeout-visible-20261229: un fallo al comprobar la cuenta
+   no es «eres alumno»: null = no confirmado (reintentar), false =
+   confirmado sin rol de profesor. Antes cualquier fallo de red
+   expulsaba al profesor a /panel/ diciendo «Solo para el profesor»,
+   y sin timeout la comprobación podía colgar para siempre. */
+const swmIsTeacher=u=>window.SWM_API.me(u,{roles:["owner","teacher","assistant"]});
+const swmGateError=()=>{const m=$("msg");m.setAttribute("role","alert");
+ m.innerHTML='No se pudo comprobar tu cuenta de profesor. No significa que seas alumno ni que hayas perdido el acceso: puede ser tu conexión. <button type="button" class="btn navy" id="gateRetry">Reintentar</button> <a class="btn" href="/login/">Entrar otra vez</a>';
+ const b=$("gateRetry");if(b){b.onclick=()=>location.reload();b.focus()}};
+const swmStudentOut=()=>{location.replace("/panel/")};
+onAuthStateChanged(auth,async u=>{curUser=u;if(!u){$("msg").innerHTML=`Entra primero con tu cuenta de profesor. <a class="btn navy" href="/login/">Entrar</a>`;return}const esProf=await swmIsTeacher(u);if(esProf===null){swmGateError();return}if(!esProf){$("msg").textContent="Solo para el profesor. Te llevo a tu panel de alumno…";swmStudentOut();return}load()});
+</script><script type="module" src="../teacher-shell.js?v=20261230-d59"></script><script src="/assets/swm-contract.js?v=20261230-d59" defer></script>
+<script>(function(){var b=document.getElementById('burger'),s=document.getElementById('shell');if(!b||!s)return;
+b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','shell');
+function sync(){var o=s.classList.contains('open');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}
+b.addEventListener('click',function(){setTimeout(sync,0)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&s.classList.contains('open')){s.classList.remove('open');sync();b.focus()}});})();</script>
+<!-- swm-teacher-audio-visible-20261229 --><!-- swm-teacher-plain-visible-20261229 -->
+</body></html>
