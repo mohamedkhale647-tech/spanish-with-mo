@@ -4761,7 +4761,7 @@ export default {
           url.pathname.split("/").slice(0, 3).join("/"));
         return json({ ok: false, error: "500: error interno; inténtalo otra vez" }, 500); }
     }
-    const media = swmMediaResponse(url.pathname);
+    const media = (request.method==="GET"||request.method==="HEAD") ? swmMediaResponse(url.pathname) : null;
     if (media) return media;
     const kind = protectedKind(url.pathname);
     if (kind) {

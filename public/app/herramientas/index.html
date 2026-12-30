@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Herramientas del profesor</title><meta name="description" content="Spanish with Mo · Herramientas del profesor — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" href="/favicon.svg"><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish with Mo · Herramientas del profesor</title><meta name="description" content="Spanish with Mo · Herramientas del profesor — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1."><link rel="icon" type="image/png" href="/assets/logo-mo.png"><style>
 .card{background:#fff;border:1px solid #E5DFD3;border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
 .card h2{margin:0 0 4px;font-size:16px;color:#0F2744}
 .frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
@@ -85,7 +85,7 @@ html[data-swm-theme="dark"] #ccStatus,html[data-swm-theme="dark"] fieldset label
 <div class="shell" id="shell"><aside class="side"><div class="side-top">
 <div class="brand"><img src="/assets/logo-mo.png" alt="" aria-hidden="true" width="120" height="120"><div class="brand-t"><div style="font-weight:800;font-size:14px">Spanish with Mo</div><div style="font-size:11px;color:#cbd5e1">Panel del profesor</div></div></div>
 <nav class="nav" id="nav" aria-label="Principal"><a href="/"><span>Inicio</span></a><a href="/app/profesor/"><span>Panel del profesor</span></a><a href="/app/alumnos/"><span>Gestión de alumnos</span></a><a href="/app/rendimiento/"><span>Rendimiento y notas</span></a><a href="/app/tareas/"><span>Tareas y entregas</span></a><a href="/app/calendario/"><span>Sesiones y calendario</span></a><a href="/sesiones/"><span>Contenido B1.1</span></a><a href="/recursos/?preview=alumno"><span>Recursos</span></a><a href="/comunidad/?preview=alumno"><span>Comunidad</span></a><a href="/app/acceso/"><span>Acceso y Zoom</span></a><a href="/app/herramientas/" class="on" aria-current="page"><span>Herramientas</span></a></nav></div>
-<div class="foot"><span class="foot-t">Spanish with Mo · Panel del profesor</span><button type="button" class="icon-btn" id="collapse" aria-label="Cerrar menú lateral" aria-expanded="true" aria-controls="shell"><span aria-hidden="true">⇄</span></button></div></aside>
+<div class="foot"><span class="foot-t">Spanish with Mo · Panel del profesor</span></div></aside>
 <div class="main"><header class="top">
 <button type="button" class="icon-btn" id="burger" aria-label="Abrir menú"><span aria-hidden="true">☰</span></button>
 <div class="search"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" aria-label="Buscar en esta página: alumnos, tareas, sesiones, palabras" type="search" placeholder="En esta página: alumnos, tareas, sesiones, palabras…"></div>
@@ -160,9 +160,9 @@ import{esc as _esc,clean,ts,nameOf,emailOf,levelOf,groupKey,isTest,dayKey}from".
 const esc=v=>_esc(clean(v));
 const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": "spanish-with-mo.firebaseapp.com", "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};const app=getApps().length?getApp():initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-const NAV=[["Inicio","/"],["Panel del profesor","/app/profesor/"],["Gestión de alumnos","/app/alumnos/"],["Rendimiento y notas","/app/rendimiento/"],["Tareas y entregas","/app/tareas/"],["Calendario y clases","/app/calendario/"],["Sesiones","/sesiones/"],["Contenido multimedia","/es/videos/"],["Acceso y Zoom","/app/acceso/"],["Configuración","/app/herramientas/"],["Conversación","/comunidad/"]];
+const NAV=[["Inicio","/"],["Panel del profesor","/app/profesor/"],["Gestión de alumnos","/app/alumnos/"],["Rendimiento y notas","/app/rendimiento/"],["Tareas y entregas","/app/tareas/"],["Sesiones y calendario","/app/calendario/"],["Contenido B1.1","/sesiones/"],["Recursos","/recursos/?preview=alumno"],["Acceso y Zoom","/app/acceso/"],["Herramientas","/app/herramientas/"],["Comunidad","/comunidad/?preview=alumno"]];
 $("nav").innerHTML=NAV.map((n,i)=>`<a href="${n[1]}" class="${i===9?"on":""}"${i===9?' aria-current="page"':""}><span aria-hidden="true">▦</span><span class="lbl">${n[0]}</span></a>`).join("");
-$("collapse").onclick=()=>{const c=$("shell").classList.toggle("closed");$("collapse").setAttribute("aria-expanded",String(!c));$("collapse").setAttribute("aria-label",c?"Abrir menú lateral":"Cerrar menú lateral")};$("burger").onclick=()=>$("shell").classList.toggle("open");
+$("collapse").setAttribute("aria-expanded",String(!c));$("collapse").setAttribute("aria-label",c?"Abrir menú lateral":"Cerrar menú lateral")};$("burger").onclick=()=>$("shell").classList.toggle("open");
 const SESSIONS=globalThis.SWM_B11_SESSIONS;
 const cairoToday=()=>new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"});
 const toast=m=>{$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3800)};
