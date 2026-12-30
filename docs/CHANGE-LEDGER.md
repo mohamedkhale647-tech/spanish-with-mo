@@ -6,7 +6,7 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 
 | Date | Batch | Commit (Preview branch unless noted) | Deployment/Version | Defect/Evidence |
 |---|---|---|---|---|
-| 2026-12-30 | D40 protocol + D39 closure | (this batch) | Preview, verify after push | D40, evidence/d40-20261230 |
+| 2026-12-30 | D40 protocol + D39 closure | 3b98d582a35024209036cbfbcfa6705c31d65c3d | a1865d82 / 91d243db 100% | D40, evidence/d40-20261230 |
 | 2026-12-30 | D39 sessions workspace | 46b97a5adb140250cc2043b9c7e8e372adad0c60 | be90d582 / 4849fb44 100% | D39, evidence/d39-20261230 |
 | 2026-12-30 | D38 baseline defects | 25143ed4 + 6c035dbd | c6370bb8 / 45fe9124 100% | D38, evidence/d38-20261230 |
 | 2026-12-30 | D37 shell coherence | 8123363c67afdd13bd3fb1dff917be975035c86d | (see evidence) | D37, evidence/d37-20261230 |
