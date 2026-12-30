@@ -85,14 +85,14 @@ function lessonShell(title,body,headExtra=""){
   return `<!doctype html><html lang="es" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escH(title)} — Spanish with Mo</title><meta name="robots" content="noindex,nofollow">${headExtra}<style>
 :root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--ink:#24344a}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,system-ui,sans-serif}
-.ls-top{background:#0F2744!important;color:#fff!important;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ls-top{background:#0F2744;color:#fff;padding:6px 14px;display:flex;gap:10px;align-items:center;flex-wrap:nowrap}.ls-top .ctx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ls-wrap section h1,.ls-wrap .paso-seccion h1{font-size:clamp(21px,5.5vw,27px)!important;line-height:1.2}.ls-wrap section h2{font-size:clamp(18px,5vw,22px)}
 .ls-top a{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;min-height:44px}.ls-top .ctx{opacity:.85;font-weight:600}
-.ls-wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+.ls-wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px;font-size:15px;line-height:1.6}.ls-wrap>h1{font-size:clamp(23px,6vw,30px);line-height:1.2;margin:10px 0}.ls-goal{background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 14px;margin:12px 0}.ls-goal b{color:var(--navy)}.ls-goal ol{margin:6px 0 0;padding-inline-start:20px}html[data-swm-theme=dark] .ls-goal{background:#111}/*d31-lesson-density*/ .libro-lectura,.carta.lectura{max-width:68ch;margin-inline:auto}.parrafo-lectura{font-size:16px;line-height:1.75}.hl-vocab{background:rgba(201,154,46,.28);border-radius:4px;padding:0 2px}@media(max-width:640px){.ls-card{padding:16px}.ls-card .num{font-size:22px}.ls-steps a{padding:8px 10px;font-size:14px}}
 .ls-crumb{font-size:14px;margin:0 0 8px}.ls-crumb a{color:var(--navy);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .ls-steps{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:thin}
 .ls-steps a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:700;background:#fff}
 .ls-steps a[aria-current]{background:var(--navy);color:#fff;border-color:var(--gold)}
-.ls-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.ls-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:14px}.ls-card h2{font-size:20px;margin:4px 0}.ls-card p{margin:6px 0 10px}
 .ls-card{background:#fff;border:1px solid #e3ddcf;border-radius:16px;padding:20px}
 .ls-card .num{font-size:32px;font-weight:900;color:var(--gold)}
 .ls-card a{display:inline-flex;min-height:44px;align-items:center;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
@@ -108,6 +108,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 function stepsNav(sn,cur){
   return `<nav class="ls-steps" aria-label="Secciones de la sesión">${SECTIONS.map((s,i)=>`<a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/"${i===cur?' aria-current="step"':""}>0${i+1} ${s[1]}</a>`).join("")}</nav>`;
 }
+function goalStrip(sec){const g={1:"Escucha sin leer. Después di en voz alta lo que entendiste.",2:"Nota la estructura en los ejemplos. Después crea tu frase y dila.",3:"Mira a la persona real. Después responde hablando, no solo eligiendo.",4:"Lee el texto completo, responde las preguntas y usa 3 palabras del banco en frases tuyas en voz alta.",5:"Pregunta, escucha y resume, responde. Escribe tus 3 frases antes de hablar.",6:"Intenta primero sin mirar la respuesta. Corrige después y repite en voz alta.",7:"Di tu reto de la semana en voz alta y déjalo listo para la próxima sesión."}[sec];return `<aside class="ls-goal" aria-label="Meta de esta sección"><b>Tu meta aquí:</b> ${g}</aside>`}
 async function lessonPage(request,env,path){
   const m=path.match(/^\/sesiones\/b1\/b1-1\/0([1-8])\/(?:(0[1-7])-[a-z-]+\/)?$/);
   if(!m)return null;
@@ -132,7 +133,7 @@ async function lessonPage(request,env,path){
   const next=sec<7?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec][0]}/">Siguiente: 0${sec+1} ${SECTIONS[sec][1]} <span class="ls-arrow" aria-hidden="true">→</span></a>`:`<a href="/sesiones/b1/b1-1/0${sn}/">Fin de la sesión · Volver <span class="ls-arrow" aria-hidden="true">→</span></a>`;
   const rewrite=`<script>(function(){var base="/sesiones/b1/b1-1/0${sn}/";var routes=${JSON.stringify(SECTIONS.map(s=>s[0]))};document.querySelectorAll('a[href^="#"]').forEach(function(a){var h=a.getAttribute("href");var m=h.match(/^#s([1-7])$/)||h.match(/^#\\/0([1-7])-/);if(m)a.setAttribute("href",base+routes[+m[1]-1]+"/")})})();</script>`;
   const guard=`<script>/* critical2 D28: lesson scripts build all 7 sections; on an independent section page other containers are absent and crashed (appendChild null). Missing ids get a hidden sink, never visible content. */(function(){var g=document.getElementById.bind(document);document.getElementById=function(id){var e=g(id);if(e)return e;var d=document.createElement(/pizarra|board|canvas/i.test(id)?"canvas":"div");d.id=id;d.hidden=true;d.setAttribute("aria-hidden","true");(document.body||document.documentElement).appendChild(d);return d}})();</script>`;
-  const body=`${top}<main class="ls-wrap">${crumb}${stepsNav(sn,sec-1)}<h1>0${sec} · ${SECTIONS[sec-1][1]}</h1>${section}<nav class="ls-nav" aria-label="Anterior y siguiente">${prev}${next}</nav></main>${guard}${scripts}${rewrite}`;
+  const body=`${top}<main class="ls-wrap">${crumb}${stepsNav(sn,sec-1)}<h1>0${sec} · ${SECTIONS[sec-1][1]}</h1>${goalStrip(sec)}${section}<nav class="ls-nav" aria-label="Anterior y siguiente">${prev}${next}</nav></main>${guard}${scripts}${rewrite}`;
   return new Response(lessonShell(`Sesión ${sn} · 0${sec} ${SECTIONS[sec-1][1]}`,body,head),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow"}});
 }
 

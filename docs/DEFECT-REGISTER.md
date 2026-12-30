@@ -200,3 +200,47 @@ datos sintéticos; no es VERIFIED en producción ni ACCEPTED por Mohamed.
 - RTL: letter-spacing off + glyph flip guard in swm-ia.css.
 - Evidence docs/evidence/critical2-20261230/ (local synthetic).
   axe/Lighthouse/Playwright package NOT RUN. D15/D17/D18 OPEN.
+
+## D29 — Production integration 2026-12-30 (IMPLEMENTED, owner approval to deploy prod app code)
+- Lesson overview/section routes ported from Preview D27 into production
+  src/worker.js only; synthetic preview API/banner/referer-owner REJECTED.
+- protectedKind gates /sesiones/b1/b1-1/0N/(section) as "b11" BEFORE
+  ASSETS.fetch; producer runs only after Firebase cookie + D1 accessFor
+  allows teacher or active B1.1. Unauthorized test 67/67 gate, no bytes.
+- /public/ added to INTERNAL_PREFIXES + .assetsignore: production assets
+  root would otherwise serve the generated Preview copy (incl. lessons).
+- Relative audio rewritten to gated /es/clase/<slug>/; paso + paso-seccion
+  forced visible; logo, theme toggle (swm_theme, dark black), swm_lang
+  ar=RTL chrome. Extraction 56/56 own-section only. QA 195/0/9.
+
+## D30 — D29 verification + D28 teacher integration candidate (IMPLEMENTED-LOCAL, NOT DEPLOYED)
+- D29 deployment independently verified: main b1c9b5de, deployment
+  da94a7bc-f8e7-4ebc-9f07-7c49a0215469, version
+  80f69886-1e71-4181-b048-738530d8f1ee 100% spanish-with-mo-site.
+- Security defects found+fixed locally: owner email-link bypass
+  (provider must be password|google.com), assistant page gate
+  unrestricted (now assigned-group pages, B1.1 lessons only with
+  assigned B1.1 group, never pagos), raw-path gate classification
+  (canonicalPath decode/collapse/index), exact section slugs,
+  internal exact+subpath, /app auth. Synthetic matrix 248/0.
+  Regression guard worker.d30-security-gate. NOT deployed: live
+  still D29. Deploying changes owner email-link login (intended).
+- Teacher: one shell/nav/breadcrumb/logout/theme, alumnos same nav,
+  Sesión de hoy x7 removed, Zoom editable only in acceso
+  (herramientas read-only+link), local vs global search separated,
+  teacher-bi-view.js deleted (0 importers). No synthetic in prod app.
+- Student: IA chrome ES/EN/AR, mobile active, breadcrumb semantics,
+  lang/dir before paint (flash), dark contrast, D17 one :root merge.
+- QA 196 PASS / 0 FAIL / 9 SKIPPED. axe/Lighthouse/Playwright NOT RUN.
+- PHASE 7: release candidate prepared on main base, NOT published;
+  final deployment confirmation required from Mohamed. D15/D17/D18 OPEN.
+
+## D31 — Continuous improvement batch 1 (IMPLEMENTED-LOCAL + PREVIEW, NOT PROD)
+- Mobile type scale: h1 34-56px -> 23-28px phone (swm-type.css in place);
+  lesson shell compact header, goal strip per section (production first),
+  reading measure 68ch/16px/1.75 + gold vocab highlight, overview cards
+  compact. 04 unchanged inside (text+questions+bank only, AGENTS 7).
+- Repaso retrieval: self-rating Otra vez/Difícil/Bien/Fácil (Anki UX
+  adapt, SM-2/Leitner-lite native), device-only localStorage labelled
+  not official progress; D1 review_state/log needs schema approval.
+- QA guard html.d31-product. Production NOT deployed (D30 approval pending).

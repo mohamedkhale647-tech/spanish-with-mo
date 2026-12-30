@@ -330,3 +330,12 @@ Correcciones: filas 1–16 y registros 2026-12-29 quedan SUPERSEDED por
 §A–M donde choquen (axe/Lighthouse NOT RUN, Lucide procedencia sin
 verificar, Playwright no instalado). Whisper IMPLEMENTED vía Workers AI
 con política de datos de Mohamed ABIERTA: no ampliar sin su decisión.
+
+### §N D31 educational retrieval (2026-12-30, PROVISIONAL)
+| Resource | License | Decision | Actual use |
+|---|---|---|---|
+| Anki | AGPL-3.0 | REJECT code / ADAPT UX | 4-grade self-rating in Repaso, native |
+| FSRS | open algorithm, MIT impls | STUDY/ADAPT concept | intervals 0/1/3/7d now; DSR later with review log |
+| ts-fsrs | MIT | STUDY dev-oracle / REJECT prod dep | no dependency added |
+| SM-2/Leitner | published algorithm | ADAPT native | device-only scheduler v1 in app/student.js |
+| H5P | mixed GPL/MIT per type | REJECT runtime / ADAPT patterns | tap/keyboard interactions planned 06/Repaso, not 04 |

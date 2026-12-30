@@ -115,3 +115,20 @@ Single catalog: `docs/RECURSOS-GITHUB.md` §Catálogo permanente. Pre-task: revi
   shows 404 while reports claim a rebuilt dashboard (D28). Synthetic
   teacher data is labelled "de prueba", writes saved:false.
 - aria-current and .on are one state: exact > longest prefix.
+
+## Production port (2026-12-30, PROVISIONAL)
+- Never replace prod src/worker.js/wrangler with Preview synthetic worker.
+  Port lesson extraction only, gate routes in protectedKind before ASSETS,
+  exclude public/ from prod assets. D29.
+
+## D30 candidate rule (2026-12-30, PROVISIONAL)
+Gate must classify canonicalPath (decode, collapse //, index.html),
+never raw path; owner provider password|google.com only; assistant
+page gate = assigned groups, never pagos. Teacher Zoom editable in
+acceso only; local search #q is never hijacked as global. Candidate
+on main base is NOT deployed until Mohamed confirms final deployment.
+
+## D31 product batch (2026-12-30, PROVISIONAL)
+Phone headings 23-28px, body 15-16; lesson goal strip = production task
+before content; reading 68ch measure inside 04 without adding blocks;
+repaso self-rating native SM-2-lite device-only until D1 schema approved.
