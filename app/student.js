@@ -605,7 +605,7 @@ async "mis-tareas"(u,p){
  const subsI=await ownAllInfo("ent_Submission",u);const subs=subsI.rows.filter(x=>mine(x,u));
  const done=new Set(subs.map(x=>{const sn=Number(x.session||x.sesion),tn=Number(x.tarea||x.task);return Number.isInteger(sn)&&sn>=1&&sn<=8&&Number.isInteger(tn)&&tn>=1&&tn<=2?sn+"-"+tn:""}).filter(Boolean));
  const legacy=SESSIONS.flatMap(s=>[1,2].map(t=>({s,t,title:t===1?"Vocabulario en voz alta":"Gramática en voz alta",done:done.has(`${s.n}-${t}`)})));
- const pendLegacy=legacy.filter(t=>!t.done);
+ let pendLegacy=legacy.filter(t=>!t.done);
  const d1=await apiD1(u,"GET","/api/my-tasks");
  // swm-tareas-shape-visible-20261229: tareas/entregas con forma rota =
  // no cargado (KPI «—» + aviso), nunca cero ni página caída. Las tareas
@@ -614,6 +614,10 @@ async "mis-tareas"(u,p){
  const taskSeen=new Set(),d1Tasks=(tasksOk?d1.tasks:[]).filter(t=>t&&typeof t==="object").filter(t=>{const id=String(t.id??"").trim();if(!id||taskSeen.has(id))return false;taskSeen.add(id);t._id=id;t._title=clean(t.title||"Tarea de tu grupo").trim()||"Tarea de tu grupo";const sn=Number(t.session_num);t._ses=Number.isInteger(sn)&&sn>=1&&sn<=8?sn:null;return true});
  const subSeen=new Set(),d1Subs=(subsOk?d1.submissions:[]).filter(x=>x&&typeof x==="object").filter(x=>{const id=String(x.id??"");if(!id)return true;if(subSeen.has(id))return false;subSeen.add(id);return true});
  const subByTask={};d1Subs.forEach(x=>{const k=String(x.task_id??"");if(k&&!subByTask[k])subByTask[k]=x});
+ // D57: a D1 session submission completes its session task too; before
+ // this only Firestore legacy marked it done, so S07 stayed pending.
+ d1Subs.forEach(x=>{const m=String(x.source_id||"").match(/^b11-s([1-8])-t([1-2])-u\d+$/);if(m)done.add(m[1]+"-"+m[2])});
+ pendLegacy=SESSIONS.flatMap(s=>[1,2].map(tn=>({s,t:tn,title:tn===1?"Vocabulario en voz alta":"Gramática en voz alta",done:done.has(`${s.n}-${tn}`)}))).filter(t=>!t.done);
  const audioTasks=d1Tasks.filter(isAudioTask);
  const otherTasks=d1Tasks.filter(t=>!isAudioTask(t));
  const pendGroup=d1Tasks.filter(t=>!subByTask[t._id]).length;

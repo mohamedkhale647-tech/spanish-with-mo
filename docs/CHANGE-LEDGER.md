@@ -40,3 +40,5 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 ## D56 — 2026-12-30 — Restructure: server lesson-shell single owner
 - Commits 8656168b..f6bbf263 (17 files, 5 pushes, 413 split) on preview/owner-visible-20261229; deployment f1a2b6b2, Version 90 cc85f347 100% 2026-12-30T15:32:28Z, ASSETS only, Access 302, rollback v89 4c4455c3. Preview only, production unchanged. Owner PIN/visual NOT VERIFIED.
 - Tests D56 3/3, D40-D56 69/69, QA 225/0/3/5, check-site 0 hard/72 links. Browser/owner NOT RUN.
+
+| D57 | 2026-12-30 | urgent S07/PDF/tasks/notifications/S08 strip/skills | pending push | pending | d57 test + QA guard | IMPLEMENTED+TESTED local |

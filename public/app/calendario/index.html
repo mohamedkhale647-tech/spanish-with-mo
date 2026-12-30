@@ -413,7 +413,7 @@ async function avisosModal(){
  try{const r=await api("GET","/api/notifications");const items=avisosOfCal(r.items);if(!items)throw new Error("avisos sin confirmar");const pending=cntCal(r.pending_students);
   $("modalBody").innerHTML=(items.length?items.slice(0,20).map(n=>
    `<article class="prog-row"><span><b>${esc(n.title||"Aviso")}</b>${n.body?"<small>"+esc(n.body)+"</small>":""}</span>
-   <span class="tag">${n.read_at?"Leído":"Nuevo"}</span></article>`).join("")
+   <span class="tag">${n.read_at?"Leído":"Nuevo"}</span>${/^\/app\/tareas\/\?submission=\d+$/.test(String(n.link||""))?`<a class="btn sm" href="${esc(n.link)}">Abrir entrega</a>`:""}</article>`).join("")
    :"<p class='cal-sub'>No hay avisos todavía.</p>")
   +`<p class="cal-sub" style="margin-top:12px">Solicitudes pendientes: <b>${pending===null?"—":pending}</b></p>
    <div class="m-actions"><button class="btn navy" id="readAll" type="button">Marcar todo como leído</button>

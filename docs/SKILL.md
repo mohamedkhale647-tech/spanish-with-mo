@@ -152,3 +152,16 @@ Canonical: `docs/LESSONS-LEARNED.md`. Read it before every task; record new defe
 - Any pending approval/decision that blocks work is surfaced to Mohamed
   on WhatsApp immediately, with the exact one-line authorization he can
   give; never stall silently and never let it stop independent work.
+
+## D57 corrections (2026-12-30, newest governs)
+- «Build Your Future» is REJECTED/SUPERSEDED; do not restore it.
+- Two palettes by surface: site chrome #0F2744/#FAF8F3/#C99A2E;
+  session #0E3A6E/#F8F6EF/#C9A227. Never mix randomly.
+- Independent section routes are canonical; hash routing is preview-only.
+- Answer-key balance vs S06 clave-A modelo remains Mohamed decision;
+  do not silently rebalance S06. Assessment S08 keys/models are
+  stripped from student HTML server-side (D57).
+- Canonical skill template: docs/SKILL-TEMPLATE.md. Future session
+  generation must read it plus AGENTS/protocol/defects/lessons/matrix.
+- Production only on Mohamed explicit exact-release authorization;
+  reconcile file-by-file, never blind-merge Preview/synthetic worker.

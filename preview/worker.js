@@ -143,6 +143,17 @@ a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 function lessonTools(sn,slug,name,sec){
  return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/">Libro · Repaso</a><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}">Descargar material de la sesión</button><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script><script src="/assets/swm-lesson-tools.js?v=20261230-d54" defer></script>`;
 }
+
+function stripAssessmentAnswers(html){
+  let out=String(html||""),prev;
+  do{prev=out;
+    out=out.replace(/<details\b[^>]*class="[^"]*\bresp\b[^"]*"[^>]*>[\s\S]*?<\/details\s*>/gi," ");
+    out=out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*Ver opciones[\s\S]*?<\/summary>([\s\S]*?)<\/details\s*>/gi,(m,inner)=>inner.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bretro\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi," "));
+    out=out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*(?:Ver respuesta|Ver la forma|Ver la frase)[\s\S]*?<\/details\s*>/gi," ");
+    out=out.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bpv-respuesta\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
+  }while(out!==prev);
+  return out.replace(/\sdata-(?:ok|opcion)="[^"]*"/gi,"");
+}
 async function lessonPage(request,env,path){
   const m=path.match(new RegExp("^/sesiones/b1/b1-1/0([1-8])/(?:("+SECTIONS.map(x=>x[0]).join("|")+")/)?$"));
   if(!m)return null;
@@ -166,7 +177,8 @@ async function lessonPage(request,env,path){
   section=section.replace(/(src|href)="(?!https?:|\/|#|data:|mailto:)([^"]+)"/g,`$1="/es/clase/${slug}/$2"`);
   let head=(html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)||[])[1]||"";
   head=head.replace(/<title>[\s\S]*?<\/title>/i,"").replace(/<script[^>]*(?:session-router|swm-session-shell|swm-theme)[^>]*><\/script>/gi,"");
-  const scripts=[...html.matchAll(/<script(?![^>]*(?:session-router|swm-session-shell|swm-theme))[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]).join("\n");
+  let scripts=[...html.matchAll(/<script(?![^>]*(?:session-router|swm-session-shell|swm-theme))[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]).join("\n");
+  if(sn===8){section=stripAssessmentAnswers(section);if(sec===5||sec===6)scripts="";}
   const prev=sec>1?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec-2][0]}/"><span class="ls-arrow" aria-hidden="true">←</span> Anterior: 0${sec-1} ${SECTIONS[sec-2][1]}</a>`:`<a class="ghost" href="/sesiones/b1/b1-1/0${sn}/"><span class="ls-arrow" aria-hidden="true">←</span> Volver a la sesión</a>`;
   const next=sec<7?`<a href="/sesiones/b1/b1-1/0${sn}/${SECTIONS[sec][0]}/">Siguiente: 0${sec+1} ${SECTIONS[sec][1]} <span class="ls-arrow" aria-hidden="true">→</span></a>`:`<a href="/sesiones/b1/b1-1/0${sn}/">Fin de la sesión · Volver <span class="ls-arrow" aria-hidden="true">→</span></a>`;
   const rewrite=`<script>(function(){var base="/sesiones/b1/b1-1/0${sn}/";var routes=${JSON.stringify(SECTIONS.map(s=>s[0]))};document.querySelectorAll('a[href^="#"]').forEach(function(a){var h=a.getAttribute("href");var m=h.match(/^#s([1-7])$/)||h.match(/^#\\/0([1-7])-/);if(m)a.setAttribute("href",base+routes[+m[1]-1]+"/")})})();</script>`;

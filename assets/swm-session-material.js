@@ -37,6 +37,12 @@
     out = out.replace(/<(input|img|source|track)\b[^>]*>/gi, " ");
     // Hidden answers and teacher-only material never enter the student PDF.
     out = removeBlocks(out, /<details\b[^>]*class="[^"]*\bresp\b[^"]*"[^>]*>[\s\S]*?<\/details\s*>/gi);
+    // D57: some canonical sections hand-write answer details without
+    // class="resp" (S07 01/02 leaked Modelo: into the student PDF).
+    // The summary label is the contract, not only the class.
+    out = out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*Ver opciones[\s\S]*?<\/summary>([\s\S]*?)<\/details\s*>/gi,
+      (m, inner) => inner.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bretro\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi, " "));
+    out = removeBlocks(out, /<details\b[^>]*>\s*<summary\b[^>]*>\s*(?:Ver respuesta|Ver la frase|Mostrar la frase|¿Cómo hablo|بالعربي)[\s\S]*?<\/details\s*>/gi);
     out = removeBlocks(out, /<([a-z][\w-]*)\b[^>]*class="[^"]*\b(?:resp|pv-respuesta|respuesta|respuesta-esperada|teacher|guia-mohamed|panel-profesor)\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi);
     out = removeBlocks(out, /<([a-z][\w-]*)\b[^>]*(?:data-teacher|data-answer|aria-hidden="true"|hidden(?:\s|>))[^>]*>[\s\S]*?<\/\1\s*>/gi);
     // Arabic support stays online: the embedded PDF font is WinAnsi and

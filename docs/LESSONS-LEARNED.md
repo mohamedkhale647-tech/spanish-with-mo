@@ -189,3 +189,5 @@ guard/test where possible, same batch.
 - Browser catalog owner (D51) does not stop server drift: generate
   worker copies from the same owner with a drift check, or they diverge
   (S1 title). Count headings must follow reachable content (12→24).
+
+- D57: answer exclusion must key on summary label, not only CSS class; test sanitizer on all real sessions, not synthetic HTML. Assessment HTML is not secure by hiding.

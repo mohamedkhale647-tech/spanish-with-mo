@@ -703,3 +703,10 @@ Route /api/my-sessions + /api/settings/zoom. Repro: active student fetched setti
 - Regression: tests/d56-lesson-shell-owner.test.mjs 3/3 + guard html.d56-lesson-shell-owner. Evidence docs/evidence/d56-20261230/README.md.
 - Status FIXED-PREVIEW (commits 8656168b..f6bbf2637b03c9ef67817b5857526a7ab7f67f37, 17 files in 5 pushes after 413 split; deployment f1a2b6b2-fc99-421d-988c-fc34fcd0cab4, Version 90 cc85f347-8b61-429f-b2a0-a59b4a5f1323 100%, 2026-12-30T15:32:28Z, ASSETS only, Access 302; rollback Version 89 4c4455c3 / pre-batch Version 88 8878e67f); browser/owner/production NOT RUN. Remaining restructure stages (shell/CSS layers D17, S7/S8 source content, S6 clips/bank/keys) stay open owner/source-gated.
 - D56 addendum: Preview exact slugs/media rewrite/503, Presentar nav visible, IA 900px breakpoint; stage1/2 remaining P1/P2 in evidence README.
+
+## D57 — Urgent S07 PDF leak/task link/notification/S08 keys (2026-12-30)
+- Route: session PDF, /mis-tareas, teacher notifications, S08 sections, S07 04, S06 03.
+- Repro: S07 PDF Modelo x10 (details without resp class); D1 session submission did not mark task done; teacher notification had no submission link and unread counted latest 50; evaluations assistant SQL missing JOIN; S08 answers/data keys in student HTML; S07 bank 48 mismatched figures; S06 pending-video internal block student-visible.
+- Root: class-only sanitizer; Firestore-only done; notification schema lacked link; extraction served source verbatim.
+- Fix: summary-label sanitizer; source_id done; additive link/submission_id + true unread; JOIN; role-aware S08 strip (Preview always), S07 figures default-deny, duration/label/TTS/MIME honesty, S06 internal block removed, skill template + SKILL corrections. No content invented; S07 reading/clips/audio, S06 bank48/clips/keys, S08 bank remain source/owner blockers.
+- Regression tests/d57-urgent-s07.test.mjs + guard html.d57-urgent-s07. Evidence docs/evidence/d57-20261230/README.md. Status IMPLEMENTED+TESTED local; deployment in ledger/report; browser/owner NOT RUN.

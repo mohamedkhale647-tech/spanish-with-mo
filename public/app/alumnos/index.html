@@ -385,7 +385,7 @@ function notifsOfAl(rows){
  if(!Array.isArray(rows))return null;let bad=0;const seen=new Map();
  rows.forEach(r=>{if(!objAl(r)){bad++;return}
   const n={id:idAl(r.id),title:txtAl(r.title,"Aviso de Mo"),body:txtAl(r.body),
-   created_at:dateAl(r.created_at)?txtAl(r.created_at):"",read:boolAl(r.read_at)||!!dateAl(r.read_at)};
+   created_at:dateAl(r.created_at)?txtAl(r.created_at):"",read:boolAl(r.read_at)||!!dateAl(r.read_at),link:/^\/app\/tareas\/\?submission=\d+$/.test(txtAl(r.link))?txtAl(r.link):""};
   const k=n.id?"id:"+n.id:[n.title,n.body,n.created_at].join("|");
   const prev=seen.get(k);if(!prev){seen.set(k,n);return}
   if(prev.title!==n.title||prev.body!==n.body)bad++;prev.read=prev.read&&n.read});
@@ -556,7 +556,7 @@ function viewSolicitudes(){
  const pend=pending();
  const paySel=(cls,val)=>`<select class="${cls}" aria-label="Estado de cuota"><option value="" ${val?"":"selected"}>Sin confirmar</option>${["pendiente","parcial","pagado"].map(o=>`<option ${o===val?"selected":""}>${o}</option>`).join("")}</select>`;
  const notifHtml=notifs.length?`<div class="card"><h2>Avisos nuevos${unread===null?"":" ("+unread+" sin leer)"}</h2>`
-  +notifs.slice(0,8).map(n=>`<div class="row"><span>${n.read?"":"<b>Nuevo · </b>"}${esc(n.title)}${n.body?" — "+esc(n.body):""} <span class="em">${n.created_at?fmtD(n.created_at):"Fecha sin confirmar"}</span></span></div>`).join("")
+  +notifs.slice(0,8).map(n=>`<div class="row"><span>${n.read?"":"<b>Nuevo · </b>"}${esc(n.title)}${n.body?" — "+esc(n.body):""} <span class="em">${n.created_at?fmtD(n.created_at):"Fecha sin confirmar"}</span>${n.link?` <a class="btn sm" href="${esc(n.link)}">Abrir entrega</a>`:""}</span></div>`).join("")
   +(notifs.some(n=>!n.read)?`<div class="row"><button class="btn sm" type="button" id="readAll"${d1Guard()}>Marcar avisos como leídos</button></div>`:"")+"</div>":"";
  const cards=pend.length?`<div class="grid">`+pend.map(s=>`<article class="stu" data-pend="${esc(s.email)}">
    <div class="stu-h"><div class="ava">${esc(String(s.name).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase())}</div>
