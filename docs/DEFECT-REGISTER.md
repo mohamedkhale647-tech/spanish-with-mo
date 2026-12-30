@@ -506,3 +506,23 @@ teacher shell separate by role (intentional), public header separate.
   Evidencia docs/evidence/d42-20261230/README.md. Estado FIXED-PREVIEW
   pendiente commit/deployment en ledger. NOT RUN: Playwright/axe/
   Lighthouse/screenshots (sin browser binary), medición Mohamed.
+
+## D43 — Full-stack rearchitecture batch 1: parity + canonical nav + session guards (2026-12-30)
+- ID D43 | Rutas: student shells/catalog, /api/sessions, /api/attendance,
+  app/calendario | Reproducción: NAV alumno duplicado student.js/swm-pages.js;
+  POST sesión aceptaba cualquier https Zoom; /start no validaba host;
+  assistant attendance solo guard por student_id; calendario ofrecía
+  live→scheduled y botones done/cancelled. Esperado: un dueño nav, paridad
+  14 destinos, Zoom zoom.us consistente, assistant fail-closed por sesión,
+  UI = contrato transiciones. Actual antes: duplicación y divergencia.
+  Severidad P1 arquitectura/P0 assistant. Causa raíz: shells crecieron por
+  copia; validación Zoom por handler. Corrección: assets/swm-student-nav.js
+  único importado por student.js+swm-pages.js (sync public), parity matrix
+  docs/FUNCTIONALITY-PARITY-MATRIX.md, POST/start zoom.us, assistant
+  session_id canGroup, calendario opciones por estado + botones por estado.
+  Prueba: tests/d43-architecture-parity.test.mjs 2/2, d40+d41+d43 10/10,
+  QA 210/0/3/5, guard html.d43-architecture-parity.
+  Evidencia docs/evidence/d43-20261230/README.md. Estado FIXED-PREVIEW
+  (worker producción candidato local). NOT RUN: Playwright/axe/Lighthouse,
+  medición Mohamed, D1 producción. Pendiente decisión: herramientas legacy,
+  cross-group, multi-teacher, dead-file deletion.

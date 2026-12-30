@@ -140,3 +140,10 @@ guard/test where possible, same batch.
   index.html no cambia lo servido. Oferta pública = SWM_OFFER único;
   no repetir «hasta B1» fijo en footer/hero. Tema: un solo swm_theme,
   menú accesible, nunca segundo sistema.
+
+## D43 architecture parity (2026-12-30)
+- Duplicated NAV arrays drift silently; one data module imported by both
+  shells + parity test beats two baked copies. Guards must follow the new
+  owner or they false-FAIL. Zoom host validation must be identical in
+  POST/PATCH/start/settings. Assistant write guard must resolve every
+  resource id in body (session_id), not only student_id.

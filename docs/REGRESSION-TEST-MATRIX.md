@@ -23,6 +23,8 @@ B=browser. NOT RUN / SKIPPED never counts as PASS. Update same batch as fix.
 | eslint subset | — | S | `npx eslint <owned files>` | dupe keys/redeclare | 0 errors owned subset |
 | playwright/axe | — | B | `npm run test:e2e` | journeys + a11y | NOT RUN (no browser binary in agent env) |
 | lighthouse | — | B | — | performance | NOT RUN (not installed) |
+| html.d43-architecture-parity | D43 | S | qa | canonical nav/parity/assistant session guard | PASS D43 |
+| d43 architecture parity | D43 | F | `node --test tests/d43-architecture-parity.test.mjs` | nav 14 parity + session guards | PASS 2/2 D43 |
 | owner PIN/phone | — | B | Mohamed | real rendered Preview/production | NOT RUN until Mohamed measures |
 
 Historical defects checked every batch: D15/D17/D18 OPEN decisions;
