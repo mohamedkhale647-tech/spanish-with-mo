@@ -6,7 +6,8 @@ Newest first. Production only with Mohamed explicit exact-release approval.
 
 | Date | Batch | Commit (Preview branch unless noted) | Deployment/Version | Defect/Evidence |
 |---|---|---|---|---|
-| 2026-12-30 | D42 footer/theme redesign | pending | pending | D42, evidence/d42-20261230 |
+| 2026-12-30 | D42 footer/theme redesign | 28072182d60b3e466f3ad03e70bdff9465e526d5 | f0a3bddd / a16657c7 100% | D42, evidence/d42-20261230 |
+| 2026-12-30 | D43 rearchitecture parity/nav/session guards | pending Preview push | pending | D43, evidence/d43-20261230 |
 | 2026-12-30 | D41 security P0 assistant groups | 5a88e1281b42028846c615ae0cc5dea9de47759f | ebf0c3ad / b4c8c235 100% | D41, evidence/d41-20261230 |
 | 2026-12-30 | D40 protocol + D39 closure | 3b98d582a35024209036cbfbcfa6705c31d65c3d | a1865d82 / 91d243db 100% | D40, evidence/d40-20261230 |
 | 2026-12-30 | D39 sessions workspace | 46b97a5adb140250cc2043b9c7e8e372adad0c60 | be90d582 / 4849fb44 100% | D39, evidence/d39-20261230 |

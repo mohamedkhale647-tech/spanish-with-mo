@@ -9,4 +9,4 @@ Tests: node test 3/3; QA 209/0/3/5; check-site 0 hard 72 links 0 broken
 ESLint owned 0 errors 7 legacy warnings.
 NOT RUN: Playwright/axe/Lighthouse/screenshots before-after (no browser
 binary; install needs owner approval), owner PIN/phone measurement.
-Status: IMPLEMENTED+TESTED local; Preview commit/deployment in ledger.
+Status: IMPLEMENTED+TESTED+PUSHED+DEPLOYED Preview commit 28072182d60b3e466f3ad03e70bdff9465e526d5 deployment f0a3bddd-9ce4-419d-adc3-6cf6d859eefa version a16657c7-2cef-4cb1-a7e9-af6d383539fe 100% 2026-12-30T05:05:16Z.
