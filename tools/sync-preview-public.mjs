@@ -25,7 +25,7 @@ const EXACT_ASSETS = [
   "assets/swm-ia.css", "assets/swm-ia.js", "assets/swm-auth.css",
   "assets/swm-redirect.css", "assets/swm-redirect.js",
   "assets/swm-session-shell.css", "assets/swm-session-shell.js",
-  "assets/swm-activity.js", "assets/swm-present.js", "assets/session-router.js",
+  "assets/swm-activity.js", "assets/swm-present.js", "assets/session-router.js", "assets/swm-grammar-context.js", "assets/swm-grammar-context.css",
   "assets/swm-plugins.js", "assets/swm-placement.js", "core/site-guards.css",
   "favicon.svg", "site.webmanifest",
 ];
@@ -81,7 +81,7 @@ for (const rel of [...new Set(jobs)]) {
   else { mkdirSync(dirname(dst), { recursive: true }); writeFileSync(dst, want); written++; console.log(`SYNC ${rel}`); }
 }
 // Stubs sintéticos (fuente en preview/, servidos en public/assets/).
-for (const stubName of ["preview-student-firebase-stub.js", "preview-firebase-stub.js"]) {
+for (const stubName of ["preview-student-firebase-stub.js", "preview-firebase-stub.js", "visitas.js"]) {
   const want = readFileSync(join(root, "preview", stubName), "utf8");
   const dst = join(root, "public/assets", stubName);
   if (!existsSync(dst) || readFileSync(dst, "utf8") !== want) {
