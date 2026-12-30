@@ -106,6 +106,8 @@
   });
 
   if (panel) {
+    var summary = panel.querySelector("summary");
+    if (summary) summary.setAttribute("aria-expanded", panel.open ? "true" : "false");
     panel.addEventListener("toggle", function () {
       var summary = panel.querySelector("summary");
       if (summary) summary.setAttribute("aria-expanded", panel.open ? "true" : "false");
