@@ -215,3 +215,10 @@ guard/test where possible, same batch.
 String concatenation binds tighter than `||`: an unparenthesised fallback in innerHTML silently ate every nav label while static HTML looked correct. Screenshot defect = executable guard reproducing rendered JS output, not static markup presence.
 
 - D73 PROVISIONAL: UI library names are ambiguous and mostly React/Tailwind; study official license/compatibility, adapt patterns natively, reject liquid glass/bezier dependency, conditional NumberFlow/dnd only with real use and owner approval.
+
+- D75 PROVISIONAL: a production worker can link and gate routes whose
+  assets never shipped (libro links on main, no libro files = gated
+  404 for real students). Release inventory must diff linked routes
+  against shipped assets, not only code. Binary deliverables (A4 PDFs)
+  need a declared fallback behind the same gate when the push channel
+  is UTF-8-only; never claim the binary is live.

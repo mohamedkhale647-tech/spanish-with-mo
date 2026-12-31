@@ -26,6 +26,17 @@ function shell(title,sub,html,active){
 }
 const WA=t=>`https://wa.me/201093486391?text=${encodeURIComponent(t)}`;
 const METODO=`<p><b>Cómo es la clase:</b> 120 minutos en vivo por Zoom · siete pasos: escucha, gramática simple, vídeo real, vocabulario y lectura, conversación, práctica y cierre. Hablas desde la primera sesión y repasas después con tu material.</p>`;
+/* Pass 3: the 7-step session journey, same canonical steps/minutes and
+   the same purpose lines the Worker section pages already show
+   (goalStrip). Presentation only; no new lesson content. */
+const PASOS=[["01","Escucha",15,"Escucha sin leer. Después di en voz alta lo que entendiste."],
+["02","Gramática",30,"Nota la estructura en los ejemplos. Después crea tu frase y dila."],
+["03","Vídeo",15,"Mira a la persona real. Después responde hablando, no solo eligiendo."],
+["04","Vocabulario y lectura",20,"Lee el texto completo, responde las preguntas y usa 3 palabras del banco en frases tuyas en voz alta."],
+["05","Conversación",25,"Pregunta, escucha y resume, responde. Escribe tus 3 frases antes de hablar."],
+["06","Práctica",10,"Intenta primero sin mirar la respuesta. Corrige después y repite en voz alta."],
+["07","Cierre",5,"Di tu reto de la semana en voz alta y déjalo listo para la próxima sesión."]];
+const journeyHtml=`<ol class="swm-journey" aria-label="Ruta de la sesión: 7 pasos en 120 minutos">${PASOS.map(p=>`<li><span class="j-num" aria-hidden="true">${p[0]}</span><span class="j-name">${p[1]}<span class="j-why">${p[3]}</span></span><span class="j-min">${p[2]} min</span></li>`).join("")}</ol>`;
 const lockTag=`<span class="tag lock" data-lock><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Bloqueado · solo alumnos</span>`;
 function sessionCard(s){return `<article class="card session-card">${lockTag}<span class="session-num" aria-hidden="true">${s[0]}</span><p class="session-kicker">B1.1 · Sesión ${s[0]} de 8</p><h2>${s[1]}</h2><p>${s[3]}</p><p class="session-open"><a class="btn session-action" href="/sesiones/b1/b1-1/${s[0]}/" aria-label="Ver la sesión ${s[0]}: ${s[1]}">Ver la sesión <span aria-hidden="true">→</span></a></p></article>`}
 // Candado de interfaz: el contenido completo solo se abre desde aquí con cuenta
@@ -118,14 +129,24 @@ export function sesiones(){
  const p=location.pathname.replace(/\/+$/,"").split("/").filter(Boolean); // sesiones[,level[,sub[,n]]]
  const lv=LEVELS.find(l=>l[0]===p[1]);
  if(p.length===4&&lv&&lv[0]==="b1"&&p[2]==="b1-1"&&/^0?[1-8]$/.test(p[3])){const s=S8[parseInt(p[3],10)-1];
-  if(s){shell(`Sesión ${s[0]} · ${s[1]}`,`B1.1 · Sesión ${s[0]} de 8 · vista breve`,
-   `<section class="card detail-card" aria-labelledby="detailTitle"><p class="sessions-kicker">B1.1 · Sesión ${s[0]} de 8</p>${lockTag}<h2 id="detailTitle">${s[1]}</h2><p>${s[3]}</p>${METODO}
+  if(s){const n=parseInt(s[0],10),prev=S8[n-2],next=S8[n];
+   shell(`Sesión ${s[0]} · ${s[1]}`,`B1.1 · Sesión ${s[0]} de 8 · vista breve`,
+   `<nav class="swm-crumb" aria-label="Ruta"><a href="/sesiones/">Niveles</a><span aria-hidden="true">›</span><a href="/sesiones/b1/">B1</a><span aria-hidden="true">›</span><a href="/sesiones/b1/b1-1/">B1.1</a><span aria-hidden="true">›</span><span aria-current="page">Sesión ${s[0]}</span></nav>
+   <section class="card detail-card" aria-labelledby="detailTitle"><p class="sessions-kicker">B1.1 · Sesión ${s[0]} de 8</p>${lockTag}<h2 id="detailTitle">${s[1]}</h2><p><b>Al final de esta sesión:</b> ${s[3]}</p>
+    <h3>Elige cómo trabajar esta sesión</h3>
+    <div class="swm-modes" role="group" aria-label="Dos modos de aprendizaje">
+     <a class="swm-mode swm-mode-live" href="/es/clase/${s[2]}/"><span class="swm-mode-kicker">Con tu profesor · Zoom · 120 min</span><span class="swm-mode-name">En clase</span><span class="swm-mode-why">La sesión en vivo, paso a paso: escucha, responde, habla y participa con tu grupo.</span><span class="swm-mode-go">Entrar a la clase →</span></a>
+     <a class="swm-mode swm-mode-book" href="/sesiones/b1/b1-1/${s[0]}/libro/"><span class="swm-mode-kicker">Después de clase · Móvil e impreso</span><span class="swm-mode-name">Libro de estudio</span><span class="swm-mode-why">Tu libro para repasar solo: gramática, palabras, lectura y conversación, sin respuestas.</span><span class="swm-mode-go">Abrir el libro →</span></a>
+    </div>
+    <p class="swm-mode-pdf"><a href="/sesiones/b1/b1-1/${s[0]}/libro/libro.pdf" download>Descargar el libro en PDF (A4, para imprimir)</a> · <a href="/repaso/">Ir a Repaso</a></p>
+    <h3>Tu ruta de hoy · 7 pasos en 120 minutos</h3>${journeyHtml}${METODO}
     <p id="accmsg" class="detail-status" role="status" aria-live="polite"><b>Comprobando tu acceso…</b> El contenido completo es solo para alumnos con cuenta activada por Mo.</p>
     <p class="row"><a class="btn navy" style="width:auto" href="${WA("Hola Mo, quiero acceso al curso B1.1 de Spanish with Mo")}" target="_blank" rel="noopener">Pedir acceso por WhatsApp</a>
     <a class="btn" href="/login/">Solicitar acceso</a><a class="btn" href="/login/?next=/sesiones/b1/b1-1/${s[0]}/">Ya tengo cuenta · Entrar</a></p>
+    <nav class="swm-seq" aria-label="Sesión anterior y siguiente">${prev?`<a href="/sesiones/b1/b1-1/${prev[0]}/"><span aria-hidden="true">←</span> Sesión ${prev[0]} · ${prev[1]}</a>`:"<span></span>"}${next?`<a href="/sesiones/b1/b1-1/${next[0]}/">Sesión ${next[0]} · ${next[1]} <span aria-hidden="true">→</span></a>`:"<span></span>"}</nav>
     <p class="detail-back"><a href="/sesiones/b1/b1-1/"><span aria-hidden="true">←</span> Ver las 8 sesiones de B1.1</a></p></section>`,"/sesiones/");
    estadoAcceso().then(st=>{const m=document.getElementById("accmsg");if(!m)return;
-    if(st==="activo"){m.innerHTML="<b>Acceso activo ✓</b> Abriendo tu sesión…";marcaAbierto();location.replace("/es/clase/"+s[2]+"/")}
+    if(st==="activo"){m.innerHTML="<b>Acceso activo ✓</b> Elige: <b>En clase</b> para la sesión en vivo o <b>Libro de estudio</b> para repasar después.";marcaAbierto()}
     else if(st==="error"){marcaEstadoAcceso(st);m.innerHTML="<b>No se pudo comprobar tu acceso.</b> No significa que estés bloqueado ni pendiente: puede ser tu conexión. <button type=\"button\" id=\"accRetry\">Reintentar</button>";const b=document.getElementById("accRetry");if(b)b.onclick=()=>location.reload()}
     else{marcaEstadoAcceso(st);m.innerHTML=mensajeAcceso(st)}});
    return}}

@@ -4604,6 +4604,25 @@ async function protectedAsset(request, env, url, kind) {
       (acc.role === "assistant" && acc.assistantB11 &&
         !cpath.startsWith("/pagos")))));
   if (!allowed) return gatePage(request, kind, acc.state);
+  // En clase + Libro candidate: the A4 libro.pdf binaries cannot travel
+  // through the UTF-8-only GitHub connector, so when the PDF asset is
+  // absent the gated route opens the print-ready book (Guardar como PDF)
+  // instead of a 404. With a real PDF asset present it is served as-is.
+  // Authorization above runs first either way; nothing leaks unauthenticated.
+  if (/^\/sesiones\/b1\/b1-1\/0[1-8]\/libro\/libro\.pdf\/?$/.test(cpath)) {
+    const pdf = await env.ASSETS.fetch(request);
+    if (pdf.ok) {
+      const out = new Response(pdf.body, pdf);
+      out.headers.set("cache-control", "private, no-store");
+      out.headers.set("vary", "Cookie");
+      out.headers.set("x-swm-access", acc.state);
+      out.headers.set("x-content-type-options", "nosniff");
+      out.headers.set("referrer-policy", "same-origin");
+      return out;
+    }
+    return Response.redirect(
+      new URL(cpath.replace(/libro\.pdf\/?$/, "?print=1"), request.url), 302);
+  }
   const lesson = await lessonPage(request, env,
     cpath.endsWith("/") ? cpath : cpath + "/", staffFull);
   if (lesson) { const o=new Response(lesson.body, lesson);

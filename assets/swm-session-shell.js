@@ -54,7 +54,7 @@
         var dd = ('0' + now.getDate()).slice(-2), mm = ('0' + (now.getMonth() + 1)).slice(-2);
         var hh = ('0' + now.getHours()).slice(-2), mi = ('0' + now.getMinutes()).slice(-2);
         fechaTime.dateTime = now.getFullYear() + '-' + mm + '-' + dd + 'T' + hh + ':' + mi;
-        fechaTime.textContent = dd + '/' + mm + '/' + now.getFullYear() + ' · ' + hh + ':' + mi;
+        fechaTime.textContent = window.innerWidth < 640 ? dd + '/' + mm : dd + '/' + mm + '/' + now.getFullYear() + ' · ' + hh + ':' + mi;
       };
       paintFecha();
       setInterval(paintFecha, 30000);
@@ -208,12 +208,14 @@
     });
     function revealActive() {
       var active = pills.filter(function (p) {
-        return p.getAttribute('aria-current') === 'step' || p.classList.contains('act') || p.classList.contains('activo') || p.classList.contains('on');
+        return p.getAttribute('aria-current') === 'step' || p.classList.contains('act') || p.classList.contains('activo') || p.classList.contains('on') || p.classList.contains('actual');
       })[0];
       if (!active) return;
       var strip = active.parentElement;
       if (strip && strip.scrollWidth > strip.clientWidth) {
-        active.scrollIntoView({ block: 'nearest', inline: 'center' });
+        /* Pass 2: scroll only the strip horizontally; scrollIntoView
+           also moved the whole page vertically on load/hashchange. */
+        strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.clientWidth) / 2;
       }
     }
     revealActive();
@@ -258,7 +260,7 @@
     var n=Number(m[1]);
     var nav=document.createElement('nav'); nav.className='swm-lesson-nav'; nav.setAttribute('aria-label','Navegación de la sesión');
     nav.innerHTML='<div class="swm-lesson-progress"><span class="swm-lesson-step" role="status" aria-live="polite"></span><div class="swm-lesson-bar" role="progressbar" aria-label="Avance en la sesión" aria-valuemin="1" aria-valuemax="'+sections.length+'" aria-valuenow="1"><i></i></div></div>'
-      +'<div class="swm-lesson-actions"><button type="button" class="swm-lesson-prev"></button><a href="/panel/">Inicio</a><a href="/sesiones/">Mis sesiones</a><a href="/repaso/">Repaso</a><button type="button" class="swm-lesson-next"></button></div>'
+      +'<div class="swm-lesson-actions"><button type="button" class="swm-lesson-prev"></button><a href="/sesiones/b1/b1-1/0'+n+'/">Ruta de la sesión</a><a href="/panel/">Inicio</a><a href="/sesiones/b1/b1-1/">Mis sesiones</a><a href="/repaso/">Repaso</a><button type="button" class="swm-lesson-next"></button></div>'
       +'<div class="swm-lesson-switch"></div>';
     (document.querySelector('main')||document.body).appendChild(nav);
     var current=0;
@@ -274,6 +276,7 @@
     function set(pos,scroll,syncHash){
       current=Math.max(0,Math.min(sections.length-1,pos));
       var cur=sections[current],back=rtl()?'→':'←',fwd=rtl()?'←':'→';
+      sections.forEach(function(x){x.el.classList.toggle('activa',x===cur)});
       step.textContent='Paso '+(current+1)+' de '+sections.length+' · '+cur.name;
       bar.setAttribute('aria-valuenow',String(current+1));
       bar.setAttribute('aria-valuetext','Paso '+(current+1)+' de '+sections.length+': '+cur.name);
@@ -291,7 +294,13 @@
       /* swm-lesson-nav-lock-visible-20261229: el scroll suave pasa por
          secciones intermedias y el IntersectionObserver movía «current»
          hasta el final, así Anterior saltaba de Paso 2 a Paso 6. */
-      if(scroll){nav._lockUntil=Date.now()+1200;cur.el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+      if(scroll){nav._lockUntil=Date.now()+1200;
+        /* Pass 3: Anterior/Siguiente open the section at its top with
+           header + step nav visible; focus lands on its heading. */
+        window.scrollTo(0,0);
+        var head=cur.el.querySelector('h1,h2,h3');
+        if(head){if(!head.hasAttribute('tabindex'))head.setAttribute('tabindex','-1');
+          try{head.focus({preventScroll:true})}catch(e){}}}
     }
     prev.addEventListener('click',function(){set(current-1,true,true)});
     next.addEventListener('click',function(){if(current===sections.length-1){location.href='/repaso/'}else set(current+1,true,true)});
@@ -307,6 +316,17 @@
       new MutationObserver(function(){set(current,false,false)}).observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});
     }
   }
+  /* Pass 3: direct section link (#s4 / #/04-vocabulario) opens at the
+     top of the page; the browser's native fragment jump otherwise
+     lands mid-section with the header scrolled away. Inner anchors
+     (#bloque...) keep their normal behaviour. */
+  function topForSectionHash(){
+    if(/^#s[1-7]$/.test(location.hash||'')||/^#\/0[1-7]-/.test(location.hash||'')){
+      requestAnimationFrame(function(){window.scrollTo(0,0)});
+    }
+  }
+  window.addEventListener('hashchange',topForSectionHash);
+  window.addEventListener('load',topForSectionHash);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',buildNav);else buildNav();
   window.addEventListener('load',function(){setTimeout(buildNav,350)});
 })();
@@ -416,4 +436,87 @@
     else if(kind==='parejas')btn.textContent='Pausar';
     else if(kind==='lectura')btn.setAttribute('aria-label','Temporizador en marcha. Toca para pausar');
   },true);
+})();
+
+/* Pass 4 · Two modes. LIVE SESSION MODE chrome on the canonical lesson:
+   a mode bar (En clase = current / Libro de estudio / PDF / Repaso) and a
+   current-activity focus strip at the top of every step (stage, minutes,
+   what the teacher expects, clear next action). Conversación carries the
+   exact method + working turn timers (existing timer layer owns clicks).
+   Presentation/navigation only: no lesson content, answers, Arabic or
+   teacher guidance added; SWM_KEY/off() untouched. */
+(function () {
+  var m = location.pathname.match(/b11-s0([1-8])-/);
+  if (!m) return;
+  var n = Number(m[1]), nn = "0" + n;
+  var STEPS = [
+    ["01", "Escucha", 15, "Escucha sin leer. Después di en voz alta lo que entendiste.", "Habla antes de leer: di lo que entendiste con tus palabras."],
+    ["02", "Gramática", 30, "Nota la estructura en los ejemplos. Después crea tu frase y dila.", "Di tu frase en voz alta en cada uso, antes de abrir la respuesta."],
+    ["03", "Vídeo", 15, "Mira a la persona real. Después responde hablando, no solo eligiendo.", "Responde hablando primero; comprueba después."],
+    ["04", "Vocabulario y lectura", 20, "Lee el texto completo, responde las preguntas y usa 3 palabras del banco en frases tuyas en voz alta.", "Lee en voz alta y di tus frases con las palabras nuevas."],
+    ["05", "Conversación", 25, "Preguntar, escuchar y resumir, responder. Escribe tus 3 frases antes de hablar.", "Habla en turnos: pregunta, escucha, resume y responde."],
+    ["06", "Práctica", 10, "Intenta primero sin mirar la respuesta. Corrige después y repite en voz alta.", "Intenta, corrige y repite la frase correcta en voz alta."],
+    ["07", "Cierre", 5, "Di tu reto de la semana en voz alta y déjalo listo para la próxima sesión.", "Sal con tus 3 frases corregidas y tu reto dicho en voz alta."]
+  ];
+  function build() {
+    if (!document.body || document.querySelector(".swm-modebar")) return;
+    var main = document.querySelector("main") || document.body;
+    var bar = document.createElement("nav");
+    bar.className = "swm-modebar";
+    bar.setAttribute("aria-label", "Modos de la sesión");
+    bar.innerHTML =
+      '<span class="swm-modebar-label">Sesión ' + n + ' · B1.1</span>' +
+      /* D67: one aria-current="page" per page; breadcrumb/nav may own it */
+      '<a href="' + location.pathname + location.search + location.hash + '"' + (document.querySelector('[aria-current="page"]') ? '' : ' aria-current="page"') + '>En clase</a>' +
+      '<a href="/sesiones/b1/b1-1/' + nn + '/libro/" aria-label="Libro de estudio">Libro</a>' +
+      '<a href="/sesiones/b1/b1-1/' + nn + '/libro/libro.pdf" download aria-label="Descargar PDF">PDF</a>' +
+      '<a href="/repaso/">Repaso</a>';
+    /* Pass 4 fix: anchor the mode bar directly under the step strip in
+       every session. Inserting at main.firstChild buried it below the
+       hero in S01–S05/S07/S08 (top 962–2394px at 390px; only S06, which
+       has no hero, showed it above the fold). Header actions
+       (Presentar/Panel/بالعربي) and the step strip stay untouched. */
+    var strip = document.querySelector(".stepbar,.menu-pasos");
+    if (strip && strip.parentNode) strip.parentNode.insertBefore(bar, strip.nextSibling);
+    else main.insertBefore(bar, main.firstChild);
+    /* D66: the mode bar is the one entry to Libro/PDF/Repaso. The legacy
+       «Libro · Repaso» header pill duplicated it (same destination family,
+       different label) and crowded the mobile header, so it leaves the
+       header when the mode bar exists. Repaso PDF + WhatsApp stay in the
+       in-flow repaso bar at the end of the lesson. */
+    document.body.classList.add("swm-has-modebar");
+    document.querySelectorAll("#botonPdf,#botonLibroFinal").forEach(function (el) {
+      el.hidden = true; el.setAttribute("aria-hidden", "true"); el.tabIndex = -1;
+    });
+    STEPS.forEach(function (step, i) {
+      var section = document.getElementById("s" + (i + 1));
+      if (!section || section.querySelector(":scope > .swm-live-focus")) return;
+      var next = i < 6 ? "Siguiente: " + STEPS[i + 1][0] + " " + STEPS[i + 1][1] + " →" : "Al terminar: Repaso y tu Libro de estudio →";
+      var focus = document.createElement("div");
+      focus.className = "swm-live-focus";
+      focus.setAttribute("aria-label", "Actividad actual: paso " + step[0] + " " + step[1]);
+      var method = i === 4
+        ? '<ol class="swm-live-method"><li><b>1 · Modelo:</b> escucha el modelo de 30 segundos.</li>' +
+          '<li><b>2 · Escribe:</b> tus 3 frases propias antes de hablar.</li>' +
+          '<li><b>3 · Turnos:</b> dos turnos de 2 minutos. Quien escucha hace 2 preguntas y resume.</li>' +
+          '<li><b>4 · Corrección:</b> después del turno, nunca dentro: 3 errores, sin nombres.</li>' +
+          '<li><b>5 · Salida:</b> 3 frases corregidas + grabación de 1 minuto.</li></ol>' +
+          '<p class="swm-live-timers">' +
+          '<button type="button" data-cuenta="30">Modelo · 30 s</button><span class="cuenta" aria-live="polite"></span>' +
+          '<button type="button" data-cuenta="120">Turno · 2 min</button><span class="cuenta" aria-live="polite"></span>' +
+          '<button type="button" data-cuenta="60">Grabación · 1 min</button><span class="cuenta" aria-live="polite"></span></p>'
+        : "";
+      focus.innerHTML =
+        '<p class="swm-live-kicker">En clase · Paso ' + step[0] + ' de 07 · ' + step[2] + ' min</p>' +
+        '<p class="swm-live-title">' + step[1] + '</p>' +
+        '<p class="swm-live-goal"><b>Tu meta:</b> ' + step[3] + '</p>' +
+        '<p class="swm-live-expect"><b>Tu profesor espera:</b> ' + step[4] + '</p>' +
+        method +
+        '<p class="swm-live-next">' + next + '</p>';
+      section.insertBefore(focus, section.firstChild);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+  window.addEventListener("load", function () { setTimeout(build, 350); });
 })();

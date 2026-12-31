@@ -407,3 +407,58 @@ html body dialog::backdrop{background:rgba(15,39,68,.48)}
     transition:none!important;transform:none!important;
   }
 }
+
+
+/* En clase + Libro de estudio entry (Pass 4/D65, reconciled onto main
+   2026-12-31): modes + journey styles only, canonical tokens/fallbacks. */
+html body .swm-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13.5px;color:var(--swm-muted-aa,#43586E);margin:0 0 14px}
+html body .swm-crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--swm-primary);font-weight:700;text-decoration:none}
+html body .swm-crumb a:hover{text-decoration:underline}
+html body .swm-journey{list-style:none;margin:22px 0 6px!important;padding:0!important;max-width:var(--swm-read,56rem)}
+html body .swm-journey li{display:grid;grid-template-columns:40px 1fr auto;gap:6px 14px;align-items:center;
+  padding:13px 2px;border-top:1px solid var(--swm-line,#E4E1D6)}
+html body .swm-journey li:last-child{border-bottom:1px solid var(--swm-line,#E4E1D6)}
+html body .swm-journey .j-num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--swm-primary);color:#fff;font-weight:800;font-size:14px}
+html body .swm-journey .j-name{font-weight:800;color:var(--swm-primary);font-size:16.5px;line-height:1.35}
+html body .swm-journey .j-why{display:block;font-weight:550;color:var(--swm-muted-aa,#43586E);font-size:14.5px;line-height:1.55;margin-top:2px}
+html body .swm-journey .j-min{color:var(--swm-muted-aa,#43586E);font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body .swm-seq{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:20px}
+html body .swm-seq a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1.5px solid var(--swm-line-strong,#CBD5E1);
+  border-radius:12px;color:var(--swm-primary);font-weight:750;text-decoration:none;background:var(--swm-surface)}
+html body .swm-seq a:hover{border-color:var(--swm-primary)}
+/* Pass 4 · Two-mode entry on the session overview (En clase vs Libro).
+   Existing tokens only; live = navy interactive, book = cream typeset. */
+html body .swm-modes{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0 10px;max-width:var(--swm-read,56rem)}
+@media(min-width:680px){html body .swm-modes{grid-template-columns:1fr 1fr}}
+html body .swm-mode{display:flex;flex-direction:column;gap:7px;min-height:44px;padding:22px;border-radius:18px;text-decoration:none}
+html body .swm-mode-live{background:var(--swm-session-navy,#0E3A6E);color:#F8F6EF}
+html body .swm-mode-book{background:var(--swm-session-cream,#F8F6EF);color:var(--swm-session-text,#33404F);border:1.5px solid var(--swm-session-gold,#C9A227)}
+html body .swm-mode-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+html body .swm-mode-name{font-family:var(--swm-font-display);font-size:clamp(27px,5vw,34px);font-weight:600;line-height:1.12}
+html body .swm-mode-live .swm-mode-name{color:#fff}
+html body .swm-mode-book .swm-mode-name{color:var(--swm-session-navy,#0E3A6E)}
+html body .swm-mode-why{font-size:16px;line-height:1.6}
+html body .swm-mode-go{margin-top:auto;padding-top:8px;font-weight:800;font-size:15.5px}
+html body .swm-mode-live .swm-mode-go{color:#E3C565}
+html body .swm-mode-book .swm-mode-go{color:var(--swm-session-gold-dark,#8A6A1F)}
+html body .swm-mode:focus-visible{outline:3px solid var(--swm-focus,#8A6A1F);outline-offset:3px}
+html body .swm-mode-pdf{font-size:15.5px;margin:6px 0 20px}
+html body .swm-mode-pdf a{color:var(--swm-session-hover,#1A5FA0);font-weight:700}
+html[data-swm-theme="dark"] body .swm-mode-live{background:#000;border:1.5px solid var(--swm-session-gold,#C9A227)}
+html[data-swm-theme="dark"] body .swm-mode-book{background:#0D0D0D;color:#E8E4D8}
+html[data-swm-theme="dark"] body .swm-mode-book .swm-mode-name{color:#fff}
+html[data-swm-theme="dark"] body .swm-journey li{border-color:#2B2B2B}
+html[data-swm-theme="dark"] body .swm-journey .j-name{color:#fff}
+html[data-swm-theme="dark"] body .swm-crumb,html[data-swm-theme="dark"] body .swm-crumb span{color:#A8BCD2!important}
+/* D75 axe: overview crumb gold-dark at 11px was <4.5:1 on cream. */
+html body .crumb{color:#6E5410}
+html[data-swm-theme="dark"] body .crumb{color:#E3C565}
+/* D66/D75 repaso bar in-flow (was fixed dock covering lesson content). */
+html body .swm-repaso-bar{position:static!important;transform:none!important;
+  width:auto!important;max-width:896px;margin:24px auto 16px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  background:#fff;border:1px solid var(--swm-line,#E4E1D6);border-radius:16px;padding:14px 16px}
+html body .swm-repaso-bar :where(button,a){min-height:48px;display:inline-flex;align-items:center;
+  padding:10px 16px;border-radius:999px;font-weight:750;text-decoration:none}
+html[data-swm-theme="dark"] body .swm-repaso-bar{background:#0D0D0D;border-color:#2B2B2B}

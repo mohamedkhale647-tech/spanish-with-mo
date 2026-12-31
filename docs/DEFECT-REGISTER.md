@@ -794,3 +794,32 @@ Route all public/student/teacher/lesson surfaces. Repro: nine UI/animation candi
 
 ## D74 mobile gated/views (2026-12-31)
 Route / 390x844+360x800. Repro: long marketing scroll and 8 full session cards wall on mobile; listening sample requested without approved public source. Expected: compact views/tabs, gated session selector/preview/request/login, honest listening dialog, approved identity. Fix: mobile tab views Overview/Sessions/How/Method/Levels/FAQ/Contact (content preserved in DOM, desktop unchanged), gated selector built from existing cards, listening dialog with login/request and Arabic isolate, no fake audio/transcript. External palette #0B2545/#F7F4ED/#D49B1A conflicts approved #0F2744/#FAF8F3/#C99A2E and was not silently mixed. Regression tests/d74-mobile-gated.test.mjs + Playwright screenshots header/menu/gated/listening/footer. Status IMPLEMENTED+TESTED local synthetic; NOT OWNER VERIFIED/ACCEPTED.
+
+## D75 En clase + Libro production candidate (2026-12-31)
+- Route: /sesiones/b1/b1-1/0N/ overview + /es/clase/b11-s0N-*/ (En clase)
+  + /sesiones/b1/b1-1/0N/libro/ + libro.pdf, all 8 B1.1 sessions.
+- Expected: Mohamed chose «انشر En clase + Libro على الموقع الرسمي»
+  2026-12-31 17:26 EET; two distinct modes on the official site, B1.1
+  gate before any lesson/book/PDF asset, no synthetic Preview/PIN data.
+- Actual before: production worker already linked Libro/PDF and gated
+  the routes, but no libro files existed on main (gated 404 after
+  login); live mode bar/focus and overview mode entry were Preview/local
+  only (Pass 4/D65-D67, NOT OWNER VERIFIED/ACCEPTED).
+- Root: Pass 4-D67 work lived in uncommitted local tree + isolated
+  Preview; D69/D73/D74 production releases excluded it by gate.
+- Fix (candidate branch release/en-clase-libro-20261231, base main
+  feb98492): 8 generated libro/index.html + assets/swm-book.css +
+  tools/build-study-book.mjs; session-shell mode bar/focus/method;
+  overview two-mode entry (no auto-redirect) + journey; design-system
+  modes/journey styles only; cache 20261231-d67 on 16 pages; worker
+  libro.pdf fallback to print-ready book behind the same authorization
+  (A4 PDF binaries cannot travel the UTF-8-only GitHub connector;
+  real PDFs 41-62pp exist locally, declared not claimed live).
+- Regression: tests/d65-two-modes.test.mjs 6/6 +
+  tests/d75-en-clase-libro-candidate.test.mjs 2/2 (unauthenticated
+  gate, no leak, ASSETS never fetched). Full suite 108/123 with the
+  same 15 pre-existing main failures (public/ sync class).
+- Status: IMPLEMENTED+TESTED candidate; NOT merged, NOT deployed,
+  NOT OWNER VERIFIED/ACCEPTED. Deploy needs Mohamed's approval of the
+  exact candidate commit. Book length 41-62pp and answer-key conflict
+  (Pass 4 no keys vs AGENTS §17 separated answers) remain his decisions.
