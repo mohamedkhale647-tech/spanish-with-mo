@@ -33,12 +33,12 @@ test('D49 closure extraction controls in both workers, mobile ls-top wraps', () 
   for (const f of ['src/worker.js', 'preview/worker.js']) {
     const s = read(f);
     assert.match(s, /function lessonTools/, f);
-    for (const label of ['Presentar', 'Panel', 'بالعربي', 'Libro · Repaso', 'Descargar material de la sesión'])
+    for (const label of ['Presentar', 'Panel', 'بالعربي', 'Libro de estudio', 'Descargar libro PDF'])
       assert.ok(s.includes(label), f + ' ' + label);
     assert.match(s, /lessonTools\(sn,slug,name,sec\)/, f);
-    assert.match(s, /swm-lesson-tools\.js\?v=20261230-d54/, f);
+    assert.match(s, /swm-lesson-tools\.js\?v=20261230-d60/, f);
     assert.match(s, /@media\(max-width:640px\)\{\.ls-top\{flex-wrap:wrap\}/, f);
-    assert.match(s, /data-swm-session-material/, f);
+    assert.match(s, /libro\/libro\.pdf/, f); // Pass 4 book PDF
   }
 });
 

@@ -14,8 +14,8 @@ test("D49B learning flow is 7 steps and exactly 120 minutes", () => {
   for (const worker of ["preview/worker.js", "src/worker.js"]) {
     const s = read(worker);
     assert.match(s, /ls-flow/);
-    assert.match(s, /Descargar material de la sesión/);
-    assert.match(s, /swm-session-material\.js\?v=20261230-d49b/);
+    assert.match(s, /Descargar libro PDF/); // Pass 4: book PDF replaces crude material dump
+    assert.match(s, /libro\/libro\.pdf/);
     assert.match(s, /aria-live="polite"/);
   }
   const home = read("index.html");

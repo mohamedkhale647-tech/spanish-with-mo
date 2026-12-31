@@ -19,7 +19,7 @@ const DESTINATIONS = [
   "biblioteca", "pagos", "asistencia", "historial", "directorio", "expresiones", "privacidad",
   // D53 route parity: every canonical index route reaches owner Preview.
   "app", "app/bi", "es", "es/creditos", "gestion", "mfa", "profesor",
-  "reset-password", "solicitudes",
+  "reset-password", "solicitudes", "es/alumno",
 ];
 const EXACT_ASSETS = [
   "app/student.css", "assets/swm-pages.css", "assets/swm-theme.css", "assets/swm-design-system.css",
@@ -29,7 +29,7 @@ const EXACT_ASSETS = [
   "assets/swm-redirect.css", "assets/swm-redirect.js",
   "assets/swm-session-shell.css", "assets/swm-session-shell.js",
   "assets/swm-activity.js", "assets/swm-present.js", "assets/session-router.js", "assets/swm-grammar-context.js", "assets/swm-grammar-context.css",
-  "assets/swm-plugins.js", "assets/swm-placement.js", "core/site-guards.css",
+  "assets/swm-plugins.js", "assets/swm-placement.js", "assets/swm-book.css", "core/site-guards.css",
   // critical2-20261230 D28: teacher platform was absent from public/,
   // so Preview /app/profesor/ was 404 and Mohamed never saw it.
   "app/teacher-shell.css", "app/teacher-shell.js", "app/teacher-bi-state.js",
@@ -63,6 +63,7 @@ function transform(rel, text) {
     const media = [["assets/logo-mo.png", "image/png"],
       ...[1, 2, 3, 4, 5, 6, 7, 8].map(i => [`assets/home-sesion-${i}.jpg`, "image/jpeg"])];
     for (const [f, mime] of media) {
+      if (!existsSync(join(root, f))) continue; // D67: home-sesion lo sirve media-data del Worker
       const uri = `data:${mime};base64,${readFileSync(join(root, f)).toString("base64")}`;
       text = text.split(`"/${f}"`).join(`"${uri}"`);
     }
@@ -103,7 +104,9 @@ for (const stubName of ["preview-student-firebase-stub.js", "preview-firebase-st
     else { mkdirSync(dirname(dst), { recursive: true }); writeFileSync(dst, want); written++; console.log(`SYNC assets/${stubName}`); }
   }
 }
-for (const bin of ["assets/logo-mo.png", "assets/s07-foto-compartida.webp"]) {
+for (const bin of ["assets/logo-mo.png", "assets/s07-foto-compartida.webp",
+  ...[1,2,3,4,5,6,7,8].map(i=>`sesiones/b1/b1-1/0${i}/libro/libro.pdf`)]) {
+  if (!existsSync(join(root,bin))) { console.log(`SKIP-MISSING ${bin} (lo sirve media-data)`); continue; }
   const src=join(root,bin),dst=join(root,"public",bin);
   if(!existsSync(dst)||!readFileSync(src).equals(readFileSync(dst))){drift++;if(check)console.log(`DRIFT ${bin}`);else{mkdirSync(dirname(dst),{recursive:true});writeFileSync(dst,readFileSync(src));written++;console.log(`SYNC ${bin}`);}} }
 console.log(check ? `check drift=${drift}` : `sync written=${written} drift=${drift}`);

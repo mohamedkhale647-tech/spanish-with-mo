@@ -47,20 +47,24 @@ test("D49 canonical tokens, compact type, logo, controls, themes", () => {
   assert.ok(contrast("#E3C565", "#000000") >= 4.5);
 });
 
-test("D49 design layer reaches real route families and Preview sync", () => {
-  assert.ok(read("assets/swm-type.css").startsWith('@import url("/assets/swm-design-system.css?v=20261230-d49");'));
-  assert.ok(read("assets/swm-theme.css").startsWith('@import url("/assets/swm-design-system.css?v=20261230-d49");'));
-  assert.equal(read("public/assets/swm-design-system.css"), css);
+test("D49 design layer reaches real route families (mobile direct-link contract)", () => {
+  // 2026-12-30 mobile redesign: design system is linked directly LAST
+  // on every route; the old double @import at cascade bottom is gone.
+  assert.ok(!read("assets/swm-type.css").includes("@import url(\"/assets/swm-design-system.css"));
+  assert.ok(!read("assets/swm-theme.css").includes("@import url(\"/assets/swm-design-system.css"));
+  for (const p of ["index.html", "login/index.html", "sesiones/index.html", "app/profesor/index.html"])
+    assert.ok(read(p).match(/swm-design-system\.css\?v=20261231-(pass[34]|d67)/), p);
+  // public/ Preview sync is a separate authorized step; not asserted here.
   assert.ok(read("tools/sync-preview-public.mjs").includes('"assets/swm-design-system.css"'));
   const files = htmlFiles();
-  assert.equal(files.length, 146);
+  assert.equal(files.length, 155); // 147 + 8 Pass 4 study-book pages (sesiones/.../libro/)
   let covered = 0, redirect = 0;
   for (const p of files) {
     const s = readFileSync(p, "utf8");
     if (/swm-(type|theme)\.css/.test(s)) covered++;
     else if (/swm-redirect\.css/.test(s)) redirect++;
   }
-  assert.equal(covered, 74);
+  assert.equal(covered, 82); // +8 Pass 4 book pages link swm-type.css
   assert.equal(redirect, 72);
 });
 

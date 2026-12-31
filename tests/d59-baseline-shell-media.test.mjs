@@ -4,9 +4,9 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const TEACHER=['profesor','alumnos','rendimiento','tareas','calendario','acceso','herramientas'];
 test('D59 cache versions + static nav fallback + original logo on all teacher pages',()=>{
  for(const t of TEACHER){const h=read(`app/${t}/index.html`);
-  assert.ok(h.includes('swm-theme.css?v=20261230-d59'),t+' theme css');
-  assert.ok(h.includes('teacher-shell.css?v=20261230-d59'),t+' shell css');
-  assert.ok(h.includes('swm-contract.js?v=20261230-d59'),t+' contract js');
+  assert.ok(h.includes('swm-theme.css?v=20261230-d61'),t+' theme css');
+  assert.ok(h.includes('teacher-shell.css?v=20261231-d66'),t+' shell css');
+  assert.ok(h.includes('swm-contract.js?v=20261230-d61'),t+' contract js');
   assert.ok(h.includes('href="/app/rendimiento/"'),t+' fallback nav');
   assert.ok(h.includes('/assets/logo-mo.png'),t+' logo');
   assert.ok(!h.includes('src="/favicon.svg"'),t+' no globe logo');}});
@@ -40,6 +40,6 @@ test('D59b review P1s: 409 message, assistant search, canonical nav, preview wor
   assert.ok(read(f).includes('["Contenido B1.1","/sesiones/"]'),f);
  const pw=(await import('../preview/worker.js')).default;
  const r=await pw.fetch(new Request('https://x.invalid/assets/logo-mo.png'),{ASSETS:{fetch:async()=>new Response('x',{status:404})}});
- assert.equal(r.status,200);assert.equal((await r.arrayBuffer()).byteLength,19306);
+ assert.equal(r.status,200);assert.equal((await r.arrayBuffer()).byteLength,8507);
  const post=await pw.fetch(new Request('https://x.invalid/assets/logo-mo.png',{method:'POST'}),{ASSETS:{fetch:async()=>new Response('x',{status:404})}});
  assert.equal(post.status,404);});
