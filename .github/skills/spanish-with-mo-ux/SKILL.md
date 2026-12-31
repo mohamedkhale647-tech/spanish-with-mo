@@ -70,3 +70,10 @@ Hash display:none switching is not a page. D27.
 Teacher app/* must sync into public/ (else Preview 404, D28);
 synthetic teacher API labelled de prueba, writes never persist.
 aria-current+.on move together (exact > longest prefix).
+
+## Owner contract re-sent 2026-12-31 (verbatim source: custom skill spanish-with-mo-ux, sha256 a288bac8)
+1. One App Shell/shared navigation: `#0F2744`/`#FAF8F3`/`#C99A2E`; fixed sidebar, unique Lucide-style icon per function (patterns only, no heavy package), `overflow-y:auto` so «Salir · Cerrar sesión» never clips; NO duplicated buttons (`Libro · Repaso`, language, `Modo noche`); changing `levelCode` (A1.1–B2.3) or `groupId` updates global state once, idempotent rendering, no stale HTML stacked.
+2. One page = one function, zero stacking: `/app/profesor/` only 4 KPIs + 6 access cards to dedicated routes; `/app/alumnos/` only students/groups/solicitudes/manual-save cards; `/app/calendario/` only monthly calendar + Zoom + per-group session control (starts at 0 with no data); `/app/tareas/` only tasks/submissions/correction; `/app/rendimiento/` only grades/attendance/level summary; class page clean header, 7 synchronised steps, grid without overflow, bottom bar never covering content.
+3. Real data + explicit guards: never invent metrics, no infinite loaders; missing D1/Firebase connection or permission => `disabled` + `aria-disabled="true"` + clear tooltip/reason, still visibly answering the user (no silent dead buttons).
+4. Infrastructure: before touching Firebase Auth/rules, Cloudflare Workers/D1, secrets, or GitHub permissions, stop and ask Mohamed explicitly. Delete replaced files/code in the same commit; report hash + touched paths. Deletion = proven duplicates/replaced code only (preserve-fundamentals rule); inventory what was deleted and where its function lives now.
+Named conflicts: contract class route `/es/clase/<slug>/` vs canonical session routes `sesiones/b1/b1-1/0N/...` — never break/rename existing routes or Firebase Auth; apply class-page criteria to canonical routes. `levelCode` includes B2.x internally; public homepage must not advertise B2 (hasta B1) unless Mohamed decides.

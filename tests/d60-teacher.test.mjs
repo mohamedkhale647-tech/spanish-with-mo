@@ -32,7 +32,9 @@ test('D60 search icon never overlaps placeholder (local search moved out of .top
 test('D60 group name exact: no duplicated Grupo prefix or level',()=>{
  const al=read('app/alumnos/index.html'),ac=read('app/acceso/index.html'),
        ta=read('app/tareas/index.html'),re=read('app/rendimiento/index.html');
- assert.ok(al.includes('return l&&!n.includes(l)?n+" · "+l:n'));
+ // D76: canonical label, levelCode wins over stray level tokens in name
+ assert.ok(al.includes('return l?n+" · "+l:n'));
+ assert.ok(!al.includes('b1.1 · A1.3'));
  assert.ok(!ac.includes('· Grupo ${esc(grA(s)'));assert.ok(!ac.includes('"Grupo "+grA(s)'));
  assert.ok(!ta.includes('>Grupo ${esc(g)}'));assert.ok(!ta.includes('" · Grupo "+esc(groupOf(s))'));
  assert.ok(!re.includes('" · Grupo "+esc(groupR(s)'));});

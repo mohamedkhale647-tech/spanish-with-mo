@@ -76,3 +76,6 @@ above are the model; a local-only view never closes a screenshot defect.
 | D62 teacher-shell dedup | tests/d62-teacher-shell-dedup.test.mjs | node --test | 3/3 PASS 2026-12-30, winner map 920/920 identical | browser NOT RUN |
 
 | D73 recovery motion | tests/d73-recovery-motion.test.mjs | identity tokens, easing, tabular KPI, reduced-motion dialog/card/progress | 1/1 PASS local 2026-12-31 |
+| D65 two modes | tests/d65-two-modes.test.mjs | node --test | overview modes no auto-redirect, live focus/method/timers, 8 books no leakage, print fallback, libro B1.1 gate | 6/6 PASS 2026-12-31 candidate |
+| D75 candidate gate | tests/d75-en-clase-libro-candidate.test.mjs | node --test worker harness | unauthenticated libro/PDF/overview/section/lesson 401, no leak, ASSETS never fetched | 2/2 PASS 2026-12-31 candidate |
+| D76 alumnos single-source | tests/d76-alumnos-single-source.test.mjs | node --test | no fallback/grabFB/soloCopia, D1-only studentsOfAl dedupe+malformed, canonical group names, Todos clears level/store, Reintentar + aria-disabled guards, 6 KPIs one load | 6/6 PASS 2026-12-31 candidate; authenticated browser NOT RUN |

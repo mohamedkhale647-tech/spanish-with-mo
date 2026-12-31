@@ -53,3 +53,14 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
 - D73 recovery local: backup snapshot, nine-library matrix §R, native motion/theme tokens in design owner, regression test; no dependency/React/Tailwind.
 
 - D74 mobile gated/views local+candidate: tabs, session selector, listening dialog honest gated, screenshots 390/360.
+
+- D75 En clase + Libro candidate (2026-12-31): branch
+  release/en-clase-libro-20261231 on main feb98492; 8 libro books +
+  book CSS + live mode shell + overview modes + PDF print fallback;
+  d65 6/6 + d75 2/2; NOT merged/deployed; exact-commit approval pending.
+
+- D76 alumnos single-source cleanup (2026-12-31): one clean commit on
+  candidate branch release/en-clase-libro-20261231 (PR #5); removed
+  legacy Firestore fallback/merge from app/alumnos, one D1 load for
+  list+6 KPIs, Todos/level/group-name consistency, Reintentar guards;
+  d76 6/6; NOT merged/deployed; exact-commit approval pending (new head).

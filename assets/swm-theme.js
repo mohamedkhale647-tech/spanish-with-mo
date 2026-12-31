@@ -467,13 +467,13 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
   linkWa.addEventListener('click',function(){decir('waNota')});
   pintar();
   if(window.MutationObserver){new MutationObserver(function(){pintar()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']})}
-  function compactarBarra(){
-   var t=document.getElementById('s3');if(!t||location.hash!=='#s3'){bar.classList.remove('compacta','is-hidden');return}
-   var r=t.getBoundingClientRect(),b=bar.getBoundingClientRect();
-   var tapa=r.top<b.bottom&&r.bottom>b.top;bar.classList.toggle('compacta',tapa);bar.classList.toggle('is-hidden',tapa);
-  }
-  addEventListener('scroll',compactarBarra,{passive:true});addEventListener('hashchange',compactarBarra);compactarBarra();
-  document.body.appendChild(bar);
+  /* D66/D75: in-flow at the end of the lesson, never floating over
+     content. Repaso PDF + WhatsApp stay findable after the last
+     section and via the En clase mode bar (Repaso). */
+  bar.classList.remove('floating-dock');
+  var host=document.querySelector('main')||document.body;
+  var foot=host.querySelector('footer');
+  if(foot&&foot.parentNode===host)host.insertBefore(bar,foot);else host.appendChild(bar);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
