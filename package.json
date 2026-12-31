@@ -11,13 +11,17 @@
     "validate:html": "node tools/toolchain-html-validate.mjs",
     "test:e2e": "playwright test",
     "test:fsrs": "node --test tests/fsrs-prototype.test.mjs",
-    "toolchain": "node tools/toolchain-report.mjs"
+    "toolchain": "node tools/toolchain-report.mjs",
+    "qa:routes": "node tools/qa-routes.mjs --json=docs/evidence/qa-system/routes.json",
+    "qa:system": "playwright test tests/qa-system.spec.mjs",
+    "qa:lighthouse": "lighthouse http://127.0.0.1:4173/ --quiet --chrome-flags=\"--headless=new --no-sandbox\" --output=json --output-path=docs/evidence/qa-system/lighthouse-home.json --only-categories=performance,accessibility,best-practices,seo"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
     "eslint": "10.17.0",
     "html-validate": "11.30.0",
+    "lighthouse": "13.9.1",
     "prettier": "3.10.3",
     "stylelint": "18.3.0",
     "stylelint-config-standard": "41.1.0",
