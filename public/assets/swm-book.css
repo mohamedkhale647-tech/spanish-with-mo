@@ -1,0 +1,313 @@
+/* Pass 4 · Libro de estudio (Study Book Mode) — owned book component layer.
+   Reuses the canonical tokens from swm-design-system.css (session palette
+   #0E3A6E/#F8F6EF/#C9A227, text #33404F; chrome #0F2744/#FAF8F3/#C99A2E).
+   This is a typeset reading document, not the live-session UI: no cards,
+   no dashboard chrome, no floating controls. Screen = continuous book
+   page; print = A4 with margins, chapter breaks, running footer.
+   Generated pages: sesiones/b1/b1-1/0N/libro/ (tools/build-study-book.mjs).
+   No new dependency, no generated image, original logo only. */
+:root{
+  --book-navy:#0E3A6E;--book-navy-deep:#0F2744;--book-hover:#1A5FA0;
+  --book-cream:#F8F6EF;--book-paper:#FFFDF7;--book-gold:#C9A227;
+  --book-gold-dark:#8A6A1F;--book-text:#33404F;--book-soft:#5A6B7C;
+  --book-rule:#E4DCC8;--book-ar-bg:#FBF6E9;
+  --book-serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --book-sans:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --book-arabic:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body.book-body{margin:0;background:#EFE9DA;color:var(--book-text);
+  font-family:var(--book-sans);font-size:17.5px;line-height:1.78;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.book-body :focus-visible{outline:3px solid var(--book-gold-dark);outline-offset:3px;border-radius:4px}
+
+/* Screen-only book chrome: one calm bar, never floating over the text. */
+.book-top{position:sticky;top:0;z-index:20;background:var(--book-navy-deep);color:#FAF8F3}
+.book-top-in{max-width:52rem;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.book-top .book-brand{display:flex;align-items:center;gap:9px;color:#FAF8F3;text-decoration:none;font-weight:700;font-size:15px;margin-inline-end:auto}
+.book-top .book-brand img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:8px;padding:2px}
+.book-top .book-mode{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E3C565}
+.book-top nav{display:flex;flex-wrap:wrap;gap:6px}
+.book-top nav a,.book-top nav button{min-height:44px;display:inline-flex;align-items:center;padding:8px 13px;
+  border:1px solid rgba(250,248,243,.45);border-radius:999px;color:#FAF8F3;background:transparent;
+  font:600 14px var(--book-sans);text-decoration:none;cursor:pointer}
+.book-top nav a:hover,.book-top nav button:hover{background:rgba(250,248,243,.14)}
+.book-top nav a[aria-current="page"]{background:#FAF8F3;color:var(--book-navy-deep);border-color:#FAF8F3}
+
+/* The sheet: one continuous book page column. */
+.book-sheet{max-width:46rem;margin:0 auto;background:var(--book-paper);
+  padding:clamp(28px,6vw,72px) clamp(20px,6vw,64px) 72px;
+  box-shadow:0 1px 4px rgba(15,39,68,.12),0 18px 50px rgba(15,39,68,.10)}
+@media(min-width:760px){.book-sheet{margin-block:28px 48px}}
+
+/* Cover */
+.book-cover{text-align:left;padding:clamp(12px,4vw,36px) 0 8px;border-bottom:3px double var(--book-gold)}
+.book-cover .book-logo{width:76px;height:76px;object-fit:contain}
+.book-cover .book-publisher{margin:14px 0 0;font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--book-gold-dark)}
+.book-cover .book-level{margin:26px 0 0;font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--book-soft)}
+.book-cover h1{font-family:var(--book-serif);font-weight:600;color:var(--book-navy);
+  font-size:clamp(40px,9vw,64px);line-height:1.06;margin:10px 0 0;letter-spacing:-.01em}
+.book-cover .book-subtitle{font-family:var(--book-serif);font-style:italic;font-size:clamp(19px,4.4vw,23px);
+  line-height:1.55;color:var(--book-text);margin:20px 0 0;max-width:34em}
+.book-cover .book-kind{margin:30px 0 0;display:inline-block;border:1.5px solid var(--book-navy);color:var(--book-navy);
+  border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.book-cover .book-cover-note{margin:18px 0 26px;color:var(--book-soft);font-size:15.5px;max-width:36em}
+
+/* Table of contents */
+.book-toc{padding:34px 0 6px}
+.book-toc h2,.book-how h2,.book-review h2{font-family:var(--book-serif);font-weight:600;color:var(--book-navy);
+  font-size:clamp(26px,5.6vw,34px);line-height:1.15;margin:0 0 18px}
+.book-toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.book-toc li{border-bottom:1px solid var(--book-rule)}
+.book-toc a{display:flex;align-items:baseline;gap:14px;padding:13px 2px;min-height:44px;
+  color:var(--book-text);text-decoration:none;font-size:17px}
+.book-toc a:hover{color:var(--book-hover)}
+.book-toc .toc-num{font-family:var(--book-serif);font-weight:700;color:var(--book-gold-dark);font-size:19px;min-width:2ch}
+.book-toc .toc-name{font-weight:650;color:var(--book-navy)}
+.book-toc .toc-why{color:var(--book-soft);font-size:15px}
+.book-toc .toc-min{margin-inline-start:auto;color:var(--book-soft);font-size:14px;white-space:nowrap}
+@media(max-width:560px){.book-toc .toc-why{display:none}}
+
+/* How to use / review */
+.book-how{padding:30px 0 4px}
+.book-how p,.book-review p{margin:0 0 1em;max-width:38em}
+.book-how ol,.book-review ol{margin:0 0 1em;padding-inline-start:1.4em}
+.book-how li,.book-review li{margin:0 0 .45em}
+.book-review{border-top:3px double var(--book-gold);margin-top:56px;padding-top:36px}
+.book-review .book-next{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.book-review .book-next a{min-height:48px;display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;
+  border:1.5px solid var(--book-navy);color:var(--book-navy);font-weight:700;font-size:15px;text-decoration:none}
+.book-review .book-next a.book-next-main{background:var(--book-navy);color:#fff}
+.book-colophon{margin-top:56px;border-top:1px solid var(--book-rule);padding-top:18px;
+  color:var(--book-soft);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+
+/* Chapters */
+.book-chapter{margin-top:64px}
+.book-chapter-head{border-top:3px double var(--book-gold);padding-top:30px;margin-bottom:26px}
+.book-chapter-kicker{margin:0;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--book-gold-dark)}
+.book-chapter-head h2{font-family:var(--book-serif);font-weight:600;color:var(--book-navy);
+  font-size:clamp(32px,7.4vw,46px);line-height:1.1;margin:8px 0 0}
+.book-chapter-goal{margin:14px 0 0;font-family:var(--book-serif);font-style:italic;
+  font-size:19px;line-height:1.55;color:var(--book-text);max-width:34em}
+.book-chapter-goal b{font-style:normal;color:var(--book-navy)}
+.book-chapter h3{font-family:var(--book-serif);font-weight:600;color:var(--book-navy);
+  font-size:clamp(23px,5.4vw,29px);line-height:1.22;margin:44px 0 12px}
+.book-chapter h4{font-family:var(--book-sans);font-weight:750;color:var(--book-navy);
+  font-size:18px;line-height:1.35;margin:30px 0 8px}
+.book-chapter p{margin:0 0 1.05em;max-width:40em}
+.book-chapter ul,.book-chapter ol{margin:0 0 1.1em;padding-inline-start:1.45em;max-width:40em}
+.book-chapter li{margin:0 0 .5em}
+.book-chapter .bloque-sub,.book-chapter .meta,.book-chapter .consigna{color:var(--book-soft);font-size:16.5px}
+.book-chapter .etiqueta,.book-chapter .tag,.book-chapter .paso-etiqueta,.book-chapter .tema-video{
+  font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--book-gold-dark);margin:34px 0 6px}
+.book-chapter .etiqueta + h3,.book-chapter .tag + h3{margin-top:4px}
+
+/* Examples vs explanation: examples are quoted speech, set apart. */
+.book-chapter .big,.book-chapter .frase-grande,.book-chapter .frase,.book-chapter .modelo,
+.book-chapter .frase-modelo,.book-chapter blockquote{
+  font-family:var(--book-serif);font-style:italic;font-size:20px;line-height:1.6;color:var(--book-navy-deep);
+  border-inline-start:3px solid var(--book-gold);padding:2px 0 2px 18px;margin:18px 0 22px;max-width:36em}
+.book-chapter blockquote p{margin:0 0 .5em}
+.book-chapter .preg,.book-chapter .pregunta-clase,.book-chapter .pregunta-comp{
+  font-weight:700;color:var(--book-navy);font-size:18px;line-height:1.6;margin:16px 0 10px;max-width:38em}
+.book-chapter .opciones,.book-chapter .opciones-ocultas{margin:8px 0 20px}
+.book-chapter .opcion{display:block;padding:7px 0 7px 1.6em;text-indent:-1.6em;font-size:17px}
+.book-chapter .hl,.book-chapter mark.hl-que{background:linear-gradient(transparent 58%,#F3DF9E 58%);color:inherit;padding:0 1px}
+.book-chapter mark.hl-vocab{background:#E3EDF7;color:var(--book-navy-deep);border-radius:3px;padding:0 3px}
+.book-chapter .formas{font-weight:800;color:var(--book-navy);background:#F3DF9E;border-radius:3px;padding:0 3px}
+
+/* Arabic support: visible in the book for after-class review (AGENTS §17),
+   scoped RTL, never flips the Spanish page. */
+.book-ar{background:var(--book-ar-bg);border:1px solid var(--book-rule);border-radius:10px;
+  padding:14px 18px;margin:16px 0 24px;max-width:40em}
+.book-ar .book-ar-label{margin:0 0 6px;font-family:var(--book-arabic);font-weight:700;
+  font-size:14px;color:var(--book-gold-dark);direction:rtl;text-align:right}
+.book-ar p,.book-ar li{font-family:var(--book-arabic);font-size:17.5px;line-height:1.95;direction:rtl;text-align:right;margin:0 0 .5em}
+.book-ar p:last-child{margin-bottom:0}
+
+/* Reading passage: true book text. */
+.book-chapter .libro-lectura{margin:8px 0 28px}
+.book-chapter .libro-leyenda{font-size:15px;color:var(--book-soft);border-block:1px solid var(--book-rule);padding:10px 0}
+.book-chapter .parrafo-cabecera{font-family:var(--book-sans);font-weight:750;color:var(--book-navy);
+  font-size:16px;margin:30px 0 8px}
+.book-chapter .parrafo-num{color:var(--book-gold-dark);font-family:var(--book-serif);font-size:19px;margin-inline-end:8px}
+.book-chapter .parrafo-texto{font-family:var(--book-serif);font-size:20.5px;line-height:1.88;
+  color:#26313F;margin:0 0 1em;max-width:36em}
+.book-chapter .libro-fuente{font-size:14.5px;color:var(--book-soft);font-style:italic}
+
+/* Vocabulary: glossary entries with hairlines, not cards. */
+.book-chapter .banco{display:grid;grid-template-columns:1fr;gap:0;margin:18px 0 26px}
+@media(min-width:680px){.book-chapter .banco{grid-template-columns:1fr 1fr;column-gap:44px}}
+.book-chapter .palabra,.book-chapter .vocab-card{border-top:1px solid var(--book-rule);padding:14px 0 16px;break-inside:avoid}
+.book-chapter .palabra .w,.book-chapter .vocab-card .w{font-family:var(--book-serif);font-weight:700;
+  font-size:23px;color:var(--book-navy);line-height:1.25}
+.book-chapter .pron{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--book-gold-dark)}
+.book-chapter .palabra p,.book-chapter .vocab-card p{margin:5px 0 0;font-size:16px;line-height:1.65}
+.book-chapter .palabra .frase,.book-chapter .vocab-card .frase{border:0;padding:0;margin:6px 0 0;
+  font-size:17.5px;color:var(--book-text)}
+.book-chapter .glosario{border-top:1px solid var(--book-rule);padding-top:16px;font-size:16px}
+
+/* Grammar tables */
+.book-table-wrap{overflow-x:auto;margin:18px 0 26px;-webkit-overflow-scrolling:touch}
+.book-chapter table{border-collapse:collapse;width:100%;font-size:16.5px;line-height:1.55}
+.book-chapter th{font-family:var(--book-sans);font-weight:750;color:#fff;background:var(--book-navy);
+  text-align:left;padding:10px 14px}
+.book-chapter td{border-bottom:1px solid var(--book-rule);padding:10px 14px;vertical-align:top}
+.book-chapter tr:nth-child(even) td{background:#FBF8EF}
+
+/* Figures: real credited photos only, caption under the image. */
+.book-chapter figure{margin:22px 0 26px;max-width:40em;break-inside:avoid}
+.book-chapter figure img{width:auto;max-width:100%;max-height:340px;object-fit:cover;display:block;border-radius:6px}
+.book-chapter .bloque-num,.book-chapter .num-bloque{display:inline-block;margin-inline-end:.45em;color:var(--book-gold-dark);font-family:var(--book-serif)}
+.book-chapter figcaption{font-size:13.5px;color:var(--book-soft);margin-top:8px}
+.book-chapter .credito{font-style:italic}
+
+/* Conversation models / dialogue */
+.book-chapter .dialogo p{font-family:var(--book-serif);font-size:19px;line-height:1.7;margin:0 0 .7em}
+.book-chapter .dialogo b{color:var(--book-navy)}
+/* Label pairs the live page separates with flex gap (Pass 4 fix):
+   pv-chip category+source and video stat number+label must never fuse. */
+.book-chapter .pv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 10px}
+.book-chapter .pv-chip{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--book-navy);border:1px solid var(--book-rule);border-radius:999px;padding:4px 11px}
+.book-chapter .pv-chip.fuente{background:var(--book-ar-bg);color:var(--book-gold-dark);border-color:#E7D9AE}
+.book-chapter .stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 14px}
+.book-chapter .stat-num{font-family:var(--book-serif);font-size:30px;font-weight:700;color:var(--book-navy);font-variant-numeric:tabular-nums;line-height:1}
+.book-chapter .stat-label{font-weight:800;color:var(--book-navy)}
+.book-chapter .stat-detalle{flex:1 1 100%;font-size:14.5px;color:var(--book-soft)}
+.book-chapter .pv-reto{border-block:1px solid var(--book-rule);padding:16px 0;margin:22px 0}
+.book-chapter .pv-reto-etiqueta{font-size:12.5px;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--book-gold-dark);margin:0 0 8px}
+.book-chapter .pv-reto-texto{font-family:var(--book-arabic);font-size:19px;line-height:1.95;direction:rtl;text-align:right;margin:0}
+.book-chapter .book-video-ref{font-size:15px;color:var(--book-soft);margin:10px 0 20px;overflow-wrap:anywhere}
+.book-chapter .book-video-ref a{color:var(--book-hover)}
+.book-chapter .book-write{border-bottom:1.5px dotted #B9A86B;min-height:1.9em;margin:6px 0 18px;max-width:38em}
+
+/* Dark screen reading: true black, same book composition. */
+@media(prefers-color-scheme:dark){
+  body.book-body{background:#000;color:#E8E4D8}
+  .book-sheet{background:#0D0D0D;box-shadow:none}
+  .book-cover h1,.book-toc h2,.book-how h2,.book-review h2,.book-chapter-head h2,
+  .book-chapter h3,.book-chapter h4,.book-toc .toc-name,.book-chapter .preg,
+  .book-chapter .palabra .w,.book-chapter .vocab-card .w,.book-chapter .parrafo-cabecera{color:#fff}
+  .book-chapter .big,.book-chapter .frase-grande,.book-chapter .frase,.book-chapter .modelo,
+  .book-chapter blockquote,.book-chapter .parrafo-texto{color:#F2EFE6}
+  .book-ar{background:#171410;border-color:#333}
+  .book-chapter .pv-chip{color:#fff;border-color:#333}
+  .book-chapter .pv-chip.fuente{background:#171410;color:#E3C565;border-color:#4A3F22}
+  .book-chapter .stat-num,.book-chapter .stat-label{color:#fff}
+  .book-chapter tr:nth-child(even) td{background:#141414}
+  .book-chapter mark.hl-vocab{background:#1D3552;color:#fff}
+}
+
+/* Print / PDF: a real A4 study document. No nav, no buttons, no chrome. */
+@page{size:A4;margin:19mm 17mm 21mm 17mm}
+@media print{
+  body.book-body{background:#fff;color:#222;font-size:11pt;line-height:1.55}
+  .book-top,.book-review .book-next,.book-no-print{display:none!important}
+  .book-sheet{max-width:none;margin:0;padding:0;box-shadow:none;background:#fff}
+  .book-cover{padding-top:26mm;break-after:page;border-bottom:0}
+  .book-cover h1{font-size:40pt}
+  .book-toc{break-after:page;padding-top:6mm}
+  .book-how{break-after:page}
+  .book-chapter{margin-top:0;break-before:page}
+  .book-chapter-head{border-top:0;padding-top:0}
+  .book-chapter-head h2{font-size:28pt}
+  .book-chapter h3{font-size:16pt;margin-top:18pt;margin-bottom:7pt;break-after:avoid}
+  .book-chapter p{margin-bottom:.68em}
+  .book-chapter .etiqueta,.book-chapter .tag,.book-chapter .paso-etiqueta{margin-top:16pt}
+  .book-ar{padding:8pt 12pt;margin:10pt 0 14pt}
+  .book-chapter .big,.book-chapter .frase-grande,.book-chapter .frase,.book-chapter .modelo,.book-chapter blockquote{margin:10pt 0 12pt}
+  .book-chapter h4{break-after:avoid}
+  .book-chapter p,.book-chapter li{orphans:3;widows:3}
+  .book-chapter .parrafo-texto{font-size:13pt;line-height:1.78;text-align:justify;hyphens:auto}
+  .book-chapter .big,.book-chapter .frase-grande,.book-chapter .frase,
+  .book-chapter .modelo,.book-chapter blockquote{font-size:12.5pt;break-inside:avoid}
+  .book-chapter .banco{grid-template-columns:1fr 1fr;column-gap:12mm}
+  .book-chapter figure{break-inside:avoid;max-width:120mm}
+  .book-chapter figure img{max-height:62mm}
+  .book-chapter figure{margin:12pt 0 14pt}
+  .book-chapter table{font-size:10.5pt}
+  .book-chapter th{background:var(--book-navy)!important;color:#fff!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .book-ar{background:#FBF6E9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+  .book-chapter .hl,.book-chapter mark.hl-que,.book-chapter mark.hl-vocab,.book-chapter .formas{
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .book-review{break-before:page}
+  a{color:inherit;text-decoration:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.book-chapter,.book-review{scroll-margin-top:150px}
+.book-chapter .bloque-head{display:flex;align-items:baseline;gap:12px;margin:44px 0 12px}
+.book-chapter .bloque-head h3{margin:0}
+.book-chapter .bloque-num{font-size:22px;font-weight:700}
+@media(max-width:560px){.book-top-in{padding:8px 12px}.book-top nav a,.book-top nav button{min-height:44px;padding:7px 11px;font-size:13.5px}}
+
+.book-chapter .arabe,.book-chapter .apoyo-arabe{font-family:var(--book-arabic);font-size:17.5px;line-height:1.95;direction:rtl;text-align:right;color:var(--book-text)}
+.book-table-wrap:focus-visible{outline:3px solid var(--book-gold-dark);outline-offset:2px}
+
+
+/* D66 · book header on phones: brand row + one scrollable nav row
+   (was 152px sticky, 5 wrapped buttons over the reading column). */
+.book-top .book-brand{min-height:44px}
+.book-chapter a[href*="youtube"],.book-chapter a[href*="youtu.be"]{
+  display:inline-flex;align-items:center;min-height:44px;padding-block:6px}
+@media(max-width:640px){
+  .book-top-in{padding:8px 12px;gap:6px 10px}
+  .book-top .book-mode{display:none}
+  .book-top nav{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .book-top nav::-webkit-scrollbar{display:none}
+  .book-top nav a,.book-top nav button{flex:0 0 auto;white-space:nowrap}
+  .book-chapter,.book-review{scroll-margin-top:118px}
+}
+
+/* D67 · every book action visible on phones: one 5-action row with
+   compact labels (full names in aria-labels), no horizontal scroll,
+   sticky height unchanged at 112px. */
+@media(max-width:640px){
+  .book-top nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:5px;overflow:visible;padding-bottom:0}
+  .book-top nav a,.book-top nav button{flex:none;justify-content:center;
+    padding:7px 2px;font-size:13px;white-space:nowrap}
+}
+@media(max-width:360px){
+  .book-top nav a,.book-top nav button{font-size:12.5px;padding-inline:1px}
+}
+
+/* D67 dark reading contrast (axe dark book set). */
+@media(prefers-color-scheme:dark){
+  .book-cover .book-publisher,.book-chapter-kicker,.book-chapter .etiqueta,
+  .book-chapter .tag,.book-chapter .paso-etiqueta,.book-chapter .tema-video,
+  .book-toc .toc-num,.book-ar .book-ar-label{color:#E3C565}
+  .book-cover .book-level,.book-cover .book-cover-note,.book-toc .toc-why,
+  .book-toc .toc-min,.book-chapter .bloque-sub,.book-chapter .meta,
+  .book-chapter .consigna,.book-chapter figcaption,.book-colophon,
+  .book-chapter .libro-fuente,.book-chapter .book-video-ref{color:#A8BCD2}
+  .book-cover .book-subtitle,.book-chapter-goal,.book-chapter p,
+  .book-chapter li,.book-toc a,.book-how p,.book-how li,.book-review p,
+  .book-review li,.book-chapter .arabe,.book-chapter .apoyo-arabe,
+  .book-chapter .palabra p,.book-chapter .vocab-card p,.book-chapter td,
+  .book-chapter .glosario,.book-ar p,.book-ar li{color:#E8E4D8}
+  .book-chapter-goal b,.book-cover .book-kind{color:#E3C565}
+  .book-cover .book-kind{border-color:#E3C565}
+  .book-chapter .frase-modelo,.book-chapter .modelo,.book-chapter .frase,
+  .book-chapter .big,.book-chapter .frase-grande{color:#F2EFE6}
+  .book-review .book-next a{color:#fff;border-color:#E3C565}
+  .book-review .book-next a.book-next-main{background:#E3C565;color:#0F2744}
+  .book-chapter .hl,.book-chapter mark.hl-que{background:linear-gradient(transparent 58%,#6E5410 58%);color:#fff}
+  .book-chapter .formas{background:#6E5410;color:#fff}
+}
+@media(prefers-color-scheme:dark){
+  .book-chapter .pv-reto-etiqueta{color:#E3C565}
+  .book-chapter .stat-detalle,.book-chapter .libro-leyenda,
+  .book-chapter .libro-leyenda b{color:#A8BCD2}
+  .book-chapter a{color:#9CC4E8}
+  .book-chapter .preg,.book-chapter .pregunta-clase,.book-chapter .pregunta-comp{color:#fff}
+}
+@media(prefers-color-scheme:dark){
+  .book-chapter .book-video-ref a,.book-chapter a[href*="youtube"],
+  .book-chapter a[href*="youtu.be"]{color:#9CC4E8!important}
+}
