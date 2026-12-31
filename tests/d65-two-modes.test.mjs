@@ -83,7 +83,7 @@ test("D65 book CSS is a print book system, not session chrome", () => {
 
 test("D65 worker candidate gates libro + libro.pdf as B1.1 and links modes", () => {
   const worker = read("src/worker.js");
-  assert.match(worker, /libro\(\?:\\\/libro\\\.pdf\)/);
+  assert.match(worker, /deny-by-default/);
   assert.match(worker, /En clase \+ Libro candidate/);
   assert.match(worker, /env\.ASSETS\.fetch\(request\)/);
   assert.match(worker, /Libro de estudio · repasar después de clase/);

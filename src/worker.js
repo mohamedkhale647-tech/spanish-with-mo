@@ -4452,10 +4452,10 @@ function protectedKind(rawPath) {
   // production-integration-20261230 D29 + D30: overview + independent
   // sections (con o sin barra final, index.html) carry the SAME B1.1
   // gate as es/clase; slug exacto, sesión/sección desconocida = 404.
-  const lm = path.match(/^\/sesiones\/b1\/b1-1\/0[1-8](?:\/([^/]+))?\/?$/);
-  if (lm && (!lm[1] || SECTION_SLUGS.includes(lm[1]))) return "b11";
-  // Pass 4: Study Book + its PDF carry the SAME B1.1 gate as the lesson.
-  if (/^\/sesiones\/b1\/b1-1\/0[1-8]\/libro(?:\/libro\.pdf)?\/?$/.test(path)) return "b11";
+  // D75 deny-by-default: the WHOLE session subtree (overview, sections,
+  // libro, libro.pdf, any future asset) carries the B1.1 gate; unknown
+  // subpaths 404 only after authorization, never public by default.
+  if (/^\/sesiones\/b1\/b1-1\/0[1-8](?:\/.*)?$/i.test(path)) return "b11";
   const bare = path.replace(/\/$/, "");
   if (INTERNAL_PREFIXES.some((x) => bare === x.slice(0, -1) ||
         path.startsWith(x)) ||
