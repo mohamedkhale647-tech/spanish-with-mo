@@ -104,3 +104,87 @@ html[data-swm-theme="dark"] .swm-gresults a[aria-selected="true"]{background:#17
 html body .btn.sm{min-height:44px}
 .swm-icon-btn{min-width:44px;min-height:44px}
 
+
+/* D75 homepage (owner-approved screenshot 2026-12-31): edge-to-edge
+   header, centred inner container, responsive grids. Tokens above;
+   palette #0F2744/#FAF8F3/#C99A2E. Scoped to body.swm-home. */
+body.swm-home{overflow-x:hidden}
+body.swm-home header{width:100%}
+body.swm-home header .nav{width:100%;max-width:none;margin:0;
+  padding:10px 24px;flex-wrap:nowrap;gap:14px}
+body.swm-home .brand{flex:0 0 auto;margin-inline-end:auto}
+body.swm-home main.wrap,body.swm-home footer.wrap{width:100%;max-width:1280px;
+  margin-inline:auto;padding-inline:24px}
+body.swm-home .hero-card-title{color:#fff;font-size:22px;margin:18px 0 6px}
+body.swm-home .hero-card div span{display:flex;flex-direction:column;gap:2px}
+body.swm-home .hero-card div b{font-size:17px}
+body.swm-home .hero-card div small{color:#C9D4E2;font-size:14px;font-weight:500}
+body.swm-home .hero-card-note{display:inline-block;background:rgba(255,255,255,.12);
+  color:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;margin:16px 0 20px}
+body.swm-home .hero-more{display:inline-flex;align-items:center;min-height:48px;
+  padding:10px 6px;font-weight:700;color:var(--swm-navy);text-decoration:underline;
+  text-underline-offset:4px}
+html[data-swm-theme="dark"] body.swm-home .hero-more{color:#fff}
+body.swm-home .swm-foot-extra{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0}
+body.swm-home .swm-foot-extra a{display:inline-flex;align-items:center;min-height:44px;
+  font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:761px) and (max-width:1024px){
+  body.swm-home .grid3,body.swm-home .grid2,body.swm-home .grid,
+  body.swm-home .access,body.swm-home .sgrid{grid-template-columns:1fr 1fr}
+  body.swm-home #niveles .level{grid-template-columns:1fr 1fr}
+  body.swm-home #niveles .level>div:first-child{grid-column:1/-1;
+    flex-direction:row;align-items:baseline;gap:12px}
+  body.swm-home .hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}
+}
+@media(max-width:760px){
+  body.swm-home header .nav{padding:8px 16px;flex-wrap:wrap}
+  body.swm-home main.wrap,body.swm-home footer.wrap{padding-inline:16px}
+  body.swm-home .grid3,body.swm-home .grid2,body.swm-home .grid,
+  body.swm-home .access,body.swm-home .sgrid{grid-template-columns:1fr}
+  body.swm-home #niveles .level{grid-template-columns:1fr}
+  body.swm-home #niveles .level>div:first-child{flex-direction:row;
+    align-items:baseline;gap:12px}
+  body.swm-home .hero{grid-template-columns:1fr}
+  body.swm-home .home-actions{margin-inline-start:auto}
+}
+/* D75 home header specificity vs ia/theme layers. */
+html body.swm-home header .wrap.nav{padding:10px 24px!important;width:100%!important;
+  max-width:none!important;margin:0!important}
+@media(max-width:1100px){
+  html body.swm-home header .menu{display:none!important;order:5;width:100%;
+    flex-direction:column;align-items:stretch;gap:4px;padding:10px;
+    border:1px solid var(--swm-line);border-radius:16px;background:#fff;
+    box-shadow:var(--swm-shadow)}
+  html body.swm-home.ia-public-open header .menu{display:flex!important}
+  html body.swm-home header .menu>a,html body.swm-home header .levels-wrap,
+  html body.swm-home header .levels-btn{width:100%!important;min-height:52px!important;
+    justify-content:flex-start;text-align:start}
+  html body.swm-home .ia-menu-btn{display:inline-flex;align-items:center;
+    justify-content:center;width:48px;height:48px;border:1px solid var(--swm-line);
+    border-radius:12px;background:#fff;color:var(--swm-navy);cursor:pointer}
+  html body.swm-home .ia-menu-btn svg{width:22px;height:22px;fill:none;
+    stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  html body.swm-home header .wrap.nav{flex-wrap:wrap!important}
+  html[data-swm-theme="dark"] body.swm-home header .menu,
+  html[data-swm-theme="dark"] body.swm-home .ia-menu-btn{background:#111!important;
+    color:#fff!important;border-color:#333!important}
+}
+@media(max-width:760px){
+  html body.swm-home header .wrap.nav{padding:8px 16px!important}
+}
+html body.swm-home .hero-card-note{color:#fff!important}
+html body.swm-home .hero-card div small{color:#D7E1EE!important}
+@media(max-width:760px){
+  html body.swm-home .home-actions{display:flex;align-items:center;gap:8px;
+    flex-wrap:nowrap;width:100%;justify-content:space-between}
+  html body.swm-home .home-actions .btn{padding:10px 16px!important;min-height:48px}
+}
+@media(max-width:760px){
+  html body.swm-home header .brand{flex:1 1 100%}
+  html body.swm-home .home-actions{width:auto;flex:1 1 auto;justify-content:flex-start}
+  html body.swm-home header .swm-theme-menu{flex:0 0 auto}
+}
+@media(max-width:380px){
+  html body.swm-home .home-actions{gap:6px}
+  html body.swm-home .home-actions .btn{padding:10px 12px!important}
+}

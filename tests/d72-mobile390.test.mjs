@@ -10,7 +10,7 @@ test('D72 mobile390 header, teacher padding, badges, method heading', () => {
   assert.match(index, /header \.menu\{[^}]*overflow-x:auto/);
   assert.match(index, /\.teacher-strip\{padding:28px 24px!important\}/);
   assert.match(index, /#D49B1A!important;color:#0B192C!important;font-weight:800!important;font-variant-numeric:tabular-nums/);
-  assert.match(index, /<div class="num">05<\/div><span class="flow-time">25 min<\/span><h3>Conversación<\/h3>/);
+  assert.match(index, /Conversación 25/); // D75: 7-step grid deduplicated into #muestra
   assert.match(index, /Aprende con Mohamed, en directo/);
   assert.doesNotMatch(index, /Aprende con Mo, en directo/);
 });

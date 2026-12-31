@@ -19,8 +19,8 @@ test("D49B learning flow is 7 steps and exactly 120 minutes", () => {
     assert.match(s, /aria-live="polite"/);
   }
   const home = read("index.html");
-  for (const t of ["15 min", "30 min", "20 min", "25 min", "10 min", "5 min"])
-    assert.ok(home.includes(`flow-time">${t}`), t);
+  for (const t of ["Escucha 15", "Gramática 30", "Vocabulario y lectura 20", "Conversación 25", "Práctica 10", "Cierre 5"])
+    assert.ok(home.includes(t), t); // D75 dedup: minutes in #metodo intro
   assert.match(home, /Siete pasos en 120 minutos/);
 });
 
