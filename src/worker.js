@@ -119,6 +119,11 @@ async function roleFor(env,payload){
 }
 const canGroup=(acc,gid)=>!!acc&&(acc.role==="owner"||acc.role==="teacher"||
   (acc.role==="assistant"&&Array.isArray(acc.allowedGroups)&&acc.allowedGroups.includes(Number(gid))));
+// D68-P0: student messaging/community writes stay disabled server-side
+// until Mohamed's explicit policy decision (D15). Reads of existing
+// content remain; no post/comment/message/ticket/ws can be created.
+const messagingDisabled=()=>json({ok:false,disabled:true,
+  error:"403: mensajes entre alumnos desactivados por ahora; Mo decide la política"},403);
 const stripPayments=(rows)=> (rows||[]).map(r=>{const x={...r};
   for(const k of Object.keys(x)) if(/payment|pago|cuota/i.test(k)) delete x[k]; return x;});
 // swm-my-payments-allowlist-20261229 + swm-pagos-demo-visible-20261229:
@@ -1727,6 +1732,7 @@ async function api(request, env, url) {
   }
 
   if (url.pathname === "/api/chat/ws") {
+    return messagingDisabled();
     if ((request.headers.get("upgrade") || "").toLowerCase() !== "websocket")
       return json({ ok: false, error: "426: esta ruta es WebSocket" }, 426);
     if (!env.CHAT_ROOMS)
@@ -1881,8 +1887,8 @@ async function api(request, env, url) {
       return json({ ok: true, role: accP.role, state });
     }
     if (request.method === "POST") {
-      if (!teacher)
-        return json({ ok: false, error: "403: solo el profesor controla la presentación" }, 403);
+      if (!teacher || accP.role === "assistant")
+        return json({ ok: false, error: "403: solo owner/profesor controla la presentación" }, 403);
       const b = await request.json().catch(() => ({}));
       const slug = String(b.session_slug || "");
       const section = String(b.section || "01");
@@ -2018,14 +2024,14 @@ async function api(request, env, url) {
     const row = acc0.student;
     const teacher = acc0.teacher;
     await ensureProfileSchema(env);
-    const prof = await env.DB.prepare(
+    const prof = emailProven(payload) ? await env.DB.prepare(
       "SELECT full_name,phone,prefs_lang,prefs_notif,prefs_goal " +
       "FROM user_profiles WHERE email=?")
-      .bind((payload.email || "").toLowerCase()).first();
+      .bind((payload.email || "").toLowerCase()).first() : null;
     await ensurePlacementSchema(env).catch(() => {});
     const placement = await env.DB.prepare(
       "SELECT id,recommended_level,recommended_sublevel,score,total,skill_detail,answers,audio_duration,transcript,created_at FROM placement_tests WHERE lower(email)=lower(?) OR (? IS NOT NULL AND student_id=?) ORDER BY id DESC LIMIT 1")
-      .bind((payload.email || "").toLowerCase(), row ? row.id : null, row ? row.id : null)
+      .bind(emailProven(payload) ? (payload.email || "").toLowerCase() : "", row ? row.id : null, row ? row.id : null)
       .first().catch(() => null);
     const access = acc0.access;
     if (!acc0.verified)
@@ -2145,6 +2151,7 @@ async function api(request, env, url) {
         : "Tu cuenta activa aún no tiene grupo; Mo te asigna uno y entras a su sala." });
   }
   if (url.pathname === "/api/chat/ticket" && request.method === "POST") {
+    return messagingDisabled();
     const b = await request.json().catch(() => ({}));
     const acc = await chatAccess(env, payload);
     const room = acc.rooms.find((g) => g.id === Number(b.group_id));
@@ -2182,6 +2189,7 @@ async function api(request, env, url) {
         limits: { image_max_kb: 256, images_per_day: CHAT_IMAGE_DAILY_LIMIT } });
     }
     if (url.pathname === "/api/chat/messages" && request.method === "POST") {
+      return messagingDisabled();
       const b = await request.json().catch(() => ({}));
       const room = acc.rooms.find((g) => g.id === Number(b.group_id));
       if (!room) return json({ ok: false, error: "403: solo escribes en la sala de tu grupo" }, 403);
@@ -2253,6 +2261,7 @@ async function api(request, env, url) {
         "x-content-type-options": "nosniff" } });
     }
     if (idMatch && request.method === "DELETE") {
+      return messagingDisabled();
       const row = await env.DB.prepare(
         "SELECT * FROM chat_messages WHERE id=? AND deleted_at IS NULL")
         .bind(Number(idMatch[1])).first();
@@ -2283,12 +2292,12 @@ async function api(request, env, url) {
         "FROM student_notifications n LEFT JOIN student_notification_reads r " +
         "ON r.notification_id=n.id AND r.student_id=? WHERE " + visible +
         " ORDER BY n.id DESC LIMIT 50").bind(meRow.id, meRow.id, meRow.group_id).all();
-      const unreadRow = asst && !accR.allowedGroups.length ? { n: 0 }
-        : await env.DB.prepare("SELECT COUNT(*) AS n FROM notifications n " +
-          (asst ? "JOIN students s ON s.id=n.student_id WHERE s.group_id IN (" +
-            accR.allowedGroups.map(() => "?").join(",") + ") AND n.read_at IS NULL"
-            : "WHERE n.read_at IS NULL"))
-          .bind(...(asst ? accR.allowedGroups : [])).first();
+      const unreadRow = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM student_notifications n " +
+        "LEFT JOIN student_notification_reads r " +
+        "ON r.notification_id=n.id AND r.student_id=? WHERE " + visible +
+        " AND r.read_at IS NULL")
+        .bind(meRow.id, meRow.id, meRow.group_id).first();
       const unread = unreadRow ? Number(unreadRow.n) || 0 : 0;
       return json({ ok: true, items: results, unread });
     }
@@ -2323,6 +2332,7 @@ async function api(request, env, url) {
       "ALTER TABLE community_posts ADD COLUMN group_id INTEGER").run(); } catch (e) {}
     try { await env.DB.prepare(
       "ALTER TABLE community_posts ADD COLUMN is_teacher INTEGER DEFAULT 0").run(); } catch (e) {}
+    const asstC = acc.role === "assistant";
     const author = teacher ? "Mo · Profesor"
       : (meRow.full_name || payload.name || "Estudiante");
     if (url.pathname === "/api/community/posts" && request.method === "GET") {
@@ -2330,19 +2340,26 @@ async function api(request, env, url) {
         "SELECT p.id,p.author_name,p.body,p.created_at," +
         "(SELECT COUNT(*) FROM community_comments c WHERE c.post_id=p.id AND c.deleted_at IS NULL) AS comments_count " +
         "FROM community_posts p WHERE p.deleted_at IS NULL" +
-        (teacher ? "" : " AND (p.group_id=? OR p.is_teacher=1)") +
+        (!teacher || asstC ? " AND (p.is_teacher=1" +
+          (asstC && acc.allowedGroups.length ? " OR p.group_id IN (" +
+            acc.allowedGroups.map(() => "?").join(",") + ")" : "") +
+          (!teacher ? " OR p.group_id=?" : "") + ")" : "") +
         " ORDER BY p.id DESC LIMIT 100")
-        .bind(...(teacher ? [] : [meRow.group_id])).all();
+        .bind(...(asstC ? acc.allowedGroups : teacher ? [] : [meRow.group_id])).all();
       const comments = await env.DB.prepare(
         "SELECT c.id,c.post_id,c.author_name,c.body,c.created_at " +
         "FROM community_comments c JOIN community_posts p ON p.id=c.post_id " +
         "WHERE c.deleted_at IS NULL AND p.deleted_at IS NULL" +
-        (teacher ? "" : " AND (p.group_id=? OR p.is_teacher=1)") +
+        (!teacher || asstC ? " AND (p.is_teacher=1" +
+          (asstC && acc.allowedGroups.length ? " OR p.group_id IN (" +
+            acc.allowedGroups.map(() => "?").join(",") + ")" : "") +
+          (!teacher ? " OR p.group_id=?" : "") + ")" : "") +
         " ORDER BY c.id ASC LIMIT 500")
-        .bind(...(teacher ? [] : [meRow.group_id])).all();
+        .bind(...(asstC ? acc.allowedGroups : teacher ? [] : [meRow.group_id])).all();
       return json({ ok: true, items: results, comments: comments.results });
     }
     if (url.pathname === "/api/community/posts" && request.method === "POST") {
+      return messagingDisabled();
       const b = await request.json().catch(() => ({}));
       const text = String(b.body || b.text || "").trim().slice(0, 1000);
       if (!text) return json({ ok: false, error: "Escribe tu avance primero" }, 400);
@@ -2360,6 +2377,7 @@ async function api(request, env, url) {
     }
     const comMatch = url.pathname.match(/^\/api\/community\/posts\/(\d+)\/comments$/);
     if (comMatch && request.method === "POST") {
+      return messagingDisabled();
       const post = await env.DB.prepare(
         "SELECT id,group_id,is_teacher FROM community_posts WHERE id=? AND deleted_at IS NULL")
         .bind(Number(comMatch[1])).first();
@@ -2376,6 +2394,7 @@ async function api(request, env, url) {
     }
     const delMatch = url.pathname.match(/^\/api\/community\/posts\/(\d+)$/);
     if (delMatch && request.method === "DELETE") {
+      return messagingDisabled();
       const post = await env.DB.prepare(
         "SELECT id,author_email FROM community_posts WHERE id=? AND deleted_at IS NULL")
         .bind(Number(delMatch[1])).first();
@@ -2492,7 +2511,7 @@ async function api(request, env, url) {
       await ensureAiSchema(env); await ensureSearchSchema(env);
       await cleanupAiCache(env);
       const day=cairoDay(), limits={...AI_LIMITS,search:SEARCH_LIMIT};
-      if(teacher&&url.searchParams.get("all")==="1"){
+      if(teacher&&acc.role!=="assistant"&&url.searchParams.get("all")==="1"){
         const {results}=await env.DB.prepare(
           "SELECT tool,SUM(count) AS total,COUNT(DISTINCT email) AS personas "+
           "FROM ai_usage WHERE day=? GROUP BY tool").bind(day).all();
@@ -2540,6 +2559,8 @@ async function api(request, env, url) {
     try{
     if(url.pathname==="/api/ai/agent"&&request.method==="POST"){
       if(!teacher) return json({ok:false,error:"403: el agente es solo para el profesor"},403);
+      if(acc.role==="assistant"&&!(Number(b.group_id)>0&&canGroup(acc,Number(b.group_id))))
+        return json({ok:false,error:"403: assistant solo agente de su grupo asignado"},403);
       const task=["weekly","attention","followup","group_errors"].includes(b.task)?b.task:"weekly";
       const groupId=Number(b.group_id)>0?Number(b.group_id):null;
       const g=await gate("agent"); if(!g) return quota("agent");
@@ -2553,7 +2574,7 @@ async function api(request, env, url) {
         aviso:"Borrador del agente: revísalo tú. Nada se envió ni se modificó."});
     }
     if(url.pathname==="/api/ai/agent/runs"&&request.method==="GET"){
-      if(!teacher) return json({ok:false,error:"403: el agente es solo para el profesor"},403);
+      if(!teacher||acc.role==="assistant") return json({ok:false,error:"403: el agente es solo para el profesor"},403);
       await ensureAgentSchema(env);
       const {results}=await env.DB.prepare(
         "SELECT id,task,group_id,steps,ai_used,status,summary,created_at "+
@@ -3636,11 +3657,13 @@ async function api(request, env, url) {
         (where.length ? "WHERE " + where.join(" AND ") + " " : "") +
         "ORDER BY a.id DESC LIMIT 60";
       const { results } = await env.DB.prepare(q).bind(...binds).all();
+      const hoyWhere = where.map(w => w.replace(/^a\./, ""));
       const hoy = await env.DB.prepare(
         "SELECT COUNT(*) AS eventos, COUNT(DISTINCT author_email) AS alumnos," +
         "SUM(CASE WHEN activity_type='answer' AND correct=1 THEN 1 ELSE 0 END) AS aciertos," +
         "SUM(CASE WHEN activity_type='answer' THEN 1 ELSE 0 END) AS respuestas " +
-        "FROM session_activity WHERE date(created_at,'+2 hours')=date('now','+2 hours')").first();
+        "FROM session_activity WHERE date(created_at,'+2 hours')=date('now','+2 hours')" +
+        (hoyWhere.length ? " AND " + hoyWhere.join(" AND ") : "")).bind(...binds).first();
       return json({ ok: true, items: results, hoy });
     }
     // Grupos
@@ -4431,6 +4454,8 @@ function protectedKind(rawPath) {
   // gate as es/clase; slug exacto, sesión/sección desconocida = 404.
   const lm = path.match(/^\/sesiones\/b1\/b1-1\/0[1-8](?:\/([^/]+))?\/?$/);
   if (lm && (!lm[1] || SECTION_SLUGS.includes(lm[1]))) return "b11";
+  // Pass 4: Study Book + its PDF carry the SAME B1.1 gate as the lesson.
+  if (/^\/sesiones\/b1\/b1-1\/0[1-8]\/libro(?:\/libro\.pdf)?\/?$/.test(path)) return "b11";
   const bare = path.replace(/\/$/, "");
   if (INTERNAL_PREFIXES.some((x) => bare === x.slice(0, -1) ||
         path.startsWith(x)) ||
@@ -4469,7 +4494,7 @@ html[data-swm-theme=dark] body{background:#000;color:#fff}
 html[data-swm-theme=dark] .card{background:#111;border-color:#2b2b2b}
 html[data-swm-theme=dark] p{color:#cbd5e1}
 html[data-swm-theme=dark] a{color:#fff;border-color:#fff}
-html[data-swm-theme=dark] a.primary{background:#fff;color:#000}</style></head>
+html[data-swm-theme=dark] a.primary{background:#fff;color:#000}</style><link rel="stylesheet" href="/assets/swm-design-system.css?v=20261230-pass3"></head>
 <body><main><section class="card"><p class="gold">Spanish with Mo</p>
 <h1 id="t">${title}</h1><p id="m" role="status" aria-live="polite">${body}</p><div class="row">
 <a class="primary" id="loginBtn" href="/login/?next=${next}">Entrar con mi correo</a>
@@ -4664,7 +4689,7 @@ html[data-swm-theme=dark] .ls-crumb a{color:#fff}
 .ls-steps a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:700;background:#fff}
 .ls-steps a[aria-current]{background:var(--navy);color:#fff;border-color:var(--gold)}
 .ls-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:14px}.ls-card h2{font-size:20px;margin:4px 0}.ls-card p{margin:6px 0 10px}
-.ls-flow{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}.ls-flow a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid #C99A2E;border-radius:14px;padding:14px 16px;color:#24344a;text-decoration:none;min-height:64px}.ls-flow .num{font-size:22px;font-weight:900;color:#8A6A1F}.ls-flow b{color:#0F2744}.ls-flow small{display:block;color:#52657A;margin-top:2px}.ls-flow-time{background:#EAF1F8;color:#0F2744;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap}.session-material{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-radius:14px;padding:14px 16px;margin:18px 0}.session-material button{min-height:48px;border:0;border-radius:12px;background:#0F2744;color:#fff;padding:11px 18px;font-weight:800;cursor:pointer}.session-material button:disabled{opacity:.58;cursor:progress}.session-material [role=status]{flex:1 1 240px;color:#52657A;font-size:14px}html[data-swm-theme=dark] .ls-flow a,html[data-swm-theme=dark] .session-material{background:#111;color:#fff}html[data-swm-theme=dark] .ls-flow b{color:#E3C565}@media(max-width:560px){.ls-flow a{grid-template-columns:40px 1fr}.ls-flow-time{grid-column:2;justify-self:start}}
+.ls-flow{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}.ls-flow a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid #C99A2E;border-radius:14px;padding:14px 16px;color:#24344a;text-decoration:none;min-height:64px}.ls-flow .num{font-size:22px;font-weight:900;color:#8A6A1F}.ls-flow b{color:#0F2744}.ls-flow small{display:block;color:#52657A;margin-top:2px}.ls-flow-time{background:#EAF1F8;color:#0F2744;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap}.session-material{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-radius:14px;padding:14px 16px;margin:18px 0}.session-material a{min-height:48px;display:inline-flex;align-items:center;border-radius:12px;background:#0F2744;color:#fff;padding:11px 18px;font-weight:800;text-decoration:none}.session-material button{min-height:48px;border:0;border-radius:12px;background:#0F2744;color:#fff;padding:11px 18px;font-weight:800;cursor:pointer}.session-material button:disabled{opacity:.58;cursor:progress}.session-material [role=status]{flex:1 1 240px;color:#52657A;font-size:14px}html[data-swm-theme=dark] .ls-flow a,html[data-swm-theme=dark] .session-material{background:#111;color:#fff}html[data-swm-theme=dark] .ls-flow b{color:#E3C565}@media(max-width:560px){.ls-flow a{grid-template-columns:40px 1fr}.ls-flow-time{grid-column:2;justify-self:start}}
 .ls-card{background:#fff;border:1px solid #e3ddcf;border-radius:16px;padding:20px}
 .ls-card .num{font-size:24px;font-weight:900;color:#8A6A1F}
 .ls-card a{display:inline-flex;min-height:44px;align-items:center;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
@@ -4676,7 +4701,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
 section.paso,.paso-seccion{display:block!important;visibility:visible!important}
 img{max-width:100%}.ls-img-fallback{border:2px dashed var(--gold);border-radius:12px;padding:18px;background:#fff;color:var(--navy);font-weight:700}.ls-edu button{min-height:44px;border-radius:999px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;padding:8px 14px;cursor:pointer}
 .ls-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.ls-tools button,.ls-tools a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:2px solid #0F2744;background:#fff;color:#0F2744;font-weight:800;text-decoration:none;cursor:pointer;font:inherit}.ls-tools button[aria-pressed=true]{background:#C99A2E;border-color:#C99A2E;color:#0F2744}.ls-tools [role=status]{font-size:13px;color:#52657A}body.presentando .ls-crumb,body.presentando .ls-steps,body.presentando .ls-goal,body.presentando .ls-top,body.presentando .ls-tools>*:not(#lsPresentar):not(#lsToolsEstado){display:none}body.ls-arabe-on .arabe,body.ls-arabe-on .apoyo-arabe,body.ls-arabe-on .modo-arabe{display:block!important}.ls-panel{flex:1 1 100%;border:2px solid #0F2744;border-radius:14px;background:#FAF8F3;padding:0 14px}.ls-panel summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.ls-panel ul{margin:0 0 14px;padding-inline-start:20px}.ls-panel a{color:#0F2744;font-weight:800}@media(max-width:640px){.ls-top{flex-wrap:wrap}.ls-top .ctx{order:3;flex:1 1 100%}.ls-tools button,.ls-tools a{flex:1 1 auto;justify-content:center}}@media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
-</style></head><body>${body}<script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-activity.js" defer></script><script>document.getElementById("lsTheme").addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-swm-theme-pref")||"system";var next=cur==="system"?"light":cur==="light"?"dark":"system";var dark=next==="dark"||(next==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-swm-theme",dark?"dark":"light");document.documentElement.setAttribute("data-swm-theme-pref",next);try{localStorage.setItem("swm_theme",next)}catch(e){}})</script>${imageFallbackScript()}</body></html>`;
+</style><link rel="stylesheet" href="/assets/swm-design-system.css?v=20261230-pass3"></head><body>${body}<script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-activity.js" defer></script><script>document.getElementById("lsTheme").addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-swm-theme-pref")||"system";var next=cur==="system"?"light":cur==="light"?"dark":"system";var dark=next==="dark"||(next==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-swm-theme",dark?"dark":"light");document.documentElement.setAttribute("data-swm-theme-pref",next);try{localStorage.setItem("swm_theme",next)}catch(e){}})</script>${imageFallbackScript()}</body></html>`;
 }
 
 // D49 closure: extraction controls restored in the lesson shell itself.
@@ -4684,7 +4709,7 @@ img{max-width:100%}.ls-img-fallback{border:2px dashed var(--gold);border-radius:
 // stripped during section extraction; this reuses existing destinations
 // and the single session-material PDF owner, no parallel system.
 function lessonTools(sn,slug,name,sec){
- return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/">Libro · Repaso</a><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}">Descargar material de la sesión</button><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script><script src="/assets/swm-lesson-tools.js?v=20261230-d60" defer></script>`;
+ return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/libro/">Libro de estudio</a><a href="/sesiones/b1/b1-1/0${sn}/libro/libro.pdf" download>Descargar libro PDF</a><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-lesson-tools.js?v=20261230-d60" defer></script>`;
 }
 
 function stripAssessmentAnswers(html){
@@ -4712,7 +4737,7 @@ async function lessonPage(request,env,path,staffFull=false){
   if(!m[2]){
     const minutes=[15,30,15,20,25,10,5];
     const cards=SECTIONS.map((s,i)=>`<li><a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/" aria-label="Abrir 0${i+1} ${s[1]}, ${minutes[i]} minutos"><span class="num">0${i+1}</span><span><b>${s[1]}</b><small>${s[2]}</small></span><span class="ls-flow-time">${minutes[i]} min</span></a></li>`).join("");
-    const body=`${top}<main class="ls-wrap">${crumb}<h1>Sesión ${sn} · ${escH(name)}</h1><p>Tu ruta de hoy: 7 pasos en 120 minutos, de la escucha a hablar. Cada sección es su propia página.</p><ol class="ls-flow" aria-label="Ruta de aprendizaje de la sesión, 120 minutos">${cards}</ol><div class="session-material"><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}" aria-describedby="material-estado">Descargar material de la sesión</button><span id="material-estado" role="status" aria-live="polite">PDF A4 con el texto de la sesión, sin respuestas ocultas.</span></div></main><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script>`;
+    const body=`${top}<main class="ls-wrap">${crumb}<h1>Sesión ${sn} · ${escH(name)}</h1><p>Tu ruta de hoy: 7 pasos en 120 minutos, de la escucha a hablar. Cada sección es su propia página.</p><ol class="ls-flow" aria-label="Ruta de aprendizaje de la sesión, 120 minutos">${cards}</ol><div class="session-material"><a class="ls-mode-book" href="/sesiones/b1/b1-1/0${sn}/libro/">Libro de estudio · repasar después de clase</a><a href="/sesiones/b1/b1-1/0${sn}/libro/libro.pdf" download>Descargar libro PDF (A4)</a><span role="status">En clase = sesión en vivo con tu profesor. Libro = tu libro para estudiar solo, en el móvil o impreso, sin respuestas.</span></div></main>`;
     return new Response(lessonShell(`Sesión ${sn} · ${name}`,body),{headers:hdrs});
   }
   const sec=+m[2][1];
