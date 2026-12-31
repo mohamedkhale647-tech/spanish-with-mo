@@ -51,3 +51,5 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
 | D62 | 2026-12-30 | teacher-shell.css dead-declaration dedup 274->244 lines, !important 227->190, cache d62 | main->production (see evidence/d62) | D62 | DEPLOYING, NOT OWNER VERIFIED |
 
 - D73 recovery local: backup snapshot, nine-library matrix §R, native motion/theme tokens in design owner, regression test; no dependency/React/Tailwind.
+
+- D74 mobile gated/views local+candidate: tabs, session selector, listening dialog honest gated, screenshots 390/360.
