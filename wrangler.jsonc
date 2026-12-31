@@ -86,5 +86,7 @@
       "binding": "AI_SEARCH",
       "namespace": "spanish-with-mo"
     }
-  ]
+  ],
+  // Worker Previews: intentionally empty; no production D1/KV/AI bindings in branch previews.
+  "previews": {}
 }
