@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Spanish with Mo",
   "short_name": "Spanish with Mo",
-  "start_url": "/panel/",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#FAF8F3",
@@ -31,7 +31,20 @@
     {
       "name": "Inicio",
       "short_name": "Inicio",
-      "description": "Tu próxima clase y tu material completo.",
+      "description": "Página principal de Spanish with Mo.",
+      "url": "/",
+      "icons": [
+        {
+          "src": "/assets/logo-mo.png",
+          "sizes": "64x64",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mi panel",
+      "short_name": "Panel",
+      "description": "Tu panel de alumno (requiere entrar).",
       "url": "/panel/",
       "icons": [
         {

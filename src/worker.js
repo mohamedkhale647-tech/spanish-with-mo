@@ -4473,18 +4473,19 @@ html[data-swm-theme=dark] a.primary{background:#fff;color:#000}</style></head>
 <body><main><section class="card"><p class="gold">Spanish with Mo</p>
 <h1 id="t">${title}</h1><p id="m" role="status" aria-live="polite">${body}</p><div class="row">
 <a class="primary" id="loginBtn" href="/login/?next=${next}">Entrar con mi correo</a>
-<a id="panelBtn" href="/panel/">Mi panel</a><a id="levelsBtn" href="/sesiones/">Ver niveles</a></div></section></main>
+<a id="homeBtn" href="/">Ir al inicio</a><a id="panelBtn" href="/panel/">Mi panel</a><a id="levelsBtn" href="/sesiones/">Ver niveles</a></div></section></main>
 <script>
 try{if(localStorage.getItem("swm_theme")==="dark")
  document.documentElement.setAttribute("data-swm-theme","dark");
 const L=localStorage.getItem("swm_lang")||"es";
-const T={en:["Sign in to open your session","Checking your account…","Sign in with my email","My panel","See levels"],
-ar:["ادخل عشان تفتح جلستك","بنراجع حسابك…","الدخول بالإيميل","لوحتي","شوف المستويات"]}[L];
+const T={en:["Sign in to open your session","Checking your account…","Sign in with my email","My panel","See levels","Home"],
+ar:["ادخل عشان تفتح جلستك","بنراجع حسابك…","الدخول بالإيميل","لوحتي","شوف المستويات","الصفحة الرئيسية"]}[L];
 if(T){document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
 document.getElementById("t").textContent=T[0];document.getElementById("m").textContent=T[1];
 document.getElementById("loginBtn").textContent=T[2];
 document.getElementById("panelBtn").textContent=T[3];
-document.getElementById("levelsBtn").textContent=T[4];}}catch(e){}
+document.getElementById("levelsBtn").textContent=T[4];
+if(T[5])document.getElementById("homeBtn").textContent=T[5];}}catch(e){}
 </script>
 <script type="module">
 const m=document.getElementById("m");
