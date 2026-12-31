@@ -152,3 +152,30 @@ capsule; answer-key conflict (Pass 4 no keys vs AGENTS §17
 separated answers); homepage real trimming (11 sections intact);
 libro.pdf binaries need non-connector upload mechanism for
 Preview/production; comments-file content/audio points NOT DONE.
+
+## Final upload record (2026-12-31)
+- Mechanism: GitHub connector snapshot push-files batches onto
+  preview/owner-visible-20261229 only (established Preview
+  mechanism; local feature branch/main not committed or merged).
+  421 UTF-8 files in 27 batches (≤~3.6MiB each; larger batches
+  returned HTTP 413 and were split, nothing partial claimed).
+  Binary files excluded by connector limit: 8 libro.pdf (11MB),
+  logo/photo binaries (served by media-data).
+- Remote preview HEAD verified: b0f217c3abbc9ba1fbd52791c66191ba3de0238f
+  («D67 Preview sync batch 27/27»); first batch 05d1ae6901cfb159362a047989a9a720b1525b30.
+- Cloudflare Preview deployment after final batch:
+  8bbfeaff-3763-408d-b356-6cc8eed37065, version
+  7ebbefe5-72b8-4566-8ec4-64b0e8090d9b at 100%
+  (2026-12-31T03:24:35Z). Rollback target: previous deployment
+  5f7b8664-c3d4-4312-bea3-8b04bb57e0d9 / version
+  60870903-867c-4d1a-8ef8-bdeb9cdbba49.
+- Fingerprint (remote source, Access blocks unauthenticated asset
+  reads): public/index.html contains 20261231-d67; src/worker.js
+  contains Libro de estudio + En clase; public libro S06 contains
+  20261231-d67 + Libro de estudio + En clase. Unauthenticated /,
+  /panel/, /login/, /api/me, libro and libro.pdf routes: 302 to
+  Cloudflare Access (gate only, entry UNCONFIRMED).
+- Full suite after sync: 135/135 PASS, 0 skipped. Drift 207→0.
+- Status: IMPLEMENTED + TESTED + COMMITTED (preview branch) +
+  PUSHED + DEPLOYED (isolated Preview only); NOT OWNER VERIFIED /
+  NOT ACCEPTED. Production untouched.
