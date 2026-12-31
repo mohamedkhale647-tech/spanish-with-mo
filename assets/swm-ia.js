@@ -33,7 +33,7 @@ function publicNav(){
  var menu=header.querySelector('.menu'); if(!menu)return; menu.id=menu.id||'menu-principal';
  var btn=document.createElement('button');btn.type='button';btn.className='ia-menu-btn';btn.setAttribute('aria-label',T.openMenu);btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',menu.id);
  btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
- var entrar=header.querySelector('.swm-entrar'); header.insertBefore(btn,entrar||null);
+ var entrar=header.querySelector('.swm-entrar'); (entrar&&entrar.parentNode?entrar.parentNode:header).insertBefore(btn,entrar||null);
  function set(open){document.body.classList.toggle('ia-public-open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?T.closeMenu:T.openMenu)}
  btn.addEventListener('click',function(){set(!document.body.classList.contains('ia-public-open'))});
  menu.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
