@@ -213,3 +213,5 @@ guard/test where possible, same batch.
 
 ## D60 lesson (PROVISIONAL)
 String concatenation binds tighter than `||`: an unparenthesised fallback in innerHTML silently ate every nav label while static HTML looked correct. Screenshot defect = executable guard reproducing rendered JS output, not static markup presence.
+
+- D73 PROVISIONAL: UI library names are ambiguous and mostly React/Tailwind; study official license/compatibility, adapt patterns natively, reject liquid glass/bezier dependency, conditional NumberFlow/dnd only with real use and owner approval.

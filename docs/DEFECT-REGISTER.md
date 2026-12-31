@@ -788,3 +788,6 @@ IMPLEMENTED+TESTED local; production pending exact release.
   101/101; QA 226/1 (preview drift intentional, public preserved).
 - Status IMPLEMENTED+TESTED; deployment in ledger; browser NOT RUN;
   NOT OWNER VERIFIED/ACCEPTED.
+
+## D73 recovery audit + native motion (2026-12-31)
+Route all public/student/teacher/lesson surfaces. Repro: nine UI/animation candidates vs vanilla identity; motion rules scattered, numeric KPI width can jitter, dialog/progress transitions inconsistent. Expected: coherent light/dark brand motion, reduced-motion, no React/Tailwind/dependency or liquid-glass contrast/perf risk. Actual: candidates mostly React/Tailwind or conditional; native layer lacked shared easing/motion tokens. Root: no single motion contract in design owner. Severity P2. Fix: D73 block in assets/swm-design-system.css (easing/motion tokens, tabular KPI, details/tab/progress/dialog/card transitions, hover only fine pointer, reduced-motion off), catalog §R nine decisions. Regression tests/d73-recovery-motion.test.mjs. Status IMPLEMENTED+TESTED local; release candidate isolated separately; NOT OWNER VERIFIED/ACCEPTED.

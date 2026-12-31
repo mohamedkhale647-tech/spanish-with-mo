@@ -367,3 +367,17 @@ Installed pinned devDependencies only; .assetsignore excludes node_modules/packa
 | GOV.UK Design System | MIT code | adapt pattern | error summary/check answers |
 | Kolibri | MIT | study | offline-first pattern |
 | Canvas LMS | AGPL, public code stalled | study cautiously | SpeedGrader/To Do patterns |
+
+## §R D73 UI/animation candidates (2026-12-31, official docs, no install/copy)
+| Candidate | License | Compatibility | Decision | Native/smallest |
+|---|---|---|---|---|
+| Affect/affectUI | MIT free, Pro paid | React19 TSX | STUDY patterns | HTML status cards + aria-live |
+| NumberFlow | MIT | Vanilla custom element; no RTL/non-Latin numerals | ADAPT conditional KPI Latin only | Intl.NumberFormat + WAAPI/instant reduced |
+| Magic UI | MIT free, Pro paid | React/Tailwind/Motion | ADAPT idea only | CSS transform/opacity keyframes |
+| Liquid Glass React | MIT | React, Safari/Firefox partial, backdrop cost/contrast | REJECT | solid cream/navy surfaces |
+| dnd kit | MIT | @dnd-kit/dom vanilla conditional | STUDY only real ordering exercise | buttons up/down + HTML5 DnD |
+| bezier-easing | MIT | vanilla micro | REJECT dependency | CSS cubic-bezier/WAAPI easing |
+| Motion | MIT core, Motion+ paid | vanilla mini/full, bundler/self-host | STUDY if WAAPI insufficient | element.animate + CSS transitions |
+| React Bits | MIT+Commons Clause | React, some WebGL/canvas | STUDY pattern | one native micro-interaction |
+| Animate UI | MIT+Commons Clause | React/Tailwind/Motion/Radix | STUDY timing | details/tabs/dialog native ARIA |
+No ADOPT now. Any production dependency needs Mohamed approval, bundle measure, 390/keyboard/reduced/RTL tests and notices. Commons Clause components must not be sold/redistributed as components; Pro/Motion+ excluded.

@@ -369,3 +369,41 @@ html[data-swm-theme="dark"] body .ls-wrap>h1 .ls-minutes{color:#E3C565}
   body.presentando .ls-nav{display:none!important}
 }
 @media print{html body .ls-nav{position:static}}
+
+/* D73 recovery: native motion/theme layer. Patterns studied from Motion,
+   Magic UI, React Bits, Animate UI and NumberFlow; no React/Tailwind/code
+   copied and no production dependency. Identity stays #0F2744/#FAF8F3/#C99A2E. */
+:root{
+  --swm-ease-out:cubic-bezier(.22,1,.36,1);
+  --swm-ease-in-out:cubic-bezier(.65,0,.35,1);
+  --swm-motion-fast:120ms var(--swm-ease-out);
+  --swm-motion-base:180ms var(--swm-ease-out);
+  --swm-motion-slow:260ms var(--swm-ease-in-out);
+}
+html body :where(.kpi,.metric,.stat,.progress-value,.swm-number,[data-swm-number]){
+  font-variant-numeric:tabular-nums lining-nums;
+}
+html body :where(details>summary,.swm-accordion>button,[role="tab"]){
+  transition:background var(--swm-motion-fast),color var(--swm-motion-fast),border-color var(--swm-motion-fast);
+}
+html body :where(progress,.progress-bar,.swm-progress)>*,
+html body :where(.progress-fill,.swm-progress-fill,.ls-bar i){
+  transition:width var(--swm-motion-slow),transform var(--swm-motion-slow);
+}
+html body dialog[open]{animation:swm-dialog-in var(--swm-motion-base)}
+html body dialog::backdrop{background:rgba(15,39,68,.48)}
+@keyframes swm-dialog-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){
+  html body :where(.card,.ia-card,.session-card,.level-card){
+    transition:transform var(--swm-motion-base),border-color var(--swm-motion-base),box-shadow var(--swm-motion-base);
+  }
+  html body :where(.card,.ia-card,.session-card,.level-card):hover{
+    transform:translateY(-2px);border-color:var(--swm-border-strong)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body dialog[open]{animation:none!important}
+  html body :where(.card,.ia-card,.session-card,.level-card,.progress-fill,.swm-progress-fill){
+    transition:none!important;transform:none!important;
+  }
+}

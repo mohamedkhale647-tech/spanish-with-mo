@@ -269,3 +269,5 @@ Only Mohamed marks OWNER VERIFIED/ACCEPTED; all rows below NOT RUN for owner.
 26 referenced IDs above: title UNRECOVERED, category only.
 110 remaining + 282 source: UNRECOVERED placeholder, no invented titles.
 Section 16/Facebook-community/student messaging: NEEDS OWNER DECISION.
+
+| D73 recovery | Mohamed 2026-12-31 | audit/libraries/native motion | IMPLEMENTED+TESTED local | design-system D73 + tests/d73 | release isolated candidate | owner Android/authenticated |
