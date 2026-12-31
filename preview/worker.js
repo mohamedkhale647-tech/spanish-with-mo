@@ -123,7 +123,7 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,syste
 .ls-steps a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);text-decoration:none;font-weight:700;background:#fff}
 .ls-steps a[aria-current]{background:var(--navy);color:#fff;border-color:var(--gold)}
 .ls-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:14px}.ls-card h2{font-size:20px;margin:4px 0}.ls-card p{margin:6px 0 10px}
-.ls-flow{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}.ls-flow a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid #C99A2E;border-radius:14px;padding:14px 16px;color:#24344a;text-decoration:none;min-height:64px}.ls-flow .num{font-size:22px;font-weight:900;color:#8A6A1F}.ls-flow b{color:#0F2744}.ls-flow small{display:block;color:#52657A;margin-top:2px}.ls-flow-time{background:#EAF1F8;color:#0F2744;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap}.session-material{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-radius:14px;padding:14px 16px;margin:18px 0}.session-material button{min-height:48px;border:0;border-radius:12px;background:#0F2744;color:#fff;padding:11px 18px;font-weight:800;cursor:pointer}.session-material button:disabled{opacity:.58;cursor:progress}.session-material [role=status]{flex:1 1 240px;color:#52657A;font-size:14px}html[data-swm-theme=dark] .ls-flow a,html[data-swm-theme=dark] .session-material{background:#111;color:#fff}html[data-swm-theme=dark] .ls-flow b{color:#E3C565}@media(max-width:560px){.ls-flow a{grid-template-columns:40px 1fr}.ls-flow-time{grid-column:2;justify-self:start}}
+.ls-flow{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}.ls-flow a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-inline-start:4px solid #C99A2E;border-radius:14px;padding:14px 16px;color:#24344a;text-decoration:none;min-height:64px}.ls-flow .num{font-size:22px;font-weight:900;color:#8A6A1F}.ls-flow b{color:#0F2744}.ls-flow small{display:block;color:#52657A;margin-top:2px}.ls-flow-time{background:#EAF1F8;color:#0F2744;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap}.session-material{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-radius:14px;padding:14px 16px;margin:18px 0}.session-material a{min-height:48px;display:inline-flex;align-items:center;border-radius:12px;background:#0F2744;color:#fff;padding:11px 18px;font-weight:800;text-decoration:none}.session-material button{min-height:48px;border:0;border-radius:12px;background:#0F2744;color:#fff;padding:11px 18px;font-weight:800;cursor:pointer}.session-material button:disabled{opacity:.58;cursor:progress}.session-material [role=status]{flex:1 1 240px;color:#52657A;font-size:14px}html[data-swm-theme=dark] .ls-flow a,html[data-swm-theme=dark] .session-material{background:#111;color:#fff}html[data-swm-theme=dark] .ls-flow b{color:#E3C565}@media(max-width:560px){.ls-flow a{grid-template-columns:40px 1fr}.ls-flow-time{grid-column:2;justify-self:start}}
 .ls-card{background:#fff;border:1px solid #e3ddcf;border-radius:16px;padding:20px}
 .ls-card .num{font-size:24px;font-weight:900;color:#8A6A1F}
 .ls-card a{display:inline-flex;min-height:44px;align-items:center;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
@@ -134,7 +134,7 @@ a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 [dir=rtl] .ls-arrow{display:inline-block;transform:scaleX(-1)}
 .paso-seccion{display:block!important;visibility:visible!important}
 .ls-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.ls-tools button,.ls-tools a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:2px solid #0F2744;background:#fff;color:#0F2744;font-weight:800;text-decoration:none;cursor:pointer;font:inherit}.ls-tools button[aria-pressed=true]{background:#C99A2E;border-color:#C99A2E;color:#0F2744}.ls-tools [role=status]{font-size:13px;color:#52657A}body.presentando .ls-crumb,body.presentando .ls-steps,body.presentando .ls-goal,body.presentando .ls-top,body.presentando .ls-tools>*:not(#lsPresentar):not(#lsToolsEstado){display:none}body.ls-arabe-on .arabe,body.ls-arabe-on .apoyo-arabe,body.ls-arabe-on .modo-arabe{display:block!important}.ls-panel{flex:1 1 100%;border:2px solid #0F2744;border-radius:14px;background:#FAF8F3;padding:0 14px}.ls-panel summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}.ls-panel ul{margin:0 0 14px;padding-inline-start:20px}.ls-panel a{color:#0F2744;font-weight:800}@media(max-width:640px){.ls-top{flex-wrap:wrap}.ls-top .ctx{order:3;flex:1 1 100%}.ls-tools button,.ls-tools a{flex:1 1 auto;justify-content:center}}@media(max-width:640px){.ls-nav a{flex:1 1 0;justify-content:center;text-align:center}}
-</style></head><body>${body}<script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-activity.js" defer></script>${imageFallbackScript()}</body></html>`;
+</style><link rel="stylesheet" href="/assets/swm-design-system.css?v=20261230-pass3"></head><body>${body}<script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-activity.js" defer></script>${imageFallbackScript()}</body></html>`;
 }
 
 // D49 closure: extraction controls restored in the lesson shell itself.
@@ -142,18 +142,23 @@ a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 // stripped during section extraction; this reuses existing destinations
 // and the single session-material PDF owner, no parallel system.
 function lessonTools(sn,slug,name,sec){
- return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/">Libro · Repaso</a><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}">Descargar material de la sesión</button><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script><script src="/assets/swm-lesson-tools.js?v=20261230-d54" defer></script>`;
+ return `<nav class="ls-tools" aria-label="Herramientas de la sesión"><button type="button" id="lsPresentar" aria-pressed="false">Presentar</button><button type="button" id="lsArabe" aria-pressed="false" lang="ar">بالعربي</button><a href="/sesiones/b1/b1-1/0${sn}/libro/">Libro de estudio</a><a href="/sesiones/b1/b1-1/0${sn}/libro/libro.pdf" download>Descargar libro PDF</a><span role="status" aria-live="polite" id="lsToolsEstado"></span><details class="ls-panel" id="lsPanel"><summary>Panel · Tu sesión</summary><ul><li>Sesión actual: <b>B1.1 · Sesión ${sn} · ${escH(name)}</b></li><li>Paso actual: <b>0${sec} · ${SECTIONS[sec-1][1]}</b></li><li><a href="/sesiones/b1/b1-1/0${sn}/">Ver la ruta completa de la sesión</a></li><li><a href="/sesiones/">Volver a Mis sesiones</a></li></ul></details></nav><script src="/assets/swm-lesson-tools.js?v=20261230-d60" defer></script>`;
 }
 
 function stripAssessmentAnswers(html){
-  let out=String(html||""),prev;
+  // D60: Arabic helps (details.ar-det, summary بالعربي) are NOT answer
+  // keys; the old .resp sweep deleted all 111 of them in S08. Protect
+  // them verbatim while keys/models/retro/data-* are stripped below.
+  const arabicHelps=[];
+  let out=String(html||"").replace(/<details\b[^>]*class="[^"]*\bar-det\b[^"]*"[^>]*>[\s\S]*?<\/details\s*>/gi,(m)=>{arabicHelps.push(m);return `<!--swm-ar-det-${arabicHelps.length-1}-->`;}),prev;
   do{prev=out;
     out=out.replace(/<details\b[^>]*class="[^"]*\bresp\b[^"]*"[^>]*>[\s\S]*?<\/details\s*>/gi," ");
     out=out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*Ver opciones[\s\S]*?<\/summary>([\s\S]*?)<\/details\s*>/gi,(m,inner)=>inner.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bretro\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi," "));
     out=out.replace(/<details\b[^>]*>\s*<summary\b[^>]*>\s*(?:Ver respuesta|Ver la forma|Ver la frase)[\s\S]*?<\/details\s*>/gi," ");
     out=out.replace(/<([a-z][\w-]*)\b[^>]*class="[^"]*\bpv-respuesta\b[^"]*"[^>]*>[\s\S]*?<\/\1\s*>/gi," ");
   }while(out!==prev);
-  return out.replace(/\sdata-(?:ok|opcion)="[^"]*"/gi,"");
+  out=out.replace(/\sdata-(?:ok|opcion)="[^"]*"/gi,"");
+  return out.replace(/<!--swm-ar-det-(\d+)-->/g,(m,i)=>arabicHelps[+i]||" ");
 }
 async function lessonPage(request,env,path){
   const m=path.match(new RegExp("^/sesiones/b1/b1-1/0([1-8])/(?:("+SECTIONS.map(x=>x[0]).join("|")+")/)?$"));
@@ -164,7 +169,7 @@ async function lessonPage(request,env,path){
   if(!m[2]){
     const minutes=[15,30,15,20,25,10,5];
     const cards=SECTIONS.map((s,i)=>`<li><a href="/sesiones/b1/b1-1/0${sn}/${s[0]}/" aria-label="Abrir 0${i+1} ${s[1]}, ${minutes[i]} minutos"><span class="num">0${i+1}</span><span><b>${s[1]}</b><small>${s[2]}</small></span><span class="ls-flow-time">${minutes[i]} min</span></a></li>`).join("");
-    const body=`${top}<main class="ls-wrap">${crumb}<h1>Sesión ${sn} · ${escH(name)}</h1><p>Tu ruta de hoy: 7 pasos en 120 minutos, de la escucha a hablar. Cada sección es su propia página.</p><ol class="ls-flow" aria-label="Ruta de aprendizaje de la sesión, 120 minutos">${cards}</ol><div class="session-material"><button type="button" data-swm-session-material data-session-slug="${slug}" data-session-title="Sesión ${sn} · ${escH(name)}" aria-describedby="material-estado">Descargar material de la sesión</button><span id="material-estado" role="status" aria-live="polite">PDF A4 con el texto de la sesión, sin respuestas ocultas.</span></div></main><script src="/assets/swm-session-material.js?v=20261230-d49b" defer></script>`;
+    const body=`${top}<main class="ls-wrap">${crumb}<h1>Sesión ${sn} · ${escH(name)}</h1><p>Tu ruta de hoy: 7 pasos en 120 minutos, de la escucha a hablar. Cada sección es su propia página.</p><ol class="ls-flow" aria-label="Ruta de aprendizaje de la sesión, 120 minutos">${cards}</ol><div class="session-material"><a class="ls-mode-book" href="/es/clase/${slug}/">En clase · sesión en vivo</a><a class="ls-mode-book" href="/sesiones/b1/b1-1/0${sn}/libro/">Libro de estudio · repasar después de clase</a><a href="/sesiones/b1/b1-1/0${sn}/libro/libro.pdf" download>Descargar libro PDF (A4)</a><span role="status">En clase = sesión en vivo con tu profesor. Libro = tu libro para estudiar solo, en el móvil o impreso, sin respuestas.</span></div></main>`;
     return new Response(lessonShell(`Sesión ${sn} · ${name}`,body),{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-robots-tag":"noindex, nofollow"}});
   }
   const sec=SECTIONS.findIndex(x=>x[0]===m[2])+1;
@@ -217,6 +222,14 @@ export default {
       if (handler && request.method === "GET") return handler();
       if (request.method !== "GET") return json({ ok: false, error: "Vista previa: no se guarda nada." }, 403);
       return json({ ok: false, error: "No disponible en esta vista previa." }, 404);
+    }
+    // D67: libro.pdf binario no sube por el conector GitHub (solo UTF-8);
+    // si el asset no existe, la ruta abre el libro imprimible (Guardar como
+    // PDF en el móvil) en vez de un 404. Con el PDF presente se sirve tal cual.
+    if (/^\/sesiones\/b1\/b1-1\/0[1-8]\/libro\/libro\.pdf$/.test(path)) {
+      const pdf = await env.ASSETS.fetch(request);
+      if (pdf.ok) return pdf;
+      return Response.redirect(new URL(path.replace(/libro\.pdf$/, "?print=1"), request.url), 302);
     }
     const media = (request.method==="GET"||request.method==="HEAD") ? swmMediaResponse(path) : null;
     if (media) return media;
