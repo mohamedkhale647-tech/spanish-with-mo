@@ -45,9 +45,31 @@ var nav=document.querySelector('.side .nav');
    el prefijo mas largo (subrutas), nunca dos marcados a la vez. */
 var activePath='';PAGES.forEach(function(x){if(location.pathname===x[0])activePath=x[0];
  else if(x[0]!=='/'&&location.pathname.indexOf(x[0])===0&&x[0].length>activePath.length&&activePath!==location.pathname)activePath=x[0]});
+/* D61: ONE nav owner = static HTML in each route (works without JS).
+   This script only enhances: adds icons, normalises the single active
+   state. It never rewrites labels/hrefs (the D60 precedence bug class). */
 if(nav){nav.setAttribute('aria-label','Secciones del panel');
-nav.innerHTML=PAGES.map(function(x){var on=activePath===x[0];
-return '<a href="'+x[0]+'"'+(on?' class="on" aria-current="page"':'')+'><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true">'+I[x[0].split('?')[0]]||I['/app/profesor/']+'</svg><span>'+x[1]+'</span></a>'}).join('')}
+nav.querySelectorAll('a[href]').forEach(function(a){
+ var href=a.getAttribute('href'),on=href===activePath;
+ a.classList.toggle('on',on);
+ if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ if(!a.querySelector('svg')){var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','swm-icon');svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  svg.innerHTML=I[href.split('?')[0]]||I['/app/profesor/'];
+  a.insertBefore(svg,a.firstChild)}})}
+/* D61: identity from the auth contract (/api/me via teacher guard),
+   never hardcoded name/level. Placeholder until confirmed. */
+function paintIdentity(id){
+ if(!id||!id.name)return;
+ document.querySelectorAll('[data-swm-user]').forEach(function(u){
+  var b=u.querySelector('b'),sm=u.querySelector('small'),av=u.querySelector('.ava');
+  if(b)b.textContent=id.name;
+  if(sm)sm.textContent=id.role==='assistant'?'Asistente':id.role==='owner'?'Propietario · Profesor':'Profesor';
+  if(av)av.textContent=id.name.trim().charAt(0).toUpperCase()||'·'})}
+paintIdentity(window.SWMTeacherIdentity);
+document.addEventListener('swm-role',function(e){
+ paintIdentity((e.detail&&e.detail.identity)||window.SWMTeacherIdentity)});
 /* d30-teacher: una sola identidad de marca y una sola ruta (breadcrumb)
    en las 7 paginas; el grupo dinamico (#crumbGroup) se conserva. */
 document.querySelectorAll('.side .brand span span,.side .brand-t div:last-child').forEach(function(el){
@@ -151,6 +173,15 @@ function attach(input){
   if(open&&(e.key==='Home'||e.key==='End')&&ls.length){e.preventDefault();select(e.key==='Home'?0:ls.length-1)}});
  document.addEventListener('click',function(e){if(!wrap.contains(e.target))close()});}
 document.querySelectorAll('[data-global-search]').forEach(attach);
+/* D66: mobile top bar carries identity + current section (the sidebar
+   brand is off-canvas on phones, leaving a bare stretched burger). */
+(function(){var top=document.querySelector('.top');if(!top||top.querySelector('.swm-top-brand'))return;
+ var cur=PAGES.filter(function(x){return x[0]===activePath})[0];
+ var a=document.createElement('a');a.className='swm-top-brand';a.href='/app/profesor/';
+ a.setAttribute('aria-label','Spanish with Mo · Panel del profesor');
+ a.innerHTML='<img src="/assets/logo-mo.png" alt="" width="38" height="38"><span>'+(cur?cur[1]:'Panel del profesor')+'</span>';
+ var burger=top.querySelector('#burger');
+ if(burger&&burger.nextSibling)top.insertBefore(a,burger.nextSibling);else top.prepend(a)})();
 /* D36 assistant IA: no Acceso/Zoom settings, no Pagos/Roles/Solicitudes search (server already blocks) */
 function assistantFilter(){if(document.documentElement.dataset.swmRole!=="assistant"&&window.SWMRole!=="assistant")return;
  document.querySelectorAll('a[href="/app/acceso/"],a[href="/app/herramientas/"]').forEach(function(a){a.remove()});

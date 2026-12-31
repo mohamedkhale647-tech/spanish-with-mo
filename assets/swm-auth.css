@@ -100,8 +100,8 @@ html[data-swm-theme="dark"] #reqM{color:#C9D4E2}
 /* visible-shell-20261228: login entry, contract palette navy/cream/gold */
 .skip-link{position:absolute;inset-inline-start:16px;top:-60px;z-index:50;background:#0F2744;color:#fff;padding:12px 16px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none;transition:top .15s}
 .skip-link:focus{top:0}
-.auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 220px,#FAF8F3 220px)}
-.auth-card{border:0;border-top:5px solid #C99A2E;border-radius:20px;box-shadow:0 24px 60px rgba(15,39,68,.24)}
+.auth-wrap{background:#FAF8F3}
+.auth-card{border:1px solid #E4E1D6;border-radius:20px;box-shadow:none}
 .auth-brand{font-size:19px;letter-spacing:-.01em}
 .auth-brand img{width:52px;height:52px;flex-basis:52px}
 .auth-card h1{font-size:clamp(32px,7vw,40px)}
@@ -110,10 +110,9 @@ html[data-swm-theme="dark"] #reqM{color:#C9D4E2}
 #go{font-size:17px;box-shadow:0 8px 20px rgba(15,39,68,.22)}
 #reqGo{background:#C99A2E;color:#0F2744}
 #reqGo:hover{background:#D9AE4A}
-html[data-swm-theme="dark"] .auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 220px,#000 220px)}
+html[data-swm-theme="dark"] .auth-wrap{background:#000}
 html[data-swm-theme="dark"] .auth-card{border-top-color:#C99A2E}
-@media(max-width:520px){.auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 150px,#FAF8F3 150px);padding-top:20px}
- html[data-swm-theme="dark"] .auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 150px,#000 150px)}}
+@media(max-width:520px){.auth-wrap{padding-top:20px}}
 
 /* visible-auth-aux-20261229: Solicitar acceso / Contraseña nueva /
    Verificación / Recuperar en la misma tarjeta que Entrar. */

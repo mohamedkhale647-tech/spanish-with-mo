@@ -3,11 +3,11 @@
 <meta name="description" content="Spanish with Mo · Gestión de alumnos — Panel del profesor: solicitudes, alumnos, niveles, sesiones Zoom y tareas.">
 <link rel="icon" type="image/png" href="/assets/logo-mo.png"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
-<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d59">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d59"><script src="/assets/swm-theme.js?v=20261230-d59"></script>
+<link rel="stylesheet" href="../teacher-shell.css?v=20261231-d66">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d61"><script src="/assets/swm-theme.js?v=20261231-d67"></script>
 <script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-store.js?v=20261229-catalogtitle1"></script>
 <script src="/assets/swm-api-client.js?v=20261230-d55"></script>
-<script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261231-d67"></script>
 <style>
 :root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--card:#FFFFFF;--line:#E2E8F0;--ink:#243447;--mut:#64748b}
 *{box-sizing:border-box}html,body{overflow-x:hidden;margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,Inter,system-ui,sans-serif}
@@ -60,20 +60,21 @@ h1{margin:4px 0 4px;font-size:30px;color:var(--navy)}
 .tab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
 .tab .bdg{background:var(--gold);color:var(--navy);border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .kpi .t{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:800}
 .kpi .v{font-size:28px;font-weight:800;color:var(--navy);margin:4px 0}
 .kpi .s{font-size:13px;color:var(--mut)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
 .card h2{margin:0 0 6px;font-size:20px;color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;align-items:start}
 .stu{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .stu.dirty{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,154,46,.35)}
-.stu-h{display:flex;gap:10px;align-items:center;margin-bottom:10px;min-width:0}
-.stu-h b{overflow-wrap:anywhere}
+.stu{min-width:0}.stu-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;min-width:0}
+.stu-h .ava{flex:0 0 48px;width:48px;height:48px;aspect-ratio:1;border-radius:50%}
+.stu-id{flex:1 1 150px;min-width:0}.stu-h b{overflow-wrap:break-word}
 .em{color:var(--mut);font-size:13px;overflow-wrap:anywhere}
-.badge{margin-inline-start:auto;font-size:11px;font-weight:800;border:1px solid var(--gold);color:var(--navy);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.badge{margin-inline-start:auto;flex:0 1 auto;font-size:11px;font-weight:800;border:1px solid var(--gold);color:var(--navy);border-radius:99px;padding:3px 10px;white-space:normal;overflow-wrap:break-word;text-align:center}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .row label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut);flex:1;min-width:130px}
 select,input,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%;background:#fff;color:var(--ink)}
@@ -165,9 +166,9 @@ body h1{font-size:clamp(34px,4.5vw,52px);line-height:1.05;letter-spacing:-.02em}
 body .sub{font-size:16px;margin-bottom:20px}
 body .tab{min-height:50px;padding:11px 18px;font-size:15px}
 body .tab:hover{border-color:var(--gold);transform:translateY(-1px)}
-body .kpi{border-top:4px solid var(--gold);padding:20px}
+body .kpi{border-top:4px solid var(--gold);padding:14px 16px}
 body .kpi .v{font-size:clamp(34px,3.5vw,46px);line-height:1}
-body .card,body .stu{border-top:4px solid var(--gold);padding:22px}
+body .card{border-top:4px solid var(--gold);padding:18px}body .stu{border-top:4px solid var(--gold);padding:16px}
 body .card h2{font-size:clamp(22px,2.5vw,28px)}
 body .stu{transition:transform .18s,box-shadow .18s}
 body .stu:hover,body .stu:focus-within{transform:translateY(-2px);box-shadow:0 16px 36px rgba(15,39,68,.14)}
@@ -231,12 +232,12 @@ html[data-swm-theme="dark"] .modal-actions{background:#000;border-color:#3A3A3A}
 html[data-swm-theme="dark"] body .load-alert{background:#000;color:#fff;border-color:#C99A2E}
 html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
 @media print{.load-alert{break-inside:avoid}}
-</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d59"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d61"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="/assets/swm-design-system.css?v=20261231-d67"></head><body>
 <a class="swm-skip2" href="#contenido">Saltar al contenido</a>
 <div class="shell" id="shell">
 <aside class="side" id="sideMenu" aria-label="Menú del profesor">
  <div class="side-scroll">
-  <div class="brand"><img src="/assets/logo-mo.png" alt="Spanish with Mo" width="120" height="120"><div><b>Spanish with Mo</b><span>Panel del profesor</span></div></div>
+  <div class="brand"><img src="/assets/logo-mo.png?v=20261230-d61" alt="Spanish with Mo" width="48" height="48"><div><b>Spanish with Mo</b><span>Panel del profesor</span></div></div>
   <nav class="nav" id="sideNav" aria-label="Secciones"><a href="/"><span>Inicio</span></a><a href="/app/profesor/"><span>Panel del profesor</span></a><a href="/app/alumnos/" class="on" aria-current="page"><span>Gestión de alumnos</span></a><a href="/app/rendimiento/"><span>Rendimiento y notas</span></a><a href="/app/tareas/"><span>Tareas y entregas</span></a><a href="/app/calendario/"><span>Sesiones y calendario</span></a><a href="/sesiones/"><span>Contenido B1.1</span></a><a href="/recursos/?preview=alumno"><span>Recursos</span></a><a href="/comunidad/?preview=alumno"><span>Comunidad</span></a><a href="/app/acceso/"><span>Acceso y Zoom</span></a><a href="/app/herramientas/"><span>Herramientas</span></a></nav>
  </div>
  <div class="side-foot">
@@ -253,7 +254,7 @@ html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
    <button type="button" role="menuitem" id="newGroupTop">+ Crear grupo</button>
    <button type="button" role="menuitem" id="goSolicitudes">Solicitudes</button>
   </div></div>
- <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1</small></div></div>
+ <div class="user" data-swm-user><div class="ava" aria-hidden="true">·</div><div><b>Tu cuenta</b><small>Comprobando…</small></div></div>
  <button class="icon-btn swm-icon-btn" id="logoutBtn" type="button" aria-label="Salir · Cerrar sesión" title="Salir"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
 </header>
 <div class="statusbar" id="panelStatus" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="panelStatusText"></span><button id="reconnectBtn" type="button">Reintentar</button></div>
@@ -370,7 +371,7 @@ const payStatusAl=v=>{const t=normAl(v);return["pendiente","parcial","pagado"].i
 const currencyAl=v=>{const c=txtAl(v).toUpperCase();return/^[A-Z]{3}$/.test(c)?c:""};
 const boolAl=v=>v===true||v===1||v==="true";
 const dateAl=v=>{const t=txtAl(v);if(!t)return null;const d=new Date(/[zZ]$|[+-]\d{2}:?\d{2}$/.test(t)?t:t.replace(" ","T")+"Z");return isNaN(d)?null:d};
-const groupLabelAl=g=>txtAl(g&&g.name,"Grupo sin nombre")+" · "+(levelAl(g&&g.level)||"Nivel sin confirmar");
+const groupLabelAl=g=>{const n=txtAl(g&&g.name,"Grupo sin nombre"),l=levelAl(g&&g.level);return l&&!n.includes(l)?n+" · "+l:n};
 const zoomUrlAl=v=>{try{const u=new URL(txtAl(v));return u.protocol==="https:"&&!u.username&&!u.password&&u.hostname!=="localhost"?u.href:""}catch(e){return""}};
 function groupsOfAl(rows){
  if(!Array.isArray(rows))return null;let bad=0;const byId=new Map();
@@ -558,9 +559,9 @@ function viewSolicitudes(){
  const notifHtml=notifs.length?`<div class="card"><h2>Avisos nuevos${unread===null?"":" ("+unread+" sin leer)"}</h2>`
   +notifs.slice(0,8).map(n=>`<div class="row"><span>${n.read?"":"<b>Nuevo · </b>"}${esc(n.title)}${n.body?" — "+esc(n.body):""} <span class="em">${n.created_at?fmtD(n.created_at):"Fecha sin confirmar"}</span>${n.link?` <a class="btn sm" href="${esc(n.link)}">Abrir entrega</a>`:""}</span></div>`).join("")
   +(notifs.some(n=>!n.read)?`<div class="row"><button class="btn sm" type="button" id="readAll"${d1Guard()}>Marcar avisos como leídos</button></div>`:"")+"</div>":"";
- const cards=pend.length?`<div class="grid">`+pend.map(s=>`<article class="stu" data-pend="${esc(s.email)}">
+ const cards=pend.length?`<div class="grid stu-grid">`+pend.map(s=>`<article class="stu" data-pend="${esc(s.email)}">
    <div class="stu-h"><div class="ava">${esc(String(s.name).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase())}</div>
-   <div><b>${esc(s.name)}</b><div class="em">${esc(s.email)}${s.phone?" · WhatsApp "+esc(s.phone):s.phoneBad?" · WhatsApp sin confirmar":""}</div></div>
+   <div class="stu-id"><b>${esc(s.name)}</b><div class="em">${esc(s.email)}${s.phone?" · WhatsApp "+esc(s.phone):s.phoneBad?" · WhatsApp sin confirmar":""}</div></div>
    <span class="badge">pidió ${esc(s.level||"Nivel sin confirmar")}</span></div>
    ${s.access_message?`<div class="em" style="border-inline-start:3px solid #C99A2E;padding-inline-start:8px;margin:8px 0">«${esc(s.access_message)}»</div>`:""}
    <div class="em">${s.age?esc(s.age)+" años · ":""}${s.program?"Programa: "+esc(s.program)+" · ":""}${s.spanish_level?"Español: "+esc(s.spanish_level)+" · ":""}${s.assessment_level?"Evaluación rápida: <b>"+esc(s.assessment_level)+"</b>"+(s.assessment_total?" ("+s.assessment_score+"/"+s.assessment_total+")":""):"Sin evaluación rápida"}${s.suggested_level?" · <b>Nivel sugerido: "+esc(s.suggested_level)+"</b>":""}</div>
@@ -587,9 +588,9 @@ function viewAlumnos(){
   const hay=normAl([s.name,s.email,s.groupName,s.level,statusLabelAl(s.status)].join(" "));
   return inGroup&&inLevel&&words.every(w=>hay.includes(w))});
  const pageRows=rows.slice(0,shownStudents);
- const cards=rows.length?`<div class="grid">`+pageRows.map(s=>`<article class="stu" data-stu="${esc(s.email)}">
+ const cards=rows.length?`<div class="grid stu-grid">`+pageRows.map(s=>`<article class="stu" data-stu="${esc(s.email)}">
    <div class="stu-h"><div class="ava">${esc(String(s.name).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase())}</div>
-   <div><b>${esc(s.name)}</b><div class="em">${esc(s.email)} · ${esc(s.groupName||"Sin grupo")} · ${esc(s.level||"Nivel sin confirmar")}</div></div>
+   <div class="stu-id"><b>${esc(s.name)}</b><div class="em">${esc(s.email)} · ${esc(s.groupName||"Sin grupo")}${s.level&&!(s.groupName||"").includes(s.level)?" · "+esc(s.level):""}</div></div>
    <span class="badge">${esc(statusLabelAl(s.status))}${s.soloCopia?" · Solo en la copia anterior":""}</span></div>
    <div class="row"><button class="btn sm gold" type="button" data-ficha="${esc(s.email)}">Ver ficha</button>
    <button class="btn sm" type="button" data-wa="${esc(s.email)}"${guard(!!s.phone,s.phoneBad?"WhatsApp sin confirmar: revisa el número registrado.":"Sin número WhatsApp registrado para este alumno.")}>WhatsApp</button></div></article>`).join("")+"</div>"
@@ -1114,6 +1115,6 @@ onAuthStateChanged(auth,async u=>{
 if(PanelState.query)$("q").value=PanelState.query;
 render();
 </script>
-<script type="module" src="../teacher-shell.js?v=20261230-d59"></script>
+<script type="module" src="../teacher-shell.js?v=20261231-d66"></script>
 <script type="module" src="/assets/swm-placement-teacher.js?v=20261229-placementshape1"></script>
-<script src="/assets/swm-contract.js?v=20261230-d59" defer></script><!-- swm-teacher-audio-visible-20261229 --></body></html>
+<script src="/assets/swm-contract.js?v=20261230-d61" defer></script><!-- swm-teacher-audio-visible-20261229 --></body></html>
