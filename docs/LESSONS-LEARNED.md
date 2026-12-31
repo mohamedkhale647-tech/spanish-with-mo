@@ -201,3 +201,56 @@ guard/test where possible, same batch.
   bumping its version URL leaves the owner on the old build. A rule
   in a stylesheet no page loads fixes nothing. Swallowing a DB error
   into [] paints a false zero; null + errors is the honest shape.
+
+- Phase 0 docs (2026-12-30, PROVISIONAL): contradictory instructions are
+  a defect class. Rule 34 direct-publish vs branch/D59 gates, duplicate
+  .agents/.github skills hand-edited, stale paths (swm-design.css,
+  swm-v3.*, missing CORE-PRODUCT docs, logo path), old Build Your Future
+  line under its own rejection — each made agents follow the wrong rule.
+  Prevention: one precedence chain (Mohamed > AGENTS > PROTOCOL > SKILL >
+  domain > trackers), supersede in place with date, canonical skill copy
+  + generated mirror drift=0, path-existence validation in the batch.
+
+## D60 lesson (PROVISIONAL)
+String concatenation binds tighter than `||`: an unparenthesised fallback in innerHTML silently ate every nav label while static HTML looked correct. Screenshot defect = executable guard reproducing rendered JS output, not static markup presence.
+
+## D63 lesson (PROVISIONAL)
+Passing responsive/technical tests is not design quality: an appended
+override layer keeps the old composition and reads as patching. Redesign
+composition in the authoritative layer, remove proven-duplicate legacy
+rules at source, and verify CSS injection order — a stylesheet injected
+after the design system silently defeats it. A fixed-position menu inside
+a backdrop-filter header is trapped by that header as containing block.
+
+## D64 lesson (PROVISIONAL)
+A "libro" display rule that stacks every lesson section silently defeats the one-section model, the section router and Anterior/Siguiente at once — measure rendered page height and visible-section count, not just overflow. A shell page whose only content comes from a module import renders blank forever when that import fails: every data shell needs a static boot state with an honest error/retry. Native fragment jumps undo programmatic scroll-to-top on direct section links; handle the section-hash case explicitly. External appearance approval (~60%) is not learning-experience acceptance.
+
+## D65 lesson (PROVISIONAL)
+Classroom and study book are different products from one source: generate the book from the canonical lesson with an audited extractor (answers/teacher/controls stripped, Arabic kept as review material), never hand-duplicate and never ship a text dump as a "PDF book". An extractor that renders the live page will also extract live chrome (focus strips, mode bars) unless explicitly dropped — audit the generated artefact, not the intention. Uncredited «Foto: Pexels» figures must be dropped from the book, not shown without author. Owner rejection of a VISUALLY VERIFIED pass means the acceptance criterion was the product shape, not the polish.
+
+## D66 lesson (PROVISIONAL)
+Adding a new mode/entry beside the legacy pill and fixed dock duplicates
+navigation and overlaps content: replace the old entry in the same batch
+and state where each fundamental now lives. A header control injected
+with insertBefore must verify parentage, or it throws and silently never
+renders. Pale gold (#E9D9AE) is only readable on navy; on light surfaces
+dark gold (#6E5410) is the text colour. Teacher mobile hierarchy is
+summary-first: quick-nav menus before content make a dashboard a menu.
+Guard/static-layout screenshots are not authenticated evidence — label
+the blocker exactly (Firebase session + /api/me) and never fake data.
+
+## D67 lesson (PROVISIONAL)
+Two shell owners need one header contract plus an insertion slot for
+injected controls (theme), or each owner invents its own bar and the
+injected control lands wherever the host search finds first. Compact
+labels with full aria-labels beat horizontal scroll for a fixed
+5-action nav: every action visible at the same sticky height.
+`:where()` contributes zero specificity — a later wrap/contrast rule
+written with `:where()` silently loses to an earlier explicit
+nowrap/muted rule; dark fixes need explicit selectors and an axe
+dark run, because true-black body says nothing about pale-gold,
+dark-gold or muted text on black, or white text kept on light
+lesson/book boxes. Density compression without content removal
+buys only ~200px on a 19,000px homepage; say so plainly instead of
+trimming sections the owner has not decided on.
+- PROVISIONAL (D67): Preview sync drift is a number to report before/after (207→0); a sync tool that crashes on media now served by the Worker silently freezes Preview at an old release. Connector snapshot pushes are UTF-8-only ≤16MiB: binary PDFs need a declared fallback route or a different authorized mechanism, never a dead download button.

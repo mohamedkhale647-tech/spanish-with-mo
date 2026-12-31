@@ -736,3 +736,107 @@ IMPLEMENTED+TESTED local; production pending exact release.
 - Regression: tests/d59-baseline-shell-media.test.mjs 5/5; D40-D59
   83/83; QA html 212/0. Status: IMPLEMENTED+TESTED local; deployment
   recorded in CHANGE-LEDGER; NOT OWNER VERIFIED / NOT ACCEPTED.
+
+## PHASE0-DOCS — contradictory instruction/skill/docs (2026-12-30)
+- Route/component: AGENTS.md rule 34 vs branch/Preview/D59 production
+  gates; .agents vs .github duplicate skills; docs/SKILL.md stale
+  permission/repo/logo/palette/Build Your Future lines; panel-contract
+  stale swm-design.css + swm-v3 layer; UX skill citing missing
+  CORE-PRODUCT/CAPABILITY/PROFESSIONAL-SPEC docs; README without
+  precedence/reading order.
+- Expected: one precedence (Mohamed latest > AGENTS > DEVELOPMENT-
+  PROTOCOL > SKILL > domain docs > trackers > evidence), D59 production
+  boundary, canonical .agents skills + generated .github mirror, real
+  API/mobile/auth-privacy/status rules, screenshot defects as regression
+  criteria, original logo only (never globe/speech-bubble).
+- Actual/root cause: dated rules accumulated without superseding in
+  place; trackers and old skill text read as authorization.
+- Severity P1 process (wrong publish/auth decisions). Fix: Phase 0
+  in-place edits to instruction/skill/docs files only, no app code.
+- Regression: path/link existence script + sync-skills --check drift=0
+  + grep for superseded direct-publish wording outside SUPERSEDED notes.
+- Status IMPLEMENTED local (docs only); commit/deployment by parent;
+  NOT OWNER VERIFIED / NOT ACCEPTED.
+
+## D60 — profesor nav text swallowed + alumnos cards + lesson shell (2026-12-30)
+- Route: /app/profesor/ (owner screenshot 18:57 production), /app/alumnos/, lesson sections, S08.
+- Reproduction: sidebar empty except tiny icon + Español; Nada/Nour letter-by-letter, oval avatar; Actividad —.
+- Root cause: teacher-shell.js nav innerHTML operator precedence (`'<svg>'+I[x]||I[fallback]+'</svg><span>label'`) swallowed label/closing tags; alumnos flex min-content + overflow-wrap:anywhere + shrinkable avatar + nowrap badge; herramientas orphan fragment syntax error; lesson activation class never set, Sistema ignored, Arabic RTL flip, S08 strip deleted 111 Arabic helps; served logo was 120px white-bg variant not original 64px favicon-mo.
+- Fix: parentheses, compact cards, static fallback nav 7 routes, original logo bytes via media-data + transparent brand, search padding, group name exact, KPI groups/next honest, attendance POST /api/attendance/batch, lesson-tools owner (Sistema/LTR/Arabic RTL block/aria-live/touch44/mobile prev-next), S08 Arabic preserved keys stripped, cache d60.
+- Regression: tests/d60-teacher.test.mjs + d60-student.test.mjs; D40-D60 96/96; QA 227/0/3/5.
+- Status IMPLEMENTED+TESTED local; deployment in ledger; browser/Playwright/axe/Lighthouse NOT RUN (no browser binary/WebGL); NOT OWNER VERIFIED/ACCEPTED.
+
+## D61 — competing nav owners + hardcoded identity + actividad (2026-12-30)
+- Root: static fallback nav AND JS innerHTML rewrite (two owners);
+  hardcoded Mohamed/Profesor B1.1 in 7 routes; local-search icon
+  absolute (design-system) overlapped placeholder; one failing
+  activity subquery killed the whole 7-day chart with no retry/log.
+- Fix: static HTML sole nav owner, JS enhances only; identity from
+  /api/me via guard (SWMTeacherIdentity); icon in flex flow;
+  3 independent activity queries + retry + console.error; cache d61.
+- Regression: tests/d61-teacher-shell-owner.test.mjs.
+
+## D62 — teacher-shell.css duplicate layers / !important (2026-12-30)
+- Route: 7 teacher areas loading app/teacher-shell.css (274 lines,
+  227 !important occurrences) — remaining D60 gap.
+- Root cause: dated restyle layers stacked; earlier declarations
+  shadowed by later same-selector/context winners.
+- Fix: dependency check (per-page CSS order differs, JS injects
+  styles) then dead-declaration elimination only; winner map
+  920/920 identical; 244 lines, 190 !important; cache d62.
+- Regression: tests/d62-teacher-shell-dedup.test.mjs; D40-D62
+  101/101; QA 226/1 (preview drift intentional, public preserved).
+- Status IMPLEMENTED+TESTED; deployment in ledger; browser NOT RUN;
+  NOT OWNER VERIFIED/ACCEPTED.
+
+## D63 — Visual Redesign Pass 2: Pass 1 composition rejected (2026-12-30, local only)
+- Route: /, /login/, /niveles/, /sesiones/, /es/clase/b11-s06-quiero-que/ + platform shells; 360/390/430/768/1024/1440, light/dark, ES/AR-RTL.
+- Reproduction: owner rejected Pass 1 as unattractive/disorganized/crowded/inconsistent despite technical passes. Screenshots: brand name hidden/clipped, 4 competing header controls, duplicate Empezar, navy hero slab, gold competing CTAs, navy login band, gold mobile-nav slab covering content, stacked navy lesson bars, clipped EMPIEZA AQUÍ badge, floating dock overlap, dark white boxes, theme menu offscreen on mobile.
+- Root cause: Pass 1 appended a generic mobile layer instead of redesigning composition; competing CSS layers (inline style, swm-theme.css navy hero rules, swm-session-shell.css navy meta, swm-pages.css navy/gold cards); swm-theme.js injected swm-ia.css + core/site-guards.css AFTER the design-system link, defeating the authoritative layer; Libro·Repaso button scrolled to page bottom; step strip scrollIntoView jumped the page.
+- Fix (local, uncommitted): Pass 1 layer replaced inside assets/swm-design-system.css by an editorial composition system (cream page, white flat surfaces, hairlines, navy primary, gold one accent, numbered index lists, underline tabs, calm lesson header/steps/meta callout, organized navy footer, true-black dark, RTL-aware); source fixes in swm-auth.css, swm-ia.css, swm-theme.css, swm-session-shell.css, swm-pages.css; injection order fixed in swm-theme.js; no scroll-to-bottom; cache 20261230-pass2.
+- Regression: tests/d63-visual-pass2.test.mjs 7/7; axe wcag2a/aa 0 violations on 5 reference pages at 390; click verification journey/theme/lesson-step/libro/login; 102 screenshots ~/workspace/your_files/swm-visual-pass2-after-20261230/.
+- Status IMPLEMENTED+TESTED+VISUALLY VERIFIED locally; NOT committed/pushed/deployed/Preview-synced; NOT OWNER VERIFIED/ACCEPTED. Signed-in screens NOT TESTED (no local auth); Preview-public tests fail until an authorized sync.
+
+- D63 addendum (scroll audit): S06 hash dialect clash (#sN vs #/0N-nombre teacher-follow reset student to Paso 1), unknown-hash reset, niveles dead skip link (stale main), skip targets not focusable — fixed in S06 router + swm-theme.js + login/swm-pages.js; click-verified.
+
+## D64 — Pass 3 core learning experience: stacked sections, blank panel, no journey (2026-12-30, local only)
+- Route/component: /es/clase/b11-s06-quiero-que/ (all sections), /sesiones/b1/b1-1/0N/ overview, /panel/ + 19 student shells, lesson nav.
+- Reproduction (390px rendered): S06 page height 78,874px with sections s2-s7 all display:block stacked; direct #s4 landed mid-page (scrollY 28,150) with header gone and IntersectionObserver fighting the section router (activa drifted to s3); /panel/ rendered completely blank (text length 0) when the Firebase module failed to load; session overview had no 7-step journey/breadcrumb/sequence; lesson "next" was a competing gold CTA.
+- Expected: one section at a time (owner model), section opens at its top, truthful loading/error state never blank, overview shows level/session/objective/7 steps 15/30/15/20/25/10/5/prev-next, navy primary action.
+- Root cause: swm-theme.css `body.swm-libro-final :where(#s2..#s7){display:block}` libro stacking rule; native fragment jump + scrollIntoView; student shells had no static fallback if the module import failed; overview renderer never carried the journey.
+- Severity P0 learning experience. Fix (local, uncommitted): stacking rule replaced at source with `.paso-seccion:not(.activa){display:none!important}` (print still shows whole book); section hash/Anterior/Siguiente land at top + focus heading (swm-session-shell.js topForSectionHash, S06 pasoDesdeHash); boot loading + honest error/retry state in 20 student shells; overview breadcrumb + objective + 7-step journey (canonical minutes + existing goalStrip purpose lines) + prev/next sequence in assets/swm-pages.js; ebook reading composition in assets/swm-design-system.css Pass 3 block (44rem measure, 18px/1.85 reading, de-carded nested blocks, compact Arabic pill scoped RTL, speaking navy block, Anterior/Siguiente pair, compact repaso dock, student/teacher home hierarchy, Worker ls-flow journey rows); gold next CTA -> navy at source in swm-session-shell.css; cache 20261230-pass3.
+- Regression: tests/d64-learning-experience.test.mjs 7/7; full suite 116 tests 107 PASS / 9 FAIL (same pre-existing Preview public/ sync failures, sync not authorized); audit-buttons PASS (147 HTML, 0 duplicate-ID files); check-site same 13 hard/6 warnings pre-existing; axe wcag2a/aa 0 violations on 8 learning routes at 390; click journey PASS (direct #s4 one section + scrollY 0, reveals closed 29/0 open, بالعربي opens scoped rtl, step click/back/forward, video replay x4, overview journey 7 + seq, panel boot->error+retry, teacher gate honest); 51 screenshots ~/workspace/your_files/swm-pass3-learning-20261230/ inspected, overflow 0/51.
+- Status IMPLEMENTED+TESTED+VISUALLY VERIFIED locally; NOT committed/pushed/deployed/Preview-synced; NOT OWNER VERIFIED/ACCEPTED. Signed-in student/teacher interiors NOT TESTED (no local auth) — unblocker owner login on phone / authorized Preview. Research originals SWM-PEDAGOGICAL-RESEARCH-FINAL / SWM-APPROVED-SOURCE-LIBRARY / Batch3 docs MISSING from workspace; only Master Spec found.
+
+## D65 — Pass 4 two modes: one surface was classroom and book; download was a text dump (2026-12-31, local only)
+- Route/component: /sesiones/b1/b1-1/0N/ overview, /es/clase/b11-s0N-…/ live lesson, session-material PDF (D49B), Worker overview/tools.
+- Reproduction (owner review): Pass 3 result still NOT suitable as a professional student study experience; no differentiated live-session vs study-book product; downloadable material was a crude WinAnsi text dump (no Arabic, tables, photos, typeset hierarchy).
+- Expected: A) interactive teacher-led En clase (current activity, speaking, timers, hidden answers, Arabic behind button); B) typeset Libro de estudio (cover/índice/chapters/glossary/reading/Arabic boxes/review) readable on phone, downloadable + printable A4 PDF, no answer keys, no session controls; clear mode entry; follow-up to repaso/tareas/next session.
+- Root cause: single lesson surface + D49B blocksFromHtml text extraction; overview auto-redirected active students into the lesson with no mode choice.
+- Severity P0 learning experience/product. Fix (local, uncommitted): two-mode entry on overview (swm-pages.js, no auto-redirect); live mode bar + per-step focus strip + exact conversation method with working 30s/2min/1min timers (swm-session-shell.js/css); study-book extractor tools/build-study-book.mjs generating sesiones/b1/b1-1/0N/libro/{index.html,libro.pdf} for all 8 B1.1 from canonical lessons, stripping answers/teacher/controls/players (Arabic kept visible RTL); book layer assets/swm-book.css (tokens reused, @page A4 print); workers link Libro/PDF instead of material dump; src protectedKind gates libro+libro.pdf as b11; cache 20261231-pass4 on lesson/overview assets; S06 meta contrast fix.
+- Regression: tests/d65-two-modes.test.mjs 6/6; full suite 122 tests 113 PASS / 9 FAIL (same pre-existing Preview public/ sync failures, sync not authorized); audit-buttons PASS (155 HTML); check-site same 13 hard/6 warnings; axe wcag2a/aa 0 on overview/live-S06/book-S06/book-S01; click journey PASS; 33 screenshots + contact sheets + PDF renders ~/workspace/your_files/swm-pass4-two-modes/ inspected, overflow 0/33; book leakage audit none in 8/8.
+- Status IMPLEMENTED+TESTED+VISUALLY VERIFIED locally; NOT committed/pushed/deployed/Preview-synced; NOT OWNER VERIFIED/ACCEPTED. A1/A2 stubs (no book), signed-in interiors NOT TESTED, book length/capsule + answer-key conflict (AGENTS §17 vs Pass 4 brief) owner decisions.
+
+## D66 — Mobile site + teacher interface refinement (2026-12-31, local only)
+- Route/component: / (public header), /es/clase/b11-s0N-…/ live, /sesiones/b1/b1-1/0N/libro/, overview/B1.1 index, student boot shells, /app/{profesor,alumnos,calendario,tareas,rendimiento,herramientas,acceso}/ guard+shell.
+- Reproduction (390px rendered, before/after evidence): home pageerror insertBefore (menu button never rendered; then header overlap/truncation 320–430); axe contrast home 8 + live S01 17 nodes; legacy «Libro · Repaso» pill duplicating Pass 4 mode bar; fixed Repaso-PDF/WhatsApp dock overlapping lesson content (766–834/844px); «Hoy» pill truncated; book sticky header 152px (181 @320) with 20–34px targets; overview «Ir a Repaso» 23px + bottom nav covering last CTA; student boot top-stuck, error only after 9s; teacher guard generic/no logo/no destination; teacher home 8 full-width quick-nav buttons before summary, stretched burger, no mobile brand; «En esta página» search as ~180px empty nested card; herramientas stacked duplicate actions.
+- Expected: coherent mobile journey, one mode entry, no control overlapping content, ≥44px targets, axe-clean key screens, teacher hierarchy what-now/session-group/materials/actions/next, honest guard.
+- Root cause: nested .swm-entrar vs direct-child insertBefore; pale-gold/grey tokens on light surfaces; Pass 4 mode bar added beside legacy pill/dock instead of replacing them; wrapped book nav; missing bottom padding; 9s boot timeout; guard/shell designed desktop-first (sidebar identity off-canvas, quick nav before content, context search carded by design-system).
+- Severity P1 mobile/teacher UX. Fix (local, uncommitted): insertBefore guard + public header wrap/shrink (swm-ia.js/css); contrast rules (swm-design-system.css); repaso bar in-flow end-of-lesson + legacy pill hidden/never created in B1.1 (swm-theme.js, swm-session-shell.js/css); Hoy dd/mm <640px; book header one scrollable nav row 152→112px + ≥44px targets (swm-book.css); bottom-nav padding + overview link targets; boot centred + 4.5s error (12 shells); guard logo/destination/home, still fail-closed (swm-teacher-guard.js); teacher mobile top logo, summary-before-quick-nav 2-col, de-carded context search, compact head actions (app/teacher-shell.js/css, D62 ceilings held 244 lines/190 !important); cache 20261231-d66 (155 HTML, public/ untouched).
+- Regression: tests/d66-mobile-teacher.test.mjs 7/7; full suite 129 tests 119 PASS / 10 FAIL (all public/ Preview-sync, sync not authorized); audit-buttons PASS 155 HTML; check-site same 13 hard/6 warnings; axe wcag2a/aa 0 on 9 routes @390 (was home 8 + S01 17); click journey PASS (overview→live→back/forward/reload→book→PDF 200); 52+52 screenshots + 7+7 teacher-static layout shots ~/workspace/your_files/swm-mobile-teacher-review/ inspected, overflow 0, small targets 0 after.
+- Status IMPLEMENTED+TESTED+VISUALLY VERIFIED locally (rendered unauthenticated + static teacher layout); NOT committed/pushed/deployed/Preview-synced; NOT OWNER VERIFIED/ACCEPTED. Authenticated student/teacher interiors BLOCKED locally: Firebase Auth session + GET /api/me staff confirmation unavailable; guard correctly fail-closed. Homepage length, live chrome stack, student-shell header inconsistency, book nav scroll trade-off remain owner-review items.
+
+## D67 — Remaining local fixes Part 1: shell/book/live/home/dark/keyboard (2026-12-31, local only)
+- Route/component: /niveles/ + /unidades/ (swm-ia.js) vs /sesiones/… overview/B1.1 (swm-pages.js); /sesiones/b1/b1-1/0N/libro/ book nav; /es/clase/b11-s01…/ + b11-s06…/ live stack; / homepage; dark + keyboard on home/overview/En clase/Libro/teacher guard.
+- Reproduction (390px rendered before): overview/B1.1 header was a lone «Menú» pill (108×48) + theme icon, no brand/account, vs niveles brand header (69px, brand+theme, no menu/account); book nav scrolled horizontally, Imprimir 357–440px and Repaso 446–518px off-canvas at 390 (sticky 112px); live mode bar 153px (S01) / 173px (S06, 193 @360/320) label+2×2 grid, step strip 109/98px sticky, first focus content at 1210px (S01) / 467px (S06), lang/theme off-canvas right in S01 header (393/447px); homepage 19,039px/11 sections; dark axe contrast home 43, overview 16, live 20, book 223, guard 1 nodes (body true black, text white-on-white/pale on black); keyboard journey NOT RUN in D66.
+- Expected: one shell pattern (menu·brand·theme·account) at the owning layer; every book action visible 320–430, targets ≥44px, sticky reasonable; compact live stack without removing organisation/pills/mode entry/Presentar/Panel/بالعربي/hero identity; homepage density compression only, no section/content removed (trimming = owner decision); dark true-black + contrast ≥4.5; keyboard tab/focus/menu/dialog/mode links work.
+- Root cause: two shell owners rendered different headers and theme insertion had no slot contract; D66 book scroll-row trade-off; mode-bar label row + 42% flex links; step-pill padding/min-height; earlier nowrap overflow-x:auto actions row with higher specificity than the wrap rule; dark tokens (muted #43586E, dark gold #8A6A1F/#6E5410, pale gold) reused on black and light lesson/book boxes kept light backgrounds with white text.
+- Severity P1 mobile/UX/a11y. Fix (local, uncommitted): swm-shell-bar in swm-pages.js + menu/account/theme-slot in swm-ia.js (drawer via initDrawer burger), theme slot honoured in swm-theme.js insert+retry, shell CSS in swm-design-system.css (desktop sidebar keeps brand/menu, bar keeps theme/account); book nav one 5-action grid row with compact labels Libro/PDF + full aria-labels (tools/build-study-book.mjs template, 8 books + PDFs regenerated, leakage none 8/8, sticky 112→110px, actions 12–378px @390 all ≥44px); live mode bar one 4-column row 64px (label row leaves on phones, identity already in header), step strip 109→92 / 98→94px, actions wrap inside viewport (lang/theme visible), hero density; first content S01 1210→1164, S06 467→348px; homepage spacing/density only 19,039→18,835px @390, 11 sections intact; dark contrast fixes in design-system/session-shell/book/teacher-guard owners; cache 20261231-d67 on changed assets (155 HTML + 7 guard, public/ untouched).
+- Regression: tests/d67-remaining-fixes.test.mjs 6/6; relevant d60/d63/d64/d65/d66+d67 38/38; full suite 135 tests 125 PASS / 10 FAIL / 0 skipped (same 10 public/ Preview-sync failures as D66, sync not authorized in Part 1); audit-buttons PASS 155 HTML/2038 buttons/1292 links/0 dup IDs; check-site same 13 hard/6 warnings pre-existing; axe wcag2a/aa @390 light 0 on home/niveles/overview/live-S06/book/guard and dark 0 on same 6; click journey PASS overview→En clase→Libro (7 chapters, 5 actions visible)→PDF 200 application/pdf 649,507 bytes; keyboard spot journey home/overview/En clase/Libro (visible 3px focus, menu open/Escape/focus-return, theme menu open/Escape, mode links tabbable); 27 before + 27 after + 9 dark screenshots + contact sheets ~/workspace/your_files/swm-d67-fixes-preview/ inspected, overflow-x 0, small targets 0, page errors 0.
+- Status IMPLEMENTED+TESTED+VISUALLY VERIFIED locally; NOT committed/pushed/deployed/Preview-synced (Part 2 separate); NOT OWNER VERIFIED/ACCEPTED. Authenticated student/teacher interiors still BLOCKED locally (Firebase session + /api/me). Homepage real trimming, book length/capsule, answer-key conflict remain owner decisions. Comments-file content points still NOT DONE (content/audio source decision); «¿Te has mudado antes?» untouched; SWM_KEY/off()/persistence key untouched.
+
+## D67 Part 2 — Preview sync drift / libro routes (2026-12-31, isolated Preview only)
+- Root cause: local public/ held 20 tracked files vs 207 sync jobs (drift=207); sync tool crashed on missing assets/home-sesion-*.jpg (now served by media-data), lacked swm-book.css + es/alumno + libro copies; preview Firebase stubs existed only on preview branch.
+- Fix: sync tool repaired, stubs restored from preview branch, sync written=207 total, drift after=0; public/ 209 files/38MB local incl. 8 libro.html+libro.pdf; real Firebase imports in public/=0. Connector upload is UTF-8 only: libro.pdf binaries (11MB) cannot upload; preview worker serves PDF asset if present else 302 to libro/?print=1 (print/save-as-PDF), never 404/dead button.
+- Regression: full suite 135/135 after sync + d49 cache regex d67; audit-buttons PASS 155/2038/1292; check-site 13 hard pre-existing (missing Mohamed audio MP3s + s07 foto via media-data).
+- Status: PREVIEW ONLY, production untouched; NOT OWNER VERIFIED/ACCEPTED; Mohamed phone entry UNCONFIRMED (302 Access = gate only).

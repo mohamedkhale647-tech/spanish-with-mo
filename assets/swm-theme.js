@@ -29,7 +29,7 @@ window.SWM_OFFER=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1'
    +'<span class="swm-theme-list" id="swm-theme-menu" role="menu" aria-label="Tema">'
    +['light','dark','system'].map(function(v){return '<button type="button" role="menuitemradio" aria-checked="false" data-swm-theme-choice="'+v+'">'+svg(v)+'<span>'+LABEL[v]+'</span><span class="swm-theme-check" aria-hidden="true">✓</span></button>'}).join('')
    +'</span>';
-  var host=document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header');
+  var host=document.querySelector('.swm-theme-slot')||document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header');
   var burger=document.getElementById('burger');
   if(host)host.appendChild(wrap);
   else if(burger&&burger.parentNode)burger.parentNode.insertBefore(wrap,burger.nextSibling);
@@ -57,7 +57,7 @@ window.SWM_OFFER=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1'
  }
  var tries=0;
  function attempt(){if(document.getElementById('swm-theme-btn'))return;
-  var host=document.body&&(document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header')||document.querySelector('#burger'));
+  var host=document.body&&(document.querySelector('.swm-theme-slot')||document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header')||document.querySelector('#burger'));
   if(host||tries>=40){insert();return}tries++;setTimeout(attempt,100)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attempt);else attempt();
  /* Oferta dinamica: elementos [data-offer] leen SWM_OFFER, sin B1 fijo. */
@@ -86,13 +86,15 @@ var cat=document.createElement('script');cat.src='/assets/swm-session-catalog.js
   if(!document.body)return;
   var main=document.querySelector('main,.main,.content,#app,#root')||document.querySelector('h1');
   if(main&&!document.querySelector('#swm-skip,.swm-skip,.skip,.skip-link,[data-skip-link]') /* critical2 D28: pages already carrying .swm-skip got a duplicate */){
-   if(!main.id)main.id='contenido';
+   if(!main.id&&!document.getElementById('contenido'))main.id='contenido';
    if(!main.hasAttribute('tabindex'))main.setAttribute('tabindex','-1');
    var a=document.createElement('a');a.id='swm-skip';a.className='swm-skip';
    a.href='#'+main.id;a.textContent='Saltar al contenido';
    a.onclick=function(e){e.preventDefault();
-    try{main.focus({preventScroll:true})}catch(err){main.focus()}
-    main.scrollIntoView({block:'start'})};
+    var t=document.getElementById(main.id)||main;
+    if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+    try{t.focus({preventScroll:true})}catch(err){t.focus()}
+    t.scrollIntoView({block:'start'})};
    document.body.insertBefore(a,document.body.firstChild);
   }
   document.querySelectorAll('.brand img,.logo img,.auth-brand img,.swm-brand img').forEach(function(img){if((img.getAttribute('src')||'').indexOf('favicon.svg')>-1){img.onerror=function(){img.onerror=null;img.src='/favicon.svg'};img.src='/assets/logo-mo.png';if(!img.getAttribute('width'))img.width=120;if(!img.getAttribute('height'))img.height=120}});
@@ -465,13 +467,13 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
   linkWa.addEventListener('click',function(){decir('waNota')});
   pintar();
   if(window.MutationObserver){new MutationObserver(function(){pintar()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']})}
-  function compactarBarra(){
-   var t=document.getElementById('s3');if(!t||location.hash!=='#s3'){bar.classList.remove('compacta','is-hidden');return}
-   var r=t.getBoundingClientRect(),b=bar.getBoundingClientRect();
-   var tapa=r.top<b.bottom&&r.bottom>b.top;bar.classList.toggle('compacta',tapa);bar.classList.toggle('is-hidden',tapa);
-  }
-  addEventListener('scroll',compactarBarra,{passive:true});addEventListener('hashchange',compactarBarra);compactarBarra();
-  document.body.appendChild(bar);
+  /* D66: in-flow at the end of the lesson, never floating over content.
+     Repaso PDF + WhatsApp remain findable after the last section and in
+     the mode bar (Repaso); a fixed dock overlapped reading/speaking. */
+  bar.classList.remove('floating-dock');
+  var host=document.querySelector('main')||document.body;
+  var foot=host.querySelector('footer');
+  if(foot&&foot.parentNode===host)host.insertBefore(bar,foot);else host.appendChild(bar);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
@@ -552,14 +554,22 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
    return el.id==='botonPdf'||el.id==='botonLibroFinal'||el.textContent.trim()==='Libro · Repaso'});
   var libro=document.getElementById('botonPdf')||libros[0];
   libros.forEach(function(el){if(el!==libro)el.remove()});
-  if(!libro){libro=document.createElement('button');libro.id='botonLibroFinal';libro.type='button';
+  /* D66: in B1.1 lessons the Pass 4 mode bar (En clase / Libro de
+     estudio / Descargar PDF / Repaso) is the single entry; the legacy
+     pill duplicated it and crowded the mobile header. */
+  if(/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)){
+   if(libro){libro.hidden=true;libro.setAttribute('aria-hidden','true');libro.tabIndex=-1}
+   libro=null;
+  }else if(!libro){libro=document.createElement('button');libro.id='botonLibroFinal';libro.type='button';
    libro.textContent='Libro · Repaso';
    libro.onclick=function(){document.body.classList.add('libro-repaso-vista');
+    /* Pass 2: never scroll the page to the bottom. The repaso dock is
+       fixed and already visible; move focus to it without scrolling. */
     var bar=document.querySelector('.swm-repaso-bar');
-    if(bar)bar.scrollIntoView({behavior:'smooth',block:'center'});
-    else window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};
+    var target=bar&&bar.querySelector('button,a');
+    if(target){try{target.focus({preventScroll:true})}catch(e){}}}
    actions.appendChild(libro);}
-  libro.classList.add('libro-cta-activo');libro.setAttribute('aria-pressed','true');
+  if(libro){libro.classList.add('libro-cta-activo');libro.setAttribute('aria-pressed','true')}
   document.querySelectorAll('.orden ol,.flujo-clase').forEach(function(g){
    g.classList.add('order-grid');
    g.querySelectorAll(':scope > li').forEach(function(li){li.classList.add('order-card')});});
@@ -589,7 +599,8 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
  if(!document.querySelector('link[href*="core/site-guards.css"]')){
   var l=document.createElement('link');l.rel='stylesheet';
   l.href='/core/site-guards.css?v=20261229-levelcontrol1';
-  (document.head||document.documentElement).appendChild(l);
+  var _ds=document.querySelector('link[href*="swm-design-system.css"]');
+  try{if(_ds&&_ds.parentNode)_ds.parentNode.insertBefore(l,_ds);else throw 0}catch(e){(document.head||document.documentElement).appendChild(l)}
  }
  function conectar(){
   document.querySelectorAll('.kpis:not(.swm-kpi-grid)').forEach(function(e){e.classList.add('swm-kpi-grid')});
@@ -680,4 +691,4 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
 })();
 
 /* swm-ia-redesign-20261230 loader */
-(function(){if(window.__swmIALoad)return;window.__swmIALoad=1;if(location.pathname.indexOf('/app/')===0)return; /* D34: IA is student-only, never teacher */if(!document.querySelector('link[href*="swm-ia.css"]')){var c=document.createElement('link');c.rel='stylesheet';c.href='/assets/swm-ia.css?v=20261230-e2e1';document.head.appendChild(c)}if(!document.querySelector('script[src*="swm-ia.js"]')){var s=document.createElement('script');s.src='/assets/swm-ia.js?v=20261230-e2e1';s.async=false;document.head.appendChild(s)}})();
+(function(){if(window.__swmIALoad)return;window.__swmIALoad=1;if(location.pathname.indexOf('/app/')===0)return; /* D34: IA is student-only, never teacher */if(!document.querySelector('link[href*="swm-ia.css"]')){var c=document.createElement('link');c.rel='stylesheet';c.href='/assets/swm-ia.css?v=20261230-pass3';var _ds2=document.querySelector('link[href*="swm-design-system.css"]');try{if(_ds2&&_ds2.parentNode)_ds2.parentNode.insertBefore(c,_ds2);else throw 0}catch(e){document.head.appendChild(c)}}if(!document.querySelector('script[src*="swm-ia.js"]')){var s=document.createElement('script');s.src='/assets/swm-ia.js?v=20261231-d67';s.async=false;document.head.appendChild(s)}})();

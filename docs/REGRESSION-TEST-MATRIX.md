@@ -61,3 +61,22 @@ D38 acceso/rendimiento/drafts/roles/bell/upcoming/leaks; D39 sessions.
 | D57 | node --test tests/d57-urgent-s07.test.mjs + QA html.d57-urgent-s07 | PDF Modelo=0 all sessions; S08 strip; notification link | see evidence/d57 |
 | D58 shell/home/lesson | tests/d58-shell-home-lesson.test.mjs | node --test | 4/4 PASS 2026-12-30 | browser NOT RUN |
 | D59 baseline/shell/media | tests/d59-baseline-shell-media.test.mjs | node --test | 5/5 PASS 2026-12-30 | browser NOT RUN |
+
+## Phase 0 screenshot-defect criteria (2026-12-30)
+Every owner screenshot becomes a regression criterion before closure:
+defect row (exact route, viewport, role, expected, actual, root cause) +
+executable guard reproducing that state (functional/browser where
+possible, static only if functional cannot run, then NOT RUN stated).
+Checklist per screenshot fix: same route+viewport re-measured, menus
+closed by default, no badge/toast covering controls, real API state
+(no false zero), 390px no clipping/overflow, day + true-black night,
+keyboard/focus, historical defects in scope not returned. D58/D59 rows
+above are the model; a local-only view never closes a screenshot defect.
+| D60 teacher/student | tests/d60-teacher + d60-student | node --test | nav label precedence, cards, logo bytes, S08 111 Arabic | PASS local; browser NOT RUN |
+| D62 teacher-shell dedup | tests/d62-teacher-shell-dedup.test.mjs | node --test | 3/3 PASS 2026-12-30, winner map 920/920 identical | browser NOT RUN |
+| D63 visual pass 2 | tests/d63-visual-pass2.test.mjs | node --test | Pass 1 layer replaced, no navy slabs/gold CTAs, injection order, no scroll-to-bottom, pass2 cache last | 7/7 PASS 2026-12-30; axe 0 violations 5 ref pages 390; browser screenshots 102 |
+| D64 learning experience pass 3 | tests/d64-learning-experience.test.mjs | node --test | no stacked sections, journey overview, boot state, navy next, pass3 cache last | 7/7 PASS 2026-12-30; full 107/116 (9 Preview-sync pre-existing); axe 0 on 8 routes; 51 screenshots overflow 0; signed-in NOT TESTED |
+| D65 two modes pass 4 | tests/d65-two-modes.test.mjs | node --test | mode entry no auto-redirect, live focus/method/timers, 8 books no leakage + real PDF, print CSS, libro B1.1 gate | 6/6 PASS 2026-12-31; full 113/122 (9 Preview-sync pre-existing); axe 0 on 4 routes; 33 screenshots overflow 0; signed-in NOT TESTED |
+| D66 mobile+teacher review | tests/d66-mobile-teacher.test.mjs + tools/mobile-teacher-qa.mjs | node --test + Playwright/axe | dock in-flow, pill dedup, contrast, book header, guard identity, teacher hierarchy, boot | 7/7 PASS 2026-12-31; full 119/129 (10 Preview public/ pre-existing class); axe 0/9 routes; 104 screenshots overflow 0; authenticated BLOCKED |
+| D67 remaining fixes part 1 | tests/d67-remaining-fixes.test.mjs + tools/d67-qa.mjs | node --test + Playwright/axe | shell pattern, book 5 actions visible, live compact stack, home density/no removal, dark contrast, keyboard, cache d67 | 6/6 PASS 2026-12-31; full 125/135 (10 Preview public/ pre-existing); axe light+dark 0/6 routes @390; journey+keyboard PASS; 63 screenshots overflow 0; authenticated BLOCKED |
+| D67 Part 2 Preview sync | tests/d53-preview-route-parity + full suite + sync --check | node --test + node tools/sync-preview-public.mjs --check | public indexes = root indexes, drift=0, no real Firebase in public, libro routes present | 135/135 PASS 2026-12-31 after sync; drift 207→0; check-site 13 hard pre-existing |
