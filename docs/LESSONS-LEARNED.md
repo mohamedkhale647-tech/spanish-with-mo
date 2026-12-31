@@ -222,3 +222,10 @@ String concatenation binds tighter than `||`: an unparenthesised fallback in inn
   against shipped assets, not only code. Binary deliverables (A4 PDFs)
   need a declared fallback behind the same gate when the push channel
   is UTF-8-only; never claim the binary is live.
+
+- D76 PROVISIONAL: a read fallback that merges a legacy store into the
+  source of truth silently resurrects deleted-from-view records, splits
+  KPI truth, and keeps solo-copy states alive. Cutover means deleting
+  the read path in the same commit (data itself untouched), loading
+  every KPI input in the one dataset load, and making «Todos» clear —
+  not merely not set — dependent filter state in UI, store and URL.

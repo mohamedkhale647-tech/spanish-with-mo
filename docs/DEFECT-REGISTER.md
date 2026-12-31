@@ -823,3 +823,35 @@ Route / 390x844+360x800. Repro: long marketing scroll and 8 full session cards w
   NOT OWNER VERIFIED/ACCEPTED. Deploy needs Mohamed's approval of the
   exact candidate commit. Book length 41-62pp and answer-key conflict
   (Pass 4 no keys vs AGENTS §17 separated answers) remain his decisions.
+
+## D76 — app/alumnos dual-source fallback (2026-12-31, owner directive)
+- Route/component: /app/alumnos/ load()/mergeStudents/grabFB, KPIs, group chips.
+- Repro: alumnos read D1 students/groups AND legacy Firestore
+  students/allowed_students, merged by email («tu cuenta + copia
+  anterior», soloCopia labels); selecting «Todos (N)» kept a stale
+  levelFilter («Nivel: A1» contradiction) and render forced store
+  levelCode B1.1 into the URL; group label could read «b1.1 · A1.3»;
+  Sesiones/Entregas KPIs lazy («Abre Sesiones para cargar»).
+- Expected (Mohamed 2026-12-31 18:05 EET): single source D1/clean API,
+  fallback deleted, clear Reintentar on incomplete load, Todos never
+  flips level, canonical group names, 6 KPIs from one dataset,
+  aria-disabled guards when d1Online===false.
+- Root: legacy Firestore read fallback + merge survived D1 cutover;
+  chip handler only set levelFilter for real groups; store sync
+  defaulted empty level to B1.1.
+- Fix (candidate branch, one clean commit on D75 candidate): removed
+  grabFB + Firestore import/db + mergeStudents/soloCopia/source texts;
+  studentsOfAl D1-only (malformed/no-id rows = incomplete, labelled);
+  one load() fetches groups/students/notifications/whatsapp/sessions/
+  tasks/submissions; loadAlert + empty state carry working Reintentar;
+  Todos/Sin grupo clear levelFilter, store levelCode empty clears URL
+  param, popstate without ?level = no filter; groupLabelAl canonical
+  (levelCode wins, stray level tokens stripped); newGroupTop guarded
+  like manualStudentTop. No Firestore/D1 data deleted; Firebase
+  Auth/rules, Worker/D1 schema/data, secrets, permissions untouched.
+  Visibility risk declared: students existing only in legacy Firestore
+  no longer appear in alumnos (data itself not deleted).
+- Regression: tests/d76-alumnos-single-source.test.mjs 6/6 (functional
+  studentsOfAl/groupLabelAl extraction + static guards).
+- Status: IMPLEMENTED+TESTED candidate; NOT merged/deployed, NOT OWNER
+  VERIFIED/ACCEPTED; authenticated interiors NOT TESTED.
