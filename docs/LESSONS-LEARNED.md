@@ -255,3 +255,11 @@ rendered dynamically executed on plain click during the 400ms observer
 window; enhance in a microtask. innerHTML re-renders wipe injected nodes
 (tab pill) and replace controls: engines must repair/rebind and detect
 page-owned controls (alumnos #clearSearch) instead of duplicating them.
+
+## D79 header: global dark rules vs page pills (2027-01-02)
+Global night rules (white links, white buttons, black button spans) must
+exclude controls that own their surface (theme button, floating back,
+page white pills), or they produce white-on-white / black-on-black.
+A floating back pill must never mount where the header already carries
+a back link: one back control per page. swm-ia hides header menus on
+mobile assuming a burger; pages without one must restore their menu.

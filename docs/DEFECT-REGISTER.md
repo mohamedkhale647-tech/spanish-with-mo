@@ -890,3 +890,21 @@ tests/interactions.spec.mjs probes (menu single-step, hold race, pill
 re-render, duplicate clear, init root, heart label).
 Status: IMPLEMENTED+TESTED in isolated Preview repair; NOT MERGED, NOT
 PRODUCTION, NOT OWNER VERIFIED/ACCEPTED; authenticated interiors NOT RUN.
+
+## D79 header defects (2027-01-02, owner screenshot + deployed browser QA)
+Route: /es/clase/ header, homepage header, dark mode. Expected: one back
+control per page, brand never clipped, menu reachable on mobile, dark
+labels/pills readable. Actual: floating swm-nav "Volver al inicio" pill
+duplicated header "Volver a la app" and overlapped sticky header on
+scroll; brand clipped at intermediate width; swm-ia hid clase .menu on
+mobile (no burger on that page); dark "Tema:" span black-on-black
+(global button-span rule), white pills (a.back, .preview-entrar) white
+text on white (global dark link rule), B1.1 subcard span gold low
+contrast on navy. Fix at owners: swm-nav suppresses floating pill when
+header .back exists; swm-theme.css excludes theme/back buttons from
+global white-button rule, theme label inherits, white pills keep navy
+text; swm-theme.js mounts theme inside .top .in flow; clase header
+compact rows + menu restored as scrollable row; B1.1 span #E9CE7A.
+Regression: d79 header-fix guard test + probe matrix 390/1440 light/dark.
+Status: IMPLEMENTED+TESTED local; Preview push pending owner card;
+NOT MERGED/PRODUCTION/OWNER ACCEPTED.

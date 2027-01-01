@@ -31,7 +31,10 @@ function puedeVolver(){
   }catch(e){return false}
 }
 function montar(){
-  if(!document.body||document.querySelector('.swm-back'))return;
+  /* D79 header-fix: una sola salida por página — si la cabecera ya trae
+     su enlace .back (clase: Volver a la app, vídeos: Inicio), no montar
+     la píldora flotante duplicada que tapaba la cabecera al hacer scroll. */
+  if(!document.body||document.querySelector('.swm-back')||document.querySelector('header .back,.sitebar .back'))return;
   var volver=puedeVolver();
   var b=document.createElement('button');b.type='button';b.className='swm-back';
   b.innerHTML='<span aria-hidden="true">←</span> '+(volver?'Volver':'Volver al inicio');

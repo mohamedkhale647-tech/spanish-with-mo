@@ -14,7 +14,7 @@ html[data-swm-theme="dark"] body .nav a{color:#e8eef6!important}
 html[data-swm-theme="dark"] body .nav a.on,html[data-swm-theme="dark"] body .nav a.active{background:#1c1c1c!important;color:#fff!important}
 html[data-swm-theme="dark"] body :where(input,select,textarea){background:#111!important;color:#fff!important;border:1px solid #3a3a3a!important}
 html[data-swm-theme="dark"] body :where(input,textarea)::placeholder{color:#9fb0c3!important;opacity:1}
-html[data-swm-theme="dark"] body button:not(.swm-theme-btn),html[data-swm-theme="dark"] body .btn{background:#fff!important;color:#000!important;border-color:#fff!important}
+html[data-swm-theme="dark"] body button:not(.swm-theme-btn):not(.swm-back),html[data-swm-theme="dark"] body .btn{background:#fff!important;color:#000!important;border-color:#fff!important}
 html[data-swm-theme="dark"] .swm-theme-btn{background:#111;color:#fff;border-color:#3a3a3a}
 @media(max-width:640px){.swm-theme-btn{padding:8px 12px;font-size:13px;min-height:44px}}
 
@@ -68,8 +68,13 @@ html[data-swm-theme="dark"] :focus-visible{outline-color:#fff}
 }
 
 /* swm-noche-contraste-20261227: botones, insignias y enlaces legibles de noche */
-html[data-swm-theme="dark"] body :where(.btn,button:not(.swm-theme-btn)){background:#fff!important;color:#000!important;border-color:#fff!important}
-html[data-swm-theme="dark"] body :where(.btn,button) :where(span,b,strong,small){color:#000!important}
+html[data-swm-theme="dark"] body :where(.btn,button:not(.swm-theme-btn):not(.swm-back)){background:#fff!important;color:#000!important;border-color:#fff!important}
+html[data-swm-theme="dark"] body :where(.btn,button:not(.swm-theme-btn):not(.swm-back)) :where(span,b,strong,small){color:#000!important}
+/* D79 header-fix: la etiqueta Tema hereda el blanco del botón (antes el
+   span caía en la regla global de botones y salía negro sobre negro);
+   píldoras blancas de página conservan texto marino legible de noche. */
+html[data-swm-theme="dark"] .swm-theme-btn :where(span,b,strong,small){color:inherit!important}
+html[data-swm-theme="dark"] body :where(a.back,.preview-entrar,.ar-btn){background:#fff!important;color:#0F2744!important;border-color:#C99A2E!important}
 html[data-swm-theme="dark"] body :where(.btn.ghost,.pill,.tag,.chip,.badge,.subcard,.ar){background:#111!important;color:#fff!important;border-color:#3a3a3a!important}
 html[data-swm-theme="dark"] body :where(.chip.on,.badge-lock,.lock,.snum){background:#fff!important;color:#000!important;border-color:#fff!important}
 html[data-swm-theme="dark"] body :where(.kicker,.credit,.ssteps,.stag){color:#c9d4e2!important}

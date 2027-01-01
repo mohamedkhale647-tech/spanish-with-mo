@@ -84,3 +84,9 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   wipe, doc overclaims, sync orphan blindness; fixed in engine/CSS/docs
   + regression probes, isolated Preview only; NOT merged/production/
   owner verified/accepted. Evidence: d79-audit REPORT + screenshots.
+- D79 header fix (2027-01-02): owner screenshot duplicate Volver pills +
+  clipped brand on /es/clase/, dark Tema label black-on-black, white
+  pills unreadable at night, B1.1 card span contrast, clase mobile menu
+  hidden by swm-ia; fixed at nav/theme/clase/homepage owners, cache
+  20270102-d79r2 on scope pages, isolated Preview only; NOT merged/
+  production/owner accepted. Evidence: d79-audit/header-fix/.

@@ -100,3 +100,20 @@ test('D79 audit repair guards (menu ownership, hold race, pill repair, no dup cl
   const oss = read('docs/RECURSOS-GITHUB.md');
   assert.doesNotMatch(oss, /WAAPI-style transforms/);
 });
+
+test('D79 header-fix guards (single Volver, dark contrast, clase menu)', () => {
+  const nav = read('assets/swm-nav.js');
+  assert.match(nav, /header \.back,\.sitebar \.back/); // no floating duplicate
+  const theme = read('assets/swm-theme.css');
+  assert.match(theme, /button:not\(\.swm-theme-btn\):not\(\.swm-back\)/);
+  assert.match(theme, /\.swm-theme-btn :where\(span,b,strong,small\)\{color:inherit!important\}/);
+  assert.match(theme, /a\.back,\.preview-entrar,\.ar-btn/); // white pills keep navy text at night
+  const themeJs = read('assets/swm-theme.js');
+  assert.match(themeJs, /'\.top \.in'/); // theme control inside header flow
+  const clase = read('es/clase/index.html');
+  assert.match(clase, /header\.top \.in \.menu\{display:flex!important/); // ia hides it, no burger here
+  assert.match(clase, /\.brand span\{white-space:nowrap\}/);
+  assert.match(clase, /swm-nav\.js\?v=20270102-d79r2/);
+  const home = read('index.html');
+  assert.match(home, /#niveles a\.subcard span\{color:#E9CE7A\}/); // B1.1 text on navy
+});
