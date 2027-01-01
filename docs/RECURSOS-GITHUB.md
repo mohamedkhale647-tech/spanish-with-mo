@@ -390,15 +390,16 @@ Implemented ≠ Rejected.
 
 | Recurso | Fuente oficial | Licencia | Mantenimiento | Bundle | Accesibilidad | ¿Necesario? / uso exacto | Estado |
 |---|---|---|---|---|---|---|---|
-| AutoAnimate | github.com/formkit/auto-animate | MIT | v0.11.0 (2026-11-23), activo | ~3.2–4 kB gzip (terceros; oficial no verificable) | Docs no garantizan reduced-motion: gate manual obligatorio | Solo listas que mutan (resultados/filtros); el motor nativo cubre D79 | Consulted / Recommended (scoped, optional) — NOT installed |
+| AutoAnimate | github.com/formkit/auto-animate | MIT | v0.11.0 (2026-11-23), activo | ~3.2–4 kB gzip (terceros; oficial no verificable) | Docs no garantizan reduced-motion: gate manual obligatorio | Solo listas que mutan (resultados/filtros); el motor nativo cubre D79 | Consulted — NOT installed, NOT approved (scoped option only if Mohamed approves) |
 | Floating UI | github.com/floating-ui/floating-ui | MIT | @floating-ui/dom 1.8.1 (2026-12-18), activo | módulos ~0.1–2.5 kB; tree-shaking exige bundler | Solo posicionamiento en vanilla; foco/ARIA siguen siendo código propio | Solo si un menú necesita flip/shift que CSS no resuelva | Consulted — NOT adopted |
 | Motion | github.com/motiondivision/motion | MIT (core; Motion+ es licencia de pago aparte) | Activo, cadencia mayor rápida (15.x) | mini ~3.2 kB, completo ~22 kB | Sin garantía reduced-motion verificada en vanilla | Ninguna feature lo necesita; WAAPI/CSS cubren | Rejected |
 | Lucide | github.com/lucide-icons/lucide | ISC (subset Feather: MIT) | Muy activo, miles de iconos | SVG inline = 0 JS; paquete JS nunca entero | Icono decorativo aria-hidden; el control lleva el nombre | Sí: iconos únicos nav/acciones como SVG inline (patrón ya usado) | Recommended (inline SVG only) — JS package Rejected |
 | Playwright | github.com/microsoft/playwright | Apache-2.0 | Microsoft, activo | 0 bytes producción (dev-only) | Emula teclado/foco/reduced-motion | Tests D79 + regresión | Installed (dev-only, @playwright/test 1.66.1) + Implemented en tests |
 | axe-core | github.com/dequelabs/axe-core | MPL-2.0 | Activo | 0 bytes producción (dev-only) | Reglas WCAG automáticas; no sustituye teclado/SR manual | Auditoría superficies tocadas | Installed (dev-only, @axe-core/playwright 4.14.1) + Implemented en tests |
 
-Nativo (0 kB, sin licencia): WAAPI `Element.animate`, CSS transitions/
-`:has()`, Popover API, View Transitions y `prefers-reduced-motion`
-(MDN, baseline amplio; View Transitions/Popover con feature-detect y
-fallback instantáneo). D79 implementa con CSS + rAF + WAAPI-style transforms
-y gate manual de reduced-motion: **Implemented (native)**.
+Nativo (0 kB, sin licencia): CSS transitions/transforms, `:has()`,
+`requestAnimationFrame`, `matchMedia` y `prefers-reduced-motion` son lo
+que D79 realmente implementa: **Implemented (native)**. WAAPI
+`Element.animate`, Popover API y View Transitions fueron solo
+**Consulted** (grep en el motor: 0 usos); no describirlos como
+implementados. axe-core es MPL-2.0 y se usa sin modificar, dev-only.

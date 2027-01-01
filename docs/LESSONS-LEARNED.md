@@ -244,3 +244,14 @@ Guard: react only to genuinely new enhanceable controls, ignore own
 open-state observers: act only on open/close transitions, because place()
 mutates style/class. Regression: tests/interactions.spec.mjs (plain-button
 click + heart/hold keyboard paths froze before the fix, pass after).
+
+## D79 audit: dual ownership + throttle-before-guard (2027-01-01)
+Enhancing a control that already has page handlers means single ownership
+of each event path: menu ArrowDown existed in page AND engine, so focus
+moved twice. Capture-phase handling with stopPropagation for the keys the
+engine owns (Escape/arrows/Home/End) fixed it without touching pages.
+A throttle delay in front of a safety guard is a hole: hold buttons
+rendered dynamically executed on plain click during the 400ms observer
+window; enhance in a microtask. innerHTML re-renders wipe injected nodes
+(tab pill) and replace controls: engines must repair/rebind and detect
+page-owned controls (alumnos #clearSearch) instead of duplicating them.

@@ -78,3 +78,9 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   NOT pushed/merged/deployed/owner verified/accepted. Evidence:
   tests/d79-premium-interactions.test.mjs + tests/interactions.spec.mjs,
   screenshots ~/workspace/your_files/swm-premium-interactions/.
+- D79 audit repair (2027-01-01): independent audit of c861108 (Preview
+  f1845eb, identical tree) found menu double-step, hold-guard race, pill
+  re-render wipe, duplicate search clear, init(root) miss, heart label
+  wipe, doc overclaims, sync orphan blindness; fixed in engine/CSS/docs
+  + regression probes, isolated Preview only; NOT merged/production/
+  owner verified/accepted. Evidence: d79-audit REPORT + screenshots.

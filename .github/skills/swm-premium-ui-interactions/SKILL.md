@@ -39,7 +39,9 @@ never force decorative motion onto reading, listening or speaking activities.
 - Initialization is idempotent (WeakMap registry + `data-swm-ix-*` markers).
   Calling `SWMInteractions.init(root)` again must never duplicate listeners,
   pills, clear buttons or progress bars. Late-rendered controls are enhanced
-  by the engine's MutationObserver; do not add a second observer per page.
+  by the engine's MutationObserver (microtask; a delayed throttle in front
+  of hold-to-confirm is a safety defect); do not add a second observer per
+  page. `init(root)` also enhances `root` itself when it matches.
 - Graceful absence: missing optional elements = no-op, never a JS error.
 - Cleanup: every initializer returns a destroy function;
   `SWMInteractions.destroyAll(root)` removes listeners/injected nodes.
@@ -84,6 +86,14 @@ pointer + keyboard (hold Space/Enter), cancels on early release,
 pointer-leave, pointer-cancel and Escape, polite aria announcement
 ("Mantén pulsado para confirmar…" / "Confirmación cancelada." / "Confirmado."),
 double-execution guard, plain click never reaches the real handler.
+Visible affordance is mandatory: the engine sets `title="Mantén pulsado
+para confirmar"` when absent, plus the sr-only `aria-describedby` hint.
+Motor-accessibility alternative: hold must never be the ONLY path for a
+user who cannot sustain a press — the existing `confirm()`/server gate
+after the hold stays, and any future hold-only action needs an equivalent
+non-hold confirmation path approved by Mohamed. Dynamically rendered hold
+buttons must be enhanced before the user can click them (engine enhances
+in a microtask; never add a throttle delay in front of a safety guard).
 Apply ONLY to genuinely sensitive existing admin actions (e.g. delete a
 submission). SECURITY BOUNDARY: this is a UI confirmation layer, NOT
 authentication or authorization; server-side role checks stay mandatory.
@@ -244,10 +254,14 @@ on a library to do this for you.
 
 ## 10. Performance requirements
 Transform/opacity only (no layout animation, no CLS), rAF-throttled pointer
-handlers, passive where possible, one MutationObserver in the engine (not
+handlers, passive where possible, observers owned by the engine only (one
+boot observer + small per-control state observers; never a second observer
 per page), no blocking render (`defer`), measure added bytes and report
-them. Current engine ≈27KB uncompressed JS + ≈6KB CSS in the design owner;
-keep growth justified per interaction.
+them. Engine at D79 audit repair: ~32KB uncompressed JS (~9.2KB gzip) +
+~7KB CSS in the design owner; keep growth justified per interaction.
+Re-render rule: pages that re-render tab lists/search/hold buttons via
+`innerHTML` must keep working — the engine repairs its pill, never
+duplicates a page-owned clear button, and re-enhances new controls.
 
 ## 11. Security boundaries
 Hold-to-confirm and menu/search enhancements are UI only. Authentication,

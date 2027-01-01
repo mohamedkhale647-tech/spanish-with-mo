@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   if (window.SWMInteractions) return; // idempotent: never double-register
-  var VERSION = '20270101-d79';
+  var VERSION = '20270101-d79r1';
   var registry = new WeakMap(); // el -> Map(type -> destroy)
   var liveRegion = null;
 
@@ -73,7 +73,11 @@
     }, null, bag);
     on(el, 'keyup', function () { el.classList.remove('is-pressed'); setTimeout(sync, 0); }, null, bag);
     on(el, 'click', function () { setTimeout(sync, 0); }, null, bag);
-    var destroy = cleanup(el, 'squash', bag, function () {
+    // State can change without a click (theme init, programmatic toggle):
+    var mo = new MutationObserver(sync);
+    mo.observe(el, { attributes: true,
+      attributeFilter: ['aria-pressed', 'aria-checked', 'aria-expanded'] });
+    var destroy = cleanup(el, 'squash', bag, function () { mo.disconnect();
       el.classList.remove('swm-ix-squash', 'is-pressed', 'is-on');
     });
     register(el, 'squash', destroy);
@@ -89,6 +93,7 @@
     var duration = Math.max(400, +(opts.duration || el.getAttribute('data-swm-hold') || 1200));
     var bag = [], raf = 0, start = 0, holding = false, armed = false, executing = false;
     el.classList.add('swm-ix-hold');
+    if (!el.title) el.title = 'Mantén pulsado para confirmar';
     var bar = document.createElement('span');
     bar.className = 'swm-ix-hold-bar'; bar.setAttribute('aria-hidden', 'true');
     el.appendChild(bar);
@@ -185,8 +190,11 @@
   /* 04 — Tab Pill Glide: animated indicator over EXISTING tab groups.
      Real navigation/active state stay owned by the page; keyboard arrows
      move focus (and activate button-tabs), RTL-aware via offset geometry. */
+  var tabStates = new WeakMap();
   function tabPill(container) {
-    if (!container || registry.get(container)?.has('tabs')) return null;
+    if (!container) return null;
+    var existing = tabStates.get(container);
+    if (existing) { existing.repair(); return existing.api; }
     var tabs = Array.prototype.slice.call(
       container.querySelectorAll('[role="tab"],button,a'));
     tabs = tabs.filter(function (t) { return !t.classList.contains('swm-ix-pill'); });
@@ -210,9 +218,17 @@
       pill.style.transform = 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)';
       pill.style.opacity = '1';
     }
-    tabs.forEach(function (t, i) {
+    var bound = new WeakSet();
+    function bindTabs() {
+      tabs = Array.prototype.slice.call(
+        container.querySelectorAll('[role="tab"],button,a'))
+        .filter(function (t) { return !t.classList.contains('swm-ix-pill'); });
+      tabs.forEach(function (t) { if (!bound.has(t)) { bound.add(t); bindTab(t); } });
+    }
+    function bindTab(t) {
       on(t, 'click', function () { setTimeout(place, 0); }, null, bag);
       on(t, 'keydown', function (e) {
+        var i = tabs.indexOf(t);
         var rtl = getComputedStyle(container).direction === 'rtl';
         var next = null;
         if (e.key === 'ArrowRight') next = rtl ? i - 1 : i + 1;
@@ -225,20 +241,34 @@
         target.focus();
         if (target.getAttribute('role') === 'tab' && target.tagName === 'BUTTON') target.click();
       }, null, bag);
-    });
+    }
+    bindTabs();
     var mo = new MutationObserver(function () { place(); });
     mo.observe(container, { attributes: true, subtree: true,
       attributeFilter: ['aria-selected', 'class', 'aria-current'] });
+    // Pages re-render tab lists via innerHTML (alumnos/tareas), which wipes
+    // the pill and replaces tab buttons: repair instead of dying silently.
+    function repair() {
+      if (!container.contains(pill)) container.prepend(pill);
+      bindTabs(); place();
+    }
+    var childMo = new MutationObserver(function () {
+      if (!container.contains(pill)) repair();
+    });
+    childMo.observe(container, { childList: true });
     var ro = ('ResizeObserver' in window) ? new ResizeObserver(place) : null;
     if (ro) ro.observe(container);
     on(window, 'resize', place, null, bag);
     requestAnimationFrame(place);
     var destroy = cleanup(container, 'tabs', bag, function () {
-      mo.disconnect(); if (ro) ro.disconnect();
+      mo.disconnect(); childMo.disconnect(); if (ro) ro.disconnect();
       pill.remove(); container.classList.remove('swm-ix-tabs');
+      tabStates.delete(container);
     });
     register(container, 'tabs', destroy);
-    return { destroy: destroy, refresh: place };
+    var api = { destroy: destroy, refresh: place };
+    tabStates.set(container, { repair: repair, api: api });
+    return api;
   }
 
   /* 05 — Skeleton Handoff: content-shaped placeholders with honest
@@ -346,12 +376,16 @@
       return Promise.resolve().then(fn).then(function (v) {
         setState('success', labels.success || 'Guardado ✓');
         announce(labels.success || 'Guardado.');
-        setTimeout(function () { setState('idle'); }, 1800);
+        setTimeout(function () {
+          if (el.getAttribute('data-swm-ix-state') === 'success') setState('idle');
+        }, 1800);
         return v;
       }, function (err) {
         setState('error', labels.error || 'No se guardó. Reintenta');
         announce(labels.error || 'No se pudo guardar.');
-        setTimeout(function () { setState('idle'); }, 2600);
+        setTimeout(function () {
+          if (el.getAttribute('data-swm-ix-state') === 'error') setState('idle');
+        }, 2600);
         throw err;
       });
     }
@@ -409,17 +443,27 @@
     });
     mo.observe(trigger, { attributes: true, attributeFilter: ['aria-expanded'] });
     mo.observe(panel, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+    // Capture phase + stopPropagation: pages may have their own menu key
+    // handlers; without single ownership ArrowDown moved focus twice
+    // (verified on homepage niveles menu, D79 audit probe).
     on(document, 'keydown', function (e) {
       if (!isOpen()) return;
-      if (e.key === 'Escape') { trigger.click(); trigger.focus(); }
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        var list = items(); if (!list.length) return;
-        e.preventDefault();
-        var i = list.indexOf(document.activeElement);
-        var n = e.key === 'ArrowDown' ? i + 1 : i - 1;
-        list[(n + list.length) % list.length].focus();
+      // Only own keys when focus is on the trigger or inside the panel:
+      // Escape/arrows in a search input must reach the input (audit fix).
+      if (!panel.contains(document.activeElement) &&
+          document.activeElement !== trigger) return;
+      if (e.key === 'Escape') {
+        e.preventDefault(); e.stopPropagation();
+        trigger.click(); trigger.focus(); return;
       }
-    }, null, bag);
+      if (['ArrowDown', 'ArrowUp', 'Home', 'End'].indexOf(e.key) < 0) return;
+      var list = items(); if (!list.length) return;
+      e.preventDefault(); e.stopPropagation();
+      var i = list.indexOf(document.activeElement);
+      var n = e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1
+        : e.key === 'ArrowDown' ? i + 1 : i - 1;
+      list[(n + list.length) % list.length].focus();
+    }, true, bag);
     on(document, 'pointerdown', function (e) {
       if (isOpen() && !panel.contains(e.target) && !trigger.contains(e.target)) {
         trigger.click();
@@ -437,17 +481,22 @@
      search logic itself is untouched (no second search implementation). */
   function searchExpand(input) {
     if (!input || registry.get(input)?.has('search')) return null;
-    var wrap = input.closest('.swm-gsearch,.search,.search-wrap,form') || input.parentElement;
+    var wrap = input.closest('.swm-gsearch,.search,.search-wrap') || input.parentElement;
     if (!wrap) return null;
     var bag = [];
     wrap.classList.add('swm-ix-search');
-    var clear = document.createElement('button');
-    clear.type = 'button'; clear.className = 'swm-ix-search-clear';
-    clear.setAttribute('aria-label', 'Borrar búsqueda');
-    clear.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
-    clear.hidden = !input.value;
-    wrap.appendChild(clear);
-    function syncClear() { clear.hidden = !input.value; }
+    // Never duplicate a clear control the page already owns (alumnos
+    // #clearSearch): enhance expansion/Escape only in that case.
+    var pageClear = wrap.querySelector(
+      '#clearSearch,button[aria-label="Limpiar búsqueda"],button[aria-label="Borrar búsqueda"]');
+    var clear = pageClear || document.createElement('button');
+    if (!pageClear) {
+      clear.type = 'button'; clear.className = 'swm-ix-search-clear';
+      clear.setAttribute('aria-label', 'Borrar búsqueda');
+      clear.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+    }
+    if (!pageClear) { clear.hidden = !input.value; wrap.appendChild(clear); }
+    function syncClear() { if (!pageClear) clear.hidden = !input.value; }
     on(input, 'focus', function () { wrap.classList.add('is-expanded'); }, null, bag);
     on(input, 'blur', function () {
       setTimeout(function () { if (!wrap.contains(document.activeElement)) wrap.classList.remove('is-expanded'); }, 120);
@@ -459,13 +508,14 @@
         input.dispatchEvent(new Event('input', { bubbles: true }));
       } else if (e.key === 'Escape') { input.blur(); }
     }, null, bag);
-    on(clear, 'click', function () {
+    if (!pageClear) on(clear, 'click', function () {
       input.value = ''; syncClear();
       input.dispatchEvent(new Event('input', { bubbles: true }));
       input.focus();
     }, null, bag);
     var destroy = cleanup(input, 'search', bag, function () {
-      clear.remove(); wrap.classList.remove('swm-ix-search', 'is-expanded');
+      if (!pageClear) clear.remove();
+      wrap.classList.remove('swm-ix-search', 'is-expanded');
     });
     register(input, 'search', destroy);
     return destroy;
@@ -518,11 +568,12 @@
     var bag = [];
     el.classList.add('swm-ix-heart');
     if (!el.querySelector('.swm-ix-heart-svg')) {
-      el.innerHTML = '<svg class="swm-ix-heart-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' +
+      // Prepend the SVG; never wipe an existing label/content.
+      el.insertAdjacentHTML('afterbegin', '<svg class="swm-ix-heart-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' +
         '<defs><clipPath id="swm-ix-heart-clip-' + Math.random().toString(36).slice(2, 8) + '">' +
         '<path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21Z" transform="scale(.92) translate(1,0)"/></clipPath></defs>' +
         '<path class="swm-ix-heart-outline" d="M12 20.5s-7-4.4-9.3-8.7C1.2 8.9 3 5.5 6.1 5.5c1.9 0 3.2 1 4 2.2l1.9 2.6 1.9-2.6c.8-1.2 2.1-2.2 4-2.2 3.1 0 4.9 3.4 3.4 6.3C19 16.1 12 20.5 12 20.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
-        '<rect class="swm-ix-heart-fill" x="0" y="24" width="24" height="24"/></svg>';
+        '<rect class="swm-ix-heart-fill" x="0" y="24" width="24" height="24"/></svg>');
       var clip = el.querySelector('clipPath');
       el.querySelector('.swm-ix-heart-fill')
         .setAttribute('clip-path', 'url(#' + clip.id + ')');
@@ -551,7 +602,11 @@
      known existing controls are enhanced in place, never duplicated. */
   function init(root) {
     root = root || document;
-    var q = function (sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+    var q = function (sel) {
+      var found = Array.prototype.slice.call(root.querySelectorAll(sel));
+      if (root.nodeType === 1 && root.matches && root.matches(sel)) found.unshift(root);
+      return found;
+    };
     q('[data-swm-toggle],#swm-theme-btn,.swm-theme-btn,[role="switch"]').forEach(toggleSquash);
     q('[data-swm-hold]').forEach(function (el) { holdToConfirm(el); });
     q('[data-swm-magnetic]').forEach(function (el) { magnetic(el); });
@@ -589,7 +644,7 @@
     // enhance once, idempotently; never fight the page's own rendering.
     var pending = false;
     var SELECTOR = '[data-swm-toggle],[data-swm-hold],[data-swm-magnetic],' +
-      '[data-swm-tabs],[role="tablist"],.tabs,[data-swm-skeleton],[data-swm-progress],' +
+      '[data-swm-tabs],[role="tablist"],[role="tab"],.tabs,[data-swm-skeleton],[data-swm-progress],' +
       '[aria-haspopup][aria-controls],[data-global-search],input#q,' +
       '[data-swm-tilt],[data-swm-heart],[role="switch"],#swm-theme-btn';
     var mo = new MutationObserver(function (records) {
@@ -607,13 +662,16 @@
       });
       if (!relevant) return;
       pending = true;
-      setTimeout(function () {
+      // Microtask, not a throttle delay: a dynamically rendered hold button
+      // (Revocar/Eliminar) must be guarded before the user can click it.
+      // A 400ms window let a plain click execute unguarded (audit probe).
+      queueMicrotask(function () {
         mo.disconnect();
         try { init(document); } finally {
           pending = false;
           if (document.body) mo.observe(document.body, { childList: true, subtree: true });
         }
-      }, 400);
+      });
     });
     if (document.body) mo.observe(document.body, { childList: true, subtree: true });
   }

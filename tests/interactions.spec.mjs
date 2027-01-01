@@ -183,3 +183,79 @@ test('axe: homepage + profesor have no critical violations', async ({ page }) =>
     expect(critical, path + ': ' + critical.map((v) => v.id).join(',')).toEqual([]);
   }
 });
+
+test('D79 audit: menu ArrowDown moves exactly one step (single ownership)', async ({ page }) => {
+  await page.goto('/');
+  test.skip(!(await page.locator('.levels-btn').isVisible()), 'niveles menu is desktop chrome');
+  await page.waitForFunction(() => window.SWMInteractions && document.querySelector('[data-swm-ix-menu]'));
+  const r = await page.evaluate(async () => {
+    const btn = document.querySelector('.levels-btn');
+    btn.click();
+    await new Promise((res) => setTimeout(res, 250));
+    const links = [...document.querySelectorAll('#niveles-menu a')];
+    links[0].focus();
+    document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+    await new Promise((res) => setTimeout(res, 80));
+    return links.indexOf(document.activeElement);
+  });
+  expect(r).toBe(1);
+});
+
+test('D79 audit: dynamic hold button guarded before click, visible hint', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => window.SWMInteractions);
+  const r = await page.evaluate(async () => {
+    window.__race = 0;
+    const b = document.createElement('button');
+    b.textContent = 'Eliminar race'; b.setAttribute('data-swm-hold', '500');
+    b.addEventListener('click', () => window.__race++);
+    document.body.appendChild(b);
+    await new Promise((res) => setTimeout(res, 50)); // next task: user-click timing
+    const enhanced = b.hasAttribute('data-swm-ix-hold');
+    b.click();
+    return { enhanced, executions: window.__race, title: b.title };
+  });
+  expect(r.enhanced).toBe(true);
+  expect(r.executions).toBe(0);
+  expect(r.title).toMatch(/Mantén pulsado/);
+});
+
+test('D79 audit: tab pill survives innerHTML re-render; init(root); heart label', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => window.SWMInteractions);
+  const r = await page.evaluate(async () => {
+    const nav = document.createElement('nav');
+    nav.className = 'tabs'; nav.setAttribute('role', 'tablist');
+    const render = (sel) => { nav.innerHTML = [0, 1, 2].map((i) =>
+      `<button type="button" role="tab" class="${i === sel ? 'on' : ''}" aria-selected="${i === sel}">T${i}</button>`).join(''); };
+    render(0); document.body.appendChild(nav);
+    window.SWMInteractions.init(document);
+    await new Promise((res) => setTimeout(res, 200));
+    const before = nav.querySelectorAll('.swm-ix-pill').length;
+    render(1);
+    await new Promise((res) => setTimeout(res, 300));
+    const after = nav.querySelectorAll('.swm-ix-pill').length;
+    const b = document.createElement('button');
+    b.setAttribute('data-swm-hold', '500'); document.body.appendChild(b);
+    window.SWMInteractions.init(b);
+    const rootEnhanced = b.hasAttribute('data-swm-ix-hold');
+    const h = document.createElement('button');
+    h.setAttribute('data-swm-heart', ''); h.setAttribute('aria-label', 'Favorito');
+    h.innerHTML = '<span class="lbl">Guardar</span>'; document.body.appendChild(h);
+    window.SWMInteractions.init(document);
+    return { before, after, rootEnhanced, label: !!h.querySelector('.lbl') };
+  });
+  expect(r).toEqual({ before: 1, after: 1, rootEnhanced: true, label: true });
+});
+
+test('D79 audit: alumnos search has no duplicate clear button', async ({ page }) => {
+  await page.goto('/app/alumnos/');
+  await page.waitForFunction(() => window.SWMInteractions && document.querySelector('[data-swm-ix-search]'));
+  await page.waitForTimeout(800);
+  const r = await page.evaluate(() => ({
+    localSearchButtons: document.querySelectorAll('.search button').length,
+    pageClear: document.querySelectorAll('#clearSearch').length,
+  }));
+  expect(r.pageClear).toBe(1);
+  expect(r.localSearchButtons).toBe(1);
+});

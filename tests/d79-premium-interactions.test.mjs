@@ -84,3 +84,19 @@ test('D79 no new production dependency', () => {
   assert.equal(pkg.devDependencies['@playwright/test'], '1.66.1');
   assert.equal(pkg.devDependencies['@axe-core/playwright'], '4.14.1');
 });
+
+test('D79 audit repair guards (menu ownership, hold race, pill repair, no dup clear)', () => {
+  const js = read('assets/swm-interactions.js');
+  assert.match(js, /queueMicrotask/); // no throttle window before hold guard
+  assert.doesNotMatch(js, /setTimeout\(function \(\) \{\s+mo\.disconnect/);
+  assert.match(js, /stopPropagation/); // single menu key ownership
+  assert.match(js, /childMo/); // tab pill repair on innerHTML re-render
+  assert.match(js, /pageClear/); // never duplicate page-owned clear button
+  assert.match(js, /root\.matches\(sel\)/); // init(root) enhances root itself
+  assert.match(js, /insertAdjacentHTML\('afterbegin'/); // heart preserves label
+  assert.match(js, /Mantén pulsado para confirmar'/); // visible hold hint (title)
+  const sync = read('tools/sync-skills.mjs');
+  assert.match(sync, /orphan-mirror/); // drift check sees stale mirrors
+  const oss = read('docs/RECURSOS-GITHUB.md');
+  assert.doesNotMatch(oss, /WAAPI-style transforms/);
+});

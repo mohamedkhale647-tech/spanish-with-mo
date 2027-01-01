@@ -865,3 +865,28 @@ Conflicts named: C1/C2, fake preview data, Tailwind, Gmail auth,
 stacked home vs one-page-one-function — none adopted silently.
 Regression: tests/d78-reference-redesign.test.mjs. Status: IMPLEMENTED
 + TESTED + VISUALLY VERIFIED local synthetic; NOT PUSHED/MERGED/DEPLOYED.
+
+## D79 audit defects (2027-01-01, independent audit of c861108/f1845eb)
+Route: homepage menu, alumnos/tareas dynamic lists, search, engine API.
+Expected: one arrow step per keypress; hold guard before any click; tab
+pill survives page re-renders; no duplicated clear button; init(root)
+enhances root; heart preserves label. Actual (browser probes, before):
+menu ArrowDown moved focus 2 steps (page+engine handlers); dynamically
+rendered hold button executed on plain click inside the 400ms observer
+throttle; pill wiped by innerHTML re-render and never recreated
+(registry); alumnos search had page #clearSearch + engine clear (2);
+init(root) missed root itself; liquidHeart wiped existing label; hold had
+no visible hint (sr-only only); skill/OSS docs overstated size/WAAPI;
+sync-skills --check blind to orphan mirrors/extra files.
+Root cause: dual key-handler ownership; throttle delay in front of a
+safety guard; no re-render repair; no page-owned-control detection.
+Fix: capture-phase single menu key ownership (+Home/End), microtask
+enhancement, tabPill repair/rebind, page-clear detection, init root
+match, heart prepend, hold title + bar behind text, squash aria observer,
+progress timeout state guards, search padding only when clear visible,
+tilt will-change on hover, sync orphan detection, doc corrections.
+Regression: tests/d79-premium-interactions.test.mjs guards +
+tests/interactions.spec.mjs probes (menu single-step, hold race, pill
+re-render, duplicate clear, init root, heart label).
+Status: IMPLEMENTED+TESTED in isolated Preview repair; NOT MERGED, NOT
+PRODUCTION, NOT OWNER VERIFIED/ACCEPTED; authenticated interiors NOT RUN.
