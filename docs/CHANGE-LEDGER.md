@@ -68,3 +68,13 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   feature/panel-reference-redesign-local; swm-reference.css tokens/shell/
   components on 11 internal pages, profesor header actions; d78 5/5;
   NOT pushed/merged/deployed; owner measurement pending.
+- D79 premium interactions (2027-01-01): local branch
+  feature/premium-interactions-20270101 from c447009 (D78, NOT owner
+  accepted; inherits D78 + PR#5 candidate, merge blocked until D78
+  measurement + migration gate); one engine assets/swm-interactions.js,
+  tokens in swm-design-system.css, permanent skill
+  .agents/skills/swm-premium-ui-interactions + generated mirror, AGENTS/
+  docs/SKILL/session-standard enforcement, OSS register; LOCAL ONLY,
+  NOT pushed/merged/deployed/owner verified/accepted. Evidence:
+  tests/d79-premium-interactions.test.mjs + tests/interactions.spec.mjs,
+  screenshots ~/workspace/your_files/swm-premium-interactions/.

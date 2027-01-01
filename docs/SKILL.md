@@ -166,3 +166,12 @@ Canonical: `docs/LESSONS-LEARNED.md`. Read it before every task; record new defe
   (regression+QA, diff, rollback, served-version check); data/DNS/
   payments/auth-weakening/schema/Firebase/secrets need separate explicit
   approval. Reconcile file-by-file, never blind-merge Preview/synthetic.
+
+## Premium interactions (D79, 2027-01-01)
+Estándar permanente y obligatorio: `.agents/skills/swm-premium-ui-interactions/SKILL.md`
+(10 interacciones, motor único `assets/swm-interactions.js`, tokens en
+`assets/swm-design-system.css`). Aplica a lecciones/sesiones A1/A2/B1,
+paneles profesor/alumno, catálogo, navegación, formularios, ejercicios,
+evaluación y pizarra. Sin duplicar búsqueda/tema/menú/tabs, sin éxito falso,
+sin datos fabricados, RTL + reduced-motion + teclado siempre. Espejo
+`.github/skills/` generado, nunca editado a mano; `--check` drift=0.

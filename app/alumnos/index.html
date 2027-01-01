@@ -263,7 +263,7 @@ html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
  <h1>Gestión de alumnos</h1>
  <p class="sub" id="subtitle">Alumnos, solicitudes, roles y grupos · datos reales de tu cuenta</p>
  <nav class="tabs" id="tabs" role="tablist" aria-label="Vistas de gestión"></nav>
- <section id="view" role="tabpanel" aria-live="polite"></section>
+ <section id="view" role="tabpanel" aria-live="polite" data-swm-skeleton="3"></section>
  <p class="em" id="footNote"></p>
 </main>
 </div></div>
@@ -677,7 +677,7 @@ function viewRoles(){
  if(staffRoles===null){loadRoles();return `<div class="card"><h2>Roles</h2><p class="em">Cargando roles de tu cuenta…</p></div>`}
  const list=staffRoles.length?`<div class="list">`+staffRoles.map(r=>`<div class="item"><div class="grow"><b>${esc(r.email)}</b>
   <div class="em">${esc(r.role==="unknown"?"Sin confirmar":r.role)}${r.allowedGroups.length?" · grupos: "+r.allowedGroups.map(id=>esc((groupOfId(id)||{}).name||"Grupo sin confirmar")).join(", "):""}${r.active?"":" · inactivo"}</div></div>
-  ${r.role==="owner"?`<span class="badge">owner fijo</span>`:r.role==="unknown"?`<span class="badge">Sin confirmar</span>`:`<button class="btn sm" type="button" data-revoke-role="${esc(r.email)}"${d1Guard()}>Revocar</button>`}</div>`).join("")+"</div>"
+  ${r.role==="owner"?`<span class="badge">owner fijo</span>`:r.role==="unknown"?`<span class="badge">Sin confirmar</span>`:`<button class="btn sm" type="button" data-revoke-role="${esc(r.email)}" data-swm-hold="1200"${d1Guard()}>Revocar</button>`}</div>`).join("")+"</div>"
   :rolesError?`<div class="load-alert" role="alert"><b>Roles no cargados.</b> No significa que no haya roles staff. <button class="btn sm" type="button" id="retryRoles">Reintentar</button></div>`
   :`<p class="em">Sin roles staff todavía. Asigna el primero abajo.</p>`;
  return loadAlertHtml(rolesError&&staffRoles.length?["algunos roles"]:[])+`<div class="card"><h2>Roles y acceso</h2>
@@ -1123,4 +1123,4 @@ render();
 </script>
 <script type="module" src="../teacher-shell.js?v=20261230-d61"></script>
 <script type="module" src="/assets/swm-placement-teacher.js?v=20261229-placementshape1"></script>
-<script src="/assets/swm-contract.js?v=20261230-d61" defer></script><!-- swm-teacher-audio-visible-20261229 --></body></html>
+<script src="/assets/swm-contract.js?v=20261230-d61" defer></script><!-- swm-teacher-audio-visible-20261229 --><script src="/assets/swm-interactions.js?v=20270101-d79" defer></script></body></html>

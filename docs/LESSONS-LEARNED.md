@@ -234,3 +234,13 @@ String concatenation binds tighter than `||`: an unparenthesised fallback in inn
   evidence, not data or IA authority; C1/C2/fake rows/framework in the
   image never override project rules. One late CSS layer with named
   specificity fixes beats editing every page's inline styles.
+
+## D79 interaction engine observer ping-pong (2027-01-01)
+A body-wide MutationObserver that re-inits on any childList change can
+starve the main thread when page shells re-render on click and the engine
+injects nodes (pill/clear/bar): observer → init → injected node → observer.
+Guard: react only to genuinely new enhanceable controls, ignore own
+`swm-ix-*` nodes, disconnect during init, throttle. Same for menu
+open-state observers: act only on open/close transitions, because place()
+mutates style/class. Regression: tests/interactions.spec.mjs (plain-button
+click + heart/hold keyboard paths froze before the fix, pass after).

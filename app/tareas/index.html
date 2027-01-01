@@ -201,7 +201,7 @@ html[data-swm-theme="dark"] .grid .msg[role="alert"]{background:#000;color:#FFB4
 <label for="ftype">Tipo: <select id="ftype"><option value="">Todos</option><option value="oral">Orales</option><option value="escrita">Escritas</option></select></label>
 <label for="sort">Ordenar: <select id="sort"><option value="pend">Pendientes primero</option><option value="new">Más recientes</option><option value="old">Más antiguas</option><option value="nombre">Nombre</option></select></label></div></section>
 <div class="tabs" id="ftabs" role="group" aria-label="Filtrar entregas"></div>
-<section class="grid" id="grid" aria-label="Entregas"></section>
+<section class="grid" id="grid" aria-label="Entregas" data-swm-skeleton="3"></section>
 <p class="foot-note" id="footNote" role="status" aria-live="polite"></p>
 </section></main></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -380,13 +380,13 @@ function render(){captureDrafts();
   <div class="fb-row">
    <button type="button" class="btn" data-act="ai" aria-label="Borrador IA para ${esc(nameOf(s))} · ${esc(titleOf(x))}">Borrador IA</button>
    <button type="button" class="btn" data-act="rec" aria-pressed="false" aria-describedby="st-${esc(x.id)}" aria-label="Grabar comentarios para ${esc(nameOf(s))} · ${esc(titleOf(x))}">Grabar comentarios</button>
-   <button type="button" class="btn primary" data-act="send" aria-label="Enviar comentarios a ${esc(nameOf(s))} · ${esc(titleOf(x))}">Enviar al estudiante</button>
+   <button type="button" class="btn primary" data-act="send" data-swm-progress aria-label="Enviar comentarios a ${esc(nameOf(s))} · ${esc(titleOf(x))}">Enviar al estudiante</button>
    <button type="button" class="btn wa" data-act="wa" aria-label="WhatsApp para ${esc(nameOf(s))} · ${esc(titleOf(x))}">${phone?"WhatsApp":"WhatsApp (sin número)"}</button>
   </div>
   <div class="ctrl-row">
    <input type="number" min="0" max="10" step="0.5" aria-label="Nota 0 a 10 para ${esc(nameOf(s))}" inputmode="decimal" placeholder="Nota /10" id="sc-${esc(x.id)}" value="${score!=null?score:""}">
    <button type="button" class="btn" data-act="mark" aria-label="Guardar nota y comentarios de ${esc(nameOf(s))} · ${esc(titleOf(x))}">${done(x)?"Guardar nota y comentarios":"Marcar corregida"}</button>
-   <button type="button" class="btn danger" data-act="del" aria-label="Eliminar entrega de ${esc(nameOf(s))} · ${esc(titleOf(x))}">Eliminar entrega</button>
+   <button type="button" class="btn danger" data-act="del" data-swm-hold="1200" aria-label="Eliminar entrega de ${esc(nameOf(s))} · ${esc(titleOf(x))}">Eliminar entrega</button>
   </div><div class="em" id="st-${esc(x.id)}" role="status"></div></article>`}).join("")
   :`<div class="msg" ${loadErrors.length?'role="alert"':""}>${loadErrors.length?"No se pudo cargar: "+esc(loadErrors.join(", "))+". Los conteos visibles pueden estar incompletos.":"Sin entregas con este grupo/filtro. Los conteos son reales."}</div>`;
  $("footNote").textContent=(d1Mode?"Fuente: tu cuenta · ":"Fuente: la copia anterior (tu cuenta vacía o sin conexión) · ")+"Viendo "+gLabel+" · "+rows.length+" de "+all.length+" entrega(s) · comentarios guardados en la entrega y aviso al estudiante"+(loadErrors.length?" · conteos pueden estar incompletos: no se pudo cargar "+loadErrors.join(", "):"");
@@ -686,4 +686,4 @@ function sync(){var o=s.classList.contains('open');b.setAttribute('aria-expanded
 b.addEventListener('click',function(){setTimeout(sync,0)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&s.classList.contains('open')){s.classList.remove('open');sync();b.focus()}});})();</script>
 <!-- swm-teacher-audio-visible-20261229 --><!-- swm-teacher-plain-visible-20261229 -->
-</body></html>
+<script src="/assets/swm-interactions.js?v=20270101-d79" defer></script></body></html>

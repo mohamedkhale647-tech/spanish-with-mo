@@ -748,3 +748,16 @@ Antes de cualquier tarea del brief, leer `docs/BRIEF-EXECUTION-TRACKER.md`, `doc
 
 ## Lessons learned (Mohamed, 2026-12-30)
 Antes de cualquier tarea/prompt futuro leer `docs/LESSONS-LEARNED.md` (único documento canónico) + skills aplicables + `docs/DEFECT-REGISTER.md`; todo prompt futuro debe instruir esa herencia. Defecto nuevo = registrar allí + defect register + skill + regression guard en el mismo batch. Repetir un error documentado exige explicar por qué falló la prevención y arreglarla.
+
+## Premium interactions — skill obligatoria (D79, 2027-01-01)
+Toda persona/agent que cree o modifique lecciones A1/A2/B1, páginas de
+sesión, paneles de profesor/alumno, catálogo de cursos, navegación,
+formularios, ejercicios interactivos, evaluación o pizarra DEBE leer y
+seguir `.agents/skills/swm-premium-ui-interactions/SKILL.md` antes de tocar
+la UI. Un solo motor (`assets/swm-interactions.js`), tokens/clases en el
+único dueño de diseño (`assets/swm-design-system.css`), sin sistemas
+duplicados de búsqueda/tema/menú/tabs, sin dependencia runtime nueva sin
+aprobación de Mohamed, hold-to-confirm = capa UI (nunca autorización),
+skeleton/progreso siempre honestos (sin datos fabricados ni éxito falso),
+tilt/magnetic solo decorativos de escritorio. Espejo `.github/skills/`
+generado con `node tools/sync-skills.mjs`; `--check` drift=0 obligatorio.

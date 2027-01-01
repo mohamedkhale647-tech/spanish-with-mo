@@ -381,3 +381,24 @@ Installed pinned devDependencies only; .assetsignore excludes node_modules/packa
 | React Bits | MIT+Commons Clause | React, some WebGL/canvas | STUDY pattern | one native micro-interaction |
 | Animate UI | MIT+Commons Clause | React/Tailwind/Motion/Radix | STUDY timing | details/tabs/dialog native ARIA |
 No ADOPT now. Any production dependency needs Mohamed approval, bundle measure, 390/keyboard/reduced/RTL tests and notices. Commons Clause components must not be sold/redistributed as components; Pro/Motion+ excluded.
+
+## Premium interactions — recursos evaluados (D79, 2027-01-01)
+Restricción: vanilla HTML/CSS/JS en Cloudflare, sin React/Tailwind. Ninguna
+dependencia de producción nueva fue aprobada ni instalada en D79; nativo
+primero. Estados exactos: Consulted ≠ Recommended ≠ Approved ≠ Installed ≠
+Implemented ≠ Rejected.
+
+| Recurso | Fuente oficial | Licencia | Mantenimiento | Bundle | Accesibilidad | ¿Necesario? / uso exacto | Estado |
+|---|---|---|---|---|---|---|---|
+| AutoAnimate | github.com/formkit/auto-animate | MIT | v0.11.0 (2026-11-23), activo | ~3.2–4 kB gzip (terceros; oficial no verificable) | Docs no garantizan reduced-motion: gate manual obligatorio | Solo listas que mutan (resultados/filtros); el motor nativo cubre D79 | Consulted / Recommended (scoped, optional) — NOT installed |
+| Floating UI | github.com/floating-ui/floating-ui | MIT | @floating-ui/dom 1.8.1 (2026-12-18), activo | módulos ~0.1–2.5 kB; tree-shaking exige bundler | Solo posicionamiento en vanilla; foco/ARIA siguen siendo código propio | Solo si un menú necesita flip/shift que CSS no resuelva | Consulted — NOT adopted |
+| Motion | github.com/motiondivision/motion | MIT (core; Motion+ es licencia de pago aparte) | Activo, cadencia mayor rápida (15.x) | mini ~3.2 kB, completo ~22 kB | Sin garantía reduced-motion verificada en vanilla | Ninguna feature lo necesita; WAAPI/CSS cubren | Rejected |
+| Lucide | github.com/lucide-icons/lucide | ISC (subset Feather: MIT) | Muy activo, miles de iconos | SVG inline = 0 JS; paquete JS nunca entero | Icono decorativo aria-hidden; el control lleva el nombre | Sí: iconos únicos nav/acciones como SVG inline (patrón ya usado) | Recommended (inline SVG only) — JS package Rejected |
+| Playwright | github.com/microsoft/playwright | Apache-2.0 | Microsoft, activo | 0 bytes producción (dev-only) | Emula teclado/foco/reduced-motion | Tests D79 + regresión | Installed (dev-only, @playwright/test 1.66.1) + Implemented en tests |
+| axe-core | github.com/dequelabs/axe-core | MPL-2.0 | Activo | 0 bytes producción (dev-only) | Reglas WCAG automáticas; no sustituye teclado/SR manual | Auditoría superficies tocadas | Installed (dev-only, @axe-core/playwright 4.14.1) + Implemented en tests |
+
+Nativo (0 kB, sin licencia): WAAPI `Element.animate`, CSS transitions/
+`:has()`, Popover API, View Transitions y `prefers-reduced-motion`
+(MDN, baseline amplio; View Transitions/Popover con feature-detect y
+fallback instantáneo). D79 implementa con CSS + rAF + WAAPI-style transforms
+y gate manual de reduced-motion: **Implemented (native)**.

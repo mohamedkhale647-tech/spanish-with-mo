@@ -22,3 +22,8 @@
 - One teacher shell + one student shell, same sidebar/icons/buttons,
   current marked; mobile 390px first. Owner screenshot = regression
   criterion (defect row + executable guard), not a cosmetic note.
+
+## Premium interactions (D79, 2027-01-01)
+Tokens `--swm-ix-*` y clases `.swm-ix-*` viven en el dueño único
+`assets/swm-design-system.css`; motor en `assets/swm-interactions.js`;
+estándar obligatorio en `.agents/skills/swm-premium-ui-interactions/SKILL.md`.

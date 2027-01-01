@@ -24,7 +24,7 @@ const DESTINATIONS = [
 const EXACT_ASSETS = [
   "app/student.css", "assets/swm-pages.css", "assets/swm-theme.css", "assets/swm-design-system.css",
   "assets/swm-type.css", "assets/swm-contract.css", "assets/swm-contract.js",
-  "assets/swm-nav.js", "assets/swm-store.js", "assets/swm-i18n.js",
+  "assets/swm-nav.js", "assets/swm-interactions.js", "assets/swm-store.js", "assets/swm-i18n.js",
   "assets/swm-ia.css", "assets/swm-ia.js", "assets/swm-auth.css",
   "assets/swm-redirect.css", "assets/swm-redirect.js",
   "assets/swm-session-shell.css", "assets/swm-session-shell.js",

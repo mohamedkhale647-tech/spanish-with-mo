@@ -159,3 +159,14 @@ gap 6px, fondo `#C99A2E`, texto `#0F2744`, 11px/700, padding
 2px 8px, radio 999px, margin-bottom 8px; móvil <=1024px steps y
 order en 2 columnas; `.floating-dock.is-hidden` opacity 0,
 pointer-events none, translateY(16px).
+
+## Interacciones premium en sesiones (D79, 2027-01-01)
+Toda sesión nueva A1/A2/B1 hereda el motor central
+`assets/swm-interactions.js` y sigue
+`.agents/skills/swm-premium-ui-interactions/SKILL.md`: squash en
+toggles/chips, tab pill en navegación de pasos, button-to-progress solo con
+resultado real del servidor, skeleton solo en listas asíncronas reales,
+menú/búsqueda mejorados donde ya existen. Prohibido tilt/magnetic en
+lectura/escucha/conversación/evaluación y validar respuestas abiertas
+automáticamente. Cada elemento interactivo declara propósito, estados,
+teclado, táctil, error y criterio de aceptación.
