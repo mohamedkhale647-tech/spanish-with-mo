@@ -64,3 +64,7 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   legacy Firestore fallback/merge from app/alumnos, one D1 load for
   list+6 KPIs, Todos/level/group-name consistency, Reintentar guards;
   d76 6/6; NOT merged/deployed; exact-commit approval pending (new head).
+- D78 reference redesign (2027-01-01): local branch
+  feature/panel-reference-redesign-local; swm-reference.css tokens/shell/
+  components on 11 internal pages, profesor header actions; d78 5/5;
+  NOT pushed/merged/deployed; owner measurement pending.

@@ -855,3 +855,13 @@ Route / 390x844+360x800. Repro: long marketing scroll and 8 full session cards w
   studentsOfAl/groupLabelAl extraction + static guards).
 - Status: IMPLEMENTED+TESTED candidate; NOT merged/deployed, NOT OWNER
   VERIFIED/ACCEPTED; authenticated interiors NOT TESTED.
+
+## D78 — Reference panel redesign (2027-01-01, owner image)
+Route: internal pages. Expected: reference aesthetic (light, thin cards,
+tabular KPIs, chips) unified. Actual: navy sidebar/heavy cards per page.
+Root cause: multiple CSS owners. Fix: assets/swm-reference.css single
+layer loaded last on 11 internal pages + profesor real-route actions.
+Conflicts named: C1/C2, fake preview data, Tailwind, Gmail auth,
+stacked home vs one-page-one-function — none adopted silently.
+Regression: tests/d78-reference-redesign.test.mjs. Status: IMPLEMENTED
++ TESTED + VISUALLY VERIFIED local synthetic; NOT PUSHED/MERGED/DEPLOYED.

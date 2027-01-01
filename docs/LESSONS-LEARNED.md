@@ -229,3 +229,8 @@ String concatenation binds tighter than `||`: an unparenthesised fallback in inn
   the read path in the same commit (data itself untouched), loading
   every KPI input in the one dataset load, and making «Todos» clear —
   not merely not set — dependent filter state in UI, store and URL.
+
+- D78 (PROVISIONAL): a reference screenshot is aesthetic/hierarchy
+  evidence, not data or IA authority; C1/C2/fake rows/framework in the
+  image never override project rules. One late CSS layer with named
+  specificity fixes beats editing every page's inline styles.
