@@ -236,7 +236,12 @@ test("D82.1 pending and invalid-credentials states never claim Entraste", async 
 test("D82.1 synthetic paths: email link saved/manual, SMS, Google, password", async ({ browser }) => {
   test.setTimeout(120000);
   const run = async (name, scenario, action, suffix = "") => {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    // Desktop UA explicit: sin esto el proyecto mobile-390 hereda UA
+    // Android, esMovil() elige signInWithRedirect y el popup sintetico
+    // nunca navega (timeout 120s, verificado 2027-01-02).
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 },
+      userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+      isMobile: false, hasTouch: false });
     const page = await context.newPage();
     const state = await setup(page, scenario);
     await openLogin(page, suffix);
