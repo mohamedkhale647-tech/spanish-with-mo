@@ -32,7 +32,10 @@
   --swm-header:64px;--swm-radius-sm:8px;--swm-radius:12px;--swm-radius-lg:16px;
   --swm-shadow-sm:0 1px 3px rgba(15,39,68,.07);
   --swm-shadow:0 12px 32px rgba(15,39,68,.13);
-  --swm-icon:20px;--swm-touch:44px;--swm-control:48px;
+  --swm-icon:20px;--swm-icon-sm:16px;--swm-icon-lg:24px;--swm-touch:44px;--swm-control:48px;
+  --swm-btn-h:48px;--swm-btn-h-sm:44px;--swm-btn-pad:11px 18px;--swm-btn-radius:12px;
+  --swm-border-w:1px;--swm-elev-1:var(--swm-shadow-sm);--swm-elev-2:var(--swm-shadow);
+  --swm-danger:#B42318;--swm-danger-hover:#912018;--swm-success-solid:#176B4D;--swm-success-hover:#12573D;
   --swm-motion:160ms ease;
 }
 html[data-swm-theme="dark"]{
@@ -98,14 +101,27 @@ html body :where(.grid,.cards,.kpis,.sessions-grid,.ia-grid){
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
   gap:var(--swm-space-4);align-items:stretch;
 }
+/* D80 authoritative button spec (single owner; theme/type/teacher/reference
+   must not redefine .btn base or variants). Plain .btn = primary CTA;
+   panel context (.content/.shell) plain .btn = surface, see reference.css. */
 html body :where(.btn,button.btn,a.btn,.button,.cta){
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:var(--swm-control)!important;padding:11px 18px!important;
-  border:1px solid transparent;border-radius:var(--swm-radius)!important;
+  min-height:var(--swm-btn-h)!important;padding:var(--swm-btn-pad)!important;
+  border:var(--swm-border-w) solid var(--swm-primary);border-radius:var(--swm-btn-radius)!important;
+  background:var(--swm-primary);color:var(--swm-bg)!important;
   font-family:var(--swm-font-body)!important;font-size:15px!important;font-weight:700!important;
-  line-height:1.2!important;text-decoration:none;cursor:pointer;
+  line-height:1.2!important;text-decoration:none;cursor:pointer;text-align:center;
   transition:background var(--swm-motion),border-color var(--swm-motion),color var(--swm-motion),transform var(--swm-motion);
 }
+html[data-swm-theme="dark"] body a.btn:not(.ghost):not(.secondary):not(.gold):not(.danger):not(.success),html[data-swm-theme="dark"] body button.btn:not(.ghost):not(.secondary):not(.gold):not(.danger):not(.success){background:#fff!important;border-color:#fff!important;color:#0F2744!important}
+html[data-swm-theme="dark"] body a.btn.ghost,html[data-swm-theme="dark"] body button.btn.ghost{background:#111!important;border-color:#3A3A3A!important;color:#fff!important}
+html body :where(.btn:hover,button.btn:hover,a.btn:hover){background:var(--swm-primary-hover)}
+html body :where(.btn:active,button.btn:active,a.btn:active){background:var(--swm-primary-active);transform:none}
+html body :where(.btn.secondary,.btn-secondary){background:var(--swm-secondary)!important;color:var(--swm-primary)!important;border-color:var(--swm-border)!important}
+html[data-swm-theme="dark"] body :where(.btn.secondary,.btn-secondary){color:#fff!important}
+html body :where(.btn.success,.btn-success){background:var(--swm-success-solid)!important;color:#fff!important;border-color:var(--swm-success-solid)!important}
+html body :where(.btn.success:hover,.btn-success:hover){background:var(--swm-success-hover)!important}
+html body :where(.btn.sm,button.btn.sm,a.btn.sm){min-height:var(--swm-btn-h-sm)!important;padding:8px 14px!important;font-size:14px!important}
 html body :where(.btn.navy,.btn.primary,.btn-primary,.cta-primary){
   background:var(--swm-primary)!important;color:var(--swm-bg)!important;border-color:var(--swm-primary)!important;
 }
@@ -117,18 +133,30 @@ html body :where(.btn.ghost,.btn.outline,.btn-secondary,.ghost){
   background:var(--swm-surface)!important;color:var(--swm-primary)!important;border-color:var(--swm-border-strong)!important;
 }
 html body :where(.btn.danger,.btn-destructive,.destructive){
-  background:var(--swm-error)!important;color:#fff!important;border-color:var(--swm-error)!important;
+  background:var(--swm-danger)!important;color:#fff!important;border-color:var(--swm-danger)!important;
 }
+html body :where(.btn.danger:hover,.btn-destructive:hover){background:var(--swm-danger-hover)!important}
 html body :where(.btn:hover,button.btn:hover,a.btn:hover){transform:translateY(-1px)}
+html body :where(.btn.gold:hover,.btn.accent:hover,.btn-gold:hover){background:#B8891F!important;border-color:#B8891F!important}
+html body :where(.btn.ghost:hover,.btn.outline:hover,.btn-secondary:hover){background:var(--swm-secondary)!important}
 html body :where(.btn:disabled,.btn[disabled],.btn[aria-disabled="true"],button:disabled){
-  opacity:.58;cursor:not-allowed;transform:none;
+  opacity:.58;cursor:not-allowed;transform:none;pointer-events:none;
 }
 html body :where(.btn[aria-busy="true"],button[aria-busy="true"]){cursor:progress;opacity:.78}
-html body :where(.icon-btn,.swm-icon-btn){min-width:var(--swm-touch);min-height:var(--swm-touch);padding:10px!important}
+html body :where(.icon-btn,.swm-icon-btn){display:inline-flex;align-items:center;justify-content:center;
+  width:var(--swm-touch);height:var(--swm-touch);min-width:var(--swm-touch);min-height:var(--swm-touch);padding:0!important;
+  border-radius:var(--swm-btn-radius);cursor:pointer}
+html body :where(button.chip,a.chip,button.tag,a.tag){min-height:var(--swm-touch)}
+/* D80 icon standard: Lucide geometry, 24 viewBox in markup, stroke 2,
+   round caps/joins, currentColor, sizes 16/20/24 only. */
 html body :where(svg.swm-icon,.nav svg,.btn svg,button svg,a svg){
   width:var(--swm-icon);height:var(--swm-icon);flex:0 0 var(--swm-icon);
-  stroke-width:1.9;vertical-align:middle;
+  stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  vertical-align:middle;
 }
+html body svg.swm-icon-sm{width:var(--swm-icon-sm);height:var(--swm-icon-sm);flex-basis:var(--swm-icon-sm)}
+html body svg.swm-icon-lg{width:var(--swm-icon-lg);height:var(--swm-icon-lg);flex-basis:var(--swm-icon-lg)}
+html[dir="rtl"] body :where(svg.swm-icon-dir,.swm-icon-dir svg){transform:scaleX(-1)}
 html body :where(input,select,textarea){
   min-height:var(--swm-control);width:100%;padding:11px 14px;
   border:1px solid var(--swm-border-strong);border-radius:var(--swm-radius);

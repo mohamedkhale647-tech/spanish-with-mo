@@ -90,3 +90,11 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   hidden by swm-ia; fixed at nav/theme/clase/homepage owners, cache
   20270102-d79r2 on scope pages, isolated Preview only; NOT merged/
   production/owner accepted. Evidence: d79-audit/header-fix/.
+- D80 design-system repair (2027-01-02, Preview branch only): button spec
+  consolidated in swm-design-system.css (secondary/success/danger-dark/
+  icon-btn/sm), duplicate .btn removed from theme/type/teacher-shell,
+  blanket dark button repaint removed (variant-safe), reference.css dark
+  attr data-theme→data-swm-theme + variant-safe panel buttons, burger
+  emoji→Lucide SVG x5, contrast collisions fixed (footer course, clase
+  .sub.ready, preview-wa dark, reserva gold CTA), cache 20270102-d80.
+  NOT merged/production/owner accepted.

@@ -14,7 +14,7 @@ test('D78 reference layer: tokens, identity, tabular KPI, 44px, dark true black'
 test('D78 shared shell layer linked last on all internal pages', () => {
   for (const p of PAGES) {
     const s = read(p);
-    assert.ok(s.includes('swm-reference.css?v=20270101-d78'), p);
+    assert.ok(s.includes('swm-reference.css?v=20270102-d80'), p);
     assert.ok(s.indexOf('swm-reference.css') > s.indexOf('swm-contract.css') || !s.includes('swm-contract.css'), p + ' reference after contract');
   }
 });

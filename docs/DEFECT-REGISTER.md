@@ -908,3 +908,10 @@ compact rows + menu restored as scrollable row; B1.1 span #E9CE7A.
 Regression: d79 header-fix guard test + probe matrix 390/1440 light/dark.
 Status: IMPLEMENTED+TESTED local; Preview push pending owner card;
 NOT MERGED/PRODUCTION/OWNER ACCEPTED.
+- D80 defects (2027-01-02): .btn defined 3x (DS 48/theme 44/type 40) with
+  owner imported first; dark blanket repaint destroyed variant hierarchy;
+  reference.css dark keyed on dead data-theme + .btn override killed
+  danger/primary on panel; theme .sub muted rule hit clase .sub.ready
+  (2.31:1); footer link rule made Ver B1.1 navy-on-navy (1.0:1);
+  preview-wa white-on-gold dark (2.58:1); reserva gold CTA cream-on-gold;
+  burger emoji x5. Fixed at owners; guard tests/d80-design-system.test.mjs.

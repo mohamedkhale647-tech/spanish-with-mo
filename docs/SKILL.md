@@ -175,3 +175,10 @@ paneles profesor/alumno, catálogo, navegación, formularios, ejercicios,
 evaluación y pizarra. Sin duplicar búsqueda/tema/menú/tabs, sin éxito falso,
 sin datos fabricados, RTL + reduced-motion + teclado siempre. Espejo
 `.github/skills/` generado, nunca editado a mano; `--check` drift=0.
+
+## Design system D80 (2027-01-02)
+Botones: dueño único `assets/swm-design-system.css`; variantes
+primary/navy/gold/secondary/ghost/success/danger/sm/icon-btn, 48/44px,
+contraste verificado claro+oscuro. Iconos Lucide inline 24/stroke2/
+currentColor 16/20/24, sin emoji-icono. Nada de redefinir `.btn` fuera
+del dueño ni repintado nocturno global. Detalle: `docs/DESIGN_SYSTEM.md`.

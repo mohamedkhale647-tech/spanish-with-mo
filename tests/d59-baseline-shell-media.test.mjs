@@ -4,8 +4,8 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const TEACHER=['profesor','alumnos','rendimiento','tareas','calendario','acceso','herramientas'];
 test('D59 cache versions + static nav fallback + original logo on all teacher pages',()=>{
  for(const t of TEACHER){const h=read(`app/${t}/index.html`);
-  assert.ok(h.includes('swm-theme.css?v=20261230-d61'),t+' theme css');
-  assert.ok(h.includes('teacher-shell.css?v=20261230-d62'),t+' shell css');
+  assert.ok(h.includes('swm-theme.css?v=20270102-d80'),t+' theme css');
+  assert.ok(h.includes('teacher-shell.css?v=20270102-d80'),t+' shell css');
   assert.ok(h.includes('swm-contract.js?v=20261230-d61'),t+' contract js');
   assert.ok(h.includes('href="/app/rendimiento/"'),t+' fallback nav');
   assert.ok(h.includes('/assets/logo-mo.png'),t+' logo');

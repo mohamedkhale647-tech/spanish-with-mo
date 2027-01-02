@@ -761,3 +761,14 @@ aprobación de Mohamed, hold-to-confirm = capa UI (nunca autorización),
 skeleton/progreso siempre honestos (sin datos fabricados ni éxito falso),
 tilt/magnetic solo decorativos de escritorio. Espejo `.github/skills/`
 generado con `node tools/sync-skills.mjs`; `--check` drift=0 obligatorio.
+
+## Design system — botones e iconos (D80, 2027-01-02)
+Un solo dueño de botones: `assets/swm-design-system.css` (plain `.btn` =
+primario; en panel, plain `.btn` = superficie vía reference.css excluyendo
+variantes). Prohibido redefinir `.btn` en theme/type/teacher-shell y prohibido
+repintar todos los botones de noche (variantes danger/gold/ghost conservan
+significado). Iconos Lucide inline: viewBox 24, stroke 2, currentColor,
+16/20/24px, sin emoji como icono, nombre accesible en icon-only. Atributo
+de tema: `data-swm-theme` (nunca `data-theme`). Antes de tocar UI leer
+`docs/DESIGN_SYSTEM.md` §D80 + skill de diseño; guard
+`tests/d80-design-system.test.mjs`.

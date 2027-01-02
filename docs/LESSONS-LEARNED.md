@@ -263,3 +263,9 @@ page white pills), or they produce white-on-white / black-on-black.
 A floating back pill must never mount where the header already carries
 a back link: one back control per page. swm-ia hides header menus on
 mobile assuming a burger; pages without one must restore their menu.
+- D80: a design-system file imported first is not authoritative if later
+  files redefine its components; blanket dark-mode repaint rules destroy
+  semantic variants and create white-on-white. Generic class names (.sub)
+  collide across pages — scope or exclude variants. A dark-token block
+  keyed on an attribute nothing sets (data-theme) is dead code that looks
+  like coverage. Guard: tests/d80-design-system.test.mjs.
