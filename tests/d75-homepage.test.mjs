@@ -27,7 +27,7 @@ test("homepage matches approved screenshot structure", () => {
 
 test("homepage responsive rules live in shared contract tokens", () => {
   assert.match(contract, /body\.swm-home header \.wrap\.nav\{padding:10px 24px!important;width:100%!important/);
-  assert.match(contract, /max-width:1280px/);
+  assert.match(contract, /max-width:1160px/);
   assert.match(contract, /min-width:761px\) and \(max-width:1024px/);
   assert.match(contract, /#0F2744|var\(--swm-navy\)/);
 });

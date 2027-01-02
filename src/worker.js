@@ -4530,7 +4530,7 @@ html[data-swm-theme=dark] .gate-primary{background:#fff;color:#0F2744}
 html[data-swm-theme=dark] .gate-divider{color:#94A3B8}
 html[data-swm-theme=dark] .gate-divider::before,html[data-swm-theme=dark] .gate-divider::after{border-color:#333}
 html[data-swm-theme=dark] .gate-foot{border-color:#2b2b2b;color:#94A3B8}
-</style><link rel="stylesheet" href="/assets/swm-design-system.css?v=20261231-d67"></head>
+</style><link rel="stylesheet" href="/assets/swm-design-system.css?v=20270102-d80r5"></head>
 <body><header class="gate-top"><div class="gate-top-in">
 <a class="gate-brand" href="/"><img src="/assets/logo-mo.png" alt="" aria-hidden="true"><span>Spanish with Mo</span></a>
 <a class="gate-back" id="backBtn" href="/">← <span id="backTxt">Volver a la app</span></a>
@@ -4549,6 +4549,7 @@ html[data-swm-theme=dark] .gate-foot{border-color:#2b2b2b;color:#94A3B8}
 <a id="homeBtn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span id="homeTxt">Ir al inicio</span></a>
 <a id="panelBtn" href="/panel/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span id="panelTxt">Mi panel</span></a>
 <a id="levelsBtn" href="/sesiones/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span id="levelsTxt">Ver niveles</span></a>
+<a id="requestBtn" href="/es/reserva/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span id="requestTxt">Solicitar acceso</span></a>
 </div></section></main>
 <footer class="gate-foot">© <span data-swm-year>2026</span> Spanish with Mo · <span id="footTxt">Centro de acceso para estudiantes</span></footer>
 <script>
@@ -4571,8 +4572,8 @@ themeBtn.addEventListener("click",function(){
 const L=localStorage.getItem("swm_lang")||"es";
 var langSel=document.getElementById("langSel");langSel.value=["es","en","ar"].includes(L)?L:"es";
 langSel.addEventListener("change",function(){try{localStorage.setItem("swm_lang",langSel.value)}catch(e){}location.reload();});
-const T={en:["Sign in to open your session","Checking your account…","Sign in with my email","My panel","See levels","Home","or continue to","Back to the app","Sign in","Student access center","Theme","Day","Night"],
-ar:["ادخل عشان تفتح جلستك","بنراجع حسابك…","الدخول بالإيميل","لوحتي","شوف المستويات","الصفحة الرئيسية","أو كمّل إلى","ارجع للتطبيق","ادخل","مركز دخول الطلاب","الوضع","نهاري","ليلي"]}[L];
+const T={en:["Sign in to open your session","Checking your account…","Sign in with my email","My panel","See levels","Home","or continue to","Back to the app","Sign in","Student access center","Theme","Day","Night","Request access"],
+ar:["ادخل عشان تفتح جلستك","بنراجع حسابك…","الدخول بالإيميل","لوحتي","شوف المستويات","الصفحة الرئيسية","أو كمّل إلى","ارجع للتطبيق","ادخل","مركز دخول الطلاب","الوضع","نهاري","ليلي","اطلب الدخول"]}[L];
 if(T){document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
 document.getElementById("t").textContent=T[0];document.getElementById("m").textContent=T[1];
 document.getElementById("loginTxt").textContent=T[2];
@@ -4583,6 +4584,7 @@ if(T[6])document.getElementById("dividerTxt").textContent=T[6];
 if(T[7])document.getElementById("backTxt").textContent=T[7];
 if(T[8])document.getElementById("enterBtn").textContent=T[8];
 if(T[9])document.getElementById("footTxt").textContent=T[9];
+if(T[13])document.getElementById("requestTxt").textContent=T[13];
 window.__gateTema=T[10];window.__gateDia=T[11];window.__gateNoche=T[12];paintTheme();}
 }catch(e){}
 </script>

@@ -68,7 +68,7 @@ test("D49 preserves identity/content boundaries", () => {
   const home = read("index.html");
   assert.ok(!home.includes("Build Your Future"));
   assert.ok(!css.includes("url(data:image"));
-  assert.match(css, /--swm-content:1240px;--swm-reading:74ch/);
+  assert.match(css, /--swm-content:1160px;--swm-reading:74ch/);
   assert.match(css, /\.libro-shell/);
   assert.match(css, /html\[dir="rtl"\]/);
 });

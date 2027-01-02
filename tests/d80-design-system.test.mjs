@@ -75,8 +75,8 @@ test('D80 home theme Día/Oscuro labels, Zoom card dark surface, B1.1 visible', 
   assert.match(theme, /html\[data-swm-theme="dark"\] body \.card\.hero-card\{background:#0D0D0D!important;border:1px solid #C99A2E!important/);
   assert.match(theme, /swm-design-system\.css\?v=20270102-d80r3/);
   const homeCss = read('assets/swm-home.css');
-  assert.match(homeCss, /#niveles a\.subcard:not\(\.off\)\{background:var\(--navy\)!important/);
-  assert.match(homeCss, /html\[data-swm-theme="dark"\] #niveles a\.subcard:not\(\.off\)\{background:#fff!important;border-color:#C99A2E!important\}/);
+  assert.match(homeCss, /#niveles a\.subcard:not\(\.off\)\{color:#fff!important;background:var\(--navy\)!important/);
+  assert.match(homeCss, /html\[data-swm-theme="dark"\] #niveles a\.subcard:not\(\.off\)\{color:#000!important;background:#fff!important;border-color:#C99A2E!important\}/);
   const home = read('index.html');
   assert.match(theme, /html\[data-swm-theme="dark"\] body \.kicker\{color:#E9CE7A!important\}/);
   assert.ok(!home.includes('<small>Clases de 120 minutos</small>'), 'repeated 120 minutos line removed');
@@ -99,7 +99,7 @@ test('D80 home routes: hub cards, separate pages, one-line tab bar, old anchors'
     assert.match(page, /class="journey swm-tabs"/, r);
     assert.equal((page.match(/journey-label/g)||[]).length, 1, `one label ${r}`);
     assert.ok(page.includes(`href="${url}" aria-current="page"`), `aria-current ${r}`);
-    assert.match(page, /assets\/swm-home\.css\?v=20270102-d80r4/, r);
+    assert.match(page, /assets\/swm-home\.css\?v=20270102-d80r5/, r);
     assert.doesNotMatch(page, /swm-mobile-views/, r);
   }
   // sections no longer stacked on homepage; content lives on its route
@@ -119,4 +119,28 @@ test('D80 home routes: hub cards, separate pages, one-line tab bar, old anchors'
   assert.doesNotMatch(ia, /\.journey\{grid-template-columns/);
   assert.match(read('assets/swm-ia.js'), /journey\.querySelector\('\.journey-label'\)/);
   assert.match(read('assets/swm-theme.js'), /swm-ia\.css\?v=20270102-d80r4/);
+});
+
+test('D80 spacing/type/footer: 1160 container, 24/16 gutter, separated acceso, footer links', () => {
+  const ds = read('assets/swm-design-system.css');
+  assert.match(ds, /--swm-content:1160px/);
+  assert.match(ds, /--swm-gutter:24px/);
+  assert.match(ds, /@media\(max-width:760px\)\{:root\{--swm-gutter:16px/);
+  assert.match(ds, /--swm-font-display:'Newsreader'/);
+  assert.match(ds, /--swm-font-body:'Archivo'/);
+  const homeCss = read('assets/swm-home.css');
+  assert.doesNotMatch(homeCss, /max-width:(1180|1440)px/);
+  assert.match(read('assets/swm-contract.css'), /main\.wrap,body\.swm-home footer\.wrap\{width:100%;max-width:1160px/);
+  assert.match(read('assets/swm-type.css'), /:not\(h1\):not\(h2\):not\(h3\)\{font-family:'Archivo'/);
+  const theme = read('assets/swm-theme.css');
+  assert.match(theme, /\.swm-foot-top\{max-width:1160px;margin:0 auto;padding:40px 24px 32px;[^}]*gap:24px/);
+  assert.match(theme, /\.swm-foot-bottom\{max-width:1160px/);
+  const acceso = read('es/acceso/index.html');
+  assert.match(acceso, /class="btn" href="\/panel\/">Iniciar sesión</);
+  assert.match(acceso, /class="btn ghost" href="\/es\/reserva\/">Solicitar acceso</);
+  assert.doesNotMatch(acceso, /Ir a mi panel|access-actions/);
+  for (const r of ['index.html','es/acceso/index.html','es/metodo/index.html'])
+    assert.match(read(r), /href="\/privacidad\/">Privacidad/, r);
+  assert.match(read('src/worker.js'), /id="requestBtn" href="\/es\/reserva\/"/);
+  assert.match(read('src/worker.js'), /id="requestTxt">Solicitar acceso</);
 });

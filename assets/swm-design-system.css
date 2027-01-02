@@ -27,8 +27,8 @@
   --swm-h1:clamp(27px,4vw,38px);--swm-hero:clamp(32px,5vw,46px);
   --swm-space-1:4px;--swm-space-2:8px;--swm-space-3:12px;--swm-space-4:16px;
   --swm-space-5:20px;--swm-space-6:24px;--swm-space-8:32px;--swm-space-10:40px;
-  --swm-space-12:48px;--swm-gutter:clamp(16px,4vw,32px);
-  --swm-content:1240px;--swm-reading:74ch;--swm-sidebar:272px;
+  --swm-space-12:48px;--swm-gutter:24px;--swm-gap:20px;--swm-section-y:56px;
+  --swm-content:1160px;--swm-reading:74ch;--swm-sidebar:272px;
   --swm-header:64px;--swm-radius-sm:8px;--swm-radius:12px;--swm-radius-lg:16px;
   --swm-shadow-sm:0 1px 3px rgba(15,39,68,.07);
   --swm-shadow:0 12px 32px rgba(15,39,68,.13);
@@ -38,6 +38,7 @@
   --swm-danger:#B42318;--swm-danger-hover:#912018;--swm-success-solid:#176B4D;--swm-success-hover:#12573D;
   --swm-motion:160ms ease;
 }
+@media(max-width:760px){:root{--swm-gutter:16px;--swm-section-y:40px}}
 html[data-swm-theme="dark"]{
   --swm-primary:#FFFFFF;--swm-primary-hover:#EAF1F8;--swm-primary-active:#D7E4F2;
   --swm-secondary:#1A1A1A;--swm-accent:#E3C565;--swm-accent-strong:#E3C565;
@@ -50,6 +51,7 @@ html[data-swm-theme="dark"]{
   --swm-shadow-sm:none;--swm-shadow:0 12px 32px rgba(0,0,0,.55);
 }
 html{box-sizing:border-box;scroll-behavior:smooth}
+main section[id],main [id].page-head{scroll-margin-top:88px}
 *,*::before,*::after{box-sizing:inherit}
 html body{
   margin:0;background:var(--swm-bg)!important;color:var(--swm-text);
@@ -99,7 +101,7 @@ html body :where(.card,.panel,.box,.tile,.kpi,.subcard,.scard,.detail-card,.sess
 html body :where(.card,.panel,.box,.tile,.kpi) :where(h2,h3){margin-top:0}
 html body :where(.grid,.cards,.kpis,.sessions-grid,.ia-grid){
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
-  gap:var(--swm-space-4);align-items:stretch;
+  gap:var(--swm-gap);align-items:stretch;
 }
 /* D80 authoritative button spec (single owner; theme/type/teacher/reference
    must not redefine .btn base or variants). Plain .btn = primary CTA;

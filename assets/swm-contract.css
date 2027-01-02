@@ -113,8 +113,9 @@ body.swm-home header{width:100%}
 body.swm-home header .nav{width:100%;max-width:none;margin:0;
   padding:10px 24px;flex-wrap:nowrap;gap:14px}
 body.swm-home .brand{flex:0 0 auto;margin-inline-end:auto}
-body.swm-home main.wrap,body.swm-home footer.wrap{width:100%;max-width:1280px;
+body.swm-home main.wrap,body.swm-home footer.wrap{width:100%;max-width:1160px;
   margin-inline:auto;padding-inline:24px}
+@media(max-width:760px){body.swm-home main.wrap,body.swm-home footer.wrap{padding-inline:16px}}
 body.swm-home .hero-card-title{color:#fff;font-size:22px;margin:18px 0 6px}
 body.swm-home .hero-card div span{display:flex;flex-direction:column;gap:2px}
 body.swm-home .hero-card div b{font-size:17px}

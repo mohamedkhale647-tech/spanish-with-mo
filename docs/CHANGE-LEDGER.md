@@ -133,3 +133,19 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   by routes); old hash anchors redirect to new routes; conversación dark
   rules fixed from dead data-theme to data-swm-theme; current-page header
   link contrast fixed. Cache 20270102-d80r4. NOT merged/production/accepted.
+- D80 spacing/type/footer + acceso split (2027-01-02 owner directive,
+  Preview branch feature/d80-20270102 only): container token 1160px
+  (--swm-content, was 1240; home/contract/theme 1180/1280/1440 wraps
+  deleted at owners), gutter 24px desktop / 16px mobile, gap token 20px;
+  type owner no longer forces Archivo over h1-h3 (Newsreader serif
+  headings on hub + 6 routes, Archivo body, Arabic dir=rtl kept);
+  footer compact on 1160/24/16, nav targets 44px, static fallback gains
+  Privacidad (injected footer already had Contacto/Privacidad, dynamic
+  year 2027); /es/acceso/ separated into Iniciar sesión (/panel/) vs
+  Solicitar acceso (/es/reserva/) cards, duplicated panel/WhatsApp
+  actions removed; panel gate gains Solicitar acceso secondary link
+  (presentation only, auth/destinations unchanged, EN/AR labels);
+  contrast fixes teacher-strip h2, B1.1 subcard, footer format dot dark.
+  Cache 20270102-d80r5. Measured hub+6 routes 360/390/768/1440 Dia+Oscuro:
+  overflow 0, targets <44 = 0, console errors 0, wrap 1160/24 desktop,
+  16px mobile, dark bg pure black. NOT merged/production/owner accepted.
