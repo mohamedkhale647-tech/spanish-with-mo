@@ -216,7 +216,8 @@ async function destinoPorRol(u){
  try{const t=await conPlazo(u.getIdToken(true),15000);
   const r=await fetch("/api/access-cookie",{method:"POST",signal:ctl?ctl.signal:undefined,
    headers:{Authorization:"Bearer "+t}});
-  if(r.status===401||r.status===403)return{estado:"credenciales"};
+  if(r.status===401)return{estado:"credenciales"};
+  if(r.status===403)return{estado:"sin-permiso"};
   const datos=await r.json().catch(()=>null);
   if(!r.ok||!esObjetoPlano(datos)||datos.ok!==true||
    !["owner","teacher","assistant","student"].includes(datos.role))
@@ -269,6 +270,9 @@ async function irDestino(u){
  busy(false);
  if(res.estado==="pendiente"){
   msg(MENSAJE_PENDIENTE[res.accessState]||MENSAJE_PENDIENTE.pending);
+  accion("Ir a mi panel",()=>{location.href="/panel/"});return false}
+ if(res.estado==="sin-permiso"){
+  msg("Tu sesión es válida, pero esta cuenta no tiene rol de profesor. Si eres alumno, entra a tu panel; si Mo te dio acceso de profesor, escríbele por WhatsApp.");
   accion("Ir a mi panel",()=>{location.href="/panel/"});return false}
  if(res.estado==="credenciales"){
   msg("Credenciales inválidas: tu sesión no se pudo validar. Escribe tu correo o teléfono y entra otra vez.");
@@ -509,7 +513,7 @@ export async function authPage(kind){
     permiso/caducidad se quedan en login para cambiar de cuenta. */
  if(kind==="login"&&!pendingEmailLink&&!new URLSearchParams(location.search).get("salir")&&!new URLSearchParams(location.search).get("error")){
    const u0=await conPlazo(new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();r(x)})}),4000).catch(()=>null);
-   if(u0){msg("Ya estás dentro. Te llevamos a tu panel…",1);if(await irDestino(u0))return}
+   if(u0){msg("Verificando tu sesión…","info");if(await irDestino(u0))return}
  }
  let mfaSecret=null,mfaEnrolled=false;
  if(kind==="mfa"){

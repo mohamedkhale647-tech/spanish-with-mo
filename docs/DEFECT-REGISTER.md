@@ -1000,3 +1000,29 @@ Status: IMPLEMENTED+TESTED local; push Preview pendiente de tarjeta;
 NOT MERGED/NOT PRODUCTION. Pendiente: el binario del logo no viaja en
 snapshot UTF-8; si un despliegue futuro pierde el asset servido, hace
 falta subida binaria autorizada (el fallback de texto evita imagen rota).
+
+## D80.1-auth — 401/403/red confundidos, idioma en footer, ancla (2027-01-02)
+Ruta: /app/profesor/ + /login/ + /es/metodo/#conversacion, 390px.
+Esperado: 401 sin sesion redirect limpio a /login/ con destino; 403
+sesion valida sin rol profesor estado explicito sin bucle; fallo de
+red reintento con timeout; idioma en cabecera; ancla bajo cabecera.
+Actual (antes): puerta 401 se quedaba con boton sin redirigir; 403
+re-ejecutaba chequeo Firebase con riesgo de recarga; red = mismo
+mensaje generico sin Reintentar; login 401=403=credenciales y «Ya
+estás dentro» antes de confirmar; selector idioma montado en footer
+de /login/ (fallback nav); logo roto visible en home (natural 0);
+franja azul 104px movil; #conversacion aterrizaba a 188px tras
+inyectar footer. Causa raiz: gatePage no distinguia estados en el
+cliente, destinoPorRol agrupaba 401/403, host de idioma con fallback
+a cualquier nav, salto de ancla nativo previo a inyecciones.
+Fix: estados STATE/DENIED en puerta, redirect 401, 403 sin auto-nav
+CTA Mi panel, Reintentar con deadline 3.5s, sin-permiso en login,
+host idioma solo cabecera/.auth-topbar, fallback logo favicon,
+franja 76/68, asentado de ancla post-inyeccion si no hay scroll
+manual. Regression: tests/d801-auth-gate.test.mjs 7/7 (403 con JWT
+RS256 sintetico + JWKS mock + D1 stub); QA Chromium local
+docs/evidence/d80.1-auth/ (overflow 0, targets<44=0, langFooter 0,
+ancla 12px Dia/Oscuro, gate red Reintentar visible, axe login/gate
+limpio). Status: IMPLEMENTED+TESTED local; NOT PUSHED/NOT MERGED/
+NOT PRODUCTION/NOT OWNER ACCEPTED. Login real/Google NOT RUN;
+binarios MISSING-SOURCE drift=5 sin inventar.

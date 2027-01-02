@@ -1,0 +1,8 @@
+home light violations 1 image-redundant-alt(minorx1)
+home dark violations 1 image-redundant-alt(minorx1)
+login light violations 0 clean
+login dark violations 0 clean
+panel light violations 2 landmark-one-main(moderatex1) page-has-heading-one(moderatex1)
+panel dark violations 2 landmark-one-main(moderatex1) page-has-heading-one(moderatex1)
+gate light violations 0 clean
+gate dark violations 0 clean

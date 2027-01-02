@@ -100,7 +100,7 @@ html[data-swm-theme="dark"] #reqM{color:#C9D4E2}
 /* visible-shell-20261228: login entry, contract palette navy/cream/gold */
 .skip-link{position:absolute;inset-inline-start:16px;top:-60px;z-index:50;background:#0F2744;color:#fff;padding:12px 16px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none;transition:top .15s}
 .skip-link:focus{top:0}
-.auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 112px,#FAF8F3 112px)}
+.auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 76px,#FAF8F3 76px)}
 .auth-card{border:0;border-top:5px solid #C99A2E;border-radius:20px;box-shadow:0 24px 60px rgba(15,39,68,.24)}
 .auth-brand{font-size:19px;letter-spacing:-.01em}
 .auth-brand img{width:52px;height:52px;flex-basis:52px}
@@ -110,10 +110,10 @@ html[data-swm-theme="dark"] #reqM{color:#C9D4E2}
 #go{font-size:17px;box-shadow:0 8px 20px rgba(15,39,68,.22)}
 #reqGo{background:#C99A2E;color:#0F2744}
 #reqGo:hover{background:#D9AE4A}
-html[data-swm-theme="dark"] .auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 112px,#000 112px)}
+html[data-swm-theme="dark"] .auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 76px,#000 76px)}
 html[data-swm-theme="dark"] .auth-card{border-top-color:#C99A2E}
-@media(max-width:520px){.auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 104px,#FAF8F3 104px);padding-top:20px}
- html[data-swm-theme="dark"] .auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 104px,#000 104px)}}
+@media(max-width:520px){.auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 68px,#FAF8F3 68px);padding-top:20px}
+ html[data-swm-theme="dark"] .auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 68px,#000 68px)}}
 
 /* visible-auth-aux-20261229: Solicitar acceso / Contraseña nueva /
    Verificación / Recuperar en la misma tarjeta que Entrar. */
@@ -189,3 +189,20 @@ html[data-swm-theme="dark"] .auth-footer{color:#A9B8C9}
 html[data-swm-theme="dark"] .auth-footer a{color:#fff}
 html[data-swm-theme="dark"] .auth-card .auth-tabs button:focus-visible,html[data-swm-theme="dark"] .auth-card [role="tabpanel"]:focus-visible{outline-color:#E3C565}
 @media(max-width:520px){.auth-wrap{padding-bottom:24px}.auth-topbar .auth-brand{font-size:17px}}
+
+/* D80.1-auth: franja azul reducida (76/68px, solo cubre la topbar),
+   idioma en la cabecera (nunca footer), pie con aire vertical. */
+.auth-topbar .swm-lang{margin-inline-start:auto}
+.auth-topbar .swm-lang-btn{min-height:44px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.auth-topbar .swm-lang-btn svg{width:20px;height:20px;flex:0 0 auto}
+.auth-topbar .swm-lang-btn:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.auth-footer{padding-block:20px 8px}
+@media(max-width:520px){.auth-topbar{gap:8px}.auth-topbar .swm-lang-name{display:none}
+ .auth-topbar .swm-lang-btn{padding:10px 12px}}
+.auth-wrap{grid-template-columns:minmax(0,440px)}
+.auth-topbar,.auth-card{min-width:0;width:100%}
+.auth-topbar .auth-brand{flex:1 1 auto}
+@media(max-width:520px){.auth-topbar .auth-brand{font-size:16px;gap:8px}.auth-topbar .auth-brand img{width:40px;height:40px;flex-basis:40px}.auth-topbar .auth-brand span{max-width:none}.auth-topbar #swm-theme-btn span:not([aria-hidden]){display:none}.auth-topbar #swm-theme-btn{padding:10px 12px}}
+.auth-wrap{grid-template-columns:minmax(0,560px);justify-content:center}
+.auth-card{width:min(100%,440px);margin-inline:auto}
+.auth-footer{justify-self:center}

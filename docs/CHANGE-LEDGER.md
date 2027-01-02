@@ -191,3 +191,18 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   «Entraste» antes de confirmar sesion en Worker, footer Contacto/
   Privacidad AA. Guard tests/d82-login-fix2.test.mjs 6/6; suite
   165/150/15 preexistentes. NOT merged/production/owner accepted.
+- D80.1-auth (2027-01-02, rama feature/d80.1-complete-design-system-repair-20270102,
+  local only, NOT PUSHED): puerta 401 sin sesion -> redirect limpio a
+  /login/?next=; 403 sesion valida sin rol profesor -> estado explicito
+  CTA Mi panel sin auto-nav; red/timeout (3.5s AbortController) ->
+  Reintentar visible; login separa 401 credenciales/403 sin-permiso/
+  red sin-conexion; «Ya estás dentro» eliminado (Entraste solo tras ok);
+  idioma solo cabecera (nunca footer, en login .auth-topbar), franja
+  azul login 76/68px, logo original con fallback favicon sin icono
+  roto, footer auth/gate © dinamico+Contacto+Privacidad con aire,
+  tarjeta gate centrada CTA 54px, ancla #conversacion asentada tras
+  inyecciones (390px: 188px -> 12px), cache 20270102-d803 en assets
+  tocados, public/ sincronizado drift=5 (binarios MISSING-SOURCE).
+  Guard tests/d801-auth-gate.test.mjs 7/7 (JWT sintetico 403 real);
+  evidencia docs/evidence/d80.1-auth/. NOT MERGED/NOT PRODUCTION/
+  NOT OWNER ACCEPTED; login real/Google NOT RUN.
