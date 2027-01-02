@@ -39,23 +39,36 @@ async function verifyFirebaseTokenValue(token) {
   if (payload.iss !== `https://securetoken.google.com/${PROJECT}`) return null;
   if (!payload.exp || payload.exp <= now || !payload.sub) return null;
   if (payload.iat && payload.iat > now + 300) return null;
-  if (!jwksCache || jwksCache.exp < now) {
-    const r = await fetch(JWKS_URL);
-    if (!r.ok) return null;
-    jwksCache = { keys: (await r.json()).keys || [], exp: now + 3600 };
-  }
+  // D81: fallo de infraestructura (JWKS/red/cripto) NO es token invalido.
+  // Antes lanzaba y el cliente recibia un 500 sin codigo -> dest null y
+  // la frase ambigua. Ahora: infra = throw auth_unavailable (503 con
+  // codigo, reintentable); token malo = null (401 credenciales).
+  const loadJwks = async () => {
+    let r;
+    try { r = await fetch(JWKS_URL); }
+    catch (e) { throw Object.assign(new Error("jwks"), { code: "auth_unavailable" }); }
+    if (!r.ok) throw Object.assign(new Error("jwks"), { code: "auth_unavailable" });
+    const keys = (await r.json().catch(() => ({}))).keys || [];
+    if (!keys.length) throw Object.assign(new Error("jwks"), { code: "auth_unavailable" });
+    jwksCache = { keys, exp: now + 3600 };
+  };
+  if (!jwksCache || jwksCache.exp < now) await loadJwks();
   let jwk = jwksCache.keys.find((k) => k.kid === header.kid);
   if (!jwk) { // rotación de claves: refrescar una vez antes de rechazar
-    const r = await fetch(JWKS_URL);
-    if (r.ok) { jwksCache = { keys: (await r.json()).keys || [], exp: now + 3600 };
-      jwk = jwksCache.keys.find((k) => k.kid === header.kid); }
+    await loadJwks();
+    jwk = jwksCache.keys.find((k) => k.kid === header.kid);
   }
   if (!jwk) return null;
-  const key = await crypto.subtle.importKey(
-    "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-  const ok = await crypto.subtle.verify(
-    "RSASSA-PKCS1-v1_5", key, b64url(parts[2]),
-    new TextEncoder().encode(parts[0] + "." + parts[1]));
+  let ok;
+  try {
+    const key = await crypto.subtle.importKey(
+      "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    ok = await crypto.subtle.verify(
+      "RSASSA-PKCS1-v1_5", key, b64url(parts[2]),
+      new TextEncoder().encode(parts[0] + "." + parts[1]));
+  } catch (e) {
+    throw Object.assign(new Error("crypto"), { code: "auth_unavailable" });
+  }
   return ok ? payload : null;
 }
 
@@ -91,6 +104,7 @@ const isTeacher = isOwner; // compatibilidad interna: teacher == owner
 // Owners fijos nunca bajan; 647 es student salvo asignación explícita en panel.
 const STAFF_ROLES = ["owner","teacher","assistant","student"];
 async function ensureStaffRoles(env){
+  if (!env.DB) return;
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS staff_roles("+
     "email TEXT PRIMARY KEY, role TEXT NOT NULL, allowed_groups TEXT NOT NULL DEFAULT '[]',"+
     "active INTEGER NOT NULL DEFAULT 1, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();
@@ -105,6 +119,7 @@ async function roleFor(env,payload){
   if(isOwner(env,payload)) return {role:"owner",allowedGroups:[],staff:true,owner:true};
   if(!emailProven(payload)||!email) return {role:"student",allowedGroups:[],staff:false,owner:false};
   await ensureStaffRoles(env).catch(()=>{});
+  if(!env.DB) return {role:"student",allowedGroups:[],staff:false,owner:false};
   const row=await env.DB.prepare("SELECT email,role,allowed_groups,active FROM staff_roles WHERE email=?")
     .bind(email).first().catch(()=>null);
   if(!row||!row.active||!STAFF_ROLES.includes(row.role)||row.role==="owner")
@@ -160,6 +175,7 @@ const emailVariants = (email) => {
     ? [e, e.replace(/@gmail\.com$/, "@googlemail.com")] : [e, e];
 };
 async function studentByEmail(env, email) {
+  if (!env.DB) return null;
   const [a, b] = emailVariants(email);
   return env.DB.prepare(
     "SELECT s.id,s.full_name,s.email,s.phone,s.level,s.title,s.status,s.group_id," +
@@ -171,6 +187,7 @@ async function studentByEmail(env, email) {
     .bind(a, b).first().catch(() => null);
 }
 async function studentByPhone(env, phone) {
+  if (!env.DB) return null;
   const p = normPhone(phone);
   if (!p) return null;
   const variants = [p, p.replace(/^\+20/, "0"), p.replace(/^\+/, "00"), p.slice(1)];
@@ -1376,9 +1393,16 @@ async function groundedAnswer(env,q,sources){
 }
 
 async function api(request, env, url) {
-  if (!env.DB) return json({ ok: false, error: "D1 no conectada (falta binding DB)" }, 503);
+  // D81 causa raiz captura owner: en Preview sin binding D1, este 503
+  // tumbaba tambien /api/access-cookie, aunque confirmar la sesion del
+  // owner no necesita D1 (roleFor/accessFor son DB-safe). Resultado:
+  // dest null y la frase ambigua tras entrar bien. Las rutas DB-safe
+  // siguen; el resto sigue 503 honesto con codigo.
+  if (!env.DB && !["/api/health","/api/auth-mode","/api/access-cookie"].includes(url.pathname))
+    return json({ ok: false, code: "db_unavailable",
+      error: "503: D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
-    const hp = await verifyFirebaseToken(request);
+    const hp = await verifyFirebaseToken(request).catch(()=>null);
     if (!hp || !identityVerified(hp) || !isTeacher(env, hp))
       return json({ ok: true, service: "Spanish with Mo" });
     await ensureFeatureSchema(env);
@@ -1602,10 +1626,13 @@ async function api(request, env, url) {
     else if (++hit.count>20) return json({ ok:false, staff:false }, 429);
     if(OWNER_EMAILS.includes(email)) return json({ok:true,staff:true});
     await ensureStaffRoles(env).catch(()=>{});
-    const row=email?await env.DB.prepare(
+    const row=email&&env.DB?await env.DB.prepare(
       "SELECT role,active FROM staff_roles WHERE email=?").bind(email).first().catch(()=>null):null;
     return json({ok:true,staff:!!(row&&row.active&&["teacher","assistant"].includes(row.role))});
   }
+  if (url.pathname === "/api/access-request" && request.method !== "POST")
+    return json({ ok: false, code: "method_not_allowed",
+      error: "Método no permitido" }, 405);
   if (url.pathname === "/api/access-request" && request.method === "POST") {
     // Solicitud de acceso del alumno: nombre, correo, teléfono, nivel.
     // Se guarda en D1 con estado pending; Mohamed aprueba desde el panel.
@@ -1623,12 +1650,12 @@ async function api(request, env, url) {
     const level = normLevel(b.level || "B1.1").slice(0, 10);
     const LEVELS = ["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      return json({ ok: false, error: "Escribe un correo válido" }, 400);
-    if (!full_name) return json({ ok: false, error: "Falta tu nombre" }, 400);
+      return json({ ok: false, code: "invalid_email", error: "Escribe un correo válido" }, 400);
+    if (!full_name) return json({ ok: false, code: "missing_name", error: "Falta tu nombre" }, 400);
     if (!simple && phone.replace(/\D/g, "").length < 8)
-      return json({ ok: false, error: "Teléfono no válido (mínimo 8 números)" }, 400);
+      return json({ ok: false, code: "invalid_phone", error: "Teléfono no válido (mínimo 8 números)" }, 400);
     if (!LEVELS.includes(level))
-      return json({ ok: false, error: "Nivel no válido (A1.1–B2.3)" }, 400);
+      return json({ ok: false, code: "invalid_level", error: "Nivel no válido (A1.1–B2.3)" }, 400);
     await ensureReservaSchema(env);
     const cols = await env.DB.prepare("PRAGMA table_info(students)").all();
     const hasPhone = (cols.results || []).some((c) => c.name === "phone");
@@ -1785,7 +1812,7 @@ async function api(request, env, url) {
     // para el catálogo público. Token inválido no se disfraza de anónimo.
     let who=(request.headers.get("cf-connecting-ip")||"anon").slice(0,60);
     if(request.headers.get("authorization")){
-      const authPayload=await verifyFirebaseToken(request);
+      const authPayload=await verifyFirebaseToken(request).catch(()=>null);
       if(!authPayload) return json({ok:false,error:"401: falta token Firebase válido"},401);
       who=String(authPayload.email||who).toLowerCase().slice(0,160);
     }
@@ -1838,15 +1865,23 @@ async function api(request, env, url) {
     if (origin) { try { if (new URL(origin).host !== url.host)
       return json({ ok: false, error: "403: origen no permitido" }, 403); }
       catch(e){ return json({ ok: false, error: "403: origen no permitido" }, 403); } }
-    const authState = (await verifyFirebaseToken(request)) ? "valid" :
+    const authState = (await verifyFirebaseToken(request).catch(()=>null)) ? "valid" :
       (cookieValue(request, ACCESS_COOKIE) || request.headers.get("authorization") ? "expired-or-invalid" : "missing");
     const r = json({ ok: true, cleared: true, auth_state: authState });
     r.headers.append("set-cookie", ACCESS_COOKIE +
       "=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax");
     return r;
   }
-  const payload = await verifyFirebaseToken(request);
-  if (!payload) return json({ ok: false, error: "401: falta token Firebase válido" }, 401);
+  let payload;
+  try { payload = await verifyFirebaseToken(request); }
+  catch (e) {
+    if (e && e.code === "auth_unavailable")
+      return json({ ok: false, code: "auth_unavailable",
+        error: "503: servicio de acceso no disponible ahora" }, 503);
+    throw e;
+  }
+  if (!payload) return json({ ok: false, code: "invalid_token",
+    error: "401: falta token Firebase válido" }, 401);
   if (url.pathname === "/api/access-cookie") {
     const acc = await accessFor(env, payload);
     if (request.method !== "POST")
@@ -4660,7 +4695,7 @@ try{
 }
 async function protectedAsset(request, env, url, kind) {
   const token = cookieValue(request, ACCESS_COOKIE);
-  const payload = token ? await verifyFirebaseTokenValue(token) : null;
+  const payload = token ? await verifyFirebaseTokenValue(token).catch(()=>null) : null;
   if (!payload) return gatePage(request, kind, "visitor");
   const acc = await accessFor(env, payload);
   // D30 menor privilegio en la puerta de página (la API ya lo aplicaba):

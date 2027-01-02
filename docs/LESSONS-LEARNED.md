@@ -269,3 +269,7 @@ mobile assuming a burger; pages without one must restore their menu.
   collide across pages — scope or exclude variants. A dark-token block
   keyed on an attribute nothing sets (data-theme) is dead code that looks
   like coverage. Guard: tests/d80-design-system.test.mjs.
+- D81: un null de confirmacion de sesion sin causa es un defecto, no un mensaje.
+  Distinguir red/401/503-DB/503-JWKS/pendiente en el contrato cliente-servidor con
+  codigos, y nunca tumbar rutas DB-safe por falta de binding D1 en Preview.
+  La contrasena arranca enmascarada siempre; el toggle es la unica via a texto.

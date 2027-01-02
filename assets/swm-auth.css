@@ -161,6 +161,27 @@ html[data-swm-theme="dark"] #m.ok,html[data-swm-theme="dark"] #reqM.ok{color:#7E
 .auth-card .resend-sms{width:auto;min-height:44px;margin:-8px 0 16px;padding:8px 14px;border:1px solid #C99A2E;background:#fff;color:#0F2744;font-size:14px}
 html[data-swm-theme="dark"] .auth-card .resend-sms{background:#0D0D0D;color:#E3C565}
 
-/* fix-all-20261230: theme visible dentro de la tarjeta (antes float oculto por contract) */
-.auth-card{position:relative}.auth-brand{margin-inline-end:132px}.auth-card #swm-theme-btn{position:absolute;top:16px;inset-inline-end:16px;width:auto;min-height:44px;padding:10px 14px}
-@media(max-width:520px){.auth-brand{margin-inline-end:56px}.auth-card #swm-theme-btn{top:12px;inset-inline-end:12px;width:48px;height:48px;padding:0}.auth-card #swm-theme-btn span{display:none}}
+/* D81 login tabs (2027-01-02): encabezado coherente marca+tema (sin
+   flotante suelto ni absoluto sobre la tarjeta), pestanas exclusivas
+   Iniciar sesion | Solicitar acceso, pie con ano dinamico. Paleta
+   #0F2744/#FAF8F3/#C99A2E, noche negra escalonada, tactil >=44px. */
+.auth-wrap{justify-items:center;align-content:center;gap:16px;padding-bottom:32px}
+.auth-topbar{width:min(100%,440px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.auth-topbar .auth-brand{margin:0;color:#fff;min-width:0}
+.auth-topbar .auth-brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-theme-slot{display:inline-flex;flex:0 0 auto}
+.auth-theme-slot #swm-theme-btn{position:static;width:auto;min-height:44px;padding:10px 14px}
+.auth-tabs{display:flex;gap:4px;margin:0 0 24px;padding:4px;border:1px solid #D8E2EE;border-radius:12px;background:#EEF3F8}
+.auth-card .auth-tabs button{flex:1 1 0;width:auto;min-height:48px;padding:10px 8px;border:0;border-radius:8px;background:transparent;color:#40566E;font-size:15px}
+.auth-card .auth-tabs button[aria-selected="true"]{background:#0F2744;color:#fff;box-shadow:0 2px 8px rgba(15,39,68,.22)}
+.auth-card .auth-tabs button:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.auth-card [role="tabpanel"]:focus-visible{outline:3px solid #C99A2E;outline-offset:4px;border-radius:8px}
+#m.info{color:#0F2744;font-weight:700}
+.auth-footer{margin:0;color:#40566E;font-size:14px;text-align:center}
+html[data-swm-theme="dark"] .auth-tabs{background:#161616;border-color:#333}
+html[data-swm-theme="dark"] .auth-card .auth-tabs button{color:#C9D4E2}
+html[data-swm-theme="dark"] body .auth-wrap .auth-card .auth-tabs button[aria-selected="true"]{background:#fff!important;color:#000!important;border-color:#fff}
+html[data-swm-theme="dark"] body .auth-wrap .auth-card .retry-access{background:#C99A2E!important;color:#0F2744!important}
+html[data-swm-theme="dark"] #m.info{color:#fff}
+html[data-swm-theme="dark"] .auth-footer{color:#A9B8C9}
+@media(max-width:520px){.auth-wrap{padding-bottom:24px}.auth-topbar .auth-brand{font-size:17px}}

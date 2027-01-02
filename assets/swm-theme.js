@@ -29,7 +29,7 @@ window.SWM_OFFER=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1'
    +'<span class="swm-theme-list" id="swm-theme-menu" role="menu" aria-label="Tema">'
    +['light','dark','system'].map(function(v){return '<button type="button" role="menuitemradio" aria-checked="false" data-swm-theme-choice="'+v+'">'+svg(v)+'<span>'+LABEL[v]+'</span><span class="swm-theme-check" aria-hidden="true">✓</span></button>'}).join('')
    +'</span>';
-  var host=document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top .in')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header');
+  var host=document.querySelector('[data-swm-theme-slot]')||document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top .in')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header');
   var burger=document.getElementById('burger');
   if(host)host.appendChild(wrap);
   else if(burger&&burger.parentNode)burger.parentNode.insertBefore(wrap,burger.nextSibling);
@@ -57,7 +57,7 @@ window.SWM_OFFER=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1'
  }
  var tries=0;
  function attempt(){if(document.getElementById('swm-theme-btn'))return;
-  var host=document.body&&(document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top .in')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header')||document.querySelector('#burger'));
+  var host=document.body&&(document.querySelector('[data-swm-theme-slot]')||document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top .in')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header')||document.querySelector('#burger'));
   if(host||tries>=40){insert();return}tries++;setTimeout(attempt,100)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attempt);else attempt();
  /* Oferta dinamica: elementos [data-offer] leen SWM_OFFER, sin B1 fijo. */

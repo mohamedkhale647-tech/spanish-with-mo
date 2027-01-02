@@ -149,3 +149,12 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   Cache 20270102-d80r5. Measured hub+6 routes 360/390/768/1440 Dia+Oscuro:
   overflow 0, targets <44 = 0, console errors 0, wrap 1160/24 desktop,
   16px mobile, dark bg pure black. NOT merged/production/owner accepted.
+- D81 login tabs + estados explicitos de auth (2027-01-02, Preview
+  feature/d80-20270102 only): pestañas Iniciar sesión | Solicitar acceso,
+  tema integrado en encabezado (sin flotante), verificando/credenciales
+  invalidas/sin conexion+reintento/pendiente, causa raiz dest=null
+  corregida (503 D1 no tumba access-cookie DB-safe; JWKS = 503
+  auth_unavailable), contraseña siempre enmascarada al arrancar,
+  access-request 405+codigos, footer año dinamico. Guard
+  tests/d81-login-tabs.test.mjs 7/7; suite 159/144/15 preexistentes;
+  QA 161/65 = base. NOT merged/production/owner accepted.

@@ -915,3 +915,28 @@ NOT MERGED/PRODUCTION/OWNER ACCEPTED.
   (2.31:1); footer link rule made Ver B1.1 navy-on-navy (1.0:1);
   preview-wa white-on-gold dark (2.58:1); reserva gold CTA cream-on-gold;
   burger emoji x5. Fixed at owners; guard tests/d80-design-system.test.mjs.
+
+## D81 login tabs + estados explicitos (2027-01-02, captura owner 06:57 EET)
+Route/component: /login/ (login/index.html, assets/swm-pages.js destinoPorRol/irDestino,
+assets/swm-theme.js, assets/swm-auth.css, src/worker.js api/access-cookie/access-request).
+Reproduction: owner pulsa Continuar con cuenta de profesor en Preview escritorio y
+recibe la frase ambigua «Entraste, pero no se pudo confirmar tu acceso…» en rojo;
+selector «Tema: Día» flotante abajo a la izquierda; bloque «¿Aún no tienes acceso?»
+apilado bajo el login; campo de contraseña legible con ojo tachado.
+Expected: estados explicitos con causa y reintento; tema integrado en encabezado;
+pestañas exclusivas Iniciar sesión | Solicitar acceso; contraseña siempre enmascarada
+al arrancar. Actual: dest=null sin causa distinguible.
+Root cause: destinoPorRol colapsaba red/timeout/401/500/malformado en null; ademas
+api() devolvia 503 para todo /api/* sin binding D1 (Preview), incluido
+/api/access-cookie que el owner no necesita, y un fallo JWKS lanzaba 500 sin codigo.
+Severity/priority: alta (bloquea la entrada del owner en Preview).
+Fix: estados verificando/credenciales/sin-conexion(+Reintentar sin reenviar
+credenciales)/pendiente/servidor, un reintento silencioso de confirmacion, rutas
+DB-safe exentas del 503 D1, JWKS infra = 503 auth_unavailable, token malo = 401
+invalid_token, access-request 405 + codigos, pestañas APG, slot de tema en
+encabezado, bindPassToggles fuerza type=password al arrancar.
+Regression: tests/d81-login-tabs.test.mjs (7/7) + probe Chromium local 360/390/768/1440
+Dia/Oscuro overflow 0, targets >=44, tema en slot sin flotante, teclado flechas.
+Status: IMPLEMENTED+TESTED local; NOT PUSHED yet at register time; NOT MERGED,
+NOT PRODUCTION, NOT OWNER VERIFIED/ACCEPTED. Real owner login/Google Preview NOT RUN
+(redirect_uri_mismatch conocido en dominio Preview).
