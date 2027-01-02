@@ -358,7 +358,7 @@ body.pagina section.paso{padding-top:38px}
 .frase-puente b{color:var(--navy)}
 @media(max-width:760px){.paso0{padding:20px}}
 </style>
-<link rel="stylesheet" href="/assets/swm-type.css?v=20270102-d801"><link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-d801"><link rel="stylesheet" href="/assets/swm-session-shell.css?v=20270102-d801"><script defer src="/assets/swm-theme.js?v=20270102-d803"></script><script src="/assets/swm-session-shell.js?v=20261231-d67" defer></script><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="/assets/swm-design-system.css?v=20270102-d801"></head>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20270102-d801"><link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-nb1"><link rel="stylesheet" href="/assets/swm-session-shell.css?v=20270102-nb1"><script defer src="/assets/swm-theme.js?v=20270102-nb1"></script><script src="/assets/swm-session-shell.js?v=20270102-nb1" defer></script><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="/assets/swm-design-system.css?v=20270102-nb1"></head>
 <body class="pagina">
 <header class="topbar"><div class="wrap">
   <div class="brand">Spanish with Mo <span>· B1.1 · Sesión 3</span></div>
@@ -1095,11 +1095,7 @@ document.querySelectorAll("#s2 details.opciones-ocultas, #s4 details.opciones-oc
     cerrarRespuestas(paginas[ruta]);
     rutas.forEach(function(r){paginas[r].hidden=(r!==ruta);});
     if(hero)hero.hidden=(ruta!=="01-escucha");
-    document.querySelectorAll(".step-link").forEach(function(a){
-      var es=a.getAttribute("data-ruta")===ruta;
-      a.classList.toggle("act",es);
-      if(es)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
-    });
+    if(window.SWMSessionSync)window.SWMSessionSync.sync(rutas.indexOf(ruta));
     document.title=titulos[ruta];
     actual=ruta;
     try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}
