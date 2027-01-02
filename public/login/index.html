@@ -7,10 +7,10 @@
 <meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1.">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20270102-d801">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-d801">
-<script src="/assets/swm-theme.js?v=20270102-d803"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-nb1">
+<script src="/assets/swm-theme.js?v=20270102-nb1"></script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20270102-d803">
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20270102-d804">
 <link rel="stylesheet" href="/assets/swm-contract.css?v=20270102-d801"><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al formulario</a>
@@ -31,7 +31,8 @@
       <button id="google" class="google-btn" type="button"><svg class="g-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/></svg><span>Continuar con Google</span><span id="lastUsed" class="last-used" hidden>Último uso</span></button>
       <div class="or" aria-hidden="true">o</div>
       <label for="email">Correo o teléfono</label>
-      <input id="email" name="identifier" type="text" dir="ltr" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com o +20 1xx xxx xxxx" maxlength="254" aria-describedby="m" required>
+      <input id="email" name="identifier" type="text" dir="ltr" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com o 0100 123 4567" maxlength="254" aria-describedby="idHint m" required>
+      <p class="field-hint-id" id="idHint">Sin prefijo usamos +20 (Egipto). El alumno entra sin contraseña: enlace al correo o código SMS.</p>
       <p id="lastAccount" class="last-account" hidden><span>Última cuenta: <b id="lastAccountId"></b></span><button type="button" id="switchAccount">Cambiar cuenta</button></p>
       <div id="phoneCode" hidden>
         <label for="smsCode">Código del SMS</label>
@@ -175,7 +176,7 @@
         reqMsg.className='msg err'})
       .finally(function(){if(timer)clearTimeout(timer);btn.disabled=false;btn.removeAttribute('aria-busy');reqForm.removeAttribute('aria-busy')});
   });
-  import('/assets/swm-pages.js?v=20270102-d803')
+  import('/assets/swm-pages.js?v=20270102-d804')
     .then(function(mod){return mod.authPage('login')})
     .then(function(){if(!window.__swmLoginReady)muestraFallo(false)})
     .catch(function(){muestraFallo(false)});
