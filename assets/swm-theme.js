@@ -308,7 +308,7 @@ function build(){
  +'<a href="https://wa.me/201093486391" target="_blank" rel="noopener">'+wa+'<span>WhatsApp<br><b dir="ltr">+20 109 348 6391</b></span></a>'
  +'<a href="https://www.facebook.com/people/Spanish-with-Mo/61596556103969/" target="_blank" rel="noopener">'+fb+'<span>Facebook<br><b>Spanish with Mo</b></span></a>'
  +'<a href="mailto:spanishwithmo.egy@gmail.com">'+mail+'<span>Correo<br><b dir="ltr">spanishwithmo.egy@gmail.com</b></span></a></div>'
- +'</div><div class="swm-foot-bottom"><span>© 2026 Spanish with Mo</span><span>'+o.route+' · '+o.format+'</span></div>';
+ +'</div><div class="swm-foot-bottom"><span>© '+new Date().getFullYear()+' Spanish with Mo</span><span>'+o.route+' · '+o.format+'</span></div>';
  document.body.appendChild(f);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
@@ -683,3 +683,6 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
 
 /* swm-ia-redesign-20261230 loader */
 (function(){if(window.__swmIALoad)return;window.__swmIALoad=1;if(location.pathname.indexOf('/app/')===0)return; /* D34: IA is student-only, never teacher */if(!document.querySelector('link[href*="swm-ia.css"]')){var c=document.createElement('link');c.rel='stylesheet';c.href='/assets/swm-ia.css?v=20261230-e2e1';document.head.appendChild(c)}if(!document.querySelector('script[src*="swm-ia.js"]')){var s=document.createElement('script');s.src='/assets/swm-ia.js?v=20261231-d72';s.async=false;document.head.appendChild(s)}})();
+
+/* D80: dynamic footer year (owner directive 2027-01-02 supersedes fixed 2026) */
+(function(){function y(){var n=new Date().getFullYear();document.querySelectorAll('[data-swm-year]').forEach(function(e){e.textContent=n;});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',y);else y();})();

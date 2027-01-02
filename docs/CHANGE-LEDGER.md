@@ -98,3 +98,9 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   emoji→Lucide SVG x5, contrast collisions fixed (footer course, clase
   .sub.ready, preview-wa dark, reserva gold CTA), cache 20270102-d80.
   NOT merged/production/owner accepted.
+- D80 clase reference match (2027-01-02 owner image): single-row desktop
+  header (brand, compact Volver, center links, بالعربي/Entrar/Español/Tema),
+  banner gold pill + white/gold buttons, gold eyebrow, level cards top gold
+  bar + Próximamente badges, B1.1 navy/white/light-gold. Footer year now
+  dynamic (new Date().getFullYear(), theme.js owner + data-swm-year):
+  supersedes fixed «© 2026» year only, brand text unchanged.

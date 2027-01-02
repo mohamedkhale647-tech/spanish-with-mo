@@ -17,7 +17,7 @@ test('D72 mobile390 header, teacher padding, badges, method heading', () => {
 test('D72 locale dynamic published line and cache versions', () => {
   assert.match(theme, /Now published:/);
   assert.match(theme, /swm-i18n\.js\?v=20261231-d72/);
-  assert.match(index, /swm-theme\.js\?v=20270102-d79r2/);
+  assert.match(index, /swm-theme\.js\?v=20270102-d80r2/);
   assert.match(i18n, /Learn with Mohamed, live/);
   assert.match(i18n, /"Conversación":"Conversation"/);
   assert.match(i18n, /"Hacer el test de nivel":"Take the level test"/);
