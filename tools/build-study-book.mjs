@@ -279,7 +279,7 @@ ${html}
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20270102-d801">
-<link rel="stylesheet" href="/assets/swm-book.css?v=20261231-d67">
+<link rel="stylesheet" href="/assets/swm-book.css?v=20270102-nb1">
 </head>
 <body class="book-body">
 <header class="book-top">

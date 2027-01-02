@@ -94,7 +94,7 @@ test("role vinculación: allowed, confirmed-outside and unconfirmed are distinct
 test("all eight consumers use one owner; copied teacher gates are gone", () => {
   for (const file of consumers) {
     const source = read(file);
-    assert.ok(source.includes("swm-api-client.js?v=20261230-d55"), `${file} loads owner`);
+    assert.ok(source.includes("swm-api-client.js?v=20270102-nb1"), `${file} loads owner`);
     assert.ok(source.includes("SWM_API"), `${file} uses owner`);
     assert.ok(!source.includes("const swmIsTeacher=async"), `${file} copied gate remains`);
     const pub = read("public/" + file);

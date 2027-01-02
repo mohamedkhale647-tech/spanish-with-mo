@@ -45,8 +45,8 @@ test('D80 burger is Lucide SVG, cache bumped', () => {
     assert.ok(!h.includes('☰'), f + ' no emoji burger');
     assert.match(h, /id="burger"[^>]*><svg class="swm-icon" viewBox="0 0 24 24"/, f);
   }
-  assert.match(read('assets/swm-theme.css'), /swm-design-system\.css\?v=20270102-d801/);
-  assert.match(read('index.html'), /swm-theme\.css\?v=20270102-d801/);
+  assert.match(read('assets/swm-theme.css'), /swm-design-system\.css\?v=20270102-nb1/);
+  assert.match(read('index.html'), /swm-theme\.css\?v=20270102-nb1/);
 });
 
 test('D80 panel gate matches owner reference, destinations unchanged', () => {
@@ -73,14 +73,14 @@ test('D80 home theme Día/Oscuro labels, Zoom card dark surface, B1.1 visible', 
   assert.ok(!js.includes("dark:'Noche'"), 'Noche label replaced by Oscuro');
   const theme = read('assets/swm-theme.css');
   assert.match(theme, /html\[data-swm-theme="dark"\] body \.card\.hero-card\{background:#0D0D0D!important;border:1px solid #C99A2E!important/);
-  assert.match(theme, /swm-design-system\.css\?v=20270102-d801/);
+  assert.match(theme, /swm-design-system\.css\?v=20270102-nb1/);
   const homeCss = read('assets/swm-home.css');
   assert.match(homeCss, /#niveles a\.subcard:not\(\.off\)\{color:#fff!important;background:var\(--navy\)!important/);
   assert.match(homeCss, /html\[data-swm-theme="dark"\] #niveles a\.subcard:not\(\.off\)\{color:#000!important;background:#fff!important;border-color:#C99A2E!important\}/);
   const home = read('index.html');
   assert.match(theme, /html\[data-swm-theme="dark"\] body \.kicker\{color:#E9CE7A!important\}/);
   assert.ok(!home.includes('<small>Clases de 120 minutos</small>'), 'repeated 120 minutos line removed');
-  assert.match(home, /swm-theme\.js\?v=20270102-d803/);
+  assert.match(home, /swm-theme\.js\?v=20270102-nb1/);
   const ds = read('assets/swm-design-system.css');
   assert.match(ds, /\.nav a\[aria-current="page"\]:not\(\.brand\)/);
   const contract = read('assets/swm-contract.css');
@@ -99,7 +99,7 @@ test('D80 home routes: hub cards, separate pages, one-line tab bar, old anchors'
     assert.match(page, /class="journey swm-tabs"/, r);
     assert.equal((page.match(/journey-label/g)||[]).length, 1, `one label ${r}`);
     assert.ok(page.includes(`href="${url}" aria-current="page"`), `aria-current ${r}`);
-    assert.match(page, /assets\/swm-home\.css\?v=20270102-d801/, r);
+    assert.match(page, /assets\/swm-home\.css\?v=20270102-nb1/, r);
     assert.doesNotMatch(page, /swm-mobile-views/, r);
   }
   // sections no longer stacked on homepage; content lives on its route
@@ -287,7 +287,7 @@ test('D80.1 dead duplicate layers deleted, cache version unified', () => {
   for (const f of ['assets/swm-v3.css', 'assets/swm-design.css'])
     assert.ok(!existsSync(new URL('../' + f, import.meta.url)), f + ' must stay deleted');
   for (const f of ['assets/swm-type.css', 'assets/swm-theme.css'])
-    assert.ok(read(f).startsWith('@import url("/assets/swm-design-system.css?v=20270102-d801");'),
+    assert.ok(read(f).startsWith('@import url("/assets/swm-design-system.css?v=20270102-nb1");'),
       f + ' must import DS at the unified cache version');
   // every changed-asset reference in key pages uses the same version
   const changed = /(swm-design-system|swm-type|swm-theme|swm-contract|swm-home|swm-ia|swm-reference|swm-pages|swm-panel|swm-session-shell|student|teacher-shell)\.css\?v=([^"'\s)]+)/g;
@@ -295,7 +295,7 @@ test('D80.1 dead duplicate layers deleted, cache version unified', () => {
     'es/clase/index.html', 'panel/index.html', 'app/profesor/index.html',
     'app/alumnos/index.html', 'app/calendario/index.html', 'login/index.html']) {
     for (const m of read(page).matchAll(changed))
-      assert.equal(m[2], '20270102-d801', `${page}: ${m[1]}.css cache ${m[2]}`);
+      assert.equal(m[2], ['swm-design-system','swm-theme','swm-home','swm-session-shell'].includes(m[1])?'20270102-nb1':'20270102-d801', `${page}: ${m[1]}.css cache ${m[2]}`); // Nano Banana bumped only changed assets
   }
 });
 

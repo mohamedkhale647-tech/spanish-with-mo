@@ -105,9 +105,10 @@ test("logo original primero con fallback sin icono roto; ancla asentada", () => 
   assert.match(read("assets/swm-home.css"), /#conversacion\{scroll-margin-top:96px\}/);
 });
 
-test("cache d803 unificado en assets tocados", () => {
-  for (const page of ["index.html", "login/index.html", "es/metodo/index.html"])
-    assert.match(read(page), /swm-theme\.js\?v=20270102-d803/, page);
-  assert.match(login, /swm-auth\.css\?v=20270102-d803/);
-  assert.match(login, /swm-pages\.js\?v=20270102-d803/);
+test("cache nb1 en theme.js (Nano Banana), d804 auth/pages", () => {
+  for (const page of ["index.html", "es/metodo/index.html"])
+    assert.match(read(page), /swm-theme\.js\?v=20270102-nb1/, page);
+  assert.match(login, /swm-theme\.js\?v=20270102-nb1/);
+  assert.match(login, /swm-auth\.css\?v=20270102-d804/);
+  assert.match(login, /swm-pages\.js\?v=20270102-d804/);
 });

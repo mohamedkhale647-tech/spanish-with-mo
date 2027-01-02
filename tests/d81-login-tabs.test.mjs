@@ -34,7 +34,7 @@ test("login: theme integrated in header slot, no floating selector", () => {
   assert.doesNotMatch(authCss, /\.auth-card #swm-theme-btn\{position:absolute/);
   assert.match(login, /id="auth-year">2027</);
   assert.match(login, /getFullYear\(\)/);
-  assert.match(login, /20270102-d803/);
+  assert.match(login, /20270102-d804/);
 });
 
 test("auth states: explicit, ambiguous final message deleted", () => {

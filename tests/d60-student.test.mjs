@@ -13,7 +13,7 @@ const count = (s, re) => (s.match(re) || []).length;
 
 test("D60 cache: design-system import bumped d49 -> d60, public copies in sync", () => {
   for (const f of ["assets/swm-theme.css", "assets/swm-type.css"]) {
-    assert.ok(read(f).startsWith('@import url("/assets/swm-design-system.css?v=20270102-d801");'), f);
+    assert.ok(read(f).startsWith('@import url("/assets/swm-design-system.css?v=20270102-nb1");'), f);
     assert.ok(!read(f).includes("swm-design-system.css?v=20261230-d49"), f);
   }
   for (const f of ["assets/swm-design-system.css", "assets/swm-theme.css", "assets/swm-type.css", "assets/swm-lesson-tools.js"])
