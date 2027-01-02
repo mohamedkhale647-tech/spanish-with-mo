@@ -273,3 +273,10 @@ mobile assuming a burger; pages without one must restore their menu.
   Distinguir red/401/503-DB/503-JWKS/pendiente en el contrato cliente-servidor con
   codigos, y nunca tumbar rutas DB-safe por falta de binding D1 en Preview.
   La contrasena arranca enmascarada siempre; el toggle es la unica via a texto.
+- D82.1: ok+role from the session endpoint is not a complete success
+  contract; validate the access state and role/state coherence before
+  painting success or navigating. Explicit header slots for theme and
+  language prevent injector fallbacks from mounting controls in the
+  footer. A binary restored locally is not permanently repaired until
+  the remote Git tree contains it; UTF-8 snapshot transport cannot
+  carry PNG bytes.

@@ -469,3 +469,11 @@ header .nav a[aria-current="page"]:not(.btn){background:#EAF1F8!important;color:
 header .nav a.btn[aria-current="page"]{background:#0F2744!important;color:#fff!important;box-shadow:inset 0 -3px 0 #C99A2E}
 html[data-swm-theme="dark"] header .nav a[aria-current="page"]:not(.btn){background:#1A1A1A!important;color:#fff!important}
 html[data-swm-theme="dark"] header .nav a.btn[aria-current="page"]{background:#fff!important;color:#0F2744!important}
+
+/* D82.1 acceso: tema+idioma unificados en header; pie simple. */
+.home-controls{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}
+.home-controls [data-swm-theme-slot],.home-controls [data-swm-lang-slot]{display:inline-flex}
+.home-controls #swm-theme-btn,.home-controls .swm-lang-btn{min-height:44px;padding:9px 12px;font-size:13px;white-space:nowrap}
+footer.wrap.swm-simple-footer{justify-content:center;gap:4px 18px;padding:28px 0 32px;text-align:center}
+footer.wrap.swm-simple-footer nav{display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:center}
+@media(max-width:760px){.home-controls{gap:6px}.home-controls #swm-theme-btn,.home-controls .swm-lang-btn{min-width:44px;padding:9px 10px}.home-controls #swm-theme-btn>span:first-of-type,.home-controls .swm-lang-name{display:none}footer.wrap.swm-simple-footer{flex-direction:row;align-items:center;justify-content:center;padding:24px 0 28px}}

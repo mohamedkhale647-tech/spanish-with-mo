@@ -218,11 +218,24 @@ async function destinoPorRol(u){
    headers:{Authorization:"Bearer "+t}});
   if(r.status===401||r.status===403)return{estado:"credenciales"};
   const datos=await r.json().catch(()=>null);
+  // D82.1: ok+rol no basta. El Worker debe confirmar tambien un estado
+  // de acceso conocido y coherente con ese rol; una respuesta parcial,
+  // vieja o contradictoria nunca pinta el exito ni navega.
+  const estadoAcceso=esObjetoPlano(datos)&&esObjetoPlano(datos.access)
+   ?String(datos.access.state||""):"";
+  const estadosValidos=datos&&datos.role==="student"
+   ?["active_b11","active_other","pending","unassigned","suspended","finished","unverified"]
+   :[datos&&datos.role];
   if(!r.ok||!esObjetoPlano(datos)||datos.ok!==true||
-   !["owner","teacher","assistant","student"].includes(datos.role))
+   !["owner","teacher","assistant","student"].includes(datos.role)||
+   !estadosValidos.includes(estadoAcceso))
    return{estado:"servidor"};
   j=datos;
- }catch(e){return{estado:"sin-conexion"}}finally{if(timer)clearTimeout(timer)}
+ }catch(e){
+  const codigo=String(e&&e.code||"");
+  if(/user-token-expired|invalid-user-token|user-disabled|user-not-found/.test(codigo))
+   return{estado:"credenciales"};
+  return{estado:"sin-conexion"}}finally{if(timer)clearTimeout(timer)}
  try{localStorage.setItem("swm_session","1")}catch(e){}
  const role=j.role;
  const teacher=["owner","teacher","assistant"].includes(role);
@@ -246,7 +259,9 @@ const MENSAJE_PENDIENTE={
  finished:"Tu curso terminó. Escríbele a Mo si quieres seguir con el siguiente nivel.",
  active_other:"Tu cuenta está activa, pero no en B1.1. Las sesiones B1.1 no se abren con esta cuenta.",
  unverified:"Tu correo aún no está verificado. Entra con el enlace seguro que te enviamos a tu correo."};
+let confirmacionSeq=0;
 async function irDestino(u){
+ const seq=++confirmacionSeq;
  const go=$("go"),google=$("google");
  const busy=on=>{[go,google].forEach(b=>{if(!b)return;b.disabled=!!on;
    if(on)b.setAttribute("aria-busy","true");else b.removeAttribute("aria-busy")})};
@@ -254,17 +269,19 @@ async function irDestino(u){
  const accion=(texto,fn)=>{if(!btn){btn=document.createElement("button");
    btn.id="retryConfirm";btn.type="button";btn.className="retry-access";
    const m=$("m");if(m&&m.parentNode)m.parentNode.insertBefore(btn,m.nextSibling)}
-  ["retryLoginLoad","retryAccess"].forEach(id=>{const o=$(id);if(o)o.hidden=true});
+  ["retryLoginLoad","retryAccess","retrySalir"].forEach(id=>{const o=$(id);if(o)o.hidden=true});
   btn.textContent=texto;btn.hidden=false;btn.disabled=false;
   btn.removeAttribute("aria-busy");btn.onclick=fn;btn.focus()};
  if(btn)btn.hidden=true;
  busy(true);msg("Verificando tu sesión…","info");
  let res=await destinoPorRol(u);
+ if(seq!==confirmacionSeq)return false;
  // Un reintento silencioso ante fallo transitorio de confirmacion
  // (red/JWKS/servidor) antes de mostrar estado; nunca reenvia
  // credenciales, solo re-confirma la sesion ya abierta.
  if(res.estado==="sin-conexion"||res.estado==="servidor"){
-  await new Promise(r=>setTimeout(r,800));res=await destinoPorRol(u)}
+  await new Promise(r=>setTimeout(r,800));res=await destinoPorRol(u);
+  if(seq!==confirmacionSeq)return false}
  if(res.estado==="ok"){msg("Entraste ✓",1);location.href=res.dest;return true}
  busy(false);
  if(res.estado==="pendiente"){
@@ -330,7 +347,7 @@ export async function authPage(kind){
    if(!r.ok)return null;const j=await r.json();return typeof j.staff==="boolean"?j.staff:null;
   }catch(e){return null}};
  const cerrarSesionVisible=async()=>{
-  msg("Cerrando sesión…",1);
+  msg("Cerrando sesión…","info");
   let cookieOk=false;
   for(let i=0;i<2&&!cookieOk;i++){try{const r=await fetchPlazo("/api/access-cookie",{method:"DELETE"},8000);cookieOk=!!r.ok}catch(e){}}
   /* swm-salir-timeout-visible-20261229: signOut sin plazo dejaba
@@ -343,6 +360,7 @@ export async function authPage(kind){
     if(b)b.hidden=true;msg("Sesión cerrada. Hasta pronto.",1);return true}
   if(!b){b=document.createElement("button");b.id="retrySalir";b.type="button";b.className="retry-access";b.textContent="Reintentar cerrar sesión";
     const m=$("m");if(m&&m.parentNode)m.parentNode.insertBefore(b,m.nextSibling)}
+  ["retryConfirm","retryLoginLoad","retryAccess"].forEach(id=>{const o=$(id);if(o)o.hidden=true});
   b.hidden=false;b.disabled=false;b.removeAttribute("aria-busy");
   b.onclick=async()=>{if(b.disabled)return;b.disabled=true;b.setAttribute("aria-busy","true");
     if(!await cerrarSesionVisible()){b.disabled=false;b.removeAttribute("aria-busy")}};
@@ -353,7 +371,7 @@ export async function authPage(kind){
   b.focus();return false;
  };
  if(new URLSearchParams(location.search).get("salir"))await cerrarSesionVisible();
- else if(standaloneLogin)msg("");
+ else if(standaloneLogin)msg("","info");
  // Alumno sin contraseña: enlace seguro al correo. Profesor (owner
  // Spanish with Mo + 93) entra con correo y contraseña; 647 es alumno.
  let teacherMode=false;
@@ -380,6 +398,7 @@ export async function authPage(kind){
    let b=$("retryAccess");
    if(!b){b=document.createElement("button");b.id="retryAccess";b.type="button";b.className="retry-access";
      const m=$("m");if(m&&m.parentNode)m.parentNode.insertBefore(b,m.nextSibling)}
+   ["retryConfirm","retryLoginLoad","retrySalir"].forEach(id=>{const o=$(id);if(o)o.hidden=true});
    b.textContent="Completar mi solicitud";b.hidden=false;b.disabled=false;b.removeAttribute("aria-busy");
    b.onclick=()=>{location.href="/register/"};b.focus()};
  // swm-access-request-visible-20261229: la solicitud de acceso solo
@@ -401,8 +420,9 @@ export async function authPage(kind){
    let b=$("retryAccess");
    if(!b){b=document.createElement("button");b.id="retryAccess";b.type="button";b.className="retry-access";b.textContent="Reintentar enviar mi solicitud";
      const m=$("m");if(m&&m.parentNode)m.parentNode.insertBefore(b,m.nextSibling)}
+   ["retryConfirm","retryLoginLoad","retrySalir"].forEach(id=>{const o=$(id);if(o)o.hidden=true});
    b.hidden=false;b.disabled=false;b.removeAttribute("aria-busy");
-   b.onclick=async()=>{if(b.disabled)return;b.disabled=true;b.setAttribute("aria-busy","true");msg("Enviando tu solicitud…",1);
+   b.onclick=async()=>{if(b.disabled)return;b.disabled=true;b.setAttribute("aria-busy","true");msg("Enviando tu solicitud…","info");
      const ok=await enviarSolicitudAcceso(payload);
      if(ok){try{localStorage.removeItem("swm_email_link_reg")}catch(e){}
        b.hidden=true;msg("Solicitud enviada ✓ Mo la revisa y te activa tu nivel y tu grupo.",1);
@@ -469,7 +489,7 @@ export async function authPage(kind){
    $("email").addEventListener("change",sync);sync();
  }
  const resendSms=$("resendSms");
- if(resendSms)resendSms.onclick=()=>{if(authBusy)return;const numero=$("email")?$("email").value:"";resetPhoneCode();if($("email"))$("email").value=numero;msg("Te enviamos un código nuevo a este teléfono.",1);$("go").click()};
+ if(resendSms)resendSms.onclick=()=>{if(authBusy)return;const numero=$("email")?$("email").value:"";resetPhoneCode();if($("email"))$("email").value=numero;msg("Enviando un código nuevo a este teléfono…","info");$("go").click()};
  const enviarEnlaceAlumno=async(email,reg)=>{
    const n=next();
    const url=location.origin+"/login/"+(n?"?next="+encodeURIComponent(n):"");
@@ -487,7 +507,7 @@ export async function authPage(kind){
    if(!correoValido(saved)){saved="";try{localStorage.removeItem("swm_email_link");localStorage.removeItem("swm_email_link_reg")}catch(e){}}
    else saved=normMail(saved);
    if(saved&&$("email"))$("email").value=saved;
-   msg(saved?"Entrando…":"Escribe el correo al que te llegó el enlace y pulsa Continuar.",1);
+   msg(saved?"Verificando tu sesión…":"Escribe el correo al que te llegó el enlace y pulsa Continuar.",saved?"info":undefined);
    if(saved){
      try{
        const c=await A.signInWithEmailLink(auth,saved,location.href);
@@ -509,7 +529,7 @@ export async function authPage(kind){
     permiso/caducidad se quedan en login para cambiar de cuenta. */
  if(kind==="login"&&!pendingEmailLink&&!new URLSearchParams(location.search).get("salir")&&!new URLSearchParams(location.search).get("error")){
    const u0=await conPlazo(new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();r(x)})}),4000).catch(()=>null);
-   if(u0){msg("Ya estás dentro. Te llevamos a tu panel…",1);if(await irDestino(u0))return}
+   if(u0){msg("Sesión encontrada. Verificando tu acceso…","info");if(await irDestino(u0))return}
  }
  let mfaSecret=null,mfaEnrolled=false;
  if(kind==="mfa"){
@@ -591,7 +611,7 @@ export async function authPage(kind){
   if(authBusy)return;
   if(kind==="reset"&&!new URLSearchParams(location.search).get("oobCode")){location.href="/forgot-password/";return}
   if(!validate())return;
-  authBusy=true;$("go").disabled=true;$("go").setAttribute("aria-busy","true");if($("google"))$("google").disabled=true;msg("Un momento…",1);
+  authBusy=true;$("go").disabled=true;$("go").setAttribute("aria-busy","true");if($("google"))$("google").disabled=true;msg("Un momento…","info");
   try{
    if(kind==="login"){
      const rawId=$("email").value.trim();
@@ -759,7 +779,7 @@ export async function authPage(kind){
    }
    if(authBusy)return;authBusy=true;
    btn.disabled=true;btn.setAttribute("aria-busy","true");if($("go"))$("go").disabled=true;
-   msg("Abriendo Google… elige tu cuenta.",1);
+   msg("Abriendo Google… elige tu cuenta.","info");
    try{
      if(kind==="register")try{sessionStorage.setItem("swm_google_reg",JSON.stringify({full_name:$("name")?$("name").value.trim():"",phone:$("phone")?$("phone").value.trim():"",level:$("level").value}))}catch(e){}
      if(esMovil()){

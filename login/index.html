@@ -7,17 +7,17 @@
 <meta name="description" content="Spanish with Mo · Entrar — Spanish with Mo: español para estudiantes egipcios y arabófonos, hasta B1.">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/swm-type.css?v=20270102-d80">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-d80">
-<script src="/assets/swm-theme.js?v=20270102-login-tabs"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-login-d82-1">
+<script src="/assets/swm-theme.js?v=20270102-login-d82-1"></script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20270102-login-fix2">
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20270102-login-d82-1">
 <link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d59"><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al formulario</a>
 <main class="auth-wrap" id="contenido">
   <div class="auth-topbar">
     <a class="auth-brand" href="/" aria-label="Spanish with Mo · Volver al inicio"><img src="/assets/logo-mo.png" alt="" width="52" height="52" decoding="async" onerror="this.remove()"><span>Spanish with Mo</span></a>
-    <span class="auth-theme-slot" data-swm-theme-slot></span>
+    <span class="auth-controls" role="group" aria-label="Tema e idioma"><span class="auth-theme-slot" data-swm-theme-slot></span><span class="auth-lang-slot" data-swm-lang-slot></span></span>
   </div>
   <section class="auth-card" aria-labelledby="login-title">
     <h1 id="login-title">Iniciar sesión</h1>
@@ -114,7 +114,7 @@
       msg.parentNode.insertBefore(b,msg.nextSibling);
     }
     b.hidden=false;
-    ['retryConfirm','retryAccess'].forEach(function(id){var o=document.getElementById(id);if(o)o.hidden=true});
+    ['retryConfirm','retryAccess','retrySalir'].forEach(function(id){var o=document.getElementById(id);if(o)o.hidden=true});
     if(foco)b.focus();
   }
   document.getElementById('google').onclick=function(){
@@ -175,7 +175,7 @@
         reqMsg.className='msg err'})
       .finally(function(){if(timer)clearTimeout(timer);btn.disabled=false;btn.removeAttribute('aria-busy');reqForm.removeAttribute('aria-busy')});
   });
-  import('/assets/swm-pages.js?v=20270102-login-fix2')
+  import('/assets/swm-pages.js?v=20270102-login-d82-1')
     .then(function(mod){return mod.authPage('login')})
     .then(function(){if(!window.__swmLoginReady)muestraFallo(false)})
     .catch(function(){muestraFallo(false)});

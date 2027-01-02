@@ -99,7 +99,7 @@ test('D80 home routes: hub cards, separate pages, one-line tab bar, old anchors'
     assert.match(page, /class="journey swm-tabs"/, r);
     assert.equal((page.match(/journey-label/g)||[]).length, 1, `one label ${r}`);
     assert.ok(page.includes(`href="${url}" aria-current="page"`), `aria-current ${r}`);
-    assert.match(page, /assets\/swm-home\.css\?v=20270102-d80r5/, r);
+    assert.match(page, /assets\/swm-home\.css\?v=20270102-(d80r5|d82-1)/, r);
     assert.doesNotMatch(page, /swm-mobile-views/, r);
   }
   // sections no longer stacked on homepage; content lives on its route

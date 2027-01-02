@@ -165,3 +165,18 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   «Entraste» antes de confirmar sesion en Worker, footer Contacto/
   Privacidad AA. Guard tests/d82-login-fix2.test.mjs 6/6; suite
   165/150/15 preexistentes. NOT merged/production/owner accepted.
+- D82.1 final login verification + logo repository repair (2027-01-02,
+  Preview feature/d80-20270102 only): exact original logo binary
+  (8507 bytes, 64x64, SHA-256 31b55a1f...a380487) restored to
+  assets/logo-mo.png + public/assets/logo-mo.png with text fallback;
+  Entraste only after Worker confirms session+role+known access state,
+  neutral progress, stale-confirmation guard, exactly one retry,
+  silent confirmation retry preserved; /login/ + /es/acceso/ unified
+  theme/language header slots, blue strip reduced to 76px with clean
+  card margin, footer only © 2027 Spanish with Mo + Contacto +
+  Privacidad. Guards: D82.1 unit 5/5, D81+D82+D82.1 18/18, Playwright
+  5/5 incl. axe matrix; full suite 170/156/14 (baseline 165/151/14,
+  no new failures); skills drift 0. OWNER REVIEW PENDING; NOT merged/
+  production/owner accepted. Real owner login NOT RUN; Google Preview
+  BLOCKED redirect_uri_mismatch; remote logo binary pending
+  binary-capable push route.

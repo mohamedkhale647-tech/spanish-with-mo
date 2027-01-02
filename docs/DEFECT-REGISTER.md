@@ -969,3 +969,38 @@ Status: IMPLEMENTED+TESTED local; push Preview pendiente de tarjeta;
 NOT MERGED/NOT PRODUCTION. Pendiente: el binario del logo no viaja en
 snapshot UTF-8; si un despliegue futuro pierde el asset servido, hace
 falta subida binaria autorizada (el fallback de texto evita imagen rota).
+
+## D82.1 login verification + logo repository repair (2027-01-02)
+Route/component: /login/ + /es/acceso/ (login/index.html,
+es/acceso/index.html, assets/swm-pages.js, assets/swm-auth.css,
+assets/swm-home.css, assets/swm-theme.js, logo binaries).
+Reproduction: D82 logo binary absent from remote Git tree (Preview served
+it only from embedded media); progress states painted success styling
+before Worker confirmation; Worker ok+role accepted without validating
+access state; stale retry buttons could coexist; language selector fell
+into login footer; blue strip 112/104px; desktop brand white-on-cream /
+clipped with full theme+language labels; dark 360 theme button clipped.
+Expected: exact original logo tracked in both paths; Entraste only after
+Worker session+role+known access state; neutral progress; exactly one
+retry; unified theme/language header; simple footer; no clipping.
+Root cause: shared git info/exclude + UTF-8-only snapshot transport;
+client contract validated ok+role only; language host fallback chose
+footer nav; centered auth wrap placed topbar below navy gradient.
+Fix: original 8507-byte 64x64 PNG restored byte-identical to
+assets/logo-mo.png + public/assets/logo-mo.png, SHA-256
+31b55a1f5d3eec45fdd870f68cadd1e1e5b10b38c512f8dc1c7185c89a380487,
+text fallback kept; access-state/role contract + stale-confirmation
+sequence guard; neutral info progress; retry exclusivity incl. salir;
+explicit theme/language slots on login+acceso; blue strip 76px, card
+gap 16px; footer only © 2027 Spanish with Mo + Contacto + Privacidad.
+Regression: tests/d82-1-login-logo.test.mjs 5/5 (synthetic JWT owner/
+email-link/SMS + tampered token), D81+D82+D82.1 18/18, Playwright
+tests/d82-1-login.spec.mjs 5/5 (login 360/390/430/768/1024/1440
+Dia/Oscuro axe 0 violations; acceso 390/1440 Dia/Oscuro axe serious 0;
+synthetic email-link saved/manual, SMS, Google popup/redirect-result,
+staff password, pending/invalid/server-retry). Full suite baseline
+165/151/14 -> 170/156/14, no new failures. Skills drift 0.
+Status: IMPLEMENTED+TESTED local; OWNER REVIEW PENDING; NOT MERGED;
+NOT PRODUCTION. Real owner login NOT RUN. Google Preview BLOCKED
+(redirect_uri_mismatch). Remote binary push pending binary-capable route;
+do not claim permanent remote repair until both paths exist remotely.

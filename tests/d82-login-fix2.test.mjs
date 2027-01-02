@@ -20,7 +20,7 @@ test("logo original presente local + fallback texto sin hueco roto",()=>{
 });
 test("header una fila, bloque azul compacto",()=>{
   assert.doesNotMatch(css,/220px/);
-  assert.match(css,/#0F2744 112px/);assert.match(css,/#0F2744 104px/);
+  assert.match(css,/#0F2744 76px/);assert.match(css,/#0F2744 76px/);
   assert.match(login,/auth-topbar[\s\S]*data-swm-theme-slot/);
 });
 test("pestana activa sin doble halo, foco distinto del activo",()=>{
@@ -36,8 +36,8 @@ test("un solo Reintentar y sin falso entraste",()=>{
   assert.equal((pages.match(/Entraste/g)||[]).length,1);
   assert.match(pages,/res\.estado==="ok"\)\{msg\("Entraste ✓"/);
   assert.doesNotMatch(pages,/Sin conexión: entraste/);
-  assert.match(pages,/\["retryLoginLoad","retryAccess"\]/);
-  assert.match(login,/\['retryConfirm','retryAccess'\]/);
+  assert.match(pages,/\["retryLoginLoad","retryAccess","retrySalir"\]/);
+  assert.match(login,/\['retryConfirm','retryAccess','retrySalir'\]/);
   // aviso inicial vacio: nada rojo al renderizar
   assert.match(login,/<p class="msg" id="m" role="status" aria-live="polite"><\/p>/);
 });

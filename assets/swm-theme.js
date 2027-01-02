@@ -232,7 +232,7 @@ function build(){
   if(a.textContent.trim()==='Mi panel'){a.textContent='Entrar';a.href='/login/';a.classList.add('swm-entrar')}
  });
  var entrar0=document.querySelector('header .swm-entrar,header a[href="/login/"]');
- var host=(entrar0&&entrar0.parentNode)||document.querySelector('header .wrap.nav,header .nav,.swm-menu,.top,.sidebar .foot,.side .foot,header,nav');
+ var host=document.querySelector('[data-swm-lang-slot]')||(entrar0&&entrar0.parentNode)||document.querySelector('header .wrap.nav,header .nav,.swm-menu,.top,.sidebar .foot,.side .foot,header,nav');
  if(!host)return;
  var wrap=document.createElement('span');wrap.className='swm-lang';
  wrap.innerHTML='<button type="button" class="swm-lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="swm-lang-menu" aria-label="Idioma / Language / اللغة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span class="swm-lang-name">Español</span><span aria-hidden="true">▾</span></button><span class="swm-lang-menu" id="swm-lang-menu" role="menu" aria-label="Idioma / Language / اللغة">'
@@ -240,7 +240,8 @@ function build(){
   +'<button type="button" role="menuitemradio" data-lang="en">English <span>EN</span></button>'
   +'<button type="button" role="menuitemradio" data-lang="ar">العربية <span>AR</span></button></span>';
  var entrar=host.querySelector('.swm-entrar');
- if(entrar&&entrar.parentNode===host)host.insertBefore(wrap,entrar);else host.appendChild(wrap);
+ if(host.hasAttribute&&host.hasAttribute('data-swm-lang-slot'))host.appendChild(wrap);
+ else if(entrar&&entrar.parentNode===host)host.insertBefore(wrap,entrar);else host.appendChild(wrap);
  var btn=wrap.querySelector('.swm-lang-btn');
  var items=Array.prototype.slice.call(wrap.querySelectorAll('[data-lang]'));
  function setOpen(open){wrap.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false')}
@@ -283,7 +284,7 @@ var wa=ico('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21
 var fb=ico('<path d="M15 3h3v4h-3c-.6 0-1 .4-1 1v3h4l-.5 4H14v6h-4v-6H7v-4h3V8c0-2.8 2.2-5 5-5z"/>');
 var mail=ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>');
 function build(){
- if(!document.body||document.querySelector('.swm-footer-pro'))return;
+ if(!document.body||document.querySelector('.swm-footer-pro')||document.querySelector('[data-swm-footer="simple"]'))return;
  document.querySelectorAll('footer').forEach(function(f){f.remove()});
  var f=document.createElement('footer');f.className='swm-footer-pro';
  var o=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1',sessions:8,href:'/sesiones/b1/b1-1/'},coming:['A1','A2','B1.2','B1.3'],format:'En directo por Zoom · 120 minutos'};
