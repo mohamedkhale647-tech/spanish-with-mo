@@ -15,12 +15,12 @@ test("logo original presente local + fallback texto sin hueco roto",()=>{
   for(const p of ["assets/logo-mo.png","public/assets/logo-mo.png"]){
     const u=new URL("../"+p,import.meta.url);
     if(existsSync(u))assert.equal(statSync(u).size,8507,p);}
-  assert.match(login,/<img src="\/assets\/logo-mo\.png"[^>]*onerror="this\.remove\(\)"/);
+  assert.ok(login.includes('onerror="this.onerror=null;this.src=\'/favicon.svg\'"')); // D80.1-auth fallback marca, no hueco
   assert.match(login,/<span>Spanish with Mo<\/span>/);
 });
 test("header una fila, bloque azul compacto",()=>{
   assert.doesNotMatch(css,/220px/);
-  assert.match(css,/#0F2744 112px/);assert.match(css,/#0F2744 104px/);
+  assert.match(css,/#0F2744 76px/);assert.match(css,/#0F2744 68px/);assert.doesNotMatch(css,/#0F2744 112px|#0F2744 104px/);
   assert.match(login,/auth-topbar[\s\S]*data-swm-theme-slot/);
 });
 test("pestana activa sin doble halo, foco distinto del activo",()=>{

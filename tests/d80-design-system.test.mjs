@@ -51,16 +51,16 @@ test('D80 burger is Lucide SVG, cache bumped', () => {
 
 test('D80 panel gate matches owner reference, destinations unchanged', () => {
   const w = read('src/worker.js');
-  assert.match(w, /No hay sesión abierta en este dispositivo\. Pulsa «Entrar con mi correo»\./);
+  assert.match(w, /No hay sesión abierta\. Te llevamos a Entrar…/); // D80.1-auth: 401 redirect limpio
   assert.ok(!w.includes('en este teléfono'), 'phone-only gate copy removed');
   assert.match(w, /class="gate-card"/);
   assert.match(w, /border-top:4px solid #C99A2E/);
   assert.match(w, /id="dividerTxt">o continúa a</);
-  assert.match(w, /Centro de acceso para estudiantes/);
-  assert.match(w, /data-swm-year>2026<\/span> Spanish with Mo/);
+  assert.match(w, /href="\/contacto\/">Contacto<\/a><a href="\/privacidad\/">Privacidad<\/a>/); // D80.1-auth footer
+  assert.match(w, /data-swm-year>2027<\/span> Spanish with Mo/);
   assert.match(w, /getFullYear\(\)/);
   // destinations preserved exactly
-  assert.match(w, /id="loginBtn" href="\/login\/\?next=\$\{next\}"/);
+  assert.match(w, /id="loginBtn" href="\$\{denied \? "\/panel\/" : "\/login\/\?next=" \+ next\}"/); // D80.1-auth 403->panel, 401->login
   assert.match(w, /id="homeBtn" href="\/"/);
   assert.match(w, /id="panelBtn" href="\/panel\/"/);
   assert.match(w, /id="levelsBtn" href="\/sesiones\/"/);
@@ -80,7 +80,7 @@ test('D80 home theme Día/Oscuro labels, Zoom card dark surface, B1.1 visible', 
   const home = read('index.html');
   assert.match(theme, /html\[data-swm-theme="dark"\] body \.kicker\{color:#E9CE7A!important\}/);
   assert.ok(!home.includes('<small>Clases de 120 minutos</small>'), 'repeated 120 minutos line removed');
-  assert.match(home, /swm-theme\.js\?v=20270102-d80r4/);
+  assert.match(home, /swm-theme\.js\?v=20270102-d803/);
   const ds = read('assets/swm-design-system.css');
   assert.match(ds, /\.nav a\[aria-current="page"\]:not\(\.brand\)/);
   const contract = read('assets/swm-contract.css');

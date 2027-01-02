@@ -4513,10 +4513,14 @@ function gatePage(request, kind, state) {
   const nextPath = url.pathname + url.search;
   const next = encodeURIComponent(nextPath);
   const denied = state && state !== "visitor";
-  const title = denied ? "Esta parte no es de tu nivel o grupo"
+  const title = denied
+    ? (kind === "teacher" ? "Esta página es solo para el profesor"
+      : "Esta parte no es de tu nivel o grupo")
     : "Entra para abrir tu sesión";
   const body = denied
-    ? "Tu cuenta está registrada, pero esta página es solo para el profesor o para alumnos B1.1 activos con grupo asignado. Mo activa tu nivel y tu grupo."
+    ? (kind === "teacher"
+      ? "Tu sesión es válida, pero tu cuenta no tiene rol de profesor. No es un problema de tu contraseña: entra a tu panel de alumno o escríbele a Mo si te dio acceso de profesor."
+      : "Tu cuenta está registrada, pero esta página es solo para el profesor o para alumnos B1.1 activos con grupo asignado. Mo activa tu nivel y tu grupo.")
     : "Comprobando tu cuenta…";
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -4548,7 +4552,7 @@ h1{font-family:Newsreader,Georgia,serif;font-size:clamp(30px,6vw,42px);line-heig
 .gate-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gate-row a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 10px;border:1px solid #D8CDA9;border-radius:12px;background:#fff;color:#0F2744;text-decoration:none;font-weight:650;font-size:15px;text-align:center}
 .gate-row a:hover{border-color:#0F2744}.gate-row svg{width:19px;height:19px;flex:0 0 auto}
-.gate-foot{border-top:1px solid #E7DFC9;padding:18px 20px;text-align:center;color:#5B6B7E;font-size:14px}
+.gate-foot{border-top:1px solid #E7DFC9;padding:28px 20px;text-align:center;color:#5B6B7E;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:center}.gate-foot a{display:inline-flex;align-items:center;min-height:44px;color:#0F2744;font-weight:700}.gate-retry{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:14px;padding:0 20px;border:0;border-radius:12px;background:#C99A2E;color:#0F2744;font:inherit;font-weight:800;cursor:pointer}.gate-retry[hidden]{display:none}
 @media(max-width:640px){.gate-brand{font-size:17px}.gate-brand img{width:32px;height:32px}
 .gate-top-in{gap:8px;padding:8px 12px;flex-wrap:wrap}
 .gate-back{order:3;padding:0 12px}.gate-controls{gap:2px}
@@ -4566,10 +4570,10 @@ html[data-swm-theme=dark] .gate-eyebrow{color:#E9CE7A}
 html[data-swm-theme=dark] .gate-primary{background:#fff;color:#0F2744}
 html[data-swm-theme=dark] .gate-divider{color:#94A3B8}
 html[data-swm-theme=dark] .gate-divider::before,html[data-swm-theme=dark] .gate-divider::after{border-color:#333}
-html[data-swm-theme=dark] .gate-foot{border-color:#2b2b2b;color:#94A3B8}
+html[data-swm-theme=dark] .gate-foot{border-color:#2b2b2b;color:#94A3B8}html[data-swm-theme=dark] .gate-foot a{color:#fff}
 </style><link rel="stylesheet" href="/assets/swm-design-system.css?v=20270102-d801"></head>
 <body><header class="gate-top"><div class="gate-top-in">
-<a class="gate-brand" href="/"><img src="/assets/logo-mo.png" alt="" aria-hidden="true"><span>Spanish with Mo</span></a>
+<a class="gate-brand" href="/"><img src="/assets/logo-mo.png" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='/favicon.svg'"><span>Spanish with Mo</span></a>
 <a class="gate-back" id="backBtn" href="/">← <span id="backTxt">Volver a la app</span></a>
 <div class="gate-controls">
 <select class="gate-lang" id="langSel" aria-label="Idioma / Language">
@@ -4580,7 +4584,8 @@ html[data-swm-theme=dark] .gate-foot{border-color:#2b2b2b;color:#94A3B8}
 <main><section class="gate-card" aria-labelledby="t">
 <p class="gate-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Spanish with Mo</span></p>
 <h1 id="t">${title}</h1><p id="m" role="status" aria-live="polite">${body}</p>
-<a class="gate-primary" id="loginBtn" href="/login/?next=${next}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span id="loginTxt">Entrar con mi correo</span></a>
+<a class="gate-primary" id="loginBtn" href="${denied ? "/panel/" : "/login/?next=" + next}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span id="loginTxt">${denied ? "Ir a mi panel" : "Entrar con mi correo"}</span></a>
+<button class="gate-retry" id="gateRetry" type="button" hidden>Reintentar</button>
 <div class="gate-divider"><span id="dividerTxt">o continúa a</span></div>
 <div class="gate-row">
 <a id="homeBtn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span id="homeTxt">Ir al inicio</span></a>
@@ -4588,7 +4593,7 @@ html[data-swm-theme=dark] .gate-foot{border-color:#2b2b2b;color:#94A3B8}
 <a id="levelsBtn" href="/sesiones/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span id="levelsTxt">Ver niveles</span></a>
 <a id="requestBtn" href="/es/reserva/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span id="requestTxt">Solicitar acceso</span></a>
 </div></section></main>
-<footer class="gate-foot">© <span data-swm-year>2026</span> Spanish with Mo · <span id="footTxt">Centro de acceso para estudiantes</span></footer>
+<footer class="gate-foot"><span>© <span data-swm-year>2027</span> Spanish with Mo</span><a href="/contacto/">Contacto</a><a href="/privacidad/">Privacidad</a></footer>
 <script>
 try{
 var yEl=document.querySelector("[data-swm-year]");if(yEl)yEl.textContent=new Date().getFullYear();
@@ -4611,7 +4616,7 @@ var langSel=document.getElementById("langSel");langSel.value=["es","en","ar"].in
 langSel.addEventListener("change",function(){try{localStorage.setItem("swm_lang",langSel.value)}catch(e){}location.reload();});
 const T={en:["Sign in to open your session","Checking your account…","Sign in with my email","My panel","See levels","Home","or continue to","Back to the app","Sign in","Student access center","Theme","Day","Night","Request access"],
 ar:["ادخل عشان تفتح جلستك","بنراجع حسابك…","الدخول بالإيميل","لوحتي","شوف المستويات","الصفحة الرئيسية","أو كمّل إلى","ارجع للتطبيق","ادخل","مركز دخول الطلاب","الوضع","نهاري","ليلي","اطلب الدخول"]}[L];
-if(T){document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+if(T&&!${denied ? "true" : "false"}){document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
 document.getElementById("t").textContent=T[0];document.getElementById("m").textContent=T[1];
 document.getElementById("loginTxt").textContent=T[2];
 document.getElementById("panelTxt").textContent=T[3];
@@ -4620,14 +4625,16 @@ if(T[5])document.getElementById("homeTxt").textContent=T[5];
 if(T[6])document.getElementById("dividerTxt").textContent=T[6];
 if(T[7])document.getElementById("backTxt").textContent=T[7];
 if(T[8])document.getElementById("enterBtn").textContent=T[8];
-if(T[9])document.getElementById("footTxt").textContent=T[9];
 if(T[13])document.getElementById("requestTxt").textContent=T[13];
 window.__gateTema=T[10];window.__gateDia=T[11];window.__gateNoche=T[12];paintTheme();}
 }catch(e){}
 </script>
 <script type="module">
+(async()=>{
 const m=document.getElementById("m");
 const KIND=${JSON.stringify(kind)};
+const STATE=${JSON.stringify(state || "visitor")};
+const DENIED=STATE!=="visitor";
 const NEXT=${JSON.stringify(nextPath)};
 const LOGIN="/login/?next="+encodeURIComponent(NEXT);
 const deadline=Date.now()+3500;
@@ -4648,7 +4655,13 @@ const irUnaVez=(destino)=>{
  else location.replace(destino);
  return true;
 };
-try{
+const retryBtn=document.getElementById("gateRetry");
+const mostrarReintento=(texto)=>{m.textContent=texto;
+ if(retryBtn){retryBtn.hidden=false;retryBtn.onclick=()=>{retryBtn.disabled=true;location.reload()}}};
+if(DENIED){
+ // 403: sesion valida sin rol/nivel para esta pagina. Estado explicito,
+ // sin redireccion automatica ni bucle: el CTA principal va a Mi panel.
+}else try{
  const [{initializeApp,getApp},{getAuth,onAuthStateChanged}]=await conPlazo(Promise.all([
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")]));
@@ -4657,9 +4670,11 @@ try{
  const auth=getAuth(app);
  const u=await conPlazo(new Promise(r=>{const off=onAuthStateChanged(auth,x=>{off();r(x)})}));
  if(!u){
-  // Sin sesión: resultado único y botón. Nada de saltar solo a Entrar,
-  // que en móvil lento parecía cargar y volver sin parar.
-  m.textContent="No hay sesión abierta en este dispositivo. Pulsa «Entrar con mi correo».";
+  // 401 sin sesion: redireccion limpia a /login/ conservando destino.
+  // Sin sesion Firebase no hay nada que confirmar aqui; en /login/ no
+  // hay auto-navegacion sin usuario, asi que no hay bucle.
+  m.textContent="No hay sesión abierta. Te llevamos a Entrar…";
+  location.replace(LOGIN);
  }else{
   const t=await conPlazo(u.getIdToken());
   const ctl=new AbortController();
@@ -4667,7 +4682,13 @@ try{
   const r=await fetch("/api/access-cookie",{method:"POST",signal:ctl.signal,
    headers:{Authorization:"Bearer "+t}}).finally(()=>clearTimeout(corte));
   const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error("access-cookie");
+  if(r.status===401){location.replace(LOGIN);return}
+  if(r.status===403){
+   m.textContent=KIND==="teacher"
+    ?"Tu sesión es válida, pero tu cuenta no tiene rol de profesor. Pulsa «Mi panel»."
+    :"Tu sesión es válida, pero esta parte no es de tu nivel o grupo. Pulsa «Mi panel».";
+   return}
+  if(!r.ok)throw new Error("access-cookie-"+r.status);
   const estado=j.access&&j.access.state;
   const staff=["owner","teacher","assistant"].includes(j.role);
   const activeB11=estado==="active_b11";
@@ -4688,8 +4709,11 @@ try{
   }
  }
 }catch(e){
- m.textContent="La comprobación tardó demasiado o falló. Pulsa «Entrar con mi correo» una vez.";
+ // Red/timeout/servidor: NO es 401 ni 403. Reintento visible con plazo,
+ // sin loader infinito y sin afirmar que entraste.
+ mostrarReintento("Sin conexión o el servidor tardó demasiado: no se pudo comprobar tu acceso. Revisa tu internet y pulsa «Reintentar».");
 }
+})();
 </script></body></html>`;
   return new Response(html, { status: denied ? 403 : 401, headers: {
     "content-type": "text/html; charset=utf-8",
