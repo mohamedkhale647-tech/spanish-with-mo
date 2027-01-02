@@ -10,13 +10,13 @@
 <link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-d80">
 <script src="/assets/swm-theme.js?v=20270102-login-tabs"></script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-auth.css?v=20270102-login-tabs">
+<link rel="stylesheet" href="/assets/swm-auth.css?v=20270102-login-fix2">
 <link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d59"><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al formulario</a>
 <main class="auth-wrap" id="contenido">
   <div class="auth-topbar">
-    <a class="auth-brand" href="/" aria-label="Spanish with Mo · Volver al inicio"><img src="/assets/logo-mo.png" alt="" width="120" height="120"><span>Spanish with Mo</span></a>
+    <a class="auth-brand" href="/" aria-label="Spanish with Mo · Volver al inicio"><img src="/assets/logo-mo.png" alt="" width="52" height="52" decoding="async" onerror="this.remove()"><span>Spanish with Mo</span></a>
     <span class="auth-theme-slot" data-swm-theme-slot></span>
   </div>
   <section class="auth-card" aria-labelledby="login-title">
@@ -52,7 +52,7 @@
     </form>
     </div>
     <div id="panel-request" role="tabpanel" aria-labelledby="tab-request" tabindex="0" hidden>
-    <p class="sub">¿Aún no tienes acceso? Déjanos tu correo y Mo te activa el acceso eligiendo tu nivel y tu grupo. Sin crear cuenta y sin contraseña.</p>
+    <p class="sub">Déjanos tu correo y Mo te activa el acceso. Sin crear cuenta.</p>
     <form id="request-form" novalidate>
       <label for="reqEmail">Tu correo</label>
       <input id="reqEmail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="tu@correo.com" maxlength="254" aria-describedby="reqM" required>
@@ -64,7 +64,7 @@
     </form>
     </div>
   </section>
-  <p class="auth-footer">© <span id="auth-year">2027</span> Spanish with Mo</p>
+  <footer class="auth-footer"><span>© <span id="auth-year">2027</span> Spanish with Mo</span><nav aria-label="Enlaces del pie de página"><a href="/contacto/">Contacto</a><a href="/privacidad/">Privacidad</a></nav></footer>
 </main>
 <script>
 (function(){
@@ -114,6 +114,7 @@
       msg.parentNode.insertBefore(b,msg.nextSibling);
     }
     b.hidden=false;
+    ['retryConfirm','retryAccess'].forEach(function(id){var o=document.getElementById(id);if(o)o.hidden=true});
     if(foco)b.focus();
   }
   document.getElementById('google').onclick=function(){
@@ -174,7 +175,7 @@
         reqMsg.className='msg err'})
       .finally(function(){if(timer)clearTimeout(timer);btn.disabled=false;btn.removeAttribute('aria-busy');reqForm.removeAttribute('aria-busy')});
   });
-  import('/assets/swm-pages.js?v=20270102-login-tabs')
+  import('/assets/swm-pages.js?v=20270102-login-fix2')
     .then(function(mod){return mod.authPage('login')})
     .then(function(){if(!window.__swmLoginReady)muestraFallo(false)})
     .catch(function(){muestraFallo(false)});

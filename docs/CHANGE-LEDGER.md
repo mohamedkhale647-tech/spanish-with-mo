@@ -158,3 +158,10 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   access-request 405+codigos, footer año dinamico. Guard
   tests/d81-login-tabs.test.mjs 7/7; suite 159/144/15 preexistentes;
   QA 161/65 = base. NOT merged/production/owner accepted.
+- D82 login fix2 (2027-01-02, Preview feature/d80-20270102 only):
+  logo original restaurado local + fallback texto sin imagen rota,
+  header una fila con bloque azul 112/104px, pestana activa sin doble
+  halo, copy Solicitar acceso <=2 lineas, un solo Reintentar, sin
+  «Entraste» antes de confirmar sesion en Worker, footer Contacto/
+  Privacidad AA. Guard tests/d82-login-fix2.test.mjs 6/6; suite
+  165/150/15 preexistentes. NOT merged/production/owner accepted.

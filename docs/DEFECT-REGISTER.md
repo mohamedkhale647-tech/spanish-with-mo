@@ -940,3 +940,32 @@ Dia/Oscuro overflow 0, targets >=44, tema en slot sin flotante, teclado flechas.
 Status: IMPLEMENTED+TESTED local; NOT PUSHED yet at register time; NOT MERGED,
 NOT PRODUCTION, NOT OWNER VERIFIED/ACCEPTED. Real owner login/Google Preview NOT RUN
 (redirect_uri_mismatch conocido en dominio Preview).
+
+## D82 login fix2 (2027-01-02, capturas owner sobre D81)
+Route/component: /login/ (login/index.html, assets/swm-auth.css,
+assets/swm-pages.js irDestino/caminos de entrada).
+Reproduction: capturas D81 con logo roto en local, bloque azul superior
+excesivo en escritorio, halo dorado duplicado en pestana activa, parrafo
+Solicitar acceso largo, riesgo de Reintentar duplicado y «Entraste»
+antes de confirmar sesion, footer sin enlaces.
+Expected: logo original sin imagen rota, header una fila compacto,
+pestana activa unica, copy <=2 lineas a 390, un solo Reintentar, sin
+falso positivo de entrada, footer Contacto/Privacidad AA.
+Root cause: assets/logo-mo.png ausente del arbol del repo (excluido en
+git info/exclude; el Preview lo sirve 200 image/png 8507 bytes, hash
+identico al original del clon); gradiente navy 220px; foco 3px dorado
+sobre activo con sombra; «Entraste ✓» pintado tras Firebase y antes de
+confirmar rol en el Worker; tres botones de reintento sin exclusion.
+Fix: binario original restaurado local assets/+public/assets/ +
+onerror que retira el img dejando marca en texto; gradiente 112/104px;
+activo sin sombra y foco 2px interior distinto; copy corto; Reintentar
+unico (cada camino oculta los otros); «Entraste» solo tras ok del
+Worker; footer con /contacto/ y /privacidad/ (rutas reales 200).
+Regression: tests/d82-login-fix2.test.mjs 6/6 + d81 actualizado;
+probe Chromium sintetico 360/390/768/1440 Dia/Oscuro overflow 0,
+targets <44 = 0, logo natural 64, Reintentar inicial 0 y 1 en error,
+sub Solicitar acceso 2 lineas a 390.
+Status: IMPLEMENTED+TESTED local; push Preview pendiente de tarjeta;
+NOT MERGED/NOT PRODUCTION. Pendiente: el binario del logo no viaja en
+snapshot UTF-8; si un despliegue futuro pierde el asset servido, hace
+falta subida binaria autorizada (el fallback de texto evita imagen rota).

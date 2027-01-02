@@ -254,6 +254,7 @@ async function irDestino(u){
  const accion=(texto,fn)=>{if(!btn){btn=document.createElement("button");
    btn.id="retryConfirm";btn.type="button";btn.className="retry-access";
    const m=$("m");if(m&&m.parentNode)m.parentNode.insertBefore(btn,m.nextSibling)}
+  ["retryLoginLoad","retryAccess"].forEach(id=>{const o=$(id);if(o)o.hidden=true});
   btn.textContent=texto;btn.hidden=false;btn.disabled=false;
   btn.removeAttribute("aria-busy");btn.onclick=fn;btn.focus()};
  if(btn)btn.hidden=true;
@@ -273,7 +274,7 @@ async function irDestino(u){
   msg("Credenciales inválidas: tu sesión no se pudo validar. Escribe tu correo o teléfono y entra otra vez.");
   accion("Entrar otra vez",()=>{if($("email"))$("email").focus()});return false}
  msg(res.estado==="sin-conexion"
-  ?"Sin conexión: entraste, pero no se pudo confirmar tu acceso. No significa que no tengas cuenta. Revisa tu internet y pulsa «Reintentar»."
+  ?"Sin conexión: no se pudo confirmar tu acceso. No significa que no tengas cuenta. Revisa tu internet y pulsa «Reintentar»."
   :"El servidor no confirmó tu acceso ahora. No significa que no tengas cuenta. Espera un momento y pulsa «Reintentar».");
  accion("Reintentar",async()=>{btn.disabled=true;btn.setAttribute("aria-busy","true");
   if(!await irDestino(u)&&btn){btn.disabled=false;btn.removeAttribute("aria-busy")}});
@@ -375,7 +376,7 @@ export async function authPage(kind){
    if(fullName.length<3||!/^\+?\d{8,15}$/.test(phone.replace(/[\s\-()]/g,""))||!NIVELES_SOLICITUD.includes(reg.level))return null;
    return{full_name:fullName,email:normMail(user.email),phone,level:reg.level};};
  const solicitudDatosNoConfirmados=()=>{
-   msg("Entraste, pero tu solicitud no se envió porque faltan datos confirmados. Completa tu solicitud en «Solicitar acceso» o escribe a Mo por WhatsApp.");
+   msg("Tu solicitud no se envió porque faltan datos confirmados. Completa tu solicitud en «Solicitar acceso» o escribe a Mo por WhatsApp.");
    let b=$("retryAccess");
    if(!b){b=document.createElement("button");b.id="retryAccess";b.type="button";b.className="retry-access";
      const m=$("m");if(m&&m.parentNode)m.parentNode.insertBefore(b,m.nextSibling)}
@@ -396,7 +397,7 @@ export async function authPage(kind){
      return r.ok&&esObjetoPlano(j)&&j.ok===true;
    }catch(e){return false}finally{if(timer)clearTimeout(timer)}};
  const solicitudNoEnviada=(payload,user)=>{
-   msg(solicitudTimeout?"Entraste, pero no se confirmó el envío de tu solicitud: puede haber llegado a Mo. No la reenvíes todavía; pregúntale por WhatsApp o pulsa «Reintentar» si te dice que no la tiene.":"Entraste, pero tu solicitud de acceso NO se envió: puede ser tu conexión. Mo todavía no la tiene. Pulsa «Reintentar» o escríbele por WhatsApp.");
+   msg(solicitudTimeout?"No se confirmó el envío de tu solicitud: puede haber llegado a Mo. No la reenvíes todavía; pregúntale por WhatsApp o pulsa «Reintentar» si te dice que no la tiene." :"Tu solicitud de acceso NO se envió: puede ser tu conexión. Mo todavía no la tiene. Pulsa «Reintentar» o escríbele por WhatsApp.");
    let b=$("retryAccess");
    if(!b){b=document.createElement("button");b.id="retryAccess";b.type="button";b.className="retry-access";b.textContent="Reintentar enviar mi solicitud";
      const m=$("m");if(m&&m.parentNode)m.parentNode.insertBefore(b,m.nextSibling)}
@@ -499,7 +500,6 @@ export async function authPage(kind){
          try{localStorage.removeItem("swm_email_link_reg")}catch(e){}
          msg("Solicitud enviada ✓ Mo la revisa y te activa tu nivel y tu grupo.",1);
          setTimeout(async()=>{await irDestino(c.user)},900);return}
-       msg("Entraste ✓",1);
        if(await irDestino(c.user))return;pendingEmailLink=false;
      }catch(e){msg("Ese enlace ya no sirve. Escribe tu correo y te enviamos otro.");pendingEmailLink=false}
    }
@@ -600,7 +600,7 @@ export async function authPage(kind){
        if($("email")){$("email").setAttribute("aria-invalid","true");$("email").focus()}return}
      if(phoneConfirm){
        try{const c=await conPlazo(phoneConfirm.confirm($("smsCode").value.replace(/\s/g,"")),20000);
-         const usado=phoneFor;resetPhoneCode();rememberLogin("phone",usado);msg("Entraste ✓",1);await irDestino(c.user);return}
+         const usado=phoneFor;resetPhoneCode();rememberLogin("phone",usado);await irDestino(c.user);return}
        catch(e){const code=String(e&&e.code||"");
          if(code.includes("code-expired")){resetPhoneCode();
            msg("Ese código caducó. Pulsa Continuar y te enviamos uno nuevo a este teléfono.");return}
@@ -626,11 +626,11 @@ export async function authPage(kind){
          msg("Ese enlace ya no sirve o no es para este correo. Escribe tu correo y pulsa Continuar para recibir otro.");return}
        try{localStorage.removeItem("swm_email_link")}catch(e){}
        rememberLogin("email",email);
-       msg("Entraste ✓",1);await irDestino(c.user);
+       await irDestino(c.user);
      }else if(teacherMode&&(isOwnerMail(email)||await esStaffConfirmado(email)===true)){
        const c=await conPlazo(A.signInWithEmailAndPassword(auth,email,$("pass").value),20000);
        rememberLogin("email",email);
-       msg("Entraste ✓",1);await irDestino(c.user);
+       await irDestino(c.user);
      }else if(isOwnerMail(email)){
        setTeacherMode(true);msg("Escribe tu contraseña y pulsa Continuar.");if($("pass"))$("pass").focus();
      }else if(await (async()=>{const st=await esStaffConfirmado(email);staffCheck=st;return st===null})()){
@@ -724,7 +724,6 @@ export async function authPage(kind){
      if(!await enviarSolicitudAcceso(payload)){solicitudNoEnviada(payload,user);return}
      msg("Solicitud enviada ✓ Mo la revisa y te activa tu nivel y tu grupo.",1);
      setTimeout(async()=>{await irDestino(user)},900);return}
-   msg("Entraste ✓",1);
    return await irDestino(user);
  };
  // Resultado del redirect: si la ventana emergente quedó en blanco, este

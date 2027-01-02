@@ -34,7 +34,7 @@ test("login: theme integrated in header slot, no floating selector", () => {
   assert.doesNotMatch(authCss, /\.auth-card #swm-theme-btn\{position:absolute/);
   assert.match(login, /id="auth-year">2027</);
   assert.match(login, /getFullYear\(\)/);
-  assert.match(login, /20270102-login-tabs/);
+  assert.match(login, /20270102-login-fix2/);
 });
 
 test("auth states: explicit, ambiguous final message deleted", () => {
@@ -42,7 +42,7 @@ test("auth states: explicit, ambiguous final message deleted", () => {
   for (const s of [
     "Verificando tu sesión…",
     "Credenciales inválidas",
-    "Sin conexión: entraste, pero no se pudo confirmar",
+    "Sin conexión: no se pudo confirmar tu acceso",
     "Tu cuenta está pendiente de activación",
     "Ir a mi panel",
     '"Reintentar"',
