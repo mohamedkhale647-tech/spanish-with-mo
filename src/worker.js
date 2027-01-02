@@ -1398,7 +1398,7 @@ async function api(request, env, url) {
   // owner no necesita D1 (roleFor/accessFor son DB-safe). Resultado:
   // dest null y la frase ambigua tras entrar bien. Las rutas DB-safe
   // siguen; el resto sigue 503 honesto con codigo.
-  if (!env.DB && !["/api/health","/api/auth-mode","/api/access-cookie"].includes(url.pathname))
+  if (!env.DB && !["/api/health","/api/auth-mode","/api/access-cookie","/api/access-request"].includes(url.pathname))
     return json({ ok: false, code: "db_unavailable",
       error: "503: D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
@@ -1634,6 +1634,8 @@ async function api(request, env, url) {
     return json({ ok: false, code: "method_not_allowed",
       error: "Método no permitido" }, 405);
   if (url.pathname === "/api/access-request" && request.method === "POST") {
+    if (!env.DB) return json({ ok: false, code: "db_unavailable",
+      error: "503: D1 no conectada (falta binding DB)" }, 503);
     // Solicitud de acceso del alumno: nombre, correo, teléfono, nivel.
     // Se guarda en D1 con estado pending; Mohamed aprueba desde el panel.
     const b = await request.json().catch(() => ({}));
