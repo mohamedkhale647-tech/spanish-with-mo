@@ -60,6 +60,9 @@
   async function me(user, options) {
     const o = options || {};
     const result = await request({ user, path: "/api/me", timeoutMs: 15000, jsonFallback: null });
+    /* Nano Banana: callers separate 401 / 403 / network without
+       re-implementing transport. */
+    global.SWM_API_LAST_ME = { status: result.status, errorKind: result.errorKind };
     const json = result.json;
     if (!result.ok || !json || typeof json.role !== "string") return null;
     if (typeof o.onRole === "function") o.onRole(json.role, json);

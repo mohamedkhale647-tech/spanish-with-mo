@@ -206,3 +206,19 @@ html[data-swm-theme="dark"] .auth-card .auth-tabs button:focus-visible,html[data
 .auth-wrap{grid-template-columns:minmax(0,560px);justify-content:center}
 .auth-card{width:min(100%,440px);margin-inline:auto}
 .auth-footer{justify-self:center}
+
+/* D80.1 login/access (2027-01-02): franja azul solo la fila de cabecera
+   (56px; antes 76/68), tarjeta debajo con su borde dorado entero visible,
+   cabecera una fila logo+idioma+tema, pie separado con margen inferior. */
+.auth-wrap{align-content:start;padding:0 16px 40px;gap:0;
+ background:linear-gradient(180deg,#0F2744 0,#0F2744 56px,#FAF8F3 56px)}
+html[data-swm-theme="dark"] .auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 56px,#000 56px)}
+.auth-topbar{height:56px;flex-wrap:nowrap}
+.auth-topbar .auth-brand img{width:40px;height:40px;flex-basis:40px}
+.auth-card{margin-top:20px}
+.auth-footer{margin-top:24px;padding-block:20px 12px}
+.field-hint-id{margin:-8px 0 16px;color:#40566E;font-size:14px}
+html[data-swm-theme="dark"] .field-hint-id{color:#C9D4E2}
+@media(max-width:520px){.auth-wrap{padding:0 16px 32px}
+ .auth-topbar{gap:6px}.auth-topbar .auth-brand{font-size:15px}
+ .auth-card{margin-top:16px}}

@@ -1,4 +1,5 @@
 import{STUDENT_NAV,mobileNavHtml,initDrawer}from"/assets/swm-student-nav.js";
+import{classifyIdentifier,normalizePhone,safeNext,validOtp}from"/assets/swm-login-validate.js?v=20270102-d804";
 import"/assets/swm-session-catalog.js?v=20261230-d51";
 
 const NAV=STUDENT_NAV.map(([label,route,path])=>[label,route,path]);
@@ -199,7 +200,7 @@ function msg(t,ok){const m=$("m");if(!m)return;m.textContent=t;m.className="msg 
 /* swm-login-shape-visible-20261229: destino, recuerdo local, enlace de
    correo, código SMS y solicitud guardada se validan por forma/estado.
    Un dato roto no se convierte en cuenta, nivel ni código vigente. */
-const rutaSegura=v=>typeof v==="string"&&v.length<=512&&v.startsWith("/")&&!v.startsWith("//")&&!/[\\\s\u0000-\u001f\u007f]/.test(v)&&!/^\/(?:login|register|forgot-password|reset-password|mfa|api)(?:\/|\?|#|$)/.test(v)?v:null;
+const rutaSegura=safeNext;
 const next=()=>rutaSegura(new URLSearchParams(location.search).get("next"));
 const conPlazo=(promesa,ms)=>{let t;return Promise.race([promesa,new Promise((_,rej)=>{t=setTimeout(()=>rej(Object.assign(new Error("timeout"),{code:"swm/timeout"})),ms)})]).finally(()=>clearTimeout(t))};
 /* D81 login tabs + estados explicitos (2027-01-02): confirmar sesion
@@ -436,10 +437,7 @@ export async function authPage(kind){
  // Alumno sin contraseña: correo (enlace) o teléfono (código SMS de
  // Firebase). El código prueba que el teléfono es suyo: nadie entra
  // escribiendo el número de otro. Profesor solo con correo+contraseña.
- const normPhone=v=>{let x=String(v||"").replace(/[\s\-()]/g,"");
-   if(x.startsWith("00"))x="+"+x.slice(2);
-   if(/^01[0125]\d{8}$/.test(x))x="+20"+x.slice(1);
-   return /^\+[1-9]\d{7,14}$/.test(x)?x:""};
+ const normPhone=normalizePhone;
  const isPhoneId=v=>!String(v||"").includes("@")&&!!normPhone(v);
  let phoneConfirm=null,phoneFor="",recaptcha=null;
  const resetPhoneCode=()=>{phoneConfirm=null;phoneFor="";
@@ -473,10 +471,21 @@ export async function authPage(kind){
    $("email").addEventListener("change",sync);sync();
  }
  const resendSms=$("resendSms");
- if(resendSms)resendSms.onclick=()=>{if(authBusy)return;const numero=$("email")?$("email").value:"";resetPhoneCode();if($("email"))$("email").value=numero;msg("Te enviamos un código nuevo a este teléfono.",1);$("go").click()};
+ let resendCooldownUntil=0,resendTimer=null;
+ const startResendCooldown=()=>{resendCooldownUntil=Date.now()+30000;
+   const tick=()=>{const rs=$("resendSms");if(!rs)return;const left=Math.ceil((resendCooldownUntil-Date.now())/1000);
+     if(left>0){rs.disabled=true;rs.textContent="Enviar un código nuevo ("+left+" s)";resendTimer=setTimeout(tick,500)}
+     else{rs.disabled=false;rs.textContent="Enviar un código nuevo"}};tick()};
+ if(resendSms)resendSms.onclick=()=>{if(authBusy||Date.now()<resendCooldownUntil)return;
+   const numero=$("email")?$("email").value:"";resetPhoneCode();if($("email"))$("email").value=numero;
+   msg("Enviando un código nuevo…","info");$("go").click()};
+ const smsInput=$("smsCode");
+ if(smsInput)smsInput.addEventListener("input",()=>{const clean=smsInput.value.replace(/\D/g,"").slice(0,6);
+   if(smsInput.value!==clean)smsInput.value=clean});
  const enviarEnlaceAlumno=async(email,reg)=>{
    const n=next();
    const url=location.origin+"/login/"+(n?"?next="+encodeURIComponent(n):"");
+   msg("Enviando el enlace a tu correo…","info");
    await conPlazo(A.sendSignInLinkToEmail(auth,email,{url,handleCodeInApp:true}),20000);
    try{localStorage.setItem("swm_email_link",email);
      if(reg)localStorage.setItem("swm_email_link_reg",JSON.stringify(reg));
@@ -549,10 +558,10 @@ export async function authPage(kind){
   const email=$("email")?$("email").value.trim():"";
   if(kind==="login"&&phoneConfirm&&normPhone(email)!==phoneFor){resetPhoneCode();
     return fieldError("email","Cambiaste el número. Pulsa Continuar para enviar un código nuevo a este teléfono.")}
-  if(kind==="login"&&phoneConfirm&&!/^\d{6}$/.test(($("smsCode")?$("smsCode").value:"").replace(/\s/g,"")))
+  if(kind==="login"&&phoneConfirm&&!validOtp($("smsCode")?$("smsCode").value:""))
     return fieldError("smsCode","Escribe el código de 6 números que te llegó por SMS.");
-  if(kind==="login"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&!isPhoneId(email))
-    return fieldError("email","Escribe tu correo o tu teléfono con código de país, por ejemplo +20 1xx xxx xxxx.");
+  if(kind==="login"&&!phoneConfirm){const idc=classifyIdentifier(email);
+    if(!idc.ok)return fieldError("email",idc.error)}
   if(kind!=="login"&&kind!=="reset"&&kind!=="mfa"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     return fieldError("email","Escribe un correo válido, por ejemplo tu@correo.com.");
   if(kind==="login"&&teacherMode&&$("pass").value.length<6)
@@ -615,10 +624,12 @@ export async function authPage(kind){
      if(isPhoneId(rawId)){
        const phone=normPhone(rawId);
        if(!recaptcha)recaptcha=new A.RecaptchaVerifier(auth,"recaptcha",{size:"invisible"});
+       msg("Enviando el código por SMS…","info");
        phoneConfirm=await conPlazo(A.signInWithPhoneNumber(auth,phone,recaptcha),30000);
        phoneFor=phone;
        const box=$("phoneCode");if(box)box.hidden=false;const rs=$("resendSms");if(rs)rs.hidden=false;
        if($("go"))$("go").textContent="Entrar con el código";
+       startResendCooldown();
        msg("Te enviamos un código por SMS ✓ Escríbelo aquí y pulsa Entrar.",1);
        if($("smsCode"))$("smsCode").focus();
        return;

@@ -4,6 +4,108 @@
    B1.1 sessions only had reloj + Empezar la clase. This adds the same
    header actions there, with real behavior, and keyboard support for
    the step pills everywhere. No auth, no data, no content changes. */
+/* Nano Banana (2027-01-02): ONE sync owner for every B1.1 session.
+   Carousel (step strip), mode bar (En clase/Libro/PDF/Repaso) and the
+   active activity card (.swm-live-focus) read the same step from here.
+   Inline session scripts keep showing/hiding their sections (content
+   navigation; Sesión 6 SWM_KEY/off() untouched); they no longer mark
+   the active step themselves. theme.js / session-router.js delegate. */
+(function () {
+  if (!/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)) return;
+  var ROUTES = ["01-escucha","02-gramatica","03-video","04-vocabulario","05-conversacion","06-practica","07-cierre"];
+  var applying = false, current = -1;
+  function links() {
+    return [].slice.call(document.querySelectorAll('.stepbar .step-link,.menu-pasos .paso')).slice(0, 7);
+  }
+  function fromHash() {
+    var h = location.hash || "", m = h.match(/^#\/(0[1-7])-/);
+    if (m) return +m[1] - 1;
+    m = h.match(/^#s([1-7])$/);
+    return m ? +m[1] - 1 : -1;
+  }
+  function fromVisible() {
+    var shown = [];
+    for (var i = 1; i <= 7; i++) {
+      var s = document.getElementById('s' + i);
+      if (s && !s.hidden && getComputedStyle(s).display !== 'none') shown.push(i - 1);
+    }
+    return shown.length === 1 ? shown[0] : -1;
+  }
+  function fromActiveLink() {
+    var ls = links();
+    for (var i = 0; i < ls.length; i++)
+      if (ls[i].classList.contains('activo')) return i;
+    return -1;
+  }
+  function sync(step) {
+    if (!document.body) return current;
+    var i = (typeof step === 'number' && step >= 0 && step < 7) ? step
+      : fromHash();
+    if (i < 0) i = fromVisible();
+    if (i < 0) i = fromActiveLink();
+    if (i < 0) i = 0;
+    current = i;
+    applying = true;
+    var ls = links();
+    ls.forEach(function (a, j) {
+      a.dataset.step = 's' + (j + 1);
+      if (!a.id) a.id = 'paso-s' + (j + 1);
+      a.classList.toggle('on', j === i);
+      a.classList.toggle('act', j === i);
+      if (j === i) a.setAttribute('aria-current', 'step');
+      else a.removeAttribute('aria-current');
+    });
+    /* Carousel: keep the active card centred, never cut at the edge. */
+    var active = ls[i], strip = active && active.parentElement;
+    if (active && strip && strip.scrollWidth > strip.clientWidth + 4) {
+      var left = active.offsetLeft - (strip.clientWidth - active.clientWidth) / 2;
+      try { strip.scrollTo({ left: Math.max(0, left), behavior: 'instant' }); }
+      catch (e) { strip.scrollLeft = Math.max(0, left); }
+    }
+    /* Mode bar: En clase always points at the current step. */
+    var bar = document.querySelector('.swm-modebar');
+    if (bar) {
+      bar.dataset.activeStep = '0' + (i + 1);
+      var enClase = bar.querySelector('a');
+      if (enClase) enClase.href = location.pathname + location.search +
+        (location.hash || '#/' + ROUTES[i]);
+    }
+    /* Active activity card follows the same step. */
+    for (var k = 1; k <= 7; k++) {
+      var sec = document.getElementById('s' + k);
+      var card = sec && sec.querySelector(':scope > .swm-live-focus');
+      if (card) card.classList.toggle('is-active', k - 1 === i);
+    }
+    document.body.dataset.swmStep = '0' + (i + 1);
+    applying = false;
+    return i;
+  }
+  window.SWMSessionSync = { sync: sync, current: function () { return current; } };
+  addEventListener('hashchange', function () { sync(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.stepbar .step-link,.menu-pasos .paso');
+    if (a) setTimeout(sync, 60);
+  }, true);
+  function boot() {
+    sync();
+    /* Inline navigation (show/hide) and late mode-bar injection both
+       re-sync through this owner; our own writes are ignored. */
+    if (window.MutationObserver && document.body) {
+      var queued = false;
+      new MutationObserver(function () {
+        if (applying || queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; sync(); });
+      }).observe(document.body, { childList: true, subtree: true,
+        attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+    }
+  }
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  addEventListener('load', function () { setTimeout(sync, 400); });
+})();
+
 (function () {
   if (!/\/es\/clase\/b11-s0[1-8]-/.test(location.pathname)) return;
 
