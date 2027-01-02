@@ -2,12 +2,12 @@
 <title>Spanish with Mo · Gestión de alumnos</title>
 <meta name="description" content="Spanish with Mo · Gestión de alumnos — Panel del profesor: solicitudes, alumnos, niveles, sesiones Zoom y tareas.">
 <link rel="icon" type="image/png" href="/assets/logo-mo.png"><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
-<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d60">
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d60"><script src="/assets/swm-theme.js?v=20261230-d60"></script>
+<link rel="stylesheet" href="/assets/swm-type.css?v=20270102-d801">
+<link rel="stylesheet" href="../teacher-shell.css?v=20270102-d801">
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-d801"><script src="/assets/swm-theme.js?v=20261230-d61"></script>
 <script src="/assets/swm-session-catalog.js?v=20261230-d51"></script><script src="/assets/swm-store.js?v=20261229-catalogtitle1"></script>
 <script src="/assets/swm-api-client.js?v=20261230-d55"></script>
-<script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261230-d61"></script>
 <style>
 :root{--navy:#0F2744;--cream:#FAF8F3;--gold:#C99A2E;--card:#FFFFFF;--line:#E2E8F0;--ink:#243447;--mut:#64748b}
 *{box-sizing:border-box}html,body{overflow-x:hidden;margin:0;background:var(--cream);color:var(--ink);font-family:Archivo,Inter,system-ui,sans-serif}
@@ -232,12 +232,12 @@ html[data-swm-theme="dark"] .modal-actions{background:#000;border-color:#3A3A3A}
 html[data-swm-theme="dark"] body .load-alert{background:#000;color:#fff;border-color:#C99A2E}
 html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
 @media print{.load-alert{break-inside:avoid}}
-</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d60"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20270102-d801"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="/assets/swm-reference.css?v=20270102-d801"></head><body>
 <a class="swm-skip2" href="#contenido">Saltar al contenido</a>
 <div class="shell" id="shell">
 <aside class="side" id="sideMenu" aria-label="Menú del profesor">
  <div class="side-scroll">
-  <div class="brand"><img src="/assets/logo-mo.png?v=20261230-d60" alt="Spanish with Mo" width="48" height="48"><div><b>Spanish with Mo</b><span>Panel del profesor</span></div></div>
+  <div class="brand"><img src="/assets/logo-mo.png?v=20261230-d61" alt="Spanish with Mo" width="48" height="48"><div><b>Spanish with Mo</b><span>Panel del profesor</span></div></div>
   <nav class="nav" id="sideNav" aria-label="Secciones"><a href="/"><span>Inicio</span></a><a href="/app/profesor/"><span>Panel del profesor</span></a><a href="/app/alumnos/" class="on" aria-current="page"><span>Gestión de alumnos</span></a><a href="/app/rendimiento/"><span>Rendimiento y notas</span></a><a href="/app/tareas/"><span>Tareas y entregas</span></a><a href="/app/calendario/"><span>Sesiones y calendario</span></a><a href="/sesiones/"><span>Contenido B1.1</span></a><a href="/recursos/?preview=alumno"><span>Recursos</span></a><a href="/comunidad/?preview=alumno"><span>Comunidad</span></a><a href="/app/acceso/"><span>Acceso y Zoom</span></a><a href="/app/herramientas/"><span>Herramientas</span></a></nav>
  </div>
  <div class="side-foot">
@@ -254,7 +254,7 @@ html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
    <button type="button" role="menuitem" id="newGroupTop">+ Crear grupo</button>
    <button type="button" role="menuitem" id="goSolicitudes">Solicitudes</button>
   </div></div>
- <div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1</small></div></div>
+ <div class="user" data-swm-user><div class="ava" aria-hidden="true">·</div><div><b>Tu cuenta</b><small>Comprobando…</small></div></div>
  <button class="icon-btn swm-icon-btn" id="logoutBtn" type="button" aria-label="Salir · Cerrar sesión" title="Salir"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
 </header>
 <div class="statusbar" id="panelStatus" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="panelStatusText"></span><button id="reconnectBtn" type="button">Reintentar</button></div>
@@ -263,7 +263,7 @@ html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
  <h1>Gestión de alumnos</h1>
  <p class="sub" id="subtitle">Alumnos, solicitudes, roles y grupos · datos reales de tu cuenta</p>
  <nav class="tabs" id="tabs" role="tablist" aria-label="Vistas de gestión"></nav>
- <section id="view" role="tabpanel" aria-live="polite"></section>
+ <section id="view" role="tabpanel" aria-live="polite" data-swm-skeleton="3"></section>
  <p class="em" id="footNote"></p>
 </main>
 </div></div>
@@ -271,14 +271,16 @@ html[data-swm-theme="dark"] body .load-alert b{color:#C99A2E}
 <div class="toast" id="toast" role="status"></div>
 
 <script type="module">
-/* swm-alumnos-plain-visible-20261229: nombres internos fuera de la vista del profesor (tu cuenta / copia anterior); identificadores y datos intactos. */
-/* Command Center alumnos: 1 vista activa (render condicional), D1 fuente de
-   verdad vía Worker API; Firebase solo login + respaldo lectura teléfonos. */
+/* D76 (2026-12-31, orden de Mohamed): fuente única D1 vía Worker API.
+   Fuera el fallback anterior (lecturas Firestore heredadas
+   y fusión por correo): alumnos, grupos, KPIs, sesiones,
+   tareas/entregas y avisos salen del mismo dataset D1 cargado. Firebase
+   solo login; ningún dato Firestore/D1 se borra, solo deja de leerse aquí.
+   Command Center alumnos: 1 vista activa (render condicional). */
 import{initializeApp,getApps,getApp}from"/assets/preview-student-firebase-stub.js";
 import{getAuth,onAuthStateChanged}from"/assets/preview-student-firebase-stub.js";
-import{getFirestore,collection,getDocs}from"/assets/preview-student-firebase-stub.js";
 const cfg={"apiKey":"AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8","authDomain":"spanish-with-mo.firebaseapp.com","projectId":"spanish-with-mo","storageBucket":"spanish-with-mo.firebasestorage.app","messagingSenderId":"85190649792","appId":"1:85190649792:web:e94c558f052ca5ef8bca25"};
-const app=getApps().length?getApp():initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const app=getApps().length?getApp():initializeApp(cfg),auth=getAuth(app);
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LEVELS=["A1.1","A1.2","A1.3","A2.1","A2.2","A2.3","B1.1","B1.2","B1.3","B2.1","B2.2","B2.3"];
@@ -346,13 +348,8 @@ async function apiD1(method,path,body){
  return r.ok&&j.ok!==false?{ok:true,...j}
   :{ok:false,status:r.status,error:(r.status===409||r.status===400)&&typeof j.error==="string"&&j.error?j.error:r.status===403?"tu correo de acceso no tiene permiso de profesor para esta acción":r.status===401?"vuelve a entrar con tu cuenta de profesor":"No se confirmó la acción; revisa antes de repetirla"};
 }
-async function grabFB(name,label){
- try{const s=await withTimeout(getDocs(collection(db,name)),8000);
-  return{rows:s.docs.map(d=>({id:d.id,...d.data()})),error:""}}
- catch(e){return{rows:[],error:label||name}}
-}
 const loadAlertHtml=(extra=[])=>{const all=[...new Set([...loadErrors,...extra].filter(Boolean))];
- return all.length?`<div class="load-alert" role="alert"><b>No se pudo cargar:</b> ${all.map(esc).join(", ")}. Los conteos visibles pueden estar incompletos; no son ceros reales. Pulsa Reintentar o recarga la página.</div>`:""};
+ return all.length?`<div class="load-alert" role="alert"><b>No se pudo cargar:</b> ${all.map(esc).join(", ")}. Los conteos visibles pueden estar incompletos; no son ceros reales. <button class="btn sm" type="button" data-action="retryLoad">Reintentar</button></div>`:""};
 const phoneOf=s=>{const d=String((s&&typeof s==="object"?(s.phone||s.telefono||s.whatsapp):s)||"").replace(/\D/g,"");return /^\d{8,15}$/.test(d)?d:""};
 /* swm-alumnos-shape-visible-20261229: ninguna fila cruda pinta ni cuenta;
    duplicados una vez, estado/nivel sin inventar, ids y enlaces validados. */
@@ -371,7 +368,13 @@ const payStatusAl=v=>{const t=normAl(v);return["pendiente","parcial","pagado"].i
 const currencyAl=v=>{const c=txtAl(v).toUpperCase();return/^[A-Z]{3}$/.test(c)?c:""};
 const boolAl=v=>v===true||v===1||v==="true";
 const dateAl=v=>{const t=txtAl(v);if(!t)return null;const d=new Date(/[zZ]$|[+-]\d{2}:?\d{2}$/.test(t)?t:t.replace(" ","T")+"Z");return isNaN(d)?null:d};
-const groupLabelAl=g=>{const n=txtAl(g&&g.name,"Grupo sin nombre"),l=levelAl(g&&g.level);return l&&!n.includes(l)?n+" · "+l:n};
+/* D76: nombre de grupo canónico — el levelCode manda; un nombre que es
+   solo un nivel (b1.1) o que trae otro nivel pegado nunca
+   contradice el levelCode del grupo. */
+const groupLabelAl=g=>{const l=levelAl(g&&g.level);
+ let n=txtAl(g&&g.name).replace(/\b[ABC][12](?:\.[123])?\b/gi,"").replace(/[·\-–—|]+/g," ").replace(/\s+/g," ").trim();
+ if(!n)return l||"Grupo sin nombre";
+ return l?n+" · "+l:n};
 const zoomUrlAl=v=>{try{const u=new URL(txtAl(v));return u.protocol==="https:"&&!u.username&&!u.password&&u.hostname!=="localhost"?u.href:""}catch(e){return""}};
 function groupsOfAl(rows){
  if(!Array.isArray(rows))return null;let bad=0;const byId=new Map();
@@ -437,19 +440,22 @@ function rolesOfAl(rows){
   prev.allowedGroups=[...new Set([...prev.allowedGroups,...x.allowedGroups])]});
  return{rows:[...seen.values()],bad};
 }
-function mergeStudents(d1List,fbList){
- let badD1=0,badFb=0;const byMail=new Map();
- const put=(r,source)=>{
-  const bad=()=>{if(source==="D1")badD1++;else badFb++};
-  if(!objAl(r)){bad();return}
-  const email=emailAl(r.email||r.student_email);if(!email){bad();return}
+/* D76: alumnos SOLO de D1 (una fuente). Sin fusión con ninguna copia:
+   duplicado por correo dentro de D1 = una fila; fila sin id D1 o sin
+   correo válido = incompleta (cuenta como error de carga, no se pinta
+   ni se cuenta como cero). */
+function studentsOfAl(d1List){
+ let bad=0;const byMail=new Map();
+ (Array.isArray(d1List)?d1List:[]).forEach(r=>{
+  if(!objAl(r)){bad++;return}
+  const email=emailAl(r.email||r.student_email),d1_id=idAl(r.id);
+  if(!email||!d1_id){bad++;return}
   const phoneRaw=txtAl(r.phone||r.telefono||r.whatsapp),phone=phoneOf(phoneRaw);
   const total=cntAl(r.assessment_total),score=cntAl(r.assessment_score);
   const age=cntAl(r.age);
-  const x={name:txtAl(r.full_name||r.name||r.nombre),email,level:levelAl(r.level||r.nivel),
+  const x={name:txtAl(r.full_name||r.name||r.nombre,"Alumno"),email,level:levelAl(r.level||r.nivel),
    groupName:txtAl(r.grupo||r.group_name||r.group),groupId:idAl(r.group_id||r.groupId),
-   status:statusAl(r.status||r.estado),phone,phoneBad:!!phoneRaw&&!phone,
-   d1_id:source==="D1"?idAl(r.id):null,fuente:source,
+   status:statusAl(r.status||r.estado),phone,phoneBad:!!phoneRaw&&!phone,d1_id,
    age:age!==null&&age>=10&&age<=99?age:null,program:txtAl(r.program),
    spanish_level:txtAl(r.spanish_level),assessment_level:levelAl(r.assessment_level),
    assessment_score:total&&score!==null&&score<=total?score:null,
@@ -459,54 +465,48 @@ function mergeStudents(d1List,fbList){
    payment_plan:txtAl(r.payment_plan),payment_first_status:payStatusAl(r.payment_first_status),
    payment_second_status:payStatusAl(r.payment_second_status)};
   const prev=byMail.get(email);
-  if(!prev){x.name=x.name||"Alumno";x.soloCopia=!x.d1_id;byMail.set(email,x);return}
-  const d1Wins=source==="D1"&&prev.fuente!=="D1",fbLoses=source!=="D1"&&prev.fuente==="D1";
-  const mergeField=(f,clear)=>{if(!prev[f]&&x[f])prev[f]=x[f];else if(prev[f]&&x[f]&&prev[f]!==x[f]){
-    if(d1Wins)prev[f]=x[f];else if(!fbLoses){prev[f]=clear;bad()}}};
-  if(!prev.name||prev.name==="Alumno")prev.name=x.name||prev.name;else if(d1Wins&&x.name)prev.name=x.name;
-  mergeField("level","");mergeField("groupId",null);
-  if(prev.groupId&&x.groupId&&prev.groupId!==x.groupId&&!d1Wins&&!fbLoses)prev.groupName="";
-  else if(!prev.groupName)prev.groupName=x.groupName;else if(d1Wins&&x.groupName)prev.groupName=x.groupName;
-  if(prev.status==="unknown"&&x.status!=="unknown"&&!fbLoses)prev.status=x.status;
-  else if(prev.status!=="unknown"&&x.status!=="unknown"&&prev.status!==x.status){
-    if(d1Wins)prev.status=x.status;else if(!fbLoses){prev.status="unknown";bad()}}
-  if(x.phone&&(!prev.phone||d1Wins)){prev.phone=x.phone;prev.phoneBad=false}
-  if(!prev.d1_id&&x.d1_id)prev.d1_id=x.d1_id;
-  else if(prev.d1_id&&x.d1_id&&prev.d1_id!==x.d1_id){prev.d1_id=null;bad()}
-  ["age","program","spanish_level","assessment_level","assessment_score","assessment_total",
-   "access_message","suggested_level","payment_total","payment_currency","payment_plan",
-   "payment_first_status","payment_second_status"].forEach(f=>{if((prev[f]===null||prev[f]==="")&&x[f]!==null&&x[f]!=="")prev[f]=x[f]});
-  if(source==="D1")prev.fuente="D1";prev.soloCopia=!prev.d1_id;
- };
- (Array.isArray(fbList)?fbList:[]).forEach(r=>put(r,"copia"));
- (Array.isArray(d1List)?d1List:[]).forEach(r=>put(r,"D1"));
- return{rows:[...byMail.values()].sort((a,b)=>a.name.localeCompare(b.name)),badD1,badFb};
+  if(!prev){byMail.set(email,x);return}
+  if(prev.d1_id!==x.d1_id){bad++;return}
+  Object.keys(x).forEach(f=>{if((prev[f]===null||prev[f]==="")&&x[f]!==null&&x[f]!=="")prev[f]=x[f]});
+ });
+ return{rows:[...byMail.values()].sort((a,b)=>a.name.localeCompare(b.name)),bad};
 }
 async function load(){
  status("Cargando grupos y estudiantes de tu cuenta…");
- /* Carga ligera: núcleo primero; sesiones/tareas/entregas solo al abrir su pestaña */
- const [dg,ds,dn,dwa,fb1,fb2]=await Promise.all([
+ /* D76: una sola carga, una sola fuente (D1): grupos, alumnos, avisos,
+    WhatsApp, sesiones, tareas y entregas. Los 6 KPIs y la lista salen
+    de este mismo dataset; nada se lee de Firestore aquí. */
+ const [dg,ds,dn,dwa,dse,dtk,dsub]=await Promise.all([
   apiD1("GET","/api/groups"),apiD1("GET","/api/students"),
-  apiD1("GET","/api/notifications"),
-  apiD1("GET","/api/settings/whatsapp"),PanelState.myRole==="assistant"?Promise.resolve({rows:[]}):grabFB("students","alumnos de la copia anterior"),PanelState.myRole==="assistant"?Promise.resolve({rows:[]}):grabFB("allowed_students","accesos de la copia anterior")]);
- const dse={ok:false},dt={ok:false},dsub={ok:false};
- const fb=[...fb1.rows,...fb2.rows];
- loadErrors=[fb1.error,fb2.error].filter(Boolean);
+  apiD1("GET","/api/notifications"),apiD1("GET","/api/settings/whatsapp"),
+  apiD1("GET","/api/sessions"),apiD1("GET","/api/tasks"),
+  apiD1("GET","/api/submissions")]);
+ loadErrors=[];
  const groupsNorm=dg.ok?groupsOfAl(dg.items):null;
- const studentsNorm=ds.ok&&Array.isArray(ds.items)?ds.items:null;
+ const studentsNorm=ds.ok&&Array.isArray(ds.items)?studentsOfAl(ds.items):null;
  groups=groupsNorm?groupsNorm.rows:[];
- const merged=mergeStudents(studentsNorm||[],fb);students=merged.rows;
+ students=studentsNorm?studentsNorm.rows:[];
  students.forEach(st=>{const g=groups.find(x=>x.id===st.groupId);
-  if(g){st.groupName=g.name;if(g.level)st.level=g.level}
+  if(g){st.groupName=groupLabelAl(g);if(g.level)st.level=g.level}
   else if(st.groupId&&groupsNorm){st.groupName="Grupo sin confirmar"}});
  const notifsNorm=dn.ok?notifsOfAl(dn.items):null;
  notifs=notifsNorm?notifsNorm.rows:[];
  unread=notifsNorm?cntAl(dn.unread):null;
+ const sessionsNorm=dse.ok?sessionsOfAl(dse.items):null;
+ if(sessionsNorm){sessions=sessionsNorm.rows;tabDataLoaded.sesiones=true;
+  if(sessionsNorm.bad)tabErrors.sesiones="algunas sesiones programadas";else delete tabErrors.sesiones}
+ else{tabDataLoaded.sesiones=false;tabErrors.sesiones=dse.ok?"respuesta incompleta":dse.error}
+ const tasksNorm=dtk.ok?tasksOfAl(dtk.items):null;
+ const subsNorm=dsub.ok?subsOfAl(dsub.items):null;
+ if(tasksNorm)tasks=tasksNorm.rows;
+ if(subsNorm)submissions=subsNorm.rows;
+ if(tasksNorm&&subsNorm){tabDataLoaded.tareas=true;
+  if(tasksNorm.bad||subsNorm.bad)tabErrors.tareas="algunas tareas y entregas";else delete tabErrors.tareas}
+ else{tabDataLoaded.tareas=false;tabErrors.tareas=!dtk.ok?dtk.error:!dsub.ok?dsub.error:"respuesta incompleta"}
  if(!groupsNorm)loadErrors.push("grupos de tu cuenta");
  else if(groupsNorm.bad)loadErrors.push("algunos grupos de tu cuenta");
  if(!studentsNorm)loadErrors.push("alumnos de tu cuenta");
- if(merged.badD1)loadErrors.push("algunos alumnos de tu cuenta");
- if(merged.badFb)loadErrors.push("algunos alumnos de la copia anterior");
+ else if(studentsNorm.bad)loadErrors.push("algunos alumnos de tu cuenta");
  if(!notifsNorm||notifsNorm.bad||unread===null)loadErrors.push("avisos del profesor");
  let waBad=!dwa.ok;
  if(dwa.ok){
@@ -522,11 +522,11 @@ async function load(){
  if(PanelState.levelFilter&&!LEVELS.includes(PanelState.levelFilter)&&!["A1","A2","B1","B2"].includes(PanelState.levelFilter))PanelState.levelFilter="";
  PanelState.d1Online=!!(groupsNorm&&studentsNorm);
  if(PanelState.d1Online){
-  status("Tu cuenta conectada · "+groups.length+" grupos · "+students.filter(x=>x.d1_id).length+" alumnos.");
+  status("Tu cuenta conectada · "+groups.length+" grupos · "+students.length+" alumnos.");
  }else if(groupsNorm||studentsNorm){
   status("Respuesta incompleta de tu cuenta: las acciones quedan bloqueadas hasta recargar. Mostrando lo que sí cargó.");
  }else{
-  status("Sin conexión con tu cuenta: "+(ds.error||dg.error||"sin respuesta")+" Mostrando la copia anterior ("+students.length+" alumnos).");
+  status("Sin conexión con tu cuenta: "+(ds.error||dg.error||"sin respuesta")+" Pulsa Reintentar.");
  }
  loaded=true;render();
 }
@@ -542,7 +542,7 @@ const guard=(ok,why)=>ok?"":` disabled aria-disabled="true" title="${esc(why)}"`
 const d1Guard=()=>guard(PanelState.canD1(),PanelState.reasonD1());
 function kpis(){
  const act=students.filter(s=>s.d1_id&&s.status==="active").length;
- const alumnosBad=loadErrors.some(x=>/alumnos de|accesos de/.test(x));
+ const alumnosBad=loadErrors.some(x=>x.includes("alumnos de tu cuenta"));
  const d1AlumnosBad=loadErrors.some(x=>x.includes("alumnos de tu cuenta"));
  const k=(t,v,s)=>`<div class="kpi"><div class="t">${t}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
  return `<section class="kpis" aria-label="Métricas reales">`
@@ -591,11 +591,11 @@ function viewAlumnos(){
  const cards=rows.length?`<div class="grid stu-grid">`+pageRows.map(s=>`<article class="stu" data-stu="${esc(s.email)}">
    <div class="stu-h"><div class="ava">${esc(String(s.name).split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase())}</div>
    <div class="stu-id"><b>${esc(s.name)}</b><div class="em">${esc(s.email)} · ${esc(s.groupName||"Sin grupo")}${s.level&&!(s.groupName||"").includes(s.level)?" · "+esc(s.level):""}</div></div>
-   <span class="badge">${esc(statusLabelAl(s.status))}${s.soloCopia?" · Solo en la copia anterior":""}</span></div>
+   <span class="badge">${esc(statusLabelAl(s.status))}</span></div>
    <div class="row"><button class="btn sm gold" type="button" data-ficha="${esc(s.email)}">Ver ficha</button>
    <button class="btn sm" type="button" data-wa="${esc(s.email)}"${guard(!!s.phone,s.phoneBad?"WhatsApp sin confirmar: revisa el número registrado.":"Sin número WhatsApp registrado para este alumno.")}>WhatsApp</button></div></article>`).join("")+"</div>"
   +(rows.length>shownStudents?`<div class="row" style="justify-content:center;margin-top:16px"><button class="btn" type="button" id="moreStudents">Ver más alumnos (${shownStudents} de ${rows.length})</button></div>`:"")
-  :`<div class="empty"><b>${loadErrors.length?"Alumnos no cargados por completo":"Sin alumnos con este filtro"}</b>${loadErrors.length?"La lista puede estar incompleta; no es un cero real.":"Los conteos son reales de tu cuenta."}<div class="row" style="justify-content:center"><button class="btn" type="button" data-action="clearFilter">Limpiar filtro</button><button class="btn gold" type="button" data-action="manual"${d1Guard()}>+ Registrar alumno</button><button class="btn" type="button" data-action="newGroup"${d1Guard()}>+ Nuevo Grupo</button></div></div>`;
+  :`<div class="empty"><b>${loadErrors.length?"Alumnos no cargados por completo":"Sin alumnos con este filtro"}</b>${loadErrors.length?"La lista puede estar incompleta; no es un cero real.":"Los conteos son reales de tu cuenta."}<div class="row" style="justify-content:center">${loadErrors.length?'<button class="btn navy" type="button" data-action="retryLoad">Reintentar</button>':""}<button class="btn" type="button" data-action="clearFilter">Limpiar filtro</button><button class="btn gold" type="button" data-action="manual"${d1Guard()}>+ Registrar alumno</button><button class="btn" type="button" data-action="newGroup"${d1Guard()}>+ Nuevo Grupo</button></div></div>`;
  return kpis()+loadAlertHtml()
   +`<div class="chips" role="group" aria-label="Filtrar por grupo">${chips.map(c=>`<button class="chip ${PanelState.selectedGroup===c[0]?"on":""}" type="button" data-group="${esc(c[0])}" aria-pressed="${PanelState.selectedGroup===c[0]}">${esc(c[1])}</button>`).join("")}
     <button class="chip" type="button" data-action="newGroup"${d1Guard()}>+ Nuevo Grupo</button>
@@ -611,7 +611,7 @@ function viewNiveles(){
   const n=students.filter(s=>s.level===l).length;
   const g=groups.filter(x=>x.level===l).length;
   return `<button type="button" class="nivel ${l==="B1.1"?"activo":""}" data-nivel="${l}" title="Ver alumnos de ${l}">${svg(LEVEL_ICONS[i])}<b>${l}</b><div class="n">${n}</div><span>alumno(s) · ${g} grupo(s)${l==="B1.1"?" · activo":" · Próximamente"}</span></button>`}).join("")}</div>
- <p class="em">Fuente: alumnos de tu cuenta y de la copia anterior, fusionados por correo; grupos de tu cuenta.</p></div>`;
+ <p class="em">Fuente única: alumnos y grupos de tu cuenta.</p></div>`;
 }
 function viewSesiones(){
  const prox=sessions.filter(x=>x.status!=="done"&&x.status!=="cancelled");
@@ -677,7 +677,7 @@ function viewRoles(){
  if(staffRoles===null){loadRoles();return `<div class="card"><h2>Roles</h2><p class="em">Cargando roles de tu cuenta…</p></div>`}
  const list=staffRoles.length?`<div class="list">`+staffRoles.map(r=>`<div class="item"><div class="grow"><b>${esc(r.email)}</b>
   <div class="em">${esc(r.role==="unknown"?"Sin confirmar":r.role)}${r.allowedGroups.length?" · grupos: "+r.allowedGroups.map(id=>esc((groupOfId(id)||{}).name||"Grupo sin confirmar")).join(", "):""}${r.active?"":" · inactivo"}</div></div>
-  ${r.role==="owner"?`<span class="badge">owner fijo</span>`:r.role==="unknown"?`<span class="badge">Sin confirmar</span>`:`<button class="btn sm" type="button" data-revoke-role="${esc(r.email)}"${d1Guard()}>Revocar</button>`}</div>`).join("")+"</div>"
+  ${r.role==="owner"?`<span class="badge">owner fijo</span>`:r.role==="unknown"?`<span class="badge">Sin confirmar</span>`:`<button class="btn sm" type="button" data-revoke-role="${esc(r.email)}" data-swm-hold="1200"${d1Guard()}>Revocar</button>`}</div>`).join("")+"</div>"
   :rolesError?`<div class="load-alert" role="alert"><b>Roles no cargados.</b> No significa que no haya roles staff. <button class="btn sm" type="button" id="retryRoles">Reintentar</button></div>`
   :`<p class="em">Sin roles staff todavía. Asigna el primero abajo.</p>`;
  return loadAlertHtml(rolesError&&staffRoles.length?["algunos roles"]:[])+`<div class="card"><h2>Roles y acceso</h2>
@@ -689,13 +689,13 @@ function viewRoles(){
   <div class="row" aria-label="Grupos permitidos">${groups.map(g=>`<label class="chip"><input type="checkbox" class="roleGroup" aria-label="Grupo permitido" value="${g.id}"> ${esc(groupLabelAl(g))}</label>`).join("")}</div>
   <div class="row"><button class="btn gold" type="button" id="saveRole"${d1Guard()}>Guardar rol</button></div></div>`}
 function openFicha(s){
- openModal("Ficha · "+s.name,`<div class="em">${esc(s.email)} · ${esc(statusLabelAl(s.status))}${s.soloCopia?" · Solo en la copia anterior":""}${s.phone?" · "+esc(s.phone):s.phoneBad?" · WhatsApp sin confirmar":""}</div>
-  <div class="row"><label>Grupo<select id="fGrp" ${s.d1_id?"":"disabled"}><option value="">Sin grupo</option>
+ openModal("Ficha · "+s.name,`<div class="em">${esc(s.email)} · ${esc(statusLabelAl(s.status))}${s.phone?" · "+esc(s.phone):s.phoneBad?" · WhatsApp sin confirmar":""}</div>
+  <div class="row"><label>Grupo<select id="fGrp"><option value="">Sin grupo</option>
    ${groups.map(g=>`<option value="${g.id}" ${String(s.groupId)===String(g.id)?"selected":""}>${esc(groupLabelAl(g))}</option>`).join("")}</select></label>
-  <label>Nivel<select id="fLvl" ${s.d1_id?"":"disabled"}><option value="" ${s.level?"":"selected"}>Sin confirmar</option>${LEVELS.map(l=>`<option ${l===s.level?"selected":""}>${l}</option>`).join("")}</select></label></div>
+  <label>Nivel<select id="fLvl"><option value="" ${s.level?"":"selected"}>Sin confirmar</option>${LEVELS.map(l=>`<option ${l===s.level?"selected":""}>${l}</option>`).join("")}</select></label></div>
   ${PanelState.myRole!=="assistant"&&s.payment_total!==null?`<p class="em">Pago en 2 cuotas demo por confirmar: <b>${s.payment_total} ${esc(s.payment_currency||"Sin confirmar")}</b> · 1ª (${esc(s.payment_first_status||"Sin confirmar")}) · 2ª (${esc(s.payment_second_status||"Sin confirmar")})</p>`:""}
-  <div class="row"><button class="btn gold" type="button" id="fSave"${guard(PanelState.canD1()&&!!s.d1_id,!PanelState.canD1()?PanelState.reasonD1():"Solo en la copia anterior: regístralo en tu cuenta para editarlo.")}>Guardar cambio</button>
-  <button class="btn" type="button" id="fProfile"${guard(!!s.d1_id,"Solo en la copia anterior.")}>Perfil completo</button>
+  <div class="row"><button class="btn gold" type="button" id="fSave"${guard(PanelState.canD1(),PanelState.reasonD1())}>Guardar cambio</button>
+  <button class="btn" type="button" id="fProfile">Perfil completo</button>
   <a class="btn" href="mailto:${esc(s.email)}">Correo</a><a class="btn" href="/app/tareas/">Entregas</a></div>`);
  const sv=$("fSave");if(sv)sv.onclick=async()=>{
   if(!$("fLvl").value){status("⚠ Elige el nivel del alumno. Todavía no se guardó nada.");$("fLvl").focus();return}
@@ -711,16 +711,17 @@ function render(){
  const __key=JSON.stringify([PanelState.myRole,PanelState.tab,PanelState.levelFilter,PanelState.selectedGroup,PanelState.query,shownStudents,PanelState.canD1(),students.map(x=>[x.email,x.d1_id,x.status,x.level,x.groupId,x.phone]),groups.map(g=>[g.id,g.name,g.level]),loadErrors,tabErrors,tabDataLoaded,rolesError,staffRoles,notifs.map(n=>[n.id,n.read,n.title]),unread,sessions.map(x=>[x.id,x.status,x.starts_at]),tasks.map(x=>[x.id,x.status]),submissions.map(x=>[x.id,x.score,x.status])]);
  if(__key===__lastRenderKey)return;__lastRenderKey=__key;
  document.documentElement.dataset.swmRenders=String((Number(document.documentElement.dataset.swmRenders||0)+1));
- if(window.SWMStore)SWMStore.set({levelCode:PanelState.levelFilter||"B1.1",
+ if(window.SWMStore)SWMStore.set({levelCode:PanelState.levelFilter,
   groupId:PanelState.selectedGroup,d1Online:PanelState.d1Online,
   authOk:PanelState.authOk},"alumnos-render");
  $("panelStatus").classList.toggle("ok",PanelState.canD1());
  ["manualStudentTop","newGroupTop","goSolicitudes"].forEach(id=>{const el=$(id);if(el)el.hidden=PanelState.myRole==="assistant"});
- $("manualStudentTop").disabled=!PanelState.canD1();
- $("manualStudentTop").setAttribute("aria-disabled",String(!PanelState.canD1()));
- $("manualStudentTop").title=PanelState.canD1()?"":PanelState.reasonD1();
+ ["manualStudentTop","newGroupTop"].forEach(id=>{const el=$(id);if(!el)return;
+  el.disabled=!PanelState.canD1();
+  el.setAttribute("aria-disabled",String(!PanelState.canD1()));
+  el.title=PanelState.canD1()?"":PanelState.reasonD1()});
  $("subtitle").textContent=new Date().toLocaleDateString("es-ES",{timeZone:"Africa/Cairo",weekday:"long",day:"numeric",month:"long",year:"numeric"})
-  +" · "+(loadErrors.some(x=>/alumnos de|accesos de/.test(x))?"—":students.length)+" alumno(s) · "+(loadErrors.some(x=>x.includes("alumnos de tu cuenta"))?"—":pending().length)+" solicitud(es) pendiente(s)";
+  +" · "+(loadErrors.some(x=>x.includes("alumnos de tu cuenta"))?"—":students.length)+" alumno(s) · "+(loadErrors.some(x=>x.includes("alumnos de tu cuenta"))?"—":pending().length)+" solicitud(es) pendiente(s)";
  $("tabs").innerHTML=TABS.filter(t=>(PanelState.myRole!=="assistant"||!["roles","solicitudes"].includes(t[0]))&&(t[0]!=="roles"||PanelState.myRole==="owner")).map(t=>`<button class="tab ${PanelState.tab===t[0]?"on":""}" type="button" role="tab" aria-selected="${PanelState.tab===t[0]}" data-tab="${t[0]}">${svg(IC[t[0]])}${t[1]}${t[0]==="solicitudes"&&pending().length?`<span class="bdg">${pending().length}</span>`:""}</button>`).join("");
  $("sideNav").innerHTML=SIDE.filter(x=>PanelState.myRole!=="assistant"||!["TAB:solicitudes","/app/rendimiento/","/app/acceso/","/app/herramientas/"].includes(x[0])).map(x=>{
   if(x[0].startsWith("TAB:")){const tab=x[0].slice(4);
@@ -732,11 +733,11 @@ function render(){
  $("view").innerHTML=(VIEWS[PanelState.tab]||viewSolicitudes)();
  if(prevPlacement&&$("placementBox")&&!prevPlacement.includes("Cargando tests"))
   $("placementBox").innerHTML=prevPlacement;
- $("footNote").textContent="Vista: "+PanelState.tab+" · Fuente: "+(PanelState.d1Online?"tu cuenta + copia anterior":"copia anterior (sin conexión)")
+ $("footNote").textContent="Vista: "+PanelState.tab+" · Fuente única: tu cuenta"+(PanelState.d1Online?"":" (sin conexión)")
   +" · Última actualización: "+new Date().toLocaleTimeString("es-ES",{timeZone:"Africa/Cairo"});
  bindView();
  if(window.SWMStore&&!window.__swmAlumnosSub){window.__swmAlumnosSub=1;
-  SWMStore.subscribe((st,src)=>{if(src==="popstate"){PanelState.levelFilter=st.levelCode||"";
+  SWMStore.subscribe((st,src)=>{if(src==="popstate"){PanelState.levelFilter=new URLSearchParams(location.search).get("level")?st.levelCode||"":"";
    PanelState.selectedGroup=st.groupId||"";render()}})}
  if(PanelState.tab==="solicitudes"&&window.SWMPlacementTeacher)window.SWMPlacementTeacher.refresh?.();
 }
@@ -746,7 +747,10 @@ function bindView(){
   status("Vista: "+b.textContent.trim())}});
  document.querySelectorAll("[data-group]").forEach(b=>{b.dataset.bound="1";b.onclick=()=>{
   PanelState.selectedGroup=b.dataset.group;
-  const g=groupOfId(b.dataset.group);if(g)PanelState.levelFilter=g.level||"";
+  const g=groupOfId(b.dataset.group);
+  /* D76: «Todos»/«Sin grupo» limpian el nivel; un grupo fija el suyo.
+     Nunca queda «Nivel: A1» pegado tras elegir Todos. */
+  PanelState.levelFilter=g?(g.level||""):"";
   render();status("Grupo seleccionado: "+b.textContent.trim())}});
  document.querySelectorAll("[data-nivel]").forEach(b=>{b.dataset.bound="1";b.onclick=()=>{
   PanelState.levelFilter=b.dataset.nivel;
@@ -829,6 +833,8 @@ function bindView(){
   if(why){e.preventDefault();status("⚠ "+why)}}}
 }
 const actions={
+ retryLoad(){if(!auth.currentUser){status("Sin sesión: entra con tu cuenta de profesor para cargar tus datos.");return}
+  status("Reintentando cargar tu cuenta…");load()},
  clearFilter(){PanelState.selectedGroup="";PanelState.levelFilter="";shownStudents=PAGE;PanelState.query="";$("q").value="";render();status("Filtro limpio: viendo todos los grupos y niveles.")},
  manual(){
   openModal("+ Registrar alumno",`<label>Nombre completo</label><input id="msName">
@@ -1115,6 +1121,6 @@ onAuthStateChanged(auth,async u=>{
 if(PanelState.query)$("q").value=PanelState.query;
 render();
 </script>
-<script type="module" src="../teacher-shell.js?v=20261230-d60"></script>
+<script type="module" src="../teacher-shell.js?v=20261230-d61"></script>
 <script type="module" src="/assets/swm-placement-teacher.js?v=20261229-placementshape1"></script>
-<script src="/assets/swm-contract.js?v=20261230-d60" defer></script><!-- swm-teacher-audio-visible-20261229 --></body></html>
+<script src="/assets/swm-contract.js?v=20261230-d61" defer></script><!-- swm-teacher-audio-visible-20261229 --><script src="/assets/swm-interactions.js?v=20270101-d79r1" defer></script></body></html>

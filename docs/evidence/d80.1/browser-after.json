@@ -1,0 +1,5528 @@
+{
+ "phase": "after",
+ "base": "local static server (root tree)",
+ "routes": {
+  "home": {
+   "path": "/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    }
+   }
+  },
+  "como-funciona": {
+   "path": "/es/como-funciona/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Cómo funciona · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    }
+   }
+  },
+  "metodo": {
+   "path": "/es/metodo/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "El método · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "El método · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "El método · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "El método · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "El método · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "El método · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "El método · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "El método · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "El método · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "El método · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "El método · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "El método · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    }
+   }
+  },
+  "niveles": {
+   "path": "/es/niveles/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /assets/home-sesion-1.jpg",
+      "404 /assets/home-sesion-2.jpg",
+      "404 /assets/home-sesion-3.jpg",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track",
+      "404 /assets/home-sesion-1.jpg",
+      "404 /assets/home-sesion-2.jpg",
+      "404 /assets/home-sesion-3.jpg"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /assets/home-sesion-1.jpg",
+      "404 /assets/home-sesion-2.jpg",
+      "404 /assets/home-sesion-3.jpg",
+      "404 /assets/home-sesion-4.jpg",
+      "404 /assets/home-sesion-5.jpg"
+     ]
+    }
+   }
+  },
+  "acceso": {
+   "path": "/es/acceso/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Acceso · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    }
+   }
+  },
+  "reserva": {
+   "path": "/es/reserva/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Reserva tu plaza · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 54,
+        "fs": "16px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    }
+   }
+  },
+  "preguntas": {
+   "path": "/es/preguntas/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Preguntas frecuentes · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn ghost": {
+        "bg": "rgb(17, 17, 17)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    }
+   }
+  },
+  "clase": {
+   "path": "/es/clase/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /api/track",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://firestore.googleapis.com/v1/projects/spanish-with-mo/databases/(default)/documents/visitas_pagina?key=AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8 net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/track"
+     ]
+    }
+   }
+  },
+  "sesion-s06": {
+   "path": "/es/clase/b11-s06-quiero-que/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /assets/logo-mo.png",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /assets/logo-mo.png",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /assets/logo-mo.png",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /assets/logo-mo.png",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /assets/logo-mo.png",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /assets/logo-mo.png",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    }
+   }
+  },
+  "panel": {
+   "path": "/panel/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Mi panel",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    }
+   }
+  },
+  "login": {
+   "path": "/login/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "light",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Entrar",
+      "theme": "dark",
+      "dir": "",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {},
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+     ],
+     "failed": [
+      "404 /assets/logo-mo.png",
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    }
+   }
+  },
+  "profesor": {
+   "path": "/app/profesor/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(15, 39, 68)",
+        "color": "rgb(250, 248, 243)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(15, 39, 68)",
+        "color": "rgb(250, 248, 243)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(15, 39, 68)",
+        "color": "rgb(250, 248, 243)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(15, 39, 68)",
+        "color": "rgb(250, 248, 243)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(15, 39, 68)",
+        "color": "rgb(250, 248, 243)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(15, 39, 68)",
+        "color": "rgb(250, 248, 243)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Panel del profesor",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       },
+       "btn navy": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    }
+   }
+  },
+  "alumnos": {
+   "path": "/app/alumnos/",
+   "widths": {
+    "360": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 44,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 360,
+      "clientW": 360,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 44,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "390": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 44,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 44,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "430": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 44,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 430,
+      "clientW": 430,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 44,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "768": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 44,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 44,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /api/settings/contact",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1024": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1024,
+      "clientW": 1024,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    },
+    "1440": {
+     "status": 200,
+     "light": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "light",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(201, 154, 46)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(250, 248, 243)"
+     },
+     "dark": {
+      "title": "Spanish with Mo · Gestión de alumnos",
+      "theme": "dark",
+      "dir": "ltr",
+      "lang": "es",
+      "overflowX": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "smallTargets": [],
+      "smallCount": 0,
+      "variants": {
+       "btn": {
+        "bg": "rgb(11, 11, 11)",
+        "color": "rgb(242, 239, 230)",
+        "radius": "12px",
+        "h": 0,
+        "fs": "14px",
+        "fw": "700"
+       },
+       "btn gold": {
+        "bg": "rgb(227, 197, 101)",
+        "color": "rgb(15, 39, 68)",
+        "radius": "12px",
+        "h": 48,
+        "fs": "15px",
+        "fw": "700"
+       }
+      },
+      "bodyBg": "rgb(0, 0, 0)"
+     },
+     "consoleErrors": [
+      "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "failed": [
+      "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap net::ERR_TUNNEL_CONNECTION_FAILED",
+      "404 /assets/logo-mo.png?v=20261230-d61",
+      "404 /api/settings/contact",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js net::ERR_TUNNEL_CONNECTION_FAILED",
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js net::ERR_TUNNEL_CONNECTION_FAILED"
+     ]
+    }
+   }
+  }
+ },
+ "shots": [
+  "after/home-390-light.png",
+  "after/home-390-dark.png",
+  "after/home-1440-light.png",
+  "after/home-1440-dark.png",
+  "after/acceso-390-light.png",
+  "after/acceso-390-dark.png",
+  "after/acceso-1440-light.png",
+  "after/acceso-1440-dark.png",
+  "after/clase-390-light.png",
+  "after/clase-390-dark.png",
+  "after/clase-1440-light.png",
+  "after/clase-1440-dark.png",
+  "after/sesion-s06-390-light.png",
+  "after/sesion-s06-390-dark.png",
+  "after/sesion-s06-1440-light.png",
+  "after/sesion-s06-1440-dark.png",
+  "after/panel-390-light.png",
+  "after/panel-390-dark.png",
+  "after/panel-1440-light.png",
+  "after/panel-1440-dark.png",
+  "after/profesor-390-light.png",
+  "after/profesor-390-dark.png",
+  "after/profesor-1440-light.png",
+  "after/profesor-1440-dark.png",
+  "after/home-390-rtl.png"
+ ],
+ "rtlHome390": {
+  "title": "Spanish with Mo",
+  "theme": "light",
+  "dir": "rtl",
+  "lang": "ar",
+  "overflowX": 0,
+  "scrollW": 390,
+  "clientW": 390,
+  "smallTargets": [],
+  "smallCount": 0,
+  "variants": {
+   "btn": {
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(15, 39, 68)",
+    "radius": "12px",
+    "h": 48,
+    "fs": "15px",
+    "fw": "700"
+   },
+   "btn ghost": {
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(15, 39, 68)",
+    "radius": "12px",
+    "h": 48,
+    "fs": "15px",
+    "fw": "700"
+   }
+  },
+  "bodyBg": "rgb(250, 248, 243)"
+ },
+ "keyboardHome": [
+  {
+   "tag": "A",
+   "cls": "skip",
+   "text": "Saltar al contenido",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "A",
+   "cls": "brand on",
+   "text": "Spanish with Mo",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "swm-lang-btn",
+   "text": "Español▾",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "ia-menu-btn",
+   "text": "",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "A",
+   "cls": "btn ghost swm-entrar",
+   "text": "Entrar",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "A",
+   "cls": "btn",
+   "text": "Empezar",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "BUTTON",
+   "cls": "swm-theme-btn swm-ix-squash",
+   "text": "Tema: Sistema▾",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "A",
+   "cls": "btn lg swm-ix-magnetic",
+   "text": "Empezar ahora",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "A",
+   "cls": "btn ghost lg",
+   "text": "Hacer el test de nivel",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "A",
+   "cls": "hero-more",
+   "text": "Ver cómo funciona",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "text": "1 Cómo funciona",
+   "outline": "solid 3px"
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "text": "2 El método",
+   "outline": "solid 3px"
+  }
+ ],
+ "localStorageKeys": [
+  "swm_vid"
+ ],
+ "reservaForm": {
+  "id": "reservaForm",
+  "fields": [
+   {
+    "name": "nombre",
+    "type": "text",
+    "required": true,
+    "h": 54
+   },
+   {
+    "name": "whatsapp",
+    "type": "text",
+    "required": true,
+    "h": 54
+   },
+   {
+    "name": "correo",
+    "type": "email",
+    "required": true,
+    "h": 54
+   },
+   {
+    "name": "edad",
+    "type": "number",
+    "required": true,
+    "h": 54
+   },
+   {
+    "name": "website",
+    "type": "text",
+    "required": false,
+    "h": 54
+   }
+  ]
+ },
+ "reservaFormErrors": [],
+ "axe": {
+  "home-light-390": [
+   {
+    "id": "image-redundant-alt",
+    "impact": "minor",
+    "nodes": 1,
+    "help": "Alternative text of images should not be repeated as text"
+   }
+  ],
+  "home-dark-390": [
+   {
+    "id": "image-redundant-alt",
+    "impact": "minor",
+    "nodes": 1,
+    "help": "Alternative text of images should not be repeated as text"
+   }
+  ],
+  "acceso-light-390": [
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "nodes": 1,
+    "help": "Heading levels should only increase by one"
+   },
+   {
+    "id": "image-redundant-alt",
+    "impact": "minor",
+    "nodes": 1,
+    "help": "Alternative text of images should not be repeated as text"
+   }
+  ],
+  "acceso-dark-390": [
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "nodes": 1,
+    "help": "Heading levels should only increase by one"
+   },
+   {
+    "id": "image-redundant-alt",
+    "impact": "minor",
+    "nodes": 1,
+    "help": "Alternative text of images should not be repeated as text"
+   }
+  ],
+  "clase-light-390": [
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "nodes": 1,
+    "help": "Heading levels should only increase by one"
+   },
+   {
+    "id": "image-redundant-alt",
+    "impact": "minor",
+    "nodes": 1,
+    "help": "Alternative text of images should not be repeated as text"
+   }
+  ],
+  "clase-dark-390": [
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "nodes": 1,
+    "help": "Heading levels should only increase by one"
+   },
+   {
+    "id": "image-redundant-alt",
+    "impact": "minor",
+    "nodes": 1,
+    "help": "Alternative text of images should not be repeated as text"
+   }
+  ],
+  "panel-light-390": [
+   {
+    "id": "landmark-one-main",
+    "impact": "moderate",
+    "nodes": 1,
+    "help": "Document should have one main landmark"
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "help": "Page should contain a level-one heading"
+   }
+  ],
+  "panel-dark-390": [
+   {
+    "id": "landmark-one-main",
+    "impact": "moderate",
+    "nodes": 1,
+    "help": "Document should have one main landmark"
+   },
+   {
+    "id": "page-has-heading-one",
+    "impact": "moderate",
+    "nodes": 1,
+    "help": "Page should contain a level-one heading"
+   }
+  ],
+  "reserva-light-390": [
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "nodes": 1,
+    "help": "Heading levels should only increase by one"
+   },
+   {
+    "id": "image-redundant-alt",
+    "impact": "minor",
+    "nodes": 1,
+    "help": "Alternative text of images should not be repeated as text"
+   }
+  ],
+  "reserva-dark-390": [
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "nodes": 1,
+    "help": "Heading levels should only increase by one"
+   },
+   {
+    "id": "image-redundant-alt",
+    "impact": "minor",
+    "nodes": 1,
+    "help": "Alternative text of images should not be repeated as text"
+   }
+  ]
+ }
+}
