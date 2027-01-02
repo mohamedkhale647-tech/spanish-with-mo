@@ -22,7 +22,7 @@ body.swm-libro-final .brand span,
 body.swm-libro-final .logo .sesion{color:#E9D9AE!important;font-size:.74rem!important;letter-spacing:.12em!important;margin-top:3px}
 body.swm-libro-final .logo .nombre{color:#fff!important;font-size:1.12rem!important}
 body.swm-libro-final .brand img,
-body.swm-libro-final .logo img{width:46px!important;height:46px!important;flex-basis:46px!important;border-radius:10px;object-fit:contain;border:2px solid var(--shell-gold)!important;background:#fff}
+body.swm-libro-final .logo img{width:46px!important;height:46px!important;flex-basis:46px!important;border-radius:10px;object-fit:contain;border:1px solid var(--shell-gold)!important;background:transparent}
 body.swm-libro-final .fechas-sesion{color:#EAF1F8!important}
 
 /* ===== Action hierarchy: Presentar navy-on-gold · Panel outline ·
@@ -719,6 +719,8 @@ body.swm-libro-final section.carta{color:#243447!important}
 .swm-modebar-label{color:#E3C565;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-inline-end:auto;padding-inline-start:6px}
 .swm-modebar a{min-height:48px;display:inline-flex;align-items:center;padding:9px 16px;border:1.5px solid rgba(250,248,243,.5);border-radius:999px;color:#FAF8F3;font-weight:750;font-size:15px;text-decoration:none}
 .swm-modebar a:hover{background:rgba(250,248,243,.14)}
+.swm-modebar a:active{background:#C99A2E;color:#0F2744;border-color:#C99A2E}
+.swm-live-focus.is-active{outline:2px solid #C99A2E;outline-offset:2px}
 .swm-modebar a[aria-current="page"]{background:#FAF8F3;color:#0F2744;border-color:#FAF8F3}
 .swm-modebar a:focus-visible,.swm-live-timers button:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
 .swm-live-focus{background:#0E3A6E;color:#F8F6EF;border-radius:18px;padding:20px 22px;margin:18px 0 24px}

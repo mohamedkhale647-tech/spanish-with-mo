@@ -283,3 +283,11 @@ mobile assuming a burger; pages without one must restore their menu.
   Distinguir red/401/503-DB/503-JWKS/pendiente en el contrato cliente-servidor con
   codigos, y nunca tumbar rutas DB-safe por falta de binding D1 en Preview.
   La contrasena arranca enmascarada siempre; el toggle es la unica via a texto.
+- Nano Banana: si la marca vive dentro de `.nav`, el marcador de
+  navegacion activa la pinta como recuadro gris; excluir brand/logo
+  del marcador y medir el fondo computado del ancestro, no solo del img.
+- Estados disabled/busy con opacidad son perdida de contraste medible;
+  opacidad 1 + cursor/borde discontinuo comunica el estado sin velo.
+- Tres marcadores de paso activo (theme/router/inline) divergen en
+  aria-current page vs step; un propietario (SWMSessionSync) y el
+  resto delega o solo muestra/oculta secciones.

@@ -55,11 +55,9 @@
   var i=current(),h=location.hash||"";lastI=i;
   secs.forEach(function(s,j){s.style.display=j===i?"":"none"});
   pauseHidden(i);
-  document.querySelectorAll('a[href^="#/0"]').forEach(function(a){
-   if(a.closest(".swm-route-nav"))return;
-   var on=a.getAttribute("href")==="#/"+ROUTES[i];
-   a.classList.toggle("on",on);
-   if(on)a.setAttribute("aria-current","step");else a.removeAttribute("aria-current")});
+  /* Nano Banana: active-step marking is owned by SWMSessionSync
+     (swm-session-shell.js); the router only shows/hides sections. */
+  if(window.SWMSessionSync)window.SWMSessionSync.sync(i);
   prev.innerHTML='<span aria-hidden="true" class="swm-route-arrow">←</span> Anterior'+(i>0?": "+NAMES[i-1]:"");
   prev.href=i>0?"#/"+ROUTES[i-1]:"#/"+ROUTES[0];
   prev.className=i>0?"":"off";

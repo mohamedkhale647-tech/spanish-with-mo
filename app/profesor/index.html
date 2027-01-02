@@ -7,9 +7,9 @@
 
 <link rel="stylesheet" href="../teacher-shell.css?v=20270102-d801">
 
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-d801"><script src="/assets/swm-theme.js?v=20270102-d803"></script>
-<script src="/assets/swm-api-client.js?v=20261230-d55"></script>
-<script src="/assets/swm-teacher-guard.js?v=20261230-d61"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-nb1"><script src="/assets/swm-theme.js?v=20270102-nb1"></script>
+<script src="/assets/swm-api-client.js?v=20270102-nb1"></script>
+<script src="/assets/swm-teacher-guard.js?v=20270102-nb1"></script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden;background:#FAF8F3;color:#243447;font-family:Archivo,Inter,system-ui,sans-serif}
 .shell{display:flex;min-height:100dvh}.side{width:264px;flex:0 0 264px;background:#0F2744;color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;z-index:40}
@@ -41,7 +41,7 @@ h1{margin:4px 0;font-size:30px;color:#0F2744}.sub{color:#64748b;margin:0 0 20px}
 .bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:12px}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .bar i{display:block;width:100%;max-width:44px;background:#0F2744;border-radius:8px 8px 0 0;min-height:4px}
-.bar b{font-size:13px;color:#0F2744}.bar span{font-size:11px;color:#64748b;text-transform:capitalize}
+.bar b{font-size:13px;color:#0F2744}.bar span{font-size:11px;color:#64748b;text-transform:none}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#64748b;margin-top:10px}
 .niveles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .nivel{border:1px solid #E2E8F0;border-radius:12px;padding:14px;text-decoration:none;color:#243447;background:#fff}
@@ -176,17 +176,28 @@ $("burger").onclick=()=>{const o=$("shell").classList.toggle("open");$("burger")
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("shell").classList.contains("open")){$("shell").classList.remove("open");$("burger").setAttribute("aria-expanded","false");$("burger").focus()}});
 const empty=(t,s)=>'<div class="empty"><b>'+t+'</b>'+s+'</div>';
 let done=false;
-const gateError=(titulo,detalle)=>{done=true;const g=$("gate");g.hidden=false;g.setAttribute("role","alert");g.innerHTML="<b>"+esc(titulo)+"</b><br>"+esc(detalle)+" No significa que la escuela tenga cero alumnos ni cero actividad.<br>"+'<button class="btn gold" type="button" id="gateRetry">Reintentar</button><a class="btn" href="/login/">Entrar otra vez</a>';$("gateRetry").onclick=()=>location.reload()};
+const NEXT=encodeURIComponent(location.pathname+location.search);
+const gateError=(titulo,detalle)=>{done=true;const g=$("gate");g.hidden=false;g.setAttribute("role","alert");g.innerHTML="<b>"+esc(titulo)+"</b><br>"+esc(detalle)+" No significa que la escuela tenga cero alumnos ni cero actividad.<br>"+'<button class="btn gold" type="button" id="gateRetry">Reintentar</button><a class="btn" href="/login/?next='+NEXT+'">Entrar otra vez</a>';$("gateRetry").onclick=()=>location.reload()};
 setTimeout(()=>{if(!done)gateError("La carga tarda demasiado.","No se pudo confirmar tu resumen todavía.")},15000);
 onAuthStateChanged(auth,async u=>{
- if(!u){done=true;$("gate").innerHTML='Entra con tu cuenta de profesor. <a href="/login/"><b>Entrar</b></a>';return}
+ if(!u){done=true;$("gate").innerHTML='Entra con tu cuenta de profesor. <a href="/login/?next='+NEXT+'"><b>Entrar</b></a>';return}
  /* swm-gate-timeout-visible-20261229 */
  try{
-  const esProf=await window.SWM_API.me(u,{roles:["owner","teacher","assistant"]});
-  if(esProf===null){/* swm-teacher-raw-error-visible-20261229 */gateError("No se pudo confirmar tu cuenta de profesor.","La comprobación de acceso no se confirmó. No te hemos enviado al panel del alumno.");return}
+  let esProf=await window.SWM_API.me(u,{roles:["owner","teacher","assistant"]});
+  /* Nano Banana: 401 -> Entrar con next; 403 -> sin permiso explícito;
+     red/timeout -> exactamente 1 reintento automático. */
+  if(esProf===null&&(window.SWM_API_LAST_ME||{}).errorKind){esProf=await window.SWM_API.me(u,{roles:["owner","teacher","assistant"]})}
+  if(esProf===null){
+    const st=(window.SWM_API_LAST_ME||{}).status;
+    if(st===401){done=true;location.replace("/login/?next="+NEXT);return}
+    if(st===403){done=true;$("gate").hidden=false;$("gate").setAttribute("role","alert");$("gate").innerHTML="<b>Esta cuenta no tiene rol de profesor.</b><br>Tu panel está en el botón de abajo.<br>"+'<a class="btn gold" href="/panel/">Ir a mi panel</a>';return}
+    gateError("No se pudo confirmar tu cuenta de profesor.","La comprobación de acceso no se confirmó. No te hemos enviado al panel del alumno.");return}
   if(!esProf){done=true;location.replace("/panel/");return}
-  const r=await window.SWM_API.request({user:u,path:"/api/teacher-summary",jsonContentType:"never"});
+  let r=await window.SWM_API.request({user:u,path:"/api/teacher-summary",jsonContentType:"never"});
+  if(!r.ok&&r.errorKind)r=await window.SWM_API.request({user:u,path:"/api/teacher-summary",jsonContentType:"never"});
   const j=r.json||{};
+  if(r.status===401){done=true;location.replace("/login/?next="+NEXT);return}
+  if(r.status===403){done=true;$("gate").hidden=false;$("gate").setAttribute("role","alert");$("gate").innerHTML="<b>Esta cuenta no tiene rol de profesor.</b><br>Tu panel está en el botón de abajo.<br>"+'<a class="btn gold" href="/panel/">Ir a mi panel</a>';return}
   if(!r.ok||!j.ok)throw new Error(j.error||("Error "+r.status));
   const shapeOk=(j.counts===null||(j.counts&&typeof j.counts==="object"))&&["days","levels","pending","subs","attention"].every(k=>j[k]===null||Array.isArray(j[k]));
   if(!shapeOk)throw new Error("resumen incompleto");

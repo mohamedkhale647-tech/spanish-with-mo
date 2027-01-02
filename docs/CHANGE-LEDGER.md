@@ -206,3 +206,42 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   Guard tests/d801-auth-gate.test.mjs 7/7 (JWT sintetico 403 real);
   evidencia docs/evidence/d80.1-auth/. NOT MERGED/NOT PRODUCTION/
   NOT OWNER ACCEPTED; login real/Google NOT RUN.
+- D80.1 login/access (2027-01-02, local only, NOT PUSHED): franja azul
+  login 76/68 -> 56px (solo fila cabecera, borde dorado entero),
+  cabecera una fila logo+idioma+tema en /login/ y /es/acceso/ movil
+  (menu/acciones duplicados ocultos solo en acceso movil), validacion
+  correo/telefono pura en assets/swm-login-validate.js (+20 por defecto
+  EG, errores exactos), estados Enviando (info) antes de confirmar
+  proveedor, reenvio SMS sin falso positivo con cooldown 30s, OTP
+  pegado limpio 6 digitos, next seguro conservado, pie login
+  © dinamico+Contacto+Privacidad separado, cache d804 assets tocados,
+  public drift=5. Tests d801-login-access 8/8; suite 187/182/5
+  preexistentes; axe login/acceso limpio Dia/Oscuro. Evidencia
+  docs/evidence/d80.1-login-access/. NOT MERGED/NOT PRODUCTION/
+  NOT OWNER ACCEPTED; envio real correo/SMS y login real NOT RUN.
+- Nano Banana UI audit (2027-01-02, rama
+  feature/nano-banana-ui-audit-20270102-local, base c158d93, local only,
+  NOT PUSHED): recuadro gris tras logo eliminado (causa: marca recibia
+  .on/aria-current de navegacion + fondo blanco del img en 4 hojas;
+  ahora transparente, Oscuro borde dorado fino 1px), titular home en
+  un idioma («Aprende español.»), capitalizacion dias Profesor sin
+  capitalize, grid3 lateral auto-fit (preg-card 108px desbordada a
+  1440 -> sin corte), botones disabled/aria-busy sin velo de opacidad
+  (1.0, contraste medido), dorado :active #B8891F (4.76:1, antes
+  #A67C1B 3.96:1), primario Oscuro hover/active reales, UN propietario
+  de sincronizacion de sesiones SWMSessionSync en
+  assets/swm-session-shell.js (carrusel+barra En clase/Libro/PDF/Repaso
+  +tarjeta activa; theme/router/inline s03-s05,s07,s08 delegan; S06
+  SWM_KEY/off() sin tocar), profesor/guard separan 401 (login+next,
+  guarda anti-bucle) / 403 (sin permiso, Mi panel) / red (1 reintento
+  automatico), skill .agents/skills/nano-banana-ui-audit guardada +
+  espejo .github drift=0, cache 20270102-nb1 en assets tocados,
+  public/ sincronizado con la herramienta oficial (drift=5 binarios
+  MISSING-SOURCE preexistentes). Guard
+  tests/nano-banana-ui-audit.test.mjs 9/9; suite 196/190 pass/6 fail
+  preexistentes en base c158d93 (187/181/6). QA Chromium local
+  docs/evidence/nano-banana/{before,after}: 7 rutas x 360/390/1440 x
+  Dia/Oscuro overflow 0, targets<44=0, logo transparente, sync 8/8
+  sesiones paso 03. NOT MERGED/NOT PRODUCTION/NOT OWNER ACCEPTED;
+  login real/Google y panel autenticado NOT RUN (sandbox sin red
+  externa: Firebase CDN no carga, estado Reintentar honesto).

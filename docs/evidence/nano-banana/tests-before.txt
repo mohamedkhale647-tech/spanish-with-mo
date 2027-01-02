@@ -1,0 +1,816 @@
+(node:52747) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/preview/worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 5 synthetic sessions, one per status, writes honest 403 (21.834603ms)
+(node:52748) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/src/worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ previous-session: owner/teacher/assigned assistant allowed (122.516122ms)
+✔ previous-session: cross-group assistant denied, no leak (4.50723ms)
+✔ previous-session: unauth/student/missing/invalid assignments denied (81.272672ms)
+✔ previous-session: nonexistent group, assistant 403 = cross 403, owner 404 (14.881277ms)
+✔ task submissions: owner/teacher allowed, assistant own group filtered (73.873451ms)
+✔ task submissions: cross/nonexistent assistant identical 403, no oracle (11.246908ms)
+✔ task submissions: unauth/student/no-group assistant denied (11.983236ms)
+✔ D42 one theme system with accessible dropdown (2.419015ms)
+✔ D42 dynamic offer and creative route footer (6.178489ms)
+✔ D42 responsive footer breakpoints and touch targets (0.96747ms)
+(node:52775) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/assets/swm-student-nav.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ canonical student nav parity 14 (10.582444ms)
+✔ session workflow guards (4.493071ms)
+(node:52781) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/assets/swm-student-nav.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ mobile nav parity: 4 links + Mas, active aria-current (10.08395ms)
+✔ drawer: closed inert, open scrim/scroll-lock/expanded, escape closes (1.192817ms)
+✔ catalog mobile active + drawer target (6.295173ms)
+✔ worker present/feedback/resubmission/assistant guards (3.728305ms)
+✔ registry honest counts/conflicts (14.395863ms)
+(node:52792) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/src/worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ logout expires cookie missing/expired/valid, cross-origin denied (101.757106ms)
+✔ my-attendance D1 own only, unauth denied (132.72905ms)
+✔ attendance batch atomic guards future/pending/done/cross-group (159.795042ms)
+✔ session start duplicate is enter/no invalid transition (16.550508ms)
+✔ niveles canonical drawer + legacy attendance read-only + controls (11.76858ms)
+✔ preview login contract owner destination + cookie (8.498332ms)
+(node:52807) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/assets/swm-session-entry.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ student entry states (4.980705ms)
+✔ teacher leave != end (0.655618ms)
+✔ content parity inventory all lessons (1126.491502ms)
+✔ presentation preserved in workers (7.494594ms)
+(node:52819) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/assets/swm-session-entry.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ zoom validator and states (2.909588ms)
+✔ server zoom window contract (4.503684ms)
+✔ present strict stop expiry (2.127077ms)
+✔ D49 closure S06 bank shows all 24 existing words with example, no fabricated 48 (106.977328ms)
+✔ D49 closure reading highlights connected S04 S05 S07 S08 (224.443857ms)
+✖ D49 closure extraction controls in both workers, mobile ls-top wraps (4.737291ms)
+✔ D49 closure S08 images default-deny text cards preserve captions (61.541013ms)
+✔ D49 canonical tokens, compact type, logo, controls, themes (2.824989ms)
+✖ D49 design layer reaches real route families and Preview sync (380.686526ms)
+✔ D49 preserves identity/content boundaries (24.748582ms)
+✖ D49B learning flow is 7 steps and exactly 120 minutes (13.011609ms)
+✔ D49B PDF extraction excludes answers, teacher notes, controls and Arabic (6.826174ms)
+✔ D49B builds a real multi-page A4 PDF with accents and page numbers (75.004861ms)
+✔ D49B textbook layer and Preview sync preserve canonical identity (6.090888ms)
+✔ D50 student next action is earliest-due, deep-linked, honest on failure (15.421483ms)
+✔ D50 teacher review queue is real FIFO and assistant-scoped (85.548662ms)
+✔ D50 shell: one header search, contextual filter, connected footer (12.819728ms)
+✔ D50 preview synthetic queue/tasks labelled, writes still blocked (0.880092ms)
+✔ D50 review fixes: deep link waits for D1, queue unknown not zero (5.449305ms)
+✔ D51 catalog preserves the exact published B1.1 sessions (6.304919ms)
+✔ D51 all browser catalog consumers use the single owner (21.560647ms)
+✔ D51 store catalogFor returns copies only for B1.1 (4.870523ms)
+✔ D52 public footer gate covers niveles, unidades and privacidad only as public routes (1.974847ms)
+✔ D52 every internal footer destination is synced to Preview (16.487956ms)
+✔ D52 public offer stays owner-approved: hasta B1, B1.1 8, WhatsApp, no invented claims (59.38351ms)
+✔ D52 fixed IA mobile bar cannot cover footer bottom (0.506703ms)
+✖ D53 every canonical index route exists in Preview public (115.943321ms)
+✔ D53 formerly missing owner routes are generated, B2 stays noindex (1.250953ms)
+✔ D53 creditos Preview does not pull Fraunces bundle or real Firebase (7.326162ms)
+✔ D54 Presentar: fullscreen rejection keeps clean screen; Escape restores scroll/focus (8.714916ms)
+✔ D54 Arabic: con-arabe contract and manually opened details preserved (1.864637ms)
+✔ D54 vinculación: one lesson-tools owner, in-session Panel, Preview sync (5.73949ms)
+✔ D54 Presentar pending-fullscreen race and video fullscreenchange (1.790622ms)
+✔ request owner sends auth/body and preserves HTTP error contract (7.920569ms)
+✔ timeout and network are classified, never fake success (75.047846ms)
+✔ body stall after headers is timeout, never fake success (9.013081ms)
+✔ role vinculación: allowed, confirmed-outside and unconfirmed are distinct (12.279744ms)
+✔ all eight consumers use one owner; copied teacher gates are gone (87.553399ms)
+(node:52939) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/preview/worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ generated lesson-shell block identical in both workers, drift=0 (393.949114ms)
+✔ preview overview + section routes use the generated catalog/nav (12.180411ms)
+✔ content fixes: S6 bank heading 24, S8 highlights are <mark> (108.543931ms)
+✔ student PDF blocks contain no Modelo answers in any B1.1 session (808.933028ms)
+✔ S07 honest duration/labels and bank images default-deny (4.456395ms)
+✔ notification links submission, true unread, evaluations join, D1 done (2.995627ms)
+✔ S08 assessment strip in both workers, S06 internal block gone (12.501512ms)
+✔ review fixes: options kept, raw S08 strip, notification UI, schema first, student-group filter (70.058605ms)
+✔ teacher shell: theme CSS loaded, menus closed by default, badge gone (7.814485ms)
+✔ Solicitudes zero is a real zero, not unknown (2.220288ms)
+✔ homepage marketing hierarchy, no internal session labels on cards (3.322615ms)
+✔ lesson layout single width/rhythm in design system (1.225057ms)
+(node:52993) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/src/media-data.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ D59 cache versions + static nav fallback + original logo on all teacher pages (68.713307ms)
+✔ D59 menus closed in teacher-shell.css, badge CSS deleted (2.122858ms)
+✔ D59 teacher-summary never paints DB failure as real zero (2.964874ms)
+✔ D59 binary media served by both workers (logo + home photos + s07) (28.363051ms)
+✔ D59 duplicate controls removed, assistant cannot open Herramientas (1.027836ms)
+✔ D59b review P1s: 409 message, assistant search, canonical nav, preview worker imports (66.003223ms)
+(node:53001) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/preview/worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ D60 cache: design-system import bumped d49 -> d60, public copies in sync (10.982737ms)
+✔ D60 S08 student: all 111 Arabic helps preserved, keys/models/retro stripped (601.432339ms)
+✔ D60 lesson-tools: activation class, Spanish LTR, Arabic block RTL, Sistema dark (5.789572ms)
+✔ D60 choice feedback announced; S08 only marks, never reveals correctness (4.830356ms)
+✔ D60 CSS: touch >=44, dark feedback colours kept, mobile bottom nav (4.242645ms)
+✔ D60 one shell: static fallback nav (no JS), original square logo, d60 cache on all 7 routes (9.560405ms)
+✔ D60 compact student cards: no letter-by-letter name, avatar never squeezed, badge wraps (1.346275ms)
+✔ D60 search icon never overlaps placeholder (local search moved out of .top keeps flex+padding) (58.714575ms)
+✔ D60 group name exact: no duplicated Grupo prefix or level (2.161455ms)
+✔ D60 KPI real or unknown, never fake zero (profesor groups/next + acceso load failure) (2.759144ms)
+✔ D60 attendance/search/review/calendar wired to real API, no dead attendance copy (4.411439ms)
+✔ D60 P0 profesor nav text renders (operator precedence) + search padding + original logo bytes (0.635687ms)
+✔ D61 one nav owner: static HTML, JS enhances only, no innerHTML nav rewrite (54.225492ms)
+✔ D61 identity from auth contract, local search icon in flow, actividad retry+partial (6.868821ms)
+✔ D62 teacher-shell dedup: dead declarations removed, ceiling held, canonical identity + 44px + mobile kept (2.056956ms)
+✔ D62 seven teacher areas: one static nav owner, original logo, d62 css, no hardcoded identity/group (5.175517ms)
+✔ D62 retry + no false zero preserved (1.075454ms)
+✔ D65 overview offers En clase vs Libro de estudio, no auto-redirect (3.095375ms)
+✔ D65 live mode: mode bar, 7 focus strips, exact conversation method + timers (5.825992ms)
+✔ D65 study book exists for all 8 sessions, typeset, no leakage (298.087145ms)
+✔ D65 book CSS is a print book system, not session chrome (2.850883ms)
+✔ D65 worker candidate gates libro + libro.pdf as B1.1 and links modes (4.019577ms)
+✔ D65 extractor is the single book owner, strips answers before typesetting (2.951439ms)
+(node:53050) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/src/worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ my-notifications GET 200 with student unread count (was 500) (87.042839ms)
+✔ messaging writes disabled server-side, reads stay (18.986464ms)
+✔ assistant cannot present, agent cross-group, or usage-all (83.202238ms)
+✔ /api/me does not leak profile/placement by unproven email (3.440921ms)
+✖ lesson header ctx contrast + nav reserve in design owner (2.935962ms)
+(node:53068) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/src/worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ manifest start_url is the public homepage, panel is a separate shortcut (4.785201ms)
+✔ root serves homepage 200 without gate; unknown is 404 (15.610052ms)
+✔ protected /app/ and /panel/ stay gated 401 with home escape, no content leak (69.826816ms)
+✔ public niveles/login are not gated (2.006359ms)
+✔ D72 mobile390 header, teacher padding, badges, method heading (7.159165ms)
+✔ D72 locale dynamic published line and cache versions (1.145347ms)
+✔ D73 native motion keeps identity and reduced-motion guard (2.521373ms)
+✔ D74 mobile gated selector and listening dialog, no fake audio (1.813732ms)
+(node:53100) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/src/worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unauthenticated libro/PDF/overview/section/lesson routes are gated, no leak, no asset fetch (125.827135ms)
+✔ unknown session/libro spellings do not serve book content unauthenticated (5.271885ms)
+✔ homepage matches approved screenshot structure (2.055845ms)
+✔ homepage responsive rules live in shared contract tokens (4.647027ms)
+✔ D76 alumnos: no legacy fallback code remains (2.636015ms)
+✔ D76 alumnos: single D1 load feeds list + all six KPIs (1.919687ms)
+✔ D76 alumnos: studentsOfAl is D1-only, deduped, malformed = incomplete (16.545899ms)
+✔ D76 alumnos: group names canonical, levelCode wins (0.641605ms)
+✔ D76 alumnos: Todos clears level, store/URL never flips to a level (0.487802ms)
+✔ D76 alumnos: incomplete load has working Reintentar, guards honest (1.004821ms)
+✔ D78 reference layer: tokens, identity, tabular KPI, 44px, dark true black (47.444561ms)
+✔ D78 shared shell layer linked last on all internal pages (5.673471ms)
+✔ D78 profesor reference actions are real routes, no fake data (0.595901ms)
+✔ D78 no mock identities in internal/public production paths (4.179934ms)
+✔ D78 auth gate untouched: worker 401 + deny-by-default present (3.21401ms)
+✔ D79 engine exposes all ten interactions, idempotent, no dependency (6.030986ms)
+✔ D79 tokens/classes in single design owner with reduced-motion gate (1.750459ms)
+✔ D79 real surface integration (not isolated demos) (9.899481ms)
+✔ D79 permanent skill is authoritative, enforced, mirrored (9.766417ms)
+✔ D79 OSS register distinguishes consulted/installed/rejected (2.100641ms)
+✔ D79 no new production dependency (0.479566ms)
+✔ D79 audit repair guards (menu ownership, hold race, pill repair, no dup clear) (1.284437ms)
+✔ D79 header-fix guards (single Volver, dark contrast, clase menu) (44.65495ms)
+✔ D80 button spec lives only in design-system owner (7.07567ms)
+✔ D80 reference dark tokens key on data-swm-theme, variants survive (2.254596ms)
+✔ D80 contrast class collisions fixed (1.62465ms)
+✔ D80 burger is Lucide SVG, cache bumped (7.123384ms)
+✔ D80 panel gate matches owner reference, destinations unchanged (4.371585ms)
+✔ D80 home theme Día/Oscuro labels, Zoom card dark surface, B1.1 visible (2.28524ms)
+✔ D80 home routes: hub cards, separate pages, one-line tab bar, old anchors (13.997526ms)
+✔ D80 spacing/type/footer: 1160 container, 24/16 gutter, separated acceso, footer links (7.375438ms)
+✔ D80.1 no secondary stylesheet redefines shared .btn base or variants (141.364211ms)
+✔ D80.1 design-system owner defines every variant and state (12.43608ms)
+✔ D80.1 button colour pairs meet WCAG AA contrast (>=4.5) (0.934905ms)
+✔ D80.1 theme attribute is data-swm-theme everywhere (JS + CSS) (8.24188ms)
+✔ D80.1 dead duplicate layers deleted, cache version unified (5.348301ms)
+✔ D80.1 skill mirrors are exact (canonical .agents == .github) (13.259953ms)
+✔ D80.1 hero/reserva use DS lg variant, not dead component sizing (0.827846ms)
+(node:53148) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/src/worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 401 sin sesion: puerta 401, redirect limpio a /login/ con destino, sin datos de profesor (11.346567ms)
+✔ 403 sesion valida sin rol profesor: explicito, CTA Mi panel, sin auto-nav (282.6482ms)
+✔ red/timeout: reintento visible con plazo, nunca falso entraste (2.35175ms)
+✔ login: 401 credenciales, 403 sin-permiso, red sin-conexion separados (0.638826ms)
+✔ idioma en cabecera nunca footer; franja azul reducida; pie con aire (0.613067ms)
+✔ logo original primero con fallback sin icono roto; ancla asentada (1.307424ms)
+✔ cache d804 en login/acceso, d803 resto (0.697257ms)
+(node:53160) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/assets/swm-login-validate.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ email valido e invalido con error exacto (3.174365ms)
+✔ telefono EG con/sin +20, espacios y 00 (0.617664ms)
+✔ telefono corto/largo/prefijo EG malo rechazado (0.438668ms)
+✔ next seguro: profesor si, open-redirect no (0.511618ms)
+✔ OTP 6 digitos con espacios de pegado (0.443389ms)
+✔ sin falsos positivos: enviado solo tras proveedor (0.598769ms)
+✔ next conservado en enlace de correo y destino por rol (0.254957ms)
+✔ franja 56px, cabecera una fila, pie sin idioma (0.47485ms)
+(node:53168) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/swm-nano-banana/src/worker.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/hatch/workspace/swm-nano-banana/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ login: exclusive tabs, one form visible, keyboard APG pattern (1.886136ms)
+✔ login: theme integrated in header slot, no floating selector (1.506264ms)
+✔ auth states: explicit, ambiguous final message deleted (0.778065ms)
+✔ access-request: 405 + clear codes, generic existing-account reply (24.390645ms)
+✔ owner screenshot: password starts masked, toggle is explicit only (0.348763ms)
+✔ owner screenshot root cause: no D1 binding must not kill session confirmation (40.428225ms)
+✔ JWKS infra failure is 503 auth_unavailable, not invalid credentials (2.364797ms)
+✔ logo original presente local + fallback texto sin hueco roto (1.609692ms)
+✔ header una fila, bloque azul compacto (0.468714ms)
+✔ pestana activa sin doble halo, foco distinto del activo (0.484472ms)
+✔ copy Solicitar acceso corto (<=2 lineas a 390) (0.222461ms)
+✔ un solo Reintentar y sin falso entraste (0.604078ms)
+✔ footer Contacto/Privacidad junto a © ano dinamico, AA (0.519926ms)
+node:internal/modules/package_json_reader:331
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'ts-fsrs' imported from /home/hatch/workspace/swm-nano-banana/tests/fsrs-prototype.test.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.22.1
+✖ tests/fsrs-prototype.test.mjs (184.306941ms)
+ℹ tests 187
+ℹ suites 0
+ℹ pass 181
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19989.433106
+
+✖ failing tests:
+
+test at tests/d49-closure.test.mjs:32:1
+✖ D49 closure extraction controls in both workers, mobile ls-top wraps (4.737291ms)
+  AssertionError [ERR_ASSERTION]: src/worker.js Libro · Repaso
+      at TestContext.<anonymous> (file:///home/hatch/workspace/swm-nano-banana/tests/d49-closure.test.mjs:37:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/d49-design-system.test.mjs:50:1
+✖ D49 design layer reaches real route families and Preview sync (380.686526ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  161 !== 146
+  
+      at TestContext.<anonymous> (file:///home/hatch/workspace/swm-nano-banana/tests/d49-design-system.test.mjs:56:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 161,
+    expected: 146,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/d49b-learning-experience.test.mjs:11:1
+✖ D49B learning flow is 7 steps and exactly 120 minutes (13.011609ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Descargar material de la sesión/. Input:
+  
+  'import { swmMediaResponse } from "./media-data.js";\n' +
+    '// Spanish with Mo · API mínima D1 (spanish-dp).\n' +
+    '// Solo intercepta /api/*; el resto lo sirven los assets estáticos.\n' +
+    '// Firebase sigue siendo el login: los datos exigen token Firebase válido\n' +
+    '// Roles fijos: OWNER = Spanish with Mo + cuenta 93; cuenta 647 = STUDENT.\n' +
+    'const PROJECT = "spanish-with-mo";\n' +
+    'const JWKS_URL =\n' +
+    '  "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";\n' +
+    'let jwksCache = null;\n' +
+    'const authModeHits = new Map(); // swm-task1-closure-20261229 D18\n' +
+    '\n' +
+    'function json(data, status = 200) {\n' +
+    '  return new Response(JSON.stringify(data), {\n' +
+    '    status,\n' +
+    '    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },\n' +
+    '  });\n' +
+    '}\n' +
+    'const b64url = (s) => {\n' +
+    '  s = s.replace(/-/g, "+").replace(/_/g, "/");\n' +
+    '  while (s.length % 4) s += "=";\n' +
+    '  return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));\n' +
+    '};\n' +
+    '\n' +
+    'async function verifyFirebaseToken(request) {\n' +
+    '  const auth = request.headers.get("authorization") || "";\n' +
+    '  return verifyFirebaseTokenValue(auth.startsWith("Bearer ") ? auth.slice(7) : "");\n' +
+    '}\n' +
+    'async function verifyFirebaseTokenValue(token) {\n' +
+    '  const parts = token.split(".");\n' +
+    '  if (parts.length !== 3) return null;\n' +
+    '  let header, payload;\n' +
+    '  try {\n' +
+    '    header = JSON.parse(new TextDecoder().decode(b64url(parts[0])));\n' +
+    '    payload = JSON.parse(new TextDecoder().decode(b64url(parts[1])));\n' +
+    '  } catch { return null; }\n' +
+    '  const now = Math.floor(Date.now() / 1000);\n' +
+    '  if (header.alg !== "RS256" || !header.kid) return null;\n' +
+    '  if (payload.aud !== PROJECT) return null;\n' +
+    '  if (payload.iss !== `https://securetoken.google.com/${PROJECT}`) return null;\n' +
+    '  if (!payload.exp || payload.exp <= now || !payload.sub) return null;\n' +
+    '  if (payload.iat && payload.iat > now + 300) return null;\n' +
+    '  // D81: fallo de infraestructura (JWKS/red/cripto) NO es token invalido.\n' +
+    '  // Antes lanzaba y el cliente recibia un 500 sin codigo -> dest null y\n' +
+    '  // la frase ambigua. Ahora: infra = throw auth_unavailable (503 con\n' +
+    '  // codigo, reintentable); token malo = null (401 credenciales).\n' +
+    '  const loadJwks = async () => {\n' +
+    '    let r;\n' +
+    '    try { r = await fetch(JWKS_URL); }\n' +
+    '    catch (e) { throw Object.assign(new Error("jwks"), { code: "auth_unavailable" }); }\n' +
+    '    if (!r.ok) throw Object.assign(new Error("jwks"), { code: "auth_unavailable" });\n' +
+    '    const keys = (await r.json().catch(() => ({}))).keys || [];\n' +
+    '    if (!keys.length) throw Object.assign(new Error("jwks"), { code: "auth_unavailable" });\n' +
+    '    jwksCache = { keys, exp: now + 3600 };\n' +
+    '  };\n' +
+    '  if (!jwksCache || jwksCache.exp < now) await loadJwks();\n' +
+    '  let jwk = jwksCache.keys.find((k) => k.kid === header.kid);\n' +
+    '  if (!jwk) { // rotación de claves: refrescar una vez antes de rechazar\n' +
+    '    await loadJwks();\n' +
+    '    jwk = jwksCache.keys.find((k) => k.kid === header.kid);\n' +
+    '  }\n' +
+    '  if (!jwk) return null;\n' +
+    '  let ok;\n' +
+    '  try {\n' +
+    '    const key = await crypto.subtle.importKey(\n' +
+    '      "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);\n' +
+    '    ok = await crypto.subtle.verify(\n' +
+    '      "RSASSA-PKCS1-v1_5", key, b64url(parts[2]),\n' +
+    '      new TextEncoder().encode(parts[0] + "." + parts[1]));\n' +
+    '  } catch (e) {\n' +
+    '    throw Object.assign(new Error("crypto"), { code: "auth_unavailable" });\n' +
+    '  }\n' +
+    '  return ok ? payload : null;\n' +
+    '}\n' +
+    '\n' +
+    'const OWNER_EMAILS = ["mohammed.kh01093@gmail.com",\n' +
+    '  "spanishwithmo.egy@gmail.com"];\n' +
+    'const STUDENT_ONLY_EMAILS = ["mohamedkhale647@gmail.com"];\n' +
+    'const normEmail = (v) => String(v || "").trim().toLowerCase()\n' +
+    '  .replace(/@googlemail\\.com$/, "@gmail.com");\n' +
+    'const normPhone = (v) => {\n' +
+    '  let x = String(v || "").replace(/[\\s\\-()]/g, "");\n' +
+    '  if (x.startsWith("00")) x = "+" + x.slice(2);\n' +
+    '  if (/^01[0125]\\d{8}$/.test(x)) x = "+20" + x.slice(1);\n' +
+    '  return /^\\+[1-9]\\d{7,14}$/.test(x) ? x : "";\n' +
+    '};\n' +
+    '// Identidad probada: correo verificado, Google, o teléfono con código SMS\n' +
+    '// (Firebase phone). El teléfono nunca da owner: isOwner exige el correo.\n' +
+    'const providerOf = (payload) => payload && payload.firebase &&\n' +
+    '  payload.firebase.sign_in_provider;\n' +
+    'const emailProven = (payload) => !!payload && !!normEmail(payload.email) &&\n' +
+    '  (payload.email_verified === true || providerOf(payload) === "google.com");\n' +
+    'const phoneProven = (payload) => providerOf(payload) === "phone" &&\n' +
+    '  !!normPhone(payload && payload.phone_number);\n' +
+    'const identityVerified = (payload) => emailProven(payload) || phoneProven(payload);\n' +
+    '// Ni una variable de entorno puede convertir al STUDENT 647 en owner.\n' +
+    '// D30: owner solo con contraseña o Google verificado (reglas 35-38);\n' +
+    '// un enlace de correo de alumno nunca da owner aunque el correo coincida.\n' +
+    'const isOwner = (env, payload) => identityVerified(payload) &&\n' +
+    '  ["password", "google.com"].includes(providerOf(payload)) &&\n' +
+    '  !STUDENT_ONLY_EMAILS.includes(normEmail(payload && payload.email)) &&\n' +
+    '  OWNER_EMAILS.includes(normEmail(payload && payload.email));\n' +
+    'const isTeacher = isOwner; // compatibilidad interna: teacher == owner\n' +
+    '// RBAC dinámico (regla 36): D1 staff_roles manda para teacher/assistant.\n' +
+    '// Owners fijos nunca bajan; 647 es student salvo asignación explícita en panel.\n' +
+    'const STAFF_ROLES = ["owner","teacher","assistant","student"];\n' +
+    'async function ensureStaffRoles(env){\n' +
+    '  if (!env.DB) return;\n' +
+    '  await env.DB.prepare("CREATE TABLE IF NOT EXISTS staff_roles("+\n' +
+    `    "email TEXT PRIMARY KEY, role TEXT NOT NULL, allowed_groups TEXT NOT NULL DEFAULT '[]',"+\n` +
+    '    "active INTEGER NOT NULL DEFAULT 1, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();\n' +
+    '  const seed=env.DB.prepare("INSERT OR IGNORE INTO staff_roles(email,role,allowed_groups,active) VALUES(?,?,?,1)");\n' +
+    '  await env.DB.batch([\n' +
+    '    seed.bind(OWNER_EMAILS[0],"owner","[]"), seed.bind(OWNER_EMAILS[1],"owner","[]"),\n' +
+    '    seed.bind(STUDENT_ONLY_EMAILS[0],"student","[]")]);\n' +
+    '}\n' +
+    'const parseGroups=(v)=>{try{const a=JSON.parse(v||"[]");return Array.isArray(a)?[...new Set(a.map(Number).filter(n=>Number.isInteger(n)&&n>0))]:[]}catch{return[]}};\n' +
+    'async function roleFor(env,payload){\n' +
+    '  const email=normEmail(payload&&payload.email);\n' +
+    '  if(isOwner(env,payload)) return {role:"owner",allowedGroups:[],staff:true,owner:true};\n' +
+    '  if(!emailProven(payload)||!email) return {role:"student",allowedGroups:[],staff:false,owner:false};\n' +
+    '  await ensureStaffRoles(env).catch(()=>{});\n' +
+    '  if(!env.DB) return {role:"student",allowedGroups:[],staff:false,owner:false};\n' +
+    '  const row=await env.DB.prepare("SELECT email,role,allowed_groups,active FROM staff_roles WHERE email=?")\n' +
+    '    .bind(email).first().catch(()=>null);\n' +
+    '  if(!row||!row.active||!STAFF_ROLES.includes(row.role)||row.role==="owner")\n' +
+    '    return {role:"student",allowedGroups:[],staff:false,owner:false};\n' +
+    '  const staff=row.role==="teacher"||row.role==="assistant";\n' +
+    '  // Staff entra con contraseña; Google verificado también prueba identidad\n' +
+    '  // y el rol se verifica en servidor (D1), nunca en el cliente.\n' +
+    '  const provider=payload.firebase&&payload.firebase.sign_in_provider;\n' +
+    '  if(staff&&provider!=="password"&&provider!=="google.com")\n' +
+    '    return {role:"student",allowedGroups:[],staff:false,owner:false,staffNeedsPassword:true};\n' +
+    '  return {role:row.role,allowedGroups:parseGroups(row.allowed_groups),staff,owner:false};\n' +
+    '}\n' +
+    'const canGroup=(acc,gid)=>!!acc&&(acc.role==="owner"||acc.role==="teacher"||\n' +
+    '  (acc.role==="assistant"&&Array.isArray(acc.allowedGroups)&&acc.allowedGroups.includes(Number(gid))));\n' +
+    '// D68-P0: student messaging/community writes stay disabled server-side\n' +
+    "// until Mohamed's explicit policy decision (D15). Reads of existing\n" +
+    '// content remain; no post/comment/message/ticket/ws can be created.\n' +
+    'const messagingDisabled=()=>json({ok:false,disabled:true,\n' +
+    '  error:"403: mensajes entre alumnos desactivados por ahora; Mo decide la política"},403);\n' +
+    'const stripPayments=(rows)=> (rows||[]).map(r=>{const x={...r};\n' +
+    '  for(const k of Object.keys(x)) if(/payment|pago|cuota/i.test(k)) delete x[k]; return x;});\n' +
+    '// swm-my-payments-allowlist-20261229 + swm-pagos-demo-visible-20261229:\n' +
+    '// vista del alumno con allowlist explícita. Nunca se devuelve la fila\n' +
+    '// students completa ni notas internas. La cuota mitad/mitad es demo por\n' +
+    '// confirmar: Mohamed decidió el 2026-12-29 no aprobarla todavía.\n' +
+    'const PAY_VIEW_STATUSES=["pendiente","parcial","pagado"];\n' +
+    'function paymentView(row){\n' +
+    '  if(!row) return null;\n' +
+    '  const total=typeof row.payment_total==="number"&&isFinite(row.payment_total)&&\n' +
+    '    row.payment_total>=0&&row.payment_total<=10000000?row.payment_total:null;\n' +
+    '  const text=(v,max)=>typeof v==="string"&&v.trim()?v.trim().slice(0,max):null;\n' +
+    '  const status=(v)=>PAY_VIEW_STATUSES.includes(v)?v:null;\n' +
+    '  const plan=text(row.payment_plan,120);\n' +
+    '  return { payment_total:total,\n' +
+    '    payment_currency:text(row.payment_currency,8)?.toUpperCase()||null,\n' +
+    '    payment_plan:total===null?null:(plan&&/demo/i.test(plan)&&/por confirmar/i.test(plan)\n' +
+    '      ?plan:`Demo por confirmar: ${plan||"2 cuotas, mitad ahora y mitad al final del curso"}`.slice(0,160)),\n' +
+    '    payment_first_status:status(row.payment_first_status),\n' +
+    '    payment_second_status:status(row.payment_second_status),\n' +
+    '    cuota:total===null?null:Math.floor(total*50)/100 };\n' +
+    '}\n' +
+    '// B1 sin subnivel = B1.1 (único B1 activo). El grupo manda: si el grupo\n' +
+    '// es B1.1, el alumno queda B1.1 aunque el formulario trajera otro nivel.\n' +
+    'const normLevel = (v) => {\n' +
+    '  const x = String(v || "").trim().toUpperCase();\n' +
+    '  return { A1: "A1.1", A2: "A2.1", B1: "B1.1", B2: "B2.1" }[x] || x;\n' +
+    '};\n' +
+    '// Acceso determinista: Firebase identifica; D1 decide rol, estado, grupo y\n' +
+    '// nivel. El nivel efectivo es el del grupo asignado, nunca un nivel suelto.\n' +
+    'const emailVariants = (email) => {\n' +
+    '  const e = normEmail(email);\n' +
+    '  return e.endsWith("@gmail.com")\n' +
+    '    ? [e, e.replace(/@gmail\\.com$/, "@googlemail.com")] : [e, e];\n' +
+    '};\n' +
+    'async function studentByEmail(env, email) {\n' +
+    '  if (!env.DB) return null;\n' +
+    '  const [a, b] = emailVariants(email);\n' +
+    '  return env.DB.prepare(\n' +
+    '    "SELECT s.id,s.full_name,s.email,s.phone,s.level,s.title,s.status,s.group_id," +\n' +
+    '    "s.suggested_level,s.payment_total,s.payment_currency,s.payment_plan," +\n' +
+    '    "s.payment_first_status,s.payment_second_status,g.name AS grupo," +\n' +
+    '    "g.level'... 314361 more characters
+  
+      at TestContext.<anonymous> (file:///home/hatch/workspace/swm-nano-banana/tests/d49b-learning-experience.test.mjs:17:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'import { swmMediaResponse } from "./media-data.js";\n// Spanish with Mo · API mínima D1 (spanish-dp).\n// Solo intercepta /api/*; el resto lo sirven los assets estáticos.\n// Firebase sigue siendo el login: los datos exigen token Firebase válido\n// Roles fijos: OWNER = Spanish with Mo + cuenta 93; cuenta 647 = STUDENT.\nconst PROJECT = "spanish-with-mo";\nconst JWKS_URL =\n  "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";\nlet jwksCache = null;\nconst authModeHits = new Map(); // swm-task1-closure-20261229 D18\n\nfunction json(data, status = 200) {\n  return new Response(JSON.stringify(data), {\n    status,\n    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },\n  });\n}\nconst b64url = (s) => {\n  s = s.replace(/-/g, "+").replace(/_/g, "/");\n  while (s.length % 4) s += "=";\n  return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));\n};\n\nasync function verifyFirebaseToken(request) {\n  const auth = request.headers.get("authorization") || "";\n  return verifyFirebaseTokenValue(auth.startsWith("Bearer ") ? auth.slice(7) : "");\n}\nasync function verifyFirebaseTokenValue(token) {\n  const parts = token.split(".");\n  if (parts.length !== 3) return null;\n  let header, payload;\n  try {\n    header = JSON.parse(new TextDecoder().decode(b64url(parts[0])));\n    payload = JSON.parse(new TextDecoder().decode(b64url(parts[1])));\n  } catch { return null; }\n  const now = Math.floor(Date.now() / 1000);\n  if (header.alg !== "RS256" || !header.kid) return null;\n  if (payload.aud !== PROJECT) return null;\n  if (payload.iss !== `https://securetoken.google.com/${PROJECT}`) return null;\n  if (!payload.exp || payload.exp <= now || !payload.sub) return null;\n  if (payload.iat && payload.iat > now + 300) return null;\n  // D81: fallo de infraestructura (JWKS/red/cripto) NO es token invalido.\n  // Antes lanzaba y el cliente recibia un 500 sin codigo -> dest null y\n  // la frase ambigua. Ahora: infra = throw auth_unavailable (503 con\n  // codigo, reintentable); token malo = null (401 credenciales).\n  const loadJwks = async () => {\n    let r;\n    try { r = await fetch(JWKS_URL); }\n    catch (e) { throw Object.assign(new Error("jwks"), { code: "auth_unavailable" }); }\n    if (!r.ok) throw Object.assign(new Error("jwks"), { code: "auth_unavailable" });\n    const keys = (await r.json().catch(() => ({}))).keys || [];\n    if (!keys.length) throw Object.assign(new Error("jwks"), { code: "auth_unavailable" });\n    jwksCache = { keys, exp: now + 3600 };\n  };\n  if (!jwksCache || jwksCache.exp < now) await loadJwks();\n  let jwk = jwksCache.keys.find((k) => k.kid === header.kid);\n  if (!jwk) { // rotación de claves: refrescar una vez antes de rechazar\n    await loadJwks();\n    jwk = jwksCache.keys.find((k) => k.kid === header.kid);\n  }\n  if (!jwk) return null;\n  let ok;\n  try {\n    const key = await crypto.subtle.importKey(\n      "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);\n    ok = await crypto.subtle.verify(\n      "RSASSA-PKCS1-v1_5", key, b64url(parts[2]),\n      new TextEncoder().encode(parts[0] + "." + parts[1]));\n  } catch (e) {\n    throw Object.assign(new Error("crypto"), { code: "auth_unavailable" });\n  }\n  return ok ? payload : null;\n}\n\nconst OWNER_EMAILS = ["mohammed.kh01093@gmail.com",\n  "spanishwithmo.egy@gmail.com"];\nconst STUDENT_ONLY_EMAILS = ["mohamedkhale647@gmail.com"];\nconst normEmail = (v) => String(v || "").trim().toLowerCase()\n  .replace(/@googlemail\\.com$/, "@gmail.com");\nconst normPhone = (v) => {\n  let x = String(v || "").replace(/[\\s\\-()]/g, "");\n  if (x.startsWith("00")) x = "+" + x.slice(2);\n  if (/^01[0125]\\d{8}$/.test(x)) x = "+20" + x.slice(1);\n  return /^\\+[1-9]\\d{7,14}$/.test(x) ? x : "";\n};\n// Identidad probada: correo verificado, Google, o teléfono con código SMS\n// (Firebase phone). El teléfono nunca da owner: isOwner exige el correo.\nconst providerOf = (payload) => payload && payload.firebase &&\n  payload.firebase.sign_in_provider;\nconst emailProven = (payload) => !!payload && !!normEmail(payload.email) &&\n  (payload.email_verified === true || providerOf(payload) === "google.com");\nconst phoneProven = (payload) => providerOf(payload) === "phone" &&\n  !!normPhone(payload && payload.phone_number);\nconst identityVerified = (payload) => emailProven(payload) || phoneProven(payload);\n// Ni una variable de entorno puede convertir al STUDENT 647 en owner.\n// D30: owner solo con contraseña o Google verificado (reglas 35-38);\n// un enlace de correo de alumno nunca da owner aunque el correo coincida.\nconst isOwner = (env, payload) => identityVerified(payload) &&\n  ["password", "google.com"].includes(providerOf(payload)) &&\n  !STUDENT_ONLY_EMAILS.includes(normEmail(payload && payload.email)) &&\n  OWNER_EMAILS.includes(normEmail(payload && payload.email));\nconst isTeacher = isOwner; // compatibilidad interna: teacher == owner\n// RBAC dinámico (regla 36): D1 staff_roles manda para teacher/assistant.\n// Owners fijos nunca bajan; 647 es student salvo asignación explícita en panel.\nconst STAFF_ROLES = ["owner","teacher","assistant","student"];\nasync function ensureStaffRoles(env){\n  if (!env.DB) return;\n  await env.DB.prepare("CREATE TABLE IF NOT EXISTS staff_roles("+\n    "email TEXT PRIMARY KEY, role TEXT NOT NULL, allowed_groups TEXT NOT NULL DEFAULT \'[]\',"+\n    "active INTEGER NOT NULL DEFAULT 1, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)").run();\n  const seed=env.DB.prepare("INSERT OR IGNORE INTO staff_roles(email,role,allowed_groups,active) VALUES(?,?,?,1)");\n  await env.DB.batch([\n    seed.bind(OWNER_EMAILS[0],"owner","[]"), seed.bind(OWNER_EMAILS[1],"owner","[]"),\n    seed.bind(STUDENT_ONLY_EMAILS[0],"student","[]")]);\n}\nconst parseGroups=(v)=>{try{const a=JSON.parse(v||"[]");return Array.isArray(a)?[...new Set(a.map(Number).filter(n=>Number.isInteger(n)&&n>0))]:[]}catch{return[]}};\nasync function roleFor(env,payload){\n  const email=normEmail(payload&&payload.email);\n  if(isOwner(env,payload)) return {role:"owner",allowedGroups:[],staff:true,owner:true};\n  if(!emailProven(payload)||!email) return {role:"student",allowedGroups:[],staff:false,owner:false};\n  await ensureStaffRoles(env).catch(()=>{});\n  if(!env.DB) return {role:"student",allowedGroups:[],staff:false,owner:false};\n  const row=await env.DB.prepare("SELECT email,role,allowed_groups,active FROM staff_roles WHERE email=?")\n    .bind(email).first().catch(()=>null);\n  if(!row||!row.active||!STAFF_ROLES.includes(row.role)||row.role==="owner")\n    return {role:"student",allowedGroups:[],staff:false,owner:false};\n  const staff=row.role==="teacher"||row.role==="assistant";\n  // Staff entra con contraseña; Google verificado también prueba identidad\n  // y el rol se verifica en servidor (D1), nunca en el cliente.\n  const provider=payload.firebase&&payload.firebase.sign_in_provider;\n  if(staff&&provider!=="password"&&provider!=="google.com")\n    return {role:"student",allowedGroups:[],staff:false,owner:false,staffNeedsPassword:true};\n  return {role:row.role,allowedGroups:parseGroups(row.allowed_groups),staff,owner:false};\n}\nconst canGroup=(acc,gid)=>!!acc&&(acc.role==="owner"||acc.role==="teacher"||\n  (acc.role==="assistant"&&Array.isArray(acc.allowedGroups)&&acc.allowedGroups.includes(Number(gid))));\n// D68-P0: student messaging/community writes stay disabled server-side\n// until Mohamed\'s explicit policy decision (D15). Reads of existing\n// content remain; no post/comment/message/ticket/ws can be created.\nconst messagingDisabled=()=>json({ok:false,disabled:true,\n  error:"403: mensajes entre alumnos desactivados por ahora; Mo decide la política"},403);\nconst stripPayments=(rows)=> (rows||[]).map(r=>{const x={...r};\n  for(const k of Object.keys(x)) if(/payment|pago|cuota/i.test(k)) delete x[k]; return x;});\n// swm-my-payments-allowlist-20261229 + swm-pagos-demo-visible-20261229:\n// vista del alumno con allowlist explícita. Nunca se devuelve la fila\n// students completa ni notas internas. La cuota mitad/mitad es demo por\n// confirmar: Mohamed decidió el 2026-12-29 no aprobarla todavía.\nconst PAY_VIEW_STATUSES=["pendiente","parcial","pagado"];\nfunction paymentView(row){\n  if(!row) return null;\n  const total=typeof row.payment_total==="number"&&isFinite(row.payment_total)&&\n    row.payment_total>=0&&row.payment_total<=10000000?row.payment_total:null;\n  const text=(v,max)=>typeof v==="string"&&v.trim()?v.trim().slice(0,max):null;\n  const status=(v)=>PAY_VIEW_STATUSES.includes(v)?v:null;\n  const plan=text(row.payment_plan,120);\n  return { payment_total:total,\n    payment_currency:text(row.payment_currency,8)?.toUpperCase()||null,\n    payment_plan:total===null?null:(plan&&/demo/i.test(plan)&&/por confirmar/i.test(plan)\n      ?plan:`Demo por confirmar: ${plan||"2 cuotas, mitad ahora y mitad al final del curso"}`.slice(0,160)),\n    payment_first_status:status(row.payment_first_status),\n    payment_second_status:status(row.payment_second_status),\n    cuota:total===null?null:Math.floor(total*50)/100 };\n}\n// B1 sin subnivel = B1.1 (único B1 activo). El grupo manda: si el grupo\n// es B1.1, el alumno queda B1.1 aunque el formulario trajera otro nivel.\nconst normLevel = (v) => {\n  const x = String(v || "").trim().toUpperCase();\n  return { A1: "A1.1", A2: "A2.1", B1: "B1.1", B2: "B2.1" }[x] || x;\n};\n// Acceso determinista: Firebase identifica; D1 decide rol, estado, grupo y\n// nivel. El nivel efectivo es el del grupo asignado, nunca un nivel suelto.\nconst emailVariants = (email) => {\n  const e = normEmail(email);\n  return e.endsWith("@gmail.com")\n    ? [e, e.replace(/@gmail\\.com$/, "@googlemail.com")] : [e, e];\n};\nasync function studentByEmail(env, email) {\n  if (!env.DB) return null;\n  const [a, b] = emailVariants(email);\n  return env.DB.prepare(\n    "SELECT s.id,s.full_name,s.email,s.phone,s.level,s.title,s.status,s.group_id," +\n    "s.suggested_level,s.payment_total,s.payment_currency,s.payment_plan," +\n    "s.payment_first_status,s.payment_second_status,g.name AS grupo," +\n    "g.level'... 314361 more characters,
+    expected: /Descargar material de la sesión/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/d53-preview-route-parity.test.mjs:15:1
+✖ D53 every canonical index route exists in Preview public (115.943321ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      'app/acceso/index.html',
+      'app/alumnos/index.html',
+      'app/bi/index.html',
+      'app/calendario/index.html',
+  ...
+      'es/acceso/index.html',
+  -   'es/alumno/index.html',
+      'es/clase/b11-s01-anecdotas/index.html',
+      'es/clase/b11-s02-antes-y-ahora/index.html',
+      'es/clase/b11-s03-metas-y-suenos/index.html',
+      'es/clase/b11-s04-harias-tu/index.html',
+      'es/clase/b11-s05-oportunidad/index.html',
+  
+      at TestContext.<anonymous> (file:///home/hatch/workspace/swm-nano-banana/tests/d53-preview-route-parity.test.mjs:16:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'app/acceso/index.html',                     'app/alumnos/index.html',
+      'app/bi/index.html',                         'app/calendario/index.html',
+      'app/herramientas/index.html',               'app/index.html',
+      'app/profesor/index.html',                   'app/rendimiento/index.html',
+      'app/tareas/index.html',                     'aprendizaje/index.html',
+      'asistencia/index.html',                     'asistente/index.html',
+      'biblioteca/index.html',                     'calendario/index.html',
+      'comunidad/index.html',                      'configuracion/index.html',
+      'contacto/index.html',                       'directorio/index.html',
+      'es/acceso/index.html',                      'es/clase/b11-s01-anecdotas/index.html',
+      'es/clase/b11-s02-antes-y-ahora/index.html', 'es/clase/b11-s03-metas-y-suenos/index.html',
+      'es/clase/b11-s04-harias-tu/index.html',     'es/clase/b11-s05-oportunidad/index.html',
+      'es/clase/b11-s06-quiero-que/index.html',    'es/clase/b11-s07-te-recomiendo-que/index.html',
+      'es/clase/b11-s08-evaluacion/index.html',    'es/clase/index.html',
+      'es/como-funciona/index.html',               'es/creditos/index.html',
+      'es/expresiones/index.html',                 'es/index.html',
+      'es/metodo/index.html',                      'es/niveles/index.html',
+      'es/preguntas/index.html',                   'es/reserva/index.html',
+      'es/videos/index.html',                      'expresiones/index.html',
+      'forgot-password/index.html',                'gestion/index.html',
+      'historial/index.html',                      'index.html',
+      'login/index.html',                          'metodo/index.html',
+      'mfa/index.html',                            'mis-tareas/index.html',
+      'niveles/index.html',                        'notificaciones/index.html',
+      'pagos/index.html',                          'panel/index.html',
+      'perfil/index.html',                         'preguntas/index.html',
+      'privacidad/index.html',                     'profesor/index.html',
+      'progreso/index.html',                       'recursos/index.html',
+      'register/index.html',                       'repaso/index.html',
+      'reset-password/index.html',                 'sesiones/a1/a1-1/01/index.html',
+      'sesiones/a1/a1-1/02/index.html',            'sesiones/a1/a1-1/03/index.html',
+      'sesiones/a1/a1-1/04/index.html',            'sesiones/a1/a1-1/05/index.html',
+      'sesiones/a1/a1-1/06/index.html',            'sesiones/a1/a1-1/07/index.html',
+      'sesiones/a1/a1-1/08/index.html',            'sesiones/a1/a1-1/index.html',
+      'sesiones/a1/a1-2/01/index.html',            'sesiones/a1/a1-2/02/index.html',
+      'sesiones/a1/a1-2/03/index.html',            'sesiones/a1/a1-2/04/index.html',
+      'sesiones/a1/a1-2/05/index.html',            'sesiones/a1/a1-2/06/index.html',
+      'sesiones/a1/a1-2/07/index.html',            'sesiones/a1/a1-2/08/index.html',
+      'sesiones/a1/a1-2/index.html',               'sesiones/a1/a1-3/01/index.html',
+      'sesiones/a1/a1-3/02/index.html',            'sesiones/a1/a1-3/03/index.html',
+      'sesiones/a1/a1-3/04/index.html',            'sesiones/a1/a1-3/05/index.html',
+      'sesiones/a1/a1-3/06/index.html',            'sesiones/a1/a1-3/07/index.html',
+      'sesiones/a1/a1-3/08/index.html',            'sesiones/a1/a1-3/index.html',
+      'sesiones/a1/index.html',                    'sesiones/a2/a2-1/01/index.html',
+      'sesiones/a2/a2-1/02/index.html',            'sesiones/a2/a2-1/03/index.html',
+      'sesiones/a2/a2-1/04/index.html',            'sesiones/a2/a2-1/05/index.html',
+      'sesiones/a2/a2-1/06/index.html',            'sesiones/a2/a2-1/07/index.html',
+      'sesiones/a2/a2-1/08/index.html',            'sesiones/a2/a2-1/index.html',
+      'sesiones/a2/a2-2/01/index.html',            'sesiones/a2/a2-2/02/index.html',
+      'sesiones/a2/a2-2/03/index.html',            'sesiones/a2/a2-2/04/index.html',
+      ... 58 more items
+    ],
+    expected: [
+      'app/acceso/index.html',                         'app/alumnos/index.html',
+      'app/bi/index.html',                             'app/calendario/index.html',
+      'app/herramientas/index.html',                   'app/index.html',
+      'app/profesor/index.html',                       'app/rendimiento/index.html',
+      'app/tareas/index.html',                         'aprendizaje/index.html',
+      'asistencia/index.html',                         'asistente/index.html',
+      'biblioteca/index.html',                         'calendario/index.html',
+      'comunidad/index.html',                          'configuracion/index.html',
+      'contacto/index.html',                           'directorio/index.html',
+      'es/acceso/index.html',                          'es/alumno/index.html',
+      'es/clase/b11-s01-anecdotas/index.html',         'es/clase/b11-s02-antes-y-ahora/index.html',
+      'es/clase/b11-s03-metas-y-suenos/index.html',    'es/clase/b11-s04-harias-tu/index.html',
+      'es/clase/b11-s05-oportunidad/index.html',       'es/clase/b11-s06-quiero-que/index.html',
+      'es/clase/b11-s07-te-recomiendo-que/index.html', 'es/clase/b11-s08-evaluacion/index.html',
+      'es/clase/index.html',                           'es/como-funciona/index.html',
+      'es/creditos/index.html',                        'es/expresiones/index.html',
+      'es/index.html',                                 'es/metodo/index.html',
+      'es/niveles/index.html',                         'es/preguntas/index.html',
+      'es/reserva/index.html',                         'es/videos/index.html',
+      'expresiones/index.html',                        'forgot-password/index.html',
+      'gestion/index.html',                            'historial/index.html',
+      'index.html',                                    'login/index.html',
+      'metodo/index.html',                             'mfa/index.html',
+      'mis-tareas/index.html',                         'niveles/index.html',
+      'notificaciones/index.html',                     'pagos/index.html',
+      'panel/index.html',                              'perfil/index.html',
+      'preguntas/index.html',                          'privacidad/index.html',
+      'profesor/index.html',                           'progreso/index.html',
+      'recursos/index.html',                           'register/index.html',
+      'repaso/index.html',                             'reset-password/index.html',
+      'sesiones/a1/a1-1/01/index.html',                'sesiones/a1/a1-1/02/index.html',
+      'sesiones/a1/a1-1/03/index.html',                'sesiones/a1/a1-1/04/index.html',
+      'sesiones/a1/a1-1/05/index.html',                'sesiones/a1/a1-1/06/index.html',
+      'sesiones/a1/a1-1/07/index.html',                'sesiones/a1/a1-1/08/index.html',
+      'sesiones/a1/a1-1/index.html',                   'sesiones/a1/a1-2/01/index.html',
+      'sesiones/a1/a1-2/02/index.html',                'sesiones/a1/a1-2/03/index.html',
+      'sesiones/a1/a1-2/04/index.html',                'sesiones/a1/a1-2/05/index.html',
+      'sesiones/a1/a1-2/06/index.html',                'sesiones/a1/a1-2/07/index.html',
+      'sesiones/a1/a1-2/08/index.html',                'sesiones/a1/a1-2/index.html',
+      'sesiones/a1/a1-3/01/index.html',                'sesiones/a1/a1-3/02/index.html',
+      'sesiones/a1/a1-3/03/index.html',                'sesiones/a1/a1-3/04/index.html',
+      'sesiones/a1/a1-3/05/index.html',                'sesiones/a1/a1-3/06/index.html',
+      'sesiones/a1/a1-3/07/index.html',                'sesiones/a1/a1-3/08/index.html',
+      'sesiones/a1/a1-3/index.html',                   'sesiones/a1/index.html',
+      'sesiones/a2/a2-1/01/index.html',                'sesiones/a2/a2-1/02/index.html',
+      'sesiones/a2/a2-1/03/index.html',                'sesiones/a2/a2-1/04/index.html',
+      'sesiones/a2/a2-1/05/index.html',                'sesiones/a2/a2-1/06/index.html',
+      'sesiones/a2/a2-1/07/index.html',                'sesiones/a2/a2-1/08/index.html',
+      'sesiones/a2/a2-1/index.html',                   'sesiones/a2/a2-2/01/index.html',
+      'sesiones/a2/a2-2/02/index.html',                'sesiones/a2/a2-2/03/index.html',
+      ... 59 more items
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/d69-master-batch.test.mjs:119:1
+✖ lesson header ctx contrast + nav reserve in design owner (2.935962ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /\.ls-top \.ctx\{color:var\(--swm-muted-aa\)/. Input:
+  
+  '/* D49 — Spanish with Mo design system (single authoritative layer).\n' +
+    '   Canonical identity: navy #0F2744, cream #FAF8F3, gold #C99A2E.\n' +
+    '   Proposed alternate palette and "Build Your Future" were rejected by\n' +
+    '   Mohamed and are intentionally not used. Session palette is preserved\n' +
+    '   through --swm-session-* tokens. Patterns adapted in vanilla CSS:\n' +
+    '   shadcn token/variant model (MIT), Radix dialog/menu behaviour (MIT),\n' +
+    '   USWDS hierarchy/focus (CC0 code), Open Props scale idea (MIT).\n' +
+    '   No framework, CDN, generated image, or new production dependency. */\n' +
+    ':root{\n' +
+    '  --swm-primary:#0F2744;--swm-primary-hover:#16365C;--swm-primary-active:#0A1D33;\n' +
+    '  --swm-secondary:#EAF1F8;--swm-accent:#C99A2E;--swm-accent-strong:#8A6A1F;\n' +
+    '  --swm-accent-soft:#FBF3DE;--swm-bg:#FAF8F3;--swm-surface:#FFFFFF;\n' +
+    '  --swm-surface-raised:#FFFFFF;--swm-surface-muted:#F3F1EA;\n' +
+    '  --swm-text:#243447;--swm-text-secondary:#52657A;--swm-border:#DCE3EB;\n' +
+    '  --swm-border-strong:#B9CBDE;--swm-success:#176B4D;--swm-success-bg:#E7F4EE;\n' +
+    '  --swm-warning:#8A5A00;--swm-warning-bg:#FFF4D6;--swm-error:#B42318;\n' +
+    '  --swm-error-bg:#FEF0EF;--swm-disabled:#8A97A5;--swm-focus:#8A6A1F;\n' +
+    '  --swm-session-navy:#0E3A6E;--swm-session-hover:#1A5FA0;\n' +
+    '  --swm-session-cream:#F8F6EF;--swm-session-gold:#C9A227;\n' +
+    '  --swm-session-gold-dark:#8A6A1F;--swm-session-text:#33404F;\n' +
+    "  --swm-font-display:'Newsreader',Georgia,serif;\n" +
+    "  --swm-font-body:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif;\n" +
+    "  --swm-font-arabic-display:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;\n" +
+    "  --swm-font-arabic:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;\n" +
+    '  --swm-text-xs:12px;--swm-text-sm:13px;--swm-text-md:15px;--swm-text-body:16px;\n' +
+    '  --swm-text-lg:18px;--swm-h3:clamp(18px,2vw,21px);--swm-h2:clamp(21px,3vw,28px);\n' +
+    '  --swm-h1:clamp(27px,4vw,38px);--swm-hero:clamp(32px,5vw,46px);\n' +
+    '  --swm-space-1:4px;--swm-space-2:8px;--swm-space-3:12px;--swm-space-4:16px;\n' +
+    '  --swm-space-5:20px;--swm-space-6:24px;--swm-space-8:32px;--swm-space-10:40px;\n' +
+    '  --swm-space-12:48px;--swm-gutter:24px;--swm-gap:20px;--swm-section-y:56px;\n' +
+    '  --swm-content:1160px;--swm-reading:74ch;--swm-sidebar:272px;\n' +
+    '  --swm-header:64px;--swm-radius-sm:8px;--swm-radius:12px;--swm-radius-lg:16px;\n' +
+    '  --swm-shadow-sm:0 1px 3px rgba(15,39,68,.07);\n' +
+    '  --swm-shadow:0 12px 32px rgba(15,39,68,.13);\n' +
+    '  --swm-icon:20px;--swm-icon-sm:16px;--swm-icon-lg:24px;--swm-touch:44px;--swm-control:48px;\n' +
+    '  --swm-btn-h:48px;--swm-btn-h-sm:44px;--swm-btn-pad:11px 18px;--swm-btn-radius:12px;\n' +
+    '  --swm-border-w:1px;--swm-elev-1:var(--swm-shadow-sm);--swm-elev-2:var(--swm-shadow);\n' +
+    '  --swm-danger:#B42318;--swm-danger-hover:#912018;--swm-success-solid:#176B4D;--swm-success-hover:#12573D;\n' +
+    '  --swm-motion:160ms ease;\n' +
+    '}\n' +
+    '@media(max-width:760px){:root{--swm-gutter:16px;--swm-section-y:40px}}\n' +
+    'html[data-swm-theme="dark"]{\n' +
+    '  --swm-primary:#FFFFFF;--swm-primary-hover:#EAF1F8;--swm-primary-active:#D7E4F2;\n' +
+    '  --swm-secondary:#1A1A1A;--swm-accent:#E3C565;--swm-accent-strong:#E3C565;\n' +
+    '  --swm-accent-soft:#241D0D;--swm-bg:#000000;--swm-surface:#0D0D0D;\n' +
+    '  --swm-surface-raised:#161616;--swm-surface-muted:#1A1A1A;\n' +
+    '  --swm-text:#FFFFFF;--swm-text-secondary:#C9D4E2;--swm-border:#2B2B2B;\n' +
+    '  --swm-border-strong:#444444;--swm-success:#7BD8AE;--swm-success-bg:#0C241B;\n' +
+    '  --swm-warning:#F2C94C;--swm-warning-bg:#2A2105;--swm-error:#FF9B94;\n' +
+    '  --swm-error-bg:#2B100E;--swm-disabled:#8A97A5;--swm-focus:#E3C565;\n' +
+    '  --swm-shadow-sm:none;--swm-shadow:0 12px 32px rgba(0,0,0,.55);\n' +
+    '}\n' +
+    'html{box-sizing:border-box;scroll-behavior:smooth}\n' +
+    'main section[id],main [id].page-head{scroll-margin-top:88px}\n' +
+    '*,*::before,*::after{box-sizing:inherit}\n' +
+    'html body{\n' +
+    '  margin:0;background:var(--swm-bg)!important;color:var(--swm-text);\n' +
+    '  font-family:var(--swm-font-body)!important;font-size:var(--swm-text-body);\n' +
+    '  line-height:1.6;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;\n' +
+    '  overflow-x:clip;\n' +
+    '}\n' +
+    'html[data-swm-theme="dark"] body{background:#000!important;color:#fff}\n' +
+    'html body :where(p,li,dd,td,th,label,small){line-height:1.6}\n' +
+    'html body p{margin-block:0 1em}\n' +
+    'html body :where(h1,h2,h3,h4,h5,h6){\n' +
+    '  font-family:var(--swm-font-display)!important;color:var(--swm-primary);\n' +
+    '  font-weight:650;letter-spacing:0;text-wrap:balance;overflow-wrap:anywhere;\n' +
+    '}\n' +
+    'html body h1{font-size:var(--swm-h1)!important;line-height:1.12!important;margin-block:0 .45em}\n' +
+    'html body h2{font-size:var(--swm-h2)!important;line-height:1.18!important;margin-block:1.15em .5em}\n' +
+    'html body h3{font-size:var(--swm-h3)!important;line-height:1.25!important;margin-block:1em .45em}\n' +
+    'html body h4{font-size:17px!important;line-height:1.35!important;margin-block:.9em .4em}\n' +
+    'html body :where(.hero h1,.hero-title,.home-hero h1){font-size:var(--swm-hero)!important;max-width:18ch}\n' +
+    'html body :where(.kicker,.eyebrow,.tag,.chip,.badge,.meta,.caption,figcaption,small){\n' +
+    '  font-size:var(--swm-text-sm);line-height:1.45;\n' +
+    '}\n' +
+    'html body :where(.kicker,.eyebrow){font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--swm-accent-strong)}\n' +
+    'html[dir="rtl"] body,html[lang="ar"] body{font-family:var(--swm-font-arabic)!important}\n' +
+    'html[dir="rtl"] body :where(h1,h2,h3,h4),html[lang="ar"] body :where(h1,h2,h3,h4){\n' +
+    '  font-family:var(--swm-font-arabic-display)!important;letter-spacing:0!important;line-height:1.35!important;\n' +
+    '}\n' +
+    'html body :where([dir="rtl"],[lang="ar"],[dir="rtl"] *,[lang="ar"] *){\n' +
+    '  font-family:var(--swm-font-arabic)!important;letter-spacing:0!important;\n' +
+    '}\n' +
+    'html body :where([dir="rtl"] p,[lang="ar"] p){line-height:1.85}\n' +
+    'html body a{color:var(--swm-primary);text-underline-offset:3px}\n' +
+    'html body a:hover{color:var(--swm-accent-strong)}\n' +
+    'html body :where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{\n' +
+    '  outline:3px solid var(--swm-focus)!important;outline-offset:2px!important;\n' +
+    '}\n' +
+    'html body :where(.wrap,.container,.content,.main,.ia-main,.libro-shell,.container-libro){\n' +
+    '  width:min(100%,var(--swm-content));margin-inline:auto;\n' +
+    '}\n' +
+    'html body :where(.wrap,.container,.ia-main){padding-inline:var(--swm-gutter)}\n' +
+    'html body :where(main>section,.section){padding-block:clamp(28px,5vw,56px)}\n' +
+    'html body :where(.card,.panel,.box,.tile,.kpi,.subcard,.scard,.detail-card,.session-card,.level-card,.ia-card,.resources-card,.library-card,.profile-card,.settings-card){\n' +
+    '  background:var(--swm-surface)!important;color:var(--swm-text)!important;\n' +
+    '  border:1px solid var(--swm-border)!important;border-radius:var(--swm-radius-lg)!important;\n' +
+    '  box-shadow:var(--swm-shadow-sm)!important;padding:clamp(16px,2.5vw,24px);\n' +
+    '}\n' +
+    'html body :where(.card,.panel,.box,.tile,.kpi) :where(h2,h3){margin-top:0}\n' +
+    'html body :where(.grid,.cards,.kpis,.sessions-grid,.ia-grid){\n' +
+    '  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));\n' +
+    '  gap:var(--swm-gap);align-items:stretch;\n' +
+    '}\n' +
+    '/* D80 authoritative button spec (single owner; theme/type/teacher/reference\n' +
+    '   must not redefine .btn base or variants). Plain .btn = primary CTA;\n' +
+    '   panel context (.content/.shell) plain .btn = surface, see reference.css. */\n' +
+    'html body .btn,html body button.btn,html body a.btn,html body .button,html body .cta{\n' +
+    '  display:inline-flex;align-items:center;justify-content:center;gap:8px;\n' +
+    '  min-height:var(--swm-btn-h)!important;padding:var(--swm-btn-pad)!important;\n' +
+    '  border:var(--swm-border-w) solid var(--swm-primary);border-radius:var(--swm-btn-radius)!important;\n' +
+    '  background:var(--swm-primary);color:var(--swm-bg)!important;\n' +
+    '  font-family:var(--swm-font-body)!important;font-size:15px!important;font-weight:700!important;\n' +
+    '  line-height:1.2!important;text-decoration:none;cursor:pointer;text-align:center;\n' +
+    '  transition:background var(--swm-motion),border-color var(--swm-motion),color var(--swm-motion),transform var(--swm-motion);\n' +
+    '}\n' +
+    'html[data-swm-theme="dark"] body a.btn:not(.ghost):not(.secondary):not(.gold):not(.danger):not(.success),html[data-swm-theme="dark"] body button.btn:not(.ghost):not(.secondary):not(.gold):not(.danger):not(.success){background:#fff!important;border-color:#fff!important;color:#0F2744!important}\n' +
+    'html[data-swm-theme="dark"] body a.btn.ghost,html[data-swm-theme="dark"] body button.btn.ghost{background:#111!important;border-color:#3A3A3A!important;color:#fff!important}\n' +
+    'html body .btn:hover,html body button.btn:hover,html body a.btn:hover{background:var(--swm-primary-hover)}\n' +
+    'html body .btn:active,html body button.btn:active,html body a.btn:active{background:var(--swm-primary-active);transform:none}\n' +
+    'html body .btn.secondary,html body .btn-secondary{background:var(--swm-secondary)!important;color:var(--swm-primary)!important;border-color:var(--swm-border)!important}\n' +
+    'html[data-swm-theme="dark"] body .btn.secondary,html[data-swm-theme="dark"] body .btn-secondary{color:#fff!important}\n' +
+    'html body .btn.success,html body .btn-success{background:var(--swm-success-solid)!important;color:#fff!important;border-color:var(--swm-success-solid)!important}\n' +
+    'html body .btn.success:hover,html body .btn-success:hover{background:var(--swm-success-hover)!important}\n' +
+    'html body .btn.sm,html body .btn.small,html body .btn-sm,html body button.btn.sm,html body a.btn.sm{min-height:var(--swm-btn-h-sm)!important;padding:8px 14px!important;font-size:14px!important}\n' +
+    'html body .btn.lg,html body button.btn.lg,html body a.btn.lg{min-height:54px!important;padding:14px 28px!important;font-size:16px!important}\n' +
+    'html body .btn.wide{width:100%}\n' +
+    'html body .btn:focus-visible,html body button.btn:focus-visible,html body a.btn:focus-visible{outline:3px solid var(--swm-focus)!important;outline-offset:2px!important}\n' +
+    'html body .btn.secondary:hover,html body .btn-secondary:hover{background:var(--swm-border)!important}\n' +
+    'html body .btn.secondary:active,html body .btn-secondary:active{background:var(--swm-border-strong)!important}\n' +
+    'html body .btn.ghost:active,html body .btn.outline:active{background:var(--swm-border)!important}\n' +
+    'html body .btn.gold:active,html body .btn.accent:active,html body .btn-gold:active{background:#A67C1B!important;border-color:#A67C1B!important}\n' +
+    'html body .btn.danger:active,html body .btn-destructive:active{background:#7A271A!important;bord'... 34497 more characters
+  
+      at TestContext.<anonymous> (file:///home/hatch/workspace/swm-nano-banana/tests/d69-master-batch.test.mjs:121:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `/* D49 — Spanish with Mo design system (single authoritative layer).\n   Canonical identity: navy #0F2744, cream #FAF8F3, gold #C99A2E.\n   Proposed alternate palette and "Build Your Future" were rejected by\n   Mohamed and are intentionally not used. Session palette is preserved\n   through --swm-session-* tokens. Patterns adapted in vanilla CSS:\n   shadcn token/variant model (MIT), Radix dialog/menu behaviour (MIT),\n   USWDS hierarchy/focus (CC0 code), Open Props scale idea (MIT).\n   No framework, CDN, generated image, or new production dependency. */\n:root{\n  --swm-primary:#0F2744;--swm-primary-hover:#16365C;--swm-primary-active:#0A1D33;\n  --swm-secondary:#EAF1F8;--swm-accent:#C99A2E;--swm-accent-strong:#8A6A1F;\n  --swm-accent-soft:#FBF3DE;--swm-bg:#FAF8F3;--swm-surface:#FFFFFF;\n  --swm-surface-raised:#FFFFFF;--swm-surface-muted:#F3F1EA;\n  --swm-text:#243447;--swm-text-secondary:#52657A;--swm-border:#DCE3EB;\n  --swm-border-strong:#B9CBDE;--swm-success:#176B4D;--swm-success-bg:#E7F4EE;\n  --swm-warning:#8A5A00;--swm-warning-bg:#FFF4D6;--swm-error:#B42318;\n  --swm-error-bg:#FEF0EF;--swm-disabled:#8A97A5;--swm-focus:#8A6A1F;\n  --swm-session-navy:#0E3A6E;--swm-session-hover:#1A5FA0;\n  --swm-session-cream:#F8F6EF;--swm-session-gold:#C9A227;\n  --swm-session-gold-dark:#8A6A1F;--swm-session-text:#33404F;\n  --swm-font-display:'Newsreader',Georgia,serif;\n  --swm-font-body:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif;\n  --swm-font-arabic-display:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;\n  --swm-font-arabic:'IBM Plex Sans Arabic','Tajawal',system-ui,sans-serif;\n  --swm-text-xs:12px;--swm-text-sm:13px;--swm-text-md:15px;--swm-text-body:16px;\n  --swm-text-lg:18px;--swm-h3:clamp(18px,2vw,21px);--swm-h2:clamp(21px,3vw,28px);\n  --swm-h1:clamp(27px,4vw,38px);--swm-hero:clamp(32px,5vw,46px);\n  --swm-space-1:4px;--swm-space-2:8px;--swm-space-3:12px;--swm-space-4:16px;\n  --swm-space-5:20px;--swm-space-6:24px;--swm-space-8:32px;--swm-space-10:40px;\n  --swm-space-12:48px;--swm-gutter:24px;--swm-gap:20px;--swm-section-y:56px;\n  --swm-content:1160px;--swm-reading:74ch;--swm-sidebar:272px;\n  --swm-header:64px;--swm-radius-sm:8px;--swm-radius:12px;--swm-radius-lg:16px;\n  --swm-shadow-sm:0 1px 3px rgba(15,39,68,.07);\n  --swm-shadow:0 12px 32px rgba(15,39,68,.13);\n  --swm-icon:20px;--swm-icon-sm:16px;--swm-icon-lg:24px;--swm-touch:44px;--swm-control:48px;\n  --swm-btn-h:48px;--swm-btn-h-sm:44px;--swm-btn-pad:11px 18px;--swm-btn-radius:12px;\n  --swm-border-w:1px;--swm-elev-1:var(--swm-shadow-sm);--swm-elev-2:var(--swm-shadow);\n  --swm-danger:#B42318;--swm-danger-hover:#912018;--swm-success-solid:#176B4D;--swm-success-hover:#12573D;\n  --swm-motion:160ms ease;\n}\n@media(max-width:760px){:root{--swm-gutter:16px;--swm-section-y:40px}}\nhtml[data-swm-theme="dark"]{\n  --swm-primary:#FFFFFF;--swm-primary-hover:#EAF1F8;--swm-primary-active:#D7E4F2;\n  --swm-secondary:#1A1A1A;--swm-accent:#E3C565;--swm-accent-strong:#E3C565;\n  --swm-accent-soft:#241D0D;--swm-bg:#000000;--swm-surface:#0D0D0D;\n  --swm-surface-raised:#161616;--swm-surface-muted:#1A1A1A;\n  --swm-text:#FFFFFF;--swm-text-secondary:#C9D4E2;--swm-border:#2B2B2B;\n  --swm-border-strong:#444444;--swm-success:#7BD8AE;--swm-success-bg:#0C241B;\n  --swm-warning:#F2C94C;--swm-warning-bg:#2A2105;--swm-error:#FF9B94;\n  --swm-error-bg:#2B100E;--swm-disabled:#8A97A5;--swm-focus:#E3C565;\n  --swm-shadow-sm:none;--swm-shadow:0 12px 32px rgba(0,0,0,.55);\n}\nhtml{box-sizing:border-box;scroll-behavior:smooth}\nmain section[id],main [id].page-head{scroll-margin-top:88px}\n*,*::before,*::after{box-sizing:inherit}\nhtml body{\n  margin:0;background:var(--swm-bg)!important;color:var(--swm-text);\n  font-family:var(--swm-font-body)!important;font-size:var(--swm-text-body);\n  line-height:1.6;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;\n  overflow-x:clip;\n}\nhtml[data-swm-theme="dark"] body{background:#000!important;color:#fff}\nhtml body :where(p,li,dd,td,th,label,small){line-height:1.6}\nhtml body p{margin-block:0 1em}\nhtml body :where(h1,h2,h3,h4,h5,h6){\n  font-family:var(--swm-font-display)!important;color:var(--swm-primary);\n  font-weight:650;letter-spacing:0;text-wrap:balance;overflow-wrap:anywhere;\n}\nhtml body h1{font-size:var(--swm-h1)!important;line-height:1.12!important;margin-block:0 .45em}\nhtml body h2{font-size:var(--swm-h2)!important;line-height:1.18!important;margin-block:1.15em .5em}\nhtml body h3{font-size:var(--swm-h3)!important;line-height:1.25!important;margin-block:1em .45em}\nhtml body h4{font-size:17px!important;line-height:1.35!important;margin-block:.9em .4em}\nhtml body :where(.hero h1,.hero-title,.home-hero h1){font-size:var(--swm-hero)!important;max-width:18ch}\nhtml body :where(.kicker,.eyebrow,.tag,.chip,.badge,.meta,.caption,figcaption,small){\n  font-size:var(--swm-text-sm);line-height:1.45;\n}\nhtml body :where(.kicker,.eyebrow){font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--swm-accent-strong)}\nhtml[dir="rtl"] body,html[lang="ar"] body{font-family:var(--swm-font-arabic)!important}\nhtml[dir="rtl"] body :where(h1,h2,h3,h4),html[lang="ar"] body :where(h1,h2,h3,h4){\n  font-family:var(--swm-font-arabic-display)!important;letter-spacing:0!important;line-height:1.35!important;\n}\nhtml body :where([dir="rtl"],[lang="ar"],[dir="rtl"] *,[lang="ar"] *){\n  font-family:var(--swm-font-arabic)!important;letter-spacing:0!important;\n}\nhtml body :where([dir="rtl"] p,[lang="ar"] p){line-height:1.85}\nhtml body a{color:var(--swm-primary);text-underline-offset:3px}\nhtml body a:hover{color:var(--swm-accent-strong)}\nhtml body :where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{\n  outline:3px solid var(--swm-focus)!important;outline-offset:2px!important;\n}\nhtml body :where(.wrap,.container,.content,.main,.ia-main,.libro-shell,.container-libro){\n  width:min(100%,var(--swm-content));margin-inline:auto;\n}\nhtml body :where(.wrap,.container,.ia-main){padding-inline:var(--swm-gutter)}\nhtml body :where(main>section,.section){padding-block:clamp(28px,5vw,56px)}\nhtml body :where(.card,.panel,.box,.tile,.kpi,.subcard,.scard,.detail-card,.session-card,.level-card,.ia-card,.resources-card,.library-card,.profile-card,.settings-card){\n  background:var(--swm-surface)!important;color:var(--swm-text)!important;\n  border:1px solid var(--swm-border)!important;border-radius:var(--swm-radius-lg)!important;\n  box-shadow:var(--swm-shadow-sm)!important;padding:clamp(16px,2.5vw,24px);\n}\nhtml body :where(.card,.panel,.box,.tile,.kpi) :where(h2,h3){margin-top:0}\nhtml body :where(.grid,.cards,.kpis,.sessions-grid,.ia-grid){\n  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));\n  gap:var(--swm-gap);align-items:stretch;\n}\n/* D80 authoritative button spec (single owner; theme/type/teacher/reference\n   must not redefine .btn base or variants). Plain .btn = primary CTA;\n   panel context (.content/.shell) plain .btn = surface, see reference.css. */\nhtml body .btn,html body button.btn,html body a.btn,html body .button,html body .cta{\n  display:inline-flex;align-items:center;justify-content:center;gap:8px;\n  min-height:var(--swm-btn-h)!important;padding:var(--swm-btn-pad)!important;\n  border:var(--swm-border-w) solid var(--swm-primary);border-radius:var(--swm-btn-radius)!important;\n  background:var(--swm-primary);color:var(--swm-bg)!important;\n  font-family:var(--swm-font-body)!important;font-size:15px!important;font-weight:700!important;\n  line-height:1.2!important;text-decoration:none;cursor:pointer;text-align:center;\n  transition:background var(--swm-motion),border-color var(--swm-motion),color var(--swm-motion),transform var(--swm-motion);\n}\nhtml[data-swm-theme="dark"] body a.btn:not(.ghost):not(.secondary):not(.gold):not(.danger):not(.success),html[data-swm-theme="dark"] body button.btn:not(.ghost):not(.secondary):not(.gold):not(.danger):not(.success){background:#fff!important;border-color:#fff!important;color:#0F2744!important}\nhtml[data-swm-theme="dark"] body a.btn.ghost,html[data-swm-theme="dark"] body button.btn.ghost{background:#111!important;border-color:#3A3A3A!important;color:#fff!important}\nhtml body .btn:hover,html body button.btn:hover,html body a.btn:hover{background:var(--swm-primary-hover)}\nhtml body .btn:active,html body button.btn:active,html body a.btn:active{background:var(--swm-primary-active);transform:none}\nhtml body .btn.secondary,html body .btn-secondary{background:var(--swm-secondary)!important;color:var(--swm-primary)!important;border-color:var(--swm-border)!important}\nhtml[data-swm-theme="dark"] body .btn.secondary,html[data-swm-theme="dark"] body .btn-secondary{color:#fff!important}\nhtml body .btn.success,html body .btn-success{background:var(--swm-success-solid)!important;color:#fff!important;border-color:var(--swm-success-solid)!important}\nhtml body .btn.success:hover,html body .btn-success:hover{background:var(--swm-success-hover)!important}\nhtml body .btn.sm,html body .btn.small,html body .btn-sm,html body button.btn.sm,html body a.btn.sm{min-height:var(--swm-btn-h-sm)!important;padding:8px 14px!important;font-size:14px!important}\nhtml body .btn.lg,html body button.btn.lg,html body a.btn.lg{min-height:54px!important;padding:14px 28px!important;font-size:16px!important}\nhtml body .btn.wide{width:100%}\nhtml body .btn:focus-visible,html body button.btn:focus-visible,html body a.btn:focus-visible{outline:3px solid var(--swm-focus)!important;outline-offset:2px!important}\nhtml body .btn.secondary:hover,html body .btn-secondary:hover{background:var(--swm-border)!important}\nhtml body .btn.secondary:active,html body .btn-secondary:active{background:var(--swm-border-strong)!important}\nhtml body .btn.ghost:active,html body .btn.outline:active{background:var(--swm-border)!important}\nhtml body .btn.gold:active,html body .btn.accent:active,html body .btn-gold:active{background:#A67C1B!important;border-color:#A67C1B!important}\nhtml body .btn.danger:active,html body .btn-destructive:active{background:#7A271A!important;bord`... 34497 more characters,
+    expected: /\.ls-top \.ctx\{color:var\(--swm-muted-aa\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/fsrs-prototype.test.mjs:1:1
+✖ tests/fsrs-prototype.test.mjs (184.306941ms)
+  'test failed'

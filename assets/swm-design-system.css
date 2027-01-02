@@ -130,7 +130,7 @@ html body .btn:focus-visible,html body button.btn:focus-visible,html body a.btn:
 html body .btn.secondary:hover,html body .btn-secondary:hover{background:var(--swm-border)!important}
 html body .btn.secondary:active,html body .btn-secondary:active{background:var(--swm-border-strong)!important}
 html body .btn.ghost:active,html body .btn.outline:active{background:var(--swm-border)!important}
-html body .btn.gold:active,html body .btn.accent:active,html body .btn-gold:active{background:#A67C1B!important;border-color:#A67C1B!important}
+html body .btn.gold:active,html body .btn.accent:active,html body .btn-gold:active{background:#B8891F!important;border-color:#8A6A1F!important;box-shadow:inset 0 0 0 2px #0F2744}
 html body .btn.danger:active,html body .btn-destructive:active{background:#7A271A!important;border-color:#7A271A!important}
 html body .btn.success:active,html body .btn-success:active{background:#0E4630!important;border-color:#0E4630!important}
 html[data-swm-theme="dark"] body .btn.secondary,html[data-swm-theme="dark"] body .btn-secondary{background:#1A1A1A!important;border-color:#3A3A3A!important}
@@ -155,10 +155,17 @@ html body .btn.danger:hover,html body .btn-destructive:hover{background:var(--sw
 html body .btn:hover,html body button.btn:hover,html body a.btn:hover{transform:translateY(-1px)}
 html body .btn.gold:hover,html body .btn.accent:hover,html body .btn-gold:hover{background:#B8891F!important;border-color:#B8891F!important}
 html body .btn.ghost:hover,html body .btn.outline:hover{background:var(--swm-secondary)!important}
+/* Nano Banana: disabled/busy keep full colour+contrast (no opacity veil);
+   state is read from cursor + dashed border, never from washed-out text. */
 html body .btn:disabled,html body .btn[disabled],html body .btn[aria-disabled="true"],html body button:disabled{
-  opacity:.58;cursor:not-allowed;transform:none;pointer-events:none;
+  opacity:1;cursor:not-allowed;transform:none;pointer-events:none;border-style:dashed;
 }
-html body .btn[aria-busy="true"],html body button[aria-busy="true"]{cursor:progress;opacity:.78}
+html body .btn[aria-busy="true"],html body button[aria-busy="true"]{cursor:progress;opacity:1}
+html[data-swm-theme="dark"] body .btn:not(.ghost):not(.secondary):not(.gold):not(.accent):not(.danger):not(.success):hover{background:#EAF1F8!important;border-color:#EAF1F8!important;color:#0F2744!important}
+html[data-swm-theme="dark"] body .btn:not(.ghost):not(.secondary):not(.gold):not(.accent):not(.danger):not(.success):active{background:#D7E4F2!important;border-color:#C99A2E!important;color:#0F2744!important;transform:none}
+html[data-swm-theme="dark"] body .btn.secondary:active,html[data-swm-theme="dark"] body .btn-secondary:active{background:#333333!important;border-color:#C99A2E!important;color:#fff!important}
+html[data-swm-theme="dark"] body .btn.ghost:active,html[data-swm-theme="dark"] body .btn.outline:active{background:#262626!important;border-color:#C99A2E!important;color:#fff!important}
+html[data-swm-theme="dark"] body .btn.gold:active,html[data-swm-theme="dark"] body .btn.accent:active,html[data-swm-theme="dark"] body .btn-gold:active{background:#C99A2E!important;border-color:#E3C565!important;color:#0F2744!important}
 html body :where(.icon-btn,.swm-icon-btn){display:inline-flex;align-items:center;justify-content:center;
   width:var(--swm-touch);height:var(--swm-touch);min-width:var(--swm-touch);min-height:var(--swm-touch);padding:0!important;
   border-radius:var(--swm-btn-radius);cursor:pointer}
@@ -196,9 +203,13 @@ html body :where(.brand,.ia-brand,.swm-foot-logo,.logo){
   display:inline-flex;align-items:center;gap:10px;min-height:var(--swm-touch);
   color:var(--swm-primary);font-weight:800;text-decoration:none;line-height:1.15;
 }
-html body :where(.brand img,.ia-brand img,.logo img,img.logo,img[src*="logo-mo"],img[src*="favicon-mo"]){
+html body :where(.brand img,.ia-brand img,.auth-brand img,.logo img,img.logo,img[src*="logo-mo"],img[src*="favicon-mo"]){
   width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important;
   object-fit:contain!important;border-radius:10px!important;flex:0 0 40px;
+  background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;
+}
+html[data-swm-theme="dark"] body :where(.brand img,.ia-brand img,.auth-brand img,.logo img,img.logo,img[src*="logo-mo"],img[src*="favicon-mo"]){
+  border:1px solid #C99A2E!important;
 }
 html body :where(.side,aside.side,.sidebar,.ia-drawer){
   background:var(--swm-primary)!important;color:#fff!important;

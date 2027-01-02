@@ -21,7 +21,8 @@
   "#swm-role-guard a,#swm-role-guard button{font:inherit;cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center;margin-top:20px;background:#0F2744;color:#fff;"+
   "padding:12px 28px;border-radius:14px;text-decoration:none;font-weight:800;min-height:52px;box-sizing:border-box}"+
   "#swm-role-guard a.secondary{background:#fff;color:#0F2744;border:2px solid #C99A2E}"+
-  "#swm-role-guard button[disabled]{opacity:.65;cursor:wait}"+
+  "#swm-role-guard button[disabled]{opacity:1;cursor:wait;border:2px dashed #C99A2E}"+
+  "#swm-role-guard a:active,#swm-role-guard button:active{background:#B8891F;color:#0F2744}"+
   "#swm-role-guard a:hover,#swm-role-guard button:hover{background:#C99A2E;color:#0F2744}"+
   "#swm-role-guard a:focus-visible,#swm-role-guard button:focus-visible{outline:3px solid #C99A2E;outline-offset:3px}"+
   "html[data-swm-theme=\"dark\"] #swm-role-guard{background:#000;color:#fff}"+
@@ -76,6 +77,10 @@
     headers:{Authorization:"Bearer "+t}}).finally(function(){clearTimeout(corte)});
    var j=await r.json().catch(function(){return{}});
    if(!j||typeof j!=="object")j={};
+   /* Nano Banana: 401 (sin sesión) y 403 (sin permiso) nunca se
+      confunden con un fallo de red. */
+   if(r.status===401){window.SWMTeacherState="sin-sesion";return false}
+   if(r.status===403){window.SWMTeacherState="sin-permiso";return false}
    var role=j.role,state=j.access&&j.access.state;
    if(r.ok&&(role==="owner"||role==="teacher"||role==="assistant")){
     window.SWMTeacherState=state||role;window.SWMRole=role;window.SWMTeacherIdentity={name:(j.profile&&j.profile.name)||(j.student&&j.student.full_name)||String(j.email||"").split("@")[0]||"Tu cuenta",role:role,email:j.email||null};return true}
@@ -101,8 +106,25 @@
    var next=encodeURIComponent(location.pathname+location.search);
    running=false;
    if(!u){overlay(T[5],["/login/?next="+next,T[6]],{alert:true});return}
-   if(await window.SWMCheckTeacher(u)){reveal();return}
+   var ok=await window.SWMCheckTeacher(u);
+   /* Red/timeout: exactamente 1 reintento automático; después manda
+      el botón manual. Nunca un bucle de reintentos. */
+   if(!ok&&window.SWMTeacherState==="error"){
+     deadline=Date.now()+3500;
+     ok=await window.SWMCheckTeacher(u);
+   }
+   if(ok){reveal();return}
    var st=window.SWMTeacherState;
+   if(st==="sin-sesion"){
+     var last=0;try{last=+sessionStorage.getItem("swm-guard-401")||0}catch(e){}
+     if(Date.now()-last>10000){
+       try{sessionStorage.setItem("swm-guard-401",String(Date.now()))}catch(e){}
+       overlay(T[5],null,{busy:true});
+       location.replace("/login/?next="+next);return;
+     }
+     overlay(T[5],["/login/?next="+next,T[6]],{alert:true});return;
+   }
+   if(st==="sin-permiso"){overlay(T[8],["/panel/",T[9]],{alert:true});return}
    if(st==="unverified")overlay(T[7],["/login/?next="+next,T[4]],{alert:true});
    else if(st==="timeout"||st==="error")overlay(T[2],
     ["/login/?next="+next,T[4]],{alert:true,retry:true});

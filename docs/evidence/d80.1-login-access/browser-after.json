@@ -1,0 +1,349 @@
+{
+  "phase": "after",
+  "cells": {
+    "login-390-light": {
+      "theme": "light",
+      "overflowX": 0,
+      "stripPx": 56,
+      "topbar": {
+        "y": 0,
+        "h": 56,
+        "x": 16,
+        "w": 358
+      },
+      "brand": {
+        "y": 6,
+        "h": 44,
+        "x": 16,
+        "w": 224
+      },
+      "lang": {
+        "y": 4,
+        "h": 48,
+        "x": 246,
+        "w": 62
+      },
+      "themeBtn": {
+        "y": 6,
+        "h": 44,
+        "x": 314,
+        "w": 60
+      },
+      "langTotal": 1,
+      "themeTotal": 1,
+      "langInFooter": 0,
+      "cardTop": 72,
+      "cardGold": "5px rgb(201, 154, 46)",
+      "goldCutPx": 0,
+      "footer": {
+        "text": "© 2027 Spanish with MoContactoPrivacidad",
+        "bottomGap": 32
+      },
+      "smallCount": 0,
+      "small": [],
+      "msg": "No se pudo cargar el acceso. No significa que no tengas cuenta ni acceso: puede ser tu conexión. Pulsa «Reintentar cargar el acceso».",
+      "pageErrors": []
+    },
+    "login-390-dark": {
+      "theme": "dark",
+      "overflowX": 0,
+      "stripPx": null,
+      "topbar": {
+        "y": 0,
+        "h": 56,
+        "x": 16,
+        "w": 358
+      },
+      "brand": {
+        "y": 6,
+        "h": 44,
+        "x": 16,
+        "w": 224
+      },
+      "lang": {
+        "y": 4,
+        "h": 48,
+        "x": 246,
+        "w": 62
+      },
+      "themeBtn": {
+        "y": 6,
+        "h": 44,
+        "x": 314,
+        "w": 60
+      },
+      "langTotal": 1,
+      "themeTotal": 1,
+      "langInFooter": 0,
+      "cardTop": 72,
+      "cardGold": "5px rgb(43, 43, 43)",
+      "goldCutPx": null,
+      "footer": {
+        "text": "© 2027 Spanish with MoContactoPrivacidad",
+        "bottomGap": 32
+      },
+      "smallCount": 0,
+      "small": [],
+      "msg": "No se pudo cargar el acceso. No significa que no tengas cuenta ni acceso: puede ser tu conexión. Pulsa «Reintentar cargar el acceso».",
+      "pageErrors": []
+    },
+    "login-1440-light": {
+      "theme": "light",
+      "overflowX": 0,
+      "stripPx": 56,
+      "topbar": {
+        "y": 0,
+        "h": 56,
+        "x": 440,
+        "w": 560
+      },
+      "brand": {
+        "y": 6,
+        "h": 44,
+        "x": 440,
+        "w": 267
+      },
+      "lang": {
+        "y": 4,
+        "h": 48,
+        "x": 719,
+        "w": 136
+      },
+      "themeBtn": {
+        "y": 6,
+        "h": 44,
+        "x": 867,
+        "w": 133
+      },
+      "langTotal": 1,
+      "themeTotal": 1,
+      "langInFooter": 0,
+      "cardTop": 76,
+      "cardGold": "5px rgb(201, 154, 46)",
+      "goldCutPx": 0,
+      "footer": {
+        "text": "© 2027 Spanish with MoContactoPrivacidad",
+        "bottomGap": 40
+      },
+      "smallCount": 0,
+      "small": [],
+      "msg": "No se pudo cargar el acceso. No significa que no tengas cuenta ni acceso: puede ser tu conexión. Pulsa «Reintentar cargar el acceso».",
+      "pageErrors": []
+    },
+    "login-1440-dark": {
+      "theme": "dark",
+      "overflowX": 0,
+      "stripPx": null,
+      "topbar": {
+        "y": 0,
+        "h": 56,
+        "x": 440,
+        "w": 560
+      },
+      "brand": {
+        "y": 6,
+        "h": 44,
+        "x": 440,
+        "w": 243
+      },
+      "lang": {
+        "y": 4,
+        "h": 48,
+        "x": 695,
+        "w": 136
+      },
+      "themeBtn": {
+        "y": 6,
+        "h": 44,
+        "x": 843,
+        "w": 157
+      },
+      "langTotal": 1,
+      "themeTotal": 1,
+      "langInFooter": 0,
+      "cardTop": 76,
+      "cardGold": "5px rgb(43, 43, 43)",
+      "goldCutPx": null,
+      "footer": {
+        "text": "© 2027 Spanish with MoContactoPrivacidad",
+        "bottomGap": 40
+      },
+      "smallCount": 0,
+      "small": [],
+      "msg": "No se pudo cargar el acceso. No significa que no tengas cuenta ni acceso: puede ser tu conexión. Pulsa «Reintentar cargar el acceso».",
+      "pageErrors": []
+    },
+    "acceso-390-light": {
+      "theme": "light",
+      "overflowX": 0,
+      "stripPx": null,
+      "topbar": {
+        "y": 0,
+        "h": 61,
+        "x": 0,
+        "w": 390
+      },
+      "brand": {
+        "y": 8,
+        "h": 44,
+        "x": 16,
+        "w": 254
+      },
+      "lang": {
+        "y": 8,
+        "h": 44,
+        "x": 330,
+        "w": 44
+      },
+      "themeBtn": {
+        "y": 8,
+        "h": 44,
+        "x": 278,
+        "w": 44
+      },
+      "langTotal": 1,
+      "themeTotal": 1,
+      "langInFooter": 0,
+      "cardTop": null,
+      "cardGold": null,
+      "goldCutPx": null,
+      "footer": {
+        "text": "Spanish with MoEspañol en directo para estudiantes egipcios y arabófonos: hablar, equivocarte sin miedo y recibir correc",
+        "bottomGap": 0
+      },
+      "smallCount": 0,
+      "small": [],
+      "msg": null,
+      "pageErrors": []
+    },
+    "acceso-390-dark": {
+      "theme": "dark",
+      "overflowX": 0,
+      "stripPx": null,
+      "topbar": {
+        "y": 0,
+        "h": 61,
+        "x": 0,
+        "w": 390
+      },
+      "brand": {
+        "y": 8,
+        "h": 44,
+        "x": 16,
+        "w": 254
+      },
+      "lang": {
+        "y": 8,
+        "h": 44,
+        "x": 330,
+        "w": 44
+      },
+      "themeBtn": {
+        "y": 8,
+        "h": 44,
+        "x": 278,
+        "w": 44
+      },
+      "langTotal": 1,
+      "themeTotal": 1,
+      "langInFooter": 0,
+      "cardTop": null,
+      "cardGold": null,
+      "goldCutPx": null,
+      "footer": {
+        "text": "Spanish with MoEspañol en directo para estudiantes egipcios y arabófonos: hablar, equivocarte sin miedo y recibir correc",
+        "bottomGap": 0
+      },
+      "smallCount": 0,
+      "small": [],
+      "msg": null,
+      "pageErrors": []
+    },
+    "acceso-1440-light": {
+      "theme": "light",
+      "overflowX": 0,
+      "stripPx": null,
+      "topbar": {
+        "y": 0,
+        "h": 69,
+        "x": 0,
+        "w": 1440
+      },
+      "brand": {
+        "y": 12,
+        "h": 44,
+        "x": 24,
+        "w": 207
+      },
+      "lang": {
+        "y": 10,
+        "h": 48,
+        "x": 1290,
+        "w": 126
+      },
+      "themeBtn": {
+        "y": 10,
+        "h": 48,
+        "x": 1139,
+        "w": 133
+      },
+      "langTotal": 1,
+      "themeTotal": 1,
+      "langInFooter": 0,
+      "cardTop": null,
+      "cardGold": null,
+      "goldCutPx": null,
+      "footer": {
+        "text": "Spanish with MoEspañol en directo para estudiantes egipcios y arabófonos: hablar, equivocarte sin miedo y recibir correc",
+        "bottomGap": 0
+      },
+      "smallCount": 0,
+      "small": [],
+      "msg": null,
+      "pageErrors": []
+    },
+    "acceso-1440-dark": {
+      "theme": "dark",
+      "overflowX": 0,
+      "stripPx": null,
+      "topbar": {
+        "y": 0,
+        "h": 69,
+        "x": 0,
+        "w": 1440
+      },
+      "brand": {
+        "y": 12,
+        "h": 44,
+        "x": 24,
+        "w": 203
+      },
+      "lang": {
+        "y": 10,
+        "h": 48,
+        "x": 1290,
+        "w": 126
+      },
+      "themeBtn": {
+        "y": 12,
+        "h": 44,
+        "x": 1115,
+        "w": 157
+      },
+      "langTotal": 1,
+      "themeTotal": 1,
+      "langInFooter": 0,
+      "cardTop": null,
+      "cardGold": null,
+      "goldCutPx": null,
+      "footer": {
+        "text": "Spanish with MoEspañol en directo para estudiantes egipcios y arabófonos: hablar, equivocarte sin miedo y recibir correc",
+        "bottomGap": 0
+      },
+      "smallCount": 0,
+      "small": [],
+      "msg": null,
+      "pageErrors": []
+    }
+  }
+}

@@ -1026,3 +1026,43 @@ ancla 12px Dia/Oscuro, gate red Reintentar visible, axe login/gate
 limpio). Status: IMPLEMENTED+TESTED local; NOT PUSHED/NOT MERGED/
 NOT PRODUCTION/NOT OWNER ACCEPTED. Login real/Google NOT RUN;
 binarios MISSING-SOURCE drift=5 sin inventar.
+- D80.1 login/access (2027-01-02): franja azul mas alta que la fila de
+  cabecera (76/68) y cabecera acceso movil en 2 filas; reenvio SMS
+  anunciaba «enviado» antes de enviar (falso positivo); telefono EG
+  sin prefijo rechazado. Fix: franja 56px, host idioma en fila header
+  solo acceso, validacion pura +20, Enviando info, cooldown 30s.
+  Regression tests/d801-login-access.test.mjs 8/8; QA Chromium
+  390/1440 Dia/Oscuro overflow 0 targets<44=0 axe limpio.
+  IMPLEMENTED+TESTED local; NOT PUSHED/NOT OWNER ACCEPTED.
+
+## Nano Banana — recuadro gris logo, estados boton, sync sesiones, 401/403 (2027-01-02)
+Ruta: / + /login/ + /app/profesor/ + /es/clase/b11-s01..s08, 360/390/1440 Dia/Oscuro.
+Esperado: logo sin recuadro, botones sin perdida de color/contraste en
+hover/active/focus/disabled/aria-disabled/aria-busy, un propietario de
+sincronizacion carrusel/barra/tarjeta en las 8 sesiones, 401/403/red
+separados con next y 1 reintento.
+Actual (antes, medido): marca home con fondo #EAF1F8 (Dia) / #1A1A1A
+(Oscuro) a todo ancho + img logo fondo blanco padding 3px; titular
+«Learn Spanish. Habla…» mezcla idiomas; dias Profesor capitalize;
+preg-card s03 a 1440: 108px con scrollWidth 188 (corte brusco);
+disabled opacity .58 y aria-busy .78 (velo), dorado active #A67C1B
+3.96:1, primario Oscuro hover/active sin cambio (blanco fijo);
+sincronizacion repartida entre theme.js marcarMenu+IO, session-router
+e inline s03-s08 con aria-current page/step en conflicto; guard
+profesor trataba 401/403 como error de red con reintento manual.
+Causa raiz: marca dentro de .nav recibia .on; reglas logo duplicadas
+fuera del propietario; grid3 3 columnas fijas en columna lateral;
+estados boton con opacidad; tres marcadores de paso; guard sin
+clasificar status HTTP.
+Fix: marca excluida de .on, logo transparente en propietario DS +
+borrado de fondos en theme/home/book/session-shell, titular espanol,
+capitalize->none, grid3 auto-fit minmax 220, opacidad 1 + borde
+discontinuo, dorado active #B8891F, hover/active Oscuro, propietario
+unico SWMSessionSync, 401 login+next anti-bucle / 403 explicito /
+1 reintento automatico, skill nano-banana-ui-audit guardada.
+Regression: tests/nano-banana-ui-audit.test.mjs 9/9; suite 196/190/6
+preexistentes; QA docs/evidence/nano-banana/ overflow 0 targets<44=0
+sync 8/8. Status: IMPLEMENTED+TESTED+VISUALLY VERIFIED local;
+NOT PUSHED/NOT MERGED/NOT PRODUCTION/NOT OWNER ACCEPTED. Login real,
+Google y panel autenticado NOT RUN; binario logo ausente en este
+worktree (fallback favicon local, drift public=5 preexistente).

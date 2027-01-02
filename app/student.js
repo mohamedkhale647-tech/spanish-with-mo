@@ -1,7 +1,7 @@
 import{STUDENT_NAV,mobileNavHtml,initDrawer}from"/assets/swm-student-nav.js";
 import{studentZoomAction}from"/assets/swm-session-entry.js";
 import"/assets/swm-session-catalog.js?v=20261230-d51";
-import"/assets/swm-api-client.js?v=20261230-d55";
+import"/assets/swm-api-client.js?v=20270102-nb1";
 import{initializeApp,getApps,getApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,collection,getDocs,doc,getDoc,setDoc,addDoc,updateDoc,serverTimestamp,query,where}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";

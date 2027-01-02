@@ -26,7 +26,7 @@ body.book-body{margin:0;background:#EFE9DA;color:var(--book-text);
 .book-top{position:sticky;top:0;z-index:20;background:var(--book-navy-deep);color:#FAF8F3}
 .book-top-in{max-width:52rem;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .book-top .book-brand{display:flex;align-items:center;gap:9px;color:#FAF8F3;text-decoration:none;font-weight:700;font-size:15px;margin-inline-end:auto}
-.book-top .book-brand img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:8px;padding:2px}
+.book-top .book-brand img{width:34px;height:34px;object-fit:contain;background:transparent;border:1px solid #C99A2E;border-radius:8px}
 .book-top .book-mode{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E3C565}
 .book-top nav{display:flex;flex-wrap:wrap;gap:6px}
 .book-top nav a,.book-top nav button{min-height:44px;display:inline-flex;align-items:center;padding:8px 13px;

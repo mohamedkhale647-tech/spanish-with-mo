@@ -1,0 +1,1844 @@
+{
+  "phase": "before",
+  "cells": {
+    "home-360-light": {
+      "url": "/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Cohorte en vivo · Zoom (B1.1)",
+          "tt": "none"
+        },
+        {
+          "t": "Cómo funciona",
+          "tt": "none"
+        },
+        {
+          "t": "El método",
+          "tt": "none"
+        },
+        {
+          "t": "Niveles",
+          "tt": "none"
+        },
+        {
+          "t": "Acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Reserva",
+          "tt": "none"
+        },
+        {
+          "t": "Preguntas frecuentes",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo",
+      "consoleErrors": []
+    },
+    "home-360-dark": {
+      "url": "/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Cohorte en vivo · Zoom (B1.1)",
+          "tt": "none"
+        },
+        {
+          "t": "Cómo funciona",
+          "tt": "none"
+        },
+        {
+          "t": "El método",
+          "tt": "none"
+        },
+        {
+          "t": "Niveles",
+          "tt": "none"
+        },
+        {
+          "t": "Acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Reserva",
+          "tt": "none"
+        },
+        {
+          "t": "Preguntas frecuentes",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo",
+      "consoleErrors": []
+    },
+    "home-390-light": {
+      "url": "/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Cohorte en vivo · Zoom (B1.1)",
+          "tt": "none"
+        },
+        {
+          "t": "Cómo funciona",
+          "tt": "none"
+        },
+        {
+          "t": "El método",
+          "tt": "none"
+        },
+        {
+          "t": "Niveles",
+          "tt": "none"
+        },
+        {
+          "t": "Acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Reserva",
+          "tt": "none"
+        },
+        {
+          "t": "Preguntas frecuentes",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo",
+      "consoleErrors": []
+    },
+    "home-390-dark": {
+      "url": "/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Cohorte en vivo · Zoom (B1.1)",
+          "tt": "none"
+        },
+        {
+          "t": "Cómo funciona",
+          "tt": "none"
+        },
+        {
+          "t": "El método",
+          "tt": "none"
+        },
+        {
+          "t": "Niveles",
+          "tt": "none"
+        },
+        {
+          "t": "Acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Reserva",
+          "tt": "none"
+        },
+        {
+          "t": "Preguntas frecuentes",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo",
+      "consoleErrors": []
+    },
+    "home-1440-light": {
+      "url": "/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Cohorte en vivo · Zoom (B1.1)",
+          "tt": "none"
+        },
+        {
+          "t": "Cómo funciona",
+          "tt": "none"
+        },
+        {
+          "t": "El método",
+          "tt": "none"
+        },
+        {
+          "t": "Niveles",
+          "tt": "none"
+        },
+        {
+          "t": "Acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Reserva",
+          "tt": "none"
+        },
+        {
+          "t": "Preguntas frecuentes",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo",
+      "consoleErrors": []
+    },
+    "home-1440-dark": {
+      "url": "/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Learn Spanish.Habla desde la primera sesión.",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Cohorte en vivo · Zoom (B1.1)",
+          "tt": "none"
+        },
+        {
+          "t": "Cómo funciona",
+          "tt": "none"
+        },
+        {
+          "t": "El método",
+          "tt": "none"
+        },
+        {
+          "t": "Niveles",
+          "tt": "none"
+        },
+        {
+          "t": "Acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Reserva",
+          "tt": "none"
+        },
+        {
+          "t": "Preguntas frecuentes",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo",
+      "consoleErrors": []
+    },
+    "login-360-light": {
+      "url": "/login/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Iniciar sesión",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Entrar",
+      "consoleErrors": []
+    },
+    "login-360-dark": {
+      "url": "/login/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Iniciar sesión",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Entrar",
+      "consoleErrors": []
+    },
+    "login-390-light": {
+      "url": "/login/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Iniciar sesión",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Entrar",
+      "consoleErrors": []
+    },
+    "login-390-dark": {
+      "url": "/login/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Iniciar sesión",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Entrar",
+      "consoleErrors": []
+    },
+    "login-1440-light": {
+      "url": "/login/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Iniciar sesión",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Entrar",
+      "consoleErrors": []
+    },
+    "login-1440-dark": {
+      "url": "/login/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Iniciar sesión",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Entrar",
+      "consoleErrors": []
+    },
+    "acceso-360-light": {
+      "url": "/es/acceso/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Cómo entras a tus sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Pides tu plaza",
+          "tt": "none"
+        },
+        {
+          "t": "Mo te da acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Entras con tu cuenta",
+          "tt": "none"
+        },
+        {
+          "t": "Ya tengo acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Todavía no tengo acceso",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Acceso · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "acceso-360-dark": {
+      "url": "/es/acceso/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Cómo entras a tus sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Pides tu plaza",
+          "tt": "none"
+        },
+        {
+          "t": "Mo te da acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Entras con tu cuenta",
+          "tt": "none"
+        },
+        {
+          "t": "Ya tengo acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Todavía no tengo acceso",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Acceso · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "acceso-390-light": {
+      "url": "/es/acceso/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Cómo entras a tus sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Pides tu plaza",
+          "tt": "none"
+        },
+        {
+          "t": "Mo te da acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Entras con tu cuenta",
+          "tt": "none"
+        },
+        {
+          "t": "Ya tengo acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Todavía no tengo acceso",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Acceso · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "acceso-390-dark": {
+      "url": "/es/acceso/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Cómo entras a tus sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Pides tu plaza",
+          "tt": "none"
+        },
+        {
+          "t": "Mo te da acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Entras con tu cuenta",
+          "tt": "none"
+        },
+        {
+          "t": "Ya tengo acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Todavía no tengo acceso",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Acceso · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "acceso-1440-light": {
+      "url": "/es/acceso/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Cómo entras a tus sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Pides tu plaza",
+          "tt": "none"
+        },
+        {
+          "t": "Mo te da acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Entras con tu cuenta",
+          "tt": "none"
+        },
+        {
+          "t": "Ya tengo acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Todavía no tengo acceso",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Acceso · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "acceso-1440-dark": {
+      "url": "/es/acceso/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Cómo entras a tus sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Pides tu plaza",
+          "tt": "none"
+        },
+        {
+          "t": "Mo te da acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Entras con tu cuenta",
+          "tt": "none"
+        },
+        {
+          "t": "Ya tengo acceso",
+          "tt": "none"
+        },
+        {
+          "t": "Todavía no tengo acceso",
+          "tt": "none"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Acceso · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "profesor-360-light": {
+      "url": "/app/profesor/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Resumen de la escuela",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Actividad de los últimos 7 días",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Necesitan atención",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Resumen por nivel",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Solicitudes nuevas",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Últimas entregas",
+          "tt": "uppercase"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Panel del profesor",
+      "consoleErrors": []
+    },
+    "profesor-360-dark": {
+      "url": "/app/profesor/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Resumen de la escuela",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Actividad de los últimos 7 días",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Necesitan atención",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Resumen por nivel",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Solicitudes nuevas",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Últimas entregas",
+          "tt": "uppercase"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Panel del profesor",
+      "consoleErrors": []
+    },
+    "profesor-390-light": {
+      "url": "/app/profesor/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Resumen de la escuela",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Actividad de los últimos 7 días",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Necesitan atención",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Resumen por nivel",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Solicitudes nuevas",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Últimas entregas",
+          "tt": "uppercase"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Panel del profesor",
+      "consoleErrors": []
+    },
+    "profesor-390-dark": {
+      "url": "/app/profesor/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Resumen de la escuela",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Actividad de los últimos 7 días",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Necesitan atención",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Resumen por nivel",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Solicitudes nuevas",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Últimas entregas",
+          "tt": "uppercase"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Panel del profesor",
+      "consoleErrors": []
+    },
+    "profesor-1440-light": {
+      "url": "/app/profesor/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Resumen de la escuela",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Actividad de los últimos 7 días",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Necesitan atención",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Resumen por nivel",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Solicitudes nuevas",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Últimas entregas",
+          "tt": "uppercase"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Panel del profesor",
+      "consoleErrors": []
+    },
+    "profesor-1440-dark": {
+      "url": "/app/profesor/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Resumen de la escuela",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [
+        {
+          "t": "Actividad de los últimos 7 días",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Necesitan atención",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Resumen por nivel",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Solicitudes nuevas",
+          "tt": "uppercase"
+        },
+        {
+          "t": "Últimas entregas",
+          "tt": "uppercase"
+        }
+      ],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Spanish with Mo · Panel del profesor",
+      "consoleErrors": []
+    },
+    "clase-360-light": {
+      "url": "/es/clase/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Niveles y sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "clase-360-dark": {
+      "url": "/es/clase/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Niveles y sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "clase-390-light": {
+      "url": "/es/clase/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Niveles y sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "clase-390-dark": {
+      "url": "/es/clase/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Niveles y sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "clase-1440-light": {
+      "url": "/es/clase/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Niveles y sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "clase-1440-dark": {
+      "url": "/es/clase/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Niveles y sesiones",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": false,
+      "modebarLinks": [],
+      "stepActive": [],
+      "visibleSections": [],
+      "title": "Niveles y sesiones · Spanish with Mo",
+      "consoleErrors": []
+    },
+    "s06-360-light": {
+      "url": "/es/clase/b11-s06-quiero-que/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Escucha",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01Escucha15 min|paso activo on act|step"
+      ],
+      "visibleSections": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "consoleErrors": []
+    },
+    "s06-360-dark": {
+      "url": "/es/clase/b11-s06-quiero-que/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Escucha",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01Escucha15 min|paso activo on act|step"
+      ],
+      "visibleSections": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "consoleErrors": []
+    },
+    "s06-390-light": {
+      "url": "/es/clase/b11-s06-quiero-que/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Escucha",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01Escucha15 min|paso activo on act|step"
+      ],
+      "visibleSections": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "consoleErrors": []
+    },
+    "s06-390-dark": {
+      "url": "/es/clase/b11-s06-quiero-que/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Escucha",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01Escucha15 min|paso activo on act|step"
+      ],
+      "visibleSections": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "consoleErrors": []
+    },
+    "s06-1440-light": {
+      "url": "/es/clase/b11-s06-quiero-que/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Escucha",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01Escucha15 min|paso activo on act|step"
+      ],
+      "visibleSections": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "consoleErrors": []
+    },
+    "s06-1440-dark": {
+      "url": "/es/clase/b11-s06-quiero-que/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Escucha",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01Escucha15 min|paso activo on act|step"
+      ],
+      "visibleSections": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "title": "Sesión 6 · Quiero que… — Spanish with Mo",
+      "consoleErrors": []
+    },
+    "s03-360-light": {
+      "url": "/es/clase/b11-s03-metas-y-suenos/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Metas y sueños",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01 Escucha15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s1"
+      ],
+      "title": "01 Escucha · Sesión 3",
+      "consoleErrors": []
+    },
+    "s03-360-dark": {
+      "url": "/es/clase/b11-s03-metas-y-suenos/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Metas y sueños",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01 Escucha15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s1"
+      ],
+      "title": "01 Escucha · Sesión 3",
+      "consoleErrors": []
+    },
+    "s03-390-light": {
+      "url": "/es/clase/b11-s03-metas-y-suenos/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Metas y sueños",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01 Escucha15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s1"
+      ],
+      "title": "01 Escucha · Sesión 3",
+      "consoleErrors": []
+    },
+    "s03-390-dark": {
+      "url": "/es/clase/b11-s03-metas-y-suenos/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Metas y sueños",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01 Escucha15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s1"
+      ],
+      "title": "01 Escucha · Sesión 3",
+      "consoleErrors": []
+    },
+    "s03-1440-light": {
+      "url": "/es/clase/b11-s03-metas-y-suenos/",
+      "theme": "light",
+      "overflowX": 0,
+      "bodyBg": "rgb(250, 248, 243)",
+      "bodyColor": "rgb(36, 52, 71)",
+      "h1": "Metas y sueños",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [
+        "card preg-card 188/106",
+        "card preg-card 188/106",
+        "card preg-card 188/106",
+        "card preg-card 188/106",
+        "card preg-card 188/106"
+      ],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01 Escucha15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s1"
+      ],
+      "title": "01 Escucha · Sesión 3",
+      "consoleErrors": []
+    },
+    "s03-1440-dark": {
+      "url": "/es/clase/b11-s03-metas-y-suenos/",
+      "theme": "dark",
+      "overflowX": 0,
+      "bodyBg": "rgb(0, 0, 0)",
+      "bodyColor": "rgb(255, 255, 255)",
+      "h1": "Metas y sueños",
+      "logo": null,
+      "smallCount": 0,
+      "small": [],
+      "cards": [],
+      "cut": [
+        "card preg-card 188/106",
+        "card preg-card 188/106",
+        "card preg-card 188/106",
+        "card preg-card 188/106",
+        "card preg-card 188/106"
+      ],
+      "modebar": true,
+      "modebarLinks": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "stepActive": [
+        "01 Escucha15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s1"
+      ],
+      "title": "01 Escucha · Sesión 3",
+      "consoleErrors": []
+    },
+    "buttons-390-light": {
+      "base": [
+        {
+          "cls": "btn",
+          "bg": "rgb(15, 39, 68)",
+          "color": "rgb(250, 248, 243)",
+          "opacity": "1",
+          "ratio": 14.19
+        },
+        {
+          "cls": "btn gold",
+          "bg": "rgb(201, 154, 46)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "1",
+          "ratio": 5.84
+        },
+        {
+          "cls": "btn secondary",
+          "bg": "rgb(234, 241, 248)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "1",
+          "ratio": 13.23
+        },
+        {
+          "cls": "btn ghost",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "1",
+          "ratio": 15.06
+        },
+        {
+          "cls": "btn danger",
+          "bg": "rgb(180, 35, 24)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "1",
+          "ratio": 6.57
+        },
+        {
+          "cls": "btn success",
+          "bg": "rgb(23, 107, 77)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "1",
+          "ratio": 6.47
+        }
+      ],
+      "disabled": [
+        {
+          "cls": "btn",
+          "bg": "rgb(15, 39, 68)",
+          "color": "rgb(250, 248, 243)",
+          "opacity": "0.58",
+          "ratio": 14.19
+        },
+        {
+          "cls": "btn gold",
+          "bg": "rgb(201, 154, 46)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "0.58",
+          "ratio": 5.84
+        },
+        {
+          "cls": "btn secondary",
+          "bg": "rgb(234, 241, 248)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "0.58",
+          "ratio": 13.23
+        },
+        {
+          "cls": "btn ghost",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "0.58",
+          "ratio": 15.06
+        },
+        {
+          "cls": "btn danger",
+          "bg": "rgb(180, 35, 24)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "0.58",
+          "ratio": 6.57
+        },
+        {
+          "cls": "btn success",
+          "bg": "rgb(23, 107, 77)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "0.58",
+          "ratio": 6.47
+        }
+      ],
+      "ariaDisabled": [
+        {
+          "cls": "btn",
+          "bg": "rgb(15, 39, 68)",
+          "color": "rgb(250, 248, 243)",
+          "opacity": "0.58",
+          "ratio": 14.19
+        }
+      ],
+      "ariaBusy": [
+        {
+          "cls": "btn gold",
+          "bg": "rgb(201, 154, 46)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "0.78",
+          "ratio": 5.84
+        }
+      ],
+      "hover": {
+        "bg": "rgb(22, 54, 92)",
+        "color": "rgb(250, 248, 243)",
+        "hover": true
+      },
+      "active": {
+        "bg": "rgb(10, 29, 51)",
+        "color": "rgb(250, 248, 243)",
+        "active": true
+      },
+      "focusVisible": {
+        "cls": "btn secondary",
+        "fv": true,
+        "outline": "3px solid rgb(138, 106, 31)"
+      }
+    },
+    "buttons-390-dark": {
+      "base": [
+        {
+          "cls": "btn",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "1",
+          "ratio": 15.06
+        },
+        {
+          "cls": "btn gold",
+          "bg": "rgb(227, 197, 101)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "1",
+          "ratio": 8.92
+        },
+        {
+          "cls": "btn secondary",
+          "bg": "rgb(26, 26, 26)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "1",
+          "ratio": 17.4
+        },
+        {
+          "cls": "btn ghost",
+          "bg": "rgb(17, 17, 17)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "1",
+          "ratio": 18.88
+        },
+        {
+          "cls": "btn danger",
+          "bg": "rgb(180, 35, 24)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "1",
+          "ratio": 6.57
+        },
+        {
+          "cls": "btn success",
+          "bg": "rgb(23, 107, 77)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "1",
+          "ratio": 6.47
+        }
+      ],
+      "disabled": [
+        {
+          "cls": "btn",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "0.58",
+          "ratio": 15.06
+        },
+        {
+          "cls": "btn gold",
+          "bg": "rgb(227, 197, 101)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "0.58",
+          "ratio": 8.92
+        },
+        {
+          "cls": "btn secondary",
+          "bg": "rgb(26, 26, 26)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "0.58",
+          "ratio": 17.4
+        },
+        {
+          "cls": "btn ghost",
+          "bg": "rgb(17, 17, 17)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "0.58",
+          "ratio": 18.88
+        },
+        {
+          "cls": "btn danger",
+          "bg": "rgb(180, 35, 24)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "0.58",
+          "ratio": 6.57
+        },
+        {
+          "cls": "btn success",
+          "bg": "rgb(23, 107, 77)",
+          "color": "rgb(255, 255, 255)",
+          "opacity": "0.58",
+          "ratio": 6.47
+        }
+      ],
+      "ariaDisabled": [
+        {
+          "cls": "btn",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "0.58",
+          "ratio": 15.06
+        }
+      ],
+      "ariaBusy": [
+        {
+          "cls": "btn gold",
+          "bg": "rgb(227, 197, 101)",
+          "color": "rgb(15, 39, 68)",
+          "opacity": "0.78",
+          "ratio": 8.92
+        }
+      ],
+      "hover": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "hover": true
+      },
+      "active": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(15, 39, 68)",
+        "active": true
+      },
+      "focusVisible": {
+        "cls": "btn secondary",
+        "fv": true,
+        "outline": "3px solid rgb(227, 197, 101)"
+      }
+    },
+    "sync-b11-s01-anecdotas": {
+      "n": 7,
+      "hrefs": [
+        "#/01-escucha",
+        "#/02-gramatica",
+        "#/03-video",
+        "#/04-vocabulario",
+        "#/05-conversacion",
+        "#/06-practica",
+        "#/07-cierre"
+      ],
+      "hash": "#/03-video",
+      "active": [
+        "03 Vídeo15 min|step-link on act|step"
+      ],
+      "visibleSections": [
+        "s3"
+      ],
+      "modebar": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "overflowX": 0
+    },
+    "sync-b11-s02-antes-y-ahora": {
+      "n": 7,
+      "hrefs": [
+        "#/01-escucha",
+        "#/02-gramatica",
+        "#/03-video",
+        "#/04-vocabulario",
+        "#/05-conversacion",
+        "#/06-practica",
+        "#/07-cierre"
+      ],
+      "hash": "#/03-video",
+      "active": [
+        "03 Vídeo15 min|step-link on act|step"
+      ],
+      "visibleSections": [
+        "s3"
+      ],
+      "modebar": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "overflowX": 0
+    },
+    "sync-b11-s03-metas-y-suenos": {
+      "n": 7,
+      "hrefs": [
+        "#/01-escucha",
+        "#/02-gramatica",
+        "#/03-video",
+        "#/04-vocabulario",
+        "#/05-conversacion",
+        "#/06-practica",
+        "#/07-cierre"
+      ],
+      "hash": "#/03-video",
+      "active": [
+        "03 Vídeo15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s3"
+      ],
+      "modebar": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "overflowX": 0
+    },
+    "sync-b11-s04-harias-tu": {
+      "n": 7,
+      "hrefs": [
+        "#/01-escucha",
+        "#/02-gramatica",
+        "#/03-video",
+        "#/04-vocabulario",
+        "#/05-conversacion",
+        "#/06-practica",
+        "#/07-cierre"
+      ],
+      "hash": "#/03-video",
+      "active": [
+        "03 Vídeo15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s3"
+      ],
+      "modebar": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "overflowX": 0
+    },
+    "sync-b11-s05-oportunidad": {
+      "n": 7,
+      "hrefs": [
+        "#/01-escucha",
+        "#/02-gramatica",
+        "#/03-video",
+        "#/04-vocabulario",
+        "#/05-conversacion",
+        "#/06-practica",
+        "#/07-cierre"
+      ],
+      "hash": "#/03-video",
+      "active": [
+        "03 Vídeo15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s3"
+      ],
+      "modebar": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "overflowX": 0
+    },
+    "sync-b11-s06-quiero-que": {
+      "n": 7,
+      "hrefs": [
+        "#s1",
+        "#s2",
+        "#s3",
+        "#s4",
+        "#s5",
+        "#s6",
+        "#s7"
+      ],
+      "hash": "#s3",
+      "active": [
+        "03Vídeo15 min|paso activo on act|step"
+      ],
+      "visibleSections": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "modebar": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "overflowX": 0
+    },
+    "sync-b11-s07-te-recomiendo-que": {
+      "n": 7,
+      "hrefs": [
+        "#/01-escucha",
+        "#/02-gramatica",
+        "#/03-video",
+        "#/04-vocabulario",
+        "#/05-conversacion",
+        "#/06-practica",
+        "#/07-cierre"
+      ],
+      "hash": "#/03-video",
+      "active": [
+        "03 Vídeo15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s3"
+      ],
+      "modebar": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "overflowX": 0
+    },
+    "sync-b11-s08-evaluacion": {
+      "n": 7,
+      "hrefs": [
+        "#/01-escucha",
+        "#/02-gramatica",
+        "#/03-video",
+        "#/04-vocabulario",
+        "#/05-conversacion",
+        "#/06-practica",
+        "#/07-cierre"
+      ],
+      "hash": "#/03-video",
+      "active": [
+        "03 Vídeo15 min|step-link act on|step"
+      ],
+      "visibleSections": [
+        "s3"
+      ],
+      "modebar": [
+        "En clase[page]",
+        "Libro",
+        "PDF",
+        "Repaso"
+      ],
+      "overflowX": 0
+    }
+  }
+}

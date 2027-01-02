@@ -124,6 +124,7 @@ var cat=document.createElement('script');cat.src='/assets/swm-session-catalog.js
      on subroutes while .on stayed, mobile/sidebar disagreed). */
   var grupos=new Map();
   document.querySelectorAll('.nav a,.sidebar a,.side a,header nav a,.swm-menu a,.mobile-nav a').forEach(function(a){
+   if(a.classList.contains('brand')||a.classList.contains('auth-brand')||a.classList.contains('ia-brand')||a.classList.contains('logo')||a.classList.contains('swm-foot-logo')){a.removeAttribute('aria-current');a.classList.remove('on');return}
    if(a.closest('.stepbar,.menu-pasos')||a.getAttribute('aria-current')==='step')return;
    var grupo=a.closest('nav,.sidebar,.side,.swm-menu,header,.mobile-nav')||document.body;
    var score=0;
@@ -246,6 +247,7 @@ function build(){
     fallback 'nav' montaba el selector dentro del footer de /login/
     (sin header) y duplicaba el pie. En login va en .auth-topbar. */
  var host=document.querySelector('.auth-topbar')
+  ||(document.body.classList.contains('swm-acceso')?document.querySelector('header .wrap.nav'):null)
   ||(entrar0&&entrar0.parentNode&&!entrar0.closest('footer')?entrar0.parentNode:null)
   ||document.querySelector('header .wrap.nav,header .nav,.swm-menu,.top,header');
  if(!host||host.closest('footer'))return;
@@ -528,26 +530,9 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
    var sec=document.getElementById('s'+(j+1));
    if(sec){sec.removeAttribute('role');if(sec.getAttribute('aria-labelledby')===a.id)sec.removeAttribute('aria-labelledby')}
   });
-  function marcarMenu(indice){
-   var i=indice;
-   if(typeof i!=='number'){var h=location.hash||'',m=h.match(/^#\/(0[1-7])-/);
-    i=0;if(m)i=+m[1]-1;else{m=h.match(/^#s([1-7])$/);if(m)i=+m[1]-1}}
-   enlacesPasos.forEach(function(a,j){
-    a.classList.toggle('on',j===i);a.classList.toggle('act',j===i);
-    if(j===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
-  }
-  if(!window.__swmMenuSiempre){window.__swmMenuSiempre=1;
-   addEventListener('hashchange',function(){marcarMenu()});
-   if('IntersectionObserver' in window){
-    var observador=new IntersectionObserver(function(entradas){
-     entradas.forEach(function(en){
-      if(en.isIntersecting&&en.intersectionRatio>0){
-       var m=(en.target.id||'').match(/^s([1-7])$/);if(m)marcarMenu(+m[1]-1)}});
-    },{rootMargin:'-25% 0px -55% 0px',threshold:[0,.1,.35]});
-    for(var k=1;k<=7;k++){var secObs=document.getElementById('s'+k);if(secObs)observador.observe(secObs)}
-   }
-  }
-  marcarMenu();
+  /* Nano Banana: active-step marking lives in ONE owner,
+     assets/swm-session-shell.js (SWMSessionSync). No second marker here. */
+  if(window.SWMSessionSync)window.SWMSessionSync.sync();
   /* Modo noche + idioma: un solo grupo, sin saltos de línea */
   var grupo=document.querySelector('.swm-controles-topbar');
   if(!grupo){grupo=document.createElement('span');grupo.className='swm-controles-topbar';

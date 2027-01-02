@@ -68,3 +68,18 @@ estándar obligatorio en `.agents/skills/swm-premium-ui-interactions/SKILL.md`.
 - Evidence: `docs/evidence/d80.1/` (before/after screenshots 390/1440
   light/dark/RTL, browser JSON 13 routes × 6 widths, axe, hashes).
   Owner acceptance pending.
+
+## Nano Banana (2027-01-02, local, NOT merged/production)
+- Logo: fondo transparente siempre (sin recuadro blanco/gris); Oscuro
+  borde dorado fino 1px `#C99A2E`. La marca nunca recibe `.on`/
+  `aria-current` de navegación.
+- Botones: ningún estado baja opacidad; disabled/aria-disabled/
+  aria-busy conservan color+contraste (cursor + borde discontinuo).
+  Dorado `:active` `#B8891F` con texto marino (4.76:1). Primario
+  Oscuro: hover `#EAF1F8`, active `#D7E4F2`.
+- Sesiones: un solo propietario de sincronización
+  `SWMSessionSync` (`assets/swm-session-shell.js`): carrusel de pasos,
+  barra En clase/Libro/PDF/Repaso y tarjeta activa leen el mismo paso
+  en las 8 sesiones B1.1.
+- Skill canónica: `.agents/skills/nano-banana-ui-audit/SKILL.md`
+  (espejo `.github/skills/`, drift=0).
