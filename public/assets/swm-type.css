@@ -1,9 +1,9 @@
-@import url("/assets/swm-design-system.css?v=20261230-d60");
+@import url("/assets/swm-design-system.css?v=20270102-d801");
 /* Spanish with Mo — Base44 reference: white + marine, Newsreader serif + Archivo */
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap');
 :root{--marine:#0F2744;--marine-deep:#082F55;--marine-soft:#EAF1F8;--paper:#F8F7F3;--card:#fff;--line:#E3E7EC;--ink:#243447;--muted:#64748B;--serif:'Newsreader',Georgia,serif;--font-display:'Newsreader',Georgia,serif;--sans:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif;--font-reading:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif;--font-arabic:'IBM Plex Sans Arabic','Archivo',system-ui,sans-serif}
 html body{font-family:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.55}
-html body *:not(code):not(pre):not(kbd){font-family:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif!important}
+html body *:not(code):not(pre):not(kbd):not(h1):not(h2):not(h3){font-family:'Archivo','IBM Plex Sans Arabic',system-ui,sans-serif!important}
 html body h1,html body h2,html body h3,html body .title,html body .heading,html body .head h1,html body .hero h1,html body .num,html body .kpi b,html body .kpi strong{font-family:'Newsreader',Georgia,serif!important;font-weight:600;letter-spacing:0;line-height:1.15}
 html body [dir=rtl],html body [lang=ar],html body [dir=rtl] *,html body [lang=ar] *{font-family:'IBM Plex Sans Arabic','Archivo',system-ui,sans-serif!important}
 html:not([data-swm-theme="dark"]) body{background:#F8F7F3!important;color:#243447}
@@ -13,18 +13,12 @@ html body .side,html body aside.side,html body .sidebar{background:linear-gradie
 html body .nav a{color:#D7E4F2;display:flex;align-items:center;gap:10px}
 html body .nav a:hover{background:rgba(255,255,255,.10)!important;color:#fff}
 html body .nav a.on,html body .nav a.active{background:rgba(255,255,255,.16)!important;color:#fff!important}
-html body .nav a svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .nav a svg{width:20px;height:20px;flex:0 0 20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html body .kpi,html body .card{border-color:#E3E7EC;border-radius:18px;box-shadow:0 1px 3px rgba(11,61,110,.05)}
 html body p{line-height:1.65}
 
-/* Unified buttons 2026-12-25 */
-html body .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:600;line-height:1.2;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
-html body .btn:hover{transform:translateY(-1px)}
-html body .btn:focus-visible{outline:3px solid #7FB0DC;outline-offset:2px}
-html body .btn:disabled{opacity:.55;cursor:wait;transform:none}
-
+/* D80: buttons owned by swm-design-system.css. */
 /* swm-a11y-20261226 */
-:focus-visible{outline:3px solid #0F2744;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* swm-type-canonical-20261229: identidad canónica sobre la capa base
@@ -39,9 +33,7 @@ html body .side,html body aside.side,html body .sidebar{background:#0F2744!impor
 html body .nav a{min-height:48px;border-inline-start:3px solid transparent}
 html body .nav a.on,html body .nav a.active{border-inline-start-color:#C99A2E}
 html body .kpi,html body .card{box-shadow:0 1px 3px rgba(15,39,68,.06)}
-html body .btn{min-height:48px;padding:11px 18px;border-radius:12px;font-size:15px}
-html body .btn:focus-visible{outline:3px solid #0F2744;outline-offset:2px}
-:focus-visible{outline:3px solid #0F2744;outline-offset:2px}
+/* D80.1: .btn + focus-visible owned by swm-design-system.css (imported above). */
 @media print{html body .btn{box-shadow:none}}
 
 /* e2e-20261230 · jerarquía tipográfica: Latin Newsreader/Archivo,

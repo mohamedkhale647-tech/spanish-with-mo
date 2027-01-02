@@ -1,0 +1,52 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Spanish with Mo</title><link rel="stylesheet" href="/assets/swm-redirect.css?v=20261229-redirectlang1">
+<!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+<body><main aria-labelledby="titulo" aria-busy="true"><p class="kicker">Spanish with Mo</p><h1 id="titulo">Tu cuenta</h1><p id="m" role="status" aria-live="polite" aria-atomic="true">Comprobando tu cuenta…</p><div class="actions"><a id="retry" href="/app/" style="display:none">Reintentar</a><a id="enter" href="/login/">Entrar</a><a class="secondary" href="/panel/">Mi panel</a></div></main>
+<script>
+// swm-app-entry-visible-20261229: one automatic movement only; a known
+// legacy hash wins and the account check below must not race it.
+const M={teacher:"/app/profesor/",dashboard:"/app/profesor/",panel:"/app/profesor/",bi:"/app/profesor/",profesor:"/app/profesor/",students:"/app/alumnos/",alumnos:"/app/alumnos/",estudiantes:"/app/alumnos/",gestion:"/app/alumnos/",solicitudes:"/app/alumnos/?tab=solicitudes",tasks:"/mis-tareas/",tareas:"/mis-tareas/",progress:"/progreso/",progreso:"/progreso/",calendar:"/calendario/",calendario:"/calendario/",cinema:"/sesiones/",sessions:"/sesiones/",sesiones:"/sesiones/",login:"/login/",recuperar:"/forgot-password/",register:"/register/",registro:"/register/"};
+let h="";try{h=decodeURIComponent((location.hash||"").replace(/^#\/?/,"").split(/[?/]/)[0]).trim().toLowerCase()}catch(e){}
+if(M[h]){document.querySelector("main").dataset.done="1";document.getElementById("m").textContent="Te estamos llevando…";/*swm-redirect-preserve-visible-20261229*/var u=new URL(M[h],location.origin);new URLSearchParams(location.search).forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.append(k,v)});location.replace(u.pathname+u.search)}
+</script>
+<script type="module">
+const main=document.querySelector("main"),m=document.getElementById("m"),retry=document.getElementById("retry"),enter=document.getElementById("enter");
+const safePath=v=>{try{const raw=String(v||"").trim();if(!raw||/[\\\u0000-\u001f\u007f]/.test(raw))return "";const u=new URL(raw,location.origin);if(u.origin!==location.origin||!u.pathname.startsWith("/")||u.pathname.startsWith("//"))return "";return u.pathname+u.search+u.hash}catch(e){return ""}};
+const nextRaw=safePath(new URLSearchParams(location.search).get("next"));
+const nextPath=nextRaw.split(/[?#]/)[0];const next=nextRaw&&nextPath!=="/app"&&nextPath!=="/app/"&&nextPath!=="/login"&&nextPath!=="/login/"?nextRaw:"";
+enter.href="/login/?next="+encodeURIComponent(next||"/panel/");
+retry.href=location.pathname+location.search+location.hash;
+function falla(texto){
+ main.removeAttribute("aria-busy");m.setAttribute("role","alert");m.textContent=texto;
+ retry.style.display="";retry.focus({preventScroll:true});
+}
+if(!main.dataset.done){
+ try{if(localStorage.getItem("swm_theme")==="dark")document.documentElement.setAttribute("data-swm-theme","dark")}catch(e){}
+ const deadline=Date.now()+3500;
+ const plazo=p=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("plazo")),Math.max(1,deadline-Date.now())))]);
+ try{
+  const [{initializeApp,getApps,getApp},{getAuth,onAuthStateChanged}]=await plazo(Promise.all([
+   import("/assets/preview-student-firebase-stub.js"),
+   import("/assets/preview-student-firebase-stub.js")]));
+  const cfg={"apiKey": "AIzaSyBkmGEDq2y5RAfosAa2s8s-CXZB5AcCJ_8", "authDomain": location.hostname, "projectId": "spanish-with-mo", "storageBucket": "spanish-with-mo.firebasestorage.app", "messagingSenderId": "85190649792", "appId": "1:85190649792:web:e94c558f052ca5ef8bca25"};
+  let app=getApps().length?getApp():initializeApp(cfg);
+  const auth=getAuth(app);
+  let off=null;
+  const u=await plazo(new Promise(r=>{off=onAuthStateChanged(auth,x=>{if(off)off();r(x)})})).catch(e=>{if(off)off();throw e});
+  if(!u){location.replace("/login/?next="+encodeURIComponent(next||"/panel/"))}
+  else{
+   const t=await plazo(u.getIdToken());
+   const ctl=new AbortController();const corte=setTimeout(()=>ctl.abort(),Math.max(1,deadline-Date.now()));
+   let r;try{r=await fetch("/api/access-cookie",{method:"POST",signal:ctl.signal,headers:{Authorization:"Bearer "+t}})}finally{clearTimeout(corte)}
+   const j=await r.json().catch(()=>null);
+   if(!r.ok||!j||j.ok===false)throw new Error("access-cookie");
+   const destino=j.destination?safePath(j.destination):"";
+   if(j.destination&&(!destino||["/app","/app/"].includes(destino.split(/[?#]/)[0])))throw new Error("destino");
+   location.replace(destino||next||"/panel/");
+  }
+ }catch(e){
+  falla("No se pudo comprobar tu cuenta. No significa que no tengas sesión ni acceso: puede ser tu conexión. Pulsa «Reintentar» o entra otra vez.");
+ }
+}
+</script><script src="/assets/swm-redirect.js?v=20261229-redirectlang1"></script></body></html>

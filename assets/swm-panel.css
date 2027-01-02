@@ -23,8 +23,7 @@ body{background:var(--p-paper)}
 .kpi .num,.kpi .v{font-size:38px;line-height:1.05;margin:6px 0 4px;color:var(--p-deep)}
 .kpi .sub{color:var(--p-muted);font-size:13px}
 .grid{gap:24px}
-.btn{min-height:46px;border-radius:999px}
-.btn:hover{background:var(--p-marine)}
+/* D80.1: .btn owned by swm-design-system.css; no blanket dark repaint. */
 input,select,textarea{border:1px solid var(--p-line);border-radius:14px;background:#fff;color:var(--p-ink)}
 input:focus,select:focus,textarea:focus{outline:3px solid rgba(11,61,110,.25);outline-offset:1px}
 .chip{border-color:var(--p-line);color:var(--p-ink);background:#fff}
@@ -82,8 +81,6 @@ html[data-swm-theme="dark"] .empty{background:#111;border-color:#3a3a3a}
 html[data-swm-theme="dark"] .list div,html[data-swm-theme="dark"] .stu,
 html[data-swm-theme="dark"] .att,html[data-swm-theme="dark"] table.datos td{border-color:#2b2b2b}
 html[data-swm-theme="dark"] table.datos th{color:#c9d4e2;border-color:#3a3a3a}
-html[data-swm-theme="dark"] .btn{background:#fff;color:#000}
-html[data-swm-theme="dark"] .btn:hover{background:#dbe7f4}
 @media(max-width:640px){
  .main{padding:16px 12px 40px}.content{padding:16px 12px 40px!important}
  .hero{padding:26px 22px}.hero h1{font-size:32px}
@@ -111,11 +108,11 @@ h1,h2,h3{line-height:1.15;text-wrap:balance}
 p,li,td{overflow-wrap:anywhere}
 .main,.content{max-width:1280px;margin-inline:auto;width:100%}
 /* Objetivos táctiles y botones consistentes */
-.btn,button,.chip,input,select,textarea{min-height:var(--tap)}
-.btn,button{padding:10px 20px;font-weight:700;cursor:pointer;
+button,.chip,input,select,textarea{min-height:var(--tap)}
+button{padding:10px 20px;font-weight:700;cursor:pointer;
  transition:background .18s ease,transform .12s ease,box-shadow .18s ease}
-.btn:active,button:active{transform:translateY(1px)}
-.btn:disabled,button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 input,select,textarea{padding:10px 14px;font-size:16px} /* 16px: sin zoom en iOS */
 label{font-weight:700;font-size:13.5px;display:block;margin-bottom:var(--sp-1)}
 /* Foco visible para teclado en todo lo interactivo */
@@ -145,7 +142,7 @@ html[data-swm-theme="dark"] .msg.ok,html[data-swm-theme="dark"] .ok{color:#a7e8b
 /* Sin scroll horizontal y texto largo sin recorte */
 img,video,iframe,svg{max-width:100%;height:auto}
 @media(max-width:640px){
- .btn,button{width:auto}
+ button{width:auto}
  .card h2{font-size:23px}
  table.datos{font-size:14px}
 }
@@ -168,7 +165,7 @@ img,video,iframe,svg{max-width:100%;height:auto}
  .niveles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
  .nivel{padding:12px 6px}
  .grid{grid-template-columns:1fr!important;gap:14px!important}
- .btn,button{min-height:48px}
+ button{min-height:48px}
  .att{gap:10px}
  .tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
  table.datos{min-width:520px}
@@ -195,8 +192,6 @@ html[data-swm-theme="dark"] button.nivel[aria-pressed="true"]{background:#16283f
  box-shadow:0 6px 24px rgba(15,39,68,.06)}
 .kpi .ic,.att .ic{stroke:var(--p-gold-dark)}
 .kpi .num,.kpi .v,.nivel b,.swm-group-ctrl h1{color:var(--p-marine)}
-.btn{min-height:48px}
-.btn:hover{background:var(--p-gold);color:var(--p-marine)}
 input:focus,select:focus,textarea:focus{outline:3px solid rgba(201,154,46,.45);
  outline-offset:1px;border-color:var(--p-marine)}
 :focus-visible{outline:3px solid var(--p-gold);outline-offset:2px}
@@ -220,7 +215,5 @@ html[data-swm-theme="dark"] .card,html[data-swm-theme="dark"] .kpi,
 html[data-swm-theme="dark"] .selbar,html[data-swm-theme="dark"] .msg,
 html[data-swm-theme="dark"] .swm-group-ctrl .stu{border-top:3px solid var(--p-gold)}
 html[data-swm-theme="dark"] :focus-visible{outline-color:var(--p-gold)}
-html[data-swm-theme="dark"] .btn{background:var(--p-gold);color:#0F2744}
-html[data-swm-theme="dark"] .btn:hover{background:#fff;color:#000}
 html[data-swm-theme="dark"] .chip.on{background:var(--p-gold);color:#0F2744;border-color:var(--p-gold)}
 @media print{.hero{box-shadow:none}.card,.kpi,.selbar,.msg{box-shadow:none}}

@@ -1,0 +1,166 @@
+/* swm-auth-ux-20261228 — ui-ux-pro-max dentro de la identidad de Mohamed.
+   Medidas: escala 8pt (8/16/24/32), tarjeta 440px, campos/botones 52px,
+   texto 16px/1.5, foco 3px, táctil >=44px, noche negra real. */
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:#FAF8F3;color:#243447;font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+.auth-wrap{width:100%;min-height:100svh;display:grid;place-items:center;align-content:center;padding:32px 16px 96px}
+.auth-card{width:min(100%,440px);margin-inline:auto;background:#fff;border:1px solid #D8E2EE;border-radius:16px;padding:32px;box-shadow:0 16px 40px rgba(15,39,68,.10)}
+.auth-brand{display:flex;align-items:center;gap:12px;min-height:44px;color:#0F2744;text-decoration:none;font-weight:800;margin-bottom:24px}
+.auth-brand img{width:44px;height:44px;object-fit:contain;flex:0 0 44px}
+.auth-card h1{margin:0 0 8px;color:#0F2744;font-size:32px;line-height:1.15;letter-spacing:-.01em}
+.auth-card .sub{margin:0 0 24px;color:#40566E}
+.auth-card label{display:block;font-size:14px;font-weight:700;line-height:1.4;margin:0 0 8px;color:#0F2744}
+/* swm-auth-copiar-pegar-20261228: copiar, pegar y seleccionar siempre. */
+.auth-card input,.auth-card textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;pointer-events:auto;touch-action:auto}
+.auth-card input{display:block;width:100%;min-height:52px;margin:0 0 16px;padding:12px 16px;border:1px solid #9FB4C9;border-radius:12px;font:inherit;background:#fff;color:#243447}
+.auth-card input::placeholder{color:#5B7186}
+.auth-card input[aria-invalid="true"]{border-color:#B91C1C;box-shadow:0 0 0 3px rgba(185,28,28,.16)}
+.auth-card button{width:100%;min-height:52px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.auth-card button:active{transform:translateY(1px)}
+.auth-card button:disabled{opacity:.6;cursor:wait}
+#go{border:1px solid #0F2744;background:#0F2744;color:#fff}
+#go:hover{background:#1A3A5F}
+#google{margin-top:12px;border:1px solid #9FB4C9;background:#fff;color:#0F2744}
+#google:hover{background:#EEF3F8}
+.auth-card a{color:#0F2744;font-weight:700;text-underline-offset:3px}
+.auth-card :focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0 0;color:#5B7186;font-size:14px}
+.or:before,.or:after{content:"";flex:1;border-top:1px solid #D8E2EE}
+#m{min-height:24px;margin:16px 0 0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;color:#40566E;text-align:center;overflow-wrap:anywhere}
+#m.err{color:#B91C1C}#m.ok{color:#177245}
+.auth-links{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:16px}
+.auth-links a{display:inline-flex;align-items:center;min-height:44px}
+.auth-note{margin:16px 0 0;padding:16px;border:1px solid #D8E2EE;border-radius:12px;background:#F4F7FA;color:#40566E;font-size:14px}
+.auth-details{margin:0 0 16px;border:1px solid #D8E2EE;border-radius:12px;padding:0 16px}
+.auth-details summary{display:flex;align-items:center;min-height:52px;cursor:pointer;font-weight:700;color:#0F2744}
+.auth-details .auth-note{margin:0 0 16px}
+#swm-theme-btn.swm-theme-float{inset-inline-end:16px;bottom:16px;max-width:calc(100vw - 32px);min-height:44px;padding:10px 16px}
+html[data-swm-theme="dark"] body{background:#000;color:#fff}
+html[data-swm-theme="dark"] .auth-card{background:#0D0D0D;border-color:#333;color:#fff;box-shadow:none}
+html[data-swm-theme="dark"] .auth-card h1,html[data-swm-theme="dark"] .auth-brand,html[data-swm-theme="dark"] .auth-card label,html[data-swm-theme="dark"] .auth-card a,html[data-swm-theme="dark"] .auth-details summary{color:#fff}
+html[data-swm-theme="dark"] .auth-card .sub,html[data-swm-theme="dark"] #m{color:#C9D4E2}
+html[data-swm-theme="dark"] .auth-card input{background:#000;color:#fff;border-color:#4A4A4A}
+html[data-swm-theme="dark"] .auth-card input::placeholder{color:#A9B8C9}
+html[data-swm-theme="dark"] #go{background:#fff;color:#000;border-color:#fff}
+html[data-swm-theme="dark"] #google{background:#0D0D0D;color:#fff;border-color:#4A4A4A}
+html[data-swm-theme="dark"] .auth-note{background:#111;border-color:#333;color:#C9D4E2}
+html[data-swm-theme="dark"] .auth-details{border-color:#333}
+html[data-swm-theme="dark"] .or{color:#A9B8C9}
+html[data-swm-theme="dark"] .or:before,html[data-swm-theme="dark"] .or:after{border-color:#333}
+@media(max-width:520px){
+ .auth-wrap{padding:24px 16px 96px;align-content:start}
+ .auth-card{padding:24px 20px}
+ .auth-card h1{font-size:28px}
+ .auth-links{flex-direction:column;align-items:stretch}
+ .auth-links a{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.auth-card button{transition:none}}
+
+/* swm-auth-ojo-20261228: ojo mostrar/ocultar contraseña, patrón estándar.
+   Botón 44x44 dentro del campo (52px), texto con padding-inline-end 56px
+   para que nunca quede bajo el ojo; foco visible 3px dorado. */
+.pass-wrap{position:relative;margin:0 0 16px}
+.pass-wrap input{margin:0;padding-inline-end:56px}
+.auth-card .pass-toggle,.card.auth .pass-toggle{position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:#40566E;cursor:pointer}
+.auth-card .pass-toggle:hover,.card.auth .pass-toggle:hover{background:#EEF3F8;color:#0F2744}
+.auth-card .pass-toggle:active,.card.auth .pass-toggle:active{transform:translateY(-50%)}
+.caps-hint{margin:-8px 0 16px;color:#8A6A1F;font-size:14px;font-weight:700}
+html[data-swm-theme="dark"] .pass-toggle{color:#C9D4E2}
+html[data-swm-theme="dark"] .pass-toggle:hover{background:#1A1A1A;color:#fff}
+html[data-swm-theme="dark"] .caps-hint{color:#E3C565}
+
+/* swm-auth-manus-20261228: referencia Manus dentro de la identidad —
+   Google primero, badge Último uso solo con registro local real,
+   divisor, correo/teléfono y Continuar; móvil primero. */
+#google.google-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 4px}
+.google-btn .g-icon{flex:0 0 20px}
+.last-used{position:absolute;top:-10px;inset-inline-end:12px;padding:2px 8px;border-radius:999px;background:#C99A2E;color:#0F2744;font-size:11px;font-weight:800;line-height:1.4}
+.auth-card .or{margin:16px 0}
+.last-account{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:-8px 0 16px;color:#40566E;font-size:14px;overflow-wrap:anywhere}
+.auth-card .last-account button{width:auto;min-height:44px;padding:8px 12px;border:1px solid #9FB4C9;background:#fff;color:#0F2744;font-size:14px}
+html[data-swm-theme="dark"] .last-account{color:#C9D4E2}
+html[data-swm-theme="dark"] .auth-card .last-account button{background:#0D0D0D;color:#fff;border-color:#4A4A4A}
+
+/* swm-request-access-20261228: referencia Manus — sin acceso, deja tu
+   correo + mensaje opcional y pulsa Request access. Sin crear cuenta.
+   Misma tarjeta 440px, campos 52px, foco dorado, noche negra. */
+.auth-card textarea{display:block;width:100%;min-height:52px;margin:0 0 16px;padding:12px 16px;border:1px solid #9FB4C9;border-radius:12px;font:inherit;background:#fff;color:#243447;resize:vertical}
+.auth-card textarea::placeholder{color:#5B7186}
+.auth-card .opt{font-weight:400;color:#5B7186}
+#reqGo{border:1px solid #C99A2E;background:#fff;color:#0F2744}
+#reqGo:hover{background:#FBF3DC}
+#reqM{min-height:24px;margin:16px 0 0;text-align:center;color:#40566E;overflow-wrap:anywhere}
+#reqM.err{color:#B91C1C}#reqM.ok{color:#177245}
+html[data-swm-theme="dark"] .auth-card textarea{background:#000;color:#fff;border-color:#4A4A4A}
+html[data-swm-theme="dark"] .auth-card textarea::placeholder{color:#A9B8C9}
+html[data-swm-theme="dark"] #reqGo{background:#0D0D0D;color:#E3C565;border-color:#C99A2E}
+html[data-swm-theme="dark"] #reqM{color:#C9D4E2}
+
+/* visible-shell-20261228: login entry, contract palette navy/cream/gold */
+.skip-link{position:absolute;inset-inline-start:16px;top:-60px;z-index:50;background:#0F2744;color:#fff;padding:12px 16px;border-radius:0 0 12px 12px;font-weight:800;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:0}
+.auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 220px,#FAF8F3 220px)}
+.auth-card{border:0;border-top:5px solid #C99A2E;border-radius:20px;box-shadow:0 24px 60px rgba(15,39,68,.24)}
+.auth-brand{font-size:19px;letter-spacing:-.01em}
+.auth-brand img{width:52px;height:52px;flex-basis:52px}
+.auth-card h1{font-size:clamp(32px,7vw,40px)}
+.auth-card input:focus,.auth-card textarea:focus{border-color:#0F2744;box-shadow:0 0 0 3px rgba(201,154,46,.45);outline:none}
+#google{box-shadow:0 2px 8px rgba(15,39,68,.10)}
+#go{font-size:17px;box-shadow:0 8px 20px rgba(15,39,68,.22)}
+#reqGo{background:#C99A2E;color:#0F2744}
+#reqGo:hover{background:#D9AE4A}
+html[data-swm-theme="dark"] .auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 220px,#000 220px)}
+html[data-swm-theme="dark"] .auth-card{border-top-color:#C99A2E}
+@media(max-width:520px){.auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 150px,#FAF8F3 150px);padding-top:20px}
+ html[data-swm-theme="dark"] .auth-wrap{background:linear-gradient(180deg,#0F2744 0,#0F2744 150px,#000 150px)}}
+
+/* visible-auth-aux-20261229: Solicitar acceso / Contraseña nueva /
+   Verificación / Recuperar en la misma tarjeta que Entrar. */
+.auth-kicker{margin:0 0 8px;color:#8A6A1F;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.auth-card select{display:block;width:100%;min-height:52px;margin:0 0 16px;padding:12px 16px;border:1px solid #9FB4C9;border-radius:12px;font:inherit;background:#fff;color:#243447}
+.auth-card select:focus{border-color:#0F2744;box-shadow:0 0 0 3px rgba(201,154,46,.45);outline:none}
+.auth-card .google-btn{margin-top:0}
+.auth-card .auth-links a{color:#0F2744}
+html[data-swm-theme="dark"] .auth-kicker{color:#E3C565}
+html[data-swm-theme="dark"] .auth-card select{background:#000;color:#fff;border-color:#4A4A4A}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
+
+/* swm-login-visible-20261229: pregunta de acceso visible para lector de
+   pantalla (antes aria-hidden), pista SMS, foco y noche verdadera. */
+.auth-card .or-q{font-size:16px;font-weight:800;color:#0F2744;margin:24px 0 16px}
+.auth-card .or-q span{flex:0 1 auto;text-align:center}
+.auth-card .field-hint{margin:-8px 0 16px;color:#40566E;font-size:14px;line-height:1.5}
+.auth-card button[aria-busy="true"]{opacity:.65;cursor:wait}
+html[data-swm-theme="dark"] .auth-card .or-q{color:#fff}
+html[data-swm-theme="dark"] .auth-card .field-hint{color:#C9D4E2}
+html[data-swm-theme="dark"] .auth-note{background:#000;border-color:#4A4A4A}
+@media(prefers-reduced-motion:reduce){.auth-card button{transition:none}.auth-card button:active{transform:none}}
+
+/* swm-login-load-visible-20261229: reintento visible si el acceso no
+   carga; nunca un «Abriendo Google…» eterno. */
+.auth-card .retry-access{display:block;width:100%;min-height:52px;margin:12px 0 0;padding:12px 16px;border:0;border-radius:12px;background:#C99A2E;color:#0F2744;font:inherit;font-weight:800;cursor:pointer}
+.auth-card .retry-access:hover{background:#D9AE4A}
+.auth-card .retry-access:focus-visible{outline:3px solid #0F2744;outline-offset:2px}
+html[data-swm-theme="dark"] .auth-card .retry-access:focus-visible{outline-color:#E3C565}
+@media(prefers-reduced-motion:reduce){.auth-card .retry-access{transition:none}}
+@media print{.auth-card .retry-access{display:none}}
+
+/* swm-task1-foundation-20261229: alineación única de la tarjeta */
+.auth-card .or-q{justify-content:flex-start;text-align:start}
+.auth-card .or-q span{text-align:start}
+.auth-card .or-q:after{display:none}
+@media(max-width:520px){.auth-card{padding:24px 20px}.auth-brand img{width:48px;height:48px;flex-basis:48px}}
+
+.auth-card h2.or-q{font-size:18px!important;line-height:1.35;overflow-wrap:anywhere}
+section.auth-card{padding:32px!important}
+@media(max-width:520px){section.auth-card{padding:24px 20px!important}}
+
+html[data-swm-theme="dark"] #m.err,html[data-swm-theme="dark"] #reqM.err{color:#FFB4A2}
+html[data-swm-theme="dark"] #m.ok,html[data-swm-theme="dark"] #reqM.ok{color:#7EE2A8}
+.auth-card .resend-sms{width:auto;min-height:44px;margin:-8px 0 16px;padding:8px 14px;border:1px solid #C99A2E;background:#fff;color:#0F2744;font-size:14px}
+html[data-swm-theme="dark"] .auth-card .resend-sms{background:#0D0D0D;color:#E3C565}
+
+/* fix-all-20261230: theme visible dentro de la tarjeta (antes float oculto por contract) */
+.auth-card{position:relative}.auth-brand{margin-inline-end:132px}.auth-card #swm-theme-btn{position:absolute;top:16px;inset-inline-end:16px;width:auto;min-height:44px;padding:10px 14px}
+@media(max-width:520px){.auth-brand{margin-inline-end:56px}.auth-card #swm-theme-btn{top:12px;inset-inline-end:12px;width:48px;height:48px;padding:0}.auth-card #swm-theme-btn span{display:none}}

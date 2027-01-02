@@ -3,13 +3,13 @@
 <title>Spanish with Mo · Panel del profesor</title>
 <meta name="description" content="Panel del profesor: resumen con datos reales de tu escuela.">
 <link rel="icon" type="image/png" href="/assets/logo-mo.png"><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="/assets/swm-type.css?v=20261229-type1">
+<link rel="stylesheet" href="/assets/swm-type.css?v=20270102-d801">
 
-<link rel="stylesheet" href="../teacher-shell.css?v=20261230-d60">
+<link rel="stylesheet" href="../teacher-shell.css?v=20270102-d801">
 
-<link rel="stylesheet" href="/assets/swm-theme.css?v=20261230-d60"><script src="/assets/swm-theme.js?v=20261230-d60"></script>
+<link rel="stylesheet" href="/assets/swm-theme.css?v=20270102-d801"><script src="/assets/swm-theme.js?v=20261230-d61"></script>
 <script src="/assets/swm-api-client.js?v=20261230-d55"></script>
-<script src="/assets/swm-teacher-guard.js?v=20261229-guard3"></script>
+<script src="/assets/swm-teacher-guard.js?v=20261230-d61"></script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden;background:#FAF8F3;color:#243447;font-family:Archivo,Inter,system-ui,sans-serif}
 .shell{display:flex;min-height:100dvh}.side{width:264px;flex:0 0 264px;background:#0F2744;color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;z-index:40}
@@ -114,11 +114,11 @@ html[data-swm-theme="dark"] .bar.hoy span{color:#C99A2E}
 html[data-swm-theme="dark"] .msg[role=alert]{background:#000}
 @media(max-width:640px){.msg .btn{width:100%;justify-content:center;margin-inline-end:0}}
 @media print{.msg .btn{display:none!important}}
-</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20261230-d60"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body>
+</style><link rel="stylesheet" href="/assets/swm-contract.css?v=20270102-d801"><!--swm-install-meta-visible-20261229--><meta name="theme-color" content="#0F2744"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/assets/logo-mo.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spanish with Mo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="/assets/swm-reference.css?v=20270102-d801"></head><body>
 <a class="skip" href="#contenido">Saltar al resumen</a>
 <div class="shell" id="shell">
 <aside class="side" id="menu-profesor" aria-label="Menú del profesor"><div class="side-scroll">
-<a class="brand" href="/"><img src="/assets/logo-mo.png?v=20261230-d60" alt="Spanish with Mo" width="48" height="48"><span><b>Spanish with Mo</b><span>Panel del profesor</span></span></a>
+<a class="brand" href="/"><img src="/assets/logo-mo.png?v=20261230-d61" alt="Spanish with Mo" width="48" height="48"><span><b>Spanish with Mo</b><span>Panel del profesor</span></span></a>
 <nav class="nav" aria-label="Secciones"><a href="/"><span>Inicio</span></a><a href="/app/profesor/" class="on" aria-current="page"><span>Panel del profesor</span></a><a href="/app/alumnos/"><span>Gestión de alumnos</span></a><a href="/app/rendimiento/"><span>Rendimiento y notas</span></a><a href="/app/tareas/"><span>Tareas y entregas</span></a><a href="/app/calendario/"><span>Sesiones y calendario</span></a><a href="/sesiones/"><span>Contenido B1.1</span></a><a href="/recursos/?preview=alumno"><span>Recursos</span></a><a href="/comunidad/?preview=alumno"><span>Comunidad</span></a><a href="/app/acceso/"><span>Acceso y Zoom</span></a><a href="/app/herramientas/"><span>Herramientas</span></a></nav></div>
 <div class="side-foot"><button class="logout-btn" id="logout" type="button">Salir · Cerrar sesión</button></div></aside>
 <div class="main">
@@ -126,12 +126,13 @@ html[data-swm-theme="dark"] .msg[role=alert]{background:#000}
 <button class="btn" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-profesor"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="swm-gsearch"><svg class="swm-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
 <input data-global-search type="text" inputmode="search" autocomplete="off" placeholder="En todo el panel: tareas, alumnos…" aria-label="Buscar en todo el panel"></div>
-<div class="user"><div class="ava" aria-hidden="true">M</div><div><b>Mohamed</b><small>Profesor · B1.1</small></div></div>
+<div class="user" data-swm-user><div class="ava" aria-hidden="true">·</div><div><b>Tu cuenta</b><small>Comprobando…</small></div></div>
 </header>
 <main class="content" id="contenido" tabindex="-1">
 <div class="crumb">Panel del profesor</div>
 <h1>Resumen de la escuela</h1>
 <p class="sub" id="today">Datos reales de tu escuela, en una sola carga ligera.</p>
+<div class="ref-actions"><span class="chip ok">Datos reales · D1</span><span class="spacer"></span><a class="btn gold" href="/app/calendario/">+ Nueva sesión</a><a class="btn" href="/app/alumnos/">+ Registrar alumno</a><a class="btn" href="/app/tareas/">Revisar entregas</a></div>
 <nav class="quick" aria-label="Operaciones de la escuela">
 <a class="btn gold" href="/app/calendario/">Sesiones y calendario</a>
 <a class="btn" href="/app/alumnos/">Alumnos y grupos</a>
@@ -218,8 +219,9 @@ onAuthStateChanged(auth,async u=>{
    const esHoy=d.day===hoyCairo;
    const aria=larga+(esHoy?", hoy":"")+": total "+n+" (actividad en sesiones "+d.actividad+", entregas "+d.entregas+", alumnos nuevos "+d.nuevos+")";
    return '<div class="bar'+(esHoy?" hoy":"")+'" role="img" aria-label="'+esc(aria)+'" title="'+esc(aria)+'"><b aria-hidden="true">'+n+'</b><i aria-hidden="true" style="height:'+Math.max(4,Math.round(n/max*110))+'px"></i><span aria-hidden="true">'+esc(label)+(esHoy?" · hoy":"")+'</span></div>'}).join("")
-   ||empty(j.days===null?"No se pudo cargar la actividad":"Sin actividad todavía",j.days===null?"Vuelve a cargar el panel para reintentarlo.":"Cuando un alumno trabaje en una sesión, aparece aquí.");
+   ||empty(j.days===null?"No se pudo cargar la actividad":"Sin actividad todavía",j.days===null?"Pulsa Reintentar; si sigue igual, avisa con esta pantalla.":"Cuando un alumno trabaje en una sesión, aparece aquí.");
   const tot=k=>days.reduce((a,d)=>a+d[k],0);
+  if(j.days===null){var rb=document.createElement("button");rb.type="button";rb.className="btn gold";rb.textContent="Reintentar";rb.onclick=function(){rb.disabled=true;rb.textContent="Reintentando…";location.reload()};$("chart").appendChild(rb)}
   $("chartLegend").innerHTML=j.days===null?"<li>No se pudo cargar la actividad de la semana.</li>":"<li>Actividad en sesiones: <b>"+tot("actividad")+"</b></li><li>Entregas: <b>"+tot("entregas")+"</b></li><li>Alumnos nuevos: <b>"+tot("nuevos")+"</b></li>";
   $("atencion").innerHTML=objP(j.attention).map(a=>{const nom=txtP(a.full_name,"Alumno");
    return '<article class="item"><div class="grow"><b>'+esc(nom)+'</b><small>'+esc(txtP(a.level,"Nivel sin confirmar"))+" · "+esc(txtP(a.grupo,"Sin grupo"))+'</small></div>'+
@@ -241,6 +243,6 @@ onAuthStateChanged(auth,async u=>{
  }catch(e){gateError("No se pudo cargar el resumen.","Revisa tu sesión o pulsa Reintentar.")}
 });
 </script>
-<script type="module" src="../teacher-shell.js?v=20261230-d60"></script>
-<script src="/assets/swm-contract.js?v=20261230-d60" defer></script><!-- swm-teacher-plain-visible-20261229 -->
-</body></html>
+<script type="module" src="../teacher-shell.js?v=20261230-d61"></script>
+<script src="/assets/swm-contract.js?v=20261230-d61" defer></script><!-- swm-teacher-plain-visible-20261229 -->
+<script src="/assets/swm-interactions.js?v=20270101-d79r1" defer></script></body></html>

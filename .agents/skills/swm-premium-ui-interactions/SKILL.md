@@ -30,7 +30,9 @@ never force decorative motion onto reading, listening or speaking activities.
 - ONE style owner: interaction tokens/classes live in
   `assets/swm-design-system.css` (imported via `assets/swm-theme.css` /
   `assets/swm-type.css`). No competing design system, no per-page `<style>`
-  copy of interaction CSS, no Tailwind/React/CDN.
+  copy of interaction CSS, no Tailwind/React/CDN. Buttons follow the D80/D80.1
+  standard in `.agents/skills/spanish-with-mo-design/SKILL.md` (plain `.btn`
+  = primary, never redefine shared `.btn`, dark attr `data-swm-theme` only).
 - Load once per page, non-blocking:
   `<script src="/assets/swm-interactions.js?v=YYYYMMDD-dNN" defer></script>`
   Bump the version query whenever the engine changes.

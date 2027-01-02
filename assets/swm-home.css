@@ -14,8 +14,7 @@ header{position:sticky;top:0;background:rgba(248,246,239,.96);border-bottom:1px 
 .menu{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap;font-size:15px}
 .menu a:hover{color:var(--hover)}
 .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit}
-.btn{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:13px 26px;font-weight:600;border:1px solid var(--navy)}
-.btn:hover{background:var(--hover)}.btn.ghost{background:#fff;color:var(--navy)}
+/* D80.1: .btn base/variants owned by swm-design-system.css; only component contexts below. */
 section{padding:64px 0;border-bottom:1px solid var(--line)}
 .kicker{letter-spacing:.22em;font-size:12px;text-transform:uppercase;color:#7a8a9c;margin-bottom:14px}
 .kicker b{color:var(--gold)}
@@ -68,7 +67,6 @@ footer{padding:34px 0;display:flex;justify-content:space-between;gap:16px;flex-w
 .sbody h3{font-size:20px}.sbody p{margin:0}
 .ssteps{font-size:13px;color:#66788c}
 .sfoot{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:8px}
-.btn.small{padding:10px 16px;font-size:14px}
 .wa{font-weight:700;color:var(--hover);text-decoration:underline}
 .credit{font-size:11px;color:#8a97a6}
 .access{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
@@ -138,7 +136,7 @@ header{background:rgba(250,248,243,.97);box-shadow:0 1px 0 var(--line)}
 .hero .kicker b{color:var(--gold)}
 .hero .sub{font-size:19px;line-height:1.65;margin:20px 0 0}
 .tag{background:#fff;border-color:var(--gold);color:var(--navy);font-weight:700;padding:9px 16px}
-.hero-actions .btn{min-height:54px;padding:14px 28px;font-size:16px;border-radius:14px}
+.hero-actions .btn{box-shadow:0 12px 28px rgba(15,39,68,.18)} /* size: use .btn.lg (DS) */
 .hero-card{background:var(--navy);border:0;border-radius:24px;padding:14px 30px;box-shadow:0 24px 60px rgba(15,39,68,.22)}
 .hero-card div{color:#fff;border-bottom:1px solid rgba(255,255,255,.16);padding:20px 2px;font-size:19px;display:flex;align-items:center;gap:14px}
 .hero-card div::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);flex:0 0 10px}
@@ -281,7 +279,7 @@ html[data-swm-theme="dark"] #metodo .card:nth-child(5){background:#111}
 #reserva .kicker{color:#8A6A1F;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 #reserva h2{font-size:clamp(32px,4.4vw,50px);color:var(--navy);line-height:1.08;margin:8px 0 12px}
 #reserva>p{font-size:18px;line-height:1.65;max-width:68ch}
-#reserva>p .btn{min-height:54px!important;display:inline-flex;align-items:center;justify-content:center;padding-inline:26px;border-radius:14px;background:var(--gold);border-color:var(--gold);color:var(--navy);box-shadow:0 12px 28px rgba(201,154,46,.28)}
+#reserva>p .btn{box-shadow:0 12px 28px rgba(201,154,46,.28)} /* colour/size: .btn.gold.lg (DS) */
 #reserva .card{border-top:4px solid var(--gold);border-radius:22px;padding:30px;box-shadow:0 16px 40px rgba(15,39,68,.08);margin-top:26px}
 #reserva form{gap:20px}
 #reserva label{font-size:16px;line-height:1.45}
@@ -294,8 +292,7 @@ html[data-swm-theme="dark"] #metodo .card:nth-child(5){background:#111}
 #reservaEval{grid-column:1/-1;background:var(--cream);border:1px solid var(--gold)!important;border-inline-start:5px solid var(--gold)!important;border-radius:14px!important;padding:16px 18px!important;color:var(--navy);line-height:1.6}
 #reserva form>div:nth-last-of-type(1){grid-column:1/-1;gap:12px!important}
 #reserva form>div:nth-last-of-type(1) .btn{min-height:52px!important;display:inline-flex;align-items:center;justify-content:center;padding-inline:22px;border-radius:14px}
-#reserva form>div:nth-last-of-type(1) button[type="submit"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 12px 26px rgba(15,39,68,.18)}
-#reserva form>div:nth-last-of-type(1) .btn.ghost{background:#fff;color:var(--navy);border-color:var(--gold)}
+#reserva form>div:nth-last-of-type(1) button[type="submit"]{box-shadow:0 12px 26px rgba(15,39,68,.18)}
 #reserva .btn:focus-visible,#reserva .chip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #reserva button:disabled{opacity:.62;cursor:wait;transform:none;box-shadow:none}
 #reservaMsg{grid-column:1/-1;min-height:1.6em;margin:0;line-height:1.6}
@@ -323,7 +320,6 @@ html[data-swm-theme="dark"] #reserva input{background:#111;border-color:#3a3a3a;
 html[data-swm-theme="dark"] #reserva .chip{background:#111;border-color:#3a3a3a;color:#fff}
 html[data-swm-theme="dark"] #reserva .chip.on{background:var(--gold);border-color:var(--gold);color:var(--navy);box-shadow:none}
 html[data-swm-theme="dark"] #reservaEval{background:#000;color:#fff}
-html[data-swm-theme="dark"] #reserva form>div:nth-last-of-type(1) .btn.ghost{background:#000;color:#fff}
 html[data-swm-theme="dark"] footer.wrap nav a{color:#fff}
 html[data-swm-theme="dark"] footer.wrap nav a:hover{background:#1a1a1a}
 html[data-swm-theme="dark"] footer.wrap>span{color:#c9c9c9}

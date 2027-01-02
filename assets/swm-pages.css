@@ -14,8 +14,7 @@ h1{font-size:clamp(30px,4vw,44px);margin:0;color:#0F2744}h2{color:#0F2744;margin
 .card{background:#fff;border:1px solid #E3E7EC;border-radius:18px;padding:22px;box-shadow:0 1px 3px rgba(11,61,110,.05)}
 .card a{color:#0F2744;font-weight:700}.tag{display:inline-block;font-size:11px;font-weight:700;background:#EAF1F8;color:#0F2744;border-radius:99px;padding:3px 10px;margin-bottom:10px}
 .tag.lock{background:#F1F3F5;color:#64748B}.num{font-size:34px;color:#0F2744;line-height:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid #E3E7EC;background:#fff;color:#0F2744;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
-.btn.navy{background:#0F2744;color:#fff;border-color:#0F2744;width:100%}.btn.wide{width:100%}
+/* D80.1: .btn/.btn.navy/.btn.wide owned by swm-design-system.css (via swm-type import). */
 label{font-size:12px;font-weight:700;display:block;margin:14px 0 6px;color:#0F2744}
 input{width:100%;border:1px solid #E3E7EC;border-radius:10px;padding:12px;font:inherit;color:#243447;background:#fff}
 .auth{max-width:460px;margin:0 auto}.msg{margin-top:14px;color:#64748B}.msg.err{color:#B91C1C}.msg.ok{color:#177245}
@@ -35,7 +34,6 @@ html[data-swm-theme="dark"] input{background:#111;color:#fff;border-color:#2A2A2
  .card{padding:20px!important}
  .row{flex-direction:column}
  .row .btn{width:100%;min-height:52px}
- .btn{min-height:48px}
  #burger{min-height:48px;padding:10px 18px}
  .side{width:min(300px,86vw)!important;flex-basis:min(300px,86vw)!important}
  .nav a{min-height:48px}
@@ -104,7 +102,7 @@ html[data-swm-theme="dark"] .level-card.is-active,html[data-swm-theme="dark"] .s
 /* 2026-12-29 destinations */
 .side .nav a{display:flex;align-items:center;gap:10px;min-height:48px}.side .nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.side .nav a.on{background:#C99A2E;color:#0F2744;font-weight:800}.mobile-nav{display:none}
 @media(max-width:900px){.content{padding-bottom:96px}.mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:60;background:#0F2744;border-top:3px solid #C99A2E;padding-bottom:env(safe-area-inset-bottom)}.mobile-nav a,.mobile-nav button{min-height:56px;display:flex;align-items:center;justify-content:center;color:#fff;background:transparent;border:0;font:inherit;font-weight:700;text-decoration:none}.mobile-nav a.on{background:#C99A2E;color:#0F2744}}
-html[data-theme="dark"] body,body.dark{background:#000;color:#fff}html[data-theme="dark"] .card,body.dark .card{background:#0a0a0a;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] body,body.dark{background:#000;color:#fff}html[data-swm-theme="dark"] .card,body.dark .card{background:#0a0a0a;color:#fff;border-color:#333}
 
 /* visible-sesiones-detail-20261229: detalle B1.1 + Próximamente */
 .detail-card{max-width:820px;border-top:4px solid #C99A2E;border-radius:22px;padding:30px;box-shadow:0 14px 34px rgba(15,39,68,.10)}
@@ -130,10 +128,6 @@ body{background:#FAF8F3;color:#243447}
 .card a,.links a{color:#0F2744;text-underline-offset:4px}
 .card a:hover,.links a:hover{color:#8A6A1F}
 .num{color:#0F2744;font-weight:800}
-.btn{min-height:48px;border-radius:12px;border-color:#D8C98F;color:#0F2744;font-size:15px}
-.btn:hover{border-color:#C99A2E;box-shadow:0 8px 20px rgba(15,39,68,.12)}
-.btn.navy{background:#0F2744;border-color:#0F2744;color:#fff}
-.btn.navy:hover{background:#C99A2E;border-color:#C99A2E;color:#0F2744}
 label{color:#0F2744;font-size:14px}
 input,select,textarea{min-height:52px;border:1px solid #9FB4C9;border-radius:12px;padding:12px 16px;font-size:16px;background:#fff;color:#243447}
 input:focus,select:focus,textarea:focus{outline:3px solid #8A6A1F;outline-offset:1px;border-color:#0F2744}
@@ -147,11 +141,9 @@ html[data-swm-theme="dark"] .card,html[data-swm-theme="dark"] .session-card,html
 html[data-swm-theme="dark"] .content h2,html[data-swm-theme="dark"] .num,html[data-swm-theme="dark"] label{color:#fff}
 html[data-swm-theme="dark"] .card a,html[data-swm-theme="dark"] .links a{color:#E3C565}
 html[data-swm-theme="dark"] input,html[data-swm-theme="dark"] select,html[data-swm-theme="dark"] textarea{background:#000;color:#fff;border-color:#4A4A4A}
-html[data-swm-theme="dark"] .btn{background:#000;color:#fff;border-color:#C99A2E}
-html[data-swm-theme="dark"] .btn.navy{background:#C99A2E;border-color:#C99A2E;color:#0F2744}
 html[data-swm-theme="dark"] .detail-status{background:#000;color:#fff}
 @media(max-width:640px){.row .btn{width:100%}.links a{min-height:48px;display:inline-flex;align-items:center}}
-@media(prefers-reduced-motion:reduce){.btn,.card{transition:none}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
 @media print{.side,.mobile-nav,#burger{display:none!important}body{background:#fff;color:#111}.card{box-shadow:none;break-inside:avoid}.content h2{color:#0F2744}}
 
 /* swm-sesiones-access-visible-20261229: aviso honesto si no se pudo

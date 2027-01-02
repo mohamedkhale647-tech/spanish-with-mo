@@ -915,6 +915,37 @@ NOT MERGED/PRODUCTION/OWNER ACCEPTED.
   (2.31:1); footer link rule made Ver B1.1 navy-on-navy (1.0:1);
   preview-wa white-on-gold dark (2.58:1); reserva gold CTA cream-on-gold;
   burger emoji x5. Fixed at owners; guard tests/d80-design-system.test.mjs.
+- D80.1 defects (2027-01-02, base f34d4aa): (1) shared .btn base/
+  variants redefined in 11 secondary sheets (home pill 999px, ia
+  gold/small, contract gold, pages navy+dark blanket, panel dark
+  blanket repaint x2, student gold navy-on-navy then navy/white,
+  teacher-bi gold white-on-gold, reference gold/navy/disabled,
+  type/theme/teacher-shell sizing+focus) — DS owner claim false.
+  (2) DS internal: .btn-secondary in both secondary and ghost groups
+  + ghost-hover group; bare .ghost variant; missing lg/small/wide,
+  missing active states. (3) Dead [data-theme="dark"] selectors:
+  student 127, session-shell 35, pages 2, ia 8 — dark rules never
+  applied (JS sets data-swm-theme only). (4) DS imported at two
+  cache versions (d80 vs d80r3) + stale refs (d59/d61/d67) across
+  pages. (5) Dead layers swm-v3.css/swm-design.css present despite
+  docs claiming deleted. (6) Hero/reserva 54px sizing dead under DS
+  !important. (7) sync-skills blind spots: typo flag = silent write,
+  canonical extra files/missing SKILL.md ignored. (8) Skills stale:
+  ux contract-sheet ownership + button/icon spec + Modo noche label,
+  revalidation precedence/production/full-report, design reference
+  path, premium missing D80 cross-ref, hostname ≤63 rule absent,
+  3 evidence paths NOT FOUND. (9) sync-preview-public crashed on
+  missing logo-mo.png/home photos/preview stubs; public/ drift 207.
+  (10) clase axe serious: .num #5B84AD 3.92:1 x8, mis-tareas
+  aria-label missing visible text x8. All fixed at owners except:
+  missing owner binaries (logo-mo.png, home-sesion-1..8.jpg,
+  s07-foto-compartida.webp) + preview stubs absent from repo
+  (Mohamed/owner input), axe heading-order + image-redundant-alt
+  (minor/moderate, pre-existing), 5 pre-existing test failures
+  (D49/D49B/D53 counts, lesson ctx). Guard:
+  tests/d80-design-system.test.mjs (CSS-parsing). Status:
+  IMPLEMENTED+TESTED local; NOT PUSHED/MERGED/PRODUCTION/OWNER
+  VERIFIED/ACCEPTED.
 
 ## D81 login tabs + estados explicitos (2027-01-02, captura owner 06:57 EET)
 Route/component: /login/ (login/index.html, assets/swm-pages.js destinoPorRol/irDestino,

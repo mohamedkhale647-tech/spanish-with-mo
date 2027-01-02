@@ -5,7 +5,7 @@ const TEACHER=['profesor','alumnos','tareas','calendario','rendimiento','herrami
 const NAV=['/','/app/profesor/','/app/alumnos/','/app/rendimiento/','/app/tareas/','/app/calendario/','/sesiones/','/recursos/?preview=alumno','/comunidad/?preview=alumno','/app/acceso/','/app/herramientas/'];
 test('D60 one shell: static fallback nav (no JS), original square logo, d60 cache on all 7 routes',()=>{
  for(const t of TEACHER){const h=read(`app/${t}/index.html`);
-  assert.ok(h.includes('teacher-shell.css?v=20270102-d80'),t+' shell css d60');
+  assert.ok(h.includes('teacher-shell.css?v=20270102-d801'),t+' shell css d60');
   assert.ok(h.includes('teacher-shell.js?v=20261230-d61'),t+' shell js d60');
   const nav=h.match(/<nav class="nav"[^>]*>(.*?)<\/nav>/s)[1];
   assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),NAV,t+' static nav order');

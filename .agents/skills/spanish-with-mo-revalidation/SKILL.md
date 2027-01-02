@@ -7,7 +7,7 @@ description: Project workflow for Spanish with Mo. Use before any code, content,
 
 ## Mandatory order
 
-1. Read `docs/SKILL.md` completely before changing code, content, layout, navigation, media, or deployment configuration. The existing file is authoritative for project decisions; this Skill adds execution safeguards and does not replace it.
+1. Read `AGENTS.md` first, then `docs/DEVELOPMENT-PROTOCOL.md` + `docs/SKILL.md`, before changing code, content, layout, navigation, media, or deployment configuration. Precedence (Fase 0): newest explicit Mohamed decision > AGENTS.md > DEVELOPMENT-PROTOCOL > docs/SKILL.md > domain docs > trackers. Status: PROVISIONAL (only Mohamed marks APPROVED). This Skill adds execution safeguards and does not replace them.
 2. Inspect `git status`, the current branch, recent commits, and the files that will be affected. Do not overwrite, delete, or regenerate existing pages merely to make the task easier.
 3. Create or use a dedicated non-`main` branch for changes. Keep the original behavior intact unless the task explicitly changes it.
 4. Before editing, write down the requested outcome and the files expected to change. If a requirement is unknown, mark it as `PENDING` rather than inventing content, media, timestamps, translations, or measurements.
@@ -38,7 +38,7 @@ Do not silence an error by weakening the validator. If a dynamic route cannot be
 ## Change and deployment guardrails
 
 - Never commit secrets, tokens, passwords, student data, or private credentials.
-- Never publish to the live site or modify Cloudflare/Firebase settings without explicit approval for that deployment action.
+- Production only inside the newest explicit scope from Mohamed for that exact release/commit (D59 gates + his scoped approval; a general yes is never blanket permission). Never modify Cloudflare/Firebase settings, DNS, auth, D1 schema/data or secrets without separate explicit approval naming the exact impact.
 - Do not remove the existing `docs/SKILL.md`; do not merge this Skill into it unless specifically requested.
 - Keep generated or embedded assets unchanged unless the task specifically concerns them.
-- Before a commit, provide a short report containing: files changed, behavior changed, validator output, unresolved errors/warnings, and deployment status.
+- Before a commit, provide the complete copyable report (never short): files changed, behavior changed, validator/test output with counts, evidence paths, unresolved errors/warnings, NOT RUN items, and deployment status.

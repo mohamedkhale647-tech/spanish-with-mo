@@ -8,7 +8,7 @@ test('D62 teacher-shell dedup: dead declarations removed, ceiling held, canonica
  assert.ok((sh.match(/!important/g)||[]).length<=190,'!important ceiling (was 227)');
  assert.ok(sh.includes('--swm-navy:#0F2744')&&sh.includes('--swm-cream:#FAF8F3')&&sh.includes('--swm-gold:#C99A2E'));
  assert.ok(sh.includes('.shell .side{background:linear-gradient(180deg,var(--swm-navy),#0A1D33)!important'));
- assert.ok(sh.includes('.btn,.icon-btn,.chip{min-height:44px}'));
+ assert.ok(sh.includes('.icon-btn,.chip{min-height:44px}'));assert.ok(!sh.includes('.btn,.icon-btn,.chip{min-height'),'D80.1: .btn owned by design-system, not teacher-shell');
  assert.ok(sh.includes('@media(max-width:900px)')&&sh.includes('width:min(320px,calc(100vw - 56px))!important'));
  assert.ok(sh.includes('.stu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))'));
  assert.ok(sh.includes('.stu-h .ava,.stu-ava{flex:0 0 48px;width:48px;height:48px;aspect-ratio:1'));
@@ -16,7 +16,7 @@ test('D62 teacher-shell dedup: dead declarations removed, ceiling held, canonica
 test('D62 seven teacher areas: one static nav owner, original logo, d62 css, no hardcoded identity/group',()=>{
  const js=read('app/teacher-shell.js');assert.ok(!js.includes('nav.innerHTML'));
  for(const t of T){const h=read(`app/${t}/index.html`);
-  assert.ok(h.includes('teacher-shell.css?v=20270102-d80'),t+' d62 css');
+  assert.ok(h.includes('teacher-shell.css?v=20270102-d801'),t+' d62 css');
   const nav=h.match(/<nav class="nav"[^>]*>(.*?)<\/nav>/s)[1];
   assert.equal((nav.match(/aria-current="page"/g)||[]).length,1,t+' one current');
   assert.ok(h.includes('<img src="/assets/logo-mo.png'),t+' original logo');

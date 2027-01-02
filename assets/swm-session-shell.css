@@ -612,8 +612,8 @@ html[data-swm-theme="dark"] body.swm-libro-final :where(#s6,#s7) :where(.big,.fr
 #s2 .enlace-ziteboard{color:#0F2744;text-decoration:underline;text-decoration-color:#C99A2E;text-underline-offset:4px}
 #s1 button:focus-visible,#s2 button:focus-visible,#s1 a:focus-visible,#s2 a:focus-visible{outline:3px solid #C99A2E;outline-offset:3px}
 @media(max-width:640px){#s1 .preg-card,#s2 .preg-card,#s1 .uso-card,#s2 .uso-card,#s1 .carta,#s2 .carta{padding:16px}#s1 .pausas{grid-template-columns:1fr}#s1 .boton-reproducir{width:100%}#s2 .opcion{width:100%}}
-html[data-theme="dark"] #s1 .preg-card,html[data-theme="dark"] #s2 .preg-card,html[data-theme="dark"] #s1 .uso-card,html[data-theme="dark"] #s2 .uso-card,html[data-theme="dark"] #s1 .carta,html[data-theme="dark"] #s2 .carta,html[data-theme="dark"] #s2 .tabla-wrap{background:#000;color:#fff}
-html[data-theme="dark"] #s1 .preg-card .q,html[data-theme="dark"] #s2 .preg-card .q,html[data-theme="dark"] #s1 .q-pregunta,html[data-theme="dark"] #s2 .ejemplo{color:#fff}
+html[data-swm-theme="dark"] #s1 .preg-card,html[data-swm-theme="dark"] #s2 .preg-card,html[data-swm-theme="dark"] #s1 .uso-card,html[data-swm-theme="dark"] #s2 .uso-card,html[data-swm-theme="dark"] #s1 .carta,html[data-swm-theme="dark"] #s2 .carta,html[data-swm-theme="dark"] #s2 .tabla-wrap{background:#000;color:#fff}
+html[data-swm-theme="dark"] #s1 .preg-card .q,html[data-swm-theme="dark"] #s2 .preg-card .q,html[data-swm-theme="dark"] #s1 .q-pregunta,html[data-swm-theme="dark"] #s2 .ejemplo{color:#fff}
 @media print{#s1 .preg-card,#s2 .preg-card,#s1 .uso-card,#s2 .uso-card{box-shadow:none;break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){#s2 .opcion{transition:none;transform:none}}
 
@@ -640,9 +640,9 @@ html[data-theme="dark"] #s1 .preg-card .q,html[data-theme="dark"] #s2 .preg-card
 #s4 .retro{background:#FAF8F3;border-inline-start:5px solid #C99A2E;border-radius:14px;padding:12px 16px;color:#243447;line-height:1.6}
 #s4 button:focus-visible,#s4 a:focus-visible,#s4 summary:focus-visible{outline:3px solid #C99A2E;outline-offset:3px}
 @media(max-width:640px){#s4 .carta.lectura,#s4 .libro-lectura,#s4 .libro{padding:18px}#s4 .parrafo-lectura{grid-template-columns:1fr;gap:8px}#s4 .parrafo-num{width:34px;height:34px}#s4 .opcion{width:100%}#s4 .libro-cabecera{flex-direction:column;align-items:flex-start}}
-html[data-theme="dark"] #s4 .carta.lectura,html[data-theme="dark"] #s4 .libro-lectura,html[data-theme="dark"] #s4 .libro,html[data-theme="dark"] #s4 .card.pregunta{background:#000;color:#fff;border-color:#2b2b2b}
-html[data-theme="dark"] #s4 .parrafo-texto,html[data-theme="dark"] #s4 .libro-texto,html[data-theme="dark"] #s4 .preg{color:#fff}
-html[data-theme="dark"] #s4 .libro-leyenda,html[data-theme="dark"] #s4 .retro,html[data-theme="dark"] #s4 .libro-timer{background:#111;color:#E6EDF5}
+html[data-swm-theme="dark"] #s4 .carta.lectura,html[data-swm-theme="dark"] #s4 .libro-lectura,html[data-swm-theme="dark"] #s4 .libro,html[data-swm-theme="dark"] #s4 .card.pregunta{background:#000;color:#fff;border-color:#2b2b2b}
+html[data-swm-theme="dark"] #s4 .parrafo-texto,html[data-swm-theme="dark"] #s4 .libro-texto,html[data-swm-theme="dark"] #s4 .preg{color:#fff}
+html[data-swm-theme="dark"] #s4 .libro-leyenda,html[data-swm-theme="dark"] #s4 .retro,html[data-swm-theme="dark"] #s4 .libro-timer{background:#111;color:#E6EDF5}
 @media print{#s4 .carta.lectura,#s4 .libro-lectura,#s4 .card.pregunta{box-shadow:none;break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){#s4 .opcion{transition:none;transform:none}}
 
@@ -654,7 +654,7 @@ html[data-theme="dark"] #s4 .libro-leyenda,html[data-theme="dark"] #s4 .retro,ht
 .swm-lesson-actions button:focus-visible,.swm-lesson-actions a:focus-visible,.swm-lesson-switch a:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
 .swm-lesson-switch{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
 @media(max-width:640px){.swm-lesson-actions>*{flex:1 1 42%}.swm-lesson-switch a{flex:1}}
-html[data-theme="dark"] .swm-lesson-nav,body.dark .swm-lesson-nav{background:#0a0a0a;color:#fff;border-color:#333}html[data-theme="dark"] .swm-lesson-step,body.dark .swm-lesson-step{color:#fff}
+html[data-swm-theme="dark"] .swm-lesson-nav,body.dark .swm-lesson-nav{background:#0a0a0a;color:#fff;border-color:#333}html[data-swm-theme="dark"] .swm-lesson-step,body.dark .swm-lesson-step{color:#fff}
 @media(prefers-reduced-motion:reduce){.swm-lesson-bar i{transition:none}}
 
 /* 2026-12-29 batch2 lesson tokens */
@@ -662,12 +662,12 @@ html[data-theme="dark"] .swm-lesson-nav,body.dark .swm-lesson-nav{background:#0a
 .swm-lesson-nav{margin-inline:auto}
 [dir="rtl"] .swm-lesson-actions,[dir="rtl"] .swm-lesson-switch{direction:rtl}
 @media(max-width:768px){.swm-lesson-nav{margin-inline:12px}.swm-lesson-actions>*{flex:1 1 42%}}
-html[data-theme="dark"] .swm-lesson-actions a,html[data-theme="dark"] .swm-lesson-switch a{background:#111;color:#fff;border-color:#C99A2E}
+html[data-swm-theme="dark"] .swm-lesson-actions a,html[data-swm-theme="dark"] .swm-lesson-switch a{background:#111;color:#fff;border-color:#C99A2E}
 
 /* 2026-12-29 print Libro: paper is white even from night mode; controls stay on screen */
 @media print{
  @page{size:A4;margin:15mm 14mm 17mm}
- html,body.swm-libro-final,html[data-theme="dark"] body.swm-libro-final,html[data-swm-theme="dark"] body.swm-libro-final{background:#fff!important;color:#111!important}
+ html,body.swm-libro-final,html[data-swm-theme="dark"] body.swm-libro-final,html[data-swm-theme="dark"] body.swm-libro-final{background:#fff!important;color:#111!important}
  body.swm-libro-final :where(main,.wrap,.libro-shell){background:#fff!important;color:#111!important;max-width:none!important;width:auto!important;padding:0!important;margin:0!important;box-shadow:none!important}
  body.swm-libro-final :where(header.topbar,.stepbar,.menu-pasos,.swm-lesson-nav,.floating-dock,.swm-repaso-bar,.top-actions,.derecha,.swm-theme-float,.swm-theme-btn,.skip){display:none!important}
  body.swm-libro-final :where(section,article,details,.card,.carta,.bloque,.preg-card,.uso-card,.pv-reto,.turno,.libro,.libro-lectura){background:#fff!important;color:#111!important;border-color:#D8DEE6!important;box-shadow:none!important}
@@ -689,10 +689,10 @@ html[data-theme="dark"] .swm-lesson-actions a,html[data-theme="dark"] .swm-lesso
    seven sessions that had no Fecha; lesson nav night is true black. */
 .swm-fecha-hoy{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;background:#FAF8F3;color:#0F2744;border:1px solid #E2E8F0;font-weight:700;font-size:14px;white-space:nowrap}
 .swm-fecha-hoy time{font-variant-numeric:tabular-nums}
-html[data-theme="dark"] .swm-fecha-hoy,html[data-swm-theme="dark"] .swm-fecha-hoy,body.dark .swm-fecha-hoy{background:#000;color:#fff;border-color:#C99A2E}
-html[data-theme="dark"] .swm-lesson-nav,html[data-swm-theme="dark"] .swm-lesson-nav,body.dark .swm-lesson-nav{background:#000;color:#fff;border-color:#333}
-html[data-theme="dark"] .swm-lesson-actions button,html[data-theme="dark"] .swm-lesson-actions a,html[data-theme="dark"] .swm-lesson-switch a,html[data-swm-theme="dark"] .swm-lesson-actions button,html[data-swm-theme="dark"] .swm-lesson-actions a,html[data-swm-theme="dark"] .swm-lesson-switch a,body.dark .swm-lesson-actions button,body.dark .swm-lesson-actions a,body.dark .swm-lesson-switch a{background:#000;color:#fff;border-color:#C99A2E}
-html[data-theme="dark"] .swm-lesson-actions .swm-lesson-next,html[data-swm-theme="dark"] .swm-lesson-actions .swm-lesson-next,body.dark .swm-lesson-actions .swm-lesson-next{background:#fff;color:#0F2744;border-color:#fff}
+html[data-swm-theme="dark"] .swm-fecha-hoy,html[data-swm-theme="dark"] .swm-fecha-hoy,body.dark .swm-fecha-hoy{background:#000;color:#fff;border-color:#C99A2E}
+html[data-swm-theme="dark"] .swm-lesson-nav,html[data-swm-theme="dark"] .swm-lesson-nav,body.dark .swm-lesson-nav{background:#000;color:#fff;border-color:#333}
+html[data-swm-theme="dark"] .swm-lesson-actions button,html[data-swm-theme="dark"] .swm-lesson-actions a,html[data-swm-theme="dark"] .swm-lesson-switch a,html[data-swm-theme="dark"] .swm-lesson-actions button,html[data-swm-theme="dark"] .swm-lesson-actions a,html[data-swm-theme="dark"] .swm-lesson-switch a,body.dark .swm-lesson-actions button,body.dark .swm-lesson-actions a,body.dark .swm-lesson-switch a{background:#000;color:#fff;border-color:#C99A2E}
+html[data-swm-theme="dark"] .swm-lesson-actions .swm-lesson-next,html[data-swm-theme="dark"] .swm-lesson-actions .swm-lesson-next,body.dark .swm-lesson-actions .swm-lesson-next{background:#fff;color:#0F2744;border-color:#fff}
 @media(max-width:640px){.swm-fecha-hoy{font-size:13px;padding:6px 10px}}
 @media print{.swm-fecha-hoy{display:none}}
 
@@ -733,8 +733,8 @@ body.swm-libro-final section.carta{color:#243447!important}
 .swm-live-timers button{min-height:48px;padding:9px 16px;border-radius:999px;border:1.5px solid #E3C565;background:transparent;color:#F8F6EF;font:inherit;font-weight:750;font-size:15px;cursor:pointer}
 .swm-live-timers button:hover{background:rgba(227,197,101,.18)}
 .swm-live-timers .cuenta{font-variant-numeric:tabular-nums;font-weight:800;color:#E3C565;min-width:3.2em}
-html[data-theme="dark"] .swm-modebar,html[data-swm-theme="dark"] .swm-modebar,body.dark .swm-modebar{background:#000;border:1px solid #333}
-html[data-theme="dark"] .swm-live-focus,html[data-swm-theme="dark"] .swm-live-focus,body.dark .swm-live-focus{background:#000;border:1px solid #C99A2E}
+html[data-swm-theme="dark"] .swm-modebar,html[data-swm-theme="dark"] .swm-modebar,body.dark .swm-modebar{background:#000;border:1px solid #333}
+html[data-swm-theme="dark"] .swm-live-focus,html[data-swm-theme="dark"] .swm-live-focus,body.dark .swm-live-focus{background:#000;border:1px solid #C99A2E}
 @media(max-width:640px){.swm-modebar{margin-inline:12px}.swm-modebar a{flex:1 1 42%;justify-content:center}.swm-modebar-label{flex:1 1 100%}}
 @media print{.swm-modebar,.swm-live-focus{display:none!important}}
 /* Pass 4 axe: S06 "Meta de hoy" gold-dark on cream wash was 4.02:1. */
@@ -761,4 +761,4 @@ body .meta strong,body .meta b{color:#6E5410!important}
 }
 /* D67 dark: current mode pill is cream, so its text is navy. */
 html[data-swm-theme="dark"] .swm-modebar a[aria-current="page"],
-html[data-theme="dark"] .swm-modebar a[aria-current="page"]{color:#0F2744!important}
+html[data-swm-theme="dark"] .swm-modebar a[aria-current="page"]{color:#0F2744!important}

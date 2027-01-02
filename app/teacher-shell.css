@@ -135,16 +135,16 @@ html:not([data-swm-theme="dark"]) .crumb,html:not([data-swm-theme="dark"]) .sec{
 html:not([data-swm-theme="dark"]) .icon-btn,html:not([data-swm-theme="dark"]) .chip,html:not([data-swm-theme="dark"]) .selbar select,html:not([data-swm-theme="dark"]) .ctl select{color:var(--swm-navy)!important}
 html:not([data-swm-theme="dark"]) .chip.on{background:var(--swm-navy)!important;border-color:var(--swm-navy)!important;color:#fff!important}
 html:not([data-swm-theme="dark"]) .ava,html:not([data-swm-theme="dark"]) .stu-ava{background:var(--swm-gold)!important;color:var(--swm-navy)!important}
-.btn:focus-visible,.icon-btn:focus-visible,.chip:focus-visible,.shell .side .nav a:focus-visible,.shell .side .logout:focus-visible,.shell .side .logout-btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--swm-gold)!important;outline-offset:2px}
+.icon-btn:focus-visible,.chip:focus-visible,.shell .side .nav a:focus-visible,.shell .side .logout:focus-visible,.shell .side .logout-btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--swm-gold)!important;outline-offset:2px}
 html[data-swm-theme="dark"] body,html[data-swm-theme="dark"] .shell,html[data-swm-theme="dark"] .main,html[data-swm-theme="dark"] .content{background:#000!important;color:#fff!important}
 html[data-swm-theme="dark"] .top{background:#000!important;border-bottom:1px solid #333!important}
 html[data-swm-theme="dark"] .card,html[data-swm-theme="dark"] .cal-card,html[data-swm-theme="dark"] .side-card,html[data-swm-theme="dark"] .selbar,html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .stu,html[data-swm-theme="dark"] .msg{background:#0A0A0A!important;border-color:#333!important;color:#fff!important}
 @media(max-width:640px){
 .shell .side .nav a{min-height:48px}
-.btn,.icon-btn,.chip{min-height:44px}
+.icon-btn,.chip{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){
-.btn,.icon-btn,.chip{transition:none!important;transform:none!important}
+.icon-btn,.chip{transition:none!important;transform:none!important}
 }
 /* swm-teacher-print-visible-20261229: papel del profesor, sin shell ni noche */
 @media print{
@@ -187,8 +187,8 @@ html[data-swm-theme="dark"] .swm-breadcrumb [aria-current="page"]{color:var(--sw
 .search input,.swm-local-search input{flex:1 1 auto;min-width:0;width:auto;border:0;background:transparent;padding-inline:4px 8px;font-size:16px}
 html[data-swm-theme="dark"] .search,html[data-swm-theme="dark"] .swm-local-search{background:#0A0A0A;border-color:#333}
 #swm-theme-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
-.btn,.icon-btn,.chip,.tabs button,.tabs a,.actions-menu button,.nav a,button,a.btn{min-height:44px}
-.btn.sm,.chip.sm{min-height:44px;padding-block:10px}
+.icon-btn,.chip,.tabs button,.tabs a,.actions-menu button,.nav a,button{min-height:44px}
+.chip.sm{min-height:44px;padding-block:10px} /* D80.1: .btn/.btn.sm owned by DS */
 input,select,textarea{min-height:44px}
 .search button,#clearSearch{min-width:44px;min-height:44px}
 .shell .side .side-foot,.shell .side .foot{display:flex;flex-direction:column;gap:10px;padding:16px;border-top:1px solid rgba(255,255,255,.18)}

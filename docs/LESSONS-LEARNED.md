@@ -269,6 +269,16 @@ mobile assuming a burger; pages without one must restore their menu.
   collide across pages — scope or exclude variants. A dark-token block
   keyed on an attribute nothing sets (data-theme) is dead code that looks
   like coverage. Guard: tests/d80-design-system.test.mjs.
+- D80.1: a button-owner claim needs a parser guard, not comment
+  checks: 11 secondary sheets still redefined .btn after D80 because
+  the guard only sampled 3 files/strings. Variant rules in :where()
+  lose to later blanket dark link rules (white-on-gold) — owner
+  variants need real specificity. Dead theme selectors
+  ([data-theme=]) accumulate silently (170+) when only one file is
+  checked. Cache versions drift per page unless unified by batch
+  and asserted. A sync tool that crashes on a missing binary hides
+  207 files of drift; report MISSING-SOURCE and continue. Branch
+  names are DNS labels: ≤63 chars or Preview is invalid.
 - D81: un null de confirmacion de sesion sin causa es un defecto, no un mensaje.
   Distinguir red/401/503-DB/503-JWKS/pendiente en el contrato cliente-servidor con
   codigos, y nunca tumbar rutas DB-safe por falta de binding D1 en Preview.

@@ -106,7 +106,7 @@ html body :where(.grid,.cards,.kpis,.sessions-grid,.ia-grid){
 /* D80 authoritative button spec (single owner; theme/type/teacher/reference
    must not redefine .btn base or variants). Plain .btn = primary CTA;
    panel context (.content/.shell) plain .btn = surface, see reference.css. */
-html body :where(.btn,button.btn,a.btn,.button,.cta){
+html body .btn,html body button.btn,html body a.btn,html body .button,html body .cta{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:var(--swm-btn-h)!important;padding:var(--swm-btn-pad)!important;
   border:var(--swm-border-w) solid var(--swm-primary);border-radius:var(--swm-btn-radius)!important;
@@ -117,34 +117,48 @@ html body :where(.btn,button.btn,a.btn,.button,.cta){
 }
 html[data-swm-theme="dark"] body a.btn:not(.ghost):not(.secondary):not(.gold):not(.danger):not(.success),html[data-swm-theme="dark"] body button.btn:not(.ghost):not(.secondary):not(.gold):not(.danger):not(.success){background:#fff!important;border-color:#fff!important;color:#0F2744!important}
 html[data-swm-theme="dark"] body a.btn.ghost,html[data-swm-theme="dark"] body button.btn.ghost{background:#111!important;border-color:#3A3A3A!important;color:#fff!important}
-html body :where(.btn:hover,button.btn:hover,a.btn:hover){background:var(--swm-primary-hover)}
-html body :where(.btn:active,button.btn:active,a.btn:active){background:var(--swm-primary-active);transform:none}
-html body :where(.btn.secondary,.btn-secondary){background:var(--swm-secondary)!important;color:var(--swm-primary)!important;border-color:var(--swm-border)!important}
-html[data-swm-theme="dark"] body :where(.btn.secondary,.btn-secondary){color:#fff!important}
-html body :where(.btn.success,.btn-success){background:var(--swm-success-solid)!important;color:#fff!important;border-color:var(--swm-success-solid)!important}
-html body :where(.btn.success:hover,.btn-success:hover){background:var(--swm-success-hover)!important}
-html body :where(.btn.sm,button.btn.sm,a.btn.sm){min-height:var(--swm-btn-h-sm)!important;padding:8px 14px!important;font-size:14px!important}
-html body :where(.btn.navy,.btn.primary,.btn-primary,.cta-primary){
+html body .btn:hover,html body button.btn:hover,html body a.btn:hover{background:var(--swm-primary-hover)}
+html body .btn:active,html body button.btn:active,html body a.btn:active{background:var(--swm-primary-active);transform:none}
+html body .btn.secondary,html body .btn-secondary{background:var(--swm-secondary)!important;color:var(--swm-primary)!important;border-color:var(--swm-border)!important}
+html[data-swm-theme="dark"] body .btn.secondary,html[data-swm-theme="dark"] body .btn-secondary{color:#fff!important}
+html body .btn.success,html body .btn-success{background:var(--swm-success-solid)!important;color:#fff!important;border-color:var(--swm-success-solid)!important}
+html body .btn.success:hover,html body .btn-success:hover{background:var(--swm-success-hover)!important}
+html body .btn.sm,html body .btn.small,html body .btn-sm,html body button.btn.sm,html body a.btn.sm{min-height:var(--swm-btn-h-sm)!important;padding:8px 14px!important;font-size:14px!important}
+html body .btn.lg,html body button.btn.lg,html body a.btn.lg{min-height:54px!important;padding:14px 28px!important;font-size:16px!important}
+html body .btn.wide{width:100%}
+html body .btn:focus-visible,html body button.btn:focus-visible,html body a.btn:focus-visible{outline:3px solid var(--swm-focus)!important;outline-offset:2px!important}
+html body .btn.secondary:hover,html body .btn-secondary:hover{background:var(--swm-border)!important}
+html body .btn.secondary:active,html body .btn-secondary:active{background:var(--swm-border-strong)!important}
+html body .btn.ghost:active,html body .btn.outline:active{background:var(--swm-border)!important}
+html body .btn.gold:active,html body .btn.accent:active,html body .btn-gold:active{background:#A67C1B!important;border-color:#A67C1B!important}
+html body .btn.danger:active,html body .btn-destructive:active{background:#7A271A!important;border-color:#7A271A!important}
+html body .btn.success:active,html body .btn-success:active{background:#0E4630!important;border-color:#0E4630!important}
+html[data-swm-theme="dark"] body .btn.secondary,html[data-swm-theme="dark"] body .btn-secondary{background:#1A1A1A!important;border-color:#3A3A3A!important}
+html[data-swm-theme="dark"] body .btn.secondary:hover,html[data-swm-theme="dark"] body .btn-secondary:hover{background:#262626!important}
+html[data-swm-theme="dark"] body .btn.ghost:hover,html[data-swm-theme="dark"] body .btn.outline:hover{background:#1A1A1A!important}
+html[data-swm-theme="dark"] body .btn.gold,html[data-swm-theme="dark"] body .btn.accent,html[data-swm-theme="dark"] body .btn-gold{background:#E3C565!important;border-color:#E3C565!important;color:#0F2744!important}
+html[data-swm-theme="dark"] body .btn.gold:hover,html[data-swm-theme="dark"] body .btn.accent:hover,html[data-swm-theme="dark"] body .btn-gold:hover{background:#C99A2E!important;border-color:#C99A2E!important}
+html body .btn.navy,html body .btn.primary,html body .btn-primary,html body .cta-primary{
   background:var(--swm-primary)!important;color:var(--swm-bg)!important;border-color:var(--swm-primary)!important;
 }
-html[data-swm-theme="dark"] body :where(.btn.navy,.btn.primary,.btn-primary,.cta-primary){color:#0F2744!important}
-html body :where(.btn.gold,.btn.accent,.btn-gold){
+html[data-swm-theme="dark"] body .btn.navy,html[data-swm-theme="dark"] body .btn.primary,html[data-swm-theme="dark"] body .btn-primary,html[data-swm-theme="dark"] body .cta-primary{color:#0F2744!important}
+html body .btn.gold,html body .btn.accent,html body .btn-gold{
   background:var(--swm-accent)!important;color:#0F2744!important;border-color:var(--swm-accent)!important;
 }
-html body :where(.btn.ghost,.btn.outline,.btn-secondary,.ghost){
+html body .btn.ghost,html body .btn.outline{
   background:var(--swm-surface)!important;color:var(--swm-primary)!important;border-color:var(--swm-border-strong)!important;
 }
-html body :where(.btn.danger,.btn-destructive,.destructive){
+html body .btn.danger,html body .btn-destructive,html body .destructive{
   background:var(--swm-danger)!important;color:#fff!important;border-color:var(--swm-danger)!important;
 }
-html body :where(.btn.danger:hover,.btn-destructive:hover){background:var(--swm-danger-hover)!important}
-html body :where(.btn:hover,button.btn:hover,a.btn:hover){transform:translateY(-1px)}
-html body :where(.btn.gold:hover,.btn.accent:hover,.btn-gold:hover){background:#B8891F!important;border-color:#B8891F!important}
-html body :where(.btn.ghost:hover,.btn.outline:hover,.btn-secondary:hover){background:var(--swm-secondary)!important}
-html body :where(.btn:disabled,.btn[disabled],.btn[aria-disabled="true"],button:disabled){
+html body .btn.danger:hover,html body .btn-destructive:hover{background:var(--swm-danger-hover)!important}
+html body .btn:hover,html body button.btn:hover,html body a.btn:hover{transform:translateY(-1px)}
+html body .btn.gold:hover,html body .btn.accent:hover,html body .btn-gold:hover{background:#B8891F!important;border-color:#B8891F!important}
+html body .btn.ghost:hover,html body .btn.outline:hover{background:var(--swm-secondary)!important}
+html body .btn:disabled,html body .btn[disabled],html body .btn[aria-disabled="true"],html body button:disabled{
   opacity:.58;cursor:not-allowed;transform:none;pointer-events:none;
 }
-html body :where(.btn[aria-busy="true"],button[aria-busy="true"]){cursor:progress;opacity:.78}
+html body .btn[aria-busy="true"],html body button[aria-busy="true"]{cursor:progress;opacity:.78}
 html body :where(.icon-btn,.swm-icon-btn){display:inline-flex;align-items:center;justify-content:center;
   width:var(--swm-touch);height:var(--swm-touch);min-width:var(--swm-touch);min-height:var(--swm-touch);padding:0!important;
   border-radius:var(--swm-btn-radius);cursor:pointer}
@@ -240,7 +254,7 @@ html body :where(.skip-link:focus,.skip:focus){top:0}
   html body :where(main>section,.section){padding-block:32px}
   html body :where(.card,.panel,.box,.tile,.kpi,.subcard,.scard){padding:16px;border-radius:14px}
   html body :where(.grid,.cards,.kpis,.sessions-grid,.ia-grid){grid-template-columns:1fr;gap:12px}
-  html body :where(.btn,button.btn,a.btn){min-height:48px;padding-inline:16px}
+  html body .btn,button.btn,a.btn{min-height:48px;padding-inline:16px}
   html body :where(.brand img,.ia-brand img,.logo img,img.logo,img[src*="logo-mo"],img[src*="favicon-mo"]){
     width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;flex-basis:36px;
   }
@@ -248,7 +262,7 @@ html body :where(.skip-link:focus,.skip:focus){top:0}
 @media(max-width:430px){
   html body :where(.wrap,.container,.ia-main,.libro-shell,.container-libro){padding-inline:16px}
   html body :where(th,td){padding:10px}
-  html body :where(.btn,button.btn,a.btn){font-size:15px!important}
+  html body .btn,button.btn,a.btn{font-size:15px!important}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -256,7 +270,7 @@ html body :where(.skip-link:focus,.skip:focus){top:0}
 }
 @media print{
   html body{background:#fff!important;color:#000}
-  html body :where(.btn,.mobile-nav,.ia-mobile,.bottom-nav){box-shadow:none!important}
+  html body .btn,.mobile-nav,.ia-mobile,.bottom-nav{box-shadow:none!important}
 }
 
 /* D49B · textbook + learning-flow presentation (presentation only).

@@ -403,3 +403,106 @@ que D79 realmente implementa: **Implemented (native)**. WAAPI
 `Element.animate`, Popover API y View Transitions fueron solo
 **Consulted** (grep en el motor: 0 usos); no describirlos como
 implementados. axe-core es MPL-2.0 y se usa sin modificar, dev-only.
+
+## §S Auditoría D80.1 (2027-01-02) — clasificación y verificación
+
+Método: lectura completa de este catálogo + grep de uso real en el repo
+(fuera de `docs/`) + verificación web de licencia/URL oficial para los
+seis recursos nombrados. Nada se instaló en D80.1. Presencia en el
+catálogo ≠ uso (regla §L vigente).
+
+### Clasificación de entradas
+- **Proyectos open source reales (código)**: ui-ux-pro-max-skill, Lucide,
+  Playwright, axe-core, Lighthouse, Paged.js, WeasyPrint, LanguageTool,
+  spaCy, ESLint, Prettier, html-validate, Stylelint, ts-fsrs, Pa11y,
+  Open edX, Moodle, shadcn/ui, Radix, H5P, FullCalendar, Schedule-X,
+  TOAST UI Calendar, Easy!Appointments, Tabler/AdminLTE, Kolibri,
+  Canvas LMS, AutoAnimate, Floating UI, Motion (core), NumberFlow,
+  Magic UI, dnd kit, bezier-easing, Affect, Learning with Texts.
+  De todos ellos, **instalados de verdad solo dev-only** (package.json):
+  @playwright/test 1.66.1, @axe-core/playwright 4.14.1, eslint, prettier,
+  stylelint(+config), html-validate, ts-fsrs (prototipo). Ninguna
+  dependencia de producción; el sitio sigue vanilla sin bundle.
+- **Estándares / especificaciones (no son proyectos OSS)**: WCAG, CEFR/PCIC,
+  SM-2/Leitner (algoritmo publicado), CSS/WAAPI/Popover/View Transitions
+  (plataforma web nativa, sin licencia de terceros).
+- **Documentación / patrones de diseño (adaptar idea, no código)**:
+  GOV.UK Design System (código MIT, uso como patrón), USWDS, Open Props
+  (MIT, idea de escala), Babbel/Busuu/Khan/Coursera (productos
+  comerciales, solo referencia UX), Base44 (referencia visual del owner).
+- **Contenido con licencia propia (no código)**: Tatoeba (CC BY 2.0 FR
+  por frase), Common Voice (CC0), Wiktionary/wiktextract (CC BY-SA 4.0,
+  share-alike: no copiar definiciones al contenido comercial sin revisión).
+- **Comercial / hosted / de pago**: Discord (propietario, §G), Motion+
+  (licencia de pago aparte del core MIT), FullCalendar Premium,
+  Schedule-X premium plugins, Cal.com (prod cerrado; Cal.diy MIT no-prod),
+  Magic UI Pro, Affect Pro, React Bits / Animate UI (MIT + Commons
+  Clause: no vender/redistribuir como componentes).
+- **Rechazados (registrados, no usar)**: Pa11y (duplica axe), Liquid Glass
+  React, bezier-easing como dependencia, TOAST UI Calendar (archivado
+  2022), Easy!Appointments/Cal.com como plataforma, Open edX/Moodle/Canvas
+  como plataforma/código (copyleft + stack incompatible), Motion como
+  dependencia, paquete JS de Lucide, mobile-agent-testers.
+- **Propio (no externo)**: AGENTS.md, assets/swm-plugins.js.
+
+### Seis verificados (2027-01-02, fuentes oficiales)
+| Recurso | URL oficial | Licencia verificada | Uso real en repo | Estado |
+|---|---|---|---|---|
+| AutoAnimate | github.com/formkit/auto-animate | MIT | 0 imports; no está en package.json | Consulted, NOT installed/approved |
+| Floating UI | github.com/floating-ui/floating-ui | MIT | 0 imports; no está en package.json | Consulted, NOT adopted |
+| Motion | github.com/motiondivision/motion | MIT core; Motion+ pago aparte | 0 imports (solo menciones en comentarios CSS) | Rejected |
+| Lucide | github.com/lucide-icons/lucide | ISC; iconos derivados de Feather: MIT (Cole Bemis) | SVG inline tipo Lucide en todo el sitio; paquete JS no instalado | Recommended inline-only |
+| Playwright | github.com/microsoft/playwright | Apache-2.0 | devDependency @playwright/test 1.66.1; tests/*.spec.mjs + QA D80.1 | Installed dev-only |
+| axe-core | github.com/dequelabs/axe-core | MPL-2.0 (sin modificar, dev-only) | devDependency @axe-core/playwright 4.14.1; journeys + QA D80.1 | Installed dev-only |
+
+### Cuestiones de licencia/atribución SIN resolver (explícitas)
+1. **Lucide/Feather procedencia por icono**: los SVG inline del sitio no
+   llevan aviso ISC/MIT en código y la procedencia exacta por icono sigue
+   SIN VERIFICAR (ya registrado en Brief register). Antes de afirmar
+   subset aprobado: inventario por icono + avisos ISC (Lucide) y MIT
+   (Feather/Cole Bemis) donde aplique. No resuelto en D80.1.
+2. **Fuentes Google** (Newsreader/Archivo/Tajawal/IBM Plex Sans Arabic vía
+   fonts.googleapis.com): licencias OFL de cada familia no registradas
+   en este catálogo; verificar y registrar antes de self-hosting.
+3. **Fotos Pexels**: crédito «Foto: Autor · Pexels» por página (regla
+   AGENTS); inventario completo de créditos no auditado en D80.1.
+4. **Wiktionary CC BY-SA**: cualquier copia de definiciones al contenido
+   comercial exige revisión share-alike previa; hoy solo verificación.
+5. **H5P**: licencia mixta GPL/MIT por tipo de contenido; solo patrones,
+   runtime rechazado; no reutilizar código sin revisar el tipo concreto.
+6. **Commons Clause** (React Bits/Animate UI): estudio de patrón sí;
+   redistribuir/vender componentes no.
+
+### §S.1 Hallazgos adicionales de la auditoría independiente (2027-01-02)
+Verificados por grep en el repo (fuera de docs/):
+- **Bundle legacy** `app/assets/app.20261208T0332-dash.js` (1.6 MB):
+  contiene código real de React + Lucide y referencia a Google Tag
+  Manager; ninguna página lo referencia, pero `.assetsignore` no
+  excluye `app/assets/`, así que se sirve como asset público. Sin
+  avisos de licencia. Mayor hueco de atribución del árbol: decidir
+  borrado (con aprobación) o avisos completos.
+- **Modelos Workers AI en `src/worker.js`**: además de
+  `@cf/openai/whisper`, se llaman `@cf/meta/llama-3.1-8b-instruct`,
+  `@cf/baai/bge-m3` y `@cf/myshell-ai/melotts` sin fila en este
+  catálogo; cada uno tiene licencia/términos propios y flujo de datos
+  de alumnos con política del propietario aún abierta (igual que
+  Whisper). Registrar filas antes de cualquier afirmación de cierre.
+- **Fuentes autoalojadas** en `assets/fonts.css` (base64 @font-face:
+  IBM Plex Sans Arabic, Inter, Literata, Spectral, Noto Naskh Arabic)
+  sin texto de licencia en el árbol; si son OFL, la redistribución
+  exige acompañar la licencia. Newsreader/Archivo vía Google Fonts
+  tampoco tienen fila de licencia; el @import en runtime es una
+  dependencia de servicio alojado (privacidad/rendimiento).
+- **Servicios alojados/propietarios usados sin fila**: Firebase
+  Auth/Firestore, Cloudflare Workers/D1/KV/Workers AI, Google Fonts,
+  YouTube, Pexels/Unsplash/Wikimedia (créditos en es/creditos/),
+  WhatsApp wa.me, Ziteboard. Deben entrar como externos/propietarios.
+- **Filas obsoletas**: tabla inicial 1–16 y registro 2026-12-29
+  contradicen el estado instalado actual (Playwright/axe
+  «no instalado», html-validate, Lucide «con aviso»); §O/D79/§S
+  mandan. Renovate/Dependabot: el disparador «primer lockfile» ya
+  ocurrió (package-lock.json, 128 paquetes). ts-fsrs es devDependency
+  fijada, no solo «study». Stylelint falta en la tabla inicial.
+- Licencias transitivas del lockfile (MIT×86, Apache-2.0×16, ISC×8,
+  BSD×9, MPL-2.0×2, otras) no catalogadas; dev-only, aceptable, pero
+  MPL-2.0 debe permanecer sin modificar.

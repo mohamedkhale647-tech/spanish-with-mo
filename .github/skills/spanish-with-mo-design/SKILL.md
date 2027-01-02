@@ -13,11 +13,15 @@ Report: checks run with counts, evidence file paths, NOT RUN/SKIPPED explicit, r
 
 ## D80 button/icon standard (2027-01-02, PROVISIONAL)
 - One button owner `assets/swm-design-system.css`: plain `.btn`=primary,
-  panel plain `.btn`=surface (reference.css variant-excluded); variants
-  navy/gold/secondary/ghost/success/danger(#B42318 both themes)/sm/icon-btn;
+  panel plain `.btn`=surface (`assets/swm-reference.css` variant-excluded,
+  the only allowed component context); variants navy/gold/secondary/ghost/
+  success/danger(#B42318 both themes)/sm(+small alias)/lg/wide/icon-btn;
   48px, sm/icon 44px, radius 12, weight 700, contrast >=4.5 both themes.
-- Never redefine `.btn` in theme/type/teacher-shell; never blanket-repaint
-  buttons in dark mode. Dark attr `data-swm-theme` only.
+- Never redefine shared `.btn` base/variants in any secondary sheet
+  (theme/type/ia/home/contract/reference/pages/panel/teacher-shell/student/
+  teacher-bi); component contexts only (layout/sizing, documented). Never
+  blanket-repaint buttons in dark mode. Dark attr `data-swm-theme` only
+  (`[data-theme=]` is dead: JS never sets it — D80.1 removed 170+ selectors).
 - Icons Lucide inline: 24 viewBox, stroke 2 round, currentColor, 16/20/24,
   `.swm-icon-dir` RTL flip, no emoji icons, icon-only = accessible name.
 - Generic classes (.sub/.chip) must exclude component variants.

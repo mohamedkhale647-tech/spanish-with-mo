@@ -182,3 +182,11 @@ primary/navy/gold/secondary/ghost/success/danger/sm/icon-btn, 48/44px,
 contraste verificado claro+oscuro. Iconos Lucide inline 24/stroke2/
 currentColor 16/20/24, sin emoji-icono. Nada de redefinir `.btn` fuera
 del dueño ni repintado nocturno global. Detalle: `docs/DESIGN_SYSTEM.md`.
+
+## Design system D80.1 (2027-01-02)
+Dueño único de botones reforzado con tests que parsean CSS real:
+ninguna hoja secundaria redefine `.btn` compartido ni repinta de
+noche; variantes primary/gold/secondary/ghost/success/danger/
+sm/small/lg/wide/icon-btn, estados completos, AA ≥4.5 claro+oscuro.
+`[data-theme=]` muerto prohibido; solo `data-swm-theme`. Detalle y
+evidencia: `docs/DESIGN_SYSTEM.md` §D80.1 + `docs/evidence/d80.1/`.

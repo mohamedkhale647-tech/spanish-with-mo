@@ -64,6 +64,9 @@ function transform(rel, text) {
     const media = [["assets/logo-mo.png", "image/png"],
       ...[1, 2, 3, 4, 5, 6, 7, 8].map(i => [`assets/home-sesion-${i}.jpg`, "image/jpeg"])];
     for (const [f, mime] of media) {
+      // D80.1: missing owner binaries (logo/photos not in repo) must not
+      // crash the whole sync; keep the reference and report the gap.
+      if (!existsSync(join(root, f))) { console.log(`MISSING-SOURCE ${f}`); continue; }
       const uri = `data:${mime};base64,${readFileSync(join(root, f)).toString("base64")}`;
       text = text.split(`"/${f}"`).join(`"${uri}"`);
     }
@@ -96,6 +99,7 @@ for (const rel of [...new Set(jobs)]) {
 }
 // Stubs sintéticos (fuente en preview/, servidos en public/assets/).
 for (const stubName of ["preview-student-firebase-stub.js", "preview-firebase-stub.js", "visitas.js"]) {
+  if (!existsSync(join(root, "preview", stubName))) { drift++; console.log(`MISSING-SOURCE preview/${stubName}`); continue; }
   const want = readFileSync(join(root, "preview", stubName), "utf8");
   const dst = join(root, "public/assets", stubName);
   if (!existsSync(dst) || readFileSync(dst, "utf8") !== want) {
@@ -106,6 +110,7 @@ for (const stubName of ["preview-student-firebase-stub.js", "preview-firebase-st
 }
 for (const bin of ["assets/logo-mo.png", "assets/s07-foto-compartida.webp"]) {
   const src=join(root,bin),dst=join(root,"public",bin);
+  if(!existsSync(src)){drift++;console.log(`MISSING-SOURCE ${bin}`);continue;}
   if(!existsSync(dst)||!readFileSync(src).equals(readFileSync(dst))){drift++;if(check)console.log(`DRIFT ${bin}`);else{mkdirSync(dirname(dst),{recursive:true});writeFileSync(dst,readFileSync(src));written++;console.log(`SYNC ${bin}`);}} }
 console.log(check ? `check drift=${drift}` : `sync written=${written} drift=${drift}`);
 process.exit(check && drift ? 1 : 0);

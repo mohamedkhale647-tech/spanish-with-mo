@@ -3,12 +3,20 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSy
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 const root = new URL("..", import.meta.url).pathname,
-  check = process.argv.includes("--check");
+  args = process.argv.slice(2),
+  check = args.includes("--check");
+if (args.some(a => a !== "--check")) {
+  console.error("usage: node tools/sync-skills.mjs [--check]");
+  process.exit(2);
+}
 let drift = 0,
   n = 0;
 for (const name of readdirSync(join(root, ".agents/skills"))) {
   const src = join(root, ".agents/skills", name, "SKILL.md");
-  if (!existsSync(src)) continue;
+  if (!existsSync(src)) { drift++; console.log("DRIFT missing-canonical", name); continue; }
+  for (const f of readdirSync(join(root, ".agents/skills", name))) {
+    if (f !== "SKILL.md") { drift++; console.log("DRIFT canonical-extra-file", name + "/" + f); }
+  }
   n++;
   const dst = join(root, ".github/skills", name, "SKILL.md");
   const a = readFileSync(src, "utf8");

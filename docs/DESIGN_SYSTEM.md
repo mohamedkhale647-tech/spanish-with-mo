@@ -43,3 +43,28 @@ estándar obligatorio en `.agents/skills/swm-premium-ui-interactions/SKILL.md`.
   (never `data-theme`).
 - Class collisions are defects: generic `.sub`/`.chip` rules must exclude
   component variants (`.sub.ready`, interactive chips >=44px).
+
+## D80.1 complete repair (2027-01-02, local branch, NOT merged/production)
+- Single button owner enforced by real CSS-parsing tests
+  (`tests/d80-design-system.test.mjs`, 15/15): no secondary sheet
+  (theme/type/ia/home/contract/reference/pages/panel/teacher-shell/
+  student/teacher-bi) may redefine shared `.btn` base/variants/states
+  or blanket-repaint `.btn` in dark mode. Component contexts kept and
+  documented: panel plain `.btn`=surface (reference, variant-excluded),
+  hero/reserva/access layout, `.btn.is-locked`, session timer buttons,
+  print hiding.
+- Variants: primary/navy, gold, secondary, ghost/outline, success
+  #176B4D, danger #B42318, sm/small 44px, lg 54px (hero/reserva CTA),
+  wide, icon-btn 44×44. States: hover/active/focus-visible/disabled/
+  aria-disabled/aria-busy. AA contrast ≥4.5 asserted for 11 colour
+  pairs light+dark. Variant rules use plain selectors (not `:where`)
+  so the theme dark blanket link rule cannot repaint them
+  (white-on-gold regression caught by browser QA and fixed).
+- Dead `[data-theme="dark"]` selectors removed everywhere
+  (student 127, session-shell 35, pages, ia); JS sets only
+  `data-swm-theme`. Dead layers `swm-v3.css`/`swm-design.css` deleted.
+- Cache unified `20270102-d801` for all changed design assets
+  (322 refs, 99 files; DS imported once per sheet at same version).
+- Evidence: `docs/evidence/d80.1/` (before/after screenshots 390/1440
+  light/dark/RTL, browser JSON 13 routes × 6 widths, axe, hashes).
+  Owner acceptance pending.

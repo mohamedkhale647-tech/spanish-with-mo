@@ -48,8 +48,8 @@ test("D49 canonical tokens, compact type, logo, controls, themes", () => {
 });
 
 test("D49 design layer reaches real route families and Preview sync", () => {
-  assert.ok(read("assets/swm-type.css").startsWith('@import url("/assets/swm-design-system.css?v=20261230-d60");'));
-  assert.ok(read("assets/swm-theme.css").startsWith('@import url("/assets/swm-design-system.css?v=20261230-d60");'));
+  assert.ok(read("assets/swm-type.css").startsWith('@import url("/assets/swm-design-system.css?v=20270102-d801");'));
+  assert.ok(read("assets/swm-theme.css").startsWith('@import url("/assets/swm-design-system.css?v=20270102-d801");'));
   assert.equal(read("public/assets/swm-design-system.css"), css);
   assert.ok(read("tools/sync-preview-public.mjs").includes('"assets/swm-design-system.css"'));
   const files = htmlFiles();

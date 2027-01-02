@@ -682,7 +682,7 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
 })();
 
 /* swm-ia-redesign-20261230 loader */
-(function(){if(window.__swmIALoad)return;window.__swmIALoad=1;if(location.pathname.indexOf('/app/')===0)return; /* D34: IA is student-only, never teacher */if(!document.querySelector('link[href*="swm-ia.css"]')){var c=document.createElement('link');c.rel='stylesheet';c.href='/assets/swm-ia.css?v=20270102-d80r4';document.head.appendChild(c)}if(!document.querySelector('script[src*="swm-ia.js"]')){var s=document.createElement('script');s.src='/assets/swm-ia.js?v=20270102-d80r4';s.async=false;document.head.appendChild(s)}})();
+(function(){if(window.__swmIALoad)return;window.__swmIALoad=1;if(location.pathname.indexOf('/app/')===0)return; /* D34: IA is student-only, never teacher */if(!document.querySelector('link[href*="swm-ia.css"]')){var c=document.createElement('link');c.rel='stylesheet';c.href='/assets/swm-ia.css?v=20270102-d801';document.head.appendChild(c)}if(!document.querySelector('script[src*="swm-ia.js"]')){var s=document.createElement('script');s.src='/assets/swm-ia.js?v=20270102-d80r4';s.async=false;document.head.appendChild(s)}})();
 
 /* D80: dynamic footer year (owner directive 2027-01-02 supersedes fixed 2026) */
 (function(){function y(){var n=new Date().getFullYear();document.querySelectorAll('[data-swm-year]').forEach(function(e){e.textContent=n;});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',y);else y();})();

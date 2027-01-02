@@ -1,4 +1,4 @@
-@import url("/assets/swm-design-system.css?v=20270102-d80r3");
+@import url("/assets/swm-design-system.css?v=20270102-d801");
 /* Day = white+marine reference. Night = true black, white text. */
 :root{--swm-marine:#0F2744;--swm-deep:#082F55;--swm-soft:#EAF1F8;--swm-paper:#F8F7F3;--swm-white:#fff;--swm-line:#E3E7EC;--swm-ink:#243447}
 .swm-theme-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--swm-line);background:#fff;color:var(--swm-marine);border-radius:999px;padding:8px 14px;font:600 13px 'Archivo',system-ui,sans-serif;cursor:pointer;white-space:nowrap;min-height:44px}
@@ -53,9 +53,9 @@ img,video,iframe{max-width:100%}
 body{line-height:1.55}
 h1,h2,h3{line-height:1.15;text-wrap:balance}
 p,li,td{overflow-wrap:anywhere}
-button,.btn,input,select,textarea{min-height:var(--swm-tap)}
+button,input,select,textarea{min-height:var(--swm-tap)}
 input,select,textarea{font-size:16px}
-button:disabled,.btn:disabled{opacity:.55;cursor:not-allowed}
+button:disabled{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--swm-focus);outline-offset:2px}
 html[data-swm-theme="dark"] :focus-visible{outline-color:#fff}
 [dir="rtl"],.ar{font-family:'IBM Plex Sans Arabic','Archivo',system-ui,sans-serif;
@@ -74,7 +74,7 @@ html[data-swm-theme="dark"] body button:not(.btn):not(.swm-theme-btn):not(.swm-b
 html[data-swm-theme="dark"] .swm-theme-btn :where(span,b,strong,small){color:inherit!important}
 html[data-swm-theme="dark"] body :where(a.back,.preview-entrar,.ar-btn){background:#fff!important;color:#0F2744!important;border-color:#C99A2E!important}
 html[data-swm-theme="dark"] body .preview-wa{background:#C99A2E!important;color:#0F2744!important;border-color:#C99A2E!important}
-html[data-swm-theme="dark"] body :where(.btn.ghost,.pill,.tag,.chip,.badge,.subcard,.ar){background:#111!important;color:#fff!important;border-color:#3a3a3a!important}
+html[data-swm-theme="dark"] body :where(.pill,.tag,.chip,.badge,.subcard,.ar){background:#111!important;color:#fff!important;border-color:#3a3a3a!important}
 html[data-swm-theme="dark"] body :where(.chip.on,.badge-lock,.lock,.snum){background:#fff!important;color:#000!important;border-color:#fff!important}
 html[data-swm-theme="dark"] body :where(.credit,.ssteps,.stag){color:#c9d4e2!important}
 html[data-swm-theme="dark"] body .kicker{color:#E9CE7A!important}
@@ -136,7 +136,6 @@ html[data-swm-theme="dark"] body :where(.course,.scard){background:#111!importan
  .chips{gap:8px!important}
  .chip{min-height:44px;padding:10px 14px!important}
  .pill{min-height:44px}
- .btn{min-height:48px}
  input,select,textarea{width:100%;max-width:100%;font-size:16px;min-height:48px}
  footer{flex-direction:column;align-items:flex-start!important;gap:12px!important}
  footer a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
@@ -192,7 +191,7 @@ html[data-swm-theme="dark"] body header .pill,
 html[data-swm-theme="dark"] body .swm-top .pill{background:#111!important;color:#fff!important;border:1px solid #3a3a3a!important;font-weight:700}
 /* Resto de la portada: nada desvanecido de dia, nada invisible de noche */
 html:not([data-swm-theme="dark"]) body :where(.level .soon small,.subcard span,.ssteps,.credit,.muted,.sub:not(.ready)){color:#4A6076!important;opacity:1!important}
-html:not([data-swm-theme="dark"]) body .num{color:#5B84AD!important}
+html:not([data-swm-theme="dark"]) body .num{color:#40648F!important}
 html:not([data-swm-theme="dark"]) body .subcard.off{opacity:.8}
 html:not([data-swm-theme="dark"]) body :where(.tag,.chip){background:#fff!important;color:#0F2744!important;border-color:#B9CBDE!important;font-weight:600}
 html:not([data-swm-theme="dark"]) body .chip.on{background:#0F2744!important;color:#fff!important}
@@ -383,7 +382,6 @@ html body header .menu{flex-wrap:wrap;justify-content:flex-end}
  html body .top .btn,html body .top .logout-top{flex:1 1 auto;min-height:48px}
  html body .row .btn{flex:1 1 100%;min-height:48px}
  html body .selrow .chip,html body .selrow .btn{flex:1 1 auto}
- html body .btn{min-height:48px}
 }
 /* Noche negra real, misma estructura */
 html[data-swm-theme="dark"] body{background:#000;color:#fff}

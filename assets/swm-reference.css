@@ -52,15 +52,10 @@ body{background:var(--ref-bg)!important;color:var(--ref-ink)}
 .chip.ok{background:var(--ref-green-soft);color:var(--ref-green)}
 /* Buttons: spec owned by swm-design-system.css (D80). Panel context only:
    plain .btn = surface; variants keep DS colours (danger stays red). */
-.btn{min-height:44px;border-radius:var(--ref-r-sm)!important;font-weight:700;box-shadow:none!important}
 .btn:not(.navy):not(.primary):not(.gold):not(.danger):not(.success):not(.ghost):not(.secondary){
  border:1px solid var(--ref-line)!important;background:var(--ref-card)!important;color:var(--ref-navy)!important}
 .btn:not(.navy):not(.primary):not(.gold):not(.danger):not(.success):hover{border-color:var(--ref-gold)!important}
 html[data-swm-theme="dark"] body .btn:not(.navy):not(.primary):not(.gold):not(.danger):not(.success):not(.ghost):not(.secondary){background:var(--ref-card)!important;color:var(--ref-navy)!important;border-color:var(--ref-line)!important}
-.btn.gold{background:var(--ref-gold)!important;border-color:var(--ref-gold)!important;color:#0F2744!important}
-.btn.navy{background:var(--ref-navy)!important;color:#FAF8F3!important;border-color:var(--ref-navy)!important}
-html[data-swm-theme="dark"] .btn.navy{background:var(--ref-gold)!important;color:#0F2744!important}
-.btn[disabled],.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--ref-gold);outline-offset:2px}
 /* Quick actions row (reference header actions) */
 .quick{display:flex;flex-wrap:wrap;gap:10px;margin-block:14px}

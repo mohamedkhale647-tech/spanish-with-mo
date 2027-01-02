@@ -53,8 +53,7 @@ html[data-swm-theme="dark"] .top #swm-theme-btn{background:#111;color:#fff;borde
 .top{backdrop-filter:saturate(1.4) blur(10px);background:rgba(255,255,255,.92)!important;box-shadow:0 1px 0 var(--swm-line)}
 .kpi,.card,.item,.nivel,.stu{border-radius:var(--radius-3)!important;box-shadow:var(--shadow-2)}
 .kpi{border-top:4px solid var(--swm-gold)!important}
-.btn{border-radius:var(--radius-2)!important;min-height:44px}
-.btn.gold{background:var(--swm-gold)!important;color:var(--swm-navy)!important;border-color:var(--swm-gold)!important}
+/* D80.1: .btn/.btn.gold owned by swm-design-system.css. */
 h1{letter-spacing:-.02em}
 html[data-swm-theme="dark"] .kpi,html[data-swm-theme="dark"] .card{box-shadow:none}
 @media(max-width:760px){
@@ -101,7 +100,6 @@ html[data-swm-theme="dark"] .swm-gresults a[aria-selected="true"]{background:#17
 
 /* swm-task1-foundation-20261229 */
 [hidden]{display:none!important}
-html body .btn.sm{min-height:44px}
 .swm-icon-btn{min-width:44px;min-height:44px}
 
 

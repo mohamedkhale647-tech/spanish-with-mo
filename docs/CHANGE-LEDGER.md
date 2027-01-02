@@ -149,6 +149,32 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   Cache 20270102-d80r5. Measured hub+6 routes 360/390/768/1440 Dia+Oscuro:
   overflow 0, targets <44 = 0, console errors 0, wrap 1160/24 desktop,
   16px mobile, dark bg pure black. NOT merged/production/owner accepted.
+- D80.1 complete design-system repair (2027-01-02, local branch
+  feature/d80.1-complete-design-system-repair-20270102 from f34d4aa;
+  base deviation: ordered 24a4c0f is a remote snapshot not in the
+  local object store, its tree = 9e41bf2, f34d4aa adds the later
+  approved spacing/footer/acceso batch; main feb98492 unchanged):
+  shared .btn definitions removed from home/ia/contract/type/theme/
+  reference/pages/panel/student/teacher-shell/teacher-bi (DS sole
+  owner; component contexts kept documented); DS gains small/lg/wide
+  variants + full hover/active/focus/disabled states + explicit dark
+  variants + plain-selector specificity; dead [data-theme=] selectors
+  fixed to data-swm-theme (student/session-shell/pages/ia); dead
+  swm-v3.css + swm-design.css deleted; cache unified 20270102-d801
+  (322 refs); hero/reserva CTA use .btn.lg; clase axe serious fixes
+  (.num #40648F 6.11:1, mis-tareas aria-label starts with visible
+  text); sync-skills hardened (unknown flag rejected, canonical
+  extra/missing drift) + 5 skills corrected, mirror drift=0;
+  sync-preview-public no longer crashes on missing owner binaries/
+  stubs (reports MISSING-SOURCE), public/ regenerated (drift 207→5,
+  remaining = missing logo/photos/stubs); tests rewritten with real
+  CSS parsing (15/15), full suite 159 tests: base 138 pass/14 fail →
+  after 154 pass/5 pre-existing fail. Browser QA local Chromium
+  13 routes × 360/390/430/768/1024/1440 light+dark, RTL, keyboard,
+  axe: overflow 0, targets <44 = 0, axe no new violations, clase
+  serious 16 nodes → 0. NOT pushed/merged/production; Preview needs
+  Mohamed approval + short branch (hostname label ≤63). Owner
+  acceptance pending.
 - D81 login tabs + estados explicitos de auth (2027-01-02, Preview
   feature/d80-20270102 only): pestañas Iniciar sesión | Solicitar acceso,
   tema integrado en encabezado (sin flotante), verificando/credenciales

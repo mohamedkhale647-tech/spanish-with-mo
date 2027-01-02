@@ -772,3 +772,21 @@ significado). Iconos Lucide inline: viewBox 24, stroke 2, currentColor,
 de tema: `data-swm-theme` (nunca `data-theme`). Antes de tocar UI leer
 `docs/DESIGN_SYSTEM.md` §D80 + skill de diseño; guard
 `tests/d80-design-system.test.mjs`.
+
+## Design system — D80.1 complete repair (2027-01-02)
+La prohibición de redefinir `.btn` aplica a TODA hoja secundaria
+(theme/type/ia/home/contract/reference/pages/panel/teacher-shell/
+student/teacher-bi), no solo theme/type/teacher-shell. Contextos de
+componente permitidos: layout/sizing documentado (hero-actions,
+.row .btn, panel plain `.btn`=superficie vía `assets/swm-reference.css`
+excluyendo variantes, `.btn.is-locked`, timer de sesión). Variantes
+DS: primary/navy, gold, secondary, ghost/outline, success, danger,
+sm/small 44px, lg 54px, wide, icon-btn 44×44; hover/active/
+focus-visible/disabled/aria-busy en el dueño; contraste AA ≥4.5
+claro+oscuro probado por test. `[data-theme=]` está muerto (JS solo
+pone `data-swm-theme`): prohibido reintroducirlo. Capas muertas
+`assets/swm-v3.css`/`assets/swm-design.css` borradas (0 referencias);
+no resucitarlas. Cache de assets de diseño unificado por batch
+(D80.1: `20270102-d801`). Rama Preview: etiqueta DNS derivada ≤63
+caracteres; nombres largos necesitan rama alias corta + aprobación
+de Mohamed antes de push.
