@@ -1,4 +1,4 @@
-@import url("/assets/swm-design-system.css?v=20270102-d80");
+@import url("/assets/swm-design-system.css?v=20270102-d80r3");
 /* Day = white+marine reference. Night = true black, white text. */
 :root{--swm-marine:#0F2744;--swm-deep:#082F55;--swm-soft:#EAF1F8;--swm-paper:#F8F7F3;--swm-white:#fff;--swm-line:#E3E7EC;--swm-ink:#243447}
 .swm-theme-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--swm-line);background:#fff;color:var(--swm-marine);border-radius:999px;padding:8px 14px;font:600 13px 'Archivo',system-ui,sans-serif;cursor:pointer;white-space:nowrap;min-height:44px}
@@ -11,7 +11,7 @@ html[data-swm-theme="dark"] body :where(h1,h2,h3,h4,h5,h6,strong,b,p,li,td,th,la
 html[data-swm-theme="dark"] body :where(.muted,.sub,.crumb,small){color:#c9d4e2!important}
 html[data-swm-theme="dark"] body :where(.side,aside.side,.sidebar){background:#000!important;color:#fff!important;border-inline-end:1px solid #2b2b2b}
 html[data-swm-theme="dark"] body .nav a{color:#e8eef6!important}
-html[data-swm-theme="dark"] body .nav a.on,html[data-swm-theme="dark"] body .nav a.active{background:#1c1c1c!important;color:#fff!important}
+html[data-swm-theme="dark"] body .nav a.on:not(.brand),html[data-swm-theme="dark"] body .nav a.active:not(.brand){background:#1c1c1c!important;color:#fff!important}
 html[data-swm-theme="dark"] body :where(input,select,textarea){background:#111!important;color:#fff!important;border:1px solid #3a3a3a!important}
 html[data-swm-theme="dark"] body :where(input,textarea)::placeholder{color:#9fb0c3!important;opacity:1}
 html[data-swm-theme="dark"] .swm-theme-btn{background:#111;color:#fff;border-color:#3a3a3a}
@@ -76,7 +76,8 @@ html[data-swm-theme="dark"] body :where(a.back,.preview-entrar,.ar-btn){backgrou
 html[data-swm-theme="dark"] body .preview-wa{background:#C99A2E!important;color:#0F2744!important;border-color:#C99A2E!important}
 html[data-swm-theme="dark"] body :where(.btn.ghost,.pill,.tag,.chip,.badge,.subcard,.ar){background:#111!important;color:#fff!important;border-color:#3a3a3a!important}
 html[data-swm-theme="dark"] body :where(.chip.on,.badge-lock,.lock,.snum){background:#fff!important;color:#000!important;border-color:#fff!important}
-html[data-swm-theme="dark"] body :where(.kicker,.credit,.ssteps,.stag){color:#c9d4e2!important}
+html[data-swm-theme="dark"] body :where(.credit,.ssteps,.stag){color:#c9d4e2!important}
+html[data-swm-theme="dark"] body .kicker{color:#E9CE7A!important}
 html[data-swm-theme="dark"] body :where(.num,.level .big,.level small,.subcard b,.subcard span,summary,label,.hero-card div){color:#fff!important}
 html[data-swm-theme="dark"] body .subcard.off{opacity:.78}
 html[data-swm-theme="dark"] body :where(.hero-card div,details,.row){border-color:#2b2b2b!important}
@@ -734,6 +735,7 @@ body.swm-libro-final a[href*="youtube.com"],body.swm-libro-final a[href*="youtu.
 @media(max-width:760px){header .menu{justify-content:flex-start!important}}
 .brand,.auth-brand,.swm-brand{min-height:44px!important}
 html body .card.hero-card{background:#0F2744!important;color:#fff!important}
+html[data-swm-theme="dark"] body .card.hero-card{background:#0D0D0D!important;border:1px solid #C99A2E!important;box-shadow:none!important}
 html body .card.hero-card div{color:#fff!important}
 .swm-foot-logo{display:inline-flex!important;align-items:center;min-height:44px!important}
 

@@ -1,12 +1,12 @@
 /* swm-theme-menu-d42-20261230: un solo sistema de tema (swm_theme)
-   con menu desplegable Dia/Noche/Sistema; sin segundo sistema. */
+   con menu desplegable Dia/Oscuro/Sistema; sin segundo sistema. */
 window.SWM_OFFER=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1',sessions:8,href:'/sesiones/b1/b1-1/'},coming:['A1','A2','B1.2','B1.3'],format:'En directo por Zoom · 120 minutos'};
 (function(){
  var KEY='swm_theme';
  function pref(){try{var v=localStorage.getItem(KEY);return v==='dark'||v==='light'||v==='system'?v:'system'}catch(e){return 'system'}}
  function resolved(v){return v==='system'?(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v}
  var ICON={light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dark:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>',system:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'};
- var LABEL={light:'Día',dark:'Noche',system:'Sistema'};
+ var LABEL={light:'Día',dark:'Oscuro',system:'Sistema'};
  function svg(v){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[v]+'</svg>'}
  function apply(v){
   var t=resolved(v);document.documentElement.setAttribute('data-swm-theme',t);

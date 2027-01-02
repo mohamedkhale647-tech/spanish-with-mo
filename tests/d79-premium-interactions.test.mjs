@@ -115,5 +115,5 @@ test('D79 header-fix guards (single Volver, dark contrast, clase menu)', () => {
   assert.match(clase, /\.brand span\{white-space:nowrap\}/);
   assert.match(clase, /swm-nav\.js\?v=20270102-d79r2/);
   const home = read('index.html');
-  assert.match(home, /#niveles a\.subcard span\{color:#E9CE7A\}/); // B1.1 text on navy
+  assert.match(home, /#niveles a\.subcard:not\(\.off\) span\{color:#E9CE7A!important\}/); // B1.1 text on navy (published only)
 });

@@ -172,6 +172,8 @@ html body.swm-home header .wrap.nav{padding:10px 24px!important;width:100%!impor
 @media(max-width:760px){
   html body.swm-home header .wrap.nav{padding:8px 16px!important}
 }
+html body.swm-home header .brand{background:transparent!important}
+@media(min-width:1101px){html body.swm-home header .menu{background:transparent!important}}
 html body.swm-home .hero-card-note{color:#fff!important}
 html body.swm-home .hero-card div small{color:#D7E1EE!important}
 @media(max-width:760px){

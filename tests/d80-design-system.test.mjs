@@ -66,3 +66,23 @@ test('D80 panel gate matches owner reference, destinations unchanged', () => {
   assert.match(w, /id="levelsBtn" href="\/sesiones\/"/);
   assert.match(w, /id="backBtn" href="\/"/);
 });
+
+test('D80 home theme Día/Oscuro labels, Zoom card dark surface, B1.1 visible', () => {
+  const js = read('assets/swm-theme.js');
+  assert.match(js, /LABEL=\{light:'Día',dark:'Oscuro',system:'Sistema'\}/);
+  assert.ok(!js.includes("dark:'Noche'"), 'Noche label replaced by Oscuro');
+  const theme = read('assets/swm-theme.css');
+  assert.match(theme, /html\[data-swm-theme="dark"\] body \.card\.hero-card\{background:#0D0D0D!important;border:1px solid #C99A2E!important/);
+  assert.match(theme, /swm-design-system\.css\?v=20270102-d80r3/);
+  const home = read('index.html');
+  assert.match(home, /#niveles a\.subcard:not\(\.off\)\{background:var\(--navy\)!important/);
+  assert.match(home, /html\[data-swm-theme="dark"\] #niveles a\.subcard:not\(\.off\)\{background:#fff!important;border-color:#C99A2E!important\}/);
+  assert.match(theme, /html\[data-swm-theme="dark"\] body \.kicker\{color:#E9CE7A!important\}/);
+  assert.ok(!home.includes('<small>Clases de 120 minutos</small>'), 'repeated 120 minutos line removed');
+  assert.match(home, /swm-theme\.js\?v=20270102-d80r3/);
+  const ds = read('assets/swm-design-system.css');
+  assert.match(ds, /\.nav a\[aria-current="page"\]:not\(\.brand\)/);
+  const contract = read('assets/swm-contract.css');
+  assert.match(contract, /html body\.swm-home header \.brand\{background:transparent!important\}/);
+  assert.match(contract, /min-width:1101px\)\{html body\.swm-home header \.menu\{background:transparent!important\}\}/);
+});

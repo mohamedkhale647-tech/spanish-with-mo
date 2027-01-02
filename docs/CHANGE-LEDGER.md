@@ -111,3 +111,13 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   primary + divider + Ir al inicio/Mi panel/Ver niveles, dynamic-year
   footer "Centro de acceso para estudiantes". Destinations/auth unchanged.
   Preview branch feature/d80-20270102 only; NOT merged/production/accepted.
+- D80 home theme Día/Oscuro (2027-01-02 owner directive, Preview only):
+  theme label Noche→Oscuro at swm-theme.js owner (Día/Oscuro/Sistema kept,
+  persisted swm_theme), Zoom hero-card dark stepped #0D0D0D + gold border
+  (was navy at night), dark kicker gold #E9CE7A, B1.1 published subcard
+  visible again (navy/white-light, white/black-dark; :not(.off) so
+  próximamente cards unchanged), header brand/menu grey-block leak fixed
+  at design-system/theme/contract owners, repeated «Clases de 120 minutos»
+  line removed from Zoom card, cache 20270102-d80r3 on homepage owners.
+  Measured 360/390/768/1440 both themes: overflow 0, targets >=44, AA
+  pairs pass. NOT merged/production/owner accepted.

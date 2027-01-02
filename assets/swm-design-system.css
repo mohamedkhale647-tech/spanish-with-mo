@@ -193,8 +193,8 @@ html body :where(.side nav a,.sidebar nav a,.ia-drawer-nav a){
   display:flex;align-items:center;gap:12px;min-height:48px;padding:11px 14px;
   border-radius:var(--swm-radius);color:inherit;text-decoration:none;font-size:15px;font-weight:650;
 }
-html body :where(.nav a:hover,.side nav a:hover,.sidebar nav a:hover,.ia-drawer-nav a:hover){background:rgba(255,255,255,.10)}
-html body :where(.nav a.on,.nav a.active,.nav a[aria-current="page"],.side nav a[aria-current="page"],.ia-drawer-nav a[aria-current="page"]){
+html body :where(.nav a:hover:not(.brand),.side nav a:hover,.sidebar nav a:hover,.ia-drawer-nav a:hover){background:rgba(255,255,255,.10)}
+html body :where(.nav a.on:not(.brand),.nav a.active:not(.brand),.nav a[aria-current="page"]:not(.brand),.side nav a[aria-current="page"],.ia-drawer-nav a[aria-current="page"]){
   background:rgba(255,255,255,.16)!important;color:#fff!important;
   box-shadow:inset 3px 0 0 var(--swm-accent);
 }
