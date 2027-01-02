@@ -29,7 +29,7 @@ window.SWM_OFFER=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1'
    +'<span class="swm-theme-list" id="swm-theme-menu" role="menu" aria-label="Tema">'
    +['light','dark','system'].map(function(v){return '<button type="button" role="menuitemradio" aria-checked="false" data-swm-theme-choice="'+v+'">'+svg(v)+'<span>'+LABEL[v]+'</span><span class="swm-theme-check" aria-hidden="true">✓</span></button>'}).join('')
    +'</span>';
-  var host=document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top .in')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header');
+  var host=document.querySelector('[data-swm-theme-slot]')||document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top .in')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header');
   var burger=document.getElementById('burger');
   if(host)host.appendChild(wrap);
   else if(burger&&burger.parentNode)burger.parentNode.insertBefore(wrap,burger.nextSibling);
@@ -57,7 +57,7 @@ window.SWM_OFFER=window.SWM_OFFER||{route:'Ruta hasta B1',published:{code:'B1.1'
  }
  var tries=0;
  function attempt(){if(document.getElementById('swm-theme-btn'))return;
-  var host=document.body&&(document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top .in')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header')||document.querySelector('#burger'));
+  var host=document.body&&(document.querySelector('[data-swm-theme-slot]')||document.querySelector('.swm-top')||document.querySelector('.ia-top-in')||document.querySelector('.auth-card')||document.querySelector('header .wrap.nav')||document.querySelector('header .nav')||document.querySelector('.sitebar')||document.querySelector('.top .in')||document.querySelector('.top')||document.querySelector('header')||document.querySelector('.header')||document.querySelector('#burger'));
   if(host||tries>=40){insert();return}tries++;setTimeout(attempt,100)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',attempt);else attempt();
  /* Oferta dinamica: elementos [data-offer] leen SWM_OFFER, sin B1 fijo. */
@@ -95,7 +95,17 @@ var cat=document.createElement('script');cat.src='/assets/swm-session-catalog.js
     main.scrollIntoView({block:'start'})};
    document.body.insertBefore(a,document.body.firstChild);
   }
-  document.querySelectorAll('.brand img,.logo img,.auth-brand img,.swm-brand img').forEach(function(img){if((img.getAttribute('src')||'').indexOf('favicon.svg')>-1){img.onerror=function(){img.onerror=null;img.src='/favicon.svg'};img.src='/assets/logo-mo.png';if(!img.getAttribute('width'))img.width=120;if(!img.getAttribute('height'))img.height=120}});
+  document.querySelectorAll('.brand img,.logo img,.auth-brand img,.swm-brand img,.gate-brand img,.swm-foot-logo img').forEach(function(img){
+   if(img.dataset.swmLogoFb)return;img.dataset.swmLogoFb='1';
+   var src=img.getAttribute('src')||'';
+   if(src.indexOf('favicon.svg')>-1){img.onerror=function(){img.onerror=null;img.src='/favicon.svg'};img.src='/assets/logo-mo.png'}
+   else if(src.indexOf('logo-mo.png')>-1){
+     /* Logo original de Mohamed primero (worker lo sirve desde media-data);
+        solo si el PNG falla, marca favicon: nunca icono roto ni globo. */
+     var fb=function(){img.onerror=null;if((img.getAttribute('src')||'').indexOf('favicon.svg')<0)img.src='/favicon.svg'};
+     img.onerror=fb;if(img.complete&&img.naturalWidth===0)fb();
+   }
+   if(!img.getAttribute('width'))img.width=120;if(!img.getAttribute('height'))img.height=120});
   document.querySelectorAll('img').forEach(function(img,i){
    if(!img.hasAttribute('decoding'))img.decoding='async';
    if(i>0&&!img.hasAttribute('loading')&&img.getAttribute('fetchpriority')!=='high')img.loading='lazy';
@@ -232,15 +242,22 @@ function build(){
   if(a.textContent.trim()==='Mi panel'){a.textContent='Entrar';a.href='/login/';a.classList.add('swm-entrar')}
  });
  var entrar0=document.querySelector('header .swm-entrar,header a[href="/login/"]');
- var host=(entrar0&&entrar0.parentNode)||document.querySelector('header .wrap.nav,header .nav,.swm-menu,.top,.sidebar .foot,.side .foot,header,nav');
- if(!host)return;
+ /* D80.1-auth: idioma SOLO en cabecera, nunca en el footer. Antes el
+    fallback 'nav' montaba el selector dentro del footer de /login/
+    (sin header) y duplicaba el pie. En login va en .auth-topbar. */
+ var host=document.querySelector('.auth-topbar')
+  ||(entrar0&&entrar0.parentNode&&!entrar0.closest('footer')?entrar0.parentNode:null)
+  ||document.querySelector('header .wrap.nav,header .nav,.swm-menu,.top,header');
+ if(!host||host.closest('footer'))return;
  var wrap=document.createElement('span');wrap.className='swm-lang';
  wrap.innerHTML='<button type="button" class="swm-lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="swm-lang-menu" aria-label="Idioma / Language / اللغة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span class="swm-lang-name">Español</span><span aria-hidden="true">▾</span></button><span class="swm-lang-menu" id="swm-lang-menu" role="menu" aria-label="Idioma / Language / اللغة">'
   +'<button type="button" role="menuitemradio" data-lang="es">Español <span>ES</span></button>'
   +'<button type="button" role="menuitemradio" data-lang="en">English <span>EN</span></button>'
   +'<button type="button" role="menuitemradio" data-lang="ar">العربية <span>AR</span></button></span>';
  var entrar=host.querySelector('.swm-entrar');
- if(entrar&&entrar.parentNode===host)host.insertBefore(wrap,entrar);else host.appendChild(wrap);
+ var slot=host.querySelector('[data-swm-theme-slot]');
+ if(slot&&slot.parentNode===host)host.insertBefore(wrap,slot);
+ else if(entrar&&entrar.parentNode===host)host.insertBefore(wrap,entrar);else host.appendChild(wrap);
  var btn=wrap.querySelector('.swm-lang-btn');
  var items=Array.prototype.slice.call(wrap.querySelectorAll('[data-lang]'));
  function setOpen(open){wrap.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false')}
@@ -686,3 +703,32 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
 
 /* D80: dynamic footer year (owner directive 2027-01-02 supersedes fixed 2026) */
 (function(){function y(){var n=new Date().getFullYear();document.querySelectorAll('[data-swm-year]').forEach(function(e){e.textContent=n;});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',y);else y();})();
+
+/* D80.1-auth: aterrizaje de ancla (#conversacion) tras inyectar
+   footer/idioma/tema. El salto nativo ocurre antes de esas inyecciones
+   y el desplazamiento de layout dejaba la seccion a ~188px en 390px.
+   Una sola correccion al asentarse, solo si el usuario no ha tocado
+   scroll todavia; respeta la cabecera sticky real si la hay. */
+(function(){
+ if(!location.hash||location.hash.length<2)return;
+ var id;try{id=decodeURIComponent(location.hash.slice(1))}catch(e){return}
+ if(!/^[A-Za-z][\w-]*$/.test(id))return;
+ var tocado=false;
+ ['wheel','touchstart','keydown'].forEach(function(ev){
+  addEventListener(ev,function(){tocado=true},{once:true,passive:true})});
+ function asentar(){
+  if(tocado)return;
+  var el=document.getElementById(id);if(!el)return;
+  var header=document.querySelector('header');
+  var hr=header?header.getBoundingClientRect():null;
+  /* Solo descuenta la cabecera si de verdad esta pegada arriba ahora;
+     si un ancestro rompe sticky, descontarla pasaba la seccion. */
+  var sticky=hr&&getComputedStyle(header).position==='sticky'&&hr.top<=0&&hr.bottom>0
+   ?hr.height:0;
+  var y=el.getBoundingClientRect().top+scrollY-sticky-12;
+  if(Math.abs(scrollY-y)>4)scrollTo({top:Math.max(0,y),behavior:'instant'});
+ }
+ function programar(){setTimeout(asentar,350);setTimeout(asentar,1200)}
+ if(document.readyState==='complete')programar();
+ else addEventListener('load',programar,{once:true});
+})();

@@ -79,6 +79,10 @@ function mensajeAcceso(st){
 const bindPassToggles=()=>{document.querySelectorAll("[data-pass-toggle]").forEach(btn=>{
   if(btn.dataset.bound)return;btn.dataset.bound="1";
   const input=document.getElementById(btn.dataset.passToggle);if(!input)return;
+  // D81 captura owner: la contrasena arranca SIEMPRE enmascarada; solo
+  // el toggle explicito del usuario la desenmascara.
+  input.type="password";btn.setAttribute("aria-pressed","false");
+  btn.setAttribute("aria-label","Mostrar contraseña");btn.title="Mostrar contraseña";
   const eyeOpen=btn.innerHTML;
   const eyeOff='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>';
   btn.addEventListener("click",()=>{const show=input.type==="password";
@@ -191,43 +195,94 @@ async function fb(){
 }
 const $=id=>document.getElementById(id);
 const OWNER_EMAILS=["mohammed.kh01093@gmail.com","spanishwithmo.egy@gmail.com"];const TEACHER_EMAILS=OWNER_EMAILS;
-function msg(t,ok){const m=$("m");m.textContent=t;m.className="msg "+(ok?"ok":"err")}
+function msg(t,ok){const m=$("m");if(!m)return;m.textContent=t;m.className="msg "+(ok===true?"ok":ok==="info"?"info":"err")}
 /* swm-login-shape-visible-20261229: destino, recuerdo local, enlace de
    correo, código SMS y solicitud guardada se validan por forma/estado.
    Un dato roto no se convierte en cuenta, nivel ni código vigente. */
 const rutaSegura=v=>typeof v==="string"&&v.length<=512&&v.startsWith("/")&&!v.startsWith("//")&&!/[\\\s\u0000-\u001f\u007f]/.test(v)&&!/^\/(?:login|register|forgot-password|reset-password|mfa|api)(?:\/|\?|#|$)/.test(v)?v:null;
 const next=()=>rutaSegura(new URLSearchParams(location.search).get("next"));
 const conPlazo=(promesa,ms)=>{let t;return Promise.race([promesa,new Promise((_,rej)=>{t=setTimeout(()=>rej(Object.assign(new Error("timeout"),{code:"swm/timeout"})),ms)})]).finally(()=>clearTimeout(t))};
+/* D81 login tabs + estados explicitos (2027-01-02): confirmar sesion
+   en servidor ANTES de navegar, con estado distinguible. Nunca la
+   frase ambigua como estado final: verificando / credenciales
+   invalidas / sin conexion (reintento sin reenviar credenciales) /
+   cuenta pendiente de activacion / servidor. Maximo un movimiento
+   automatico (regla 41): pendiente no navega solo, ofrece su panel. */
 async function destinoPorRol(u){
  const n=next();
- /* swm-gate-timeout-visible-20261229: sin timeout, el login podía
-    quedarse en «Un momento…» para siempre tras entrar. */
  const ctl=("AbortController" in window)?new AbortController():null;
  const timer=ctl?setTimeout(()=>ctl.abort(),15000):null;
  let j=null;
  try{const t=await conPlazo(u.getIdToken(true),15000);
   const r=await fetch("/api/access-cookie",{method:"POST",signal:ctl?ctl.signal:undefined,
    headers:{Authorization:"Bearer "+t}});
+  if(r.status===401)return{estado:"credenciales"};
+  if(r.status===403)return{estado:"sin-permiso"};
   const datos=await r.json().catch(()=>null);
-  if(r.ok&&esObjetoPlano(datos)&&datos.ok===true&&["owner","teacher","assistant","student"].includes(datos.role))j=datos;
- }catch(e){j=null}finally{if(timer)clearTimeout(timer)}
- if(!j)return null;
+  if(!r.ok||!esObjetoPlano(datos)||datos.ok!==true||
+   !["owner","teacher","assistant","student"].includes(datos.role))
+   return{estado:"servidor"};
+  j=datos;
+ }catch(e){return{estado:"sin-conexion"}}finally{if(timer)clearTimeout(timer)}
  try{localStorage.setItem("swm_session","1")}catch(e){}
  const role=j.role;
  const teacher=["owner","teacher","assistant"].includes(role);
  const activeB11=esObjetoPlano(j.access)&&j.access.state==="active_b11";
+ const accessState=esObjetoPlano(j.access)?String(j.access.state||""):"";
  const teacherRoute=n&&/^\/(app\/(profesor|alumnos|rendimiento|tareas|calendario|herramientas|acceso|bi)|profesor|gestion|solicitudes)(\/|$)/.test(n);
  const b11Route=n&&/^\/(es\/clase\/b11-|mis-tareas|notificaciones|comunidad|recursos|biblioteca|calendario|asistencia|directorio|historial|pagos|progreso)(\/|$)/.test(n);
- if(role==="assistant"&&n&&/^\/(app\/(profesor|rendimiento|herramientas|acceso|bi)|pagos|gestion|solicitudes)(\/|$)/.test(n))return"/app/alumnos/";
- if(teacher)return(!n||n==="/panel/"||n==="/perfil/"||n==="/mis-tareas/")?(role==="owner"?"/app/profesor/":"/app/alumnos/"):n;
- if(teacherRoute||(b11Route&&!activeB11))return"/panel/";
+ if(role==="assistant"&&n&&/^\/(app\/(profesor|rendimiento|herramientas|acceso|bi)|pagos|gestion|solicitudes)(\/|$)/.test(n))return{estado:"ok",dest:"/app/alumnos/"};
+ if(teacher)return{estado:"ok",dest:(!n||n==="/panel/"||n==="/perfil/"||n==="/mis-tareas/")?(role==="owner"?"/app/profesor/":"/app/alumnos/"):n};
+ if(!activeB11&&["pending","unassigned","suspended","finished","active_other","unverified"].includes(accessState)&&
+  !(n&&/^\/(panel|perfil|configuracion)(\/|$)/.test(n)))
+  return{estado:"pendiente",accessState,dest:"/panel/"};
+ if(teacherRoute||(b11Route&&!activeB11))return{estado:"ok",dest:"/panel/"};
  const dest=rutaSegura(j.destination);
- return n||(dest&&!/^\/(app\/|profesor|gestion|solicitudes)(\/|$)/.test(dest)?dest:null)||"/panel/";
+ return{estado:"ok",dest:n||(dest&&!/^\/(app\/|profesor|gestion|solicitudes)(\/|$)/.test(dest)?dest:null)||"/panel/"};
 }
+const MENSAJE_PENDIENTE={
+ pending:"Tu cuenta está pendiente de activación. Mo activa tu nivel y tu grupo; todavía no se abren las sesiones. Cuando te active, entra otra vez y verás tu clase.",
+ unassigned:"Tu cuenta aún no tiene grupo asignado. Mo te asigna nivel y grupo; todavía no se abren las sesiones.",
+ suspended:"Tu cuenta está suspendida por ahora. Escríbele a Mo por WhatsApp para reactivarla; las sesiones no se abren mientras tanto.",
+ finished:"Tu curso terminó. Escríbele a Mo si quieres seguir con el siguiente nivel.",
+ active_other:"Tu cuenta está activa, pero no en B1.1. Las sesiones B1.1 no se abren con esta cuenta.",
+ unverified:"Tu correo aún no está verificado. Entra con el enlace seguro que te enviamos a tu correo."};
 async function irDestino(u){
- const dest=await destinoPorRol(u);
- if(!dest){msg("Entraste, pero no se pudo confirmar tu acceso. No significa que no tengas cuenta: revisa tu conexión y pulsa Continuar otra vez.");return false}
- location.href=dest;return true;
+ const go=$("go"),google=$("google");
+ const busy=on=>{[go,google].forEach(b=>{if(!b)return;b.disabled=!!on;
+   if(on)b.setAttribute("aria-busy","true");else b.removeAttribute("aria-busy")})};
+ let btn=$("retryConfirm");
+ const accion=(texto,fn)=>{if(!btn){btn=document.createElement("button");
+   btn.id="retryConfirm";btn.type="button";btn.className="retry-access";
+   const m=$("m");if(m&&m.parentNode)m.parentNode.insertBefore(btn,m.nextSibling)}
+  ["retryLoginLoad","retryAccess"].forEach(id=>{const o=$(id);if(o)o.hidden=true});
+  btn.textContent=texto;btn.hidden=false;btn.disabled=false;
+  btn.removeAttribute("aria-busy");btn.onclick=fn;btn.focus()};
+ if(btn)btn.hidden=true;
+ busy(true);msg("Verificando tu sesión…","info");
+ let res=await destinoPorRol(u);
+ // Un reintento silencioso ante fallo transitorio de confirmacion
+ // (red/JWKS/servidor) antes de mostrar estado; nunca reenvia
+ // credenciales, solo re-confirma la sesion ya abierta.
+ if(res.estado==="sin-conexion"||res.estado==="servidor"){
+  await new Promise(r=>setTimeout(r,800));res=await destinoPorRol(u)}
+ if(res.estado==="ok"){msg("Entraste ✓",1);location.href=res.dest;return true}
+ busy(false);
+ if(res.estado==="pendiente"){
+  msg(MENSAJE_PENDIENTE[res.accessState]||MENSAJE_PENDIENTE.pending);
+  accion("Ir a mi panel",()=>{location.href="/panel/"});return false}
+ if(res.estado==="sin-permiso"){
+  msg("Tu sesión es válida, pero esta cuenta no tiene rol de profesor. Si eres alumno, entra a tu panel; si Mo te dio acceso de profesor, escríbele por WhatsApp.");
+  accion("Ir a mi panel",()=>{location.href="/panel/"});return false}
+ if(res.estado==="credenciales"){
+  msg("Credenciales inválidas: tu sesión no se pudo validar. Escribe tu correo o teléfono y entra otra vez.");
+  accion("Entrar otra vez",()=>{if($("email"))$("email").focus()});return false}
+ msg(res.estado==="sin-conexion"
+  ?"Sin conexión: no se pudo confirmar tu acceso. No significa que no tengas cuenta. Revisa tu internet y pulsa «Reintentar»."
+  :"El servidor no confirmó tu acceso ahora. No significa que no tengas cuenta. Espera un momento y pulsa «Reintentar».");
+ accion("Reintentar",async()=>{btn.disabled=true;btn.setAttribute("aria-busy","true");
+  if(!await irDestino(u)&&btn){btn.disabled=false;btn.removeAttribute("aria-busy")}});
+ return false;
 }
 /* swm-auth-aux-shape-visible-20261229: register/forgot/reset/mfa no
    inventan nivel, no prometen enlace sin enviarlo, no piden contraseña
@@ -325,7 +380,7 @@ export async function authPage(kind){
    if(fullName.length<3||!/^\+?\d{8,15}$/.test(phone.replace(/[\s\-()]/g,""))||!NIVELES_SOLICITUD.includes(reg.level))return null;
    return{full_name:fullName,email:normMail(user.email),phone,level:reg.level};};
  const solicitudDatosNoConfirmados=()=>{
-   msg("Entraste, pero tu solicitud no se envió porque faltan datos confirmados. Completa tu solicitud en «Solicitar acceso» o escribe a Mo por WhatsApp.");
+   msg("Tu solicitud no se envió porque faltan datos confirmados. Completa tu solicitud en «Solicitar acceso» o escribe a Mo por WhatsApp.");
    let b=$("retryAccess");
    if(!b){b=document.createElement("button");b.id="retryAccess";b.type="button";b.className="retry-access";
      const m=$("m");if(m&&m.parentNode)m.parentNode.insertBefore(b,m.nextSibling)}
@@ -346,7 +401,7 @@ export async function authPage(kind){
      return r.ok&&esObjetoPlano(j)&&j.ok===true;
    }catch(e){return false}finally{if(timer)clearTimeout(timer)}};
  const solicitudNoEnviada=(payload,user)=>{
-   msg(solicitudTimeout?"Entraste, pero no se confirmó el envío de tu solicitud: puede haber llegado a Mo. No la reenvíes todavía; pregúntale por WhatsApp o pulsa «Reintentar» si te dice que no la tiene.":"Entraste, pero tu solicitud de acceso NO se envió: puede ser tu conexión. Mo todavía no la tiene. Pulsa «Reintentar» o escríbele por WhatsApp.");
+   msg(solicitudTimeout?"No se confirmó el envío de tu solicitud: puede haber llegado a Mo. No la reenvíes todavía; pregúntale por WhatsApp o pulsa «Reintentar» si te dice que no la tiene." :"Tu solicitud de acceso NO se envió: puede ser tu conexión. Mo todavía no la tiene. Pulsa «Reintentar» o escríbele por WhatsApp.");
    let b=$("retryAccess");
    if(!b){b=document.createElement("button");b.id="retryAccess";b.type="button";b.className="retry-access";b.textContent="Reintentar enviar mi solicitud";
      const m=$("m");if(m&&m.parentNode)m.parentNode.insertBefore(b,m.nextSibling)}
@@ -449,7 +504,6 @@ export async function authPage(kind){
          try{localStorage.removeItem("swm_email_link_reg")}catch(e){}
          msg("Solicitud enviada ✓ Mo la revisa y te activa tu nivel y tu grupo.",1);
          setTimeout(async()=>{await irDestino(c.user)},900);return}
-       msg("Entraste ✓",1);
        if(await irDestino(c.user))return;pendingEmailLink=false;
      }catch(e){msg("Ese enlace ya no sirve. Escribe tu correo y te enviamos otro.");pendingEmailLink=false}
    }
@@ -459,7 +513,7 @@ export async function authPage(kind){
     permiso/caducidad se quedan en login para cambiar de cuenta. */
  if(kind==="login"&&!pendingEmailLink&&!new URLSearchParams(location.search).get("salir")&&!new URLSearchParams(location.search).get("error")){
    const u0=await conPlazo(new Promise(r=>{const off=A.onAuthStateChanged(auth,x=>{off();r(x)})}),4000).catch(()=>null);
-   if(u0){msg("Ya estás dentro. Te llevamos a tu panel…",1);if(await irDestino(u0))return}
+   if(u0){msg("Verificando tu sesión…","info");if(await irDestino(u0))return}
  }
  let mfaSecret=null,mfaEnrolled=false;
  if(kind==="mfa"){
@@ -518,7 +572,7 @@ export async function authPage(kind){
   return true};
  const friendlyError=e=>{const c=String(e&&e.code||"");
   if(c.includes("swm/timeout"))return "Tardó demasiado y no se confirmó. Revisa tu conexión y pulsa Continuar otra vez.";
-  if(c.includes("user-not-found"))return "No hay cuenta con este correo. Revisa que sea tu correo de profesor.";
+  if(c.includes("user-not-found")||c.includes("invalid-login-credentials"))return "Correo o contraseña incorrectos. Pulsa «Olvidé mi contraseña» y te llega un enlace a tu correo.";
   if(c.includes("invalid-credential")||c.includes("wrong-password"))
     return "Correo o contraseña incorrectos. Pulsa «Olvidé mi contraseña» y te llega un enlace a tu correo.";
   if(c.includes("email-already-in-use"))return "Este correo ya tiene cuenta. Entra desde «Ya tengo acceso».";
@@ -550,7 +604,7 @@ export async function authPage(kind){
        if($("email")){$("email").setAttribute("aria-invalid","true");$("email").focus()}return}
      if(phoneConfirm){
        try{const c=await conPlazo(phoneConfirm.confirm($("smsCode").value.replace(/\s/g,"")),20000);
-         const usado=phoneFor;resetPhoneCode();rememberLogin("phone",usado);msg("Entraste ✓",1);await irDestino(c.user);return}
+         const usado=phoneFor;resetPhoneCode();rememberLogin("phone",usado);await irDestino(c.user);return}
        catch(e){const code=String(e&&e.code||"");
          if(code.includes("code-expired")){resetPhoneCode();
            msg("Ese código caducó. Pulsa Continuar y te enviamos uno nuevo a este teléfono.");return}
@@ -576,11 +630,11 @@ export async function authPage(kind){
          msg("Ese enlace ya no sirve o no es para este correo. Escribe tu correo y pulsa Continuar para recibir otro.");return}
        try{localStorage.removeItem("swm_email_link")}catch(e){}
        rememberLogin("email",email);
-       msg("Entraste ✓",1);await irDestino(c.user);
+       await irDestino(c.user);
      }else if(teacherMode&&(isOwnerMail(email)||await esStaffConfirmado(email)===true)){
        const c=await conPlazo(A.signInWithEmailAndPassword(auth,email,$("pass").value),20000);
        rememberLogin("email",email);
-       msg("Entraste ✓",1);await irDestino(c.user);
+       await irDestino(c.user);
      }else if(isOwnerMail(email)){
        setTeacherMode(true);msg("Escribe tu contraseña y pulsa Continuar.");if($("pass"))$("pass").focus();
      }else if(await (async()=>{const st=await esStaffConfirmado(email);staffCheck=st;return st===null})()){
@@ -674,7 +728,6 @@ export async function authPage(kind){
      if(!await enviarSolicitudAcceso(payload)){solicitudNoEnviada(payload,user);return}
      msg("Solicitud enviada ✓ Mo la revisa y te activa tu nivel y tu grupo.",1);
      setTimeout(async()=>{await irDestino(user)},900);return}
-   msg("Entraste ✓",1);
    return await irDestino(user);
  };
  // Resultado del redirect: si la ventana emergente quedó en blanco, este
