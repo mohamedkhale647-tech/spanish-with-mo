@@ -512,22 +512,69 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
    var sec=document.getElementById('s'+(j+1));
    if(sec){sec.removeAttribute('role');if(sec.getAttribute('aria-labelledby')===a.id)sec.removeAttribute('aria-labelledby')}
   });
+  /* D85: UN solo dueño del paso activo. El carrusel (activo/on/act/
+     hecho + aria-current), la sección .activa y su tarjeta azul
+     «En clase · Paso NN» se mueven siempre juntos, por hash, clic o
+     scroll. Antes tres dueños (inline de la sesión, este observer y
+     el de swm-session-shell) marcaban clases distintas con márgenes
+     distintos: Conversación salía activa en el carrusel mientras la
+     tarjeta decía Gramática paso 02. */
   function marcarMenu(indice){
    var i=indice;
    if(typeof i!=='number'){var h=location.hash||'',m=h.match(/^#\/(0[1-7])-/);
     i=0;if(m)i=+m[1]-1;else{m=h.match(/^#s([1-7])$/);if(m)i=+m[1]-1}}
+   var ya=enlacesPasos[i],secYa=document.getElementById('s'+(i+1));
+   if(ya&&ya.classList.contains('activo')&&ya.getAttribute('aria-current')==='step'&&secYa&&secYa.classList.contains('activa'))return;
    enlacesPasos.forEach(function(a,j){
+    a.classList.toggle('activo',j===i);
     a.classList.toggle('on',j===i);a.classList.toggle('act',j===i);
+    a.classList.toggle('hecho',j<i);
     if(j===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
+   for(var s=1;s<=7;s++){var sec=document.getElementById('s'+s);
+    if(sec)sec.classList.toggle('activa',s===i+1)}
+   var activo=enlacesPasos[i];
+   /* La tira que se desplaza es el padre directo de las píldoras
+      (nav.pasos en Sesión 6), no el contenedor exterior. */
+   var tira=activo&&activo.parentElement&&activo.parentElement.scrollWidth>activo.parentElement.clientWidth
+    ?activo.parentElement:listaPasos;
+   if(activo&&tira&&tira.scrollWidth>tira.clientWidth){
+    tira.scrollLeft+=activo.getBoundingClientRect().left-tira.getBoundingClientRect().left
+     -(tira.clientWidth-activo.clientWidth)/2;
+   }
   }
   if(!window.__swmMenuSiempre){window.__swmMenuSiempre=1;
-   addEventListener('hashchange',function(){marcarMenu()});
+   var pasoLockHasta=0;
+   addEventListener('hashchange',function(){
+    pasoLockHasta=Date.now()+1400;marcarMenu()});
    if('IntersectionObserver' in window){
-    var observador=new IntersectionObserver(function(entradas){
-     entradas.forEach(function(en){
-      if(en.isIntersecting&&en.intersectionRatio>0){
-       var m=(en.target.id||'').match(/^s([1-7])$/);if(m)marcarMenu(+m[1]-1)}});
-    },{rootMargin:'-25% 0px -55% 0px',threshold:[0,.1,.35]});
+    /* El observer solo despierta; el paso se calcula de la geometría
+       actual (primera sección que sigue bajo el 35% del viewport).
+       Acumular entradas dejaba pasos viejos en memoria tras un
+       salto instantáneo (volver arriba dejaba Cierre activo sobre
+       la tarjeta de Gramática). Durante el viaje suave tras pulsar
+       un paso manda el hash, no los pasos intermedios. */
+    function pasoEnBanda(){
+     var y=window.innerHeight*0.35;
+     for(var s=1;s<=7;s++){var sec=document.getElementById('s'+s);
+      if(!sec)continue;var r=sec.getBoundingClientRect();
+      if(r.height&&r.bottom>y){
+       if(Date.now()<pasoLockHasta){
+        var activo=enlacesPasos.findIndex(function(a){return a.classList.contains('activo')});
+        if(activo!==s-1)return;
+        pasoLockHasta=0;
+       }
+       marcarMenu(s-1);return}}
+    }
+    setTimeout(pasoEnBanda,1900);
+    var observador=new IntersectionObserver(pasoEnBanda,
+     {rootMargin:'-30% 0px -60% 0px',threshold:[0,.01,.1,.35]});
+    /* Respaldo: con la sección cruzando la banda por 1px (arriba del
+       todo) el observer no siempre despierta; el scroll sí. */
+    var ticking=false;
+    addEventListener('scroll',function(){
+     if(ticking)return;ticking=true;
+     requestAnimationFrame(function(){ticking=false;pasoEnBanda()});
+    },{passive:true});
     for(var k=1;k<=7;k++){var secObs=document.getElementById('s'+k);if(secObs)observador.observe(secObs)}
    }
   }
@@ -537,7 +584,11 @@ fetch('/api/settings/contact',{signal:_ctl?_ctl.signal:undefined}).then(function
   if(!grupo){grupo=document.createElement('span');grupo.className='swm-controles-topbar';
    grupo.setAttribute('role','group');grupo.setAttribute('aria-label','Idioma y modo noche');actions.appendChild(grupo)}
   var night=document.getElementById('swm-theme-btn');
-  if(night){grupo.appendChild(night);
+  /* D85: mover el envoltorio entero del menú de tema, no solo el
+     botón. Mover solo el botón dejaba la lista huérfana en el
+     header: una fila vacía de ~27px en móvil y el menú abriéndose
+     lejos del botón. */
+  if(night){grupo.appendChild(night.closest('.swm-theme-menu')||night);
    night.setAttribute('aria-pressed',document.documentElement.getAttribute('data-swm-theme')==='dark'?'true':'false')}
   var lang=document.querySelector('.swm-lang');
   if(lang){grupo.appendChild(lang);

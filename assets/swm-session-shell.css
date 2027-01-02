@@ -87,16 +87,40 @@ body.swm-libro-final.swm-presentando main{font-size:1.08rem}
  body.swm-libro-final .steps-strip :where(.step-link,.paso){flex:0 0 auto;min-width:128px;scroll-snap-align:start}
 }
 @media(max-width:720px){
+ /* D85: header compacto en móvil. بالعربي + idioma + tema en una
+    sola fila agrupada (antes: بالعربي a todo ancho y tema/idioma
+    sueltos en otra fila, header de 205px a 390px). Sin recortes
+    laterales: gutter único de 16px en header, carrusel, barra de
+    modos y tarjeta de paso. */
+ body.swm-libro-final .envoltura{padding-inline:16px!important}
+ body.swm-libro-final main{padding-inline:16px!important}
  body.swm-libro-final .topbar .wrap,
- body.swm-libro-final .cabecera{padding-block:12px!important}
- body.swm-libro-final .brand,body.swm-libro-final .logo{font-size:1rem!important}
- body.swm-libro-final .brand img,body.swm-libro-final .logo img{width:40px!important;height:40px!important;flex-basis:40px!important}
+ body.swm-libro-final .cabecera{padding-block:10px!important;gap:8px!important}
+ body.swm-libro-final .brand,body.swm-libro-final .logo{font-size:1rem!important;min-width:0}
+ body.swm-libro-final .logo>span{min-width:0}
+ body.swm-libro-final .logo .nombre{font-size:.98rem!important}
+ body.swm-libro-final .logo .sesion{font-size:.66rem!important;letter-spacing:.08em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.swm-libro-final .brand img,body.swm-libro-final .logo img{width:36px!important;height:36px!important;flex-basis:36px!important}
  body.swm-libro-final .top-actions,
- body.swm-libro-final .derecha{display:grid!important;grid-template-columns:1fr 1fr;width:100%;margin-inline-start:0!important}
+ body.swm-libro-final .derecha{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;width:100%;margin-inline-start:0!important}
  body.swm-libro-final .top-actions :where(button,a),
- body.swm-libro-final .derecha :where(button,a){justify-content:center;padding:0 10px!important}
- body.swm-libro-final .swm-controles-topbar{grid-column:1/-1;justify-content:flex-end}
- body.swm-libro-final .reloj{grid-column:1/-1;text-align:center}
+ body.swm-libro-final .derecha :where(button,a){justify-content:center;padding:0 12px!important;min-height:44px!important}
+ body.swm-libro-final #botonArabe,body.swm-libro-final #shellArabe{flex:1 1 120px;min-width:0}
+ body.swm-libro-final .swm-controles-topbar{flex:0 0 auto;margin-inline-start:auto}
+ body.swm-libro-final .swm-controles-topbar :where(button,a){min-width:44px;min-height:44px!important;padding:0 8px!important}
+ body.swm-libro-final .reloj{text-align:center}
+ /* Carrusel compacto: tarjetas que no se cortan a 360/390px */
+ body.swm-libro-final .steps-strip{gap:8px!important;padding:10px 16px!important;scroll-padding-inline:16px;scrollbar-width:none}
+ body.swm-libro-final .steps-strip::-webkit-scrollbar{display:none}
+ body.swm-libro-final .steps-strip :where(.step-link,.paso){min-height:64px!important;padding:8px 10px!important;font-size:.88rem}
+ body.swm-libro-final .menu-pasos .paso,body.swm-libro-final .stepbar .step-link{flex:0 0 112px;min-width:112px}
+ body.swm-libro-final .steps-strip :where(small,.min,.num){font-size:.72rem}
+ /* Separación vertical limpia y única: 16px entre carrusel, barra
+    En clase/Libro/PDF/Repaso y tarjeta azul de paso. */
+ body.swm-libro-final main{padding-top:0!important}
+ body.swm-libro-final main>section.paso-seccion{padding-top:0!important}
+ body.swm-libro-final .paso-seccion>.swm-live-focus{margin-top:16px!important}
+ .swm-live-focus{margin:16px 0 20px;padding:18px}
 }
 
 /* ===== Night: true black header, same hierarchy ===== */
@@ -721,12 +745,12 @@ body.swm-libro-final section.carta{color:#243447!important}
 .swm-modebar a:hover{background:rgba(250,248,243,.14)}
 .swm-modebar a[aria-current="page"]{background:#FAF8F3;color:#0F2744;border-color:#FAF8F3}
 .swm-modebar a:focus-visible,.swm-live-timers button:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
-.swm-live-focus{background:#0E3A6E;color:#F8F6EF;border-radius:18px;padding:20px 22px;margin:18px 0 24px}
-.swm-live-kicker{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E3C565}
-.swm-live-title{margin:6px 0 0;font-family:'Newsreader',Georgia,serif;font-size:clamp(28px,6vw,38px);font-weight:600;line-height:1.12;color:#fff}
+.swm-live-focus{background:#0F2744;color:#FAF8F3;border-radius:18px;padding:20px 22px;margin:16px 0 24px}
+.swm-live-kicker{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#C99A2E}
+.swm-live-title{margin:6px 0 0;font-family:'Newsreader',Georgia,serif;font-size:clamp(28px,6vw,38px);font-weight:600;line-height:1.12;color:#FAF8F3}
 .swm-live-goal{margin:12px 0 0;font-size:17.5px;line-height:1.6}
 .swm-live-expect{margin:8px 0 0;font-size:16.5px;line-height:1.6;color:#EAF1F8}
-.swm-live-next{margin:14px 0 0;font-weight:800;color:#E3C565;font-size:15.5px}
+.swm-live-next{margin:14px 0 0;font-weight:800;color:#C99A2E;font-size:15.5px}
 .swm-live-method{margin:16px 0 0;padding-inline-start:1.3em;line-height:1.65;font-size:16.5px}
 .swm-live-method li{margin:0 0 .4em}
 .swm-live-timers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
@@ -753,10 +777,11 @@ body .meta strong,body .meta b{color:#6E5410!important}
    153-193px). Full names stay in aria-labels; session identity is
    already in the header, so the label row leaves on phones. */
 @media(max-width:640px){
+  /* D85: 16px bajo el carrusel, mismo gutter de 16px que el resto */
   .swm-modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:6px;margin:10px 12px 2px;padding:8px;border-radius:14px}
+    gap:6px;margin:16px 0 0;padding:8px;border-radius:14px}
   .swm-modebar-label{display:none}
-  .swm-modebar a{flex:none;min-height:48px;justify-content:center;
+  .swm-modebar a{flex:none;min-height:44px;justify-content:center;
     padding:8px 4px;font-size:14.5px;white-space:nowrap}
 }
 /* D67 dark: current mode pill is cream, so its text is navy. */

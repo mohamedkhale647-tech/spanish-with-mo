@@ -277,6 +277,16 @@
       current=Math.max(0,Math.min(sections.length-1,pos));
       var cur=sections[current],back=rtl()?'→':'←',fwd=rtl()?'←':'→';
       sections.forEach(function(x){x.el.classList.toggle('activa',x===cur)});
+      /* D85: Anterior/Siguiente mueven también el carrusel (mismas
+         clases que el dueño único en swm-theme.js), para que nunca
+         se vea un paso activo arriba y otra tarjeta azul abajo. */
+      [].slice.call(document.querySelectorAll('.stepbar .step-link,.menu-pasos .paso')).slice(0,7).forEach(function(a,j){
+        a.classList.toggle('activo',j===cur.i);
+        a.classList.toggle('on',j===cur.i);
+        a.classList.toggle('act',j===cur.i);
+        a.classList.toggle('hecho',j<cur.i);
+        if(j===cur.i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');
+      });
       step.textContent='Paso '+(current+1)+' de '+sections.length+' · '+cur.name;
       bar.setAttribute('aria-valuenow',String(current+1));
       bar.setAttribute('aria-valuetext','Paso '+(current+1)+' de '+sections.length+': '+cur.name);
@@ -307,13 +317,25 @@
     var fromHash=hashIndex(sections);
     var startPos=sections.findIndex(function(x){return x.i===fromHash});
     set(startPos>=0?startPos:0,false,false);
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(es){if(Date.now()<(nav._lockUntil||0))return;es.forEach(function(e){if(e.isIntersecting){var pos=sections.findIndex(function(x){return x.el===e.target});if(pos>=0&&pos!==current)set(pos,false,false)}})},{rootMargin:'-35% 0px -55% 0px'});
-      sections.forEach(function(x){io.observe(x.el)});
-    }
+    /* D85: sin IntersectionObserver propio. El scrollspy tiene un
+       solo dueño (marcarMenu en swm-theme.js), que mueve carrusel,
+       sección activa y tarjeta azul juntos. Este observer, con otro
+       margen, dejaba la tarjeta en Gramática y el carrusel en
+       Conversación. Aquí solo hash y Anterior/Siguiente. */
     window.addEventListener('hashchange',function(){var pos=sections.findIndex(function(x){return x.i===hashIndex(sections)});if(pos>=0)set(pos,false,false)});
     if('MutationObserver' in window){
-      new MutationObserver(function(){set(current,false,false)}).observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});
+      /* D85: solo cuando dir/lang cambian de verdad, y adoptando el
+         paso que el scrollspy ya marcó. Sin esto, cada mutación de
+         dir/lang llamaba set(current) con el paso del hash y borraba
+         la sincronización carrusel/tarjeta al hacer scroll. */
+      var lastDirLang=document.documentElement.dir+'|'+document.documentElement.lang;
+      new MutationObserver(function(){
+        var now=document.documentElement.dir+'|'+document.documentElement.lang;
+        if(now===lastDirLang)return;
+        lastDirLang=now;
+        var pos=sections.findIndex(function(x){return x.el.classList.contains('activa')});
+        set(pos>=0?pos:current,false,false);
+      }).observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});
     }
   }
   /* Pass 3: direct section link (#s4 / #/04-vocabulario) opens at the
