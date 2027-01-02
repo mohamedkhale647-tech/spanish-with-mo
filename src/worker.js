@@ -219,7 +219,7 @@ async function accessFor(env, payload) {
   // D30: assistant solo abre sesiones B1.1 si uno de SUS grupos es B1.1
   // (D1 manda; sin grupo B1.1 asignado, la puerta de página deniega).
   let assistantB11 = false;
-  if (teacher && rbac.role === "assistant" && rbac.allowedGroups.length) {
+  if (env.DB && teacher && rbac.role === "assistant" && rbac.allowedGroups.length) {
     const ph = rbac.allowedGroups.map(() => "?").join(",");
     const rows = await env.DB.prepare(
       `SELECT id,level FROM groups WHERE id IN (${ph})`)
@@ -876,6 +876,7 @@ async function ensureAudioTaskSchema(env) {
     "ON task_submissions(audio_expires_at)").run();
 }
 async function cleanupExpiredAudio(env) {
+  if (!env.DB) return 0; // D82.2 Preview sin D1: nada que limpiar.
   await ensureAudioTaskSchema(env);
   const expired = await env.DB.prepare(
     "SELECT id FROM task_submissions WHERE audio_expires_at IS NOT NULL " +
@@ -1398,7 +1399,13 @@ async function api(request, env, url) {
   // owner no necesita D1 (roleFor/accessFor son DB-safe). Resultado:
   // dest null y la frase ambigua tras entrar bien. Las rutas DB-safe
   // siguen; el resto sigue 503 honesto con codigo.
-  if (!env.DB && !["/api/health","/api/auth-mode","/api/access-cookie","/api/access-request"].includes(url.pathname))
+  // D82.2: /api/me y /api/teacher-summary tambien son DB-safe para el
+  // owner verificado. Sin esto, login confirmaba owner y el guard del
+  // panel recibia 503 db_unavailable en Preview sin D1: pantalla
+  // "No se pudo comprobar tu cuenta de profesor" aunque la sesion era
+  // valida. /api/me devuelve rol/estado sin tocar D1; teacher-summary
+  // devuelve nulls honestos (nunca ceros falsos) si D1 no esta enlazada.
+  if (!env.DB && !["/api/health","/api/auth-mode","/api/access-cookie","/api/access-request","/api/me","/api/teacher-summary"].includes(url.pathname))
     return json({ ok: false, code: "db_unavailable",
       error: "503: D1 no conectada (falta binding DB)" }, 503);
   if (url.pathname === "/api/health") {
@@ -2056,20 +2063,21 @@ async function api(request, env, url) {
     return json({ ok: true, payment: paymentView(acc0.student) });
   }
   if (url.pathname === "/api/me") {
-    await ensureFeatureSchema(env);
+    // D82.2 Preview sin D1: rol/estado del owner no necesitan D1.
+    if (env.DB) await ensureFeatureSchema(env);
     const acc0 = await accessFor(env, payload);
     const row = acc0.student;
     const teacher = acc0.teacher;
-    await ensureProfileSchema(env);
-    const prof = emailProven(payload) ? await env.DB.prepare(
+    if (env.DB) await ensureProfileSchema(env);
+    const prof = env.DB && emailProven(payload) ? await env.DB.prepare(
       "SELECT full_name,phone,prefs_lang,prefs_notif,prefs_goal " +
       "FROM user_profiles WHERE email=?")
       .bind((payload.email || "").toLowerCase()).first() : null;
-    await ensurePlacementSchema(env).catch(() => {});
-    const placement = await env.DB.prepare(
+    if (env.DB) await ensurePlacementSchema(env).catch(() => {});
+    const placement = env.DB ? await env.DB.prepare(
       "SELECT id,recommended_level,recommended_sublevel,score,total,skill_detail,answers,audio_duration,transcript,created_at FROM placement_tests WHERE lower(email)=lower(?) OR (? IS NOT NULL AND student_id=?) ORDER BY id DESC LIMIT 1")
       .bind(emailProven(payload) ? (payload.email || "").toLowerCase() : "", row ? row.id : null, row ? row.id : null)
-      .first().catch(() => null);
+      .first().catch(() => null) : null;
     const access = acc0.access;
     if (!acc0.verified)
       return json({ ok: true, role: "student", teacher: false, staff: false,
@@ -2081,7 +2089,7 @@ async function api(request, env, url) {
       status: row.status, group_id: row.group_id,
       suggested_level: row.suggested_level, grupo: row.grupo,
       group_level: row.group_level } : null;
-    return json({ ok: true, role: acc0.role, teacher, staff: teacher, owner: acc0.owner, allowed_groups: acc0.allowedGroups,
+    return json({ ok: true, db_unavailable: !env.DB, role: acc0.role, teacher, staff: teacher, owner: acc0.owner, allowed_groups: acc0.allowedGroups,
       email: normEmail(payload.email), phone: normPhone(payload.phone_number) || (row ? row.phone : null), access, destination: acc0.destination,
       student: studentOut, placement,
       profile: prof ? { name: prof.full_name, phone: prof.phone,

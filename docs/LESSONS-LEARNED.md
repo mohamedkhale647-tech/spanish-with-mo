@@ -280,3 +280,6 @@ mobile assuming a burger; pages without one must restore their menu.
   footer. A binary restored locally is not permanently repaired until
   the remote Git tree contains it; UTF-8 snapshot transport cannot
   carry PNG bytes.
+- D82.2: making login confirmation DB-safe is not enough; every
+  post-login guard/summary call on the destination page must be
+  DB-safe too, or a valid owner login lands on a false error overlay.

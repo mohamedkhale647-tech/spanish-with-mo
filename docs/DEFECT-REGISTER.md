@@ -1004,3 +1004,21 @@ Status: IMPLEMENTED+TESTED local; OWNER REVIEW PENDING; NOT MERGED;
 NOT PRODUCTION. Real owner login NOT RUN. Google Preview BLOCKED
 (redirect_uri_mismatch). Remote binary push pending binary-capable route;
 do not claim permanent remote repair until both paths exist remotely.
+
+## D82.2 teacher panel blocked in Preview without D1 (2027-01-02)
+Owner screenshot: valid login reached /app/profesor/ guard overlay
+"No se pudo comprobar tu cuenta de profesor" with retry + sign-in again.
+Root cause: D81 made /api/access-cookie DB-safe, but teacher guard
+calls /api/me and profesor page calls /api/teacher-summary; both still
+hit blanket 503 db_unavailable in branch Preview (previews:{}, no D1).
+Fix: /api/me + /api/teacher-summary DB-safe after Firebase token
+verification; /api/me returns owner role/state/destination without D1
+(db_unavailable:true, student/profile/placement null); teacher-summary
+returns honest nulls + errors list, never fake zeros; student still
+403 on teacher-summary; cleanupExpiredAudio no-ops without D1;
+assistant group lookup guarded. Logo binary now remote in both paths
+(blob dbb7bbd38aeb71d7a40b6bf3fd52ef46ae942842), superseding D82.1
+pending-binary note. Guards: D82.2 synthetic owner/student tests in
+tests/d82-1-login-logo.test.mjs; D81 guard updated (/api/me no-token
+401, /api/groups still 503). OWNER REVIEW PENDING / NOT MERGED /
+NOT PRODUCTION. Real owner retest pending after Preview deploy.

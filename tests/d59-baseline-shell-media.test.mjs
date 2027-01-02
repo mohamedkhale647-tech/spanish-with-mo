@@ -19,7 +19,7 @@ test('D59 teacher-summary never paints DB failure as real zero',()=>{
  const w=read('src/worker.js');
  assert.ok(w.includes('counts:counts===null?null:'));
  assert.ok(w.includes('errors,counts:'));
- const blk=w.slice(w.indexOf('/api/teacher-summary'),w.indexOf('// Notificaciones del profesor'));assert.ok(!blk.includes('q("SELECT'));assert.ok(blk.includes('qOrNull("SELECT'));
+ const blk=w.slice(w.indexOf('path === "/api/teacher-summary"'),w.indexOf('// Notificaciones del profesor'));assert.ok(!blk.includes('q("SELECT'));assert.ok(blk.includes('qOrNull("SELECT'));
  const prof=read('app/profesor/index.html');
  assert.ok(prof.includes('j.pending===null?"No se pudo cargar las solicitudes"'));});
 test('D59 binary media served by both workers (logo + home photos + s07)',async()=>{

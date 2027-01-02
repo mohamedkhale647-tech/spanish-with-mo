@@ -180,3 +180,9 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   production/owner accepted. Real owner login NOT RUN; Google Preview
   BLOCKED redirect_uri_mismatch; remote logo binary pending
   binary-capable push route.
+- D82.2 (2027-01-02, Preview only): teacher panel opens after valid
+  owner login in branch Preview without D1. /api/me and
+  /api/teacher-summary DB-safe post-token-verification; honest nulls,
+  no fake zeros, student 403 preserved. D82.1 logo binary confirmed
+  remote in assets/ + public/assets/ (same blob SHA). OWNER REVIEW
+  PENDING; NOT merged/production.

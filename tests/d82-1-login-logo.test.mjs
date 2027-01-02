@@ -143,3 +143,51 @@ test("Worker rejects a tampered synthetic token as invalid credentials", async (
     assert.equal(r.headers.get("set-cookie"), null);
   } finally { globalThis.fetch = realFetch; }
 });
+
+async function apiCall(path, payload, method = "GET") {
+  const { token, jwk } = await syntheticToken(payload);
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ keys: [jwk] });
+  try {
+    return await worker.fetch(new Request("https://example.test" + path, {
+      method, headers: { authorization: "Bearer " + token } }),
+      { ASSETS: { fetch: async () => new Response("asset") } });
+  } finally { globalThis.fetch = realFetch; }
+}
+
+test("D82.2 Preview without D1: owner /api/me opens teacher guard", async () => {
+  const r = await apiCall("/api/me", {
+    email: "spanishwithmo.egy@gmail.com", email_verified: true,
+    firebase: { sign_in_provider: "password" } });
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.ok, true); assert.equal(j.role, "owner");
+  assert.equal(j.teacher, true); assert.equal(j.owner, true);
+  assert.equal(j.access.state, "owner");
+  assert.equal(j.destination, "/app/profesor/");
+  assert.equal(j.db_unavailable, true);
+  assert.equal(j.student, null); assert.equal(j.profile, null);
+});
+
+test("D82.2 Preview without D1: teacher-summary honest nulls, student 403", async () => {
+  const r = await apiCall("/api/teacher-summary", {
+    email: "spanishwithmo.egy@gmail.com", email_verified: true,
+    firebase: { sign_in_provider: "password" } });
+  assert.equal(r.status, 200);
+  const j = await r.json();
+  assert.equal(j.ok, true);
+  assert.equal(j.counts, null); assert.equal(j.levels, null);
+  assert.equal(j.days, null); assert.equal(j.pending, null);
+  assert.equal(j.subs, null); assert.equal(j.groups, null);
+  assert.ok(Array.isArray(j.errors) && j.errors.length >= 5);
+  const s = await apiCall("/api/teacher-summary", {
+    email: "sintetico@example.test", email_verified: true,
+    firebase: { sign_in_provider: "emailLink" } });
+  assert.equal(s.status, 403);
+  const me = await apiCall("/api/me", {
+    email: "sintetico@example.test", email_verified: true,
+    firebase: { sign_in_provider: "emailLink" } });
+  assert.equal(me.status, 200);
+  const mj = await me.json();
+  assert.equal(mj.role, "student"); assert.equal(mj.teacher, false);
+});

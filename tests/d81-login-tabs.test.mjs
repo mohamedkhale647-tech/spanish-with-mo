@@ -123,9 +123,18 @@ test("owner screenshot root cause: no D1 binding must not kill session confirmat
   );
   assert.equal(m.status, 200);
   assert.equal((await m.json()).staff, true);
-  // A DB-backed route still answers an honest coded 503.
-  const d = await worker.fetch(
+  // D82.2: /api/me is DB-safe for role confirmation; without a token it
+  // answers 401 invalid_token, never the blanket D1 503 that blocked
+  // the teacher guard after a valid owner login.
+  const me = await worker.fetch(
     new Request("https://example.test/api/me"),
+    noDb,
+  );
+  assert.equal(me.status, 401);
+  assert.equal((await me.json()).code, "invalid_token");
+  // A truly DB-backed route still answers an honest coded 503.
+  const d = await worker.fetch(
+    new Request("https://example.test/api/groups"),
     noDb,
   );
   assert.equal(d.status, 503);

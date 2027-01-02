@@ -40,7 +40,7 @@ test('D60 group name exact: no duplicated Grupo prefix or level',()=>{
  assert.ok(!re.includes('" · Grupo "+esc(groupR(s)'));});
 test('D60 KPI real or unknown, never fake zero (profesor groups/next + acceso load failure)',()=>{
  const w=read('src/worker.js'),pr=read('app/profesor/index.html'),ac=read('app/acceso/index.html');
- const blk=w.slice(w.indexOf('/api/teacher-summary'),w.indexOf('// Notificaciones del profesor'));
+ const blk=w.slice(w.indexOf('path === "/api/teacher-summary"'),w.indexOf('// Notificaciones del profesor'));
  assert.ok(blk.includes('groups:groupRows===null?null:'));assert.ok(blk.includes('next_session:nextRows===null?null:'));
  assert.ok(blk.includes('accR.role==="assistant"'),'assistant KPI scoped to own groups');
  assert.ok(pr.includes('kpi("Grupos",cntP(j.groups)===null?"—"'));
