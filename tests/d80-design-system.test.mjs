@@ -48,3 +48,21 @@ test('D80 burger is Lucide SVG, cache bumped', () => {
   assert.match(read('assets/swm-theme.css'), /swm-design-system\.css\?v=20270102-d80/);
   assert.match(read('index.html'), /swm-theme\.css\?v=20270102-d80/);
 });
+
+test('D80 panel gate matches owner reference, destinations unchanged', () => {
+  const w = read('src/worker.js');
+  assert.match(w, /No hay sesión abierta en este dispositivo\. Pulsa «Entrar con mi correo»\./);
+  assert.ok(!w.includes('en este teléfono'), 'phone-only gate copy removed');
+  assert.match(w, /class="gate-card"/);
+  assert.match(w, /border-top:4px solid #C99A2E/);
+  assert.match(w, /id="dividerTxt">o continúa a</);
+  assert.match(w, /Centro de acceso para estudiantes/);
+  assert.match(w, /data-swm-year>2026<\/span> Spanish with Mo/);
+  assert.match(w, /getFullYear\(\)/);
+  // destinations preserved exactly
+  assert.match(w, /id="loginBtn" href="\/login\/\?next=\$\{next\}"/);
+  assert.match(w, /id="homeBtn" href="\/"/);
+  assert.match(w, /id="panelBtn" href="\/panel\/"/);
+  assert.match(w, /id="levelsBtn" href="\/sesiones\/"/);
+  assert.match(w, /id="backBtn" href="\/"/);
+});

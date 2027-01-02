@@ -104,3 +104,10 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   bar + Próximamente badges, B1.1 navy/white/light-gold. Footer year now
   dynamic (new Date().getFullYear(), theme.js owner + data-swm-year):
   supersedes fixed «© 2026» year only, brand text unchanged.
+- D80 panel gate reference match (2027-01-02 owner image): worker gatePage
+  (/panel/ Acceso) single-row header (logo/brand/Volver, lang/theme/Entrar),
+  centered white card gold top bar, globe eyebrow, serif heading, neutral
+  "en este dispositivo" copy (phone-only wording removed), full-width navy
+  primary + divider + Ir al inicio/Mi panel/Ver niveles, dynamic-year
+  footer "Centro de acceso para estudiantes". Destinations/auth unchanged.
+  Preview branch feature/d80-20270102 only; NOT merged/production/accepted.

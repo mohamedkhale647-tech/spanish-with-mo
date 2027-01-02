@@ -4483,34 +4483,108 @@ function gatePage(request, kind, state) {
     : "Comprobando tu cuenta…";
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Spanish with Mo · Acceso</title>
-<style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FAF8F3;color:#0F2744}
-main{min-height:100svh;display:grid;place-items:center;padding:20px;box-sizing:border-box}
-.card{max-width:460px;width:100%;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:28px;box-sizing:border-box}
-h1{font-size:26px;line-height:1.2}p{line-height:1.65;color:#475569}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;border:1px solid #0F2744;color:#0F2744;text-decoration:none;font-weight:650}
-a.primary{background:#0F2744;color:#fff}.gold{color:#8A6A1F;font-weight:700}
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0F2744">
+<title>Spanish with Mo · Acceso</title><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Archivo,system-ui,"Segoe UI",sans-serif;background:#FAF8F3;color:#0F2744;min-height:100svh;display:flex;flex-direction:column}
+.gate-top{background:#fff;border-bottom:1px solid #E7DFC9}
+.gate-top-in{max-width:1280px;margin:auto;padding:10px clamp(14px,3vw,32px);display:flex;align-items:center;gap:14px;min-height:64px}
+.gate-brand{display:flex;align-items:center;gap:10px;min-height:44px;color:#0F2744;text-decoration:none;font-family:Newsreader,Georgia,serif;font-weight:700;font-size:21px;white-space:nowrap;min-width:0}
+.gate-brand img{width:38px;height:38px;border-radius:9px;object-fit:cover;flex:0 0 auto}
+.gate-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #D8CDA9;border-radius:999px;background:#fff;color:#0F2744;text-decoration:none;font-weight:650;font-size:14px;white-space:nowrap}
+.gate-back:hover{border-color:#0F2744}
+.gate-lang{max-width:118px}.gate-controls{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.gate-lang,.gate-theme{white-space:nowrap;min-height:44px;border:0;background:transparent;color:#33404F;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:0 8px;border-radius:8px;display:inline-flex;align-items:center;gap:6px}
+.gate-theme svg{width:18px;height:18px}
+.gate-enter{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:#0F2744;text-decoration:none;font-weight:700;font-size:14px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #C99A2E;outline-offset:2px}
+main{flex:1;display:grid;place-items:center;padding:36px 20px;width:100%}
+.gate-card{max-width:560px;width:100%;background:#fff;border:1px solid #EDE6D2;border-top:4px solid #C99A2E;border-radius:18px;padding:clamp(26px,5vw,40px);box-shadow:0 18px 44px rgba(15,39,68,.10)}
+.gate-eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 14px;color:#8A6A1F;font-weight:700;font-size:17px}
+.gate-eyebrow svg{width:24px;height:24px}
+h1{font-family:Newsreader,Georgia,serif;font-size:clamp(30px,6vw,42px);line-height:1.12;margin:0 0 14px;color:#0F2744}
+#m{line-height:1.65;color:#3D4A5C;margin:0 0 26px;font-size:16px}
+.gate-primary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:0 20px;border-radius:12px;background:#0F2744;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.gate-primary:hover{background:#1A3A5F}.gate-primary svg{width:20px;height:20px;flex:0 0 auto}
+.gate-divider{display:flex;align-items:center;gap:14px;margin:24px 0 18px;color:#5B6B7E;font-size:13px}
+.gate-divider::before,.gate-divider::after{content:"";flex:1;border-top:1px solid #E7DFC9}
+.gate-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gate-row a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 10px;border:1px solid #D8CDA9;border-radius:12px;background:#fff;color:#0F2744;text-decoration:none;font-weight:650;font-size:15px;text-align:center}
+.gate-row a:hover{border-color:#0F2744}.gate-row svg{width:19px;height:19px;flex:0 0 auto}
+.gate-foot{border-top:1px solid #E7DFC9;padding:18px 20px;text-align:center;color:#5B6B7E;font-size:14px}
+@media(max-width:640px){.gate-brand{font-size:17px}.gate-brand img{width:32px;height:32px}
+.gate-top-in{gap:8px;padding:8px 12px;flex-wrap:wrap}
+.gate-back{order:3;padding:0 12px}.gate-controls{gap:2px}
+.gate-lang,.gate-theme{padding:0 5px;font-size:13px}.gate-enter{padding:0 5px}
+.gate-row{grid-template-columns:1fr}main{padding:24px 14px}}
 html[data-swm-theme=dark] body{background:#000;color:#fff}
-html[data-swm-theme=dark] .card{background:#111;border-color:#2b2b2b}
-html[data-swm-theme=dark] p{color:#cbd5e1}
-html[data-swm-theme=dark] a{color:#fff;border-color:#fff}
-html[data-swm-theme=dark] a.primary{background:#fff;color:#000}</style><link rel="stylesheet" href="/assets/swm-design-system.css?v=20261230-pass3"></head>
-<body><main><section class="card"><p class="gold">Spanish with Mo</p>
-<h1 id="t">${title}</h1><p id="m" role="status" aria-live="polite">${body}</p><div class="row">
-<a class="primary" id="loginBtn" href="/login/?next=${next}">Entrar con mi correo</a>
-<a id="homeBtn" href="/">Ir al inicio</a><a id="panelBtn" href="/panel/">Mi panel</a><a id="levelsBtn" href="/sesiones/">Ver niveles</a></div></section></main>
+html[data-swm-theme=dark] .gate-top{background:#000;border-color:#2b2b2b}
+html[data-swm-theme=dark] .gate-brand,html[data-swm-theme=dark] .gate-enter{color:#fff}
+html[data-swm-theme=dark] .gate-back,html[data-swm-theme=dark] .gate-row a{background:#111;border-color:#444;color:#fff}
+html[data-swm-theme=dark] .gate-lang,html[data-swm-theme=dark] .gate-theme{color:#E5E7EB}
+html[data-swm-theme=dark] .gate-card{background:#111;border-color:#2b2b2b;border-top-color:#C99A2E;box-shadow:none}
+html[data-swm-theme=dark] h1{color:#fff}
+html[data-swm-theme=dark] #m{color:#CBD5E1}
+html[data-swm-theme=dark] .gate-eyebrow{color:#E9CE7A}
+html[data-swm-theme=dark] .gate-primary{background:#fff;color:#0F2744}
+html[data-swm-theme=dark] .gate-divider{color:#94A3B8}
+html[data-swm-theme=dark] .gate-divider::before,html[data-swm-theme=dark] .gate-divider::after{border-color:#333}
+html[data-swm-theme=dark] .gate-foot{border-color:#2b2b2b;color:#94A3B8}
+</style><link rel="stylesheet" href="/assets/swm-design-system.css?v=20261231-d67"></head>
+<body><header class="gate-top"><div class="gate-top-in">
+<a class="gate-brand" href="/"><img src="/assets/logo-mo.png" alt="" aria-hidden="true"><span>Spanish with Mo</span></a>
+<a class="gate-back" id="backBtn" href="/">← <span id="backTxt">Volver a la app</span></a>
+<div class="gate-controls">
+<select class="gate-lang" id="langSel" aria-label="Idioma / Language">
+<option value="es">Español</option><option value="en">English</option><option value="ar">بالعربي</option></select>
+<button class="gate-theme" id="themeBtn" type="button" aria-pressed="false"><span id="themeTxt">Tema: Día</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+<a class="gate-enter" id="enterBtn" href="/login/?next=${next}">Entrar</a>
+</div></div></header>
+<main><section class="gate-card" aria-labelledby="t">
+<p class="gate-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Spanish with Mo</span></p>
+<h1 id="t">${title}</h1><p id="m" role="status" aria-live="polite">${body}</p>
+<a class="gate-primary" id="loginBtn" href="/login/?next=${next}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span id="loginTxt">Entrar con mi correo</span></a>
+<div class="gate-divider"><span id="dividerTxt">o continúa a</span></div>
+<div class="gate-row">
+<a id="homeBtn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span id="homeTxt">Ir al inicio</span></a>
+<a id="panelBtn" href="/panel/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span id="panelTxt">Mi panel</span></a>
+<a id="levelsBtn" href="/sesiones/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span id="levelsTxt">Ver niveles</span></a>
+</div></section></main>
+<footer class="gate-foot">© <span data-swm-year>2026</span> Spanish with Mo · <span id="footTxt">Centro de acceso para estudiantes</span></footer>
 <script>
-try{if(localStorage.getItem("swm_theme")==="dark")
- document.documentElement.setAttribute("data-swm-theme","dark");
+try{
+var yEl=document.querySelector("[data-swm-year]");if(yEl)yEl.textContent=new Date().getFullYear();
+var themePref=localStorage.getItem("swm_theme");
+var darkNow=themePref==="dark"||(themePref!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+if(darkNow)document.documentElement.setAttribute("data-swm-theme","dark");
+var themeBtn=document.getElementById("themeBtn"),themeTxt=document.getElementById("themeTxt");
+function paintTheme(){var d=document.documentElement.getAttribute("data-swm-theme")==="dark";
+ themeBtn.setAttribute("aria-pressed",d?"true":"false");
+ themeTxt.textContent=(window.__gateTema||"Tema")+": "+(d?(window.__gateNoche||"Noche"):(window.__gateDia||"Día"));}
+paintTheme();
+themeBtn.addEventListener("click",function(){
+ var d=document.documentElement.getAttribute("data-swm-theme")==="dark";
+ if(d)document.documentElement.removeAttribute("data-swm-theme");
+ else document.documentElement.setAttribute("data-swm-theme","dark");
+ try{localStorage.setItem("swm_theme",d?"light":"dark")}catch(e){}
+ paintTheme();});
 const L=localStorage.getItem("swm_lang")||"es";
-const T={en:["Sign in to open your session","Checking your account…","Sign in with my email","My panel","See levels","Home"],
-ar:["ادخل عشان تفتح جلستك","بنراجع حسابك…","الدخول بالإيميل","لوحتي","شوف المستويات","الصفحة الرئيسية"]}[L];
+var langSel=document.getElementById("langSel");langSel.value=["es","en","ar"].includes(L)?L:"es";
+langSel.addEventListener("change",function(){try{localStorage.setItem("swm_lang",langSel.value)}catch(e){}location.reload();});
+const T={en:["Sign in to open your session","Checking your account…","Sign in with my email","My panel","See levels","Home","or continue to","Back to the app","Sign in","Student access center","Theme","Day","Night"],
+ar:["ادخل عشان تفتح جلستك","بنراجع حسابك…","الدخول بالإيميل","لوحتي","شوف المستويات","الصفحة الرئيسية","أو كمّل إلى","ارجع للتطبيق","ادخل","مركز دخول الطلاب","الوضع","نهاري","ليلي"]}[L];
 if(T){document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
 document.getElementById("t").textContent=T[0];document.getElementById("m").textContent=T[1];
-document.getElementById("loginBtn").textContent=T[2];
-document.getElementById("panelBtn").textContent=T[3];
-document.getElementById("levelsBtn").textContent=T[4];
-if(T[5])document.getElementById("homeBtn").textContent=T[5];}}catch(e){}
+document.getElementById("loginTxt").textContent=T[2];
+document.getElementById("panelTxt").textContent=T[3];
+document.getElementById("levelsTxt").textContent=T[4];
+if(T[5])document.getElementById("homeTxt").textContent=T[5];
+if(T[6])document.getElementById("dividerTxt").textContent=T[6];
+if(T[7])document.getElementById("backTxt").textContent=T[7];
+if(T[8])document.getElementById("enterBtn").textContent=T[8];
+if(T[9])document.getElementById("footTxt").textContent=T[9];
+window.__gateTema=T[10];window.__gateDia=T[11];window.__gateNoche=T[12];paintTheme();}
+}catch(e){}
 </script>
 <script type="module">
 const m=document.getElementById("m");
@@ -4546,7 +4620,7 @@ try{
  if(!u){
   // Sin sesión: resultado único y botón. Nada de saltar solo a Entrar,
   // que en móvil lento parecía cargar y volver sin parar.
-  m.textContent="No hay sesión abierta en este teléfono. Pulsa «Entrar con mi correo».";
+  m.textContent="No hay sesión abierta en este dispositivo. Pulsa «Entrar con mi correo».";
  }else{
   const t=await conPlazo(u.getIdToken());
   const ctl=new AbortController();
