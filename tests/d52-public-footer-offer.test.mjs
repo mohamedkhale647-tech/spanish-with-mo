@@ -33,8 +33,8 @@ test('D52 every internal footer destination is synced to Preview',()=>{
 test('D52 public offer stays owner-approved: hasta B1, B1.1 8, WhatsApp, no invented claims',()=>{
   assert.match(theme,/route:'Ruta hasta B1'/);
   assert.match(theme,/published:\{code:'B1\.1',sessions:8/);
-  assert.match(home,/Pregúntanos por WhatsApp/);
-  const publicCopy=[home,theme.slice(0,theme.indexOf('swm-whatsapp-business')),
+  assert.match(read('es/preguntas/index.html'),/Pregúntanos por WhatsApp/); // D80 route
+  const publicCopy=[home,read('es/preguntas/index.html'),read('es/reserva/index.html'),read('es/niveles/index.html'),theme.slice(0,theme.indexOf('swm-whatsapp-business')),
     read('niveles/index.html'),read('unidades/index.html'),read('privacidad/index.html'),
     read('assets/swm-ia.js')].join('\n');
   assert.doesNotMatch(publicCopy,/\b\d[\d.,]*\s*(EGP\b|LE\b|جنيه)/i);

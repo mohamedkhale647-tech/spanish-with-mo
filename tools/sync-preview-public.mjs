@@ -18,14 +18,15 @@ const DESTINATIONS = [
   "forgot-password", "recursos", "preguntas", "contacto", "metodo",
   "biblioteca", "pagos", "asistencia", "historial", "directorio", "expresiones", "privacidad",
   // D53 route parity: every canonical index route reaches owner Preview.
-  "app", "app/bi", "es", "es/creditos", "gestion", "mfa", "profesor",
+  "app", "app/bi", "es", "es/creditos", "es/como-funciona", "es/metodo",
+  "es/niveles", "es/acceso", "es/reserva", "es/preguntas", "gestion", "mfa", "profesor",
   "reset-password", "solicitudes",
 ];
 const EXACT_ASSETS = [
   "app/student.css", "assets/swm-pages.css", "assets/swm-theme.css", "assets/swm-design-system.css",
   "assets/swm-type.css", "assets/swm-contract.css", "assets/swm-contract.js",
   "assets/swm-nav.js", "assets/swm-interactions.js", "assets/swm-store.js", "assets/swm-i18n.js",
-  "assets/swm-ia.css", "assets/swm-ia.js", "assets/swm-auth.css",
+  "assets/swm-ia.css", "assets/swm-ia.js", "assets/swm-home.css", "assets/swm-auth.css",
   "assets/swm-redirect.css", "assets/swm-redirect.js",
   "assets/swm-session-shell.css", "assets/swm-session-shell.js",
   "assets/swm-activity.js", "assets/swm-present.js", "assets/session-router.js", "assets/swm-grammar-context.js", "assets/swm-grammar-context.css",

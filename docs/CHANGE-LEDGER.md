@@ -121,3 +121,15 @@ Newest first. SUPERSEDED (D59/D61): production deploy authorized after gates; se
   line removed from Zoom card, cache 20270102-d80r3 on homepage owners.
   Measured 360/390/768/1440 both themes: overflow 0, targets >=44, AA
   pairs pass. NOT merged/production/owner accepted.
+- D80 home routes (2027-01-02 owner directive, Preview only): homepage is a
+  compact hub (hero + Zoom card + 6 navigation cards); Cómo funciona, El
+  método (+teacher/recibes/muestra/conversación), Niveles (+curso B1.1),
+  Acceso, Reserva (form/WhatsApp unchanged) and Preguntas frecuentes are
+  separate routes /es/como-funciona/ /es/metodo/ /es/niveles/ /es/acceso/
+  /es/reserva/ /es/preguntas/. «EN ESTA PÁGINA» unified as one-line tab bar
+  (swm-ia.css owner, aria-current, internal scroll on mobile, no document
+  overflow) on hub + every route. Inline homepage styles extracted to
+  single owner assets/swm-home.css; mobile-views tablist removed (replaced
+  by routes); old hash anchors redirect to new routes; conversación dark
+  rules fixed from dead data-theme to data-swm-theme; current-page header
+  link contrast fixed. Cache 20270102-d80r4. NOT merged/production/accepted.

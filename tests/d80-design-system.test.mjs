@@ -35,7 +35,7 @@ test('D80 contrast class collisions fixed', () => {
   assert.match(theme, /\.preview-wa\{background:#C99A2E!important;color:#0F2744!important/);
   const clase = read('es/clase/index.html');
   assert.match(clase, /\.sub\.ready small\{color:#E9CE7A\}/);
-  const home = read('index.html');
+  const home = read('es/reserva/index.html');
   assert.match(home, /class="btn gold" href="\/es\/test-nivel\.html" style="min-height:52px/);
 });
 
@@ -74,15 +74,49 @@ test('D80 home theme Día/Oscuro labels, Zoom card dark surface, B1.1 visible', 
   const theme = read('assets/swm-theme.css');
   assert.match(theme, /html\[data-swm-theme="dark"\] body \.card\.hero-card\{background:#0D0D0D!important;border:1px solid #C99A2E!important/);
   assert.match(theme, /swm-design-system\.css\?v=20270102-d80r3/);
+  const homeCss = read('assets/swm-home.css');
+  assert.match(homeCss, /#niveles a\.subcard:not\(\.off\)\{background:var\(--navy\)!important/);
+  assert.match(homeCss, /html\[data-swm-theme="dark"\] #niveles a\.subcard:not\(\.off\)\{background:#fff!important;border-color:#C99A2E!important\}/);
   const home = read('index.html');
-  assert.match(home, /#niveles a\.subcard:not\(\.off\)\{background:var\(--navy\)!important/);
-  assert.match(home, /html\[data-swm-theme="dark"\] #niveles a\.subcard:not\(\.off\)\{background:#fff!important;border-color:#C99A2E!important\}/);
   assert.match(theme, /html\[data-swm-theme="dark"\] body \.kicker\{color:#E9CE7A!important\}/);
   assert.ok(!home.includes('<small>Clases de 120 minutos</small>'), 'repeated 120 minutos line removed');
-  assert.match(home, /swm-theme\.js\?v=20270102-d80r3/);
+  assert.match(home, /swm-theme\.js\?v=20270102-d80r4/);
   const ds = read('assets/swm-design-system.css');
   assert.match(ds, /\.nav a\[aria-current="page"\]:not\(\.brand\)/);
   const contract = read('assets/swm-contract.css');
   assert.match(contract, /html body\.swm-home header \.brand\{background:transparent!important\}/);
   assert.match(contract, /min-width:1101px\)\{html body\.swm-home header \.menu\{background:transparent!important\}\}/);
+});
+
+test('D80 home routes: hub cards, separate pages, one-line tab bar, old anchors', () => {
+  const home = read('index.html');
+  const routes = ['es/como-funciona/index.html','es/metodo/index.html','es/niveles/index.html',
+    'es/acceso/index.html','es/reserva/index.html','es/preguntas/index.html'];
+  for (const r of routes) {
+    const url = '/' + r.replace('index.html','');
+    assert.ok(home.includes(`class="hub-card" href="${url}"`), `hub card ${url}`);
+    const page = read(r);
+    assert.match(page, /class="journey swm-tabs"/, r);
+    assert.equal((page.match(/journey-label/g)||[]).length, 1, `one label ${r}`);
+    assert.ok(page.includes(`href="${url}" aria-current="page"`), `aria-current ${r}`);
+    assert.match(page, /assets\/swm-home\.css\?v=20270102-d80r4/, r);
+    assert.doesNotMatch(page, /swm-mobile-views/, r);
+  }
+  // sections no longer stacked on homepage; content lives on its route
+  for (const id of ['como','metodo','recibes','muestra','conversacion','niveles','curso-b11','acceso','reserva','preguntas'])
+    assert.ok(!home.includes(`<section id="${id}"`), `home without #${id}`);
+  assert.match(read('es/metodo/index.html'), /id="muestra"/);
+  assert.match(read('es/niveles/index.html'), /id="curso-b11"/);
+  assert.match(read('es/reserva/index.html'), /id="reservaForm"/);
+  assert.match(read('es/preguntas/index.html'), /¿Cómo empiezo\?/);
+  // old hash anchors land on new routes
+  for (const pair of ["'#como':'/es/como-funciona/'","'#metodo':'/es/metodo/'","'#reserva':'/es/reserva/'","'#preguntas':'/es/preguntas/'"])
+    assert.ok(home.includes(pair), pair);
+  // tab bar single line at ia owner; no duplicate label injection
+  const ia = read('assets/swm-ia.css');
+  assert.match(ia, /\.journey\{display:flex!important;flex-wrap:nowrap;[^}]*overflow-x:auto/);
+  assert.match(ia, /\.journey a\[aria-current="page"\]/);
+  assert.doesNotMatch(ia, /\.journey\{grid-template-columns/);
+  assert.match(read('assets/swm-ia.js'), /journey\.querySelector\('\.journey-label'\)/);
+  assert.match(read('assets/swm-theme.js'), /swm-ia\.css\?v=20270102-d80r4/);
 });

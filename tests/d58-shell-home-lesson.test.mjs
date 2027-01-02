@@ -17,7 +17,7 @@ test('homepage marketing hierarchy, no internal session labels on cards',()=>{
  assert.ok(h.includes('home-actions')&&h.includes('>Empezar</a>'));
  assert.ok(!h.includes('Solo alumnos')&&!h.includes('class="snum"'));
  assert.ok(!h.includes('B1.1 · 8 sesiones para hablar'));
- assert.ok(h.includes('chip on" aria-pressed="true">B1 Intermedio'));});
+ assert.ok(read('es/reserva/index.html').includes('chip on" aria-pressed="true">B1 Intermedio'));}); // D80 route});
 test('lesson layout single width/rhythm in design system',()=>{
  const ds=read('assets/swm-design-system.css');
  assert.ok(ds.includes('.ls-wrap{width:min(100%,1080px)'));

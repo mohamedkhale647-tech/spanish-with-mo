@@ -42,8 +42,8 @@ test('D79 real surface integration (not isolated demos)', () => {
   const home = read('index.html');
   assert.match(home, /swm-interactions\.js\?v=20270101-d79/);
   assert.match(home, /data-swm-magnetic/);
-  assert.match(home, /data-swm-tilt/);
-  assert.match(home, /role="tablist"/);
+  assert.match(read('es/niveles/index.html'), /data-swm-tilt/); // D80: tilt cards live on /es/niveles/
+  assert.match(home, /class="journey swm-tabs"/); // D80: tab bar replaces mobile-views tablist
   for (const p of ['app/profesor/index.html','app/alumnos/index.html','app/tareas/index.html',
     'app/calendario/index.html','app/acceso/index.html','es/clase/index.html'])
     assert.match(read(p), /swm-interactions\.js/, p);
@@ -114,6 +114,6 @@ test('D79 header-fix guards (single Volver, dark contrast, clase menu)', () => {
   assert.match(clase, /header\.top \.in \.menu\{display:flex!important/); // ia hides it, no burger here
   assert.match(clase, /\.brand span\{white-space:nowrap\}/);
   assert.match(clase, /swm-nav\.js\?v=20270102-d79r2/);
-  const home = read('index.html');
+  const home = read('assets/swm-home.css');
   assert.match(home, /#niveles a\.subcard:not\(\.off\) span\{color:#E9CE7A!important\}/); // B1.1 text on navy (published only)
 });
